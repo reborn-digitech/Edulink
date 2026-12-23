@@ -357,13 +357,14 @@ model School {
   subscriptionPaidAt     DateTime?
   subscriptionPaidFromAt DateTime?
   subscriptionPaidRef    String?
-  /// THE SCHOOL'S TERMS (decision 0010 parts 1 to 3, 21 November 2026), written only by src/lib/school-terms.ts: the
-  /// school's own price OR its own discount for each part, never both (a CHECK per part); both null = it follows our
-  /// offer (SchoolOffer). The premium add-on's two switches open nothing for anyone (decision 0012, decision 1); nothing
-  /// is written per person. `termsSetAt` null is "Terms not set" (the owner's "No change until I set terms"): the
-  /// school stays on what it had before, with no notice, bill or estimate. Prices are paise a student
-  /// a year in whole rupees before GST; discounts basis points. What a school pays is worked out on read
-  /// (packages/contracts v1/school-offer.ts), never stored.
+  /// THE SCHOOL'S TERMS (decision 0010 parts 1 to 3, 21 November 2026), written by src/lib/school-terms.ts and, when a
+  /// school is made, by onboarding (onboardSchool, src/lib/subscriptions.ts): the school's own price OR its own discount
+  /// for its Shalaghar subscription, never both (a CHECK holds each pair); both null = it follows our offer (SchoolOffer).
+  /// `termsSetAt` null is "Terms not set" (the owner's "No change until I set terms"): the school stays on what it had
+  /// before, with no notice, bill or estimate. Prices are paise a student a year in whole rupees before GST; discounts
+  /// basis points. What a school pays is worked out on read (packages/contracts v1/school-offer.ts), never stored. The
+  /// premium add-on's four columns below are no longer written (decision 0012, decision 1: no school pays for premium);
+  /// they keep what they held until their removal is approved.
   subscriptionPricePaise  Int?
   subscriptionDiscountBps Int?
   premiumStudents         Boolean   @default(false)

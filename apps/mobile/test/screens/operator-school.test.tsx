@@ -87,7 +87,7 @@ const PLANS = operatorPlansSchema.parse({
 });
 const CHECKED = { ...DETAIL, school: { ...DETAIL.school, verifiedAt: ago(2 * 86_400_000) } };
 
-/** The school's terms (decision 0010; phase 8): its own 20 % off our ₹100, premium for students on, which no bill carries (decision 0012, point 27). */
+/** The school's terms (decision 0010; phase 8): its own 20 % off our ₹100. */
 const TERMS = schoolTermsSchema.parse({
   schoolId: "s1",
   name: "ZZ Northgate",
@@ -97,9 +97,6 @@ const TERMS = schoolTermsSchema.parse({
   termsSetAt: ago(86_400_000),
   subscription: { mode: "OWN_DISCOUNT", discountBps: 2000 },
   subscriptionFigure: { basePaise: 10_000, discountBps: 2000, paysPaise: 8000, source: "OWN_DISCOUNT", tierCode: null },
-  premiumStudents: true,
-  premiumTeachers: false,
-  premium: { mode: "OURS" },
   note: "ZZ the head asked",
   status: "TRIAL",
   startsOn: "2026-09-14",
@@ -544,88 +541,54 @@ describe("help for the office, the plan and the usage (2026-10-01)", () => {
     expect(screen.queryByText("No payment recorded yet.")).toBeNull();
   });
 
-  it("the subscription and premium card: what the school pays and premium's switches; a switch is asked first with what it does, written on Confirm against the terms as read with no Undo, and Keep writes nothing", async () => {
-    const after = { ...TERMS, premiumTeachers: true };
-    const SAID = "ZZ Northgate will get premium for teachers. 2 people at the school will be told.";
-    const { calls } = await mount({
-      "PUT /api/v1/operator/schools/s1/terms": ({ init }) => {
-        const preview = Boolean((JSON.parse(String(init.body)) as { preview?: boolean }).preview);
-        return json({ preview, terms: after, changed: true, told: 2, ...(preview ? { sentence: SAID } : {}) });
-      },
-    });
+  /** The enrolment door as the card's cases answer it (decision 0012, decision 6): read as PLANS_OPEN; Students on once saved. */
+  const OPEN_READ: Answers = { "GET /api/v1/operator/schools/s1/plans-open": () => json(PLANS_OPEN) };
+  const STUDENTS_ON = { ...PLANS_OPEN, students: true };
+  const OPEN_AS_READ = { students: false, teachers: true, studentPrice: { discountBps: 5000, monthPaise: null, yearPaise: null }, teacherPrice: OURS };
+  /** What a preview of Students on shows a person pays there, each plan open then: the enrolment's own figures. */
+  const SHOWN_OPEN = { student: { monthPaise: 5000, yearPaise: 50000 }, teacher: { monthPaise: 9900, yearPaise: 99900 } };
+  const SAID_OPEN = "At ZZ Northgate, students and teachers may then enroll. The Student plan there costs ₹50 a month or ₹500 a year, before GST. The Teacher plan there costs ₹99 a month or ₹999 a year, before GST. Nobody is told.";
+  const CHANGED_OPEN = "Who may enroll at this school, or its plan prices, were changed while this was open. Look at them again, then save.";
+  const MAY = "The server could not be reached or did not answer, so the switch may have been saved. Check it before switching again.";
+  const OFFLINE = "You are offline. A decision is sent at once, never saved on the phone: try again when the signal is back.";
+  const sentOpen = (calls: () => { line: string; body: unknown }[]) => calls().filter((c) => c.line === "PUT /api/v1/operator/schools/s1/plans-open").map((c) => c.body);
+  const previewOpen = (sentence: string | null = null) => json({ preview: true, changed: true, plansOpen: STUDENTS_ON, sentence });
+
+  it("the subscription card: what the school pays, and no premium switch nor any line of an older server's terms, which still carry them (decision 0012, decision 1); prices and the rest are the web's", async () => {
+    // An older server's terms still carry premium's switches, its terms and its lines: the card draws none of them.
+    const older = { ...TERMS, premiumStudents: true, premiumTeachers: false, premium: { mode: "OURS" }, lines: ["ZZ an older server's line beside premium's switches"] };
+    await mount({ "GET /api/v1/operator/schools/s1/terms": () => json(older) });
     await screen.findByText("ZZ Northgate");
-    // The web card's lines (C7 point 7e): the subscription a student a year + GST and how, and no premium line, as no bill
-    // carries premium (decision 0012, point 27); a switch carries no hint of another role's.
+    // The web card's line (C7 point 7e): the subscription a student a year + GST and how, and no premium line, as no bill
+    // carries premium (decision 0012, point 27).
     expect(await screen.findByText("Shalaghar subscription: ₹80 a student a year + GST (its own 20 % off our ₹100)")).toBeTruthy();
     expect(screen.queryByText(/^Premium add-on:/)).toBeNull();
-    const students = screen.getByRole("switch", { name: "Premium for students at ZZ Northgate" });
-    const teachers = screen.getByRole("switch", { name: "Premium for teachers at ZZ Northgate" });
-    expect(students.props.accessibilityState.checked).toBe(true);
-    expect(teachers.props.accessibilityState.checked).toBe(false);
-    expect(students.props.accessibilityHint).toBeUndefined();
-    expect(teachers.props.accessibilityHint).toBeUndefined();
-
-    await fireEvent.press(teachers);
-    expect(await screen.findByText("Switch premium on for teachers at ZZ Northgate?")).toBeTruthy();
-    expect(screen.getByText(SAID)).toBeTruthy();
-    const asRead = { termsSetAt: TERMS.termsSetAt, premiumStudents: true, premiumTeachers: false, subscription: TERMS.subscription, premium: TERMS.premium, note: "ZZ the head asked" };
-    expect(calls().filter((c) => c.line === "PUT /api/v1/operator/schools/s1/terms").map((c) => c.body)).toEqual([{ premium: { teachers: true }, expect: asRead, preview: true }]);
-    // Keep: nothing more is sent.
-    await fireEvent.press(screen.getByRole("button", { name: "Keep" }));
-    expect(screen.queryByText("Switch premium on for teachers at ZZ Northgate?")).toBeNull();
-    expect(calls().filter((c) => c.line === "PUT /api/v1/operator/schools/s1/terms")).toHaveLength(1);
-
-    await fireEvent.press(teachers);
-    await fireEvent.press(await screen.findByRole("button", { name: "Confirm" }));
-    await waitFor(() => expect(calls().filter((c) => c.line === "PUT /api/v1/operator/schools/s1/terms").map((c) => c.body).at(-1)).toEqual({ premium: { teachers: true }, expect: asRead, preview: false }));
-    expect(await screen.findByText("Premium saved")).toBeTruthy();
-    await waitFor(() => expect(calls().filter((c) => c.line === "GET /api/v1/operator/schools/s1/terms").length).toBe(2));
+    expect(screen.queryByRole("switch", { name: /^Premium for/ })).toBeNull();
+    expect(screen.queryByText("ZZ an older server's line beside premium's switches")).toBeNull();
     // Prices, Record payment and many schools at once are the web's.
     expect(screen.getByText("Prices, Record payment and changes for many schools are on the web.")).toBeTruthy();
   });
 
-  it("the subscription and premium card: a college has no teachers' premium; a switch refused because the terms moved says so and reads them again; offline, the switches wait", async () => {
-    let calls: () => { line: string; body: unknown }[] = () => [];
-    ({ calls } = await mount({
-      "GET /api/v1/operator/schools/s1/terms": () => json({ ...TERMS, kind: "COLLEGE", premiumStudents: false }),
-      "PUT /api/v1/operator/schools/s1/terms": () => json({ error: "This school's terms were changed while this was open. Look at them again, then save.", code: "CONFLICT" }, 409),
-    }));
-    await screen.findByText("ZZ Northgate");
-    const students = await screen.findByRole("switch", { name: "Premium for students at ZZ Northgate" });
-    expect(screen.queryByRole("switch", { name: "Premium for teachers at ZZ Northgate" })).toBeNull();
-    await fireEvent.press(students);
-    expect(await screen.findByText("This school's terms were changed while this was open. Look at them again, then save.")).toBeTruthy();
-    await waitFor(() => expect(calls().filter((c) => c.line === "GET /api/v1/operator/schools/s1/terms").length).toBe(2));
-    onlineManager.setOnline(false);
-    try {
-      await waitFor(() => expect(screen.getByRole("switch", { name: "Premium for students at ZZ Northgate" }).props.accessibilityState.disabled).toBe(true));
-    } finally {
-      onlineManager.setOnline(true);
-    }
-  });
-
-  it("the second review of phase 8: Confirm sends the terms its question was asked with though a pull to refresh read them again meanwhile (E2, E8); the card shows the terms the door answered at once (E4); Keep waits while the save is out (E11)", async () => {
-    const asRead = { termsSetAt: TERMS.termsSetAt, premiumStudents: true, premiumTeachers: false, subscription: TERMS.subscription, premium: TERMS.premium, note: "ZZ the head asked" };
-    const after = { ...TERMS, premiumTeachers: true };
+  it("the second review of phase 8, on who may enroll: Confirm sends the enrolment its question was asked with though a pull to refresh read it again meanwhile (E2, E8); the card shows the enrolment the door answered at once (E4); Keep waits while the save is out (E11)", async () => {
     let reads = 0;
     const saving = gated();
     const later = gated();
     const { calls } = await mount({
-      "GET /api/v1/operator/schools/s1/terms": (req) => {
+      "GET /api/v1/operator/schools/s1/plans-open": (req) => {
         reads += 1;
-        if (reads === 1) return json(TERMS);
-        if (reads === 2) return json({ ...TERMS, note: "ZZ changed by another" });
+        if (reads === 1) return json(PLANS_OPEN);
+        // Read again by the pull to refresh: another has stopped teachers enrolling meanwhile.
+        if (reads === 2) return json({ ...PLANS_OPEN, teachers: false });
         return later.answer(req);
       },
-      "PUT /api/v1/operator/schools/s1/terms": (req) => {
+      "PUT /api/v1/operator/schools/s1/plans-open": (req) => {
         const body = JSON.parse(String(req.init.body)) as { preview?: boolean };
-        return body.preview ? json({ preview: true, terms: after, changed: true, told: 2 }) : saving.answer(req);
+        return body.preview ? previewOpen() : saving.answer(req);
       },
     });
     await screen.findByText("ZZ Northgate");
-    const teachers = await screen.findByRole("switch", { name: "Premium for teachers at ZZ Northgate" });
-    await fireEvent.press(teachers);
-    expect(await screen.findByText("Switch premium on for teachers at ZZ Northgate?")).toBeTruthy();
+    await fireEvent.press(await screen.findByRole("switch", { name: "Students may enroll at ZZ Northgate" }));
+    expect(await screen.findByText("Let students enroll at ZZ Northgate?")).toBeTruthy();
     // Pull to refresh while the question is open: the page and its card are read again (E8).
     const refreshOf = (node: unknown): (() => void) | null => {
       const n = node as { props?: Record<string, unknown>; children?: unknown[] } | null;
@@ -643,44 +606,45 @@ describe("help for the office, the plan and the usage (2026-10-01)", () => {
     });
     await waitFor(() => expect(reads).toBe(2));
     await fireEvent.press(screen.getByRole("button", { name: "Confirm" }));
-    // The save goes with the terms the question was asked against, not those just read (E2).
-    await waitFor(() => expect(calls().filter((c) => c.line === "PUT /api/v1/operator/schools/s1/terms").map((c) => c.body).at(-1)).toEqual({ premium: { teachers: true }, expect: asRead, preview: false }));
+    // The save goes with the enrolment the question was asked against, not that just read (E2).
+    await waitFor(() => expect(sentOpen(calls).at(-1)).toEqual({ students: true, expect: OPEN_AS_READ, shown: SHOWN_OPEN, preview: false }));
     // While it is out, Keep waits (E11): read once the render that follows the press has landed (the save is held open).
     await waitFor(() => expect(screen.getByRole("button", { name: "Keep" })).toBeDisabled());
-    saving.open(() => json({ preview: false, terms: after, changed: true, told: 2 }));
-    expect(await screen.findByText("Premium saved")).toBeTruthy();
-    // The answered terms at once, while the re-read is still out (E4).
-    await waitFor(() => expect(screen.getByRole("switch", { name: "Premium for teachers at ZZ Northgate" }).props.accessibilityState.checked).toBe(true));
+    saving.open(() => json({ preview: false, changed: true, plansOpen: STUDENTS_ON, sentence: null }));
+    expect(await screen.findByText("Who may enroll: saved")).toBeTruthy();
+    // The answered enrolment at once, while the re-read is still out (E4).
+    await waitFor(() => expect(screen.getByRole("switch", { name: "Students may enroll at ZZ Northgate" }).props.accessibilityState.checked).toBe(true));
     expect(reads).toBeGreaterThanOrEqual(3);
   });
 
-  it("the second review of phase 8, D6: a Confirm the server refuses is said, closes the question and reads the terms again; switching off is asked and sent as off", async () => {
+  it("the second review of phase 8, D6, on who may enroll: a Confirm the server refuses is said, closes the question and reads the enrolment again; switching off is asked and sent as off", async () => {
     let refuse = true;
     const { calls } = await mount({
-      "PUT /api/v1/operator/schools/s1/terms": ({ init }) => {
-        const body = JSON.parse(String(init.body)) as { preview?: boolean; premium: { students?: boolean } };
-        if (body.preview) return json({ preview: true, terms: { ...TERMS, premiumStudents: body.premium.students ?? TERMS.premiumStudents }, changed: true, told: 1 });
-        return refuse ? json({ error: "This school's terms were changed while this was open. Look at them again, then save.", code: "CONFLICT" }, 409) : json({ preview: false, terms: { ...TERMS, premiumStudents: false }, changed: true, told: 1 });
+      ...OPEN_READ,
+      "PUT /api/v1/operator/schools/s1/plans-open": ({ init }) => {
+        const body = JSON.parse(String(init.body)) as { preview?: boolean; teachers?: boolean };
+        const next = { ...PLANS_OPEN, teachers: body.teachers ?? PLANS_OPEN.teachers };
+        if (body.preview) return json({ preview: true, changed: true, plansOpen: next, sentence: null });
+        return refuse ? json({ error: CHANGED_OPEN, code: "CONFLICT" }, 409) : json({ preview: false, changed: true, plansOpen: next, sentence: null });
       },
     });
     await screen.findByText("ZZ Northgate");
-    const students = await screen.findByRole("switch", { name: "Premium for students at ZZ Northgate" });
-    await fireEvent.press(students);
-    expect(await screen.findByText("Switch premium off for students at ZZ Northgate?")).toBeTruthy();
+    await fireEvent.press(await screen.findByRole("switch", { name: "Teachers may enroll at ZZ Northgate" }));
+    expect(await screen.findByText("Stop teachers from enrolling at ZZ Northgate?")).toBeTruthy();
     await fireEvent.press(screen.getByRole("button", { name: "Confirm" }));
-    expect(await screen.findByText("This school's terms were changed while this was open. Look at them again, then save.")).toBeTruthy();
-    expect(screen.queryByText("Switch premium off for students at ZZ Northgate?")).toBeNull();
-    await waitFor(() => expect(calls().filter((c) => c.line === "GET /api/v1/operator/schools/s1/terms").length).toBeGreaterThanOrEqual(2));
+    expect(await screen.findByText(CHANGED_OPEN)).toBeTruthy();
+    expect(screen.queryByText("Stop teachers from enrolling at ZZ Northgate?")).toBeNull();
+    await waitFor(() => expect(calls().filter((c) => c.line === "GET /api/v1/operator/schools/s1/plans-open").length).toBeGreaterThanOrEqual(2));
     refuse = false;
-    await fireEvent.press(screen.getByRole("switch", { name: "Premium for students at ZZ Northgate" }));
+    await fireEvent.press(screen.getByRole("switch", { name: "Teachers may enroll at ZZ Northgate" }));
     await fireEvent.press(await screen.findByRole("button", { name: "Confirm" }));
-    await waitFor(() => expect((calls().filter((c) => c.line === "PUT /api/v1/operator/schools/s1/terms").map((c) => c.body).at(-1) as { premium: unknown; preview: boolean }).premium).toEqual({ students: false }));
-    expect(await screen.findByText("Premium saved")).toBeTruthy();
+    await waitFor(() => expect(sentOpen(calls).at(-1)).toMatchObject({ teachers: false, preview: false }));
+    expect(await screen.findByText("Who may enroll: saved")).toBeTruthy();
   });
 
   const OURS_TERMS = { ...TERMS, subscription: { mode: "OURS" }, subscriptionFigure: { basePaise: 10_000, discountBps: 0, paysPaise: 10_000, source: "OURS", tierCode: null } };
   it.each([
-    ["ours, premium on", OURS_TERMS, ["Shalaghar subscription: ₹100 a student a year + GST (ours; it moves with ours)"]],
+    ["ours", OURS_TERMS, ["Shalaghar subscription: ₹100 a student a year + GST (ours; it moves with ours)"]],
     ["free by agreement", { ...OURS_TERMS, subscription: { mode: "OWN_DISCOUNT", discountBps: 10_000 }, subscriptionFigure: { basePaise: 10_000, discountBps: 10_000, paysPaise: 0, source: "OWN_DISCOUNT", tierCode: null } }, ["Shalaghar subscription: Free by agreement"]],
     ["a college on its tier, less its own discount", { ...OURS_TERMS, kind: "COLLEGE", planCode: "college-affiliated", subscription: { mode: "OWN_DISCOUNT", discountBps: 1000 }, subscriptionFigure: { basePaise: 19_900, discountBps: 1000, paysPaise: 17_910, source: "OWN_DISCOUNT", tierCode: "college-affiliated" } }, ["Shalaghar subscription: ₹179.10 a student a year + GST (its tier, Affiliated college, less its own 10 %)"]],
     ["terms not set, as before", { ...TERMS, termsSet: false, termsSetAt: null }, ["Shalaghar subscription: Terms not set"]],
@@ -691,92 +655,61 @@ describe("help for the office, the plan and the usage (2026-10-01)", () => {
   });
 
   it.each([
-    ["premium on for students", OURS_TERMS],
-    ["premium off, at its own price", { ...OURS_TERMS, premiumStudents: false, premium: { mode: "OWN_PRICE", pricePaise: 7500 } }],
-    ["terms not set, premium on", { ...TERMS, termsSet: false, termsSetAt: null }],
-    ["a college with no tier, premium on", { ...OURS_TERMS, kind: "COLLEGE", subscriptionFigure: null, noTierChosen: true }],
+    ["ours", OURS_TERMS],
+    ["terms not set", { ...TERMS, termsSet: false, termsSetAt: null }],
+    ["a college with no tier", { ...OURS_TERMS, kind: "COLLEGE", subscriptionFigure: null, noTierChosen: true }],
   ])("C7 point 7e, as decision 0012 (point 27) leaves it: the card draws no premium line, as no bill carries premium: %s", async (_label, terms) => {
     await mount({ "GET /api/v1/operator/schools/s1/terms": () => json(terms) });
     expect(await screen.findByText(/^Shalaghar subscription:/)).toBeTruthy();
     expect(screen.queryByText(/^Premium add-on:/)).toBeNull();
   });
 
-  it("C7 point 7d: an older server's terms, with no lines, draw none (the review of bace327b, T3)", async () => {
-    await mount();
-    expect(await screen.findByRole("switch", { name: "Premium for students at ZZ Northgate" })).toBeTruthy();
-    expect(screen.queryByText(/premium makes no difference yet/)).toBeNull();
-    expect(screen.queryByText(/Switched off for everyone/)).toBeNull();
-    expect(screen.queryByText(/Vidura is not switched on/)).toBeNull();
-  });
-
-  it("C7 points 7d and 7f: C2's lines the terms door answers stand beside the switches, and after a save the card shows the answered terms with theirs at once", async () => {
-    const PLANS = "The Student plan is not asked for, so premium for students makes no difference yet: its features are open to every student wherever they are switched on.";
-    const VIDURA = "Vidura is not switched on for this school, so its premium does not include Vidura until it is.";
-    const OFF = "Switched off for everyone, so premium does not open them: Job board.";
-    const saving = gated();
-    let reads = 0;
-    const later = gated();
+  it("C7 point 7c, on who may enroll: under its own question the card shows the door's sentence of what the switch will do and composes nothing of price or who is told; where a server sends none, the question stands alone", async () => {
+    let said: string | null = SAID_OPEN;
     await mount({
-      "GET /api/v1/operator/schools/s1/terms": (req) => {
-        reads += 1;
-        return reads === 1 ? json({ ...TERMS, lines: [PLANS, VIDURA] }) : later.answer(req);
-      },
-      "PUT /api/v1/operator/schools/s1/terms": (req) => {
-        const body = JSON.parse(String(req.init.body)) as { preview?: boolean };
-        const after = { ...TERMS, premiumTeachers: true, lines: [PLANS, OFF, VIDURA] };
-        return body.preview ? json({ preview: true, terms: after, changed: true, told: 2 }) : saving.answer(req);
-      },
-    });
-    expect(await screen.findByText(PLANS)).toBeTruthy();
-    expect(screen.getByText(VIDURA)).toBeTruthy();
-    expect(screen.queryByText(OFF)).toBeNull();
-    await fireEvent.press(await screen.findByRole("switch", { name: "Premium for teachers at ZZ Northgate" }));
-    await fireEvent.press(await screen.findByRole("button", { name: "Confirm" }));
-    saving.open(() => json({ preview: false, terms: { ...TERMS, premiumTeachers: true, lines: [PLANS, OFF, VIDURA] }, changed: true, told: 2 }));
-    expect(await screen.findByText("Premium saved")).toBeTruthy();
-    // The answered terms and their lines, while the re-read is still out.
-    expect(await screen.findByText(OFF)).toBeTruthy();
-    expect(screen.getByRole("switch", { name: "Premium for teachers at ZZ Northgate" }).props.accessibilityState.checked).toBe(true);
-    expect(reads).toBeGreaterThanOrEqual(2);
-    later.open(() => json({ ...TERMS, premiumTeachers: true, lines: [PLANS, OFF, VIDURA] }));
-  });
-
-  it("C7 point 7c: under its own question the sheet shows the door's sentence of what the switch will do and composes nothing of price, bill or who is told; where a server sends none, the question stands alone", async () => {
-    const SAID = "ZZ Northgate will get premium for teachers. 2 people at the school will be told.";
-    let said: string | undefined = SAID;
-    await mount({
-      "PUT /api/v1/operator/schools/s1/terms": ({ init }) => {
+      ...OPEN_READ,
+      "PUT /api/v1/operator/schools/s1/plans-open": ({ init }) => {
         const body = JSON.parse(String(init.body)) as { preview?: boolean };
-        return json({ preview: Boolean(body.preview), terms: { ...TERMS, premiumTeachers: true }, changed: true, told: 2, ...(body.preview && said ? { sentence: said } : {}) });
+        return json({ preview: Boolean(body.preview), changed: true, plansOpen: STUDENTS_ON, sentence: body.preview ? said : null });
       },
     });
-    await fireEvent.press(await screen.findByRole("switch", { name: "Premium for teachers at ZZ Northgate" }));
-    expect(await screen.findByText("Switch premium on for teachers at ZZ Northgate?")).toBeTruthy();
-    expect(screen.getByText(SAID)).toBeTruthy();
-    expect(screen.queryByText("2 people at the school will be told.")).toBeNull();
+    await fireEvent.press(await screen.findByRole("switch", { name: "Students may enroll at ZZ Northgate" }));
+    expect(await screen.findByText("Let students enroll at ZZ Northgate?")).toBeTruthy();
+    expect(screen.getByText(SAID_OPEN)).toBeTruthy();
     await fireEvent.press(screen.getByRole("button", { name: "Keep" }));
-    // An older server: no sentence, so the question stands alone, and the phone says nothing of price, bill or who is told.
-    said = undefined;
-    await fireEvent.press(screen.getByRole("switch", { name: "Premium for teachers at ZZ Northgate" }));
-    expect(await screen.findByText("Switch premium on for teachers at ZZ Northgate?")).toBeTruthy();
+    // An older server: no sentence, so the question stands alone, and the phone says nothing of price or who is told.
+    said = null;
+    await fireEvent.press(screen.getByRole("switch", { name: "Students may enroll at ZZ Northgate" }));
+    expect(await screen.findByText("Let students enroll at ZZ Northgate?")).toBeTruthy();
     expect(screen.getByRole("button", { name: "Confirm" })).toBeTruthy();
-    expect(screen.queryByText(SAID)).toBeNull();
-    expect(screen.queryByText(/will be told/)).toBeNull();
+    expect(screen.queryByText(SAID_OPEN)).toBeNull();
+    expect(screen.queryByText(/plan there costs|Nobody is told|will be told/)).toBeNull();
   });
 
-  it("C7 point 7g: offline, the card says why the switches wait in the house's note for a decision sent live, and Confirm waits too", async () => {
-    await mount({ "PUT /api/v1/operator/schools/s1/terms": () => json({ preview: true, terms: { ...TERMS, premiumTeachers: true }, changed: true, told: 2 }) });
-    await screen.findByRole("switch", { name: "Premium for students at ZZ Northgate" });
-    expect(screen.queryByText("You are offline. A decision is sent at once, never saved on the phone: try again when the signal is back.")).toBeNull();
+  it("C7 point 7g, on who may enroll: offline, the switches wait and the card says why in the house's note for a decision sent live, and Confirm waits too", async () => {
+    await mount({ ...OPEN_READ, "PUT /api/v1/operator/schools/s1/plans-open": () => previewOpen() });
+    await screen.findByRole("switch", { name: "Students may enroll at ZZ Northgate" });
+    expect(screen.queryByText(OFFLINE)).toBeNull();
+    // Offline with no question open: every switch waits, and the note says why.
+    await act(async () => {
+      onlineManager.setOnline(false);
+    });
+    try {
+      expect(await screen.findByText(OFFLINE)).toBeTruthy();
+      for (const name of ["Students may enroll at ZZ Northgate", "Teachers may enroll at ZZ Northgate"]) expect(screen.getByRole("switch", { name }).props.accessibilityState.disabled).toBe(true);
+    } finally {
+      await act(async () => {
+        onlineManager.setOnline(true);
+      });
+    }
     // A question asked while online, then the signal lost: Confirm waits too (the review of bace327b, T2).
-    await fireEvent.press(screen.getByRole("switch", { name: "Premium for teachers at ZZ Northgate" }));
+    await fireEvent.press(screen.getByRole("switch", { name: "Students may enroll at ZZ Northgate" }));
     const confirm = await screen.findByRole("button", { name: "Confirm" });
     await act(async () => {
       onlineManager.setOnline(false);
     });
     try {
-      expect(await screen.findByText("You are offline. A decision is sent at once, never saved on the phone: try again when the signal is back.")).toBeTruthy();
-      expect(screen.getByRole("switch", { name: "Premium for students at ZZ Northgate" }).props.accessibilityState.disabled).toBe(true);
+      expect(await screen.findByText(OFFLINE)).toBeTruthy();
       expect(confirm).toBeDisabled();
     } finally {
       await act(async () => {
@@ -785,8 +718,7 @@ describe("help for the office, the plan and the usage (2026-10-01)", () => {
     }
   });
 
-  it("C7 point 7g: a Confirm that got no answer (status 0) or any 5xx says the switch may have been saved and reads the terms again; a 409 is the refusal it is", async () => {
-    const MAY = "The server could not be reached or did not answer, so the switch may have been saved. Check it before switching again.";
+  it("C7 point 7g, on who may enroll: a Confirm that got no answer (status 0) or any 5xx says the switch may have been saved and reads the enrolment again; a 409 is the refusal it is", async () => {
     const answers: (() => Response)[] = [
       () => {
         throw new TypeError("Network request failed");
@@ -797,17 +729,14 @@ describe("help for the office, the plan and the usage (2026-10-01)", () => {
     let save: () => Response = answers[0]!;
     let reads = 0;
     await mount({
-      "GET /api/v1/operator/schools/s1/terms": () => {
+      "GET /api/v1/operator/schools/s1/plans-open": () => {
         reads += 1;
-        return json(TERMS);
+        return json(PLANS_OPEN);
       },
-      "PUT /api/v1/operator/schools/s1/terms": ({ init }) => {
-        const body = JSON.parse(String(init.body)) as { preview?: boolean };
-        return body.preview ? json({ preview: true, terms: { ...TERMS, premiumTeachers: true }, changed: true, told: 2 }) : save();
-      },
+      "PUT /api/v1/operator/schools/s1/plans-open": ({ init }) => ((JSON.parse(String(init.body)) as { preview?: boolean }).preview ? previewOpen() : save()),
     });
     const confirmOnce = async () => {
-      await fireEvent.press(await screen.findByRole("switch", { name: "Premium for teachers at ZZ Northgate" }));
+      await fireEvent.press(await screen.findByRole("switch", { name: "Students may enroll at ZZ Northgate" }));
       await fireEvent.press(await screen.findByRole("button", { name: "Confirm" }));
     };
     for (const answer of answers.slice(0, 2)) {
@@ -815,9 +744,9 @@ describe("help for the office, the plan and the usage (2026-10-01)", () => {
       const before = reads;
       await confirmOnce();
       expect(await screen.findByText(MAY)).toBeTruthy();
-      expect(screen.queryByText("Switch premium on for teachers at ZZ Northgate?")).toBeNull();
+      expect(screen.queryByText("Let students enroll at ZZ Northgate?")).toBeNull();
       await waitFor(() => expect(reads).toBeGreaterThan(before));
-      expect(screen.queryByText("Premium saved")).toBeNull();
+      expect(screen.queryByText("Who may enroll: saved")).toBeNull();
     }
     // The server's own 500 too: the door words its answer after the save, so the switch may have been saved (the review of
     // bace327b, P1, the coordinator's reading of C7.7g); it answered, so it is said in a sentence of its own (C7b point 5, E4).
@@ -829,100 +758,81 @@ describe("help for the office, the plan and the usage (2026-10-01)", () => {
     expect(screen.queryByText(MAY)).toBeNull();
     expect(screen.queryByText("Something went wrong. Please try again.")).toBeNull();
     await waitFor(() => expect(reads).toBeGreaterThan(beforeOwn));
-    save = () => json({ error: "This school's terms were changed while this was open. Look at them again, then save.", code: "CONFLICT" }, 409);
+    save = () => json({ error: CHANGED_OPEN, code: "CONFLICT" }, 409);
     await confirmOnce();
-    expect(await screen.findByText("This school's terms were changed while this was open. Look at them again, then save.")).toBeTruthy();
+    expect(await screen.findByText(CHANGED_OPEN)).toBeTruthy();
     expect(screen.queryByText(MAY)).toBeNull();
     expect(screen.queryByText(/The server met an error/)).toBeNull();
   });
 
-  it("the read of part 6, P1: on Android the question is not announced, TalkBack hearing the two live regions, which stay polite", async () => {
-    const SAID = "ZZ Northgate will get premium for teachers. 2 people at the school will be told.";
+  it("the read of part 6, P1, on who may enroll: on Android the question is not announced, TalkBack hearing the two live regions, which stay polite", async () => {
     const os = Platform.OS;
     Platform.OS = "android";
     const announce = jest.spyOn(AccessibilityInfo, "announceForAccessibility").mockImplementation(() => {});
     announce.mockClear();
     try {
-      await mount({
-        "PUT /api/v1/operator/schools/s1/terms": ({ init }) => {
-          const body = JSON.parse(String(init.body)) as { preview?: boolean };
-          return json({ preview: Boolean(body.preview), terms: { ...TERMS, premiumTeachers: true }, changed: true, told: 2, ...(body.preview ? { sentence: SAID } : {}) });
-        },
-      });
-      await fireEvent.press(await screen.findByRole("switch", { name: "Premium for teachers at ZZ Northgate" }));
-      expect((await screen.findByText("Switch premium on for teachers at ZZ Northgate?")).props.accessibilityLiveRegion).toBe("polite");
-      expect(screen.getByText(SAID).props.accessibilityLiveRegion).toBe("polite");
-      expect(announce.mock.calls.map((call) => String(call[0])).filter((said) => said.startsWith("Switch premium"))).toEqual([]);
+      await mount({ ...OPEN_READ, "PUT /api/v1/operator/schools/s1/plans-open": () => previewOpen(SAID_OPEN) });
+      await fireEvent.press(await screen.findByRole("switch", { name: "Students may enroll at ZZ Northgate" }));
+      expect((await screen.findByText("Let students enroll at ZZ Northgate?")).props.accessibilityLiveRegion).toBe("polite");
+      expect(screen.getByText(SAID_OPEN).props.accessibilityLiveRegion).toBe("polite");
+      expect(announce.mock.calls.map((call) => String(call[0])).filter((said) => said.startsWith("Let students"))).toEqual([]);
     } finally {
       Platform.OS = os;
       announce.mockRestore();
     }
   });
 
-  it("the review of bace327b, P2: an answer the phone cannot read after Confirm (a newer server's value, a 4xx page) says the switch may have been saved and the app may need an update, reads the terms again, and never shows an issue list or a page's text", async () => {
+  it("the review of bace327b, P2, on who may enroll: an answer the phone cannot read after Confirm (a newer server's value, a 4xx page) says the switch may have been saved and the app may need an update, reads the enrolment again, and never shows an issue list or a page's text", async () => {
     const UNREADABLE = "The server's answer could not be read, so the switch may have been saved, and the app may need an update. Check it before switching again.";
-    let save: () => Response = () => json({ preview: false, terms: { ...TERMS, premiumTeachers: true, state: "SOMETHING_NEW" }, changed: true, told: 2 });
+    let save: () => Response = () => json({ preview: false, changed: true, plansOpen: { ...STUDENTS_ON, students: "SOMETHING_NEW" }, sentence: null });
     let reads = 0;
     await mount({
-      "GET /api/v1/operator/schools/s1/terms": () => {
+      "GET /api/v1/operator/schools/s1/plans-open": () => {
         reads += 1;
-        return json(TERMS);
+        return json(PLANS_OPEN);
       },
-      "PUT /api/v1/operator/schools/s1/terms": ({ init }) => {
-        const body = JSON.parse(String(init.body)) as { preview?: boolean };
-        return body.preview ? json({ preview: true, terms: { ...TERMS, premiumTeachers: true }, changed: true, told: 2 }) : save();
-      },
+      "PUT /api/v1/operator/schools/s1/plans-open": ({ init }) => ((JSON.parse(String(init.body)) as { preview?: boolean }).preview ? previewOpen() : save()),
     });
     for (const next of [save, () => new Response("<html>404 Not Found</html>", { status: 404, statusText: "Not Found" })]) {
       save = next;
       const before = reads;
-      await fireEvent.press(await screen.findByRole("switch", { name: "Premium for teachers at ZZ Northgate" }));
+      await fireEvent.press(await screen.findByRole("switch", { name: "Students may enroll at ZZ Northgate" }));
       await fireEvent.press(await screen.findByRole("button", { name: "Confirm" }));
       expect(await screen.findByText(UNREADABLE)).toBeTruthy();
-      expect(screen.queryByText(/invalid_enum_value|<html>|"code"/)).toBeNull();
-      expect(screen.queryByText("Premium saved")).toBeNull();
+      expect(screen.queryByText(/invalid_type|invalid_enum_value|<html>|"code"/)).toBeNull();
+      expect(screen.queryByText("Who may enroll: saved")).toBeNull();
       await waitFor(() => expect(reads).toBeGreaterThan(before));
     }
   });
 
-  it("the review of bace327b, P3: two taps on Confirm inside one frame send one write", async () => {
+  it("the review of bace327b, P3, on who may enroll: two taps on Confirm inside one frame send one write", async () => {
     const saving = gated();
     const { calls } = await mount({
-      "PUT /api/v1/operator/schools/s1/terms": (req) => {
-        const body = JSON.parse(String(req.init.body)) as { preview?: boolean };
-        return body.preview ? json({ preview: true, terms: { ...TERMS, premiumTeachers: true }, changed: true, told: 2 }) : saving.answer(req);
-      },
+      ...OPEN_READ,
+      "PUT /api/v1/operator/schools/s1/plans-open": (req) => ((JSON.parse(String(req.init.body)) as { preview?: boolean }).preview ? previewOpen() : saving.answer(req)),
     });
-    await fireEvent.press(await screen.findByRole("switch", { name: "Premium for teachers at ZZ Northgate" }));
+    await fireEvent.press(await screen.findByRole("switch", { name: "Students may enroll at ZZ Northgate" }));
     const confirm = await screen.findByRole("button", { name: "Confirm" });
     await act(async () => {
       fireEvent.press(confirm);
       fireEvent.press(confirm);
     });
-    saving.open(() => json({ preview: false, terms: { ...TERMS, premiumTeachers: true }, changed: true, told: 2 }));
-    expect(await screen.findByText("Premium saved")).toBeTruthy();
-    expect(calls().filter((c) => c.line === "PUT /api/v1/operator/schools/s1/terms" && !(c.body as { preview?: boolean }).preview)).toHaveLength(1);
+    saving.open(() => json({ preview: false, changed: true, plansOpen: STUDENTS_ON, sentence: null }));
+    expect(await screen.findByText("Who may enroll: saved")).toBeTruthy();
+    expect(sentOpen(calls).filter((body) => !(body as { preview?: boolean }).preview)).toHaveLength(1);
   });
 
-  it("the review of bace327b, P5, and of 06ce1ebf, E5: the question and the server's sentence are said once as the question opens (an announcement off Android, the live regions for TalkBack), and the question stands under the switches, above C2's lines", async () => {
-    const SAID = "ZZ Northgate will get premium for teachers. 2 people at the school will be told.";
-    const PLANS = "The Student plan is not asked for, so premium for students makes no difference yet: its features are open to every student wherever they are switched on.";
+  it("the review of bace327b, P5, and of 06ce1ebf, E5, on who may enroll: the question and the server's sentence are said once as the question opens (an announcement off Android, the live regions for TalkBack), and the question stands under the switches, above the web's line", async () => {
     const announce = jest.spyOn(AccessibilityInfo, "announceForAccessibility").mockImplementation(() => {});
     // The preset's mock keeps the earlier cases' calls (toasts, questions): only this case's are read.
     announce.mockClear();
     try {
-      await mount({
-        "GET /api/v1/operator/schools/s1/terms": () => json({ ...TERMS, lines: [PLANS] }),
-        "PUT /api/v1/operator/schools/s1/terms": ({ init }) => {
-          const body = JSON.parse(String(init.body)) as { preview?: boolean };
-          return json({ preview: Boolean(body.preview), terms: { ...TERMS, premiumTeachers: true }, changed: true, told: 2, ...(body.preview ? { sentence: SAID } : {}) });
-        },
-      });
-      await fireEvent.press(await screen.findByRole("switch", { name: "Premium for teachers at ZZ Northgate" }));
-      expect((await screen.findByText("Switch premium on for teachers at ZZ Northgate?")).props.accessibilityLiveRegion).toBe("polite");
-      expect(screen.getByText(SAID).props.accessibilityLiveRegion).toBe("polite");
-      expect(announce.mock.calls.map((call) => call[0]).filter((said) => String(said).startsWith("Switch premium"))).toEqual([`Switch premium on for teachers at ZZ Northgate? ${SAID}`]);
-      // Under the switch that was pressed, above C2's lines: the texts and labels in the order they are drawn.
+      await mount({ ...OPEN_READ, "PUT /api/v1/operator/schools/s1/plans-open": () => previewOpen(SAID_OPEN) });
+      await fireEvent.press(await screen.findByRole("switch", { name: "Students may enroll at ZZ Northgate" }));
+      expect((await screen.findByText("Let students enroll at ZZ Northgate?")).props.accessibilityLiveRegion).toBe("polite");
+      expect(screen.getByText(SAID_OPEN).props.accessibilityLiveRegion).toBe("polite");
+      expect(announce.mock.calls.map((call) => call[0]).filter((said) => String(said).startsWith("Let students"))).toEqual([`Let students enroll at ZZ Northgate? ${SAID_OPEN}`]);
+      // Under the switches, above the web's line: the texts and labels in the order they are drawn.
       const order: string[] = [];
       const walk = (node: unknown): void => {
         if (typeof node === "string") order.push(node);
@@ -935,27 +845,28 @@ describe("help for the office, the plan and the usage (2026-10-01)", () => {
       };
       walk(screen.toJSON());
       const at = (text: string) => order.findIndex((said) => said.includes(text));
-      expect(at("Premium for teachers at ZZ Northgate")).toBeGreaterThanOrEqual(0);
-      expect(at("Premium for teachers at ZZ Northgate")).toBeLessThan(at("Switch premium on for teachers at ZZ Northgate?"));
-      expect(at("Switch premium on for teachers at ZZ Northgate?")).toBeLessThan(at(PLANS));
+      expect(at("Students may enroll at ZZ Northgate")).toBeGreaterThanOrEqual(0);
+      expect(at("Teachers may enroll at ZZ Northgate")).toBeLessThan(at("Let students enroll at ZZ Northgate?"));
+      expect(at("Let students enroll at ZZ Northgate?")).toBeLessThan(at("Prices, Record payment and changes for many schools are on the web."));
     } finally {
       announce.mockRestore();
     }
   });
 
-  it("C7 point 7g: a question whose preview got no answer says only that the server could not be reached, and opens nothing", async () => {
+  it("C7 point 7g, on who may enroll: a question whose preview got no answer says only that the server could not be reached, and opens nothing", async () => {
     await mount({
-      "PUT /api/v1/operator/schools/s1/terms": () => {
+      ...OPEN_READ,
+      "PUT /api/v1/operator/schools/s1/plans-open": () => {
         throw new TypeError("Network request failed");
       },
     });
-    await fireEvent.press(await screen.findByRole("switch", { name: "Premium for teachers at ZZ Northgate" }));
+    await fireEvent.press(await screen.findByRole("switch", { name: "Students may enroll at ZZ Northgate" }));
     expect(await screen.findByText("The server could not be reached.")).toBeTruthy();
-    expect(screen.queryByText("Switch premium on for teachers at ZZ Northgate?")).toBeNull();
+    expect(screen.queryByText("Let students enroll at ZZ Northgate?")).toBeNull();
     expect(screen.queryByText(/may have been saved/)).toBeNull();
   });
 
-  it("who may enroll (decision 0012, decision 6): beside premium's switches, each asks first with the server's sentence and sends the enrolment door's body against the enrolment as read; Keep writes nothing, Confirm writes it with what its preview showed a person pays there, and the phone sets no price", async () => {
+  it("who may enroll (decision 0012, decision 6): each asks first with the server's sentence and sends the enrolment door's body against the enrolment as read; Keep writes nothing, Confirm writes it with what its preview showed a person pays there, and the phone sets no price", async () => {
     const SAID = "At ZZ Northgate, students and teachers may then enroll. The Student plan there costs ₹50 a month or ₹500 a year, before GST. The Teacher plan there costs ₹99 a month or ₹999 a year, before GST. Nobody is told.";
     // What the preview showed a person pays there: the door's stand-in answers the enrolment's own figures.
     const SHOWN = { student: { monthPaise: 5000, yearPaise: 50000 }, teacher: { monthPaise: 9900, yearPaise: 99900 } };
@@ -972,7 +883,6 @@ describe("help for the office, the plan and the usage (2026-10-01)", () => {
     const students = await screen.findByRole("switch", { name: "Students may enroll at ZZ Northgate" });
     expect(students.props.accessibilityState.checked).toBe(false);
     expect(screen.getByRole("switch", { name: "Teachers may enroll at ZZ Northgate" }).props.accessibilityState.checked).toBe(true);
-    expect(screen.getByRole("switch", { name: "Premium for students at ZZ Northgate" }).props.accessibilityState.checked).toBe(true);
     const sent = () => calls().filter((c) => c.line === "PUT /api/v1/operator/schools/s1/plans-open").map((c) => c.body);
     const asRead = { students: false, teachers: true, studentPrice: { discountBps: 5000, monthPaise: null, yearPaise: null }, teacherPrice: OURS };
 
@@ -980,9 +890,8 @@ describe("help for the office, the plan and the usage (2026-10-01)", () => {
     expect(await screen.findByText("Let students enroll at ZZ Northgate?")).toBeTruthy();
     expect(screen.getByText(SAID)).toBeTruthy();
     expect(sent()).toEqual([{ students: true, expect: asRead, preview: true }]);
-    // While the question is open every switch waits, premium's too.
+    // While the question is open every switch waits.
     expect(screen.getByRole("switch", { name: "Teachers may enroll at ZZ Northgate" }).props.accessibilityState.disabled).toBe(true);
-    expect(screen.getByRole("switch", { name: "Premium for teachers at ZZ Northgate" }).props.accessibilityState.disabled).toBe(true);
     await fireEvent.press(screen.getByRole("button", { name: "Keep" }));
     expect(screen.queryByText("Let students enroll at ZZ Northgate?")).toBeNull();
     expect(sent()).toHaveLength(1);
@@ -1001,7 +910,7 @@ describe("help for the office, the plan and the usage (2026-10-01)", () => {
     expect(await screen.findByText("Who may enroll: saved")).toBeTruthy();
     await waitFor(() => expect(screen.getByRole("switch", { name: "Students may enroll at ZZ Northgate" }).props.accessibilityState.checked).toBe(true));
     await waitFor(() => expect(calls().filter((c) => c.line === "GET /api/v1/operator/schools/s1/plans-open").length).toBe(2));
-    // Premium's door was never asked, and no body carried a price setting.
+    // The terms door was never asked, and no body carried a price setting.
     expect(calls().filter((c) => c.line === "PUT /api/v1/operator/schools/s1/terms")).toHaveLength(0);
     expect(sent().filter((b) => Object.keys(b as object).some((key) => key.endsWith("Price")))).toEqual([]);
   });
@@ -1010,7 +919,7 @@ describe("help for the office, the plan and the usage (2026-10-01)", () => {
     const SAID = "At ZZ Northgate, students may then enroll. The Student plan there costs ₹50 a month or ₹500 a year, before GST. Nobody is told.";
     const college = { ...PLANS_OPEN, college: true, teachers: false, teacherPrice: null };
     const { calls } = await mount({
-      "GET /api/v1/operator/schools/s1/terms": () => json({ ...TERMS, kind: "COLLEGE", premiumStudents: false }),
+      "GET /api/v1/operator/schools/s1/terms": () => json({ ...TERMS, kind: "COLLEGE" }),
       "GET /api/v1/operator/schools/s1/plans-open": () => json(college),
       "PUT /api/v1/operator/schools/s1/plans-open": () => json({ preview: true, changed: true, plansOpen: { ...college, students: true }, sentence: SAID }),
     });
@@ -1025,7 +934,7 @@ describe("help for the office, the plan and the usage (2026-10-01)", () => {
 
   it("who may enroll: a server without the enrolment door (404) draws no such switch and says nothing of it", async () => {
     await mount();
-    await screen.findByRole("switch", { name: "Premium for students at ZZ Northgate" });
+    await screen.findByText(/^Shalaghar subscription:/);
     expect(screen.queryByRole("switch", { name: /may enroll/ })).toBeNull();
     expect(screen.queryByText("Not found")).toBeNull();
   });
@@ -1071,69 +980,67 @@ describe("help for the office, the plan and the usage (2026-10-01)", () => {
     await waitFor(() => expect(reads()).toBe(3));
   });
 
-  it("the subscription and premium card announces each failure off Android when it is set, the same sentence again too: a preview that got no answer, twice, then a Confirm refused and one that got no answer", async () => {
+  it("the card announces each failure off Android when it is set, the same sentence again too: a preview that got no answer, twice, then a Confirm refused and one that got no answer", async () => {
     const NOT_REACHED = "The server could not be reached.";
-    const CHANGED = "This school's terms were changed while this was open. Look at them again, then save.";
-    const MAY = "The server could not be reached or did not answer, so the switch may have been saved. Check it before switching again.";
     const announce = jest.spyOn(AccessibilityInfo, "announceForAccessibility").mockImplementation(() => {});
     // The preset's mock keeps the earlier cases' calls: only this case's are read.
     announce.mockClear();
     let preview: () => Response = () => {
       throw new TypeError("Network request failed");
     };
-    let save: () => Response = () => json({ error: CHANGED, code: "CONFLICT" }, 409);
+    let save: () => Response = () => json({ error: CHANGED_OPEN, code: "CONFLICT" }, 409);
     let reads = 0;
     try {
       await mount({
-        "GET /api/v1/operator/schools/s1/terms": () => {
+        "GET /api/v1/operator/schools/s1/plans-open": () => {
           reads += 1;
-          return json(TERMS);
+          return json(PLANS_OPEN);
         },
-        "PUT /api/v1/operator/schools/s1/terms": ({ init }) => ((JSON.parse(String(init.body)) as { preview?: boolean }).preview ? preview() : save()),
+        "PUT /api/v1/operator/schools/s1/plans-open": ({ init }) => ((JSON.parse(String(init.body)) as { preview?: boolean }).preview ? preview() : save()),
       });
-      const teachers = () => screen.findByRole("switch", { name: "Premium for teachers at ZZ Northgate" });
-      await teachers();
+      const students = () => screen.findByRole("switch", { name: "Students may enroll at ZZ Northgate" });
+      await students();
       // A question whose preview got no answer, twice: the same sentence, said each time.
       const first = reads;
-      await fireEvent.press(await teachers());
+      await fireEvent.press(await students());
       expect(await screen.findByText(NOT_REACHED)).toBeTruthy();
       await waitFor(() => expect(reads).toBeGreaterThan(first));
       const second = reads;
-      await fireEvent.press(await teachers());
+      await fireEvent.press(await students());
       await waitFor(() => expect(reads).toBeGreaterThan(second));
       // A Confirm the server refuses, then a Confirm that got no answer.
-      preview = () => json({ preview: true, terms: { ...TERMS, premiumTeachers: true }, changed: true, told: 2 });
-      await fireEvent.press(await teachers());
+      preview = () => previewOpen();
+      await fireEvent.press(await students());
       await fireEvent.press(await screen.findByRole("button", { name: "Confirm" }));
-      expect(await screen.findByText(CHANGED)).toBeTruthy();
+      expect(await screen.findByText(CHANGED_OPEN)).toBeTruthy();
       save = () => {
         throw new TypeError("Network request failed");
       };
-      await fireEvent.press(await teachers());
+      await fireEvent.press(await students());
       await fireEvent.press(await screen.findByRole("button", { name: "Confirm" }));
       expect(await screen.findByText(MAY)).toBeTruthy();
-      const said = announce.mock.calls.map((call) => String(call[0])).filter((text) => [NOT_REACHED, CHANGED, MAY].includes(text));
+      const said = announce.mock.calls.map((call) => String(call[0])).filter((text) => [NOT_REACHED, CHANGED_OPEN, MAY].includes(text));
       expect(said.length).toBe(4);
-      expect(said).toEqual([NOT_REACHED, NOT_REACHED, CHANGED, MAY]);
+      expect(said).toEqual([NOT_REACHED, NOT_REACHED, CHANGED_OPEN, MAY]);
     } finally {
       announce.mockRestore();
     }
   });
 
-  it("on Android the phone makes no announcement of its own for a failure on the subscription and premium card: its line, an alert, carries an assertive live region", async () => {
-    const MAY = "The server could not be reached or did not answer, so the switch may have been saved. Check it before switching again.";
+  it("on Android the phone makes no announcement of its own for a failure on the card: its line, an alert, carries an assertive live region", async () => {
     const os = Platform.OS;
     Platform.OS = "android";
     const announce = jest.spyOn(AccessibilityInfo, "announceForAccessibility").mockImplementation(() => {});
     announce.mockClear();
     try {
       await mount({
-        "PUT /api/v1/operator/schools/s1/terms": ({ init }) => {
-          if ((JSON.parse(String(init.body)) as { preview?: boolean }).preview) return json({ preview: true, terms: { ...TERMS, premiumTeachers: true }, changed: true, told: 2 });
+        ...OPEN_READ,
+        "PUT /api/v1/operator/schools/s1/plans-open": ({ init }) => {
+          if ((JSON.parse(String(init.body)) as { preview?: boolean }).preview) return previewOpen();
           throw new TypeError("Network request failed");
         },
       });
-      await fireEvent.press(await screen.findByRole("switch", { name: "Premium for teachers at ZZ Northgate" }));
+      await fireEvent.press(await screen.findByRole("switch", { name: "Students may enroll at ZZ Northgate" }));
       await fireEvent.press(await screen.findByRole("button", { name: "Confirm" }));
       const line = await screen.findByText(MAY);
       expect(line.props.accessibilityLiveRegion).toBe("assertive");
@@ -1145,7 +1052,7 @@ describe("help for the office, the plan and the usage (2026-10-01)", () => {
     }
   });
 
-  it("who may enroll: a Confirm the server refuses is announced off Android in the server's words, as a failure of premium's switches is", async () => {
+  it("who may enroll: a Confirm the server refuses is announced off Android in the server's words, as any failure on the card is", async () => {
     const CHANGED = "Who may enroll at this school, or its plan prices, were changed while this was open. Look at them again, then save.";
     const announce = jest.spyOn(AccessibilityInfo, "announceForAccessibility").mockImplementation(() => {});
     announce.mockClear();

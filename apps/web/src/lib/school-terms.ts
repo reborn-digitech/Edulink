@@ -47,19 +47,21 @@ import type { ActiveContext } from "./session";
 
 /**
  * THE SCHOOL'S TERMS (decision 0010 parts 1 to 3; the brief of 21 November 2026, version 3). The one writer of our offer
- * (SchoolOffer), each school's premium switches, its own terms for the two parts, its note and `termsSetAt`. Two
- * separately priced things, as the owner said: the school's Shalaghar subscription and the premium add-on, each a price
- * a student a year, our figure for all schools or the school's own discount or own price. What a school pays, its
- * bill and its state are worked out on read (packages/contracts v1/school-offer.ts); nothing derived is stored.
+ * (SchoolOffer) and of who may enroll at a school and at what price (decision 0012), and the writer of each school's own
+ * terms, its note and `termsSetAt` once the school is made (onboarding sets the first terms: onboardSchool,
+ * src/lib/subscriptions.ts). The subscription is a price a student a year, our figure for all schools or the school's own
+ * discount or own price. What a school pays, its bill and its state are worked out on read (packages/contracts
+ * v1/school-offer.ts); nothing derived is stored. A school's premium switches and prices are no longer written (decision
+ * 0012, decision 1); their old audit rows stay readable (lastTermsChange).
  *
  * The operator alone writes here (assertSuperuser). Each write is one transaction, compared and set against what the
  * form read, with its audit rows inside it: the operator's log (no school) and, for a school's terms, the school's own
  * log, which its safety centre shows. Onboarding's two enrolment switches (writePlansOpenAtOnboarding) are not compared:
  * they go into a row onboarding's own transaction has just made, so that nothing stands to compare, and onboarding's own
- * row audits them. The office and the head are told, best-effort, after the write: when premium goes
- * on or off or the terms are set or moved; never about a note, and never a school whose terms are not set about a
- * price. RECORDED, never collected (decision 0003). Nothing here opens or closes a door: no school's premium covers
- * anyone (decision 0012, decision 1), and the read-only pause comes with the lock (phase 12).
+ * row audits them. The office and the head are told, best-effort, after the write: when the terms are set or moved;
+ * never about a note, and never a school whose terms are not set about a price. RECORDED, never collected (decision
+ * 0003). Nothing here opens or closes a door: no school's premium covers anyone (decision 0012, decision 1), and the
+ * read-only pause comes with the lock (phase 12).
  */
 
 export type Refusal = { ok: false; errorKey: TranslationKey };
@@ -110,10 +112,6 @@ const TERMS_SELECT = {
   subscriptionPaidAt: true,
   subscriptionPricePaise: true,
   subscriptionDiscountBps: true,
-  premiumStudents: true,
-  premiumTeachers: true,
-  premiumPricePaise: true,
-  premiumDiscountBps: true,
   termsNote: true,
   termsSetAt: true,
   recordingClosedAt: true,
@@ -190,9 +188,6 @@ function viewOf(row: TermsRow, offer: Offer, pupils: number | null, now: Date): 
     termsSetAt: row.termsSetAt?.toISOString() ?? null,
     subscription: chipOf(row.subscriptionPricePaise, row.subscriptionDiscountBps),
     subscriptionFigure: subscription,
-    premiumStudents: row.premiumStudents,
-    premiumTeachers: row.premiumTeachers,
-    premium: chipOf(row.premiumPricePaise, row.premiumDiscountBps),
     note: row.termsNote ?? null,
     status,
     startsOn: dayOf(row.subscriptionStartsAt),
@@ -272,9 +267,9 @@ export async function officeCount(session: ActiveContext, schoolIds: string[]): 
 }
 
 /**
- * Change a school's terms: either part's own terms (any save of a part's terms sets the school's terms, even one that
- * keeps the chip it had), premium's switches, the note. Compared and set against the terms as read. A college has no
- * own subscription price and no teachers' premium (college teachers hold no plan). A preview writes nothing.
+ * Change a school's terms: its subscription's own terms (any save of them sets the school's terms, even one that keeps the
+ * chip it had) and the note. Compared and set against the terms as read. A college has no own subscription price. A
+ * preview writes nothing.
  */
 export async function setSchoolTerms(session: ActiveContext, schoolId: string, body: TermsBody, now: Date = new Date()): Promise<TermsChange | Refusal> {
   assertSuperuser(session);
@@ -283,37 +278,24 @@ export async function setSchoolTerms(session: ActiveContext, schoolId: string, b
   if (row.removedAt) return refusal("root.schoolWasRemoved");
   const asRead = {
     termsSetAt: row.termsSetAt?.toISOString() ?? null,
-    premiumStudents: row.premiumStudents,
-    premiumTeachers: row.premiumTeachers,
     subscription: chipOf(row.subscriptionPricePaise, row.subscriptionDiscountBps),
-    premium: chipOf(row.premiumPricePaise, row.premiumDiscountBps),
   };
   const expect = body.expect;
-  if (expect.termsSetAt !== asRead.termsSetAt || expect.premiumStudents !== asRead.premiumStudents || expect.premiumTeachers !== asRead.premiumTeachers || !sameChip(expect.subscription, asRead.subscription) || !sameChip(expect.premium, asRead.premium) || expect.note !== (row.termsNote ?? null)) {
+  if (expect.termsSetAt !== asRead.termsSetAt || !sameChip(expect.subscription, asRead.subscription) || expect.note !== (row.termsNote ?? null)) {
     return refusal("root.termsChangedMeanwhile");
   }
   const college = isCollegeKind(row.kind);
   if (college && body.subscription?.mode === "OWN_PRICE") return refusal("root.termsOwnPriceAtCollege");
-  if (college && body.premium?.teachers === true) return refusal("root.termsTeachersAtCollege");
 
   const data: Prisma.SchoolUncheckedUpdateManyInput = {};
   const changes: Record<string, unknown> = {};
-  const termsSaved = body.subscription !== undefined || body.premium?.terms !== undefined;
+  const termsSaved = body.subscription !== undefined;
   if (body.subscription) {
     const c = columnsOf(body.subscription);
     if (!sameChip(body.subscription, asRead.subscription)) changes.subscription = { before: asRead.subscription, after: body.subscription };
     data.subscriptionPricePaise = c.price;
     data.subscriptionDiscountBps = c.discount;
   }
-  if (body.premium?.terms) {
-    const c = columnsOf(body.premium.terms);
-    if (!sameChip(body.premium.terms, asRead.premium)) changes.premium = { before: asRead.premium, after: body.premium.terms };
-    data.premiumPricePaise = c.price;
-    data.premiumDiscountBps = c.discount;
-  }
-  const switched: Record<string, boolean> = {};
-  if (body.premium?.students !== undefined && body.premium.students !== row.premiumStudents) switched.premiumStudents = data.premiumStudents = body.premium.students;
-  if (body.premium?.teachers !== undefined && body.premium.teachers !== row.premiumTeachers) switched.premiumTeachers = data.premiumTeachers = body.premium.teachers;
   const note = body.note === undefined ? undefined : body.note?.trim() || null;
   const noteChanged = note !== undefined && note !== (row.termsNote ?? null);
   if (noteChanged) data.termsNote = note;
@@ -326,8 +308,8 @@ export async function setSchoolTerms(session: ActiveContext, schoolId: string, b
 
   const after: TermsRow = { ...row, ...(data as Partial<TermsRow>) };
   const [offer, pupils] = await Promise.all([readOffer(), newestPupils([schoolId])]);
-  const changed = schoolSees || Object.keys(switched).length > 0 || noteChanged;
-  const tells = schoolSees || Object.keys(switched).length > 0;
+  const changed = schoolSees || noteChanged;
+  const tells = schoolSees;
   if (!changed) return { preview: Boolean(body.preview), terms: viewOf(row, offer, pupils.get(schoolId) ?? null, now), changed: false, told: 0 };
   if (body.preview) return { preview: true, terms: viewOf(after, offer, pupils.get(schoolId) ?? null, now), changed: true, told: tells ? await officeCount(session, [schoolId]) : 0 };
 
@@ -339,12 +321,8 @@ export async function setSchoolTerms(session: ActiveContext, schoolId: string, b
           id: schoolId,
           removedAt: null,
           termsSetAt: row.termsSetAt,
-          premiumStudents: row.premiumStudents,
-          premiumTeachers: row.premiumTeachers,
           subscriptionPricePaise: row.subscriptionPricePaise,
           subscriptionDiscountBps: row.subscriptionDiscountBps,
-          premiumPricePaise: row.premiumPricePaise,
-          premiumDiscountBps: row.premiumDiscountBps,
           // The note too (the review's B-3): its text is in no log, so a stale form must not write over a newer one.
           termsNote: row.termsNote,
         },
@@ -358,10 +336,6 @@ export async function setSchoolTerms(session: ActiveContext, schoolId: string, b
       if (schoolSees || noteChanged) {
         await audit({ schoolId: null, actorUserId: session.user.id, action: "superuser.school.terms", targetType: "School", targetId: schoolId, meta: { schoolId, name: row.name, ...changes, termsSet: firstSet, noteChanged, reason } }, tx as AuditTx);
         if (schoolSees) await audit({ schoolId, actorUserId: session.user.id, action: "superuser.school.terms", targetType: "School", targetId: schoolId, meta: { ...changes, ...(firstSet ? { termsSet: true } : {}), ...forSchool } }, tx as AuditTx);
-      }
-      if (Object.keys(switched).length > 0) {
-        await audit({ schoolId: null, actorUserId: session.user.id, action: "superuser.school.premium", targetType: "School", targetId: schoolId, meta: { schoolId, name: row.name, ...switched, reason } }, tx as AuditTx);
-        await audit({ schoolId, actorUserId: session.user.id, action: "superuser.school.premium", targetType: "School", targetId: schoolId, meta: { ...switched, ...forSchool } }, tx as AuditTx);
       }
     });
   } catch (error) {
@@ -819,10 +793,9 @@ export async function readOfferAnswer(session: ActiveContext, now: Date = new Da
  * How the live schools stand against our offer. Every count of schools counts the rows the Schools tab shows, test schools
  * included; only money leaves them out (C5 point 5). Exported for its suite.
  */
-export function groupsOf(views: Pick<SchoolTerms, "premiumStudents" | "premiumTeachers" | "termsSet" | "kind" | "subscription">[]): SchoolOfferAnswer["groups"] {
-  const groups = { follow: 0, ownDiscount: 0, ownPrice: 0, colleges: 0, notSet: 0, premiumOn: 0 };
+export function groupsOf(views: Pick<SchoolTerms, "termsSet" | "kind" | "subscription">[]): SchoolOfferAnswer["groups"] {
+  const groups = { follow: 0, ownDiscount: 0, ownPrice: 0, colleges: 0, notSet: 0 };
   for (const view of views) {
-    if (view.premiumStudents || view.premiumTeachers) groups.premiumOn += 1;
     if (!view.termsSet) groups.notSet += 1;
     else if (isCollegeKind(view.kind)) groups.colleges += 1;
     else if (view.subscription.mode === "OWN_PRICE") groups.ownPrice += 1;
@@ -860,12 +833,8 @@ export async function listSubscriptions(session: ActiveContext, query: Subscript
   const all = schools.map((s) => ({ view: viewOf(s, offer, pupils.get(s.id) ?? null, now), fixture: s.isTestFixture, closed: s.recordingClosedAt !== null, zone: safeTimeZone(s.timezone) }));
   const keep = all.filter(({ view, closed, zone }) => {
     if (q && !view.name.toLowerCase().includes(q)) return false;
-    const premiumOn = view.premiumStudents || view.premiumTeachers;
-    if (query.premium === "on" && !premiumOn) return false;
-    if (query.premium === "off" && premiumOn) return false;
     if (query.terms === "notset" && view.termsSet) return false;
-    // Ours: the subscription at our price; own: on its own terms, as the Prices tab lists them (the review of phase 5, B6). A
-    // school's premium terms put nothing on its bill (decision 0012, point 27), so they make no school's terms its own.
+    // Ours: the subscription at our price; own: on its own terms, as the Prices tab lists them (the review of phase 5, B6).
     const own = view.subscription.mode !== "OURS";
     if (query.terms === "ours" && (!view.termsSet || own)) return false;
     if (query.terms === "own" && (!view.termsSet || !own)) return false;
@@ -888,10 +857,9 @@ export async function listSubscriptions(session: ActiveContext, query: Subscript
 }
 
 /**
- * One change over many schools (1 to 100): a premium switch on or off, or our prices for both parts ("Put on our
- * prices", which sets each school's terms). Never a pause. A school already so is left as it is and counted; a
- * college's teachers' premium does not apply and is left. Every school must exist and not be removed, or nothing is
- * done. One transaction, an audit pair a school changed; the changed schools' offices are told.
+ * One change over many schools (1 to 100): our price for the subscription ("Put on our prices", which sets each school's
+ * terms). Never a pause. A school already so is left as it is and counted. Every school must exist and not be removed, or
+ * nothing is done. One transaction, an audit pair a school changed; the changed schools' offices are told.
  */
 export async function bulkTerms(session: ActiveContext, body: BulkBody, now: Date = new Date()): Promise<BulkAnswer | Refusal> {
   assertSuperuser(session);
@@ -900,41 +868,22 @@ export async function bulkTerms(session: ActiveContext, body: BulkBody, now: Dat
   if (schools.length !== ids.length || schools.some((s) => s.removedAt)) return refusal("root.bulkSchoolMissing");
   // `meta` is what the school's own log reads, as setSchoolTerms writes it there (decision 17; the review's B-2): the parts
   // that moved and, only the first time, that its terms were set; `operator` adds what the platform's log reads besides.
-  const plans: { school: TermsRow; data: Prisma.SchoolUncheckedUpdateManyInput; action: "superuser.school.premium" | "superuser.school.terms"; meta: Record<string, unknown>; operator?: Record<string, unknown> }[] = [];
+  const plans: { school: TermsRow; data: Prisma.SchoolUncheckedUpdateManyInput; action: "superuser.school.terms"; meta: Record<string, unknown>; operator?: Record<string, unknown> }[] = [];
   for (const school of schools) {
-    const college = isCollegeKind(school.kind);
-    switch (body.action) {
-      case "STUDENTS_ON":
-      case "STUDENTS_OFF": {
-        const on = body.action === "STUDENTS_ON";
-        if (school.premiumStudents !== on) plans.push({ school, data: { premiumStudents: on }, action: "superuser.school.premium", meta: { premiumStudents: on } });
-        break;
-      }
-      case "TEACHERS_ON":
-      case "TEACHERS_OFF": {
-        const on = body.action === "TEACHERS_ON";
-        if (!(college && on) && school.premiumTeachers !== on) plans.push({ school, data: { premiumTeachers: on }, action: "superuser.school.premium", meta: { premiumTeachers: on } });
-        break;
-      }
-      case "OUR_PRICES": {
-        const moved: Record<string, unknown> = {};
-        const subscription = chipOf(school.subscriptionPricePaise, school.subscriptionDiscountBps);
-        const premium = chipOf(school.premiumPricePaise, school.premiumDiscountBps);
-        if (subscription.mode !== "OURS") moved.subscription = { before: subscription, after: { mode: "OURS" } };
-        if (premium.mode !== "OURS") moved.premium = { before: premium, after: { mode: "OURS" } };
-        const firstSet = school.termsSetAt === null;
-        // A school already on our prices with its terms set is left as it is and counted.
-        if (firstSet || Object.keys(moved).length > 0) {
-          plans.push({
-            school,
-            data: { subscriptionPricePaise: null, subscriptionDiscountBps: null, premiumPricePaise: null, premiumDiscountBps: null, termsSetAt: now },
-            action: "superuser.school.terms",
-            meta: { ...moved, ...(firstSet ? { termsSet: true } : {}) },
-            operator: { termsSet: firstSet },
-          });
-        }
-        break;
-      }
+    // "OUR_PRICES", the one bulk action: our price for the subscription.
+    const moved: Record<string, unknown> = {};
+    const subscription = chipOf(school.subscriptionPricePaise, school.subscriptionDiscountBps);
+    if (subscription.mode !== "OURS") moved.subscription = { before: subscription, after: { mode: "OURS" } };
+    const firstSet = school.termsSetAt === null;
+    // A school already on our price with its terms set is left as it is and counted.
+    if (firstSet || Object.keys(moved).length > 0) {
+      plans.push({
+        school,
+        data: { subscriptionPricePaise: null, subscriptionDiscountBps: null, termsSetAt: now },
+        action: "superuser.school.terms",
+        meta: { ...moved, ...(firstSet ? { termsSet: true } : {}) },
+        operator: { termsSet: firstSet },
+      });
     }
   }
   const changed = plans.map((p) => ({ schoolId: p.school.id, name: p.school.name }));
@@ -950,12 +899,8 @@ export async function bulkTerms(session: ActiveContext, body: BulkBody, now: Dat
             id: school.id,
             removedAt: null,
             termsSetAt: school.termsSetAt,
-            premiumStudents: school.premiumStudents,
-            premiumTeachers: school.premiumTeachers,
             subscriptionPricePaise: school.subscriptionPricePaise,
             subscriptionDiscountBps: school.subscriptionDiscountBps,
-            premiumPricePaise: school.premiumPricePaise,
-            premiumDiscountBps: school.premiumDiscountBps,
           },
           data,
         });

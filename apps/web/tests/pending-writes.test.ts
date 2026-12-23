@@ -10,7 +10,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { barWaits, createPendingWrites, drawnOn, sendToDoor, whenAnswered, type DoorAnswer, type DoorWrite } from "@/app/root/subscriptions/pending-writes";
 
-const door: DoorWrite = { url: "/api/v1/operator/schools/s1/terms", method: "PUT", body: { premium: { teachers: true }, expect: { note: null } } };
+const door: DoorWrite = { url: "/api/v1/operator/schools/s1/plans-open", method: "PUT", body: { teachers: true, expect: { students: false, teachers: false } } };
 const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
 
 describe("held writes", () => {

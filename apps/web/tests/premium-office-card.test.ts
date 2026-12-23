@@ -147,7 +147,8 @@ describe("where the card stands, and the notice that leads to it (C4a point 1, C
     const ctx = (await getSession()) as ActiveContext;
     const before = await readSchoolTerms(ctx, school.Off!);
     if ("ok" in before) throw new Error(before.errorKey);
-    const saved = await setSchoolTerms(ctx, school.Off!, { premium: { students: true }, expect: { termsSetAt: before.termsSetAt, premiumStudents: before.premiumStudents, premiumTeachers: before.premiumTeachers, subscription: before.subscription, premium: before.premium, note: before.note } });
+    // A move of its terms tells its office and head: an own 10 % off ours, put back after.
+    const saved = await setSchoolTerms(ctx, school.Off!, { subscription: { mode: "OWN_DISCOUNT", discountBps: 1_000 }, expect: { termsSetAt: before.termsSetAt, subscription: before.subscription, note: before.note } });
     expect(saved).toMatchObject({ changed: true, told: 2 });
     const url = async (userId: string) => (await db.notification.findFirstOrThrow({ where: { userId, titleKey: "notifTitle.schoolTermsChanged" }, select: { url: true } })).url;
     expect(await url(office.Off!.admin)).toBe("/admin/settings#subscription");
@@ -155,6 +156,9 @@ describe("where the card stands, and the notice that leads to it (C4a point 1, C
     for (const [dict, word] of [[en, /settings/i], [hi, /सेटिंग/], [mr, /सेटिंग/]] as const) {
       expect(dict.notifBody.schoolTermsChanged).not.toMatch(word);
     }
+    const now = await readSchoolTerms(ctx, school.Off!);
+    if ("ok" in now) throw new Error(now.errorKey);
+    expect(await setSchoolTerms(ctx, school.Off!, { subscription: before.subscription, expect: { termsSetAt: now.termsSetAt, subscription: now.subscription, note: now.note } })).toMatchObject({ changed: true });
   });
 });
 

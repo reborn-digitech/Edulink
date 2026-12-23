@@ -7,13 +7,12 @@ import { subscriptionStatusSchema, type SubscriptionStatus } from "./operator-da
 import { PLAN_PRICE_MAX_PAISE } from "./person-plans";
 
 /**
- * school-offer: the school's Shalaghar subscription and the premium add-on (decision 0010 parts 1 to 3; the brief of 21
- * November 2026, version 3). Two separately priced things, as the owner said that day: "There are two aspects to it:
- * 1. School subscription: Schools operational features are enabled. 2. Add on premium subscription for teachers/students.
- * Both are different". Each is a price A STUDENT A YEAR, in whole rupees, before GST, with one figure for all schools (our
- * offer) and, per school, its own discount on ours or its own price, never both. A college's subscription is its tier
- * (operator-college.ts), with our discount or its own; premium is priced alike at every kind. One price whatever optional
- * parts a school uses (the owner, 21 November 2026, "One price for everything"): no module enters either sum.
+ * school-offer: the school's Shalaghar subscription (decision 0010 parts 1 to 3; the brief of 21 November 2026, version 3),
+ * a price A STUDENT A YEAR, in whole rupees, before GST, with one figure for all schools (our offer) and, per school, its
+ * own discount on ours or its own price, never both. A college's subscription is its tier (operator-college.ts), with our
+ * discount or its own. One price whatever optional parts a school uses (the owner, 21 November 2026, "One price for
+ * everything"): no module enters the sum. The premium add-on that stood beside it is gone (decision 0012, decision 1: no
+ * school pays for premium; point 27: the school's bill is its subscription only).
  *
  * Everything here is pure and worked out on read; nothing derived is stored. The money is RECORDED, never collected
  * (decision 0003): the company invoices by hand and the operator records the payment. Days are YYYY-MM-DD keys; the
@@ -208,7 +207,7 @@ export function billFor(input: { pupils: number | null; termsSet: boolean; renew
   return { pupils, lines, totalPaise: lines.reduce((sum, line) => sum + line.totalPaise, 0) };
 }
 
-/** The plan each premium switch names, the Student plan for Students and the Teacher plan for Teachers; no switch opens a plan (decision 0012, decision 1) or puts one on a bill (point 27). The Expert plan is no part of premium. */
+/** The plan each of a school's enrolment switches names (decision 0012, decisions 2 and 6), the Student plan for Students and the Teacher plan for Teachers; no switch opens a plan (decision 1) or puts one on a bill (point 27). The Expert plan is no part of premium. */
 export const PREMIUM_PLAN_OF = { students: "STUDENT", teachers: "TEACHER" } as const;
 export const PREMIUM_PLANS = [PREMIUM_PLAN_OF.students, PREMIUM_PLAN_OF.teachers] as const;
 export type PremiumPlan = (typeof PREMIUM_PLANS)[number];
@@ -472,7 +471,6 @@ export type PaymentBody = z.infer<typeof paymentBodySchema>;
 /** GET /api/v1/operator/subscriptions: the Schools tab's filters, as the URL carries them. */
 export const subscriptionsQuerySchema = z.object({
   q: z.string().trim().max(120).optional(),
-  premium: z.enum(["all", "on", "off"]).optional(),
   terms: z.enum(["all", "ours", "own", "notset"]).optional(),
   renewal: z.enum(["any", "30", "passed"]).optional(),
   recording: z.enum(["all", "open", "paused"]).optional(),
@@ -493,23 +491,19 @@ const doorId = z.string().min(1).max(64);
 export const schoolTermsExpectSchema = z
   .object({
     termsSetAt: iso.nullable(),
-    premiumStudents: z.boolean(),
-    premiumTeachers: z.boolean(),
     subscription: partTermsSchema,
-    premium: partTermsSchema,
     note: z.string().max(500).nullable(),
   })
   .strict();
 
 /**
- * PUT /api/v1/operator/schools/{schoolId}/terms: any of the subscription's terms, premium's switches and terms, and the
- * school's note, with the terms as read. A save of either part's terms sets the school's terms (termsSetAt); a switch
- * alone does not. A reason is asked of a change of terms by the form; the door keeps it in the audit row when given.
+ * PUT /api/v1/operator/schools/{schoolId}/terms: any of the subscription's terms and the school's note, with the terms as
+ * read. A save of the subscription's terms sets the school's terms (termsSetAt); the note alone does not. A reason is asked
+ * of a change of terms by the form; the door keeps it in the audit row when given.
  */
 export const termsBodySchema = z
   .object({
     subscription: partTermsSchema.optional(),
-    premium: z.object({ students: z.boolean().optional(), teachers: z.boolean().optional(), terms: partTermsSchema.optional() }).strict().optional(),
     note: z.string().trim().max(500).nullable().optional(),
     reason: z.string().trim().max(500).optional(),
     expect: schoolTermsExpectSchema,
@@ -518,8 +512,8 @@ export const termsBodySchema = z
   .strict();
 export type TermsBody = z.infer<typeof termsBodySchema>;
 
-/** What one bulk change does to every school it names: a premium switch on or off, or our prices for both parts. Never a pause. */
-export const BULK_ACTIONS = ["STUDENTS_ON", "STUDENTS_OFF", "TEACHERS_ON", "TEACHERS_OFF", "OUR_PRICES"] as const;
+/** What one bulk change does to every school it names: it puts the school on our price, which sets its terms. Never a pause. */
+export const BULK_ACTIONS = ["OUR_PRICES"] as const;
 export type BulkAction = (typeof BULK_ACTIONS)[number];
 
 /** POST /api/v1/operator/subscriptions/bulk: one action over 1 to 100 schools. */
@@ -559,8 +553,8 @@ export const offerReadSchema = z.object({
   starting: z.boolean(),
 });
 
-/** How the live schools stand against our offer: following it, on an own discount or price, colleges on a tier, terms not set; and how many have premium. */
-export const offerGroupsSchema = z.object({ follow: count, ownDiscount: count, ownPrice: count, colleges: count, notSet: count, premiumOn: count });
+/** How the live schools stand against our offer: following it, on an own discount or price, colleges on a tier, terms not set. */
+export const offerGroupsSchema = z.object({ follow: count, ownDiscount: count, ownPrice: count, colleges: count, notSet: count });
 
 /** The year billed across the live schools at today's prices, and the schools it leaves out and why. */
 export const offerTotalsSchema = z.object({
@@ -607,9 +601,6 @@ export const schoolTermsSchema = z.object({
   termsSetAt: iso.nullable(),
   subscription: partTermsSchema,
   subscriptionFigure: partFigureSchema.nullable(),
-  premiumStudents: z.boolean(),
-  premiumTeachers: z.boolean(),
-  premium: partTermsSchema,
   note: z.string().nullable(),
   status: subscriptionStatusSchema.nullable(),
   startsOn: dayKey.nullable(),
@@ -626,22 +617,6 @@ export type SchoolTerms = z.infer<typeof schoolTermsSchema>;
 /** PUT /api/v1/operator/schools/{schoolId}/terms: the terms as they stand (or would, on a preview), and how many people are told. */
 export const termsChangeSchema = z.object({ preview: z.boolean(), terms: schoolTermsSchema, changed: z.boolean(), told: count });
 export type TermsChange = z.infer<typeof termsChangeSchema>;
-
-/**
- * The terms door's own answer (GET, and the terms of PUT's answer): the school's terms with C2's lines beside the premium
- * switches, worded by the server in the caller's language, as the web card shows them (C7 point 7d): the plans not asked
- * for; the plans' features switched off for everyone, while the school has premium on; Vidura not switched on at a school
- * with premium on. A preview's are the lines as they would stand after the change. An older server sends none.
- */
-export const schoolTermsAnswerSchema = schoolTermsSchema.extend({ lines: z.array(z.string()).default([]) });
-export type SchoolTermsAnswer = z.infer<typeof schoolTermsAnswerSchema>;
-/**
- * PUT /api/v1/operator/schools/{schoolId}/terms, as the door answers it: its terms with their lines (C7 point 7d), and, for a
- * preview of one premium switch, what the switch will do, in the caller's language (C7 point 7c, as C7a point 2 settles it):
- * the phone shows it under its own question. An older server sends none, and the phone keeps its own short line.
- */
-export const termsChangeAnswerSchema = termsChangeSchema.extend({ terms: schoolTermsAnswerSchema, sentence: z.string().optional() });
-export type TermsChangeAnswer = z.infer<typeof termsChangeAnswerSchema>;
 
 /** One school's row on the Schools tab. */
 export const subscriptionRowSchema = schoolTermsSchema.omit({ note: true, bill: true }).extend({ billedYearPaise: paise.nullable() });
@@ -690,8 +665,7 @@ export type OfficeSubscription = z.infer<typeof officeSubscriptionSchema>;
 
 /**
  * A school's enrolment as the operator's form read it: compare-and-set, so a save drawn before another is refused as
- * changed meanwhile. Its own, apart from schoolTermsExpectSchema, which the phone, the Schools tab and the switch
- * input all send whole.
+ * changed meanwhile. Its own, apart from schoolTermsExpectSchema, which the card's subscription sheet sends whole.
  */
 export const schoolPlansOpenExpectSchema = z
   .object({

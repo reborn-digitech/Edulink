@@ -1,6 +1,6 @@
 /**
  * The school's Shalaghar subscription and the premium add-on, phase 2 (decision 0010 parts 1 to 3; the brief of 21
- * November 2026, version 3): our offer, each school's terms and premium switches, the bulk change, a payment recorded,
+ * November 2026, version 3): our offer, each school's terms, the bulk change, a payment recorded,
  * and the office's read-only card, through their doors and their library (src/lib/school-terms.ts, recordPayment in
  * src/lib/subscriptions.ts). Nothing opens or closes here: no school's premium covers anyone (decision 0012, decision 1).
  *
@@ -23,8 +23,6 @@ import { listSubscriptions, readOffer, readSchoolTerms, setSchoolTerms, bulkTerm
 import { addDaysToKey, todayKey } from "@/lib/dates";
 import { createPartner, listPartners, recordPayment, setSubscription } from "@/lib/subscriptions";
 import { setActivePlansForTests } from "@/lib/person-plans";
-import { setFeaturesForTests } from "@/lib/platform-features";
-import { PLATFORM_FEATURES } from "@edulink/contracts";
 import { GET as offerGet, PUT as offerPut } from "@/app/api/v1/operator/offer/route";
 import { GET as listGet } from "@/app/api/v1/operator/subscriptions/route";
 import { POST as bulkPost } from "@/app/api/v1/operator/subscriptions/bulk/route";
@@ -176,8 +174,7 @@ afterAll(async () => {
   await db.$disconnect();
 });
 
-const expectFrom = (t: { termsSetAt: string | null; premiumStudents: boolean; premiumTeachers: boolean; subscription: unknown; premium: unknown; note: string | null }) =>
-  ({ termsSetAt: t.termsSetAt, premiumStudents: t.premiumStudents, premiumTeachers: t.premiumTeachers, subscription: t.subscription, premium: t.premium, note: t.note }) as never;
+const expectFrom = (t: { termsSetAt: string | null; subscription: unknown; note: string | null }) => ({ termsSetAt: t.termsSetAt, subscription: t.subscription, note: t.note }) as never;
 
 /** A school's standing as a corrections form reads it, the corrections body's expect: the status, the start, the renewal and the paid day. */
 async function standingOf(id: string): Promise<{ status: SubscriptionStatus | null; startsAt: string | null; dueAt: string | null; paidAt: string | null }> {
@@ -342,7 +339,7 @@ describe("a school's terms", () => {
     const follow = await (await termsGet(get(`/operator/schools/${ids.follow}/terms`), params(ids.follow))).json();
     const now = await ours();
     const ownTwenty = paysPaise(now.offer.subscriptionPricePaise, 2_000);
-    expect(follow).toMatchObject({ termsSet: true, subscription: { mode: "OURS" }, subscriptionFigure: { paysPaise: now.subscription }, premiumStudents: true, pupils: 412, bill: { totalPaise: 412 * now.subscription }, state: "FREE" });
+    expect(follow).toMatchObject({ termsSet: true, subscription: { mode: "OURS" }, subscriptionFigure: { paysPaise: now.subscription }, pupils: 412, bill: { totalPaise: 412 * now.subscription }, state: "FREE" });
     const discount = await (await termsGet(get(`/operator/schools/${ids.discount}/terms`), params(ids.discount))).json();
     expect(discount).toMatchObject({ subscription: { mode: "OWN_DISCOUNT", discountBps: 2_000 }, subscriptionFigure: { paysPaise: ownTwenty }, bill: { totalPaise: 412 * ownTwenty } });
     const notSet = await (await termsGet(get(`/operator/schools/${ids.notSet}/terms`), params(ids.notSet))).json();
@@ -350,18 +347,17 @@ describe("a school's terms", () => {
     const college = await (await termsGet(get(`/operator/schools/${ids.college}/terms`), params(ids.college))).json();
     expect(college).toMatchObject({ subscriptionFigure: null, noTierChosen: true, bill: null });
   });
-  it("a school's bill has one part where its premium columns say on, its plan asked for: the terms door answers the subscription's line alone, and no premium figure or reason (decision 0012, point 27)", async () => {
+  it("a school's bill has one part where its premium columns say on, its plan asked for: the terms door answers the subscription's line alone, and nothing of premium, its switches, figure or reason (decision 0012, point 27; decision 1)", async () => {
     await as("OPERATOR");
     const now = await ours();
     for (const asked of [["STUDENT", "TEACHER"], []] as const) {
       setActivePlansForTests(asked);
       for (const id of [ids.follow, ids.pBoth]) {
-        const answer = (await (await termsGet(get(`/operator/schools/${id}/terms`), params(id))).json()) as { premiumStudents: boolean; bill: { lines: { part: string }[]; totalPaise: number } } & Record<string, unknown>;
+        const answer = (await (await termsGet(get(`/operator/schools/${id}/terms`), params(id))).json()) as { bill: { lines: { part: string }[]; totalPaise: number } } & Record<string, unknown>;
         const label = `${id === ids.follow ? "Follow" : "PBoth"}, asked ${asked.join() || "none"}`;
-        expect(answer.premiumStudents, label).toBe(true);
         expect(answer.bill.lines.map((l) => l.part), label).toEqual(["SUBSCRIPTION"]);
         expect(answer.bill.totalPaise, label).toBe(412 * (id === ids.follow ? now.subscription : 12_000));
-        for (const key of ["premiumFigure", "premiumBilled", "premiumNotBilled", "premiumWaitsFor"]) expect(Object.keys(answer), label).not.toContain(key);
+        for (const key of ["premiumStudents", "premiumTeachers", "premium", "premiumFigure", "premiumBilled", "premiumNotBilled", "premiumWaitsFor"]) expect(Object.keys(answer), label).not.toContain(key);
       }
     }
   });
@@ -405,13 +401,21 @@ describe("a school's terms", () => {
     expect(await schoolRows()).toHaveLength(rowsBefore + 1);
     expect(await told()).toBe(toldBefore + 2);
   });
-  it("premium switched on at a school whose terms are not set leaves them not set, and is audited as premium", async () => {
+  it("a body that still sends premium is refused as invalid, and so is an expect that still reads premium's switches; nothing is written (decision 0012, decision 1)", async () => {
     const ctx = await as("OPERATOR");
     const before = await readSchoolTerms(ctx, ids.notSet);
     if ("ok" in before) throw new Error(before.errorKey);
-    const result = await setSchoolTerms(ctx, ids.notSet, { premium: { students: true }, expect: expectFrom(before) });
-    expect(result).toMatchObject({ changed: true, terms: { premiumStudents: true, termsSet: false } });
-    expect(await db.auditLog.count({ where: { action: "superuser.school.premium", schoolId: ids.notSet } })).toBe(1);
+    const row = () => db.school.findUniqueOrThrow({ where: { id: ids.notSet }, select: { premiumStudents: true, premiumTeachers: true, premiumPricePaise: true, termsSetAt: true, termsNote: true } });
+    const logs = () => db.auditLog.count({ where: { targetId: ids.notSet, action: { in: ["superuser.school.premium", "superuser.school.terms"] } } });
+    const [was, logged] = await Promise.all([row(), logs()]);
+    // A switch with the terms as read; then a note with an older phone's expect, which still read the switches and premium's terms.
+    const olderExpect = { ...(expectFrom(before) as Record<string, unknown>), premiumStudents: false, premiumTeachers: false, premium: { mode: "OURS" } };
+    for (const body of [{ premium: { students: true }, expect: expectFrom(before) }, { note: "ZZ an older phone's note", expect: olderExpect }]) {
+      const res = await termsPut(send("PUT", `/operator/schools/${ids.notSet}/terms`, body), params(ids.notSet));
+      expect({ status: res.status, code: ((await res.json()) as { code?: string }).code }, Object.keys(body).join(" ")).toEqual({ status: 422, code: "BAD_REQUEST" });
+    }
+    expect(await row()).toEqual(was);
+    expect(await logs()).toBe(logged);
   });
   it("the office of a school whose terms are not set reads no figure (§2.6: not recorded yet)", async () => {
     await as("OFFICE", ids.notSet);
@@ -419,79 +423,42 @@ describe("a school's terms", () => {
     expect(card).toMatchObject({ termsSet: false, subscriptionFigure: null });
     expect(Object.keys(card)).not.toContain("premium");
   });
-  it("a college has no own price and no teachers' premium", async () => {
+  it("a college has no own price", async () => {
     const ctx = await as("OPERATOR");
     const before = await readSchoolTerms(ctx, ids.college);
     if ("ok" in before) throw new Error(before.errorKey);
     expect(await setSchoolTerms(ctx, ids.college, { subscription: { mode: "OWN_PRICE", pricePaise: 15_000 }, expect: expectFrom(before) })).toEqual({ ok: false, errorKey: "root.termsOwnPriceAtCollege" });
-    expect(await setSchoolTerms(ctx, ids.college, { premium: { teachers: true }, expect: expectFrom(before) })).toEqual({ ok: false, errorKey: "root.termsTeachersAtCollege" });
   });
-});
 
-describe("C2's lines beside the premium switches, answered by the terms door on GET and on PUT alike (C7 point 7d)", () => {
-  // The web card's lines (terms-card.tsx): the plans not asked for; the plans' features switched off for everyone, while the
-  // school has premium on; Vidura not switched on at a school with premium on. The suites open every feature (tests/setup.ts).
-  afterEach(() => setFeaturesForTests([...PLATFORM_FEATURES]));
-  const PLANS_BOTH = "The Student and Teacher plans are not asked for, so premium makes no difference yet: their features are open to everyone wherever they are switched on.";
-  const PLANS_TEACHER = "The Teacher plan is not asked for, so premium for teachers makes no difference yet: its features are open to every teacher wherever they are switched on.";
-  const PLANS_STUDENT = "The Student plan is not asked for, so premium for students makes no difference yet: its features are open to every student wherever they are switched on.";
-  const OFF_TWO = "Switched off for everyone, so premium does not open them: Competition marketplace, Job board.";
-  const VIDURA = "Vidura is not switched on for this school, so its premium does not include Vidura until it is.";
-  const lines = async (id: string) => ((await (await termsGet(get(`/operator/schools/${id}/terms`), params(id))).json()) as { lines?: unknown }).lines;
-
-  it("GET: at a school with both switches on, the plans, the features off for everyone and Vidura; with a plan asked for, its line goes; at a school with premium off, the plans alone; at a college, the Student plan alone", async () => {
+  it("our offer's groups count no premium, and the Schools tab's list takes no premium filter and carries no switch (decision 0012, decision 1)", async () => {
     await as("OPERATOR");
-    setFeaturesForTests(PLATFORM_FEATURES.filter((code) => code !== "COMPETITIONS" && code !== "JOB_BOARD"));
-    expect(await lines(ids.pBoth)).toEqual([PLANS_BOTH, OFF_TWO, VIDURA]);
-    setActivePlansForTests(["STUDENT"]);
-    expect(await lines(ids.pBoth)).toEqual([PLANS_TEACHER, OFF_TWO, VIDURA]);
-    setActivePlansForTests(["STUDENT", "TEACHER"]);
-    setFeaturesForTests([...PLATFORM_FEATURES]);
-    expect(await lines(ids.pBoth)).toEqual([VIDURA]);
-    setActivePlansForTests([]);
-    setFeaturesForTests(PLATFORM_FEATURES.filter((code) => code !== "COMPETITIONS" && code !== "JOB_BOARD"));
-    // Premium off: the features switched off and Vidura are not this school's to read (C5 point 6).
-    expect(await lines(ids.ownPrice)).toEqual([PLANS_BOTH]);
-    // A college has no teachers' premium, so the Teacher plan is not its line.
-    const college = (await lines(ids.pCollege)) as string[];
-    expect(college[0]).toBe(PLANS_STUDENT);
-    expect(college).not.toContain(PLANS_BOTH);
-  });
-
-  it("PUT: a preview's terms carry the lines as they would stand after the switch, and the save's terms the lines as they stand, so that the card keeps them", async () => {
-    const ctx = await as("OPERATOR");
-    setFeaturesForTests(PLATFORM_FEATURES.filter((code) => code !== "COMPETITIONS" && code !== "JOB_BOARD"));
-    const before = await readSchoolTerms(ctx, ids.pTeachers);
-    if ("ok" in before) throw new Error(before.errorKey);
-    expect(await lines(ids.pTeachers)).toEqual([PLANS_BOTH, OFF_TWO, VIDURA]);
-    const off = { premium: { teachers: false }, expect: expectFrom(before) };
-    const preview = (await (await termsPut(send("PUT", `/operator/schools/${ids.pTeachers}/terms`, { ...off, preview: true }), params(ids.pTeachers))).json()) as { terms: { lines?: unknown } };
-    expect(preview.terms.lines).toEqual([PLANS_BOTH]);
-    const saved = (await (await termsPut(send("PUT", `/operator/schools/${ids.pTeachers}/terms`, off), params(ids.pTeachers))).json()) as { terms: { lines?: unknown; premiumTeachers: boolean } };
-    expect(saved.terms).toMatchObject({ premiumTeachers: false, lines: [PLANS_BOTH] });
-    // Put back as it was, through the same door.
-    const now = await readSchoolTerms(ctx, ids.pTeachers);
-    if ("ok" in now) throw new Error(now.errorKey);
-    const on = (await (await termsPut(send("PUT", `/operator/schools/${ids.pTeachers}/terms`, { premium: { teachers: true }, expect: expectFrom(now) }), params(ids.pTeachers))).json()) as { terms: { lines?: unknown } };
-    expect(on.terms.lines).toEqual([PLANS_BOTH, OFF_TWO, VIDURA]);
+    const offer = (await (await offerGet()).json()) as { groups: Record<string, unknown> };
+    expect(Object.keys(offer.groups)).not.toContain("premiumOn");
+    // An older client's ?premium=on narrows nothing: a school whose premium columns say off is listed with the rest.
+    const list = (await (await listGet(get("/operator/subscriptions?premium=on"))).json()) as { rows: (Record<string, unknown> & { schoolId: string })[] };
+    expect(list.rows.map((r) => r.schoolId)).toContain(ids.ownPrice);
+    for (const key of ["premiumStudents", "premiumTeachers", "premium"]) expect(Object.keys(list.rows[0]!)).not.toContain(key);
   });
 });
 
-describe("the sentence under the phone's question (C7 point 7c, as C7a point 2 settles it)", () => {
-  it("a preview of one premium switch answers what it will do, worded for the question: ON with who will be told and nothing of a bill, OFF as the console's sheet says it; two switches, or a switch with a note, answer none; nothing is written", async () => {
+describe("the terms door answers no lines beside switches and no sentence of a switch (decision 0012, decision 1)", () => {
+  it("GET answers the school's terms alone, and a preview and a save of PUT answer its terms with no lines and no sentence, at a school whose premium columns say on", async () => {
     const ctx = await as("OPERATOR");
-    const before = await readSchoolTerms(ctx, ids.pNotSet);
+    const got = (await (await termsGet(get(`/operator/schools/${ids.pBoth}/terms`), params(ids.pBoth))).json()) as Record<string, unknown>;
+    expect(Object.keys(got)).not.toContain("lines");
+    const before = await readSchoolTerms(ctx, ids.pBoth);
     if ("ok" in before) throw new Error(before.errorKey);
-    const put = async (body: Record<string, unknown>) =>
-      (await (await termsPut(send("PUT", `/operator/schools/${ids.pNotSet}/terms`, { expect: expectFrom(before), preview: true, ...body }), params(ids.pNotSet))).json()) as { sentence?: string };
-    // Terms not set and neither plan asked for (the suites ask for none): no bill carries premium, so none of it is named (decision 0012, point 27).
-    expect((await put({ premium: { teachers: true } })).sentence).toBe(`${PREFIX} PNotSet will get premium for teachers. 2 people at the school will be told.`);
-    expect((await put({ premium: { students: false } })).sentence).toBe(`${PREFIX} PNotSet will no longer have premium for students. 2 people at the school will be told.`);
-    expect((await put({ premium: { students: false, teachers: true } })).sentence).toBeUndefined();
-    // A switch already where the body puts it moves nothing, and is told nothing (the review of bace327b, S1).
-    expect((await put({ premium: { students: true } })).sentence).toBeUndefined();
-    expect((await put({ premium: { teachers: true }, note: "ZZ a note" })).sentence).toBeUndefined();
-    expect(await db.school.findUniqueOrThrow({ where: { id: ids.pNotSet }, select: { premiumStudents: true, premiumTeachers: true, termsNote: true } })).toEqual({ premiumStudents: true, premiumTeachers: false, termsNote: null });
+    for (const preview of [true, false]) {
+      const res = await termsPut(send("PUT", `/operator/schools/${ids.pBoth}/terms`, { note: "ZZ a note to answer", expect: expectFrom(before), preview }), params(ids.pBoth));
+      const answer = (await res.json()) as { terms: Record<string, unknown> } & Record<string, unknown>;
+      expect(res.status, `preview ${preview}`).toBe(200);
+      expect(Object.keys(answer.terms), `preview ${preview}`).not.toContain("lines");
+      expect(Object.keys(answer), `preview ${preview}`).not.toContain("sentence");
+    }
+    // Put back as it was.
+    const now = await readSchoolTerms(ctx, ids.pBoth);
+    if ("ok" in now) throw new Error(now.errorKey);
+    expect(await setSchoolTerms(ctx, ids.pBoth, { note: null, expect: expectFrom(now) })).toMatchObject({ changed: true });
   });
 });
 
@@ -513,30 +480,33 @@ describe("the operator's note is compared too (the review's B-3)", () => {
 
 describe("one change over many schools", () => {
   it("at most a hundred schools; a school missing refuses the whole change", async () => {
-    expect(bulkBodySchema.safeParse({ schoolIds: Array.from({ length: 101 }, (_, i) => `s${i}`), action: "STUDENTS_ON" }).success).toBe(false);
+    expect(bulkBodySchema.safeParse({ schoolIds: Array.from({ length: 101 }, (_, i) => `s${i}`), action: "OUR_PRICES" }).success).toBe(false);
     await as("OPERATOR");
-    expect((await bulkPost(send("POST", "/operator/subscriptions/bulk", { schoolIds: Array.from({ length: 101 }, (_, i) => `s${i}`), action: "STUDENTS_ON" }))).status).toBe(422);
+    expect((await bulkPost(send("POST", "/operator/subscriptions/bulk", { schoolIds: Array.from({ length: 101 }, (_, i) => `s${i}`), action: "OUR_PRICES" }))).status).toBe(422);
     const ctx = await as("OPERATOR");
-    expect(await bulkTerms(ctx, { schoolIds: [ids.follow, "zz-no-such-school"], action: "STUDENTS_ON" })).toEqual({ ok: false, errorKey: "root.bulkSchoolMissing" });
+    expect(await bulkTerms(ctx, { schoolIds: [ids.follow, "zz-no-such-school"], action: "OUR_PRICES" })).toEqual({ ok: false, errorKey: "root.bulkSchoolMissing" });
   });
-  it("students on over a school that has it and one that does not changes only the second; our prices sets each school's terms", async () => {
+  it("our prices sets each school's terms and writes the subscription's columns alone, a school's premium columns keeping what they hold; a premium switch's action is refused as invalid and writes nothing (decision 0012, decision 1)", async () => {
     const ctx = await as("OPERATOR");
-    const preview = await bulkTerms(ctx, { schoolIds: [ids.follow, ids.ownPrice], action: "STUDENTS_ON", preview: true });
-    expect(preview).toMatchObject({ preview: true, changed: [{ schoolId: ids.ownPrice }], unchanged: 1 });
+    // A premium price of its own from before: our prices leaves it as it holds.
+    await db.school.update({ where: { id: ids.ownPrice }, data: { premiumPricePaise: 7_500 } });
     const ours = await bulkTerms(ctx, { schoolIds: [ids.ownPrice, ids.discount, ids.bulk], action: "OUR_PRICES", reason: "ZZ back on ours" });
     expect(ours).toMatchObject({ preview: false, unchanged: 0 });
     const rows = await db.school.findMany({ where: { id: { in: [ids.ownPrice, ids.discount, ids.bulk] } }, select: { subscriptionPricePaise: true, subscriptionDiscountBps: true, termsSetAt: true } });
     for (const row of rows) expect(row).toMatchObject({ subscriptionPricePaise: null, subscriptionDiscountBps: null, termsSetAt: expect.any(Date) });
+    expect((await db.school.findUniqueOrThrow({ where: { id: ids.ownPrice }, select: { premiumPricePaise: true } })).premiumPricePaise).toBe(7_500);
     // The school's own log reads what a terms save writes there (decision 17; the review's B-2): the parts that moved, that
     // its terms were set only the first time, and the reason only when one was typed.
     const schoolLog = async (action: string, id: string) =>
       JSON.parse(String((await db.auditLog.findFirstOrThrow({ where: { action, schoolId: id }, orderBy: { createdAt: "desc" }, select: { meta: true } })).meta));
     expect(await schoolLog("superuser.school.terms", ids.ownPrice)).toEqual({ subscription: { before: { mode: "OWN_PRICE", pricePaise: 12_000 }, after: { mode: "OURS" } }, reason: "ZZ back on ours" });
     expect(await schoolLog("superuser.school.terms", ids.bulk)).toEqual({ termsSet: true, reason: "ZZ back on ours" });
-    expect(await bulkTerms(ctx, { schoolIds: [ids.bulk], action: "STUDENTS_ON" })).toMatchObject({ preview: false, changed: [{ schoolId: ids.bulk }] });
-    expect(await schoolLog("superuser.school.premium", ids.bulk)).toEqual({ premiumStudents: true });
-    // Off again, so the premium cases below meet this school as they meet the others without it.
-    expect(await bulkTerms(ctx, { schoolIds: [ids.bulk], action: "STUDENTS_OFF" })).toMatchObject({ preview: false });
+    // A premium switch's action, from an older client: refused as invalid, and its school's premium columns as they were.
+    const was = await db.school.findUniqueOrThrow({ where: { id: ids.bulk }, select: { premiumStudents: true, premiumTeachers: true } });
+    expect(bulkBodySchema.safeParse({ schoolIds: [ids.bulk], action: "STUDENTS_ON" }).success).toBe(false);
+    expect((await bulkPost(send("POST", "/operator/subscriptions/bulk", { schoolIds: [ids.bulk], action: "STUDENTS_ON" }))).status).toBe(422);
+    expect(await db.school.findUniqueOrThrow({ where: { id: ids.bulk }, select: { premiumStudents: true, premiumTeachers: true } })).toEqual(was);
+    expect(await db.auditLog.count({ where: { action: "superuser.school.premium", targetId: ids.bulk } })).toBe(0);
   });
 });
 

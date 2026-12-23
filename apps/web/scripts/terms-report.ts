@@ -26,9 +26,9 @@
  * set; what it follows (its own terms where set, our prices where not: what "Put on our prices" would give), the
  * subscription's price a student a year, the newest count and its month, the year "if terms were set at today's prices,
  * last count"; the partner's month under decision 6 beside today's reading, with the reason where decision 6's is nothing
- * (in its free months, a year owed, renewal date reached, no count, no tier, not Active, free by agreement); premium as off
- * or on. Then every college without a tier, on an ordinary plan or on no plan, terms set or not (C4f): those that read, or
- * will read once their terms are set, "No tier chosen".
+ * (in its free months, a year owed, renewal date reached, no count, no tier, not Active, free by agreement). Then every
+ * college without a tier, on an ordinary plan or on no plan, terms set or not (C4f): those that read, or will read once
+ * their terms are set, "No tier chosen".
  */
 import { PrismaClient } from "@prisma/client";
 import {
@@ -96,8 +96,6 @@ async function main(): Promise<void> {
               termsSetAt: true,
               subscriptionPricePaise: true,
               subscriptionDiscountBps: true,
-              premiumStudents: true,
-              premiumTeachers: true,
               plan: { select: { code: true, name: true, priceMonthlyPaise: true } },
               commissionPartner: { select: { name: true, percentTenths: true } },
             },
@@ -159,7 +157,7 @@ async function main(): Promise<void> {
           out.push(`${s.name} (${s.kind ?? "SCHOOL"})${picked}`);
           out.push(`  status ${status ?? "none on record"}; renewal ${renewal ?? "none on record"}; terms ${termsSet ? "set" : "not set"}; partner ${partner}`);
           out.push(`  plan ${s.plan ? `${s.plan.name}${tier ? ` (tier ${rupees(tier.perStudentYearPaise)} a student a year)` : s.plan.priceMonthlyPaise !== null ? ` (old monthly price ${rupees(s.plan.priceMonthlyPaise)})` : " (no old price)"}` : "none"}`);
-          out.push(`  ${termsSet ? "follows" : "would follow at our prices"}: Shalaghar subscription ${sub ? `${rupees(sub.paysPaise)} a student a year + GST (${sourceWords(sub)})` : "no tier chosen"}; premium add-on ${!s.premiumStudents && !s.premiumTeachers ? "off" : "on"}`);
+          out.push(`  ${termsSet ? "follows" : "would follow at our prices"}: Shalaghar subscription ${sub ? `${rupees(sub.paysPaise)} a student a year + GST (${sourceWords(sub)})` : "no tier chosen"}`);
           out.push(`  newest count ${sample ? `${sample.pupils} pupils (${sample.month})` : "none yet"}; the year if terms were set at today's prices, last count: ${year ? `${rupees(year.totalPaise)} (${year.lines.map((l) => `subscription ${rupees(l.totalPaise)}`).join(", ") || "nothing to bill"})` : sub ? "no count yet" : "no tier chosen"}`);
           out.push(`  partner's month under decision 6: ${nothing ? `nothing (${nothing})` : share(set6.monthPaise, set6.earns)}; by today's reading: ${today6.unpriced ? "nothing (no price to take a share of)" : status !== "ACTIVE" ? "nothing (not Active)" : share(today6.monthPaise, today6.earns)}`);
         }

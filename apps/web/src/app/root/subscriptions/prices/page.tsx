@@ -36,12 +36,11 @@ export default async function PricesPage() {
     g.ownPrice === 1 ? t("subs.groupOwnPriceOne") : t("subs.groupOwnPriceMany", { count: g.ownPrice }),
     g.colleges === 1 ? t("subs.groupCollegesOne") : t("subs.groupCollegesMany", { count: g.colleges }),
     g.notSet === 1 ? t("subs.groupNotSetOne") : t("subs.groupNotSetMany", { count: g.notSet }),
-    g.premiumOn === 1 ? t("subs.groupPremiumOne") : t("subs.groupPremiumMany", { count: g.premiumOn }),
   ];
   const names = (codes: readonly string[]) => codes.map((c) => t(FEATURE_META[c as keyof typeof FEATURE_META].nameKey)).join(" · ");
   const teachersAlso = PLAN_FEATURES.TEACHER.filter((c) => !PLAN_FEATURES.STUDENT.includes(c));
   const tier = (code: string) => f.money(COLLEGE_TIERS.find((x) => x.code === code)?.perStudentYearPaise ?? 0);
-  // On its own terms for its subscription, the bill's one part (decision 0012, point 27): a school's premium terms put nothing on it.
+  // On its own terms for its subscription, the bill's one part (decision 0012, point 27).
   const own = list.rows.filter((r) => r.termsSet && r.subscription.mode !== "OURS");
   const offer = answer.offer;
 

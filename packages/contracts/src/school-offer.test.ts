@@ -140,6 +140,24 @@ describe("the bill, on read at today's prices: the newest count of pupils × the
   });
 });
 
+describe("the contracts keep no premium switch (decision 0012, decision 1)", () => {
+  it("no switch in a school's terms or their expect, the terms body, the bulk acts, our offer's groups or the Schools tab's filters, and no door's lines beside switches", () => {
+    for (const key of ["premiumStudents", "premiumTeachers", "premium"]) {
+      expect(Object.keys(contracts.schoolTermsSchema.shape), `terms: ${key}`).not.toContain(key);
+      expect(Object.keys(contracts.schoolTermsExpectSchema.shape), `expect: ${key}`).not.toContain(key);
+    }
+    const asRead = { termsSetAt: null, subscription: { mode: "OURS" }, note: null };
+    expect(contracts.termsBodySchema.safeParse({ note: "ZZ a note", expect: asRead }).success, "a note").toBe(true);
+    expect(contracts.termsBodySchema.safeParse({ premium: { students: true }, expect: asRead }).success, "a premium switch").toBe(false);
+    expect(contracts.termsBodySchema.safeParse({ note: "ZZ a note", expect: { ...asRead, premiumStudents: true, premiumTeachers: false, premium: { mode: "OURS" } } }).success, "an older expect").toBe(false);
+    expect([...contracts.BULK_ACTIONS]).toEqual(["OUR_PRICES"]);
+    expect(contracts.bulkBodySchema.safeParse({ schoolIds: ["s1"], action: "STUDENTS_ON" }).success, "a premium switch over many").toBe(false);
+    expect(Object.keys(contracts.offerGroupsSchema.shape)).not.toContain("premiumOn");
+    expect(Object.keys(contracts.subscriptionsQuerySchema.shape)).not.toContain("premium");
+    for (const name of ["schoolTermsAnswerSchema", "termsChangeAnswerSchema"]) expect(name in contracts, name).toBe(false);
+  });
+});
+
 describe("the contracts keep no rule of premium's billing (decision 0012, point 27)", () => {
   it("no premium figure, billing or reason in a school's terms, the office's card or our offer's change, and no rule that works them out", () => {
     for (const key of ["premiumFigure", "premiumBilled", "premiumNotBilled", "premiumWaitsFor"]) expect(Object.keys(contracts.schoolTermsSchema.shape), key).not.toContain(key);
@@ -315,11 +333,13 @@ describe("the bodies the doors take", () => {
     expect(paymentBodySchema.safeParse({ ...body, paidOn: "2027-02-30" }).success).toBe(false);
     expect(paymentBodySchema.safeParse({ ...body, amountPaise: -1 }).success).toBe(false);
   });
-  it("the Schools tab's filters, each from its list", () => {
+  it("the Schools tab's filters, each from its list; an older client's premium filter is not read (decision 0012, decision 1)", () => {
     expect(subscriptionsQuerySchema.safeParse({}).success).toBe(true);
-    expect(subscriptionsQuerySchema.safeParse({ q: "banyan", premium: "on", terms: "own", renewal: "30", recording: "paused" }).success).toBe(true);
+    expect(subscriptionsQuerySchema.safeParse({ q: "banyan", terms: "own", renewal: "30", recording: "paused" }).success).toBe(true);
     expect(subscriptionsQuerySchema.safeParse({ terms: "notset" }).success).toBe(true);
-    expect(subscriptionsQuerySchema.safeParse({ premium: "maybe" }).success).toBe(false);
+    expect(subscriptionsQuerySchema.safeParse({ terms: "maybe" }).success).toBe(false);
+    const older = subscriptionsQuerySchema.safeParse({ premium: "on", terms: "own" });
+    expect(older.success && !("premium" in older.data), "an older client's premium filter").toBe(true);
   });
 });
 

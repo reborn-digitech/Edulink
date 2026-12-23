@@ -239,7 +239,7 @@ export function OperatorSchool() {
     );
   }
   return (
-    // Pull to refresh reads the whole page again, the subscription and premium card and the office's support with it (E8).
+    // Pull to refresh reads the whole page again, the card of its subscription and who may enroll, and the office's support with it (E8).
     <Screen title={school?.name ?? t("root.schoolMeta")} description={description} refreshing={query.isRefetching} onRefresh={() => void qc.invalidateQueries({ queryKey: ["operator", "school", schoolId] })}>
       {query.isPending ? <Loading /> : null}
       {query.isError ? <Failed error={query.error} onRetry={() => void query.refetch()} /> : null}

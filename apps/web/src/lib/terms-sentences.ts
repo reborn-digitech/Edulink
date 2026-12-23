@@ -1,4 +1,4 @@
-import { COLLEGE_TIERS, paysPaise, type BulkAction, type BulkAnswer, type OfferChange, type PartFigure, type PaymentAnswer, type PlansOpenBulkAction, type SchoolPlansOpen, type SchoolTerms } from "@edulink/contracts";
+import { COLLEGE_TIERS, paysPaise, type BulkAnswer, type OfferChange, type PartFigure, type PaymentAnswer, type PlansOpenBulkAction, type SchoolPlansOpen, type SchoolTerms } from "@edulink/contracts";
 import type { Translate, TranslationKey } from "@/lib/i18n/dictionary";
 
 /**
@@ -8,7 +8,7 @@ import type { Translate, TranslationKey } from "@/lib/i18n/dictionary";
  * /root/subscriptions and the school's page, and shown where the act is made: a toast with Undo, a sheet's preview, the card.
  * Pure: the words, the money, the day and the percent come in, so a suite reads every branch in three languages.
  *
- * The two parts are always named "Shalaghar subscription" and "Premium add-on" (§2.0); a figure is a student a year and
+ * The subscription is always named "Shalaghar subscription" (§2.0); a figure is a student a year and
  * before GST; a bill or an estimate is "at today's prices, last count" (rule 8), and it is the subscription alone
  * (decision 0012, point 27). A counted sentence has a form for one (TA-332).
  */
@@ -168,34 +168,6 @@ function toldSentence(f: Fmt, told: number, many: "school" | "schools", preview 
 }
 
 /**
- * The switch's toast (§2.1): premium for students or teachers on or off at one school, worded from the preview of the
- * save (`after`), and who is told. It says nothing of a bill, as no bill carries premium (decision 0012, point 27).
- *
- * `ask`: worded for the question asked before the act, as the terms door answers it under the phone's question (C7 point 7c,
- * as C7a point 2 settles it), a flag the door sets. A switch ON opens in the future and says who will be told. A switch OFF
- * is the console's sheet's own sentence before the act, with nothing added. The console's toast, written when the toast
- * goes, is unchanged.
- */
-export function switchSentence(f: Fmt, input: { role: "students" | "teachers"; on: boolean; before: SchoolTerms; after: SchoolTerms; told: number; preview?: boolean; ask?: boolean }): string {
-  const { role, on, after } = input;
-  const ask = input.ask === true;
-  const school = after.name;
-  const lines: string[] = [];
-  if (on) lines.push(f.t(role === "students" ? (ask ? "subs.switchOnStudentsWill" : "subs.switchOnStudents") : ask ? "subs.switchOnTeachersWill" : "subs.switchOnTeachers", { school }));
-  else {
-    // Off is confirmed in a sheet first, so its sentence there is the future (the review of phase 5, A10); the phone's
-    // question is that sheet's sentence, with nothing added (C7a point 2a).
-    const will = input.preview === true || ask;
-    lines.push(f.t(role === "students" ? (will ? "subs.switchOffStudentsWill" : "subs.switchOffStudents") : will ? "subs.switchOffTeachersWill" : "subs.switchOffTeachers", { school }));
-  }
-  // A switch on is the toast's own act, written when the toast goes; told is said as done there, as it will be in the sheet,
-  // and in the future under the phone's question. Nobody told, nothing said.
-  const told = toldSentence(f, input.told, "school", (!on && input.preview === true) || ask);
-  if (told) lines.push(told);
-  return lines.join(" ");
-}
-
-/**
  * A terms save at one school, worded for the sheet's preview and its toast: the whole school's terms as they would stand,
  * then, where its terms are first set at a school with a partner, the partner's month (C2b), then who is told. A save that
  * changes nothing says so; one that moves only the operator's note says that only the operator sees it.
@@ -300,16 +272,16 @@ export function paymentSentence(f: Fmt, input: { answer: PaymentAnswer; view: Sc
 }
 
 /**
- * A bulk change (§2.1): the schools that change (or would), by name; for "Put on our prices", each school's terms before and
- * that it follows ours for both parts; those already so; who is told.
+ * A bulk change (§2.1), "Put on our prices", the one there is: the schools that change (or would), by name, each with its
+ * terms before and that it follows ours; those already so; who is told.
  */
-export function bulkSentence(f: Fmt, input: { action: BulkAction; answer: BulkAnswer; before: Map<string, { subscription: PartFigure | null; termsSet: boolean }>; partners?: { school: string; partner: string; today: PartnerReading; once: PartnerReading }[] }): string {
-  const { action, answer } = input;
+export function bulkSentence(f: Fmt, input: { answer: BulkAnswer; before: Map<string, { subscription: PartFigure | null; termsSet: boolean }>; partners?: { school: string; partner: string; today: PartnerReading; once: PartnerReading }[] }): string {
+  const { answer } = input;
   const lines: string[] = [];
   const n = answer.changed.length;
-  // Nothing changes: said once; over colleges' teachers alone the left line says why (the review of phase 5, B7).
-  if (n === 0 && !(action === "TEACHERS_ON" && answer.unchanged > 0)) lines.push(f.t("subs.bulkNothing"));
-  else if (action === "OUR_PRICES") {
+  // Nothing changes: said once (the review of phase 5, B7).
+  if (n === 0) lines.push(f.t("subs.bulkNothing"));
+  else {
     const items = answer.changed.map((c) => {
       const was = input.before.get(c.schoolId);
       if (!was || !was.termsSet) return f.t("subs.bulkOursFromNotSet", { school: c.name });
@@ -317,17 +289,8 @@ export function bulkSentence(f: Fmt, input: { action: BulkAction; answer: BulkAn
       return f.t("subs.bulkOursFrom", { school: c.name, sub });
     });
     lines.push(n === 1 ? f.t(answer.preview ? "subs.bulkOursWillOne" : "subs.bulkOursDidOne", { list: items.join("; ") }) : f.t(answer.preview ? "subs.bulkOursWillMany" : "subs.bulkOursDidMany", { list: items.join("; "), count: n }));
-  } else {
-    const list = answer.changed.map((c) => c.name).join(", ");
-    const key = (one: boolean): TranslationKey => {
-      const base = { STUDENTS_ON: "StudentsOn", STUDENTS_OFF: "StudentsOff", TEACHERS_ON: "TeachersOn", TEACHERS_OFF: "TeachersOff" }[action];
-      return `subs.bulk${base}${answer.preview ? "Will" : "Did"}${one ? "One" : "Many"}` as TranslationKey;
-    };
-    lines.push(n === 1 ? f.t(key(true), { list }) : f.t(key(false), { list, count: n }));
   }
-  // Teachers' premium at a college does not apply and is left: the sentence says so rather than "already so" (the reader).
-  if (answer.unchanged > 0 && action === "TEACHERS_ON") lines.push(answer.unchanged === 1 ? f.t("subs.bulkLeftTeachersOnOne") : f.t("subs.bulkLeftTeachersOnMany", { count: answer.unchanged }));
-  else if (answer.unchanged > 0) lines.push(answer.unchanged === 1 ? f.t("subs.bulkAlreadyOne") : f.t("subs.bulkAlreadyMany", { count: answer.unchanged }));
+  if (answer.unchanged > 0) lines.push(answer.unchanged === 1 ? f.t("subs.bulkAlreadyOne") : f.t("subs.bulkAlreadyMany", { count: answer.unchanged }));
   // What a first terms save does to each partner's month it touches (C4a point 9 (iii)), on the operator's screen only.
   for (const p of input.partners ?? []) lines.push(f.t("subs.bulkPartnerAt", { school: p.school, line: partnerSentence(f, p) }));
   const told = toldSentence(f, answer.told, "schools", answer.preview);
@@ -353,22 +316,6 @@ export function partnerSentence(f: Fmt, input: { partner: string; today: Partner
   else if (once.notStarted && once.startsDay) second = f.t("subs.partnerOnceNotStarted", { day: f.day(once.startsDay) });
   else second = f.t("subs.partnerOncePaidUp");
   return `${first} ${second}`;
-}
-
-/**
- * The information lines above the Schools tab's list and on a school's card (C2; C5 point 6): at most two, one for the plans
- * not asked for, worded so that it is true while features are switched off, and one listing the features switched off for
- * everyone. The card gives the second only while that school has premium on.
- */
-export function premiumInfoLines(f: Fmt, input: { notAsked: readonly string[]; offForAll: readonly string[]; college?: boolean; premiumOn?: boolean }): string[] {
-  const lines: string[] = [];
-  const student = input.notAsked.includes("STUDENT");
-  const teacher = input.notAsked.includes("TEACHER") && !input.college;
-  if (student && teacher) lines.push(f.t("subs.plansNotAskedBoth"));
-  else if (student) lines.push(f.t("subs.plansNotAskedStudent"));
-  else if (teacher) lines.push(f.t("subs.plansNotAskedTeacher"));
-  if (input.offForAll.length > 0 && input.premiumOn !== false) lines.push(f.t("subs.featuresOffForAll", { features: input.offForAll.join(", ") }));
-  return lines;
 }
 
 /** The state badge's words (§2.1): Free, Paid, Due since {date}, Suspended (from before, recording open)… */

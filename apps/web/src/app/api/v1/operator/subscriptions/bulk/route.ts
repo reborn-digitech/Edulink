@@ -4,7 +4,7 @@ import { apiFailure, apiInvalid, ok, readJson } from "@/lib/api-v1";
 import { bulkTerms } from "@/lib/school-terms";
 import { operatorRefused } from "@/lib/api-reads/operator-school";
 
-/** POST /api/v1/operator/subscriptions/bulk — one premium switch, or our prices for both parts, over 1 to 100 schools; never a pause. `preview` writes nothing. */
+/** POST /api/v1/operator/subscriptions/bulk — our price for the subscription over 1 to 100 schools, which sets each school's terms; never a pause. `preview` writes nothing. */
 export async function POST(request: Request) {
   try {
     const ctx = await requireApiOperator();

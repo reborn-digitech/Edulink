@@ -2326,7 +2326,7 @@ export async function buildTimetable(
 }
 
 /* -------------------------------------------------------------------------- */
-/* a school with premium on (decision 0010; the brief's C4 (ii))               */
+/* the held-write cases' school (decision 0010; the brief's C4 (ii))          */
 /* -------------------------------------------------------------------------- */
 
 /** Nobody may enroll at the school, and both plans at our price: the enrolment switches off and no plan-price setting (decision 0012, decisions 2 and 6). */
@@ -2342,10 +2342,13 @@ const PLANS_SHUT = {
 } as const;
 
 /**
- * ZZ Premium School: Students and Teachers premium both on, and its office and head have a card to read (phase 7). No
- * school's premium covers anyone (decision 0012, decision 1): while the Student or Teacher plan is asked for (the features
- * sweep's --plans=on, or a hand on /root/features), its pupil and its teacher meet the plan lock as anyone does. Its terms
- * are not set, and it bills nobody. An office, a head, a teacher and a pupil.
+ * ZZ Premium School: the school whose enrolment switches the held-write browser cases flip (e2e/premium-held-writes.spec.ts),
+ * nobody enabled to begin with and both plans at our price; put back on every run, since a case that fails before its
+ * restore can leave a switch moved. Nobody may enroll there, so while the Student or Teacher plan is asked for (the features
+ * sweep's --plans=on, or a hand on /root/features), its pupil and its teacher meet that plan hidden, as at any school
+ * enabled for nobody (decision 0012, decision 3), and not the plan's card. Its premium columns are no longer written
+ * (decision 0012, decision 1): they keep what the database holds. Its office and head have a card to read (phase 7). Its
+ * terms are not set, and it bills nobody. An office, a head, a teacher and a pupil.
  */
 async function buildPremiumSchool(ctx: Ctx) {
   const school = await upsertSchool({
@@ -2357,16 +2360,13 @@ async function buildPremiumSchool(ctx: Ctx) {
     gradeHigh: "8",
     brandPrimary: "#7c3aed",
   });
-  // Both premium switches on, Active with no renewal, no paid day, no paid year's start and no payment reference, and the terms
-  // not set (no own price or discount, no note), as e2e/premium-held-writes.spec.ts expects it; nobody may enroll there and
-  // both plans at our price (decision 0012, decisions 2 and 6), as that file's enrolment case expects it; put back on every run,
-  // since a case that fails before its restore can leave them moved. A payment writes the status, the renewal, the paid day,
-  // the paid year's start and the reference.
+  // Active with no renewal, no paid day, no paid year's start and no payment reference, and the terms not set (no own price or
+  // discount, no note); nobody may enroll there and both plans at our price (decision 0012, decisions 2 and 6), as
+  // e2e/premium-held-writes.spec.ts expects it; put back on every run, since a case that fails before its restore can leave
+  // them moved. A payment writes the status, the renewal, the paid day, the paid year's start and the reference.
   await db.school.update({
     where: { id: school.id },
     data: {
-      premiumStudents: true,
-      premiumTeachers: true,
       ...PLANS_SHUT,
       subscriptionStatus: "ACTIVE",
       subscriptionDueAt: null,
@@ -2376,8 +2376,6 @@ async function buildPremiumSchool(ctx: Ctx) {
       termsSetAt: null,
       subscriptionPricePaise: null,
       subscriptionDiscountBps: null,
-      premiumPricePaise: null,
-      premiumDiscountBps: null,
       termsNote: null,
     },
   });
@@ -2409,10 +2407,9 @@ async function buildSouthbank(ctx: Ctx) {
     gradeHigh: "8",
     brandPrimary: "#b45309",
   });
-  // Premium off for students and teachers, as e2e/premium-held-writes.spec.ts expects it, and nobody may enroll there with both
-  // plans at our price (decision 0012, decisions 2 and 6); put back on every run, since a case that fails before its restore can leave a
-  // switch on.
-  await db.school.update({ where: { id: school.id }, data: { premiumStudents: false, premiumTeachers: false, ...PLANS_SHUT } });
+  // Nobody may enroll there, with both plans at our price, as e2e/premium-held-writes.spec.ts expects it (decision 0012,
+  // decisions 2 and 6); put back on every run, since a case that fails before its restore can leave a switch on.
+  await db.school.update({ where: { id: school.id }, data: { ...PLANS_SHUT } });
 
   const admin = await upsertUser(ctx, `zz.admin.b@${DOMAIN}`, "ZZ Gopal Shirke");
   await upsertMembership(admin.id, school.id, "ADMIN", { title: "School administrator" });
@@ -2866,7 +2863,7 @@ async function main() {
   const banyan = await buildBanyan(ctx, southbank.school.id);
   await buildRollNumbers(banyan.school);
   const premium = await buildPremiumSchool(ctx);
-  console.log(`  Premium: ${premium.school.name}, Students and Teachers premium on, terms not set; office, head, a teacher and a pupil`);
+  console.log(`  Premium School: ${premium.school.name}, the held-write cases' school, terms not set; office, head, a teacher and a pupil`);
   const experts = await buildExperts(ctx);
   const sessions = await buildGigSessions(northgate.school, southbank.school);
   console.log(`  Sessions: ${sessions.confirmed ? `pupil 01's confirmed seat ${sessions.confirmed}, one not held, a workshop with pupil 02, two open times, a teacher's half hour; one at Southbank` : "none (no published ZZ expert)"}`);

@@ -1638,7 +1638,7 @@ async function paidSurfaces(riversideAdmin: Actor, riversideTeacher: Actor, devS
     results.push({ role: op.label, path: "/root/features", status: features.status, expected: 200, ok: features.status === 200 && features.body.includes('data-testid="platform-features"') && features.body.includes('data-testid="person-plans"'), note: "the operator switches the platform's features and sets the plans" });
     await check(op, "/root/sites", 200, "…reads every school website and domain");
     const schools = await hit(op, "/root/subscriptions");
-    results.push({ role: op.label, path: "/root/subscriptions", status: schools.status, expected: 200, ok: schools.status === 200 && schools.body.includes('data-testid="subscriptions-schools"'), note: "…reads every school's subscription and premium on the Schools tab" });
+    results.push({ role: op.label, path: "/root/subscriptions", status: schools.status, expected: 200, ok: schools.status === 200 && schools.body.includes('data-testid="subscriptions-schools"'), note: "…reads every school's subscription and who may enroll on the Schools tab" });
     // A school's page with its subscription card, its sheets and Record payment (the review of phase 5, D8): a ZZ fixture's.
     const zz = await db.school.findFirst({ where: { isTestFixture: true, removedAt: null, name: { startsWith: "ZZ" } }, orderBy: { name: "asc" }, select: { id: true } });
     if (zz) {

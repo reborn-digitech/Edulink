@@ -2,14 +2,14 @@
 
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
-import { OUR_PLAN_PRICE, bulkBodySchema, offerBodySchema, paymentBodySchema, plansOpenBulkBodySchema, plansOpenShown, plansOpenShownSchema, schoolPlansOpenBodySchema, schoolPlansOpenExpectSchema, schoolTermsExpectSchema, subscriptionTerms, termsBodySchema, type PlansOpenShown, type TermsBody } from "@edulink/contracts";
+import { OUR_PLAN_PRICE, bulkBodySchema, offerBodySchema, paymentBodySchema, plansOpenBulkBodySchema, plansOpenShown, plansOpenShownSchema, schoolPlansOpenBodySchema, schoolPlansOpenExpectSchema, subscriptionTerms, termsBodySchema, type PlansOpenShown } from "@edulink/contracts";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
 import { AccessError, requireApiUser } from "@/lib/tenancy";
 import { assertSuperuser } from "@/lib/superuser";
 import { bulkPlansOpen, bulkTerms, listSubscriptions, readOffer, readSchoolPlansOpen, readSchoolTerms, schoolDay, setSchoolPlansOpen, setSchoolTerms, updateOffer } from "@/lib/school-terms";
 import { partnerPreview, recordPayment, type PartnerReading } from "@/lib/subscriptions";
 import { activePlans } from "@/lib/person-plans";
-import { bulkSentence, offerChangeSentence, paymentSentence, planPricesSentence, plansOpenBulkSentence, plansOpenSentence, switchSentence, termsChangeSentence, type Fmt } from "@/lib/terms-sentences";
+import { bulkSentence, offerChangeSentence, paymentSentence, planPricesSentence, plansOpenBulkSentence, plansOpenSentence, termsChangeSentence, type Fmt } from "@/lib/terms-sentences";
 import { consoleFmt } from "./fmt";
 
 /**
@@ -29,7 +29,7 @@ import { consoleFmt } from "./fmt";
  * against which its tick is judged (the review of phase 5, C5).
  */
 type Said =
-  | { ok: true; sentence: string; changed: boolean; bill?: number | null; expect?: z.infer<typeof schoolTermsExpectSchema>; plansExpect?: z.infer<typeof schoolPlansOpenExpectSchema>; shown?: PlansOpenShown }
+  | { ok: true; sentence: string; changed: boolean; bill?: number | null; plansExpect?: z.infer<typeof schoolPlansOpenExpectSchema>; shown?: PlansOpenShown }
   | { ok: false; error: string; stale?: boolean };
 
 /** The refusals that mean the terms, the offer, the payment's standing or the subscription changed while the screen was open. */
@@ -65,20 +65,10 @@ function revalidate(schoolId?: string) {
   if (schoolId) revalidatePath(`/root/${schoolId}`);
 }
 
-/** A switch alone: one premium switch moved, and nothing else in the body. */
-function switchOf(body: TermsBody): { role: "students" | "teachers"; on: boolean } | null {
-  if (body.subscription || body.premium?.terms || body.note !== undefined) return null;
-  const students = body.premium?.students;
-  const teachers = body.premium?.teachers;
-  if (students !== undefined && teachers === undefined) return { role: "students", on: students };
-  if (teachers !== undefined && students === undefined) return { role: "teachers", on: teachers };
-  return null;
-}
-
 /**
- * One school's terms (PUT …/terms): a premium switch from the Schools tab or the card, a part's terms or the note from a
- * sheet. With `preview: true` it writes nothing and answers the sentence the toast or the sheet shows; without, it saves
- * against the terms as read (`expect`) and answers what was done.
+ * One school's terms (PUT …/terms): the subscription's terms or the note from the card's sheet. With `preview: true` it
+ * writes nothing and answers the sentence the sheet shows; without, it saves against the terms as read (`expect`) and
+ * answers what was done.
  */
 export async function termsAction(schoolId: string, input: unknown): Promise<Said> {
   const f = await words();
@@ -91,41 +81,10 @@ export async function termsAction(schoolId: string, input: unknown): Promise<Sai
     const result = await setSchoolTerms(session, schoolId, parsed.data);
     if ("ok" in result) return refusal(f, result.errorKey);
     if (!parsed.data.preview && result.changed) revalidate(schoolId);
-    const flip = switchOf(parsed.data);
-    if (flip && result.changed) return { ok: true, changed: true, sentence: switchSentence(f, { ...flip, before, after: result.terms, told: result.told, preview: Boolean(parsed.data.preview) }) };
-    const noteOnly = !parsed.data.subscription && !parsed.data.premium && parsed.data.note !== undefined;
+    const noteOnly = !parsed.data.subscription && parsed.data.note !== undefined;
     // Where this save first sets the terms at a school with a partner, the partner's month (C2b), on the operator's screen only.
     const partner = parsed.data.preview && !before.termsSet && result.terms.termsSet ? await partnerPreview(session, schoolId, result.terms) : null;
     return { ok: true, changed: result.changed, sentence: termsChangeSentence(f, { after: result.terms, changed: result.changed, noteOnly, told: result.told, preview: Boolean(parsed.data.preview), partner }) };
-  } catch (error) {
-    return failure(f, error);
-  }
-}
-
-/** A premium switch from a list row: the role, on or off, and the terms the row showed (the note is not on a row). */
-const switchInputSchema = z.object({ role: z.enum(["students", "teachers"]), on: z.boolean(), seen: schoolTermsExpectSchema.omit({ note: true }), preview: z.boolean() }).strict();
-
-/**
- * The server's rule beside it: a body that carries a note must come with the note as read (the review's B-3).
- *
- * A premium switch from the Schools tab, whose row shows the terms but not the operator's note (a row carries none). The save
- * is compared and set against the terms the row showed, so a row gone stale is refused by name as a sheet is; the note goes
- * with them as it stands, since the switch neither shows nor writes it (the review's B-3 guards a form that shows the note).
- */
-export async function premiumSwitchAction(schoolId: string, input: unknown): Promise<Said> {
-  const f = await words();
-  try {
-    const session = await operator();
-    const parsed = switchInputSchema.safeParse(input);
-    if (!parsed.success) return refused(f, parsed.error.issues);
-    const now = await readSchoolTerms(session, schoolId);
-    if ("ok" in now) return refusal(f, now.errorKey);
-    const { role, on, seen, preview } = parsed.data;
-    const expect = { ...seen, note: now.note };
-    const said = await termsAction(schoolId, { premium: { [role]: on }, expect, preview });
-    // A preview answers the terms it was reckoned against, the note included, so that a switch the page sends early to the
-    // terms door, the page going before its toast does, goes with them as this action would (C5 point 1).
-    return said.ok && preview ? { ...said, expect } : said;
   } catch (error) {
     return failure(f, error);
   }
@@ -250,8 +209,8 @@ export async function offerAction(input: unknown): Promise<Said> {
 }
 
 /**
- * One change over the chosen schools (POST …/subscriptions/bulk): a premium switch on or off, or our prices for both parts.
- * "Put on our prices" names each school's terms before it, read with the list.
+ * One change over the chosen schools (POST …/subscriptions/bulk): "Put on our prices", our price for the subscription, which
+ * names each school's terms before it, read with the list.
  */
 export async function bulkAction(input: unknown): Promise<Said> {
   const f = await words();
@@ -260,7 +219,7 @@ export async function bulkAction(input: unknown): Promise<Said> {
     const parsed = bulkBodySchema.safeParse(input);
     if (!parsed.success) return refused(f, parsed.error.issues);
     const chosen = new Set(parsed.data.schoolIds);
-    const rows = parsed.data.action === "OUR_PRICES" ? (await listSubscriptions(session, {})).rows.filter((r) => chosen.has(r.schoolId)) : [];
+    const rows = (await listSubscriptions(session, {})).rows.filter((r) => chosen.has(r.schoolId));
     const before = new Map(rows.map((r) => [r.schoolId, { subscription: r.subscriptionFigure, termsSet: r.termsSet }]));
     const answer = await bulkTerms(session, parsed.data);
     if ("ok" in answer) return refusal(f, answer.errorKey);
@@ -268,7 +227,7 @@ export async function bulkAction(input: unknown): Promise<Said> {
     // "Put on our prices…" first sets the terms of a school whose terms are not set: its partner's month, today and once set
     // at our prices, for each partner it touches (C4a point 9 (iii)); in the preview, the operator's screen only.
     const partners: { school: string; partner: string; today: PartnerReading; once: PartnerReading }[] = [];
-    if (parsed.data.preview && parsed.data.action === "OUR_PRICES") {
+    if (parsed.data.preview) {
       const offer = await readOffer();
       const changed = new Set(answer.changed.map((c) => c.schoolId));
       for (const r of rows.filter((r) => !r.termsSet && changed.has(r.schoolId))) {
@@ -277,7 +236,7 @@ export async function bulkAction(input: unknown): Promise<Said> {
         if (month) partners.push({ school: r.name, ...month });
       }
     }
-    return { ok: true, changed: answer.changed.length > 0, sentence: bulkSentence(f, { action: parsed.data.action, answer, before, partners }) };
+    return { ok: true, changed: answer.changed.length > 0, sentence: bulkSentence(f, { answer, before, partners }) };
   } catch (error) {
     return failure(f, error);
   }
