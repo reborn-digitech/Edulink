@@ -11,8 +11,6 @@ import {
   offerChangeEntrySchema,
   planPriceProblem,
   plansOpenShown,
-  premiumBilling,
-  premiumTerms,
   renewalReached,
   schoolPlanPrices,
   subscriptionTerms,
@@ -44,7 +42,6 @@ import { lockPlanPrices } from "./plan-price-lock";
 import { audit, type AuditTx } from "./audit";
 import { assertSuperuser } from "./superuser";
 import { forTenant } from "./tenant-context";
-import { activePlans } from "./person-plans";
 import { addDaysToKey, safeTimeZone, todayKey } from "./dates";
 import type { ActiveContext } from "./session";
 
@@ -59,8 +56,7 @@ import type { ActiveContext } from "./session";
  * form read, with its audit rows inside it: the operator's log (no school) and, for a school's terms, the school's own
  * log, which its safety centre shows. The office and the head are told, best-effort, after the write: when premium goes
  * on or off or the terms are set or moved; never about a note, and never a school whose terms are not set about a
- * price. Premium is billed only while its plan is asked for (the owner's "Not billed until then", 21 November 2026; C3
- * and C3a). RECORDED, never collected (decision 0003). Nothing here opens or closes a door: no school's premium covers
+ * price. RECORDED, never collected (decision 0003). Nothing here opens or closes a door: no school's premium covers
  * anyone (decision 0012, decision 1), and the read-only pause comes with the lock (phase 12).
  */
 
@@ -144,14 +140,14 @@ function sameChip(a: PartTermsBody, b: PartTermsBody): boolean {
   return x.price === y.price && x.discount === y.discount;
 }
 
-type Figures = { subscription: PartTerms | null; premium: PartTerms };
-function figuresOf(row: Pick<TermsRow, "kind" | "plan" | "subscriptionPricePaise" | "subscriptionDiscountBps" | "premiumPricePaise" | "premiumDiscountBps">, offer: Offer): Figures {
+/** A school's figure: its subscription a student a year, the bill's one part (decision 0012, point 27). */
+type Figures = { subscription: PartTerms | null };
+function figuresOf(row: Pick<TermsRow, "kind" | "plan" | "subscriptionPricePaise" | "subscriptionDiscountBps">, offer: Offer): Figures {
   return {
     subscription: subscriptionTerms(
       { kind: row.kind, planCode: row.plan?.code ?? null, own: { pricePaise: row.subscriptionPricePaise, discountBps: row.subscriptionDiscountBps } },
       { pricePaise: offer.subscriptionPricePaise, discountBps: offer.subscriptionDiscountBps },
     ),
-    premium: premiumTerms({ pricePaise: row.premiumPricePaise, discountBps: row.premiumDiscountBps }, { pricePaise: offer.premiumPricePaise, discountBps: offer.premiumDiscountBps }),
   };
 }
 
@@ -167,18 +163,13 @@ export async function newestPupils(schoolIds: string[]): Promise<Map<string, num
   return new Map(rows.map((r) => [r.schoolId, r.pupils]));
 }
 
-/**
- * A school's terms on read. `asked` is the plans the operator has made active (activePlans): premium is billed only while
- * its plan is asked for (the owner's "Not billed until then", C3), and with premium on and not billed the view says why,
- * its terms not set first, then the plan (C3a).
- */
-function viewOf(row: TermsRow, offer: Offer, pupils: number | null, now: Date, asked: ReadonlySet<string>): SchoolTerms {
-  const { subscription, premium } = figuresOf(row, offer);
+/** A school's terms on read; its bill is its subscription alone (decision 0012, point 27). */
+function viewOf(row: TermsRow, offer: Offer, pupils: number | null, now: Date): SchoolTerms {
+  const { subscription } = figuresOf(row, offer);
   const zone = safeTimeZone(row.timezone);
   const status = statusOf(row.subscriptionStatus);
   const renewsOn = dayOf(row.subscriptionDueAt);
   const termsSet = row.termsSetAt !== null;
-  const premiumBill = premiumBilling({ termsSet, students: row.premiumStudents, teachers: row.premiumTeachers }, asked);
   const state = termsState({
     status,
     dueDay: renewsOn,
@@ -200,10 +191,6 @@ function viewOf(row: TermsRow, offer: Offer, pupils: number | null, now: Date, a
     premiumStudents: row.premiumStudents,
     premiumTeachers: row.premiumTeachers,
     premium: chipOf(row.premiumPricePaise, row.premiumDiscountBps),
-    premiumFigure: premium,
-    premiumBilled: premiumBill.billed,
-    premiumNotBilled: premiumBill.notBilled,
-    premiumWaitsFor: premiumBill.waitsFor,
     note: row.termsNote ?? null,
     status,
     startsOn: dayOf(row.subscriptionStartsAt),
@@ -213,7 +200,7 @@ function viewOf(row: TermsRow, offer: Offer, pupils: number | null, now: Date, a
     stateDay: state.day,
     noTierChosen: state.noTierChosen,
     pupils,
-    bill: billFor({ pupils, termsSet, renewalDay: renewsOn, subscription, premium, premiumOn: premiumBill.billed }),
+    bill: billFor({ pupils, termsSet, renewalDay: renewsOn, subscription }),
   };
 }
 
@@ -222,8 +209,8 @@ export async function readSchoolTerms(session: ActiveContext, schoolId: string, 
   assertSuperuser(session);
   const row = await db.school.findUnique({ where: { id: schoolId }, select: TERMS_SELECT });
   if (!row) return refusal("root.noSuchSchool");
-  const [offer, pupils, asked] = await Promise.all([readOffer(), newestPupils([schoolId]), activePlans()]);
-  return viewOf(row, offer, pupils.get(schoolId) ?? null, now, asked);
+  const [offer, pupils] = await Promise.all([readOffer(), newestPupils([schoolId])]);
+  return viewOf(row, offer, pupils.get(schoolId) ?? null, now);
 }
 
 /** Thrown inside a write's transaction when the row moved since it was read; answered as the matching refusal. */
@@ -336,11 +323,11 @@ export async function setSchoolTerms(session: ActiveContext, schoolId: string, b
   if (schoolSees) data.termsSetAt = now;
 
   const after: TermsRow = { ...row, ...(data as Partial<TermsRow>) };
-  const [offer, pupils, asked] = await Promise.all([readOffer(), newestPupils([schoolId]), activePlans()]);
+  const [offer, pupils] = await Promise.all([readOffer(), newestPupils([schoolId])]);
   const changed = schoolSees || Object.keys(switched).length > 0 || noteChanged;
   const tells = schoolSees || Object.keys(switched).length > 0;
-  if (!changed) return { preview: Boolean(body.preview), terms: viewOf(row, offer, pupils.get(schoolId) ?? null, now, asked), changed: false, told: 0 };
-  if (body.preview) return { preview: true, terms: viewOf(after, offer, pupils.get(schoolId) ?? null, now, asked), changed: true, told: tells ? await officeCount(session, [schoolId]) : 0 };
+  if (!changed) return { preview: Boolean(body.preview), terms: viewOf(row, offer, pupils.get(schoolId) ?? null, now), changed: false, told: 0 };
+  if (body.preview) return { preview: true, terms: viewOf(after, offer, pupils.get(schoolId) ?? null, now), changed: true, told: tells ? await officeCount(session, [schoolId]) : 0 };
 
   try {
     await db.$tenantTransaction(async (tx: unknown) => {
@@ -381,7 +368,7 @@ export async function setSchoolTerms(session: ActiveContext, schoolId: string, b
   }
   const told = tells ? await tellOffices(session, [{ id: row.id, name: row.name }]) : 0;
   const fresh = await db.school.findUniqueOrThrow({ where: { id: schoolId }, select: TERMS_SELECT });
-  return { preview: false, terms: viewOf(fresh, offer, pupils.get(schoolId) ?? null, now, asked), changed: true, told };
+  return { preview: false, terms: viewOf(fresh, offer, pupils.get(schoolId) ?? null, now), changed: true, told };
 }
 
 /* -------------------------------------------------------------------------- */
@@ -693,8 +680,8 @@ export async function bulkPlansOpen(session: ActiveContext, body: PlansOpenBulkB
 /**
  * Change our offer: both parts, the free months, the onboarding ticks. Compared and set against the offer as read (no
  * row: null). Every school whose terms are set and that follows our price or has its own discount moves at once; a
- * school with its own price, and one whose terms are not set, does not. Premium moves only a school whose premium is
- * billed (only while its plan is asked for, C3 and C3a). The answer names each move, the year's difference at the newest
+ * school with its own price, and one whose terms are not set, does not. A change of our premium price moves no school, as
+ * no bill carries premium (decision 0012, point 27). The answer names each move, the year's difference at the newest
  * count, and how many schools are told. A preview writes nothing.
  */
 export async function updateOffer(session: ActiveContext, body: OfferBody, now: Date = new Date(), scope?: { schoolIds: string[] }): Promise<OfferChange | Refusal> {
@@ -715,22 +702,17 @@ export async function updateOffer(session: ActiveContext, body: OfferBody, now: 
   };
   // The suites' scope keeps the moves and the notices to their own schools; the door never passes one.
   const schools = await db.school.findMany({ where: { removedAt: null, ...(scope ? { id: { in: scope.schoolIds } } : {}) }, select: TERMS_SELECT, orderBy: { name: "asc" } });
-  const [pupils, asked] = await Promise.all([newestPupils(schools.map((s) => s.id)), activePlans()]);
+  const pupils = await newestPupils(schools.map((s) => s.id));
   const moves: OfferChange["moves"] = [];
   const told = new Map<string, string>();
   let ownPrice = 0;
   let notSet = 0;
-  let premiumNotBilled = 0;
   let yearDeltaPaise = 0;
-  // Which of our parts this change moves: a school is held by its own price only on a part that changes (the review of phase 5, A2).
+  // Whether this change moves our subscription's figure: a school is held by its own price only where it does (the review of phase 5, A2).
   const subscriptionChanges = current.subscriptionPricePaise !== next.subscriptionPricePaise || current.subscriptionDiscountBps !== next.subscriptionDiscountBps;
-  const premiumChanges = current.premiumPricePaise !== next.premiumPricePaise || current.premiumDiscountBps !== next.premiumDiscountBps;
   for (const school of schools) {
     const before = figuresOf(school, current);
     const after = figuresOf(school, next);
-    const billed = premiumBilling({ termsSet: school.termsSetAt !== null, students: school.premiumStudents, teachers: school.premiumTeachers }, asked).billed;
-    // A premium price that moves with ours where premium is not billed: no move is listed, but the price is the new one (A1).
-    if (!billed && before.premium.paysPaise !== after.premium.paysPaise) premiumNotBilled += 1;
     if (!school.termsSetAt) {
       notSet += 1;
       continue;
@@ -738,8 +720,8 @@ export async function updateOffer(session: ActiveContext, body: OfferBody, now: 
     const count = pupils.get(school.id) ?? 0;
     // The year's difference counts exactly what the totals count (totalsOf, rule 8: real schools, terms set, Trial, Active or
     // Due, recording open, with a subscription figure, a count and a renewal, so with a bill), so it agrees with the year
-    // billed beside it: a college with no tier is not in it, though its premium figure moves; a school that left is listed
-    // but not told about a price (rule 10).
+    // billed beside it: a college with no tier is not in it; a school that left is listed but not told about a price
+    // (rule 10).
     const status = statusOf(school.subscriptionStatus);
     const counted = !school.isTestFixture && (status === "TRIAL" || status === "ACTIVE" || status === "DUE") && school.recordingClosedAt === null && after.subscription !== null && pupils.has(school.id) && school.subscriptionDueAt !== null;
     const tellable = status !== "ENDED";
@@ -750,19 +732,11 @@ export async function updateOffer(session: ActiveContext, body: OfferBody, now: 
       if (tellable) told.set(school.id, school.name);
       moved = true;
     }
-    // Premium moves only where it is billed, only while its plan is asked for (C3, C3a): elsewhere its figure moves unseen,
-    // nobody is told, and the school's bill gains the line, at the price then in force, once the plan is asked for.
-    if (billed && before.premium.paysPaise !== after.premium.paysPaise) {
-      moves.push({ schoolId: school.id, name: school.name, part: "PREMIUM", beforePaise: before.premium.paysPaise, afterPaise: after.premium.paysPaise, source: after.premium.source });
-      if (counted) yearDeltaPaise += (after.premium.paysPaise - before.premium.paysPaise) * count;
-      if (tellable) told.set(school.id, school.name);
-      moved = true;
-    }
-    // Not moving, held by its own price on a part that changes, and moving on no part (A2).
-    if (!moved && ((subscriptionChanges && school.subscriptionPricePaise !== null) || (premiumChanges && school.premiumPricePaise !== null))) ownPrice += 1;
+    // Not moving, held by its own price where our subscription's figure changes (A2).
+    if (!moved && subscriptionChanges && school.subscriptionPricePaise !== null) ownPrice += 1;
   }
   const unchanged = { ownPrice, notSet };
-  if (body.preview) return { preview: true, offer: offerView(next), moves, unchanged, premiumNotBilled, yearDeltaPaise, told: await officeCount(session, [...told.keys()]) };
+  if (body.preview) return { preview: true, offer: offerView(next), moves, unchanged, yearDeltaPaise, told: await officeCount(session, [...told.keys()]) };
 
   let saved: Offer;
   try {
@@ -804,7 +778,7 @@ export async function updateOffer(session: ActiveContext, body: OfferBody, now: 
     throw error;
   }
   const toldPeople = await tellOffices(session, [...told].map(([id, name]) => ({ id, name })));
-  return { preview: false, offer: offerView(saved), moves, unchanged, premiumNotBilled, yearDeltaPaise, told: toldPeople };
+  return { preview: false, offer: offerView(saved), moves, unchanged, yearDeltaPaise, told: toldPeople };
 }
 
 /** The live schools that count toward the year billed: real, terms set, running (Trial, Active, Due), recording open, with a count and a figure. Exported for its suite. */
@@ -831,9 +805,9 @@ export function totalsOf(views: { view: SchoolTerms; fixture: boolean; closed: b
 /** Our offer, how the live schools stand against it, and the year billed. */
 export async function readOfferAnswer(session: ActiveContext, now: Date = new Date()): Promise<SchoolOfferAnswer> {
   assertSuperuser(session);
-  const [offer, schools, asked] = await Promise.all([readOffer(), db.school.findMany({ where: { removedAt: null }, select: TERMS_SELECT }), activePlans()]);
+  const [offer, schools] = await Promise.all([readOffer(), db.school.findMany({ where: { removedAt: null }, select: TERMS_SELECT })]);
   const pupils = await newestPupils(schools.map((s) => s.id));
-  const views = schools.map((s) => ({ view: viewOf(s, offer, pupils.get(s.id) ?? null, now, asked), fixture: s.isTestFixture, closed: s.recordingClosedAt !== null }));
+  const views = schools.map((s) => ({ view: viewOf(s, offer, pupils.get(s.id) ?? null, now), fixture: s.isTestFixture, closed: s.recordingClosedAt !== null }));
   return { offer: offerView(offer), groups: groupsOf(views.map((v) => v.view)), totals: totalsOf(views), recent: await recentOfferChanges() };
 }
 
@@ -857,9 +831,9 @@ export function groupsOf(views: Pick<SchoolTerms, "premiumStudents" | "premiumTe
 /** The year billed across the live schools at today's prices, last count (rule 8), as the Schools tab and our offer total it: the dashboard's tile. */
 export async function billedYear(session: ActiveContext, now: Date = new Date()): Promise<SchoolOfferAnswer["totals"]> {
   assertSuperuser(session);
-  const [offer, schools, asked] = await Promise.all([readOffer(), db.school.findMany({ where: { removedAt: null }, select: TERMS_SELECT }), activePlans()]);
+  const [offer, schools] = await Promise.all([readOffer(), db.school.findMany({ where: { removedAt: null }, select: TERMS_SELECT })]);
   const pupils = await newestPupils(schools.map((s) => s.id));
-  return totalsOf(schools.map((s) => ({ view: viewOf(s, offer, pupils.get(s.id) ?? null, now, asked), fixture: s.isTestFixture, closed: s.recordingClosedAt !== null })));
+  return totalsOf(schools.map((s) => ({ view: viewOf(s, offer, pupils.get(s.id) ?? null, now), fixture: s.isTestFixture, closed: s.recordingClosedAt !== null })));
 }
 
 /** The last ten changes of our offer, newest first, from the operator's own log (§5): when, why, before and after. */
@@ -877,17 +851,18 @@ async function recentOfferChanges(): Promise<SchoolOfferAnswer["recent"]> {
 export async function listSubscriptions(session: ActiveContext, query: SubscriptionsQuery, now: Date = new Date()): Promise<SubscriptionsAnswer> {
   assertSuperuser(session);
   const q = query.q?.trim().toLowerCase() ?? "";
-  const [offer, schools, asked] = await Promise.all([readOffer(), db.school.findMany({ where: { removedAt: null }, select: TERMS_SELECT, orderBy: { name: "asc" } }), activePlans()]);
+  const [offer, schools] = await Promise.all([readOffer(), db.school.findMany({ where: { removedAt: null }, select: TERMS_SELECT, orderBy: { name: "asc" } })]);
   const pupils = await newestPupils(schools.map((s) => s.id));
-  const all = schools.map((s) => ({ view: viewOf(s, offer, pupils.get(s.id) ?? null, now, asked), fixture: s.isTestFixture, closed: s.recordingClosedAt !== null, zone: safeTimeZone(s.timezone) }));
+  const all = schools.map((s) => ({ view: viewOf(s, offer, pupils.get(s.id) ?? null, now), fixture: s.isTestFixture, closed: s.recordingClosedAt !== null, zone: safeTimeZone(s.timezone) }));
   const keep = all.filter(({ view, closed, zone }) => {
     if (q && !view.name.toLowerCase().includes(q)) return false;
     const premiumOn = view.premiumStudents || view.premiumTeachers;
     if (query.premium === "on" && !premiumOn) return false;
     if (query.premium === "off" && premiumOn) return false;
     if (query.terms === "notset" && view.termsSet) return false;
-    // Ours: both parts at our prices; own: either part on its own terms, as the Prices tab lists them (the review of phase 5, B6).
-    const own = view.subscription.mode !== "OURS" || view.premium.mode !== "OURS";
+    // Ours: the subscription at our price; own: on its own terms, as the Prices tab lists them (the review of phase 5, B6). A
+    // school's premium terms put nothing on its bill (decision 0012, point 27), so they make no school's terms its own.
+    const own = view.subscription.mode !== "OURS";
     if (query.terms === "ours" && (!view.termsSet || own)) return false;
     if (query.terms === "own" && (!view.termsSet || !own)) return false;
     const today = todayKey(zone, now);
@@ -994,23 +969,20 @@ export async function bulkTerms(session: ActiveContext, body: BulkBody, now: Dat
 }
 
 /**
- * The school's own read-only card (GET /api/v1/office/subscription), for its office and head: both parts as they
- * stand, free until, renews on, and whether recording is paused. Terms not set: no figure (the brief's "not recorded
+ * The school's own read-only card (GET /api/v1/office/subscription), for its office and head: its subscription as it
+ * stands, free until, renews on, and whether recording is paused. Terms not set: no figure (the brief's "not recorded
  * yet"). Read through the school's own row, inside its fence.
  */
 export async function officeSubscription(ctx: ActiveContext, now: Date = new Date()): Promise<OfficeSubscription> {
   if (!ctx.schoolId) throw new Error("officeSubscription: no school in the session");
-  const [row, offer, asked, saleDays] = await Promise.all([db.school.findUniqueOrThrow({ where: { id: ctx.schoolId }, select: TERMS_SELECT }), readOffer(), activePlans(), planSaleDays()]);
-  const view = viewOf(row, offer, null, now, asked);
+  const [row, offer, saleDays] = await Promise.all([db.school.findUniqueOrThrow({ where: { id: ctx.schoolId }, select: TERMS_SELECT }), readOffer(), planSaleDays()]);
+  const view = viewOf(row, offer, null, now);
   // Who may enroll here (decision 0012, point 25): read only once the first day people could buy is on record.
   const plansOpenHere = saleDays.firstOnSale ? await db.school.findUniqueOrThrow({ where: { id: ctx.schoolId }, select: { kind: true, studentPlanOpen: true, teacherPlanOpen: true } }) : null;
   return {
     termsSet: view.termsSet,
+    // Terms not set: no figure, "not recorded yet" (§2.6).
     subscriptionFigure: view.termsSet ? view.subscriptionFigure : null,
-    // Terms not set: no figure for either part, "not recorded yet" (§2.6), though premium may be on.
-    // A premium price only while premium is on and billed (C2b; the review's C-1): with both switches off the card says the
-    // add-on is not on, with no price; on and its plan not asked for, "No charge for it yet" (C3); terms not set, "not recorded yet".
-    premium: { students: view.premiumStudents, teachers: view.premiumTeachers, figure: view.premiumBilled ? view.premiumFigure : null, billed: view.premiumBilled, notBilled: view.premiumNotBilled },
     freeUntil: view.status === "TRIAL" ? view.renewsOn : null,
     renewsOn: view.renewsOn,
     state: view.state,

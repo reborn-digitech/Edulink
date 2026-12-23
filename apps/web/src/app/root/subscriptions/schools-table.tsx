@@ -26,7 +26,6 @@ export type SchoolRow = {
   college: boolean;
   termsSet: boolean;
   pays: string | null;
-  premium: string;
   students: boolean;
   teachers: boolean;
   renews: string | null;
@@ -598,7 +597,7 @@ export function SchoolsTable({ rows }: { rows: SchoolRow[] }) {
               <th scope="colgroup" className="border-b border-border pt-2 pr-3">
                 {t("subs.colGroupSubscription")}
               </th>
-              <th scope="colgroup" colSpan={showPlans ? 5 : 3} className="border-b border-border pt-2 pr-3">
+              <th scope="colgroup" colSpan={showPlans ? 4 : 2} className="border-b border-border pt-2 pr-3">
                 {t("subs.colGroupPremium")}
               </th>
               <th scope="col" rowSpan={2} className="py-2 pr-3 align-bottom">
@@ -617,9 +616,6 @@ export function SchoolsTable({ rows }: { rows: SchoolRow[] }) {
               </th>
               <th scope="col" className="py-2 pr-3">
                 {t("subs.colTeachers")}
-              </th>
-              <th scope="col" className="py-2 pr-3">
-                {t("subs.colPremiumPrice")}
               </th>
               {showPlans && (
                 <>
@@ -664,11 +660,6 @@ export function SchoolsTable({ rows }: { rows: SchoolRow[] }) {
                 </td>
                 <td className="py-1 pr-3">{switchCell(row, "students")}</td>
                 <td className="py-1 pr-3">{switchCell(row, "teachers")}</td>
-                <td className="py-2 pr-3 text-xs text-fg-muted">
-                  <Link href={`/root/${row.id}?sheet=premium#subscription`} className="hover:underline">
-                    {row.premium}
-                  </Link>
-                </td>
                 {showPlans && (
                   <>
                     <td className="py-1 pr-3">{planCell(row, "students")}</td>

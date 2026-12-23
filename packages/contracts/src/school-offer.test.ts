@@ -27,8 +27,6 @@ import {
   partTermsSchema,
   paymentBodySchema,
   paysPaise,
-  premiumBilling,
-  premiumTerms,
   renewalFrom,
   renewalOverAYear,
   renewalReached,
@@ -51,7 +49,6 @@ import * as contracts from "./index";
  */
 const OURS = { pricePaise: OFFER_START.subscriptionPricePaise, discountBps: OFFER_START.subscriptionDiscountBps };
 const OURS_20 = { pricePaise: 10_000, discountBps: 2_000 };
-const PREMIUM_OURS = { pricePaise: OFFER_START.premiumPricePaise, discountBps: OFFER_START.premiumDiscountBps };
 const school = (own: { pricePaise?: number | null; discountBps?: number | null } = {}, kind = "SCHOOL", planCode: string | null = null) => ({ kind, planCode, own });
 
 describe("the starting offer and the coded lists", () => {
@@ -101,7 +98,6 @@ describe("the subscription at a school", () => {
   });
   it("never an own price and an own discount both", () => {
     expect(() => subscriptionTerms(school({ pricePaise: 12_000, discountBps: 1_000 }), OURS)).toThrow(RangeError);
-    expect(() => premiumTerms({ pricePaise: 6_000, discountBps: 1_000 }, PREMIUM_OURS)).toThrow(RangeError);
   });
 });
 
@@ -118,81 +114,42 @@ describe("the subscription at a college: its tier", () => {
   });
 });
 
-describe("the premium add-on, at every kind as a school's subscription", () => {
-  it("follows ours, own discount, own price", () => {
-    expect(premiumTerms({}, PREMIUM_OURS)).toEqual({ basePaise: 5_000, discountBps: 0, paysPaise: 5_000, source: "OURS", tierCode: null });
-    expect(premiumTerms({ discountBps: 5_000 }, PREMIUM_OURS)).toMatchObject({ paysPaise: 2_500, source: "OWN_DISCOUNT" });
-    expect(premiumTerms({ pricePaise: 7_500 }, { pricePaise: 5_000, discountBps: 2_000 })).toMatchObject({ discountBps: 0, paysPaise: 7_500, source: "OWN_PRICE" });
-  });
-});
-
-describe("the bill, on read at today's prices: the newest count of pupils × each part's figure", () => {
+describe("the bill, on read at today's prices: the newest count of pupils × the subscription's figure (decision 0012, point 27)", () => {
   const sub = subscriptionTerms(school({ discountBps: 2_000 }), OURS);
-  const premium = premiumTerms({}, PREMIUM_OURS);
-  it("412 × (₹80 + ₹50) = ₹53,560, a line a part", () => {
-    expect(billFor({ pupils: 412, termsSet: true, renewalDay: "2027-05-21", subscription: sub, premium, premiumOn: true })).toEqual({
-      pupils: 412,
-      lines: [
-        { part: "SUBSCRIPTION", perStudentPaise: 8_000, totalPaise: 3_296_000 },
-        { part: "PREMIUM", perStudentPaise: 5_000, totalPaise: 2_060_000 },
-      ],
-      totalPaise: 5_356_000,
-    });
+  it("412 × ₹80 = ₹32,960, the subscription's one line", () => {
+    expect(billFor({ pupils: 412, termsSet: true, renewalDay: "2027-05-21", subscription: sub })).toEqual({ pupils: 412, lines: [{ part: "SUBSCRIPTION", perStudentPaise: 8_000, totalPaise: 3_296_000 }], totalPaise: 3_296_000 });
   });
-  it("premium off (neither switch on) is no premium line; a part free by agreement is no line", () => {
-    expect(billFor({ pupils: 412, termsSet: true, renewalDay: "2027-05-21", subscription: sub, premium, premiumOn: false })?.totalPaise).toBe(3_296_000);
-    expect(billFor({ pupils: 412, termsSet: true, renewalDay: "2027-05-21", subscription: sub, premium: null, premiumOn: true })?.totalPaise).toBe(3_296_000);
-    const free = premiumTerms({ discountBps: 10_000 }, PREMIUM_OURS);
-    expect(billFor({ pupils: 412, termsSet: true, renewalDay: "2027-05-21", subscription: sub, premium: free, premiumOn: true })?.lines.map((l) => l.part)).toEqual(["SUBSCRIPTION"]);
-  });
-  it("no bill without terms, a renewal, a count, or a subscription figure (a college with no tier)", () => {
-    expect(billFor({ pupils: 412, termsSet: false, renewalDay: "2027-05-21", subscription: sub, premium, premiumOn: true })).toBeNull();
-    expect(billFor({ pupils: 412, termsSet: true, renewalDay: null, subscription: sub, premium, premiumOn: true })).toBeNull();
-    expect(billFor({ pupils: null, termsSet: true, renewalDay: "2027-05-21", subscription: sub, premium, premiumOn: true })).toBeNull();
-    expect(billFor({ pupils: 412, termsSet: true, renewalDay: "2027-05-21", subscription: null, premium, premiumOn: true })).toBeNull();
-  });
-});
-
-describe("premium billed only while its plan is asked for (the owner's \"Not billed until then\", 21 November 2026; C3 and C3a)", () => {
-  const sub = subscriptionTerms(school({ discountBps: 2_000 }), OURS);
-  const premium = premiumTerms({}, PREMIUM_OURS);
-  const asked = (...plans: string[]) => new Set(plans);
-  const set = (students: boolean, teachers: boolean) => ({ termsSet: true, students, teachers });
-  const bill = (on: { termsSet: boolean; students: boolean; teachers: boolean }, plans: Set<string>) =>
-    billFor({ pupils: 412, termsSet: on.termsSet, renewalDay: "2027-05-21", subscription: sub, premium, premiumOn: premiumBilling(on, plans).billed });
-  it("Students on and the Student plan not asked for: no premium line, and why; asked for: the line", () => {
-    expect(premiumBilling(set(true, false), asked())).toEqual({ billed: false, notBilled: "PLAN_NOT_ASKED", waitsFor: ["STUDENT"] });
-    expect(bill(set(true, false), asked())?.lines.map((l) => l.part)).toEqual(["SUBSCRIPTION"]);
-    expect(premiumBilling(set(true, false), asked("STUDENT"))).toEqual({ billed: true, notBilled: null, waitsFor: [] });
-    expect(bill(set(true, false), asked("STUDENT"))?.totalPaise).toBe(5_356_000);
-    // The Expert plan is no part of premium.
-    expect(premiumBilling(set(true, false), asked("EXPERT"))).toEqual({ billed: false, notBilled: "PLAN_NOT_ASKED", waitsFor: ["STUDENT"] });
-  });
-  it("Teachers premium only, with only the Student plan asked for: no line, and the Teacher plan named", () => {
-    expect(premiumBilling(set(false, true), asked("STUDENT"))).toEqual({ billed: false, notBilled: "PLAN_NOT_ASKED", waitsFor: ["TEACHER"] });
-    expect(bill(set(false, true), asked("STUDENT"))?.totalPaise).toBe(3_296_000);
-    expect(premiumBilling(set(false, true), asked("TEACHER"))).toEqual({ billed: true, notBilled: null, waitsFor: [] });
-  });
-  it("both switches with one plan asked for: the line, once; with none asked for, both plans named", () => {
-    for (const plan of ["STUDENT", "TEACHER"]) {
-      const lines = bill(set(true, true), asked(plan))!.lines;
-      expect(lines.filter((l) => l.part === "PREMIUM")).toHaveLength(1);
-      expect(lines.reduce((sum, l) => sum + l.totalPaise, 0)).toBe(5_356_000);
-    }
-    expect(premiumBilling(set(true, true), asked())).toEqual({ billed: false, notBilled: "PLAN_NOT_ASKED", waitsFor: ["STUDENT", "TEACHER"] });
-  });
-  it("terms not set: not billed, and that is the reason first, whatever is asked for (C3a); the plan not asked for is named too, so a sentence can name every thing that stands (C7a point 2b)", () => {
-    const notSet = { termsSet: false, students: true, teachers: false };
-    expect(premiumBilling(notSet, asked())).toEqual({ billed: false, notBilled: "TERMS_NOT_SET", waitsFor: ["STUDENT"] });
-    expect(premiumBilling(notSet, asked("STUDENT"))).toEqual({ billed: false, notBilled: "TERMS_NOT_SET", waitsFor: [] });
-    expect(bill(notSet, asked("STUDENT"))).toBeNull();
-  });
-  it("premium off is not billed and needs no reason, whatever is asked for; the partner's month never changes with any of this", () => {
-    expect(premiumBilling(set(false, false), asked("STUDENT", "TEACHER"))).toEqual({ billed: false, notBilled: null, waitsFor: [] });
-    expect(premiumBilling({ termsSet: false, students: false, teachers: false }, asked())).toEqual({ billed: false, notBilled: null, waitsFor: [] });
-    // A partner's base is the subscription's alone: subscriptionMonthPaise takes no premium, billed or not.
+  it("a school's bill has one part where its premium columns say on: what an older caller sends of premium is not read, and the bill's contract takes no premium line", () => {
+    const older = { pupils: 412, termsSet: true, renewalDay: "2027-05-21", subscription: sub, premium: { basePaise: 5_000, discountBps: 0, paysPaise: 5_000, source: "OURS", tierCode: null }, premiumOn: true } as unknown as Parameters<typeof billFor>[0];
+    expect(billFor(older)?.lines.map((l) => l.part), "the parts").toEqual(["SUBSCRIPTION"]);
+    expect(billFor(older)?.totalPaise, "the total").toBe(3_296_000);
+    const withPremium = { pupils: 412, lines: [{ part: "SUBSCRIPTION", perStudentPaise: 8_000, totalPaise: 3_296_000 }, { part: "PREMIUM", perStudentPaise: 5_000, totalPaise: 2_060_000 }], totalPaise: 5_356_000 };
+    expect(contracts.billSchema.safeParse(withPremium).success, "a premium line").toBe(false);
+    // A partner's base is the subscription's alone, as it was.
     expect(subscriptionMonthPaise(sub, 412)).toBe(Math.round((8_000 * 412) / 12));
   });
+  it("a subscription free by agreement is no line", () => {
+    const free = subscriptionTerms(school({ discountBps: 10_000 }), OURS);
+    expect(billFor({ pupils: 412, termsSet: true, renewalDay: "2027-05-21", subscription: free })).toEqual({ pupils: 412, lines: [], totalPaise: 0 });
+  });
+  it("no bill without terms, a renewal, a count, or a subscription figure (a college with no tier)", () => {
+    expect(billFor({ pupils: 412, termsSet: false, renewalDay: "2027-05-21", subscription: sub })).toBeNull();
+    expect(billFor({ pupils: 412, termsSet: true, renewalDay: null, subscription: sub })).toBeNull();
+    expect(billFor({ pupils: null, termsSet: true, renewalDay: "2027-05-21", subscription: sub })).toBeNull();
+    expect(billFor({ pupils: 412, termsSet: true, renewalDay: "2027-05-21", subscription: null })).toBeNull();
+  });
+});
+
+describe("the contracts keep no rule of premium's billing (decision 0012, point 27)", () => {
+  it("no premium figure, billing or reason in a school's terms, the office's card or our offer's change, and no rule that works them out", () => {
+    for (const key of ["premiumFigure", "premiumBilled", "premiumNotBilled", "premiumWaitsFor"]) expect(Object.keys(contracts.schoolTermsSchema.shape), key).not.toContain(key);
+    expect(Object.keys(contracts.officeSubscriptionSchema.shape), "the office's card").not.toContain("premium");
+    expect(Object.keys(contracts.offerChangeSchema.shape), "our offer's change").not.toContain("premiumNotBilled");
+    for (const name of ["premiumBilling", "premiumTerms", "PREMIUM_NOT_BILLED"]) expect(name in contracts, name).toBe(false);
+  });
+});
+
+describe("onboarding's body (decision 0012, point 29)", () => {
   it("the onboarding body takes who may enroll as two ticks, or none, and refuses a premium as invalid (decision 0012, point 29)", () => {
     const body = { name: "ZZ School", contactEmail: "office@zz.test", timezone: "Asia/Kolkata", adminEmail: "admin@zz.test" };
     const read = (sent: Record<string, unknown>) => (contracts.operatorOnboardBodySchema.safeParse({ ...body, ...sent }).success ? "taken" : "refused");
@@ -599,8 +556,8 @@ describe("a partner's share covers only the year paid for (the owner's ruling of
 
 describe("the office's own card's answer (GET /api/v1/office/subscription)", () => {
   it("the office's answer parses with no plansOpen, as a server from before the field sends it, and with a null one: neither names who may enroll, and an answer that carries the three facts keeps them (a guard)", () => {
-    // A whole answer, less the field: terms not set, no figure, the premium add-on off, no dates, recording open.
-    const answer = { termsSet: false, subscriptionFigure: null, premium: { students: false, teachers: false, figure: null, billed: false, notBilled: null }, freeUntil: null, renewsOn: null, state: SCHOOL_TERMS_STATES[0], recording: { paused: false, since: null } };
+    // A whole answer, less the field: terms not set, no figure, no dates, recording open.
+    const answer = { termsSet: false, subscriptionFigure: null, freeUntil: null, renewsOn: null, state: SCHOOL_TERMS_STATES[0], recording: { paused: false, since: null } };
     const older = officeSubscriptionSchema.safeParse(answer);
     expect(older.success, "an answer with no plansOpen parses").toBe(true);
     expect(older.success ? (older.data.plansOpen ?? null) : "not parsed", "what it names").toBeNull();

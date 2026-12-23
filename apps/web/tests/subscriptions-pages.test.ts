@@ -1,7 +1,7 @@
 /**
  * The subscription console's pages, rendered (decision 0010; the brief's §2.1 to §2.3, phase 5): the Schools tab, the Prices
  * tab and a school's "Subscription and premium" card, each as the operator reads it, with the words the server gives them
- * (C2's lines, the cells, the reasons premium is not billed, the card's lines, the corrections' read-only payment). The pages
+ * (C2's lines, the cells, the card's lines, the corrections' read-only payment). The pages
  * run as they do in the app, against ZZ schools of this suite's own, signed in as a ZZ operator; the client parts render as
  * the server first sends them. No plan is asked for (person-plans.ts under VITEST), so C2's line stands.
  */
@@ -117,12 +117,13 @@ describe("the Schools tab (§2.1)", () => {
     expect(html).toContain(t("subs.colGroupPremium"));
     expect(html).toContain(`>${t("subs.filterTerms")}<`);
     expect(html).toContain(t("subs.forAllSchools"));
-    // Banyan: its own 20 % off ours; premium on and not billed while the Student plan is not asked for (C3).
+    // Banyan: its own 20 % off ours, its premium on, which no column prices: no bill carries premium (decision 0012, point 27).
     expect(html).toMatch(/₹\d+ · own 20 % off ₹\d+/);
-    expect(html).toContain("Premium on, not billed: the Student plan is not asked for");
-    // Terms not set: the badge and Set terms, which opens the school's subscription sheet; the reason is the terms first (C3a).
+    expect(html).not.toContain("More a student a year");
+    expect(html).not.toMatch(/not billed/);
+    expect(html).not.toContain("?sheet=premium");
+    // Terms not set: the badge and Set terms, which opens the school's subscription sheet.
     expect(html).toContain(`href="/root/${school.NotSet}?sheet=subscription#subscription"`);
-    expect(html).toContain("Premium on, not billed: terms not set");
     // A college with no tier: no price; its teachers hold no plan, so no switch.
     expect(html).toContain(t("operatorCollege.noTierChosen"));
     expect(html).toContain(`data-testid="premium-students-${school.College}"`);
@@ -146,16 +147,20 @@ describe("the Prices tab (§2.2)", () => {
     expect(html).toContain(t("subs.planNotAsked", { plan: t("plans.nameStudent") }));
     expect(html).toContain(t("subs.ownTermsTitle"));
     expect(html).toContain(`${NAME} Banyan`);
+    // The schools on their own terms, each by its subscription alone (decision 0012, point 27).
+    expect(html).not.toMatch(/Premium add-on: ₹/);
     expect(html).toContain(t("subs.recentTitle"));
   });
 });
 
 describe("a school's card (§2.3)", () => {
-  it("both parts and how each is priced, the year, the corrections with the payment read-only, Plan and limits; a sheet opened from the list", async () => {
+  it("the subscription and how it is priced, no premium line, the year, the corrections with the payment read-only, Plan and limits; a sheet opened from the list", async () => {
     const html = text(await shell(await SchoolPage({ params: Promise.resolve({ schoolId: school.Banyan! }), searchParams: Promise.resolve({ sheet: "payment" }) })));
     expect(html).toContain(t("subs.cardTitle"));
     expect(html).toMatch(/₹\d+ a student a year \+ GST \(its own 20 % off our ₹\d+\)/);
-    expect(html).toContain("Premium on, not billed: the Student plan is not asked for");
+    // Its premium on, and no line prices it or says why it is not billed: no bill carries premium (decision 0012, point 27).
+    expect(html).not.toMatch(/Premium add-on<\/span> ·/);
+    expect(html).not.toMatch(/not billed/);
     expect(html).toContain(t("subs.correctionsTitle"));
     expect(html).toContain(t("subs.notPaidYet"));
     expect(html).toContain(t("root.planTitle"));
@@ -163,13 +168,14 @@ describe("a school's card (§2.3)", () => {
     expect(html).toMatch(/About ₹[\d,]+ a year for 412 students/);
   });
 
-  it("C7b point 2 (E7): at a college with no tier chosen, its premium on and its plan asked for, the card draws the tier's reason in the price's place and no billed premium line", async () => {
+  it("C7b point 2 (E7), as decision 0012 (point 27) leaves it: at a college with no tier chosen, its premium on and its plan asked for, the card says no tier is chosen and draws no premium line", async () => {
     setActivePlansForTests(["STUDENT"]);
     await db.school.update({ where: { id: school.College! }, data: { premiumStudents: true } });
     try {
       const html = text(await shell(await SchoolPage({ params: Promise.resolve({ schoolId: school.College! }), searchParams: Promise.resolve({}) })));
-      expect(html).toMatch(/Premium add-on<\/span> · (<!-- -->)?Premium on, not billed: no tier chosen/);
-      expect(html).not.toMatch(/Premium add-on<\/span> · (<!-- -->)?₹/);
+      expect(html).toContain(t("operatorCollege.noTierChosen"));
+      expect(html).not.toMatch(/Premium add-on<\/span> ·/);
+      expect(html).not.toMatch(/not billed/);
     } finally {
       await db.school.update({ where: { id: school.College! }, data: { premiumStudents: false } });
       setActivePlansForTests([]);

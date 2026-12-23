@@ -24,12 +24,12 @@
  * "a partner" with the percent.
  *
  * For each school: its kind and status, partner and percent, plan with its old monthly price or tier, whether its terms are
- * set; what it follows (its own terms where set, our prices where not: what "Put on our prices" would give), each part's
- * price a student a year, the newest count and its month, the year "if terms were set at today's prices, last count"; the
- * partner's month under decision 6 beside today's reading, with the reason where decision 6's is nothing (in its free months,
- * a year owed, renewal date reached, no count, no tier, not Active, free by agreement); premium as off, or on and billed, or
- * on and not billed with the reason. Then every college without a tier, on an ordinary plan or on no plan, terms set or not
- * (C4f): those that read, or will read once their terms are set, "No tier chosen".
+ * set; what it follows (its own terms where set, our prices where not: what "Put on our prices" would give), the
+ * subscription's price a student a year, the newest count and its month, the year "if terms were set at today's prices,
+ * last count"; the partner's month under decision 6 beside today's reading, with the reason where decision 6's is nothing
+ * (in its free months, a year owed, renewal date reached, no count, no tier, not Active, free by agreement); premium as off
+ * or on. Then every college without a tier, on an ordinary plan or on no plan, terms set or not (C4f): those that read, or
+ * will read once their terms are set, "No tier chosen".
  */
 import { PrismaClient } from "@prisma/client";
 import {
@@ -39,8 +39,6 @@ import {
   collegeTierOf,
   isCollegeKind,
   partnerMonth,
-  premiumBilling,
-  premiumTerms,
   subscriptionTerms,
   tierMonthPaise,
   type PartTerms,
@@ -103,8 +101,6 @@ async function main(): Promise<void> {
               subscriptionDiscountBps: true,
               premiumStudents: true,
               premiumTeachers: true,
-              premiumPricePaise: true,
-              premiumDiscountBps: true,
               plan: { select: { code: true, name: true, priceMonthlyPaise: true } },
               commissionPartner: { select: { name: true, percentTenths: true } },
             },
@@ -136,12 +132,10 @@ async function main(): Promise<void> {
           if (college && !tier) nonTierColleges.push(`${s.name} (${s.plan ? `on ${s.plan.name}` : "on no plan"}, terms ${termsSet ? "set" : "not set"})`);
           // What it follows: its own terms where set; our prices where not (what "Put on our prices" would give).
           const own = termsSet
-            ? { sub: { pricePaise: s.subscriptionPricePaise, discountBps: s.subscriptionDiscountBps }, prem: { pricePaise: s.premiumPricePaise, discountBps: s.premiumDiscountBps } }
-            : { sub: null, prem: null };
+            ? { sub: { pricePaise: s.subscriptionPricePaise, discountBps: s.subscriptionDiscountBps } }
+            : { sub: null };
           const sub = subscriptionTerms({ kind: s.kind, planCode: s.plan?.code ?? null, own: own.sub }, { pricePaise: offer.subscriptionPricePaise, discountBps: offer.subscriptionDiscountBps });
-          const prem = premiumTerms(own.prem, { pricePaise: offer.premiumPricePaise, discountBps: offer.premiumDiscountBps });
-          const billing = premiumBilling({ termsSet: true, students: s.premiumStudents, teachers: s.premiumTeachers }, asked);
-          const year = billFor({ pupils, termsSet: true, renewalDay: renewal ?? today, subscription: sub, premium: prem, premiumOn: billing.billed });
+          const year = billFor({ pupils, termsSet: true, renewalDay: renewal ?? today, subscription: sub });
           // The partner's month: decision 6's reading as if the terms were set, beside today's.
           const oldMonth = tier ? (roll.has(s.id) ? tierMonthPaise(s.plan?.code, roll.get(s.id)!) : null) : (s.plan?.priceMonthlyPaise ?? null);
           const paidFrom = s.subscriptionPaidFromAt ? s.subscriptionPaidFromAt.toISOString().slice(0, 10) : null;
@@ -169,8 +163,8 @@ async function main(): Promise<void> {
           out.push(`${s.name} (${s.kind ?? "SCHOOL"})${picked}`);
           out.push(`  status ${status ?? "none on record"}; renewal ${renewal ?? "none on record"}; terms ${termsSet ? "set" : "not set"}; partner ${partner}`);
           out.push(`  plan ${s.plan ? `${s.plan.name}${tier ? ` (tier ${rupees(tier.perStudentYearPaise)} a student a year)` : s.plan.priceMonthlyPaise !== null ? ` (old monthly price ${rupees(s.plan.priceMonthlyPaise)})` : " (no old price)"}` : "none"}`);
-          out.push(`  ${termsSet ? "follows" : "would follow at our prices"}: Shalaghar subscription ${sub ? `${rupees(sub.paysPaise)} a student a year + GST (${sourceWords(sub)})` : "no tier chosen"}; premium add-on ${!s.premiumStudents && !s.premiumTeachers ? `off (${rupees(prem.paysPaise)} more if on)` : billing.billed ? `on, billed: ${rupees(prem.paysPaise)} more a student a year (${sourceWords(prem)})` : `on, not billed: the ${billing.waitsFor.map((p) => (p === "STUDENT" ? "Student" : "Teacher")).join(" and ")} plan${billing.waitsFor.length > 1 ? "s" : ""} not asked for`}`);
-          out.push(`  newest count ${sample ? `${sample.pupils} pupils (${sample.month})` : "none yet"}; the year if terms were set at today's prices, last count: ${year ? `${rupees(year.totalPaise)} (${year.lines.map((l) => `${l.part === "SUBSCRIPTION" ? "subscription" : "premium"} ${rupees(l.totalPaise)}`).join(", ") || "nothing to bill"})` : sub ? "no count yet" : "no tier chosen"}`);
+          out.push(`  ${termsSet ? "follows" : "would follow at our prices"}: Shalaghar subscription ${sub ? `${rupees(sub.paysPaise)} a student a year + GST (${sourceWords(sub)})` : "no tier chosen"}; premium add-on ${!s.premiumStudents && !s.premiumTeachers ? "off" : "on"}`);
+          out.push(`  newest count ${sample ? `${sample.pupils} pupils (${sample.month})` : "none yet"}; the year if terms were set at today's prices, last count: ${year ? `${rupees(year.totalPaise)} (${year.lines.map((l) => `subscription ${rupees(l.totalPaise)}`).join(", ") || "nothing to bill"})` : sub ? "no count yet" : "no tier chosen"}`);
           out.push(`  partner's month under decision 6: ${nothing ? `nothing (${nothing})` : share(set6.monthPaise, set6.earns)}; by today's reading: ${today6.unpriced ? "nothing (no price to take a share of)" : status !== "ACTIVE" ? "nothing (not Active)" : share(today6.monthPaise, today6.earns)}`);
         }
         out.push("");

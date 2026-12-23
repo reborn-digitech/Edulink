@@ -87,7 +87,7 @@ const PLANS = operatorPlansSchema.parse({
 });
 const CHECKED = { ...DETAIL, school: { ...DETAIL.school, verifiedAt: ago(2 * 86_400_000) } };
 
-/** The school's terms (decision 0010; phase 8): its own 20 % off our ₹100, premium for students on and not billed while the Student plan is not asked for. */
+/** The school's terms (decision 0010; phase 8): its own 20 % off our ₹100, premium for students on, which no bill carries (decision 0012, point 27). */
 const TERMS = schoolTermsSchema.parse({
   schoolId: "s1",
   name: "ZZ Northgate",
@@ -100,10 +100,6 @@ const TERMS = schoolTermsSchema.parse({
   premiumStudents: true,
   premiumTeachers: false,
   premium: { mode: "OURS" },
-  premiumFigure: { basePaise: 5000, discountBps: 0, paysPaise: 5000, source: "OURS", tierCode: null },
-  premiumBilled: false,
-  premiumNotBilled: "PLAN_NOT_ASKED",
-  premiumWaitsFor: ["STUDENT"],
   note: "ZZ the head asked",
   status: "TRIAL",
   startsOn: "2026-09-14",
@@ -558,10 +554,10 @@ describe("help for the office, the plan and the usage (2026-10-01)", () => {
       },
     });
     await screen.findByText("ZZ Northgate");
-    // The web card's lines (C7 point 7e): the subscription a student a year + GST and how; premium on and not billed, why
-    // alone in the price's place (C2b, C3), said once, as the school's; a switch carries no hint of another role's.
+    // The web card's lines (C7 point 7e): the subscription a student a year + GST and how, and no premium line, as no bill
+    // carries premium (decision 0012, point 27); a switch carries no hint of another role's.
     expect(await screen.findByText("Shalaghar subscription: ₹80 a student a year + GST (its own 20 % off our ₹100)")).toBeTruthy();
-    expect(screen.getAllByText("Premium add-on: Premium on, not billed: the Student plan is not asked for")).toHaveLength(1);
+    expect(screen.queryByText(/^Premium add-on:/)).toBeNull();
     const students = screen.getByRole("switch", { name: "Premium for students at ZZ Northgate" });
     const teachers = screen.getByRole("switch", { name: "Premium for teachers at ZZ Northgate" });
     expect(students.props.accessibilityState.checked).toBe(true);
@@ -682,18 +678,27 @@ describe("help for the office, the plan and the usage (2026-10-01)", () => {
     expect(await screen.findByText("Premium saved")).toBeTruthy();
   });
 
-  const BILLED = { ...TERMS, subscription: { mode: "OURS" }, subscriptionFigure: { basePaise: 10_000, discountBps: 0, paysPaise: 10_000, source: "OURS", tierCode: null }, premiumBilled: true, premiumNotBilled: null, premiumWaitsFor: [] };
+  const OURS_TERMS = { ...TERMS, subscription: { mode: "OURS" }, subscriptionFigure: { basePaise: 10_000, discountBps: 0, paysPaise: 10_000, source: "OURS", tierCode: null } };
   it.each([
-    ["premium on and billed", BILLED, ["Shalaghar subscription: ₹100 a student a year + GST (ours; it moves with ours)", "Premium add-on: ₹50 more a student a year + GST (ours; it moves with ours)"]],
-    ["premium off, at its own price", { ...BILLED, premiumStudents: false, premium: { mode: "OWN_PRICE", pricePaise: 7500 }, premiumFigure: { basePaise: 5000, discountBps: 0, paysPaise: 7500, source: "OWN_PRICE", tierCode: null } }, ["Premium add-on: ₹75 if on"]],
-    ["free by agreement", { ...BILLED, subscription: { mode: "OWN_DISCOUNT", discountBps: 10_000 }, subscriptionFigure: { basePaise: 10_000, discountBps: 10_000, paysPaise: 0, source: "OWN_DISCOUNT", tierCode: null } }, ["Shalaghar subscription: Free by agreement"]],
-    ["a college on its tier, less its own discount", { ...BILLED, kind: "COLLEGE", planCode: "college-affiliated", subscription: { mode: "OWN_DISCOUNT", discountBps: 1000 }, subscriptionFigure: { basePaise: 19_900, discountBps: 1000, paysPaise: 17_910, source: "OWN_DISCOUNT", tierCode: "college-affiliated" } }, ["Shalaghar subscription: ₹179.10 a student a year + GST (its tier, Affiliated college, less its own 10 %)"]],
+    ["ours, premium on", OURS_TERMS, ["Shalaghar subscription: ₹100 a student a year + GST (ours; it moves with ours)"]],
+    ["free by agreement", { ...OURS_TERMS, subscription: { mode: "OWN_DISCOUNT", discountBps: 10_000 }, subscriptionFigure: { basePaise: 10_000, discountBps: 10_000, paysPaise: 0, source: "OWN_DISCOUNT", tierCode: null } }, ["Shalaghar subscription: Free by agreement"]],
+    ["a college on its tier, less its own discount", { ...OURS_TERMS, kind: "COLLEGE", planCode: "college-affiliated", subscription: { mode: "OWN_DISCOUNT", discountBps: 1000 }, subscriptionFigure: { basePaise: 19_900, discountBps: 1000, paysPaise: 17_910, source: "OWN_DISCOUNT", tierCode: "college-affiliated" } }, ["Shalaghar subscription: ₹179.10 a student a year + GST (its tier, Affiliated college, less its own 10 %)"]],
     ["terms not set, as before", { ...TERMS, termsSet: false, termsSetAt: null }, ["Shalaghar subscription: Terms not set"]],
     ["no tier chosen, as before", { ...TERMS, kind: "COLLEGE", subscriptionFigure: null, noTierChosen: true }, ["Shalaghar subscription: No tier chosen: no price until one is"]],
-    ["a college with its plan asked for and no tier: no bill, so the tier's reason in premium's place (the review of bace327b, T1)", { ...BILLED, kind: "COLLEGE", subscriptionFigure: null, noTierChosen: true }, ["Premium add-on: Premium on, not billed: no tier chosen"]],
   ])("C7 point 7e: the card's lines read as the web card's: %s", async (_label, terms, lines) => {
     await mount({ "GET /api/v1/operator/schools/s1/terms": () => json(terms) });
     for (const line of lines) expect(await screen.findByText(line)).toBeTruthy();
+  });
+
+  it.each([
+    ["premium on for students", OURS_TERMS],
+    ["premium off, at its own price", { ...OURS_TERMS, premiumStudents: false, premium: { mode: "OWN_PRICE", pricePaise: 7500 } }],
+    ["terms not set, premium on", { ...TERMS, termsSet: false, termsSetAt: null }],
+    ["a college with no tier, premium on", { ...OURS_TERMS, kind: "COLLEGE", subscriptionFigure: null, noTierChosen: true }],
+  ])("C7 point 7e, as decision 0012 (point 27) leaves it: the card draws no premium line, as no bill carries premium: %s", async (_label, terms) => {
+    await mount({ "GET /api/v1/operator/schools/s1/terms": () => json(terms) });
+    expect(await screen.findByText(/^Shalaghar subscription:/)).toBeTruthy();
+    expect(screen.queryByText(/^Premium add-on:/)).toBeNull();
   });
 
   it("C7 point 7d: an older server's terms, with no lines, draw none (the review of bace327b, T3)", async () => {
@@ -737,7 +742,7 @@ describe("help for the office, the plan and the usage (2026-10-01)", () => {
   });
 
   it("C7 point 7c: under its own question the sheet shows the door's sentence of what the switch will do and composes nothing of price, bill or who is told; where a server sends none, the question stands alone", async () => {
-    const SAID = "ZZ Northgate will get premium for teachers. Premium add-on for students and teachers: ₹50 more a student a year (ours; it moves with ours), billed once the Student or the Teacher plan is asked for. Figures are before GST. 2 people at the school will be told.";
+    const SAID = "ZZ Northgate will get premium for teachers. 2 people at the school will be told.";
     let said: string | undefined = SAID;
     await mount({
       "PUT /api/v1/operator/schools/s1/terms": ({ init }) => {
@@ -748,7 +753,6 @@ describe("help for the office, the plan and the usage (2026-10-01)", () => {
     await fireEvent.press(await screen.findByRole("switch", { name: "Premium for teachers at ZZ Northgate" }));
     expect(await screen.findByText("Switch premium on for teachers at ZZ Northgate?")).toBeTruthy();
     expect(screen.getByText(SAID)).toBeTruthy();
-    expect(screen.queryByText("Premium on, not billed: the Student plan is not asked for")).toBeNull();
     expect(screen.queryByText("2 people at the school will be told.")).toBeNull();
     await fireEvent.press(screen.getByRole("button", { name: "Keep" }));
     // An older server: no sentence, so the question stands alone, and the phone says nothing of price, bill or who is told.
@@ -757,7 +761,6 @@ describe("help for the office, the plan and the usage (2026-10-01)", () => {
     expect(await screen.findByText("Switch premium on for teachers at ZZ Northgate?")).toBeTruthy();
     expect(screen.getByRole("button", { name: "Confirm" })).toBeTruthy();
     expect(screen.queryByText(SAID)).toBeNull();
-    expect(screen.queryByText("Premium on, not billed: the Student plan is not asked for")).toBeNull();
     expect(screen.queryByText(/will be told/)).toBeNull();
   });
 

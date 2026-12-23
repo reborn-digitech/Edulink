@@ -261,7 +261,7 @@ export async function bulkAction(input: unknown): Promise<Said> {
     if (!parsed.success) return refused(f, parsed.error.issues);
     const chosen = new Set(parsed.data.schoolIds);
     const rows = parsed.data.action === "OUR_PRICES" ? (await listSubscriptions(session, {})).rows.filter((r) => chosen.has(r.schoolId)) : [];
-    const before = new Map(rows.map((r) => [r.schoolId, { subscription: r.subscriptionFigure, premium: r.premiumFigure, termsSet: r.termsSet }]));
+    const before = new Map(rows.map((r) => [r.schoolId, { subscription: r.subscriptionFigure, termsSet: r.termsSet }]));
     const answer = await bulkTerms(session, parsed.data);
     if ("ok" in answer) return refusal(f, answer.errorKey);
     if (!parsed.data.preview) revalidate();

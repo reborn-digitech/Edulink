@@ -190,58 +190,28 @@ export function subscriptionTerms(school: { kind?: string | null; planCode?: str
   return { basePaise: tier.perStudentYearPaise, discountBps, paysPaise: paysPaise(tier.perStudentYearPaise, discountBps), source: discount === null ? "OURS" : "OWN_DISCOUNT", tierCode: tier.code };
 }
 
-/** The premium add-on in force, priced alike at every kind: the own price, else ours, less the own discount, else ours. */
-export function premiumTerms(own: OwnPart | null | undefined, offer: OfferPart): PartTerms {
-  return partTerms(own, offer);
-}
-
-/** The year's bill, on read at today's prices: one line a part that costs something, each a student's figure × the newest count of pupils. */
-export type Bill = { pupils: number; lines: { part: "SUBSCRIPTION" | "PREMIUM"; perStudentPaise: number; totalPaise: number }[]; totalPaise: number };
+/**
+ * The year's bill, on read at today's prices: the subscription alone (decision 0012, point 27), its line a student's figure ×
+ * the newest count of pupils.
+ */
+export type Bill = { pupils: number; lines: { part: "SUBSCRIPTION"; perStudentPaise: number; totalPaise: number }[]; totalPaise: number };
 
 /**
  * The bill for a school: no bill without terms set, a renewal day, a count of pupils, or a subscription figure (a
- * college with no tier). Premium is a line only while `premiumOn`, which its caller works out with premiumBilling: billed
- * only while its plan is asked for (C3); a part free by agreement is no line.
+ * college with no tier). A subscription free by agreement is no line.
  */
-export function billFor(input: { pupils: number | null; termsSet: boolean; renewalDay: string | null; subscription: PartTerms | null; premium: PartTerms | null; premiumOn: boolean }): Bill | null {
+export function billFor(input: { pupils: number | null; termsSet: boolean; renewalDay: string | null; subscription: PartTerms | null }): Bill | null {
   if (!input.termsSet || !input.renewalDay || input.pupils === null || !input.subscription) return null;
   const pupils = Math.max(0, Math.trunc(input.pupils));
-  const lines: Bill["lines"] = [];
-  const parts: [Bill["lines"][number]["part"], PartTerms | null][] = [
-    ["SUBSCRIPTION", input.subscription],
-    ["PREMIUM", input.premiumOn ? input.premium : null],
-  ];
-  for (const [part, terms] of parts) if (terms && terms.paysPaise > 0) lines.push({ part, perStudentPaise: terms.paysPaise, totalPaise: terms.paysPaise * pupils });
+  const terms = input.subscription;
+  const lines: Bill["lines"] = terms.paysPaise > 0 ? [{ part: "SUBSCRIPTION", perStudentPaise: terms.paysPaise, totalPaise: terms.paysPaise * pupils }] : [];
   return { pupils, lines, totalPaise: lines.reduce((sum, line) => sum + line.totalPaise, 0) };
 }
 
-/** The plan each premium switch names, the Student plan for Students and the Teacher plan for Teachers, as its bill reads them; no switch opens a plan (decision 0012, decision 1). The Expert plan is no part of premium. */
+/** The plan each premium switch names, the Student plan for Students and the Teacher plan for Teachers; no switch opens a plan (decision 0012, decision 1) or puts one on a bill (point 27). The Expert plan is no part of premium. */
 export const PREMIUM_PLAN_OF = { students: "STUDENT", teachers: "TEACHER" } as const;
 export const PREMIUM_PLANS = [PREMIUM_PLAN_OF.students, PREMIUM_PLAN_OF.teachers] as const;
 export type PremiumPlan = (typeof PREMIUM_PLANS)[number];
-
-/** Why a school with premium on is not billed for it, in the order they are told (C3a): its terms not set, then the plan. */
-export const PREMIUM_NOT_BILLED = ["TERMS_NOT_SET", "PLAN_NOT_ASKED"] as const;
-export type PremiumNotBilled = (typeof PREMIUM_NOT_BILLED)[number];
-
-/**
- * Whether a school's premium is billed: the owner's "Not billed until then" (21 November 2026, 17:36 IST; the
- * coordinator's C3 and C3a). Premium is billed only while its plan is asked for: for at least one role, the school's
- * switch on and that role's plan asked for (the plans the operator has made active), at a school whose terms are set. The
- * rule reads the plan alone, not the platform's feature switches and not the school's status (a SUSPENDED school's bill
- * keeps the line; its payment is refused anyway). With premium on and not billed, `notBilled` says why, the terms first
- * (there is no bill at all while they are not set, C2's "terms not set"), then the plan; `waitsFor` names the plans of the
- * switches that are on where none of them is asked for, while the terms are not set too, so that a sentence can name every
- * thing that stands between premium and a bill (C7a point 2b). Premium off: neither.
- */
-export function premiumBilling(school: { termsSet: boolean; students: boolean; teachers: boolean }, asked: ReadonlySet<string>): { billed: boolean; notBilled: PremiumNotBilled | null; waitsFor: PremiumPlan[] } {
-  const on = (["students", "teachers"] as const).filter((role) => school[role]).map((role) => PREMIUM_PLAN_OF[role]);
-  if (on.length === 0) return { billed: false, notBilled: null, waitsFor: [] };
-  const waitsFor = on.some((plan) => asked.has(plan)) ? [] : on;
-  if (!school.termsSet) return { billed: false, notBilled: "TERMS_NOT_SET", waitsFor };
-  if (waitsFor.length === 0) return { billed: true, notBilled: null, waitsFor: [] };
-  return { billed: false, notBilled: "PLAN_NOT_ASKED", waitsFor };
-}
 
 /** A month of the subscription, the figure a partner's share is taken of: round(pays × pupils ÷ 12); no figure or no count, none. Premium is never shared. */
 export function subscriptionMonthPaise(terms: PartTerms | null, pupils: number | null): number | null {
@@ -575,8 +545,8 @@ const dayKey = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "day");
 export const partFigureSchema = z.object({ basePaise: paise, discountBps: z.number().int().min(0).max(10_000), paysPaise: paise, source: z.enum(TERMS_SOURCES), tierCode: z.string().nullable() });
 export type PartFigure = z.infer<typeof partFigureSchema>;
 
-/** The year's bill at today's prices, last count. */
-export const billSchema = z.object({ pupils: count, lines: z.array(z.object({ part: z.enum(["SUBSCRIPTION", "PREMIUM"]), perStudentPaise: paise, totalPaise: paise })), totalPaise: paise });
+/** The year's bill at today's prices, last count: the subscription alone (decision 0012, point 27). */
+export const billSchema = z.object({ pupils: count, lines: z.array(z.object({ part: z.enum(["SUBSCRIPTION"]), perStudentPaise: paise, totalPaise: paise })), totalPaise: paise });
 
 /** Our offer as it stands: the saved row, or the owner's starting values (`starting`) before the first save. */
 export const offerReadSchema = z.object({
@@ -622,8 +592,6 @@ export const offerChangeSchema = z.object({
   offer: offerReadSchema,
   moves: z.array(termsMoveSchema),
   unchanged: z.object({ ownPrice: count, notSet: count }),
-  /** Schools whose premium price moves with ours where premium is not billed: no move is listed for them, but their price is the new one (the review of phase 5, A1). */
-  premiumNotBilled: count.default(0),
   yearDeltaPaise: z.number().int(),
   told: count,
 });
@@ -642,16 +610,6 @@ export const schoolTermsSchema = z.object({
   premiumStudents: z.boolean(),
   premiumTeachers: z.boolean(),
   premium: partTermsSchema,
-  premiumFigure: partFigureSchema,
-  /**
-   * Whether premium is billed (C3: only while its plan is asked for, at a school whose terms are set; the rule reads the
-   * plan alone). The bill itself may still be null for its own reasons (a college with no tier, no count, no renewal),
-   * and a part free by agreement is no line. With premium on and not billed, why (C3a: the terms first, then the plan)
-   * and the plans not asked for.
-   */
-  premiumBilled: z.boolean(),
-  premiumNotBilled: z.enum(PREMIUM_NOT_BILLED).nullable(),
-  premiumWaitsFor: z.array(z.enum(PREMIUM_PLANS)),
   note: z.string().nullable(),
   status: subscriptionStatusSchema.nullable(),
   startsOn: dayKey.nullable(),
@@ -710,13 +668,6 @@ export type PaymentAnswer = z.infer<typeof paymentAnswerSchema>;
 export const officeSubscriptionSchema = z.object({
   termsSet: z.boolean(),
   subscriptionFigure: partFigureSchema.nullable(),
-  /**
-   * The figure, premium's price a student a year, only while premium is on and billed (C2b; the review's C-1): none while
-   * both switches are off, while the school's terms are not set ("not recorded yet", §2.6), or while premium is on and its
-   * plan is not asked for (C3: "Premium add-on: on. No charge for it yet.", none of the operator's words). `billed` and
-   * `notBilled` read as the operator's answer does, the terms first (C3a).
-   */
-  premium: z.object({ students: z.boolean(), teachers: z.boolean(), figure: partFigureSchema.nullable(), billed: z.boolean(), notBilled: z.enum(PREMIUM_NOT_BILLED).nullable() }),
   freeUntil: dayKey.nullable(),
   renewsOn: dayKey.nullable(),
   state: z.enum(SCHOOL_TERMS_STATES),

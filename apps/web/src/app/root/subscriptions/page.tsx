@@ -10,7 +10,7 @@ import { listSubscriptions, plansOpenForSchools, readOfferAnswer } from "@/lib/s
 import { activePlans } from "@/lib/person-plans";
 import { featureOn } from "@/lib/platform-features";
 import { FEATURE_META } from "@/lib/feature-meta";
-import { notCountedLine, offerLines, partCell, premiumCell, premiumInfoLines, stateLabel, stateTone } from "@/lib/terms-sentences";
+import { notCountedLine, offerLines, partCell, premiumInfoLines, stateLabel, stateTone } from "@/lib/terms-sentences";
 import { consoleFmt } from "./fmt";
 import { SubscriptionsHeader } from "./header";
 import { SchoolsTable, type SchoolRow } from "./schools-table";
@@ -22,8 +22,8 @@ export async function generateMetadata() {
 
 /**
  * THE SCHOOLS TAB (/root/subscriptions; decision 0010, the brief's §2.1, phase 5): every school not removed with what it pays
- * a student a year for its Shalaghar subscription, its premium switches and what premium costs it, its renewal and its state,
- * narrowed by filters kept in the address. Above it, the sentences the operator must read where the act is made (C2): a plan
+ * a student a year for its Shalaghar subscription, its premium switches, its renewal and its state, narrowed by filters
+ * kept in the address. Above it, the sentences the operator must read where the act is made (C2): a plan
  * not asked for gives every student or teacher premium's features today; a plan's feature switched off for everyone is not
  * opened by premium; schools with no terms set pay what was agreed before. And our offer for all schools, with the year
  * billed at today's prices, last count, and what that leaves out. The words are the server's (src/lib/terms-sentences.ts).
@@ -52,7 +52,6 @@ export default async function SubscriptionsPage({ searchParams }: { searchParams
     college: isCollegeKind(r.kind),
     termsSet: r.termsSet,
     pays: r.termsSet ? (r.subscriptionFigure ? partCell(f, r.subscriptionFigure) : t("operatorCollege.noTierChosen")) : null,
-    premium: premiumCell(f, r),
     students: r.premiumStudents,
     teachers: r.premiumTeachers,
     renews: r.renewsOn ? f.day(r.renewsOn) : null,

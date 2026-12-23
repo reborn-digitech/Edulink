@@ -1,4 +1,4 @@
-import { BuildingsIcon, StarIcon } from "@phosphor-icons/react/ssr";
+import { BuildingsIcon } from "@phosphor-icons/react/ssr";
 import { collegeTierOf, isCollegeKind, OUR_PLAN_PRICE, paysPaise, subscriptionTerms, tierMonthPaise, type OperatorSchoolModules } from "@edulink/contracts";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
@@ -6,18 +6,19 @@ import { getT } from "@/lib/i18n/server";
 import { lastTermsChange, ourPlanPrices, readOffer, readSchoolPlansOpen, readSchoolTerms, schoolDay } from "@/lib/school-terms";
 import { premiumSwitchLines } from "@/lib/terms-lines";
 import type { ActiveContext } from "@/lib/session";
-import { datesSentence, partHow, premiumCell, stateLabel, stateTone } from "@/lib/terms-sentences";
+import { datesSentence, partHow, stateLabel, stateTone } from "@/lib/terms-sentences";
 import { consoleFmt } from "../subscriptions/fmt";
 import { TermsControls } from "./terms-controls";
 
 /**
  * SUBSCRIPTION AND PREMIUM, the operator's card on a school's page (decision 0010; the brief's §2.3, phase 5): the Shalaghar
- * subscription a student a year and how it is priced, the premium add-on (its switches, its price, or why it is not billed:
- * C2, C3), free until or renews on, the year at today's prices, last count (rule 8), the last change, Record payment, and,
- * collapsed, the status and dates for correcting a record entered wrongly (the children). C2's lines stand beside the
- * premium switches: a plan not asked for, a plan's feature switched off for everyone, Vidura not switched on for the school
- * (with its switch one press away). Terms not set: what it pays from before, Set terms, no estimate. Every line is the
- * server's (src/lib/terms-sentences.ts); the recording line and the standing acts come with phases 12 and 13.
+ * subscription a student a year and how it is priced, the premium add-on's switches (no price of premium is shown, as no
+ * bill carries it: decision 0012, point 27), free until or renews on, the year at today's prices, last count (rule 8), the
+ * last change, Record payment, and, collapsed, the status and dates for correcting a record entered wrongly (the
+ * children). C2's lines stand beside the premium switches: a plan not asked for, a plan's feature switched off for
+ * everyone, Vidura not switched on for the school (with its switch one press away). Terms not set: what it pays from
+ * before, Set terms, no estimate. Every line is the server's (src/lib/terms-sentences.ts); the recording line and the
+ * standing acts come with phases 12 and 13.
  */
 export async function TermsCard({
   session,
@@ -43,7 +44,6 @@ export async function TermsCard({
   // are read, so that a school removed since the page was read loses those controls and keeps the rest of its card.
   const plansOpen = "ok" in plans ? undefined : { students: plans.students, teachers: plans.teachers, studentPrice: plans.studentPrice.setting, teacherPrice: plans.teacherPrice?.setting ?? OUR_PLAN_PRICE };
   const college = isCollegeKind(view.kind);
-  const premiumOn = view.premiumStudents || view.premiumTeachers;
 
   // C2's lines beside the premium switches: one compact line for the plans not asked for, the plans' features switched off for
   // everyone only while this school has premium on (C5 point 6), and Vidura not switched on; the terms door answers the same
@@ -62,8 +62,6 @@ export async function TermsCard({
       : sub.paysPaise === 0
         ? t("root.freeByAgreement")
         : t("subs.cardSubscription", { price: f.money(sub.paysPaise), how: partHow(f, sub) });
-  // Billed only where there is a bill: a college with no tier has none, and premiumCell says so (the review of bace327b, T1).
-  const premiumLine = premiumOn && view.premiumBilled && view.subscriptionFigure !== null && view.premiumFigure.paysPaise > 0 ? t("subs.cardPremium", { price: f.money(view.premiumFigure.paysPaise), how: partHow(f, view.premiumFigure) }) : premiumCell(f, view);
   const estimate = !view.termsSet
     ? null
     : view.bill
@@ -113,12 +111,6 @@ export async function TermsCard({
             <BuildingsIcon weight="duotone" className="mt-0.5 size-4 shrink-0 text-fg-muted" />
             <span>
               <span className="font-semibold">{t("subs.partSubscription")}</span> · {subscriptionLine}
-            </span>
-          </p>
-          <p className="flex items-start gap-2 text-fg">
-            <StarIcon weight="duotone" className="mt-0.5 size-4 shrink-0 text-fg-muted" />
-            <span>
-              <span className="font-semibold">{t("subs.partPremium")}</span> · {premiumLine}
             </span>
           </p>
           <p className="text-fg">{datesSentence(f, view)}</p>

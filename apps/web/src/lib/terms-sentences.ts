@@ -1,4 +1,4 @@
-import { COLLEGE_TIERS, collegeTierOf, isCollegeKind, paysPaise, type BulkAction, type BulkAnswer, type OfferChange, type PartFigure, type PaymentAnswer, type PlansOpenBulkAction, type SchoolPlansOpen, type SchoolTerms } from "@edulink/contracts";
+import { COLLEGE_TIERS, paysPaise, type BulkAction, type BulkAnswer, type OfferChange, type PartFigure, type PaymentAnswer, type PlansOpenBulkAction, type SchoolPlansOpen, type SchoolTerms } from "@edulink/contracts";
 import type { Translate, TranslationKey } from "@/lib/i18n/dictionary";
 
 /**
@@ -9,9 +9,8 @@ import type { Translate, TranslationKey } from "@/lib/i18n/dictionary";
  * Pure: the words, the money, the day and the percent come in, so a suite reads every branch in three languages.
  *
  * The two parts are always named "Shalaghar subscription" and "Premium add-on" (§2.0); a figure is a student a year and
- * before GST; a bill or an estimate is "at today's prices, last count" (rule 8). A premium PRICE is shown where premium is
- * on and billed, or prospectively where it is off; where it is on and not billed, the reason stands in its place (C2b, C3);
- * the AMOUNT only from the bill's own line (C2b). A counted sentence has a form for one (TA-332).
+ * before GST; a bill or an estimate is "at today's prices, last count" (rule 8), and it is the subscription alone
+ * (decision 0012, point 27). A counted sentence has a form for one (TA-332).
  */
 export type Fmt = { t: Translate; money: (paise: number) => string; day: (key: string) => string; percent: (bps: number) => string };
 
@@ -56,78 +55,6 @@ export function partHow(f: Fmt, figure: PartFigure): string {
   return f.t("subs.howOurs");
 }
 
-/** Who a school's premium is for, as switched on. */
-function whoOf(f: Fmt, students: boolean, teachers: boolean): string {
-  return f.t(students && teachers ? "subs.whoBoth" : students ? "subs.whoStudents" : "subs.whoTeachers");
-}
-
-/** Why premium is on and not billed (C3a's order: the terms first, then the plans not asked for). */
-function notBilledWhy(f: Fmt, view: Pick<SchoolTerms, "premiumNotBilled" | "premiumWaitsFor">): string {
-  if (view.premiumNotBilled === "TERMS_NOT_SET") return f.t("subs.notBilledTerms");
-  const student = view.premiumWaitsFor.includes("STUDENT");
-  const teacher = view.premiumWaitsFor.includes("TEACHER");
-  return f.t(student && teacher ? "subs.notBilledBothPlans" : student ? "subs.notBilledStudentPlan" : "subs.notBilledTeacherPlan");
-}
-
-type PremiumView = Pick<SchoolTerms, "premiumStudents" | "premiumTeachers" | "premiumBilled" | "premiumNotBilled" | "premiumWaitsFor" | "premiumFigure" | "subscriptionFigure">;
-
-/**
- * The premium column (§2.1; C2, C2b, C3): off, its price prospectively ("₹50 if on"); on and billed, its price and how; on and
- * not billed, why ("Premium on, not billed: terms not set"); free by agreement.
- */
-export function premiumCell(f: Fmt, view: PremiumView): string {
-  const on = view.premiumStudents || view.premiumTeachers;
-  if (!on) return view.premiumFigure.paysPaise === 0 ? f.t("root.freeByAgreement") : f.t("subs.premiumIfOn", { price: f.money(view.premiumFigure.paysPaise) });
-  // In C7a's order (point 2b): the terms not set first; then a college with no tier, which has no bill whatever its plan (the
-  // review of bace327b, T1: premiumBilled reads the terms and the plans, never the tier); then the plan.
-  if (view.premiumNotBilled !== "TERMS_NOT_SET" && view.subscriptionFigure === null) return f.t("subs.premiumOnNotBilled", { why: f.t("subs.notBilledTier") });
-  if (!view.premiumBilled) return f.t("subs.premiumOnNotBilled", { why: notBilledWhy(f, view) });
-  return partCell(f, view.premiumFigure);
-}
-
-/** A premium sentence's view: the cell's, with what tells a college on no tier. */
-type PremiumSentenceView = PremiumView & Pick<SchoolTerms, "kind" | "planCode" | "noTierChosen">;
-type PremiumNeed = "TERMS" | "TIER" | "STUDENT" | "TEACHER" | "EITHER";
-const WAITS_ONE: Record<PremiumNeed, TranslationKey> = { TERMS: "subs.sPremiumWaitsTerms", TIER: "subs.sPremiumWaitsTier", STUDENT: "subs.sPremiumWaitsStudent", TEACHER: "subs.sPremiumWaitsTeacher", EITHER: "subs.sPremiumWaitsBoth" };
-const NEED: Record<PremiumNeed, TranslationKey> = { TERMS: "subs.needTerms", TIER: "subs.needTier", STUDENT: "subs.needStudentPlan", TEACHER: "subs.needTeacherPlan", EITHER: "subs.needEitherPlan" };
-
-/**
- * What still stands between premium switched on and a bill, in C7a's order (point 2b): its terms not set; at a college, no
- * tier chosen (whether its terms are set or not); the plan, or either plan, not asked for (`premiumWaitsFor`).
- */
-function premiumNeeds(view: PremiumSentenceView): PremiumNeed[] {
-  const needs: PremiumNeed[] = [];
-  if (view.premiumNotBilled === "TERMS_NOT_SET") needs.push("TERMS");
-  if (view.noTierChosen || (isCollegeKind(view.kind) && collegeTierOf(view.planCode) === null)) needs.push("TIER");
-  const student = view.premiumWaitsFor.includes("STUDENT");
-  const teacher = view.premiumWaitsFor.includes("TEACHER");
-  if (student && teacher) needs.push("EITHER");
-  else if (student) needs.push("STUDENT");
-  else if (teacher) needs.push("TEACHER");
-  return needs;
-}
-
-/**
- * The premium sentence of a school's terms, for a sheet's preview and its toast (§2.4; C3; C4a point 9 (i)): the price being
- * set always shows, as it will stand after the save, with when it will be billed where it will not be billed yet, and off,
- * what it would be if switched on. Never one condition named as if it were enough (C7a point 2b): where one thing stands
- * ("billed once the Student plan is asked for", "once terms are set", "once the college's tier is chosen") it is said so;
- * where more than one stands, every one, in order, after "Not billed yet; still needed:". Free by agreement is said so,
- * whatever else is missing. Rows, cards and bills keep the reason alone in the price's place (C2b's "not at all").
- */
-function premiumSentence(f: Fmt, view: PremiumSentenceView): string {
-  const on = view.premiumStudents || view.premiumTeachers;
-  const figure = view.premiumFigure;
-  if (!on) return figure.paysPaise === 0 ? f.t("subs.sPremiumOffFree") : f.t("subs.sPremiumOffPrice", { price: f.money(figure.paysPaise), how: partHow(f, figure) });
-  const who = whoOf(f, view.premiumStudents, view.premiumTeachers);
-  if (figure.paysPaise === 0) return f.t("subs.sPremiumFree", { who });
-  const vars = { who, price: f.money(figure.paysPaise), how: partHow(f, figure) };
-  const needs = premiumNeeds(view);
-  if (needs.length === 0) return f.t("subs.sPremium", vars);
-  if (needs.length === 1) return f.t(WAITS_ONE[needs[0]!], vars);
-  return f.t("subs.sPremiumWaitsMany", { ...vars, needs: needs.map((need) => f.t(NEED[need])).join("; ") });
-}
-
 /** Where the school's year stands, in a sentence (§2.3, §2.4). */
 export function datesSentence(f: Fmt, view: Pick<SchoolTerms, "state" | "stateDay" | "renewsOn">): string {
   const date = view.stateDay ? f.day(view.stateDay) : "";
@@ -167,7 +94,6 @@ export function schoolTermsSentence(f: Fmt, view: SchoolTerms, oldMonthPaise?: n
   const lines: string[] = [];
   if (!view.termsSet) {
     lines.push(oldMonthPaise ? f.t("subs.sNotSetOld", { school: view.name, amount: f.money(oldMonthPaise) }) : f.t("subs.sNotSet", { school: view.name }));
-    if (view.premiumStudents || view.premiumTeachers) lines.push(premiumSentence(f, view));
     lines.push(datesSentence(f, view));
     return lines.join(" ");
   }
@@ -175,7 +101,6 @@ export function schoolTermsSentence(f: Fmt, view: SchoolTerms, oldMonthPaise?: n
   if (!sub) lines.push(f.t("subs.sNoTier", { school: view.name }));
   else if (sub.paysPaise === 0) lines.push(f.t("subs.sSubscriptionFree", { school: view.name }));
   else lines.push(f.t("subs.sSubscription", { school: view.name, price: f.money(sub.paysPaise), how: partHow(f, sub) }));
-  lines.push(premiumSentence(f, view));
   lines.push(datesSentence(f, view));
   lines.push(f.t("subs.sBeforeGst"));
   return lines.join(" ");
@@ -235,11 +160,6 @@ export function onboardSentence(f: Fmt, input: OnboardSummary): string {
   return lines.join(" ");
 }
 
-/** The premium line's amount on a bill, when the bill has one (C2b: the amount only from the bill's own line). */
-function premiumAmount(view: SchoolTerms): number | null {
-  return view.bill?.lines.find((l) => l.part === "PREMIUM")?.totalPaise ?? null;
-}
-
 /** "1 person at the school is told." / "{count} people …", or, in a preview, "will be told" (A10); nobody, nothing said. */
 function toldSentence(f: Fmt, told: number, many: "school" | "schools", preview = false): string | null {
   if (told === 0) return null;
@@ -249,53 +169,24 @@ function toldSentence(f: Fmt, told: number, many: "school" | "schools", preview 
 
 /**
  * The switch's toast (§2.1): premium for students or teachers on or off at one school, worded from the preview of the
- * save (`after`) and the terms as read (`before`): when and what it is billed, or why not (C3), and who is told.
+ * save (`after`), and who is told. It says nothing of a bill, as no bill carries premium (decision 0012, point 27).
  *
  * `ask`: worded for the question asked before the act, as the terms door answers it under the phone's question (C7 point 7c,
- * as C7a point 2 settles it), a flag the door sets. A switch ON opens in the future and says who will be told; where premium
- * will not be billed after it, the price being set is named as the premium sheet names it, with every thing that still
- * stands between it and a bill, in place of "It is not billed: …", then "Figures are before GST." where that names a figure
- * (it says no "+ GST" itself); at a college whose plan is asked for and whose tier alone is missing, the sentence that
- * exists. A switch OFF is the console's sheet's own sentence before the act, with nothing added. The console's toast,
- * written when the toast goes, is unchanged.
+ * as C7a point 2 settles it), a flag the door sets. A switch ON opens in the future and says who will be told. A switch OFF
+ * is the console's sheet's own sentence before the act, with nothing added. The console's toast, written when the toast
+ * goes, is unchanged.
  */
 export function switchSentence(f: Fmt, input: { role: "students" | "teachers"; on: boolean; before: SchoolTerms; after: SchoolTerms; told: number; preview?: boolean; ask?: boolean }): string {
-  const { role, on, before, after } = input;
+  const { role, on, after } = input;
   const ask = input.ask === true;
   const school = after.name;
   const lines: string[] = [];
-  if (on) {
-    lines.push(f.t(role === "students" ? (ask ? "subs.switchOnStudentsWill" : "subs.switchOnStudents") : ask ? "subs.switchOnTeachersWill" : "subs.switchOnTeachers", { school }));
-    const needs = premiumNeeds(after);
-    if (ask && needs.length > 0 && !(needs.length === 1 && needs[0] === "TIER")) {
-      lines.push(premiumSentence(f, after));
-      if (after.premiumFigure.paysPaise > 0) lines.push(f.t("subs.sBeforeGst"));
-    } else if (!after.premiumBilled) lines.push(f.t("subs.switchNotBilled", { why: notBilledWhy(f, after) }));
-    else if (after.premiumFigure.paysPaise === 0) lines.push(f.t("subs.switchFree"));
-    // Billed already through the other role: one premium figure whichever switches are on (C3), so the bill does not move.
-    else if (before.premiumBilled) lines.push(f.t("subs.switchAlreadyBilled"));
-    else if (!after.subscriptionFigure) lines.push(f.t("subs.switchNoTier", { price: f.money(after.premiumFigure.paysPaise) }));
-    else if (!after.renewsOn) lines.push(f.t("subs.switchNoRenewal", { price: f.money(after.premiumFigure.paysPaise) }));
-    else {
-      const amount = premiumAmount(after);
-      const vars = { date: f.day(after.renewsOn), price: f.money(after.premiumFigure.paysPaise), sub: f.money(after.subscriptionFigure.paysPaise) };
-      // A subscription free by agreement is said so, never "on top of its ₹0 subscription" (the review of phase 5, A8, B10).
-      const free = after.subscriptionFigure.paysPaise === 0;
-      if (amount !== null) lines.push(f.t(free ? "subs.switchBilledFreeSub" : "subs.switchBilled", { ...vars, amount: f.money(amount) }));
-      else lines.push(f.t(free ? "subs.switchBilledFreeSubNoCount" : "subs.switchBilledNoCount", vars));
-    }
-  } else {
+  if (on) lines.push(f.t(role === "students" ? (ask ? "subs.switchOnStudentsWill" : "subs.switchOnStudents") : ask ? "subs.switchOnTeachersWill" : "subs.switchOnTeachers", { school }));
+  else {
     // Off is confirmed in a sheet first, so its sentence there is the future (the review of phase 5, A10); the phone's
     // question is that sheet's sentence, with nothing added (C7a point 2a).
     const will = input.preview === true || ask;
     lines.push(f.t(role === "students" ? (will ? "subs.switchOffStudentsWill" : "subs.switchOffStudents") : will ? "subs.switchOffTeachersWill" : "subs.switchOffTeachers", { school }));
-    const stillOn = after.premiumStudents || after.premiumTeachers;
-    // A college with no tier chosen has no bill, so neither bill line is said, in either tense (C7b point 2; premiumBilled reads
-    // the terms and the plans, never the tier, and is left so in phase 8).
-    const noBill = before.subscriptionFigure === null || after.subscriptionFigure === null;
-    if (!noBill && before.premiumBilled && !after.premiumBilled && before.premiumFigure.paysPaise > 0) lines.push(f.t(will ? "subs.switchOffBillWill" : "subs.switchOffBill", { price: f.money(before.premiumFigure.paysPaise) }));
-    else if (!noBill && stillOn && after.premiumBilled)
-      lines.push(f.t(after.premiumTeachers ? (will ? "subs.switchOffStillBilledTeachersWill" : "subs.switchOffStillBilledTeachers") : will ? "subs.switchOffStillBilledStudentsWill" : "subs.switchOffStillBilledStudents"));
   }
   // A switch on is the toast's own act, written when the toast goes; told is said as done there, as it will be in the sheet,
   // and in the future under the phone's question. Nobody told, nothing said.
@@ -363,10 +254,7 @@ export function offerChangeSentence(
       lines.push(own.length === 1 ? f.t("subs.offerOwnDiscountOne", { part: name, list }) : f.t("subs.offerOwnDiscountMany", { part: name, list, count: own.length }));
     }
   }
-  // Where premium is billed nowhere, its price still moves for the schools that follow it (the review of phase 5, A1).
-  const notBilled = change.premiumNotBilled ?? 0;
-  if (notBilled > 0) lines.push(notBilled === 1 ? f.t("subs.offerPremiumNotBilledOne") : f.t("subs.offerPremiumNotBilledMany", { count: notBilled }));
-  if (change.moves.length === 0 && notBilled === 0) lines.push(f.t("subs.offerNothingMoves"));
+  if (change.moves.length === 0) lines.push(f.t("subs.offerNothingMoves"));
   if (change.unchanged.ownPrice > 0 || change.unchanged.notSet > 0) lines.push(f.t("subs.offerUnchanged", { ownPrice: change.unchanged.ownPrice, notSet: change.unchanged.notSet }));
   if (change.yearDeltaPaise > 0) lines.push(f.t("subs.offerYearMore", { amount: f.money(change.yearDeltaPaise) }));
   else if (change.yearDeltaPaise < 0) lines.push(f.t("subs.offerYearLess", { amount: f.money(-change.yearDeltaPaise) }));
@@ -402,11 +290,9 @@ export function paymentSentence(f: Fmt, input: { answer: PaymentAnswer; view: Sc
   if (answer.billPaise === null) lines.push(f.t("subs.payNoBill"));
   else if (answer.differencePaise !== null && answer.differencePaise !== 0) {
     const sub = view.bill?.lines.find((l) => l.part === "SUBSCRIPTION")?.totalPaise ?? 0;
-    const prem = view.bill?.lines.find((l) => l.part === "PREMIUM")?.totalPaise ?? null;
     const pupils = view.bill?.pupils ?? 0;
     const billVars = { sub: f.money(sub), total: f.money(answer.billPaise), count: pupils };
-    if (prem === null) lines.push(pupils === 1 ? f.t("subs.payBillOne", billVars) : f.t("subs.payBillMany", billVars));
-    else lines.push(pupils === 1 ? f.t("subs.payBillPremiumOne", { ...billVars, premium: f.money(prem) }) : f.t("subs.payBillPremiumMany", { ...billVars, premium: f.money(prem) }));
+    lines.push(pupils === 1 ? f.t("subs.payBillOne", billVars) : f.t("subs.payBillMany", billVars));
     const diff = f.money(Math.abs(answer.differencePaise));
     lines.push(answer.differencePaise > 0 ? f.t("subs.payMore", { difference: diff }) : f.t("subs.payLess", { difference: diff }));
   }
@@ -417,7 +303,7 @@ export function paymentSentence(f: Fmt, input: { answer: PaymentAnswer; view: Sc
  * A bulk change (§2.1): the schools that change (or would), by name; for "Put on our prices", each school's terms before and
  * that it follows ours for both parts; those already so; who is told.
  */
-export function bulkSentence(f: Fmt, input: { action: BulkAction; answer: BulkAnswer; before: Map<string, { subscription: PartFigure | null; premium: PartFigure; termsSet: boolean }>; partners?: { school: string; partner: string; today: PartnerReading; once: PartnerReading }[] }): string {
+export function bulkSentence(f: Fmt, input: { action: BulkAction; answer: BulkAnswer; before: Map<string, { subscription: PartFigure | null; termsSet: boolean }>; partners?: { school: string; partner: string; today: PartnerReading; once: PartnerReading }[] }): string {
   const { action, answer } = input;
   const lines: string[] = [];
   const n = answer.changed.length;
@@ -428,7 +314,7 @@ export function bulkSentence(f: Fmt, input: { action: BulkAction; answer: BulkAn
       const was = input.before.get(c.schoolId);
       if (!was || !was.termsSet) return f.t("subs.bulkOursFromNotSet", { school: c.name });
       const sub = was.subscription ? partCell(f, was.subscription) : f.t("operatorCollege.noTierChosen");
-      return f.t("subs.bulkOursFrom", { school: c.name, sub, premium: partCell(f, was.premium) });
+      return f.t("subs.bulkOursFrom", { school: c.name, sub });
     });
     lines.push(n === 1 ? f.t(answer.preview ? "subs.bulkOursWillOne" : "subs.bulkOursDidOne", { list: items.join("; ") }) : f.t(answer.preview ? "subs.bulkOursWillMany" : "subs.bulkOursDidMany", { list: items.join("; "), count: n }));
   } else {

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { AccessibilityInfo, Platform, View } from "react-native";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { COLLEGE_TIERS, isCollegeKind, OUR_PLAN_PRICE, plansOpenShown, schoolPlansOpenAnswerSchema, schoolPlansOpenSchema, schoolTermsAnswerSchema, termsChangeAnswerSchema, type PartFigure, type PlanPrice, type PlansOpenShown, type SchoolPlansOpen, type SchoolPlansOpenAnswer, type SchoolTerms, type TermsChangeAnswer } from "@edulink/contracts";
-import { formatPaise, type TranslationKey } from "@edulink/i18n";
+import { formatPaise } from "@edulink/i18n";
 import { Button, Card, Failed, Loading, Text, useToast } from "@/components";
 import { SwitchRow } from "@/components/switch-row";
 import { api, errorText } from "@/lib/api";
@@ -63,15 +63,14 @@ type Said = { text: string; status: number; unanswered: boolean };
 
 /**
  * THE SCHOOL'S SUBSCRIPTION AND PREMIUM ON THE PHONE (decision 0010; the brief's §7; phase 8; C7 point 7). What the school
- * pays for its Shalaghar subscription and its premium add-on, in the web card's own words (a student a year + GST and how it
- * is priced; premium off, what it would be if on; on and not billed, why alone in the price's place), premium's line once,
- * as the school's; the premium add-on's two switches (Teachers never at a college), with C2's lines the terms door words
- * beside them (the plans not asked for, the features switched off for everyone, Vidura not switched on). A switch is asked
- * first with what it will do, from the door's preview, and written on Confirm against the terms the question was asked
- * with, with no Undo, as the web's switching off is; the card then shows the terms the door answered. While the phone is
- * offline the switches wait and the house's note says why, since a switch is sent live and never queued; a Confirm that got
- * no answer says the switch may have been saved and reads the terms again. Prices, Record payment and changes for many
- * schools are the web's.
+ * pays for its Shalaghar subscription, in the web card's own words (a student a year + GST and how it is priced), its bill
+ * being the subscription alone (decision 0012, point 27); the premium add-on's two switches (Teachers never at a college),
+ * with C2's lines the terms door words beside them (the plans not asked for, the features switched off for everyone,
+ * Vidura not switched on). A switch is asked first with what it will do, from the door's preview, and written on Confirm
+ * against the terms the question was asked with, with no Undo, as the web's switching off is; the card then shows the terms
+ * the door answered. While the phone is offline the switches wait and the house's note says why, since a switch is sent live
+ * and never queued; a Confirm that got no answer says the switch may have been saved and reads the terms again. Prices,
+ * Record payment and changes for many schools are the web's.
  *
  * Beside premium's, who may enroll at the school (decision 0012, decision 6): "Students may enroll" and "Teachers may enroll"
  * (Teachers never at a college), through the enrolment door, asked first and written on Confirm in the same way, the question
@@ -227,22 +226,6 @@ export function TermsCard({ schoolId, name, onDone }: { schoolId: string; name: 
     if (figure.source === "OWN_DISCOUNT") return t("subs.howOwnDiscount", { percent: percent(figure.discountBps), base: money(figure.basePaise) });
     return t("subs.howOurs");
   };
-  /** Why premium is on and not billed (C3a's order: the terms first, then the plans not asked for). */
-  const whyKey = (view: SchoolTerms): TranslationKey => {
-    if (view.premiumNotBilled === "TERMS_NOT_SET") return "subs.notBilledTerms";
-    const student = view.premiumWaitsFor.includes("STUDENT");
-    const teacher = view.premiumWaitsFor.includes("TEACHER");
-    return student && teacher ? "subs.notBilledBothPlans" : student ? "subs.notBilledStudentPlan" : "subs.notBilledTeacherPlan";
-  };
-  /** Premium's line, as the web card's (C2b, C3): off, its price if switched on; on and billed, its price + GST and how; on and not billed, why alone. */
-  const premiumLine = (view: SchoolTerms) => {
-    const on = view.premiumStudents || view.premiumTeachers;
-    if (!on) return view.premiumFigure.paysPaise === 0 ? t("root.freeByAgreement") : t("subs.premiumIfOn", { price: money(view.premiumFigure.paysPaise) });
-    // The terms first, then a college with no tier, which has no bill whatever its plan, then the plan (the review of bace327b, T1).
-    if (view.premiumNotBilled !== "TERMS_NOT_SET" && view.subscriptionFigure === null) return t("subs.premiumOnNotBilled", { why: t("subs.notBilledTier") });
-    if (!view.premiumBilled) return t("subs.premiumOnNotBilled", { why: t(whyKey(view)) });
-    return view.premiumFigure.paysPaise === 0 ? t("root.freeByAgreement") : t("subs.cardPremium", { price: money(view.premiumFigure.paysPaise), how: how(view.premiumFigure) });
-  };
 
   const view = terms.data;
   const college = isCollegeKind(view?.kind);
@@ -273,9 +256,6 @@ export function TermsCard({ schoolId, name, onDone }: { schoolId: string; name: 
         <>
           <Text variant="sm">
             {t("subs.partSubscription")}: {subscriptionLine}
-          </Text>
-          <Text variant="sm">
-            {t("subs.partPremium")}: {premiumLine(view)}
           </Text>
           {said ? (
             <Text variant="sm" tone={said.unanswered ? "warn" : "danger"} accessibilityRole="alert" accessibilityLiveRegion="assertive">

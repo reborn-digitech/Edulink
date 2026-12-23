@@ -78,7 +78,6 @@ const ROW: Row = {
   college: false,
   termsSet: false,
   pays: null,
-  premium: "ZZ premium",
   students: false,
   teachers: false,
   renews: null,

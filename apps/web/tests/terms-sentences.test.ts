@@ -4,10 +4,8 @@
  * from a door's answer or the terms as read, so every branch is read here in English, and every key in Hindi and Marathi.
  *
  * The brief's own examples are held word for word where it gives them: the cells "₹80 · own 20 % off ₹100" and "₹100 ·
- * ours" (§2.1), the switch's toast "ZZ Banyan School gets premium for students now. It is billed from its renewal on 21 May
- * 2027: ₹50 more a student a year + GST (about ₹20,600 at last count), on top of its ₹80 subscription." (§2.1), the premium
- * column's "₹50 if on" and C2's "Premium on, not billed: terms not set", and C2's payment preview "from the renewal on record"
- * and "from today: no renewal is on record".
+ * ours" (§2.1), and C2's payment preview "from the renewal on record" and "from today: no renewal is on record". No sentence
+ * names premium's price or a bill's premium, as no bill carries it (decision 0012, point 27).
  */
 import { describe, expect, it } from "vitest";
 import type { OfferChange, PartFigure, PaymentAnswer, SchoolPlansOpen, SchoolTerms } from "@edulink/contracts";
@@ -16,7 +14,7 @@ import { en } from "@edulink/i18n/en";
 import { hi } from "@edulink/i18n/hi";
 import { mr } from "@edulink/i18n/mr";
 import { translator } from "@/lib/i18n/dictionary";
-import { bulkSentence, datesSentence, notCountedLine, offerChangeSentence, onboardSentence, partCell, partnerSentence, paymentSentence, planPricesSentence, plansOpenBulkSentence, premiumCell, premiumInfoLines, schoolTermsSentence, stateLabel, switchSentence, termsChangeSentence, type Fmt } from "@/lib/terms-sentences";
+import { bulkSentence, datesSentence, notCountedLine, offerChangeSentence, onboardSentence, partCell, partnerSentence, paymentSentence, planPricesSentence, plansOpenBulkSentence, premiumInfoLines, schoolTermsSentence, stateLabel, switchSentence, termsChangeSentence, type Fmt } from "@/lib/terms-sentences";
 
 function fmtFor(locale: "en" | "hi" | "mr"): Fmt {
   return {
@@ -33,7 +31,6 @@ const OWN20_SUB: PartFigure = { basePaise: 10_000, discountBps: 2_000, paysPaise
 const OWN_PRICE: PartFigure = { basePaise: 12_000, discountBps: 0, paysPaise: 12_000, source: "OWN_PRICE", tierCode: null };
 const TIER: PartFigure = { basePaise: 19_900, discountBps: 0, paysPaise: 19_900, source: "OURS", tierCode: "college-affiliated" };
 const FREE: PartFigure = { basePaise: 10_000, discountBps: 10_000, paysPaise: 0, source: "OWN_DISCOUNT", tierCode: null };
-const OURS_PREMIUM: PartFigure = { basePaise: 5_000, discountBps: 0, paysPaise: 5_000, source: "OURS", tierCode: null };
 
 /** A terms view of ZZ Banyan School: own 20 % off ours, premium off, free until 21 May 2027, 412 pupils. */
 function view(over: Partial<SchoolTerms> = {}): SchoolTerms {
@@ -49,10 +46,6 @@ function view(over: Partial<SchoolTerms> = {}): SchoolTerms {
     premiumStudents: false,
     premiumTeachers: false,
     premium: { mode: "OURS" },
-    premiumFigure: OURS_PREMIUM,
-    premiumBilled: false,
-    premiumNotBilled: null,
-    premiumWaitsFor: [],
     note: null,
     status: "TRIAL",
     startsOn: "2026-11-21",
@@ -66,11 +59,8 @@ function view(over: Partial<SchoolTerms> = {}): SchoolTerms {
     ...over,
   };
 }
-const ON_BILLED: Partial<SchoolTerms> = {
-  premiumStudents: true,
-  premiumBilled: true,
-  bill: { pupils: 412, lines: [{ part: "SUBSCRIPTION", perStudentPaise: 8_000, totalPaise: 3_296_000 }, { part: "PREMIUM", perStudentPaise: 5_000, totalPaise: 2_060_000 }], totalPaise: 5_356_000 },
-};
+/** Premium on for students, which no bill carries (decision 0012, point 27): the bill is the subscription's one line. */
+const PREMIUM_ON: Partial<SchoolTerms> = { premiumStudents: true };
 
 describe("the Schools tab's cells (§2.1)", () => {
   it("a part's price and how, short: ours, an own discount, an own price, a tier, free by agreement", () => {
@@ -80,50 +70,28 @@ describe("the Schools tab's cells (§2.1)", () => {
     expect(partCell(f, TIER)).toBe("₹199 · tier (Affiliated college)");
     expect(partCell(f, FREE)).toBe("Free by agreement");
   });
-
-  it("the premium column: off, its price if on; on and billed, its price; on and not billed, why, the terms first (C2, C3, C3a)", () => {
-    expect(premiumCell(f, view())).toBe("₹50 if on");
-    expect(premiumCell(f, view(ON_BILLED))).toBe("₹50 · ours");
-    // A college whose plan is asked for and whose tier is not chosen has no bill: the tier's reason in the price's place (the
-    // review of bace327b, T1); the terms not set still come first.
-    expect(premiumCell(f, view({ ...ON_BILLED, kind: "COLLEGE", noTierChosen: true, subscriptionFigure: null, bill: null }))).toBe("Premium on, not billed: no tier chosen");
-    expect(premiumCell(f, view({ kind: "COLLEGE", subscriptionFigure: null, bill: null, termsSet: false, premiumStudents: true, premiumNotBilled: "TERMS_NOT_SET", premiumWaitsFor: [] }))).toBe("Premium on, not billed: terms not set");
-    expect(premiumCell(f, view({ premiumStudents: true, premiumNotBilled: "TERMS_NOT_SET", premiumWaitsFor: ["STUDENT"] }))).toBe("Premium on, not billed: terms not set");
-    expect(premiumCell(f, view({ premiumStudents: true, premiumNotBilled: "PLAN_NOT_ASKED", premiumWaitsFor: ["STUDENT"] }))).toBe("Premium on, not billed: the Student plan is not asked for");
-    expect(premiumCell(f, view({ premiumStudents: true, premiumTeachers: true, premiumNotBilled: "PLAN_NOT_ASKED", premiumWaitsFor: ["STUDENT", "TEACHER"] }))).toBe(
-      "Premium on, not billed: the Student and Teacher plans are not asked for",
-    );
-  });
 });
 
 describe("a school's terms in sentences (§2.4)", () => {
-  it("the whole school: its subscription and how, its premium, its year, and that figures are before GST", () => {
-    expect(schoolTermsSentence(f, view({ ...ON_BILLED, subscriptionFigure: OWN_PRICE, subscription: { mode: "OWN_PRICE", pricePaise: 12_000 } }))).toBe(
-      "ZZ Banyan School pays ₹120 a student a year for its Shalaghar subscription (its own price, fixed). Premium add-on for students: ₹50 more a student a year (ours; it moves with ours). Free until 21 May 2027, then it renews every year from that day. Figures are before GST.",
+  it("the whole school: its subscription and how, its year, and that figures are before GST", () => {
+    expect(schoolTermsSentence(f, view({ ...PREMIUM_ON, subscriptionFigure: OWN_PRICE, subscription: { mode: "OWN_PRICE", pricePaise: 12_000 } }))).toBe(
+      "ZZ Banyan School pays ₹120 a student a year for its Shalaghar subscription (its own price, fixed). Free until 21 May 2027, then it renews every year from that day. Figures are before GST.",
     );
   });
 
-  it("free by agreement, no tier, premium off, premium on and not billed while the plan is not asked for", () => {
+  it("free by agreement, and no tier", () => {
     expect(schoolTermsSentence(f, view({ subscriptionFigure: FREE }))).toContain("ZZ Banyan School's Shalaghar subscription is free by agreement.");
     expect(schoolTermsSentence(f, view({ subscriptionFigure: null, kind: "COLLEGE", noTierChosen: true }))).toContain("ZZ Banyan School has no tier chosen, so it has no Shalaghar price yet.");
-    // C4a point 9 (i): the price being set always shows in a preview, and when it will be billed where it will not be yet.
-    expect(schoolTermsSentence(f, view())).toContain("Premium add-on: off; if switched on, ₹50 more a student a year (ours; it moves with ours).");
-    expect(schoolTermsSentence(f, view({ premiumStudents: true, premiumNotBilled: "PLAN_NOT_ASKED", premiumWaitsFor: ["STUDENT"] }))).toContain(
-      "Premium add-on for students: ₹50 more a student a year (ours; it moves with ours), billed once the Student plan is asked for.",
-    );
-    expect(schoolTermsSentence(f, view({ premiumStudents: true, premiumTeachers: true, premiumNotBilled: "PLAN_NOT_ASKED", premiumWaitsFor: ["STUDENT", "TEACHER"] }))).toContain(
-      "billed once the Student or the Teacher plan is asked for.",
-    );
-    expect(schoolTermsSentence(f, view({ termsSet: false, premiumStudents: true, premiumNotBilled: "TERMS_NOT_SET", premiumWaitsFor: [] }))).toContain("billed once terms are set.");
-    // C7a point 2b: never one condition named as if it were enough; the sheet names every thing that stands, in order.
-    expect(schoolTermsSentence(f, view({ termsSet: false, premiumStudents: true, premiumNotBilled: "TERMS_NOT_SET", premiumWaitsFor: ["STUDENT"] }))).toContain(
-      "Premium add-on for students: ₹50 more a student a year (ours; it moves with ours). Not billed yet; still needed: terms set; the Student plan asked for.",
-    );
-    expect(schoolTermsSentence(f, view({ termsSet: false, premiumStudents: true, premiumNotBilled: "TERMS_NOT_SET", premiumWaitsFor: ["STUDENT"] }))).not.toContain("billed once");
-    // At a college whose plan is asked for and whose tier is missing, the sheet no longer reads as billed.
-    expect(schoolTermsSentence(f, view({ ...ON_BILLED, kind: "COLLEGE", noTierChosen: true, subscriptionFigure: null, bill: null }))).toContain(
-      "Premium add-on for students: ₹50 more a student a year (ours; it moves with ours), billed once the college's tier is chosen.",
-    );
+  });
+
+  it("no sentence of a school's terms names premium, its price or why it is not billed, premium on or off, terms set or not, at a college with no tier too (decision 0012, point 27)", () => {
+    const states: Partial<SchoolTerms>[] = [{}, PREMIUM_ON, { premiumStudents: true, premiumTeachers: true }, { termsSet: false, termsSetAt: null, premiumStudents: true }, { ...PREMIUM_ON, kind: "COLLEGE", noTierChosen: true, subscriptionFigure: null, bill: null }];
+    for (const over of states) {
+      const label = JSON.stringify(over);
+      expect(schoolTermsSentence(f, view(over)), label).not.toMatch(/premium/i);
+      expect(termsChangeSentence(f, { after: view(over), changed: true, noteOnly: false, told: 0, preview: true }), label).not.toMatch(/premium/i);
+      for (const on of [true, false]) expect(switchSentence(f, { role: "students", on, before: view(), after: view(over), told: 0 }), `${label}, on ${on}`).not.toMatch(/bill|₹|GST/i);
+    }
   });
 
   it("terms not set: what it pays from before, no figure of ours and no GST line (rule 19)", () => {
@@ -146,61 +114,39 @@ describe("a school's terms in sentences (§2.4)", () => {
 });
 
 describe("the switch's toast (§2.1)", () => {
-  it("the brief's own sentence: when it is billed, the price, the amount at last count, the subscription beside it", () => {
-    expect(switchSentence(f, { role: "students", on: true, before: view(), after: view(ON_BILLED), told: 0 })).toBe(
-      "ZZ Banyan School gets premium for students now. It is billed from its renewal on 21 May 2027: ₹50 more a student a year + GST (about ₹20,600 at last count), on top of its ₹80 subscription.",
-    );
+  it("on: the switch and who is told, at one and at more, and nothing of a bill, whatever the terms or the other role (decision 0012, point 27)", () => {
+    expect(switchSentence(f, { role: "students", on: true, before: view(), after: view(PREMIUM_ON), told: 0 })).toBe("ZZ Banyan School gets premium for students now.");
+    expect(switchSentence(f, { role: "students", on: true, before: view(), after: view({ ...PREMIUM_ON, termsSet: false, termsSetAt: null }), told: 2 })).toBe("ZZ Banyan School gets premium for students now. 2 people at the school are told.");
+    expect(switchSentence(f, { role: "teachers", on: true, before: view(), after: view({ premiumTeachers: true }), told: 1 })).toBe("ZZ Banyan School gets premium for teachers now. 1 person at the school is told.");
+    expect(switchSentence(f, { role: "students", on: true, before: view({ premiumTeachers: true }), after: view({ ...PREMIUM_ON, premiumTeachers: true }), told: 0 })).toBe("ZZ Banyan School gets premium for students now.");
+    expect(switchSentence(f, { role: "students", on: true, before: view(), after: view({ ...PREMIUM_ON, subscriptionFigure: FREE }), told: 0 })).toBe("ZZ Banyan School gets premium for students now.");
   });
 
-  it("not billed: the terms not set, or the plan not asked for (C3); free by agreement; who is told, at one and at more", () => {
-    expect(switchSentence(f, { role: "students", on: true, before: view(), after: view({ premiumStudents: true, premiumNotBilled: "TERMS_NOT_SET", premiumWaitsFor: ["STUDENT"] }), told: 2 })).toBe(
-      "ZZ Banyan School gets premium for students now. It is not billed: terms not set. 2 people at the school are told.",
-    );
-    expect(switchSentence(f, { role: "teachers", on: true, before: view(), after: view({ premiumTeachers: true, premiumNotBilled: "PLAN_NOT_ASKED", premiumWaitsFor: ["TEACHER"] }), told: 1 })).toBe(
-      "ZZ Banyan School gets premium for teachers now. It is not billed: the Teacher plan is not asked for. 1 person at the school is told.",
-    );
-    expect(switchSentence(f, { role: "students", on: true, before: view(), after: view({ ...ON_BILLED, premiumFigure: { ...FREE } }), told: 0 })).toBe("ZZ Banyan School gets premium for students now. It is free by agreement.");
-  });
-
-  it("premium already billed through the other role: one figure, so the bill does not move (C3); no tier: its price beside the reason (C2b); off with the other role still on, named", () => {
-    const teachersBilled = view({ premiumTeachers: true, premiumBilled: true });
-    expect(switchSentence(f, { role: "students", on: true, before: teachersBilled, after: view({ ...ON_BILLED, premiumTeachers: true }), told: 0 })).toBe(
-      "ZZ Banyan School gets premium for students now. Premium is already on its bill: one figure, whichever of its students and teachers have it.",
-    );
-    expect(switchSentence(f, { role: "students", on: true, before: view(), after: view({ ...ON_BILLED, subscriptionFigure: null, bill: null }), told: 0 })).toBe(
-      "ZZ Banyan School gets premium for students now. It is billed once the college's tier is chosen: ₹50 more a student a year + GST.",
-    );
-    expect(switchSentence(f, { role: "students", on: false, before: view({ ...ON_BILLED, premiumTeachers: true }), after: teachersBilled, told: 0 })).toBe(
-      "ZZ Banyan School no longer has premium for students. Premium stays on its bill for its teachers.",
-    );
+  it("off: the switch and who is told, and nothing of a bill, whether the other role stays on or not", () => {
+    expect(switchSentence(f, { role: "students", on: false, before: view({ ...PREMIUM_ON, premiumTeachers: true }), after: view({ premiumTeachers: true }), told: 0 })).toBe("ZZ Banyan School no longer has premium for students.");
+    expect(switchSentence(f, { role: "students", on: false, before: view(PREMIUM_ON), after: view(), told: 0 })).toBe("ZZ Banyan School no longer has premium for students.");
+    expect(switchSentence(f, { role: "teachers", on: false, before: view({ premiumTeachers: true }), after: view(), told: 2 })).toBe("ZZ Banyan School no longer has premium for teachers. 2 people at the school are told.");
   });
 
   it("C7b point 2 (E2): at a college with no tier chosen and its plan asked for, switching premium off says nothing of a bill, in either tense; the opening line and who is told as before", () => {
     const college: Partial<SchoolTerms> = { kind: "COLLEGE", planCode: null, noTierChosen: true, subscriptionFigure: null, bill: null };
-    const before = view({ ...ON_BILLED, ...college });
+    const before = view({ ...PREMIUM_ON, ...college });
     const after = view(college);
     expect(switchSentence(f, { role: "students", on: false, before, after, told: 2 })).toBe("ZZ Banyan School no longer has premium for students. 2 people at the school are told.");
     expect(switchSentence(f, { role: "students", on: false, before, after, told: 2, preview: true })).toBe("ZZ Banyan School will no longer have premium for students. 2 people at the school will be told.");
     expect(switchSentence(f, { role: "students", on: false, before, after, told: 2, ask: true })).toBe("ZZ Banyan School will no longer have premium for students. 2 people at the school will be told.");
-    // The other role still on and billed before and after: no "stays on its bill" line either (the read of part 6, S1).
-    const bothBefore = view({ ...college, premiumStudents: true, premiumTeachers: true, premiumBilled: true });
-    const teachersAfter = view({ ...college, premiumTeachers: true, premiumBilled: true });
+    // The other role still on before and after: no "stays on its bill" line either (the read of part 6, S1).
+    const bothBefore = view({ ...college, premiumStudents: true, premiumTeachers: true });
+    const teachersAfter = view({ ...college, premiumTeachers: true });
     expect(switchSentence(f, { role: "students", on: false, before: bothBefore, after: teachersAfter, told: 2 })).toBe("ZZ Banyan School no longer has premium for students. 2 people at the school are told.");
     expect(switchSentence(f, { role: "students", on: false, before: bothBefore, after: teachersAfter, told: 2, preview: true })).toBe("ZZ Banyan School will no longer have premium for students. 2 people at the school will be told.");
-    // Every other state as today: a school losing a billed premium is told its bill no longer carries it.
-    expect(switchSentence(f, { role: "students", on: false, before: view(ON_BILLED), after: view(), told: 0 })).toBe("ZZ Banyan School no longer has premium for students. Its bill no longer carries premium's ₹50 a student a year.");
+    // Every other school alike: no bill carries premium, so none says it no longer does (decision 0012, point 27).
+    expect(switchSentence(f, { role: "students", on: false, before: view(PREMIUM_ON), after: view(), told: 0 })).toBe("ZZ Banyan School no longer has premium for students.");
   });
 
   it("a note alone, previewed, will be saved; saved, is", () => {
     expect(termsChangeSentence(f, { after: view(), changed: true, noteOnly: true, told: 0, preview: true })).toBe("Your note will be saved. Only you see it.");
     expect(termsChangeSentence(f, { after: view(), changed: true, noteOnly: true, told: 0, preview: false })).toBe("Your note is saved. Only you see it.");
-  });
-
-  it("no count yet: the price without an amount; off: the bill loses premium's price", () => {
-    expect(switchSentence(f, { role: "students", on: true, before: view(), after: view({ ...ON_BILLED, pupils: null, bill: null }), told: 0 })).toContain("on top of its ₹80 subscription; there is no count of students yet.");
-    expect(switchSentence(f, { role: "students", on: false, before: view(ON_BILLED), after: view(), told: 0 })).toBe(
-      "ZZ Banyan School no longer has premium for students. Its bill no longer carries premium's ₹50 a student a year.",
-    );
   });
 });
 
@@ -218,7 +164,6 @@ describe("our offer's change (rule 9)", () => {
         { schoolId: "c", name: "ZZ Cedar", part: "SUBSCRIPTION", beforePaise: 9_000, afterPaise: 10_800, source: "OWN_DISCOUNT" },
       ],
       unchanged: { ownPrice: 1, notSet: 3 },
-      premiumNotBilled: 0,
       yearDeltaPaise: 21_000_000,
       told: 29,
     };
@@ -233,7 +178,6 @@ describe("our offer's change (rule 9)", () => {
       offer: { subscription: { pricePaise: 10_000, discountBps: 0 }, premium: { pricePaise: 5_000, discountBps: 0 }, freeMonths: 3, studentsByDefault: false, teachersByDefault: false, updatedAt: null, starting: false },
       moves: [],
       unchanged: { ownPrice: 0, notSet: 0 },
-      premiumNotBilled: 0,
       yearDeltaPaise: 0,
       told: 0,
     };
@@ -248,26 +192,26 @@ describe("our offer's change (rule 9)", () => {
 });
 
 describe("record payment's preview (§2.3; C2)", () => {
-  const answer: PaymentAnswer = { preview: true, renewalBefore: "2027-05-21", renewalAfter: "2028-05-21", statusAfter: "ACTIVE", billPaise: 5_356_000, differencePaise: 0 };
+  const answer: PaymentAnswer = { preview: true, renewalBefore: "2027-05-21", renewalAfter: "2028-05-21", statusAfter: "ACTIVE", billPaise: 3_296_000, differencePaise: 0 };
   it("where the twelve months run from: the renewal on record, or today, or the day paid, when none is on record", () => {
-    expect(paymentSentence(f, { answer, view: view(ON_BILLED), paidOn: "2026-11-21", today: "2026-11-21", amountPaise: 5_356_000 })).toBe(
+    expect(paymentSentence(f, { answer, view: view(PREMIUM_ON), paidOn: "2026-11-21", today: "2026-11-21", amountPaise: 3_296_000 })).toBe(
       "Renewal moves from 21 May 2027 to 21 May 2028: the twelve months run from the renewal on record. Status becomes Paid.",
     );
     const none = { ...answer, renewalBefore: null, renewalAfter: "2027-11-21" };
-    expect(paymentSentence(f, { answer: none, view: view(ON_BILLED), paidOn: "2026-11-21", today: "2026-11-21", amountPaise: 5_356_000 })).toContain("the twelve months run from today, since no renewal is on record.");
-    expect(paymentSentence(f, { answer: { ...none, renewalAfter: "2027-11-01" }, view: view(ON_BILLED), paidOn: "2026-11-01", today: "2026-11-21", amountPaise: 5_356_000 })).toContain(
+    expect(paymentSentence(f, { answer: none, view: view(PREMIUM_ON), paidOn: "2026-11-21", today: "2026-11-21", amountPaise: 3_296_000 })).toContain("the twelve months run from today, since no renewal is on record.");
+    expect(paymentSentence(f, { answer: { ...none, renewalAfter: "2027-11-01" }, view: view(PREMIUM_ON), paidOn: "2026-11-01", today: "2026-11-21", amountPaise: 3_296_000 })).toContain(
       "the twelve months run from the day it was paid, 1 Nov 2026, since no renewal is on record.",
     );
   });
 
   it("a renewal on record with no status on record: the year runs from the day paid, as the library reckons it (rule 5)", () => {
     const none = { ...answer, renewalBefore: "2027-05-21", renewalAfter: "2027-11-21" };
-    expect(paymentSentence(f, { answer: none, view: view({ status: null }), paidOn: "2026-11-21", today: "2026-11-21", amountPaise: 5_356_000 })).toContain("the twelve months run from today, since no renewal is on record.");
+    expect(paymentSentence(f, { answer: none, view: view({ status: null }), paidOn: "2026-11-21", today: "2026-11-21", amountPaise: 3_296_000 })).toContain("the twelve months run from today, since no renewal is on record.");
   });
 
-  it("an amount unlike the bill is named by line, more or less; no bill is said so", () => {
-    expect(paymentSentence(f, { answer: { ...answer, differencePaise: -1_000_000 }, view: view(ON_BILLED), paidOn: "2026-11-21", today: "2026-11-21", amountPaise: 4_356_000 })).toBe(
-      "Renewal moves from 21 May 2027 to 21 May 2028: the twelve months run from the renewal on record. Status becomes Paid. The bill at today's prices, last count, before GST: Shalaghar subscription ₹32,960 and premium add-on ₹20,600 for 412 students, ₹53,560 in all. The amount is ₹10,000 less than the bill before GST.",
+  it("an amount unlike the bill is named by line, more or less, the subscription its one line at a school whose premium is on (decision 0012, point 27); no bill is said so", () => {
+    expect(paymentSentence(f, { answer: { ...answer, differencePaise: -1_000_000 }, view: view(PREMIUM_ON), paidOn: "2026-11-21", today: "2026-11-21", amountPaise: 2_296_000 })).toBe(
+      "Renewal moves from 21 May 2027 to 21 May 2028: the twelve months run from the renewal on record. Status becomes Paid. The bill at today's prices, last count, before GST: Shalaghar subscription ₹32,960 for 412 students, ₹32,960 in all. The amount is ₹10,000 less than the bill before GST.",
     );
     expect(paymentSentence(f, { answer: { ...answer, billPaise: null, differencePaise: null }, view: view(), paidOn: "2026-11-21", today: "2026-11-21", amountPaise: 1 })).toContain("There is no bill to compare it with");
   });
@@ -276,11 +220,11 @@ describe("record payment's preview (§2.3; C2)", () => {
 describe("a bulk change (§2.1)", () => {
   it("Put on our prices: each school's terms before; those already so; who is told", () => {
     const before = new Map([
-      ["b", { subscription: OWN20_SUB, premium: OURS_PREMIUM, termsSet: true }],
-      ["k", { subscription: OURS_SUB, premium: OURS_PREMIUM, termsSet: false }],
+      ["b", { subscription: OWN20_SUB, termsSet: true }],
+      ["k", { subscription: OURS_SUB, termsSet: false }],
     ]);
     expect(bulkSentence(f, { action: "OUR_PRICES", answer: { preview: true, changed: [{ schoolId: "b", name: "ZZ Banyan" }, { schoolId: "k", name: "ZZ Kestrel" }], unchanged: 1, told: 4 }, before })).toBe(
-      "2 schools will follow our prices for both parts, their terms set: ZZ Banyan, from ₹80 · own 20 % off ₹100 and premium ₹50 · ours; ZZ Kestrel, whose terms are not set. 1 school is already so and is left as it is. 4 people at these schools will be told.",
+      "2 schools will follow our prices for both parts, their terms set: ZZ Banyan, from ₹80 · own 20 % off ₹100; ZZ Kestrel, whose terms are not set. 1 school is already so and is left as it is. 4 people at these schools will be told.",
     );
   });
 
@@ -355,10 +299,10 @@ describe("Hindi and Marathi", () => {
     for (const locale of ["hi", "mr"] as const) {
       const g = fmtFor(locale);
       const all = [
-        schoolTermsSentence(g, view(ON_BILLED)),
-        switchSentence(g, { role: "students", on: true, before: view(), after: view(ON_BILLED), told: 3 }),
-        premiumCell(g, view({ premiumStudents: true, premiumNotBilled: "TERMS_NOT_SET", premiumWaitsFor: ["STUDENT"] })),
-        paymentSentence(g, { answer: { preview: true, renewalBefore: "2027-05-21", renewalAfter: "2028-05-21", statusAfter: "ACTIVE", billPaise: 5_356_000, differencePaise: 100 }, view: view(ON_BILLED), paidOn: "2026-11-21", today: "2026-11-21", amountPaise: 1 }),
+        schoolTermsSentence(g, view(PREMIUM_ON)),
+        switchSentence(g, { role: "students", on: true, before: view(), after: view(PREMIUM_ON), told: 3 }),
+        paymentSentence(g, { answer: { preview: true, renewalBefore: "2027-05-21", renewalAfter: "2028-05-21", statusAfter: "ACTIVE", billPaise: 3_296_000, differencePaise: 100 }, view: view(PREMIUM_ON), paidOn: "2026-11-21", today: "2026-11-21", amountPaise: 1 }),
+        bulkSentence(g, { action: "OUR_PRICES", answer: { preview: true, changed: [{ schoolId: "b", name: "ZZ Banyan" }], unchanged: 0, told: 2 }, before: new Map([["b", { subscription: OWN20_SUB, termsSet: true }]]) }),
       ];
       for (const s of all) {
         expect(s, `${locale}: ${s}`).not.toMatch(/subs\.|\{[a-z]+\}/i);
@@ -373,16 +317,15 @@ describe("the review of phase 5 and C5 (22 November 2026)", () => {
     offer: { subscription: { pricePaise: 10_000, discountBps: 0 }, premium: { pricePaise: 6_000, discountBps: 0 }, freeMonths: 6, studentsByDefault: true, teachersByDefault: false, updatedAt: null, starting: false },
     moves: [],
     unchanged: { ownPrice: 0, notSet: 0 },
-    premiumNotBilled: 0,
     yearDeltaPaise: 0,
     told: 0,
   };
   const BEFORE = { subscriptionPricePaise: 10_000, subscriptionDiscountBps: 0, premiumPricePaise: 5_000, premiumDiscountBps: 0, freeMonths: 6, studentsByDefault: true, teachersByDefault: false };
 
-  it("A1: our premium price moved where no premium is billed says how many schools' price moves, not that no figure moves", () => {
-    const sentence = offerChangeSentence(f, { ...BASE, premiumNotBilled: 29 }, BEFORE);
-    expect(sentence).toContain("Premium add-on: the price moves with ours at 29 schools where it is not billed yet.");
-    expect(sentence).not.toContain("No school's figure moves.");
+  it("A1, as decision 0012 (point 27) leaves it: our premium price moved moves no school's figure, and a count of schools where premium is not billed, sent by an older server, is not read", () => {
+    const sentence = offerChangeSentence(f, { ...BASE, premiumNotBilled: 29 } as OfferChange, BEFORE);
+    expect(sentence).toContain("No school's figure moves.");
+    expect(sentence).not.toContain("not billed");
   });
 
   it("C5 point 9 (B1): a box ticked while its plan is not asked for starts ticked once it is, unticked until then", () => {
@@ -405,16 +348,14 @@ describe("the review of phase 5 and C5 (22 November 2026)", () => {
     expect(paymentSentence(f, { answer: passed, view: view(), paidOn: "2026-11-21", today: "2026-11-21", amountPaise: 1 })).toContain("has passed already, so it reads Renewal passed.");
   });
 
-  it("A8, B10: the switch on at a school whose subscription is free by agreement says so, never its ₹0 subscription", () => {
-    const sentence = switchSentence(f, { role: "students", on: true, before: view(), after: view({ ...ON_BILLED, subscriptionFigure: FREE }), told: 0 });
-    expect(sentence).toContain("its Shalaghar subscription is free by agreement.");
+  it("A8, B10, as decision 0012 (point 27) leaves them: the switch on at a school whose subscription is free by agreement names no subscription and never ₹0", () => {
+    const sentence = switchSentence(f, { role: "students", on: true, before: view(), after: view({ ...PREMIUM_ON, subscriptionFigure: FREE }), told: 0 });
+    expect(sentence).toBe("ZZ Banyan School gets premium for students now.");
     expect(sentence).not.toContain("₹0");
   });
 
   it("A10: the off sheet's preview and its told are the future; the switch on's toast is its act", () => {
-    expect(switchSentence(f, { role: "students", on: false, before: view(ON_BILLED), after: view(), told: 2, preview: true })).toBe(
-      "ZZ Banyan School will no longer have premium for students. Its bill will no longer carry premium's ₹50 a student a year. 2 people at the school will be told.",
-    );
+    expect(switchSentence(f, { role: "students", on: false, before: view(PREMIUM_ON), after: view(), told: 2, preview: true })).toBe("ZZ Banyan School will no longer have premium for students. 2 people at the school will be told.");
     expect(termsChangeSentence(f, { after: view(), changed: true, noteOnly: false, told: 1, preview: true })).toContain("1 person at the school will be told.");
   });
 
@@ -512,11 +453,12 @@ describe("C7.9: Hindi and Marathi sentences that carry a school's or a college's
   const flat = (node: Record<string, unknown>, prefix = ""): [string, string][] =>
     Object.entries(node).flatMap(([key, value]) => (typeof value === "string" ? [[`${prefix}${key}`, value] as [string, string]] : flat(value as Record<string, unknown>, `${prefix}${key}.`)));
   const named = (dictionary: Record<string, unknown>) =>
-    flat(dictionary).filter(([key]) => /^subs\.ob[A-Z]/.test(key) || ["root.onboardDone", "subs.sSubscription", "subs.sSubscriptionFree", "subs.sNoTier", "subs.sNotSet", "subs.sNotSetOld", "subs.howTier", "subs.howTierOwnDiscount", "subs.switchOnStudents", "subs.switchOnTeachers", "subs.switchOnStudentsWill", "subs.switchOnTeachersWill", "subs.switchOffBill", "subs.switchOffBillWill"].includes(key));
+    flat(dictionary).filter(([key]) => /^subs\.ob[A-Z]/.test(key) || ["root.onboardDone", "subs.sSubscription", "subs.sSubscriptionFree", "subs.sNoTier", "subs.sNotSet", "subs.sNotSetOld", "subs.howTier", "subs.howTierOwnDiscount", "subs.switchOnStudents", "subs.switchOnTeachers", "subs.switchOnStudentsWill", "subs.switchOnTeachersWill"].includes(key));
 
   it("Marathi: no case suffix after the name with a space, and no feminine pronoun standing for the institution", () => {
     const rows = named(mr as unknown as Record<string, unknown>);
-    expect(rows.length).toBeGreaterThanOrEqual(25);
+    // Two fewer since the switch's bill lines went (decision 0012, point 27).
+    expect(rows.length).toBeGreaterThanOrEqual(24);
     for (const [key, value] of rows) {
       expect(value, key).not.toMatch(/\{(school|name)\} (ची|चे|च्या|चा|ला|साठी)(?![ऀ-ॿ])/);
       expect(value, key).not.toMatch(/(^|[\s(,;:])(तिच्या|तिचा|तिची|तिचे|तिला)(?![ऀ-ॿ])/);
@@ -539,66 +481,30 @@ describe("C7.9: Hindi and Marathi sentences that carry a school's or a college's
 
 describe("the sentence under the phone's question (C7 point 7c, as C7a point 2 settles it)", () => {
   const ask = (input: Omit<Parameters<typeof switchSentence>[1], "ask">, g: Fmt = f) => switchSentence(g, { ...input, ask: true });
-  const notSetStudents = { termsSet: false, termsSetAt: null, premiumStudents: true, premiumNotBilled: "TERMS_NOT_SET" as const };
+  const notSetStudents: Partial<SchoolTerms> = { termsSet: false, termsSetAt: null, premiumStudents: true };
 
-  it("a switch ON opens in the future and says who will be told; billed, the billed line as the console says it; nobody told, nothing said", () => {
-    expect(ask({ role: "students", on: true, before: view(), after: view(ON_BILLED), told: 2 })).toBe(
-      "ZZ Banyan School will get premium for students. It is billed from its renewal on 21 May 2027: ₹50 more a student a year + GST (about ₹20,600 at last count), on top of its ₹80 subscription. 2 people at the school will be told.",
-    );
-    expect(ask({ role: "students", on: true, before: view(), after: view(ON_BILLED), told: 0 })).not.toMatch(/told/);
+  it("a switch ON opens in the future and says who will be told, and nothing of a bill, terms set or not, at a college with no tier too (decision 0012, point 27); nobody told, nothing said", () => {
+    expect(ask({ role: "students", on: true, before: view(), after: view(PREMIUM_ON), told: 2 })).toBe("ZZ Banyan School will get premium for students. 2 people at the school will be told.");
+    expect(ask({ role: "students", on: true, before: view(), after: view(notSetStudents), told: 1 })).toBe("ZZ Banyan School will get premium for students. 1 person at the school will be told.");
+    expect(ask({ role: "students", on: true, before: view(), after: view({ ...PREMIUM_ON, kind: "COLLEGE", noTierChosen: true, subscriptionFigure: null, bill: null }), told: 0 })).toBe("ZZ Banyan School will get premium for students.");
+    expect(ask({ role: "teachers", on: true, before: view(), after: view({ premiumStudents: true, premiumTeachers: true }), told: 0 })).toBe("ZZ Banyan School will get premium for teachers.");
     // The console's toast is unchanged: written when the toast goes, it says the act as done.
-    expect(switchSentence(f, { role: "students", on: true, before: view(), after: view({ ...notSetStudents, premiumWaitsFor: ["STUDENT"] }), told: 2 })).toBe(
-      "ZZ Banyan School gets premium for students now. It is not billed: terms not set. 2 people at the school are told.",
-    );
-  });
-
-  it("one thing standing: the price being set, as the premium sheet names it, with that one thing, then that figures are before GST", () => {
-    expect(ask({ role: "students", on: true, before: view(), after: view({ premiumStudents: true, premiumNotBilled: "PLAN_NOT_ASKED", premiumWaitsFor: ["STUDENT"] }), told: 1 })).toBe(
-      "ZZ Banyan School will get premium for students. Premium add-on for students: ₹50 more a student a year (ours; it moves with ours), billed once the Student plan is asked for. Figures are before GST. 1 person at the school will be told.",
-    );
-    expect(ask({ role: "students", on: true, before: view(), after: view({ ...notSetStudents, premiumWaitsFor: [] }), told: 0 })).toBe(
-      "ZZ Banyan School will get premium for students. Premium add-on for students: ₹50 more a student a year (ours; it moves with ours), billed once terms are set. Figures are before GST.",
-    );
-    // At a college whose plan is asked for and whose tier alone is missing, the sentence that exists, which says "+ GST".
-    expect(ask({ role: "students", on: true, before: view(), after: view({ ...ON_BILLED, kind: "COLLEGE", noTierChosen: true, subscriptionFigure: null, bill: null }), told: 0 })).toBe(
-      "ZZ Banyan School will get premium for students. It is billed once the college's tier is chosen: ₹50 more a student a year + GST.",
-    );
-  });
-
-  it("never one condition named as if it were enough: where more than one stands, every one, in order (terms, tier, plan)", () => {
-    expect(ask({ role: "students", on: true, before: view(), after: view({ ...notSetStudents, premiumWaitsFor: ["STUDENT"] }), told: 0 })).toBe(
-      "ZZ Banyan School will get premium for students. Premium add-on for students: ₹50 more a student a year (ours; it moves with ours). Not billed yet; still needed: terms set; the Student plan asked for. Figures are before GST.",
-    );
-    expect(ask({ role: "students", on: true, before: view(), after: view({ kind: "COLLEGE", noTierChosen: true, subscriptionFigure: null, bill: null, premiumStudents: true, premiumNotBilled: "PLAN_NOT_ASKED", premiumWaitsFor: ["STUDENT"] }), told: 0 })).toBe(
-      "ZZ Banyan School will get premium for students. Premium add-on for students: ₹50 more a student a year (ours; it moves with ours). Not billed yet; still needed: the college's tier chosen; the Student plan asked for. Figures are before GST.",
-    );
-    expect(ask({ role: "students", on: true, before: view(), after: view({ ...notSetStudents, kind: "COLLEGE", planCode: null, subscriptionFigure: null, bill: null, premiumWaitsFor: ["STUDENT"] }), told: 0 })).toContain(
-      "Not billed yet; still needed: terms set; the college's tier chosen; the Student plan asked for.",
-    );
-    expect(ask({ role: "teachers", on: true, before: view(), after: view({ premiumStudents: true, premiumTeachers: true, premiumNotBilled: "PLAN_NOT_ASKED", premiumWaitsFor: ["STUDENT", "TEACHER"] }), told: 0 })).toContain(
-      "Premium add-on for students and teachers: ₹50 more a student a year (ours; it moves with ours), billed once the Student or the Teacher plan is asked for. Figures are before GST.",
-    );
-  });
-
-  it("premium free by agreement is said as now, whatever else is missing, and with no GST line", () => {
-    expect(ask({ role: "students", on: true, before: view(), after: view({ ...notSetStudents, premiumWaitsFor: ["STUDENT"], premiumFigure: { ...FREE } }), told: 0 })).toBe(
-      "ZZ Banyan School will get premium for students. Premium add-on for students: free by agreement.",
-    );
+    expect(switchSentence(f, { role: "students", on: true, before: view(), after: view(notSetStudents), told: 2 })).toBe("ZZ Banyan School gets premium for students now. 2 people at the school are told.");
   });
 
   it("a switch OFF is the console's sheet's own sentence before the act, with nothing added", () => {
-    const sheet = switchSentence(f, { role: "students", on: false, before: view(ON_BILLED), after: view(), told: 2, preview: true });
-    expect(ask({ role: "students", on: false, before: view(ON_BILLED), after: view(), told: 2 })).toBe(sheet);
-    expect(sheet).toBe("ZZ Banyan School will no longer have premium for students. Its bill will no longer carry premium's ₹50 a student a year. 2 people at the school will be told.");
+    const sheet = switchSentence(f, { role: "students", on: false, before: view(PREMIUM_ON), after: view(), told: 2, preview: true });
+    expect(ask({ role: "students", on: false, before: view(PREMIUM_ON), after: view(), told: 2 })).toBe(sheet);
+    expect(sheet).toBe("ZZ Banyan School will no longer have premium for students. 2 people at the school will be told.");
   });
 
-  it("Hindi and Marathi: the future opening with the name standing as C7.9 has it; the list after a colon", () => {
-    const hiAsk = ask({ role: "students", on: true, before: view(), after: view({ ...notSetStudents, premiumWaitsFor: ["STUDENT"] }), told: 2 }, fmtFor("hi"));
+  it("Hindi and Marathi: the future opening with the name standing as C7.9 has it, and nothing of a bill", () => {
+    const hiAsk = ask({ role: "students", on: true, before: view(), after: view(notSetStudents), told: 2 }, fmtFor("hi"));
     expect(hiAsk.startsWith("ZZ Banyan School को विद्यार्थियों के लिए प्रीमियम मिलेगा।")).toBe(true);
-    expect(hiAsk).toContain("अभी बाकी: शर्तें तय होना; छात्र योजना का माँगा जाना।");
-    const mrAsk = ask({ role: "students", on: true, before: view(), after: view({ ...notSetStudents, premiumWaitsFor: ["STUDENT"] }), told: 2 }, fmtFor("mr"));
+    expect(hiAsk).not.toMatch(/₹|GST/);
+    const mrAsk = ask({ role: "students", on: true, before: view(), after: view(notSetStudents), told: 2 }, fmtFor("mr"));
     expect(mrAsk.startsWith("ZZ Banyan School: विद्यार्थ्यांसाठी प्रीमियम मिळेल.")).toBe(true);
-    expect(mrAsk).toContain("अजून हवे: अटी ठरणे; विद्यार्थी योजना मागितली जाणे.");
+    expect(mrAsk).not.toMatch(/₹|GST/);
   });
 });
 

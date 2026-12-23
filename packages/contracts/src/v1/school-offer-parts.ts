@@ -14,7 +14,7 @@ import { z } from "zod";
 export const COLLEGE_TIER_LIST = ["college-affiliated", "college-autonomous"] as const;
 export const collegeTierCodeSchema = z.enum(COLLEGE_TIER_LIST);
 
-/** The free months a new school may be given, covering both parts. */
+/** The free months a new school may be given. */
 export const FREE_MONTHS = [0, 1, 3, 6, 12] as const;
 export type FreeMonths = (typeof FREE_MONTHS)[number];
 

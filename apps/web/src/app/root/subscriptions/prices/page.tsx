@@ -41,7 +41,8 @@ export default async function PricesPage() {
   const names = (codes: readonly string[]) => codes.map((c) => t(FEATURE_META[c as keyof typeof FEATURE_META].nameKey)).join(" · ");
   const teachersAlso = PLAN_FEATURES.TEACHER.filter((c) => !PLAN_FEATURES.STUDENT.includes(c));
   const tier = (code: string) => f.money(COLLEGE_TIERS.find((x) => x.code === code)?.perStudentYearPaise ?? 0);
-  const own = list.rows.filter((r) => r.termsSet && (r.subscription.mode !== "OURS" || r.premium.mode !== "OURS"));
+  // On its own terms for its subscription, the bill's one part (decision 0012, point 27): a school's premium terms put nothing on it.
+  const own = list.rows.filter((r) => r.termsSet && r.subscription.mode !== "OURS");
   const offer = answer.offer;
 
   return (
@@ -95,12 +96,8 @@ export default async function PricesPage() {
                       <Link href={`/root/${r.schoolId}#subscription`} className="font-medium text-fg hover:underline">
                         {r.name}
                       </Link>
-                      {/* Both parts: a school may be on its own terms for premium alone (the reader). */}
                       <span className="block text-xs text-fg-muted">
                         {t("subs.partSubscription")}: {r.subscriptionFigure ? partCell(f, r.subscriptionFigure) : t("operatorCollege.noTierChosen")}
-                      </span>
-                      <span className="block text-xs text-fg-muted">
-                        {t("subs.partPremium")}: {partCell(f, r.premiumFigure)}
                       </span>
                     </li>
                   ))}

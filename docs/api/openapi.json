@@ -41919,10 +41919,6 @@
                       ],
                       "additionalProperties": false
                     },
-                    "premiumNotBilled": {
-                      "$ref": "#/properties/unchanged/properties/ownPrice",
-                      "default": 0
-                    },
                     "yearDeltaPaise": {
                       "type": "integer"
                     },
@@ -42217,30 +42213,6 @@
                           "premium": {
                             "$ref": "#/properties/rows/items/properties/subscription"
                           },
-                          "premiumFigure": {
-                            "$ref": "#/properties/rows/items/properties/subscriptionFigure"
-                          },
-                          "premiumBilled": {
-                            "type": "boolean"
-                          },
-                          "premiumNotBilled": {
-                            "type": "string",
-                            "enum": [
-                              "TERMS_NOT_SET",
-                              "PLAN_NOT_ASKED"
-                            ],
-                            "nullable": true
-                          },
-                          "premiumWaitsFor": {
-                            "type": "array",
-                            "items": {
-                              "type": "string",
-                              "enum": [
-                                "STUDENT",
-                                "TEACHER"
-                              ]
-                            }
-                          },
                           "status": {
                             "type": "string",
                             "enum": [
@@ -42325,10 +42297,6 @@
                           "premiumStudents",
                           "premiumTeachers",
                           "premium",
-                          "premiumFigure",
-                          "premiumBilled",
-                          "premiumNotBilled",
-                          "premiumWaitsFor",
                           "status",
                           "startsOn",
                           "renewsOn",
@@ -42658,7 +42626,7 @@
     },
     "/api/v1/operator/schools/{schoolId}/terms": {
       "get": {
-        "summary": "One school's subscription and premium terms worked out on read (ours, its own discount or its own price; a college's tier), its standing and renewal, the year's bill at the newest count, and C2's lines beside its premium switches in the caller's language",
+        "summary": "One school's subscription terms worked out on read (ours, its own discount or its own price; a college's tier), its premium switches and their terms, its standing and renewal, the year's bill at the newest count, which is its subscription alone, and C2's lines beside its premium switches in the caller's language",
         "description": "The server operator.",
         "security": [
           {
@@ -42806,30 +42774,6 @@
                     "premium": {
                       "$ref": "#/properties/subscription"
                     },
-                    "premiumFigure": {
-                      "$ref": "#/properties/subscriptionFigure"
-                    },
-                    "premiumBilled": {
-                      "type": "boolean"
-                    },
-                    "premiumNotBilled": {
-                      "type": "string",
-                      "enum": [
-                        "TERMS_NOT_SET",
-                        "PLAN_NOT_ASKED"
-                      ],
-                      "nullable": true
-                    },
-                    "premiumWaitsFor": {
-                      "type": "array",
-                      "items": {
-                        "type": "string",
-                        "enum": [
-                          "STUDENT",
-                          "TEACHER"
-                        ]
-                      }
-                    },
                     "note": {
                       "type": "string",
                       "nullable": true
@@ -42911,8 +42855,7 @@
                               "part": {
                                 "type": "string",
                                 "enum": [
-                                  "SUBSCRIPTION",
-                                  "PREMIUM"
+                                  "SUBSCRIPTION"
                                 ]
                               },
                               "perStudentPaise": {
@@ -42962,10 +42905,6 @@
                     "premiumStudents",
                     "premiumTeachers",
                     "premium",
-                    "premiumFigure",
-                    "premiumBilled",
-                    "premiumNotBilled",
-                    "premiumWaitsFor",
                     "note",
                     "status",
                     "startsOn",
@@ -43189,30 +43128,6 @@
                         "premium": {
                           "$ref": "#/properties/terms/properties/subscription"
                         },
-                        "premiumFigure": {
-                          "$ref": "#/properties/terms/properties/subscriptionFigure"
-                        },
-                        "premiumBilled": {
-                          "type": "boolean"
-                        },
-                        "premiumNotBilled": {
-                          "type": "string",
-                          "enum": [
-                            "TERMS_NOT_SET",
-                            "PLAN_NOT_ASKED"
-                          ],
-                          "nullable": true
-                        },
-                        "premiumWaitsFor": {
-                          "type": "array",
-                          "items": {
-                            "type": "string",
-                            "enum": [
-                              "STUDENT",
-                              "TEACHER"
-                            ]
-                          }
-                        },
                         "note": {
                           "type": "string",
                           "nullable": true
@@ -43294,8 +43209,7 @@
                                   "part": {
                                     "type": "string",
                                     "enum": [
-                                      "SUBSCRIPTION",
-                                      "PREMIUM"
+                                      "SUBSCRIPTION"
                                     ]
                                   },
                                   "perStudentPaise": {
@@ -43345,10 +43259,6 @@
                         "premiumStudents",
                         "premiumTeachers",
                         "premium",
-                        "premiumFigure",
-                        "premiumBilled",
-                        "premiumNotBilled",
-                        "premiumWaitsFor",
                         "note",
                         "status",
                         "startsOn",
@@ -57915,7 +57825,7 @@
     },
     "/api/v1/office/subscription": {
       "get": {
-        "summary": "This school's Shalaghar subscription and premium add-on, read only: both parts, free until, renews on, and whether recording is paused; nothing is paid in the app",
+        "summary": "This school's Shalaghar subscription, read only: its terms, free until, renews on, and whether recording is paused; nothing is paid in the app",
         "description": "Roles: ADMIN, PRINCIPAL.",
         "security": [
           {
@@ -57974,44 +57884,6 @@
                       ],
                       "additionalProperties": false,
                       "nullable": true
-                    },
-                    "premium": {
-                      "type": "object",
-                      "properties": {
-                        "students": {
-                          "type": "boolean"
-                        },
-                        "teachers": {
-                          "type": "boolean"
-                        },
-                        "figure": {
-                          "allOf": [
-                            {
-                              "$ref": "#/properties/subscriptionFigure"
-                            }
-                          ],
-                          "nullable": true
-                        },
-                        "billed": {
-                          "type": "boolean"
-                        },
-                        "notBilled": {
-                          "type": "string",
-                          "enum": [
-                            "TERMS_NOT_SET",
-                            "PLAN_NOT_ASKED"
-                          ],
-                          "nullable": true
-                        }
-                      },
-                      "required": [
-                        "students",
-                        "teachers",
-                        "figure",
-                        "billed",
-                        "notBilled"
-                      ],
-                      "additionalProperties": false
                     },
                     "freeUntil": {
                       "type": "string",
@@ -58085,7 +57957,6 @@
                   "required": [
                     "termsSet",
                     "subscriptionFigure",
-                    "premium",
                     "freeUntil",
                     "renewsOn",
                     "state",

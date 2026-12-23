@@ -36,7 +36,7 @@ export default async function SchoolPage({ params, searchParams }: { params: Pro
   const session = await requireSuperuser();
   const { schoolId } = await params;
   const query = await searchParams;
-  // A sheet opened from the Schools tab's cells (/root/{id}?sheet=subscription|premium), or Record payment.
+  // A sheet opened by its address (/root/{id}?sheet=subscription, from the Schools tab's cells, or ?sheet=premium), or Record payment.
   const asked = query.sheet;
   const sheet = asked === "subscription" || asked === "premium" || asked === "payment" ? asked : null;
 
