@@ -41,8 +41,6 @@ const starting = (updatedByUserId: string) => ({
   id: "offer",
   subscriptionPricePaise: OFFER_START.subscriptionPricePaise,
   subscriptionDiscountBps: OFFER_START.subscriptionDiscountBps,
-  premiumPricePaise: OFFER_START.premiumPricePaise,
-  premiumDiscountBps: OFFER_START.premiumDiscountBps,
   freeMonths: OFFER_START.freeMonths,
   updatedByUserId,
 });

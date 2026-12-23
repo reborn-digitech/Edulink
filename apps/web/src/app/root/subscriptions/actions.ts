@@ -8,7 +8,6 @@ import { AccessError, requireApiUser } from "@/lib/tenancy";
 import { assertSuperuser } from "@/lib/superuser";
 import { bulkPlansOpen, bulkTerms, listSubscriptions, readOffer, readSchoolPlansOpen, readSchoolTerms, schoolDay, setSchoolPlansOpen, setSchoolTerms, updateOffer } from "@/lib/school-terms";
 import { partnerPreview, recordPayment, type PartnerReading } from "@/lib/subscriptions";
-import { activePlans } from "@/lib/person-plans";
 import { bulkSentence, offerChangeSentence, paymentSentence, planPricesSentence, plansOpenBulkSentence, plansOpenSentence, termsChangeSentence, type Fmt } from "@/lib/terms-sentences";
 import { consoleFmt } from "./fmt";
 
@@ -198,11 +197,11 @@ export async function offerAction(input: unknown): Promise<Said> {
     const session = await operator();
     const parsed = offerBodySchema.safeParse(input);
     if (!parsed.success) return refused(f, parsed.error.issues);
-    const [before, asked] = await Promise.all([readOffer(), activePlans()]);
+    const before = await readOffer();
     const change = await updateOffer(session, parsed.data);
     if ("ok" in change) return refusal(f, change.errorKey);
     if (!parsed.data.preview) revalidate();
-    return { ok: true, changed: true, sentence: offerChangeSentence(f, change, before, asked) };
+    return { ok: true, changed: true, sentence: offerChangeSentence(f, change, before) };
   } catch (error) {
     return failure(f, error);
   }

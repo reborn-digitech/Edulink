@@ -142,9 +142,13 @@ describe("the Schools tab (§2.1)", () => {
 });
 
 describe("the Prices tab (§2.2)", () => {
-  it("both parts, Review change, who is asked, the schools on their own terms (ours among them) and the recent changes", async () => {
+  it("the subscription and the free months for a new school, numbered 1 and 2, and no premium part or onboarding tick (decision 0012, points 27 and 29); Review change, who is asked, the schools on their own terms (ours among them) and the recent changes", async () => {
     const html = text(await shell(await PricesPage()));
     expect(html).toContain('data-testid="prices-form"');
+    expect(html).toContain(t("subs.numbered", { n: 1, name: t("subs.partSubscription") }));
+    expect(html).toContain(t("subs.numbered", { n: 2, name: t("subs.part3Title") }));
+    expect(html).not.toContain(t("subs.numbered", { n: 3, name: t("subs.part3Title") }));
+    for (const gone of ['data-testid="offer-premium-price"', 'data-testid="offer-premium-discount"', "Premium add-on", "Ticked at onboarding", 'type="checkbox"']) expect(html, gone).not.toContain(gone);
     expect(html).toContain(t("subs.reviewChange"));
     expect(html).toContain(t("subs.planNotAsked", { plan: t("plans.nameStudent") }));
     expect(html).toContain(t("subs.ownTermsTitle"));

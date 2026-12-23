@@ -114,14 +114,14 @@ describe("a note saved alone (§2.1)", () => {
   });
 });
 
-/** Our offer before a change, as readOffer gives it: ₹100 and ₹50, no discounts. */
-const OFFER_BEFORE = { subscriptionPricePaise: 10_000, subscriptionDiscountBps: 0, premiumPricePaise: 5_000, premiumDiscountBps: 0 };
+/** Our offer before a change, as readOffer gives it: ₹100, no discount. */
+const OFFER_BEFORE = { subscriptionPricePaise: 10_000, subscriptionDiscountBps: 0 };
 
 describe("our offer's change (rule 9)", () => {
   it("followers and own discounts move by name; own prices and terms not set do not; the year's difference; who is told; nothing charged", () => {
     const change: OfferChange = {
       preview: true,
-      offer: { subscription: { pricePaise: 12_000, discountBps: 0 }, premium: { pricePaise: 5_000, discountBps: 0 }, freeMonths: 6, studentsByDefault: true, teachersByDefault: false, updatedAt: null, starting: false },
+      offer: { subscription: { pricePaise: 12_000, discountBps: 0 }, freeMonths: 6, updatedAt: null, starting: false },
       moves: [
         ...Array.from({ length: 27 }, (_, i) => ({ schoolId: `f${i}`, name: `F${i}`, part: "SUBSCRIPTION" as const, beforePaise: 10_000, afterPaise: 12_000, source: "OURS" as const })),
         { schoolId: "b", name: "ZZ Banyan", part: "SUBSCRIPTION", beforePaise: 8_000, afterPaise: 9_600, source: "OWN_DISCOUNT" },
@@ -131,26 +131,24 @@ describe("our offer's change (rule 9)", () => {
       yearDeltaPaise: 21_000_000,
       told: 29,
     };
-    expect(offerChangeSentence(f, change, { ...OFFER_BEFORE, freeMonths: 6, studentsByDefault: true, teachersByDefault: false })).toBe(
+    expect(offerChangeSentence(f, change, { ...OFFER_BEFORE, freeMonths: 6 })).toBe(
       "Shalaghar subscription, our price: ₹100 → ₹120 a student a year. Shalaghar subscription: 27 schools that follow it will pay ₹120 (was ₹100). Shalaghar subscription: 2 schools with their own discount move too: ZZ Banyan ₹96 (was ₹80), ZZ Cedar ₹108 (was ₹90). Not moving: on their own price, 1; with no terms set, 3. About ₹2,10,000 a year more at last count. 29 people at these schools will be told. Nothing is charged.",
     );
   });
 
-  it("at one; no move at all; the free months and the onboarding ticks", () => {
+  it("at one; no move at all; the free months", () => {
     const one: OfferChange = {
       preview: true,
-      offer: { subscription: { pricePaise: 10_000, discountBps: 0 }, premium: { pricePaise: 5_000, discountBps: 0 }, freeMonths: 3, studentsByDefault: false, teachersByDefault: false, updatedAt: null, starting: false },
+      offer: { subscription: { pricePaise: 10_000, discountBps: 0 }, freeMonths: 3, updatedAt: null, starting: false },
       moves: [],
       unchanged: { ownPrice: 0, notSet: 0 },
       yearDeltaPaise: 0,
       told: 0,
     };
-    expect(offerChangeSentence(f, one, { ...OFFER_BEFORE, freeMonths: 6, studentsByDefault: true, teachersByDefault: false })).toBe(
-      "No school's figure moves. Free months for a new school: 3 (was 6). Onboarding starts with premium unticked. Nothing is charged.",
-    );
-    const single: OfferChange = { ...one, offer: { ...one.offer, premium: { pricePaise: 6_000, discountBps: 0 }, freeMonths: 6, studentsByDefault: true }, moves: [{ schoolId: "f", name: "F", part: "PREMIUM", beforePaise: 5_000, afterPaise: 6_000, source: "OURS" }], yearDeltaPaise: -100, told: 1 };
-    expect(offerChangeSentence(f, single, { ...OFFER_BEFORE, freeMonths: 6, studentsByDefault: true, teachersByDefault: false })).toBe(
-      "Premium add-on, our price: ₹50 → ₹60 more a student a year. Premium add-on: 1 school that follows it will pay ₹60 more a student a year (was ₹50). About ₹1 a year less at last count. 1 person at these schools will be told. Nothing is charged.",
+    expect(offerChangeSentence(f, one, { ...OFFER_BEFORE, freeMonths: 6 })).toBe("No school's figure moves. Free months for a new school: 3 (was 6). Nothing is charged.");
+    const single: OfferChange = { ...one, offer: { ...one.offer, subscription: { pricePaise: 11_000, discountBps: 0 }, freeMonths: 6 }, moves: [{ schoolId: "f", name: "F", part: "SUBSCRIPTION", beforePaise: 10_000, afterPaise: 11_000, source: "OURS" }], yearDeltaPaise: 100, told: 1 };
+    expect(offerChangeSentence(f, single, { ...OFFER_BEFORE, freeMonths: 6 })).toBe(
+      "Shalaghar subscription, our price: ₹100 → ₹110 a student a year. Shalaghar subscription: 1 school that follows it will pay ₹110 (was ₹100). About ₹1 a year more at last count. 1 person at these schools will be told. Nothing is charged.",
     );
   });
 });
@@ -273,26 +271,24 @@ describe("Hindi and Marathi", () => {
 describe("the review of phase 5 and C5 (22 November 2026)", () => {
   const BASE: OfferChange = {
     preview: true,
-    offer: { subscription: { pricePaise: 10_000, discountBps: 0 }, premium: { pricePaise: 6_000, discountBps: 0 }, freeMonths: 6, studentsByDefault: true, teachersByDefault: false, updatedAt: null, starting: false },
+    offer: { subscription: { pricePaise: 10_000, discountBps: 0 }, freeMonths: 6, updatedAt: null, starting: false },
     moves: [],
     unchanged: { ownPrice: 0, notSet: 0 },
     yearDeltaPaise: 0,
     told: 0,
   };
-  const BEFORE = { subscriptionPricePaise: 10_000, subscriptionDiscountBps: 0, premiumPricePaise: 5_000, premiumDiscountBps: 0, freeMonths: 6, studentsByDefault: true, teachersByDefault: false };
+  const BEFORE = { subscriptionPricePaise: 10_000, subscriptionDiscountBps: 0, freeMonths: 6 };
 
-  it("A1, as decision 0012 (point 27) leaves it: our premium price moved moves no school's figure, and a count of schools where premium is not billed, sent by an older server, is not read", () => {
+  it("A1, as decision 0012 (point 27) leaves it: a change that moves no figure says so, and a count of schools where premium is not billed, sent by an older server, is not read", () => {
     const sentence = offerChangeSentence(f, { ...BASE, premiumNotBilled: 29 } as OfferChange, BEFORE);
     expect(sentence).toContain("No school's figure moves.");
     expect(sentence).not.toContain("not billed");
   });
 
-  it("C5 point 9 (B1): a box ticked while its plan is not asked for starts ticked once it is, unticked until then", () => {
-    const ticked = { ...BASE, offer: { ...BASE.offer, premium: { pricePaise: 5_000, discountBps: 0 }, studentsByDefault: true, teachersByDefault: true } };
-    const before = { ...BEFORE, studentsByDefault: false, teachersByDefault: false };
-    expect(offerChangeSentence(f, ticked, before)).toContain("Onboarding will start with premium ticked for students once the Student plan is asked for; until then it starts unticked.");
-    expect(offerChangeSentence(f, ticked, before, new Set(["STUDENT"]))).toContain("Onboarding starts with premium ticked for students.");
-    expect(offerChangeSentence(f, ticked, before, new Set(["STUDENT"]))).toContain("once the Teacher plan is asked for");
+  it("C5 point 9, as decision 0012 (point 29) leaves it: the onboarding ticks are no part of our offer, so a change of them, as an older offer held them, is not read and names nothing of onboarding", () => {
+    const ticked = { ...BASE, offer: { ...BASE.offer, premium: { pricePaise: 5_000, discountBps: 0 }, studentsByDefault: true, teachersByDefault: true } } as OfferChange;
+    const before = { ...BEFORE, premiumPricePaise: 6_000, premiumDiscountBps: 0, studentsByDefault: false, teachersByDefault: false };
+    expect(offerChangeSentence(f, ticked, before)).toBe("No school's figure moves. Nothing is charged.");
   });
 
   it("A4: a running status with no renewal on record names none, with no hole", () => {

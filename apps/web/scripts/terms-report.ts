@@ -75,7 +75,7 @@ async function main(): Promise<void> {
       async (tx) => {
         await tx.$executeRaw`SET TRANSACTION READ ONLY`;
         const [offerRow, schools] = await Promise.all([
-          tx.schoolOffer.findUnique({ where: { id: "offer" } }),
+          tx.schoolOffer.findUnique({ where: { id: "offer" }, select: { subscriptionPricePaise: true, subscriptionDiscountBps: true, freeMonths: true } }),
           tx.school.findMany({
             where: {
               removedAt: null,

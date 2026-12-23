@@ -182,63 +182,39 @@ export function termsChangeSentence(f: Fmt, input: { after: SchoolTerms; changed
   return lines.join(" ");
 }
 
-/** Which part a key names. */
-const PART_NAME: Record<"SUBSCRIPTION" | "PREMIUM", TranslationKey> = { SUBSCRIPTION: "subs.partSubscription", PREMIUM: "subs.partPremium" };
-
 /**
- * Our offer's change (rule 9; §2.2): per part, the schools that follow it and what they will pay, those with their own
- * discount that move too, by name; those that do not move; the year's difference at last count; how many people are told;
- * and that nothing is charged. The free months and the onboarding ticks, when they move, last.
+ * Our offer's change (rule 9; §2.2): our price and discount for the subscription before and after, the schools that follow
+ * it and what they will pay, those with their own discount that move too, by name; those that do not move; the year's
+ * difference at last count; how many people are told; and that nothing is charged. The free months, when they move, last.
  */
-export function offerChangeSentence(
-  f: Fmt,
-  change: OfferChange,
-  before: { subscriptionPricePaise: number; subscriptionDiscountBps: number; premiumPricePaise: number; premiumDiscountBps: number; freeMonths: number; studentsByDefault: boolean; teachersByDefault: boolean },
-  asked: ReadonlySet<string> = new Set(),
-): string {
+export function offerChangeSentence(f: Fmt, change: OfferChange, before: { subscriptionPricePaise: number; subscriptionDiscountBps: number; freeMonths: number }): string {
   const lines: string[] = [];
-  for (const part of ["SUBSCRIPTION", "PREMIUM"] as const) {
-    const name = f.t(PART_NAME[part]);
-    // Our own price and discount for the part, before and after, first.
-    const was = part === "SUBSCRIPTION" ? { price: before.subscriptionPricePaise, discount: before.subscriptionDiscountBps } : { price: before.premiumPricePaise, discount: before.premiumDiscountBps };
-    const now = part === "SUBSCRIPTION" ? change.offer.subscription : change.offer.premium;
-    // Premium is "more a student a year", never a price on its own (§2.0; the review of phase 5, B12).
-    if (now.pricePaise !== was.price)
-      lines.push(part === "PREMIUM" ? f.t("subs.offerPriceMovesPremium", { before: f.money(was.price), after: f.money(now.pricePaise) }) : f.t("subs.offerPriceMoves", { part: name, before: f.money(was.price), after: f.money(now.pricePaise) }));
-    if (now.discountBps !== was.discount) lines.push(f.t("subs.offerDiscountMoves", { part: name, before: f.percent(was.discount), after: f.percent(now.discountBps) }));
-    const moves = change.moves.filter((m) => m.part === part);
-    const follow = new Map<string, { before: number; after: number; count: number }>();
-    for (const m of moves.filter((m) => m.source === "OURS")) {
-      const key = `${m.beforePaise}:${m.afterPaise}`;
-      const group = follow.get(key) ?? { before: m.beforePaise, after: m.afterPaise, count: 0 };
-      group.count += 1;
-      follow.set(key, group);
-    }
-    for (const g of follow.values()) {
-      const vars = { part: name, after: f.money(g.after), before: f.money(g.before) };
-      if (part === "PREMIUM") lines.push(g.count === 1 ? f.t("subs.offerFollowPremiumOne", vars) : f.t("subs.offerFollowPremiumMany", { ...vars, count: g.count }));
-      else lines.push(g.count === 1 ? f.t("subs.offerFollowOne", vars) : f.t("subs.offerFollowMany", { ...vars, count: g.count }));
-    }
-    const own = moves.filter((m) => m.source === "OWN_DISCOUNT");
-    if (own.length > 0) {
-      const item = part === "PREMIUM" ? "subs.offerMoveItemPremium" : "subs.offerMoveItem";
-      const list = own.map((m) => f.t(item, { school: m.name, after: f.money(m.afterPaise), before: f.money(m.beforePaise) })).join(", ");
-      lines.push(own.length === 1 ? f.t("subs.offerOwnDiscountOne", { part: name, list }) : f.t("subs.offerOwnDiscountMany", { part: name, list, count: own.length }));
-    }
+  const name = f.t("subs.partSubscription");
+  // Our own price and discount, before and after, first.
+  const now = change.offer.subscription;
+  if (now.pricePaise !== before.subscriptionPricePaise) lines.push(f.t("subs.offerPriceMoves", { part: name, before: f.money(before.subscriptionPricePaise), after: f.money(now.pricePaise) }));
+  if (now.discountBps !== before.subscriptionDiscountBps) lines.push(f.t("subs.offerDiscountMoves", { part: name, before: f.percent(before.subscriptionDiscountBps), after: f.percent(now.discountBps) }));
+  const follow = new Map<string, { before: number; after: number; count: number }>();
+  for (const m of change.moves.filter((m) => m.source === "OURS")) {
+    const key = `${m.beforePaise}:${m.afterPaise}`;
+    const group = follow.get(key) ?? { before: m.beforePaise, after: m.afterPaise, count: 0 };
+    group.count += 1;
+    follow.set(key, group);
+  }
+  for (const g of follow.values()) {
+    const vars = { part: name, after: f.money(g.after), before: f.money(g.before) };
+    lines.push(g.count === 1 ? f.t("subs.offerFollowOne", vars) : f.t("subs.offerFollowMany", { ...vars, count: g.count }));
+  }
+  const own = change.moves.filter((m) => m.source === "OWN_DISCOUNT");
+  if (own.length > 0) {
+    const list = own.map((m) => f.t("subs.offerMoveItem", { school: m.name, after: f.money(m.afterPaise), before: f.money(m.beforePaise) })).join(", ");
+    lines.push(own.length === 1 ? f.t("subs.offerOwnDiscountOne", { part: name, list }) : f.t("subs.offerOwnDiscountMany", { part: name, list, count: own.length }));
   }
   if (change.moves.length === 0) lines.push(f.t("subs.offerNothingMoves"));
   if (change.unchanged.ownPrice > 0 || change.unchanged.notSet > 0) lines.push(f.t("subs.offerUnchanged", { ownPrice: change.unchanged.ownPrice, notSet: change.unchanged.notSet }));
   if (change.yearDeltaPaise > 0) lines.push(f.t("subs.offerYearMore", { amount: f.money(change.yearDeltaPaise) }));
   else if (change.yearDeltaPaise < 0) lines.push(f.t("subs.offerYearLess", { amount: f.money(-change.yearDeltaPaise) }));
   if (change.offer.freeMonths !== before.freeMonths) lines.push(f.t("subs.offerFreeMonths", { after: change.offer.freeMonths, before: before.freeMonths }));
-  // A box starts ticked only while its plan is asked for (C3 point 3; C5 point 9): said so where it is not.
-  if (change.offer.studentsByDefault !== before.studentsByDefault || change.offer.teachersByDefault !== before.teachersByDefault) {
-    const s = change.offer.studentsByDefault;
-    const t = change.offer.teachersByDefault;
-    if (!s && !t) lines.push(f.t("subs.offerTicksNone"));
-    if (s) lines.push(f.t(asked.has("STUDENT") ? "subs.offerTickStudentsOn" : "subs.offerTickStudentsWaits"));
-    if (t) lines.push(f.t(asked.has("TEACHER") ? "subs.offerTickTeachersOn" : "subs.offerTickTeachersWaits"));
-  }
   const told = toldSentence(f, change.told, "schools", change.preview);
   if (told) lines.push(told);
   lines.push(f.t("subs.nothingCharged"));
@@ -345,15 +321,13 @@ export function stateTone(state: SchoolTerms["state"]): "ok" | "info" | "warn" |
   }
 }
 
-/** Our offer as one card's lines (§2.1): both parts, each a student a year before GST, with our discount where there is one, and the free months. */
-export function offerLines(f: Fmt, offer: { subscription: { pricePaise: number; discountBps: number }; premium: { pricePaise: number; discountBps: number }; freeMonths: number }): string[] {
-  const part = (p: { pricePaise: number; discountBps: number }, plain: TranslationKey, discounted: TranslationKey) =>
-    p.discountBps > 0
-      ? f.t(discounted, { price: f.money(paysPaise(p.pricePaise, p.discountBps)), base: f.money(p.pricePaise), percent: f.percent(p.discountBps) })
-      : f.t(plain, { price: f.money(p.pricePaise) });
+/** Our offer as one card's lines (§2.1): the subscription, a student a year before GST, with our discount where there is one, and the free months. */
+export function offerLines(f: Fmt, offer: { subscription: { pricePaise: number; discountBps: number }; freeMonths: number }): string[] {
+  const sub = offer.subscription;
   return [
-    part(offer.subscription, "subs.offerSubscription", "subs.offerSubscriptionDiscount"),
-    part(offer.premium, "subs.offerPremium", "subs.offerPremiumDiscount"),
+    sub.discountBps > 0
+      ? f.t("subs.offerSubscriptionDiscount", { price: f.money(paysPaise(sub.pricePaise, sub.discountBps)), base: f.money(sub.pricePaise), percent: f.percent(sub.discountBps) })
+      : f.t("subs.offerSubscription", { price: f.money(sub.pricePaise) }),
     f.t("subs.freeMonthsLine", { count: offer.freeMonths }),
   ];
 }

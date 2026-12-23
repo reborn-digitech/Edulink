@@ -7,7 +7,6 @@ import {
   OPEN_GROUPS,
   OWN_DISCOUNT_CHIPS_BPS,
   PAUSE_WARNING_DAYS,
-  PREMIUM_PRICE_CHIPS_PAISE,
   PRICE_MAX_PAISE,
   PRICE_MIN_PAISE,
   SCHOOL_TERMS_STATES,
@@ -52,13 +51,12 @@ const OURS_20 = { pricePaise: 10_000, discountBps: 2_000 };
 const school = (own: { pricePaise?: number | null; discountBps?: number | null } = {}, kind = "SCHOOL", planCode: string | null = null) => ({ kind, planCode, own });
 
 describe("the starting offer and the coded lists", () => {
-  it("OFFER_START is the owner's: ₹100, ₹50 more, no discounts, six months free, students ticked at onboarding", () => {
-    expect(OFFER_START).toEqual({ subscriptionPricePaise: 10_000, subscriptionDiscountBps: 0, premiumPricePaise: 5_000, premiumDiscountBps: 0, freeMonths: 6, studentsByDefault: true, teachersByDefault: false });
+  it("OFFER_START is the owner's: ₹100, no discount, six months free, and nothing of premium or the onboarding ticks (decision 0012, points 27 and 29)", () => {
+    expect(OFFER_START).toEqual({ subscriptionPricePaise: 10_000, subscriptionDiscountBps: 0, freeMonths: 6 });
   });
   it("the lists the forms offer, and the bounds: ₹1 to ₹10,000 in whole rupees, 0 to 100 %", () => {
     expect(FREE_MONTHS).toEqual([0, 1, 3, 6, 12]);
     expect(SUBSCRIPTION_PRICE_CHIPS_PAISE).toEqual([5_000, 10_000, 15_000, 20_000]);
-    expect(PREMIUM_PRICE_CHIPS_PAISE).toEqual([2_500, 5_000, 7_500, 10_000]);
     expect(OWN_DISCOUNT_CHIPS_BPS).toEqual([1_000, 2_000, 2_500, 5_000]);
     expect([PRICE_MIN_PAISE, PRICE_MAX_PAISE]).toEqual([100, 1_000_000]);
     expect([PAUSE_WARNING_DAYS, END_KEEP_DAYS, BULK_SCHOOLS_MAX]).toEqual([7, 90, 100]);
@@ -155,6 +153,20 @@ describe("the contracts keep no premium switch (decision 0012, decision 1)", () 
     expect(Object.keys(contracts.offerGroupsSchema.shape)).not.toContain("premiumOn");
     expect(Object.keys(contracts.subscriptionsQuerySchema.shape)).not.toContain("premium");
     for (const name of ["schoolTermsAnswerSchema", "termsChangeAnswerSchema"]) expect(name in contracts, name).toBe(false);
+  });
+});
+
+describe("our offer keeps no premium and no onboarding ticks (decision 0012, points 27 and 29)", () => {
+  it("no premium or tick in our offer as read, its chips or a move's parts; an offer read as an older server answered it still parses, without them", () => {
+    for (const key of ["premium", "studentsByDefault", "teachersByDefault"]) expect(Object.keys(contracts.offerReadSchema.shape), key).not.toContain(key);
+    const older = { subscription: { pricePaise: 10_000, discountBps: 0 }, premium: { pricePaise: 5_000, discountBps: 0 }, freeMonths: 6, studentsByDefault: true, teachersByDefault: false, updatedAt: null, starting: true };
+    const read = contracts.offerReadSchema.safeParse(older);
+    expect(read.success, "an older offer").toBe(true);
+    expect(Object.keys(read.data ?? {}).sort()).toEqual(["freeMonths", "starting", "subscription", "updatedAt"]);
+    const move = { schoolId: "s1", name: "ZZ School", beforePaise: 10_000, afterPaise: 12_000, source: "OURS" };
+    expect(contracts.termsMoveSchema.safeParse({ ...move, part: "SUBSCRIPTION" }).success, "the subscription's move").toBe(true);
+    expect(contracts.termsMoveSchema.safeParse({ ...move, part: "PREMIUM" }).success, "a premium move").toBe(false);
+    expect("PREMIUM_PRICE_CHIPS_PAISE" in contracts, "premium's chips").toBe(false);
   });
 });
 
@@ -304,9 +316,12 @@ describe("the bodies the doors take", () => {
     expect(partTermsSchema.safeParse({ mode: "OWN_PRICE", pricePaise: 12_000, discountBps: 1_000 }).success).toBe(false);
     expect(partTermsSchema.safeParse({ mode: "OWN_DISCOUNT", discountBps: 10_001 }).success).toBe(false);
   });
-  it("our offer: both parts, the free months from the list, a reason, the offer as read", () => {
-    const body = { subscription: { pricePaise: 12_000, discountBps: 0 }, premium: { pricePaise: 5_000, discountBps: 0 }, freeMonths: 6, studentsByDefault: true, teachersByDefault: false, reason: "New year's prices", expect: { updatedAt: null } };
+  it("our offer: the subscription's price and discount, the free months from the list, a reason, the offer as read; a body that still sends premium or an onboarding tick is refused as invalid (decision 0012, points 27 and 29)", () => {
+    const body = { subscription: { pricePaise: 12_000, discountBps: 0 }, freeMonths: 6, reason: "New year's prices", expect: { updatedAt: null } };
     expect(offerBodySchema.safeParse(body).success).toBe(true);
+    expect(offerBodySchema.safeParse({ ...body, premium: { pricePaise: 5_000, discountBps: 0 } }).success, "premium").toBe(false);
+    expect(offerBodySchema.safeParse({ ...body, studentsByDefault: true }).success, "the Students tick").toBe(false);
+    expect(offerBodySchema.safeParse({ ...body, teachersByDefault: false }).success, "the Teachers tick").toBe(false);
     expect(offerBodySchema.safeParse({ ...body, preview: true }).success).toBe(true);
     expect(offerBodySchema.safeParse({ ...body, freeMonths: 2 }).success).toBe(false);
     expect(offerBodySchema.safeParse({ ...body, reason: " " }).success).toBe(false);

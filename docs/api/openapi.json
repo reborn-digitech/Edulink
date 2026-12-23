@@ -41487,7 +41487,7 @@
     },
     "/api/v1/operator/offer": {
       "get": {
-        "summary": "Our offer for all schools: the Shalaghar subscription and the premium add-on, each a price a student a year with a discount for all, the free months and the onboarding ticks (the owner's starting values before the first save); how the live schools stand against it, and the year billed at today's prices",
+        "summary": "Our offer for all schools: the Shalaghar subscription, a price a student a year with a discount for all, and the free months (the owner's starting values before the first save); how the live schools stand against it, and the year billed at today's prices",
         "description": "The server operator.",
         "security": [
           {
@@ -41523,30 +41523,8 @@
                           ],
                           "additionalProperties": false
                         },
-                        "premium": {
-                          "type": "object",
-                          "properties": {
-                            "pricePaise": {
-                              "$ref": "#/properties/offer/properties/subscription/properties/pricePaise"
-                            },
-                            "discountBps": {
-                              "type": "integer"
-                            }
-                          },
-                          "required": [
-                            "pricePaise",
-                            "discountBps"
-                          ],
-                          "additionalProperties": false
-                        },
                         "freeMonths": {
                           "type": "integer"
-                        },
-                        "studentsByDefault": {
-                          "type": "boolean"
-                        },
-                        "teachersByDefault": {
-                          "type": "boolean"
                         },
                         "updatedAt": {
                           "type": "string",
@@ -41559,10 +41537,7 @@
                       },
                       "required": [
                         "subscription",
-                        "premium",
                         "freeMonths",
-                        "studentsByDefault",
-                        "teachersByDefault",
                         "updatedAt",
                         "starting"
                       ],
@@ -41767,30 +41742,8 @@
                           ],
                           "additionalProperties": false
                         },
-                        "premium": {
-                          "type": "object",
-                          "properties": {
-                            "pricePaise": {
-                              "$ref": "#/properties/offer/properties/subscription/properties/pricePaise"
-                            },
-                            "discountBps": {
-                              "type": "integer"
-                            }
-                          },
-                          "required": [
-                            "pricePaise",
-                            "discountBps"
-                          ],
-                          "additionalProperties": false
-                        },
                         "freeMonths": {
                           "type": "integer"
-                        },
-                        "studentsByDefault": {
-                          "type": "boolean"
-                        },
-                        "teachersByDefault": {
-                          "type": "boolean"
                         },
                         "updatedAt": {
                           "type": "string",
@@ -41803,10 +41756,7 @@
                       },
                       "required": [
                         "subscription",
-                        "premium",
                         "freeMonths",
-                        "studentsByDefault",
-                        "teachersByDefault",
                         "updatedAt",
                         "starting"
                       ],
@@ -41828,8 +41778,7 @@
                           "part": {
                             "type": "string",
                             "enum": [
-                              "SUBSCRIPTION",
-                              "PREMIUM"
+                              "SUBSCRIPTION"
                             ]
                           },
                           "beforePaise": {
@@ -41963,17 +41912,8 @@
                     ],
                     "additionalProperties": false
                   },
-                  "premium": {
-                    "$ref": "#/properties/subscription"
-                  },
                   "freeMonths": {
                     "type": "integer"
-                  },
-                  "studentsByDefault": {
-                    "type": "boolean"
-                  },
-                  "teachersByDefault": {
-                    "type": "boolean"
                   },
                   "reason": {
                     "type": "string",
@@ -42000,10 +41940,7 @@
                 },
                 "required": [
                   "subscription",
-                  "premium",
                   "freeMonths",
-                  "studentsByDefault",
-                  "teachersByDefault",
                   "reason",
                   "expect"
                 ],

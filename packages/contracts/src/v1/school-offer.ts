@@ -28,27 +28,21 @@ export { FREE_MONTHS, PRICE_MIN_PAISE, PRICE_MAX_PAISE, DISCOUNT_MAX_BPS, wholeR
 export type { FreeMonths, PartTermsBody } from "./school-offer-parts";
 
 
-/** The chips the price forms offer, in paise a student a year: ₹50 to ₹200 for the subscription, ₹25 to ₹100 more for premium. */
+/** The chips the price forms offer, in paise a student a year: ₹50 to ₹200 for the subscription. */
 export const SUBSCRIPTION_PRICE_CHIPS_PAISE = [5_000, 10_000, 15_000, 20_000] as const;
-export const PREMIUM_PRICE_CHIPS_PAISE = [2_500, 5_000, 7_500, 10_000] as const;
 /** A school's own discount chips, in basis points (10, 20, 25 and 50 %). */
 export const OWN_DISCOUNT_CHIPS_BPS = [1_000, 2_000, 2_500, 5_000] as const;
 
 
 /**
  * Our offer before the operator first saves one (no SchoolOffer row): the owner's starting values of 21 November 2026,
- * "Rs 100 + Rs 50 premium": ₹100 a student a year, ₹50 more for premium, no discounts, six months free; our defaults ticked
- * premium for students and not for teachers; since decision 0012 (point 29) the onboarding form reads no default and
- * starts both ticks unticked.
+ * "Rs 100 + Rs 50 premium" (the owner, decision 0010): ₹100 a student a year, no discount, six months free; the premium
+ * figure is no part of our offer since decision 0012 (point 27).
  */
 export const OFFER_START = {
   subscriptionPricePaise: 10_000,
   subscriptionDiscountBps: 0,
-  premiumPricePaise: 5_000,
-  premiumDiscountBps: 0,
   freeMonths: 6,
-  studentsByDefault: true,
-  teachersByDefault: false,
 } as const;
 
 /** How a part's figure was reached: our offer, the school's own discount on it, or the school's own fixed price. */
@@ -418,14 +412,11 @@ const reasonSchema = z.string().trim().min(1).max(500);
 /** One part of our offer as saved. */
 export const offerPartSchema = z.object({ pricePaise: wholeRupeesPaise, discountBps: discountBpsSchema }).strict();
 
-/** PUT /api/v1/operator/offer: both parts, the free months, the onboarding ticks, a reason, and the offer as read (null before the first save). */
+/** PUT /api/v1/operator/offer: the subscription's price and discount, the free months, a reason, and the offer as read (null before the first save). */
 export const offerBodySchema = z
   .object({
     subscription: offerPartSchema,
-    premium: offerPartSchema,
     freeMonths: freeMonthsSchema,
-    studentsByDefault: z.boolean(),
-    teachersByDefault: z.boolean(),
     reason: reasonSchema,
     expect: z.object({ updatedAt: iso.nullable() }).strict(),
     preview: z.boolean().optional(),
@@ -545,10 +536,7 @@ export const billSchema = z.object({ pupils: count, lines: z.array(z.object({ pa
 /** Our offer as it stands: the saved row, or the owner's starting values (`starting`) before the first save. */
 export const offerReadSchema = z.object({
   subscription: z.object({ pricePaise: paise, discountBps: z.number().int() }),
-  premium: z.object({ pricePaise: paise, discountBps: z.number().int() }),
   freeMonths: z.number().int(),
-  studentsByDefault: z.boolean(),
-  teachersByDefault: z.boolean(),
   updatedAt: iso.nullable(),
   starting: z.boolean(),
 });
@@ -578,7 +566,7 @@ export const schoolOfferAnswerSchema = z.object({ offer: offerReadSchema, groups
 export type SchoolOfferAnswer = z.infer<typeof schoolOfferAnswerSchema>;
 
 /** One school's figure moved by a change: its part, before and after, and why it moves. */
-export const termsMoveSchema = z.object({ schoolId: doorId, name: z.string(), part: z.enum(["SUBSCRIPTION", "PREMIUM"]), beforePaise: paise, afterPaise: paise, source: z.enum(TERMS_SOURCES) });
+export const termsMoveSchema = z.object({ schoolId: doorId, name: z.string(), part: z.enum(["SUBSCRIPTION"]), beforePaise: paise, afterPaise: paise, source: z.enum(TERMS_SOURCES) });
 
 /** PUT /api/v1/operator/offer: the schools whose figure moves, those that do not and why, the year's difference at last count, and how many schools are told. */
 export const offerChangeSchema = z.object({

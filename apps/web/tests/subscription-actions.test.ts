@@ -135,7 +135,7 @@ describe("only the operator", () => {
     expect(await termsAction(school.Banyan!, { note: "ZZ a note", expect: asRead, preview: true })).toEqual(refused);
     expect(await paymentAction(school.Pay!, { fromStatus: "ACTIVE", fromDueAt: dayOf(RENEWAL), paidOn: dayOf(new Date()), amountPaise: billPaise, preview: true })).toEqual(refused);
     expect(
-      await offerAction({ subscription: { pricePaise: offer.subscriptionPricePaise, discountBps: offer.subscriptionDiscountBps }, premium: { pricePaise: offer.premiumPricePaise, discountBps: offer.premiumDiscountBps }, freeMonths: offer.freeMonths, studentsByDefault: offer.studentsByDefault, teachersByDefault: offer.teachersByDefault, reason: "x", expect: { updatedAt: offer.updatedAt?.toISOString() ?? null }, preview: true }),
+      await offerAction({ subscription: { pricePaise: offer.subscriptionPricePaise, discountBps: offer.subscriptionDiscountBps }, freeMonths: offer.freeMonths, reason: "x", expect: { updatedAt: offer.updatedAt?.toISOString() ?? null }, preview: true }),
     ).toEqual(refused);
     expect(await bulkAction({ schoolIds: [school.NotSet!], action: "OUR_PRICES" })).toEqual(refused);
     expect(await db.school.findUniqueOrThrow({ where: { id: school.Pay! }, select: { subscriptionDueAt: true } })).toEqual({ subscriptionDueAt: RENEWAL });
@@ -234,10 +234,7 @@ describe("our offer, previewed only", () => {
     const row = await db.schoolOffer.findUnique({ where: { id: "offer" }, select: { updatedAt: true } });
     const body = {
       subscription: { pricePaise: offer.subscriptionPricePaise, discountBps: offer.subscriptionDiscountBps },
-      premium: { pricePaise: offer.premiumPricePaise, discountBps: offer.premiumDiscountBps },
       freeMonths: offer.freeMonths === 3 ? 6 : 3,
-      studentsByDefault: offer.studentsByDefault,
-      teachersByDefault: offer.teachersByDefault,
       reason: "ZZ sub actions preview",
       expect: { updatedAt: offer.updatedAt?.toISOString() ?? null },
       preview: true,
@@ -270,7 +267,7 @@ describe("a bulk change", () => {
 });
 
 describe("our offer's preview and the Schools tab's counts (the review of phase 5, A1, A2, A9, B6; C5 point 5)", () => {
-  it("a change of our premium price moves no school, counts none as not moving and tells nobody, whatever a school's premium; our subscription's price still holds a school on its own price; the Terms filter's \"Own\" reads the subscription alone (decision 0012, point 27)", async () => {
+  it("a change of the free months alone moves no school, counts none as not moving and tells nobody, whatever a school's premium; our subscription's price still holds a school on its own price; the Terms filter's \"Own\" reads the subscription alone (decision 0012, point 27)", async () => {
     await as(operator);
     setActivePlansForTests(["STUDENT"]);
     await makeSchool("OwnSub", { termsSetAt: new Date(Date.now() - 5 * DAY), subscriptionStatus: "ACTIVE", subscriptionPricePaise: 12_000, premiumStudents: true }, 40);
@@ -279,16 +276,13 @@ describe("our offer's preview and the Schools tab's counts (the review of phase 
     const offer = await readOffer();
     const body = {
       subscription: { pricePaise: offer.subscriptionPricePaise, discountBps: offer.subscriptionDiscountBps },
-      premium: { pricePaise: offer.premiumPricePaise + 1_000, discountBps: offer.premiumDiscountBps },
-      freeMonths: offer.freeMonths,
-      studentsByDefault: offer.studentsByDefault,
-      teachersByDefault: offer.teachersByDefault,
+      freeMonths: offer.freeMonths === 3 ? 6 : 3,
       reason: "ZZ sub actions counts",
       expect: { updatedAt: offer.updatedAt?.toISOString() ?? null },
       preview: true,
     };
     const ctx = (await getSession()) as never;
-    // OwnSub has premium on with its plan asked for, Follows premium off: neither moves, nothing is "not moving", nobody is told.
+    // The free months alone: OwnSub, its premium on with its plan asked for, and Follows, premium off, neither moves, nothing is "not moving", nobody is told.
     const one = await updateOffer(ctx, body, new Date(), { schoolIds: [school.OwnSub!, school.Follows!] });
     if ("ok" in one) throw new Error("refused");
     expect({ moves: one.moves, ownPrice: one.unchanged.ownPrice, year: one.yearDeltaPaise, told: one.told }).toEqual({ moves: [], ownPrice: 0, year: 0, told: 0 });
@@ -298,7 +292,7 @@ describe("our offer's preview and the Schools tab's counts (the review of phase 
     expect(two.unchanged.ownPrice).toBe(0);
     // Our subscription's price moved instead: OwnSub, on its own price, is held there (A2), and Follows moves.
     const step = offer.subscriptionPricePaise + 1_000 <= 1_000_000 ? 1_000 : -1_000;
-    const three = await updateOffer(ctx, { ...body, subscription: { pricePaise: offer.subscriptionPricePaise + step, discountBps: offer.subscriptionDiscountBps }, premium: { pricePaise: offer.premiumPricePaise, discountBps: offer.premiumDiscountBps } }, new Date(), { schoolIds: [school.OwnSub!, school.Follows!] });
+    const three = await updateOffer(ctx, { ...body, subscription: { pricePaise: offer.subscriptionPricePaise + step, discountBps: offer.subscriptionDiscountBps } }, new Date(), { schoolIds: [school.OwnSub!, school.Follows!] });
     if ("ok" in three) throw new Error("refused");
     expect({ moves: three.moves.map((m) => [m.schoolId, m.part]), ownPrice: three.unchanged.ownPrice }).toEqual({ moves: [[school.Follows, "SUBSCRIPTION"]], ownPrice: 1 });
     // The Terms filter's "Own" reads the subscription alone: OwnPrem, own on premium alone, is not listed; OwnSub is (B6).

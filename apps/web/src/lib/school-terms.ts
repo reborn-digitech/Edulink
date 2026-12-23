@@ -67,22 +67,21 @@ import type { ActiveContext } from "./session";
 export type Refusal = { ok: false; errorKey: TranslationKey };
 const refusal = (errorKey: TranslationKey): Refusal => ({ ok: false, errorKey });
 
-/** Our offer as it stands: the saved row, or the owner's starting values before the first save. */
+/** Our offer as the code holds it: the subscription's price and discount, the free months, its last save, and whether it is the owner's starting values. */
 export type Offer = {
   subscriptionPricePaise: number;
   subscriptionDiscountBps: number;
-  premiumPricePaise: number;
-  premiumDiscountBps: number;
   freeMonths: number;
-  studentsByDefault: boolean;
-  teachersByDefault: boolean;
   updatedAt: Date | null;
   updatedByUserId: string | null;
   starting: boolean;
 };
+/** The columns our offer's row is read by: its premium price, its premium discount and the two onboarding ticks are read by nothing (decision 0012, points 27 and 29). */
+const OFFER_SELECT = { subscriptionPricePaise: true, subscriptionDiscountBps: true, freeMonths: true, updatedAt: true, updatedByUserId: true } satisfies Prisma.SchoolOfferSelect;
 
+/** Our offer as it stands: the saved row, or the owner's starting values (OFFER_START) before the first save. */
 export async function readOffer(): Promise<Offer> {
-  const row = await db.schoolOffer.findUnique({ where: { id: "offer" } });
+  const row = await db.schoolOffer.findUnique({ where: { id: "offer" }, select: OFFER_SELECT });
   if (row) return { ...row, starting: false };
   return { ...OFFER_START, updatedAt: null, updatedByUserId: null, starting: true };
 }
@@ -90,10 +89,7 @@ export async function readOffer(): Promise<Offer> {
 function offerView(offer: Offer): OfferChange["offer"] {
   return {
     subscription: { pricePaise: offer.subscriptionPricePaise, discountBps: offer.subscriptionDiscountBps },
-    premium: { pricePaise: offer.premiumPricePaise, discountBps: offer.premiumDiscountBps },
     freeMonths: offer.freeMonths,
-    studentsByDefault: offer.studentsByDefault,
-    teachersByDefault: offer.teachersByDefault,
     updatedAt: offer.updatedAt?.toISOString() ?? null,
     starting: offer.starting,
   };
@@ -656,11 +652,11 @@ export async function bulkPlansOpen(session: ActiveContext, body: PlansOpenBulkB
 }
 
 /**
- * Change our offer: both parts, the free months, the onboarding ticks. Compared and set against the offer as read (no
- * row: null). Every school whose terms are set and that follows our price or has its own discount moves at once; a
- * school with its own price, and one whose terms are not set, does not. A change of our premium price moves no school, as
- * no bill carries premium (decision 0012, point 27). The answer names each move, the year's difference at the newest
- * count, and how many schools are told. A preview writes nothing.
+ * Change our offer: the subscription's price and discount, and the free months. Compared and set against the offer as
+ * read (no row: null). Every school whose terms are set and that follows our price or has its own discount moves at
+ * once; a school with its own price, and one whose terms are not set, does not. The answer names each move, the year's
+ * difference at the newest count, and how many schools are told. A preview writes nothing. Its first save is an insert,
+ * the columns it no longer writes taking their defaults.
  */
 export async function updateOffer(session: ActiveContext, body: OfferBody, now: Date = new Date(), scope?: { schoolIds: string[] }): Promise<OfferChange | Refusal> {
   assertSuperuser(session);
@@ -669,11 +665,7 @@ export async function updateOffer(session: ActiveContext, body: OfferBody, now: 
   const next: Offer = {
     subscriptionPricePaise: body.subscription.pricePaise,
     subscriptionDiscountBps: body.subscription.discountBps,
-    premiumPricePaise: body.premium.pricePaise,
-    premiumDiscountBps: body.premium.discountBps,
     freeMonths: body.freeMonths,
-    studentsByDefault: body.studentsByDefault,
-    teachersByDefault: body.teachersByDefault,
     updatedAt: now,
     updatedByUserId: session.user.id,
     starting: false,
@@ -723,19 +715,15 @@ export async function updateOffer(session: ActiveContext, body: OfferBody, now: 
       const values = {
         subscriptionPricePaise: next.subscriptionPricePaise,
         subscriptionDiscountBps: next.subscriptionDiscountBps,
-        premiumPricePaise: next.premiumPricePaise,
-        premiumDiscountBps: next.premiumDiscountBps,
         freeMonths: next.freeMonths,
-        studentsByDefault: next.studentsByDefault,
-        teachersByDefault: next.teachersByDefault,
         updatedByUserId: session.user.id,
       };
       // Compared and set in the write itself, so two saves made against the same offer cannot both land: the second's
       // update meets the first's new updatedAt, or its create meets the first's row, and is refused by name.
-      let written: Awaited<ReturnType<typeof t.schoolOffer.findUniqueOrThrow>>;
+      let written: Omit<Offer, "starting">;
       if (body.expect.updatedAt === null) {
         try {
-          written = await t.schoolOffer.create({ data: { id: "offer", ...values } });
+          written = await t.schoolOffer.create({ data: { id: "offer", ...values }, select: OFFER_SELECT });
         } catch (error) {
           if ((error as { code?: string }).code === "P2002") throw new ChangedMeanwhile("root.offerChangedMeanwhile");
           throw error;
@@ -743,7 +731,7 @@ export async function updateOffer(session: ActiveContext, body: OfferBody, now: 
       } else {
         const moved = await t.schoolOffer.updateMany({ where: { id: "offer", updatedAt: new Date(body.expect.updatedAt) }, data: { ...values, updatedAt: new Date() } });
         if (moved.count !== 1) throw new ChangedMeanwhile("root.offerChangedMeanwhile");
-        written = await t.schoolOffer.findUniqueOrThrow({ where: { id: "offer" } });
+        written = await t.schoolOffer.findUniqueOrThrow({ where: { id: "offer" }, select: OFFER_SELECT });
       }
       await audit(
         { schoolId: null, actorUserId: session.user.id, action: "operator.offer.update", targetType: "SchoolOffer", targetId: "offer", meta: { before: offerView(current), after: offerView({ ...next, updatedAt: written.updatedAt }), moved: told.size, yearDeltaPaise, reason: body.reason.trim() } },
