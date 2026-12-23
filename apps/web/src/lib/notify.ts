@@ -97,6 +97,13 @@ export type NotifyInput = NotifyTitle & {
    * events that must reach a family without the app; needs `schoolId`.
    */
   text?: { templateKey: MessageTemplateKey; vars: Record<string, string | number>; purpose: string };
+  /**
+   * The in-app row alone: no realtime publish, no text and no push. For a one-off command run from a checkout against
+   * the server's database (scripts/premium-ended-notice.ts), whose web-push key pair and Expo token are not the server's:
+   * a production subscription refuses a push signed with another pair, and each refusal counts toward deleting the
+   * subscription (sendPush, below).
+   */
+  inAppOnly?: boolean;
 };
 
 /**
@@ -145,6 +152,7 @@ export async function notify(input: NotifyInput): Promise<void> {
       bodyVars: writeJson(input.bodyVars ?? {}),
     },
   });
+  if (input.inAppOnly) return;
 
   publish([channel.user(input.userId)], { type: "notification", userId: input.userId });
 
