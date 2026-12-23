@@ -366,7 +366,9 @@ describe("the second review of phase 6 (review-phases-6-8-2026-11-22.md)", () =>
     expect(await onboardSchoolAction(body({ freeMonths: 6, dueAt: day(400) }))).toEqual({ ok: false, error: t("root.renewalOverAYear"), field: "dueAt" });
     expect(await onboardSchoolAction(body({ kind: "COLLEGE", streams: ["ARTS"], plansOpen: { students: true, teachers: true } }))).toEqual({ ok: false, error: t("root.teacherPlanOpenAtCollege"), field: "plansOpen" });
   });
+});
 
+describe("who may enroll at onboarding, and premium refused (decision 0012, points 26 and 29; invariant 7)", () => {
   it("the onboarding door refuses a body that still sends premium as an invalid body, naming the field, and makes no school (decision 0012, point 29)", async () => {
     await operator();
     const sent = body({ premium: { students: true, teachers: false } } as unknown as Partial<OperatorOnboardBody>);

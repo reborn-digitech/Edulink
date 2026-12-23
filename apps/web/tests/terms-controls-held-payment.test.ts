@@ -20,6 +20,7 @@ import { createRequire } from "node:module";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+import { termsBodySchema } from "@edulink/contracts";
 
 const { paymentAction, termsAction, plansOpenAction, refresh, toast, dismiss } = vi.hoisted(() => ({ paymentAction: vi.fn(), termsAction: vi.fn(), plansOpenAction: vi.fn(), refresh: vi.fn(), toast: vi.fn(), dismiss: vi.fn() }));
 vi.mock("@/app/root/subscriptions/actions", () => ({ paymentAction, termsAction, bulkAction: vi.fn(), offerAction: vi.fn(), plansOpenAction, plansOpenSwitchAction: vi.fn(), plansOpenBulkAction: vi.fn() }));
@@ -84,7 +85,7 @@ afterAll(() => {
   vi.unstubAllGlobals();
 });
 
-/** ZZ Premium School as its card reads it: terms not set, both switches on, paid up with a renewal on 10 January 2027. */
+/** ZZ Premium School's card as these cases draw it: terms not set, both enrolment switches on, paid up with a renewal on 10 January 2027. */
 const SENT = { fromStatus: "ACTIVE", fromDueAt: "2027-01-10" } as const;
 /** The renewal a year on, as a payment that landed moves it. */
 const NEXT = "2028-01-10";
@@ -686,5 +687,27 @@ describe("a payment whose commit gets no clear answer", () => {
     await vi.waitFor(() => expect(subscriptionSheet()).not.toBeNull());
     expect(field(subscriptionSheet()!, "subs.reason").value).toBe("ZZ agreed at the meeting");
     expect(termsAction.mock.calls.filter((c) => !(c[1] as { preview?: boolean }).preview)).toHaveLength(1);
+  });
+});
+
+describe("a sheet's save held when the page goes", () => {
+  it("goes to the terms door as the operator's own PUT, with a body that door's contract takes, and no commit is asked (a guard)", { timeout: 60_000 }, async () => {
+    termsAction.mockImplementation(async (_id: string, body: { preview?: boolean }) => (body.preview ? { ok: true, changed: true, sentence: "ZZ the terms are set at our prices." } : new Promise(() => {})));
+    const { host } = await mount();
+    const subscriptionSheet = () => host.querySelector<HTMLElement>('[data-testid="subscription-sheet"]');
+    await click(host.querySelector<HTMLElement>('[data-testid="change-subscription"]')!);
+    await type(field(subscriptionSheet()!, "subs.reason"), "ZZ agreed at the meeting");
+    const save = () => button(subscriptionSheet()!, "common.save")!;
+    await vi.waitFor(() => expect(save().disabled).toBe(false), { timeout: 3_000 });
+    await click(save());
+    expect(subscriptionSheet()).toBeNull();
+    // Held, and the page goes before its Undo has run out.
+    await hidePage(200);
+    const [url, init] = doorFetch.mock.calls[0]!;
+    expect({ url, method: (init as RequestInit | undefined)?.method }).toEqual({ url: "/api/v1/operator/schools/s1/terms", method: "PUT" });
+    const sent = termsBodySchema.safeParse(JSON.parse(String(init!.body)));
+    expect(sent.success, JSON.stringify(sent.error?.issues ?? [])).toBe(true);
+    expect(sent.data).toMatchObject({ reason: "ZZ agreed at the meeting", expect: { termsSetAt: null, subscription: { mode: "OURS" }, note: null } });
+    expect(termsAction.mock.calls.filter((c) => !(c[1] as { preview?: boolean }).preview)).toHaveLength(0);
   });
 });

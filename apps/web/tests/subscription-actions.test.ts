@@ -15,7 +15,11 @@ import { __resetCookies, __setHeaders } from "../tests/stubs/next-headers";
 import { setActivePlansForTests } from "@/lib/person-plans";
 import { groupsOf, lastTermsChange, listSubscriptions, readOffer, readSchoolTerms, schoolDay, setOurPlanPricesForTests, totalsOf, updateOffer } from "@/lib/school-terms";
 import { formatDateKey, todayKey } from "@/lib/dates";
-import { translator } from "@/lib/i18n/dictionary";
+import { DICTIONARIES, translator, type TranslationKey } from "@/lib/i18n/dictionary";
+import { lookup } from "@/lib/i18n/core";
+import { actionKey } from "@/lib/safety-labels";
+import { operatorAuditPage } from "@/lib/api-reads/operator-school";
+import { operatorAuditQuerySchema } from "@edulink/contracts";
 import { bulkAction, offerAction, paymentAction, plansOpenAction, plansOpenBulkAction, plansOpenSwitchAction, termsAction } from "@/app/root/subscriptions/actions";
 
 // A suite has no request for Next to revalidate in; the house stub (as tests/api-v1-office.test.ts).
@@ -459,5 +463,50 @@ describe("who may enroll (decision 0012, decision 6): the card's and the Schools
     expect(log.filter((row) => row.startsWith("off:")), "the offs").toEqual(["off:ZZ bar", "off:ZZ card"]);
     expect(log.length, "the rows").toBe(4);
     expect(await db.auditLog.count({ where: { schoolId: school.SheetReasons! } }), "the school's log after the card's and the bar's").toBe(0);
+  });
+});
+
+describe("the history of a school's premium switches still reads (decision 0012, point 26)", () => {
+  it("rows the premium switches once wrote, in the operator's log and the school's own, keep their label in en, hi and mr, and the card's last change names each in all three; an older terms row that moved premium alone still reads as its terms (a guard)", async () => {
+    await makeSchool("History", {}, null);
+    const id = school.History!;
+    const name = `ZZ Sub Actions History ${STAMP}`;
+    const ctx = (await as(operator)) as never;
+    // As the switches wrote them before decision 0012 (decision 1), a second apart, oldest first.
+    const start = Date.now() - 60_000;
+    let n = 0;
+    const written = (log: "operator" | "school", action: string, meta: Record<string, unknown>) =>
+      db.auditLog.create({ data: { schoolId: log === "school" ? id : null, actorUserId: operator, action, targetType: "School", targetId: id, meta: JSON.stringify(meta), createdAt: new Date(start + n++ * 1_000) } });
+    try {
+      const read: (string | null)[] = [];
+      for (const switched of [{ premiumStudents: true }, { premiumTeachers: false }, { premiumStudents: false, premiumTeachers: true }]) {
+        await written("operator", "superuser.school.premium", { schoolId: id, name, ...switched, reason: null });
+        read.push((await lastTermsChange(ctx, id))?.what ?? null);
+      }
+      // The school's own row, newer still, is no row of the operator's: the card's last change does not read it.
+      await written("school", "superuser.school.premium", { premiumTeachers: false });
+      read.push((await lastTermsChange(ctx, id))?.what ?? null);
+      // An older terms row that moved the school's premium terms alone.
+      await written("operator", "superuser.school.terms", { schoolId: id, name, premium: { before: { mode: "OURS" }, after: { mode: "OWN_DISCOUNT", discountBps: 1_000 } }, termsSet: false, noteChanged: false, reason: null });
+      read.push((await lastTermsChange(ctx, id))?.what ?? null);
+      expect(read, "the card's last change after each row").toEqual(["PREMIUM_STUDENTS_ON", "PREMIUM_TEACHERS_OFF", "PREMIUM", "PREMIUM", "TERMS"]);
+
+      // The label, in each language's own dictionary, and on the operator's log as its page reads it.
+      expect(actionKey("superuser.school.premium")).toBe("audit.superuserSchoolPremium");
+      for (const lang of ["en", "hi", "mr"] as const) expect(lookup(DICTIONARIES[lang], "audit.superuserSchoolPremium"), `${lang}: the label`).toEqual(expect.any(String));
+      const page = await operatorAuditPage(ctx, operatorAuditQuerySchema.parse({ action: "superuser.school.premium", q: name }));
+      expect(page.items.map((item) => item.actionKey), "the operator's log").toEqual(Array(3).fill("audit.superuserSchoolPremium"));
+
+      // The card's last change, worded in each language from that language's own words: no key and no placeholder left.
+      for (const lang of ["en", "hi", "mr"] as const) {
+        const t = translator(lang);
+        for (const what of ["PREMIUM_STUDENTS_ON", "PREMIUM_TEACHERS_OFF", "PREMIUM", "TERMS"]) {
+          expect(lookup(DICTIONARIES[lang], `subs.last${what}`), `${lang}: subs.last${what}`).toEqual(expect.any(String));
+          expect(t("subs.lastChange", { what: t(`subs.last${what}` as TranslationKey), who: t("subs.byYou"), date: "21 Nov 2026" }), `${lang}: ${what}`).not.toMatch(/subs\.|\{[a-z]+\}/i);
+        }
+      }
+    } finally {
+      await db.auditLog.deleteMany({ where: { OR: [{ schoolId: id }, { targetId: id }] } });
+    }
   });
 });

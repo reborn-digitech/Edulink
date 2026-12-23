@@ -18,7 +18,8 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vites
 import { PrismaClient } from "@prisma/client";
 import { createSession, getSession, type ActiveContext } from "@/lib/session";
 import { __resetCookies } from "../tests/stubs/next-headers";
-import { readSchoolPlansOpen, setOurPlanPricesForTests } from "@/lib/school-terms";
+import { readSchoolPlansOpen, setOurPlanPricesForTests, takeOffPlanPricesAtRestore } from "@/lib/school-terms";
+import { AccessError } from "@/lib/access-error";
 import { removeSchool, restoreSchool } from "@/lib/superuser";
 import { restoreSchoolAction } from "@/app/root/actions";
 import { POST as restorePost } from "@/app/api/v1/operator/schools/[schoolId]/restore/route";
@@ -256,5 +257,19 @@ describe("the door and the console", () => {
     // A college's Teacher setting taken off is in the operator's log alone: the console says what it says today.
     expect(await restoreSchoolAction(college)).toEqual({ ok: true });
     expect(await restoreSchoolAction(none)).toEqual({ ok: true });
+  });
+});
+
+describe("the writer at a restore is the operator's alone (decision 0012, invariant 7)", () => {
+  it("given a session that is not the operator's, it refuses before it reads or writes: the school's own Student price above ours stays, and no price row is written", async () => {
+    const op = await asOperator();
+    const id = await school("NotOperator", { studentPlanOpen: true, ...studentColumns(own(9_000, 90_000)) });
+    await removedThenOursMoved(op, id, { STUDENT: LOWERED.STUDENT });
+    const { removedAt } = await db.school.findUniqueOrThrow({ where: { id }, select: { removedAt: true } });
+    // The operator's own session with its operator's mark taken off: the one field the check reads.
+    const notOperator = { ...op, user: { ...op.user, isSuperuser: false } } as ActiveContext;
+    await expect(takeOffPlanPricesAtRestore(db, notOperator, id, removedAt!)).rejects.toBeInstanceOf(AccessError);
+    expect(await standing(id)).toMatchObject({ removed: true, studentPrice: own(9_000, 90_000) });
+    expect(await logged(id, "superuser.school.planPrice")).toEqual([]);
   });
 });

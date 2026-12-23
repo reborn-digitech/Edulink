@@ -587,9 +587,11 @@ export async function writePlansOpenAtOnboarding(session: ActiveContext, tx: unk
  * that stands is left as it is, and so is every switch. The write is compared and set on the removal's stamp, and where
  * the row is not as the restore read it, RemovalMovedOn is thrown and the restore writes nothing. One row in the
  * operator's log for the plans taken off, in the shape setSchoolPlansOpen writes, through the transaction's client.
- * Answers every plan taken off, and the plans a restore names to the operator: at a college, the Student plan alone.
+ * Answers every plan taken off, and the plans a restore names to the operator: at a college, the Student plan alone. The
+ * operator's alone: it checks the session itself, as restoreSchool, its one caller, does before it.
  */
 export async function takeOffPlanPricesAtRestore(tx: unknown, session: ActiveContext, schoolId: string, removedAt: Date): Promise<{ takenOff: PlanPriceTakenOff[]; named: OpenPlan[] }> {
+  assertSuperuser(session);
   const t = tx as typeof db;
   await lockPlanPrices(t, ["STUDENT", "TEACHER"]);
   const ours = await ourPlanPrices(t);

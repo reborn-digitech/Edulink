@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef } from "react";
 
-/** The operator's own door that does what a held write does (the terms PUT, the payment POST, the bulk POST). */
+/** The operator's own door that does what a held write does (the terms PUT, the payment POST, the enrolment PUT and the enrolment bulk POST). */
 export type DoorWrite = { url: string; method: "PUT" | "POST"; body: unknown };
 /**
  * How a door answered a write sent early: taken (a 2xx); refused (a 4xx: the door's refusal, or a school that is gone), so
@@ -100,7 +100,7 @@ export function whenAnswered<T>(call: Promise<T>, answered: (answer: T) => void,
 
 /**
  * A switch drawn as the operator set it while its write is held. `savedOn` is the screen's data as it stood when the write's
- * commit was answered as saved (the card's terms, the tab's rows); absent while the write is held or in flight.
+ * commit was answered as saved (the card's enrolment as drawn, the tab's rows); absent while the write is held or in flight.
  */
 export type HeldSwitch = { on: boolean; savedOn?: object };
 

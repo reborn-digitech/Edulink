@@ -388,8 +388,8 @@ describe("C7.9: Hindi and Marathi sentences that carry a school's or a college's
 
   it("Marathi: no case suffix after the name with a space, and no feminine pronoun standing for the institution", () => {
     const rows = named(mr as unknown as Record<string, unknown>);
-    // Two fewer since the switch's bill lines went (decision 0012, point 27), and four more with the switch's own lines (decision
-    // 0012, decision 1).
+    // Two fewer since the switch's bill lines went (decision 0012, point 27), and four fewer since the switch's own lines went
+    // (decision 0012, decision 1).
     expect(rows.length).toBeGreaterThanOrEqual(20);
     for (const [key, value] of rows) {
       expect(value, key).not.toMatch(/\{(school|name)\} (ची|चे|च्या|चा|ला|साठी)(?![ऀ-ॿ])/);
