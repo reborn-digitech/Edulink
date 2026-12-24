@@ -27,6 +27,16 @@ export function useCollege(): boolean {
   return session?.status === "signed-in" ? isCollegeKind(session.me.institutionKind) : false;
 }
 
+/**
+ * The zone of the person's active place, whose day an instant is of: a result published at two at night in India is of
+ * that day, which the first ten letters of the instant are not. Undefined before /me has answered, and from an older
+ * server: lib/dates.ts then reads the phone's own zone.
+ */
+export function useZone(): string | undefined {
+  const session = useSessionIfAny();
+  return session?.status === "signed-in" ? session.me.timeZone : undefined;
+}
+
 /** The words of a guardian's screen follow the child it is on (lib/i18n.tsx): that child's school, by the kind /me gives it. */
 export function useChildWords(schoolId: string | null | undefined): void {
   const session = useSessionIfAny();

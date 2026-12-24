@@ -11,6 +11,21 @@ import { countedTeachers, leftOutOf, onStaff, staffOf, yearSpan, type StaffPerso
  */
 export const isVisiting = (p: Pick<StaffPerson, "appointment" | "designation">) => p.appointment === "VISITING" || p.designation === "VISITING_FACULTY";
 
+/**
+ * WHOSE A TEACHER IS, the one rule of the ratio, the councils' returns and the Board's report: the department they head,
+ * else the one they belong to. Whoever heads several is counted in the one they belong to where they head it, and in the
+ * first of the list otherwise, so in one department alone.
+ */
+export function placedBy(links: readonly { membershipId: string; departmentId: string }[], departments: readonly { id: string; hodMembershipId: string | null }[]): (p: Pick<StaffPerson, "ids" | "departmentId">) => string | null {
+  const linkOf = new Map(links.map((l) => [l.membershipId, l.departmentId]));
+  return (p) => {
+    const headed = departments.filter((d) => d.hodMembershipId !== null && p.ids.includes(d.hodMembershipId)).map((d) => d.id);
+    const linked = p.ids.flatMap((i) => linkOf.get(i) ?? []);
+    const own = linked.length || !p.departmentId ? linked : [p.departmentId];
+    return own.find((d) => headed.includes(d)) ?? headed[0] ?? own[0] ?? null;
+  };
+}
+
 export async function teachersThere(schoolId: string, session: number, zone: string) {
   const [people, off, links, heads] = await Promise.all([
     staffOf(schoolId, ["FACULTY", "HOD", "PRINCIPAL"], zone),
@@ -18,10 +33,7 @@ export async function teachersThere(schoolId: string, session: number, zone: str
     db.departmentFaculty.findMany({ where: { schoolId }, select: { membershipId: true, departmentId: true } }),
     db.department.findMany({ where: { schoolId, hodMembershipId: { not: null } }, orderBy: { code: "asc" }, select: { id: true, hodMembershipId: true } }),
   ]);
-  const linkOf = new Map(links.map((l) => [l.membershipId, l.departmentId]));
-  const headOf = new Map(heads.map((h) => [h.hodMembershipId!, h.id]));
-  // The department they head, else the one they belong to, as in the councils' returns.
-  const departmentOf = (p: StaffPerson) => p.ids.map((i) => headOf.get(i)).find(Boolean) ?? p.ids.map((i) => linkOf.get(i)).find(Boolean) ?? p.departmentId;
+  const departmentOf = placedBy(links, heads);
   const span = yearSpan(session);
   const isPrincipal = (p: StaffPerson) => p.designation === "PRINCIPAL" || onStaff({ ...p, places: p.places.filter((x) => x.role === "PRINCIPAL") }, span);
   const here = people.filter((p) => onStaff(p, span));

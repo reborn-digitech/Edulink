@@ -18,6 +18,9 @@ import { readJson } from "./json";
  */
 export const EXAM_CODE_SHAPE = /^[A-Z0-9]{6,16}$/;
 
+/** Whether a paper issued for the whole programme is a certificate's or a diploma's, by its own words: it is named as no degree wherever it is listed or checked. */
+export const noDegreeOn = (doc: { kind: string; dataJson: string }): boolean => doc.kind === "DEGREE" && readJson<{ noDegree?: boolean }>(doc.dataJson, {}).noDegree === true;
+
 export async function examDocumentByCode(code: string): Promise<ExamDocumentCheck | null> {
   const clean = code.trim().toUpperCase();
   if (!EXAM_CODE_SHAPE.test(clean)) return null;
@@ -33,5 +36,6 @@ export async function examDocumentByCode(code: string): Promise<ExamDocumentChec
     schoolName: data.college?.name ?? null,
     issuedAt: doc.issuedAt.toISOString(),
     revokedAt: doc.revokedAt?.toISOString() ?? null,
+    ...(noDegreeOn(doc) ? { noDegree: true as const } : {}),
   };
 }

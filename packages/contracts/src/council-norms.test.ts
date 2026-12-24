@@ -21,8 +21,10 @@ const engineering = (seatsOfAllYears: number, lastThreeYears: { seats: number; a
 
 describe("teachers and ranks", () => {
   it("holds the eighteen rows of Annexure 5", () => {
+    // The annexure has rows for three levels; a page must not lend one of them to another level, but for the PGDM, which is AICTE's postgraduate management course.
+    const none = AICTE_FIELDS.map(() => null);
     const ratios = Object.fromEntries(PROGRAMME_LEVELS.map((l) => [l, AICTE_FIELDS.map((f) => aicteTeacherNorm(f, l)?.seatsPerTeacher ?? null)]));
-    expect(ratios).toEqual({ DIPLOMA: [25, null, 25, 25, 25, null, null], UG: [20, 16, 15, 15, 20, 25, 25], PG: [15, 10, 15, 15, 12, 20, 20] });
+    expect(ratios).toEqual({ DIPLOMA: [25, null, 25, 25, 25, null, null], UG: [20, 16, 15, 15, 20, 25, 25], PG: [15, 10, 15, 15, 12, 20, 20], CERTIFICATE: none, PG_DIPLOMA: [null, null, null, null, null, null, 20], INTEGRATED: none, DOCTORATE: none });
     expect(Object.keys(AICTE_TEACHER_NORMS)).toHaveLength(18);
   });
   it("360 seats at 20 need 18 teachers: 2, 4 and 12 by rank", () => {

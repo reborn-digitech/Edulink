@@ -650,6 +650,6 @@ export const YEARLY_GREEN_ITEMS = [
   { code: "7.1.5", kind: "QnM", text: "Green campus initiatives", facility: "GREEN_CAMPUS", list: "GREEN_GROUNDS", kinds: { FEWER_VEHICLES: "Restricted entry of automobiles", BICYCLES: "Use of bicycles / battery powered vehicles", PATHWAYS: "Pedestrian friendly pathways", NO_PLASTIC: "Ban on use of plastic", PLANTING: "Landscaping with trees and plants" } },
   { code: "7.1.7", kind: "QnM", text: "The Institution has a disabled-friendly, barrier-free environment", facility: "ACCESS", list: "GREEN_ACCESS", kinds: { RAMPS_LIFTS: "Ramps or lifts", WASHROOMS: "Disabled-friendly washrooms", SIGNS: "Signage including tactile path, lights, display boards and signposts", ASSISTIVE: "Assistive technology and facilities", HELP: "Human assistance, reader, scribe, soft copies of reading material" } },
 ] as const;
-/** The older list's other metrics of 7.1 under the number the yearly report gives them; every other code is the same in both. */
-const YEARLY_NUMBERS: Record<string, string> = { "7.1.3": "7.1.6", "7.1.4": "7.1.8, 7.1.9" };
+/** The older list's written metrics whose number on the yearly form is another whatever the form. */
+const YEARLY_NUMBERS: Record<string, string> = { "2.5.4": "2.5.3", "7.1.3": "7.1.6", "7.1.4": "7.1.8, 7.1.9" };
 export const yearlyNumber = (code: string): string => YEARLY_NUMBERS[code] ?? code;

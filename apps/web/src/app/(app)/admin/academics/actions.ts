@@ -1,6 +1,7 @@
 "use server";
 
 import {
+  academicEntryRemoveSchema,
   academicsSettingsSchema,
   attainmentRulesSchema,
   condonationDecideSchema,
@@ -55,6 +56,7 @@ import {
   setLectureSubstitute,
   typedIntake,
 } from "@/lib/academics";
+import { closeProgramme, removeUnused } from "@/lib/academics-remove";
 import { askLateRegistration, decideLateRegistration, saveRegistration } from "@/lib/academics-registration";
 import { decideCondonation } from "@/lib/academics-attendance";
 
@@ -64,6 +66,8 @@ import { decideCondonation } from "@/lib/academics-attendance";
  * with the contract the API uses, and goes back with the outcome. Only async
  * functions are exported (tests/use-server-exports).
  */
+/** A term, a room and a scheme go by their name and have no code: the refusal of one already in use belongs to that box. */
+const NAME_TAKEN: FieldMap = { "academics.refuseCodeTaken": "name" };
 const orNull = (v: string) => (v ? v : null);
 const intOrNull = (form: FormData, name: string) => {
   const v = field(form, name);
@@ -126,7 +130,7 @@ export async function saveProgrammeAction(previous: FormState, form: FormData): 
   return answerForm(previous, form, async () => {
     const exits = exitsOf(form);
     const threshold = field(form, "attendanceThreshold");
-    await saveProgramme(await requireApiUser(), programmeSaveSchema.parse({ id: field(form, "id") || undefined, departmentId: field(form, "departmentId"), code: field(form, "code"), name: field(form, "name"), level: field(form, "level"), durationYears: intField(form, "durationYears"), intake: intField(form, "intake"), regulator: field(form, "regulator") || undefined, stream: field(form, "stream") || undefined, attendanceThreshold: threshold ? Number(threshold) : undefined, exitPoints: exits, maxYears: intOrNull(form, "maxYears") ?? undefined }));
+    await saveProgramme(await requireApiUser(), programmeSaveSchema.parse({ id: field(form, "id") || undefined, departmentId: field(form, "departmentId"), code: field(form, "code"), name: field(form, "name"), level: field(form, "level"), durationYears: intField(form, "durationYears"), intake: intField(form, "intake"), regulator: field(form, "regulator") || undefined, stream: field(form, "stream") || undefined, attendanceThreshold: threshold ? Number(threshold) : undefined, exitPoints: exits, maxYears: intOrNull(form, "maxYears") ?? undefined, months: intOrNull(form, "months") ?? undefined }));
     return "academics.saved";
   }, { revalidate: ["/admin/academics/programmes"], fields: exitBoxes(form) });
 }
@@ -144,6 +148,51 @@ export async function saveProgrammeExitsAction(previous: FormState, form: FormDa
     await saveProgramme(ctx, programmeSaveSchema.parse({ id: p.id, departmentId: p.departmentId, code: p.code, name: p.name, level: p.level, durationYears: p.durationYears, intake: await typedIntake(ctx, p.id), regulator: p.regulator, attendanceThreshold: p.attendanceThreshold, exitPoints }));
     return "academics.saved";
   }, { revalidate: ["/admin/academics/programmes"], fields: exitBoxes(form) });
+}
+
+/** An existing programme's code, name, level, years and department; everything else it holds is sent back as it is. */
+export async function saveProgrammeBasicsAction(previous: FormState, form: FormData): Promise<FormState> {
+  return answerForm(previous, form, async () => {
+    const ctx = await requireApiUser();
+    const p = (await academicsStructure(ctx)).programmes.find((x) => x.id === field(form, "id"));
+    if (!p) throw new AccessError("access.entryNotFound", "NOT_FOUND");
+    // The exits stand in a form of their own on this row: which of them is in the way of the years typed is said at the years.
+    const durationYears = intField(form, "durationYears");
+    const past = durationYears > 0 ? p.exitPoints.map((e) => e.afterYear).filter((y) => y > durationYears).sort((a, b) => a - b) : [];
+    if (past.length) throw new RuleRefusal(past.length === 1 ? "academics.refuseYearsUnderExitOne" : "academics.refuseYearsUnderExit", 422, { years: past.join(", ") }, "durationYears");
+    await saveProgramme(ctx, programmeSaveSchema.parse({ id: p.id, departmentId: field(form, "departmentId"), code: field(form, "code"), name: field(form, "name"), level: field(form, "level"), durationYears, ...(form.has("months") ? { months: intOrNull(form, "months") } : {}), intake: await typedIntake(ctx, p.id), regulator: p.regulator, attendanceThreshold: p.attendanceThreshold, exitPoints: p.exitPoints }));
+    return "academics.saved";
+  }, { revalidate: ["/admin/academics/programmes"] });
+}
+
+/** What the yearly national return asks of an existing programme; an answer left empty is taken away, and everything else it holds is sent back as it is. */
+export async function saveProgrammeReturnAction(previous: FormState, form: FormData): Promise<FormState> {
+  return answerForm(previous, form, async () => {
+    const ctx = await requireApiUser();
+    const p = (await academicsStructure(ctx)).programmes.find((x) => x.id === field(form, "id"));
+    if (!p) throw new AccessError("access.entryNotFound", "NOT_FOUND");
+    const facts = { startYear: intOrNull(form, "startYear"), mode: orNull(field(form, "mode")), examSystem: orNull(field(form, "examSystem")), admissionBasis: orNull(field(form, "admissionBasis")), languages: { teaching: form.getAll("teaching").map(String), examination: form.getAll("examination").map(String) } };
+    await saveProgramme(ctx, programmeSaveSchema.parse({ id: p.id, departmentId: p.departmentId, code: p.code, name: p.name, level: p.level, durationYears: p.durationYears, intake: await typedIntake(ctx, p.id), regulator: p.regulator, attendanceThreshold: p.attendanceThreshold, exitPoints: p.exitPoints, ...facts }));
+    return "academics.saved";
+  }, { revalidate: ["/admin/academics/programmes"] });
+}
+
+/** A programme closed, or a closed one opened again. Answered in place: the row stands far below the top of a long page. */
+export async function closeProgrammeAction(previous: FormState, form: FormData): Promise<FormState> {
+  return answerForm(previous, form, async () => {
+    const closed = field(form, "closed") === "1";
+    await closeProgramme(await requireApiUser(), field(form, "programmeId"), closed);
+    return closed ? "academics.programmeClosed" : "academics.programmeOpened";
+  }, { revalidate: ["/admin/academics/programmes"] });
+}
+
+/** An entry made by mistake taken off, from the list it stands on, and answered there. */
+export async function removeEntryAction(previous: FormState, form: FormData): Promise<FormState> {
+  const back = field(form, "back");
+  return answerForm(previous, form, async () => {
+    await removeUnused(await requireApiUser(), academicEntryRemoveSchema.parse({ kind: field(form, "kind"), id: field(form, "id") }));
+    return "academics.entryRemoved";
+  }, { revalidate: [back.startsWith("/admin/academics/") || back === "/hod" ? back : "/admin/academics"] });
 }
 
 /** The box a refusal about one year's seats belongs to, as `exitBoxes`. */
@@ -230,6 +279,7 @@ function schemeBoxes(form: FormData): FieldMap {
     ...Object.fromEntries(bands.map((cls, i) => [`passingRules.classBands.${i}.minSgpa`, `class${cls}`])),
     ...Object.fromEntries(RESULT_CLASSES.filter((cls) => field(form, `percent${cls}`)).map((cls, i) => [`passingRules.percentBands.${i}.minPercent`, `percent${cls}`])),
     "passingRules.percentBands": `percent${RESULT_CLASSES[0]}`,
+    ...NAME_TAKEN,
     "academics.refuseCreditRange": "minTermCredits",
     "academics.refuseInternalMaxLocked": "internalMax",
   };
@@ -309,14 +359,14 @@ export async function saveTermAction(previous: FormState, form: FormData): Promi
   return answerForm(previous, form, async () => {
     await saveTerm(await requireApiUser(), termSaveSchema.parse({ id: field(form, "id") || undefined, name: field(form, "name"), academicYear: field(form, "academicYear"), startsOn: field(form, "startsOn"), endsOn: field(form, "endsOn"), registrationOpensOn: field(form, "registrationOpensOn"), registrationClosesOn: field(form, "registrationClosesOn") }));
     return "academics.saved";
-  }, { revalidate: ["/admin/academics/terms"] });
+  }, { revalidate: ["/admin/academics/terms"], fields: NAME_TAKEN });
 }
 
-export async function saveRoomAction(form: FormData): Promise<void> {
-  await runAction("/admin/academics/terms", async () => {
+export async function saveRoomAction(previous: FormState, form: FormData): Promise<FormState> {
+  return answerForm(previous, form, async () => {
     await saveRoom(await requireApiUser(), roomSaveSchema.parse({ id: field(form, "id") || undefined, name: field(form, "name"), capacity: intField(form, "capacity"), kind: field(form, "kind") || "CLASSROOM" }));
     return "academics.saved";
-  });
+  }, { revalidate: ["/admin/academics/terms"], fields: NAME_TAKEN });
 }
 
 export async function createDivisionAction(previous: FormState, form: FormData): Promise<FormState> {
@@ -330,7 +380,10 @@ export async function createDivisionAction(previous: FormState, form: FormData):
 const entryAsShown = (form: FormData): boolean => form.get("entryShown") === `${field(form, "entryKind")}|${field(form, "entryYearOfStudy")}`;
 
 export async function saveSeatAction(form: FormData): Promise<void> {
-  await runAction("/admin/academics/students", async () => {
+  // Back to the list as it was searched, so that a division is gone through without finding it again after each seat.
+  const list = new URLSearchParams(field(form, "list"));
+  const kept = new URLSearchParams(["q", "programme", "division", "page"].flatMap((k) => { const v = list.get(k); return v ? [[k, v]] : []; })).toString();
+  await runAction(`/admin/academics/students${kept ? `?${kept}` : ""}`, async () => {
     // The fields are one student's seat; sent for another they would overwrite it with a stranger's.
     if (field(form, "seatShown") !== field(form, "studentMembershipId")) throw new RuleRefusal("academics.refuseSeatNotShown", 422, undefined, "studentMembershipId");
     const { registrations: moved } = await saveSeat(await requireApiUser(), seatSaveSchema.parse({ studentMembershipId: field(form, "studentMembershipId"), programmeId: field(form, "programmeId"), schemeId: field(form, "schemeId"), entryYear: intField(form, "entryYear"), yearOfStudy: intField(form, "yearOfStudy"), semester: intField(form, "semester"), divisionId: orNull(field(form, "divisionId")), rollNumber: intOrNull(form, "rollNumber"), prn: orNull(field(form, "prn")), ...(form.has("entryKind") && !entryAsShown(form) ? { entryKind: orNull(field(form, "entryKind")), entryYearOfStudy: intOrNull(form, "entryYearOfStudy") } : {}) }));
@@ -359,9 +412,9 @@ export async function saveSeatEntriesAction(previous: FormState, form: FormData)
 
 export async function saveOfferingAction(previous: FormState, form: FormData): Promise<FormState> {
   return answerForm(previous, form, async () => {
-    await saveOffering(await requireApiUser(), offeringSaveSchema.parse({ id: field(form, "id") || undefined, termId: field(form, "termId"), courseId: field(form, "courseId"), divisionId: orNull(field(form, "divisionId")), facultyMembershipId: orNull(field(form, "facultyMembershipId")), lectureHours: intField(form, "lectureHours"), tutorialHours: intField(form, "tutorialHours"), practicalHours: intField(form, "practicalHours"), roomId: orNull(field(form, "roomId")), capacity: intOrNull(form, "capacity") }));
+    await saveOffering(await requireApiUser(), offeringSaveSchema.parse({ id: field(form, "id") || undefined, termId: field(form, "termId"), courseId: field(form, "courseId"), divisionId: orNull(field(form, "divisionId")), facultyMembershipId: orNull(field(form, "facultyMembershipId")), lectureHours: intField(form, "lectureHours"), tutorialHours: intField(form, "tutorialHours"), practicalHours: intField(form, "practicalHours"), roomId: orNull(field(form, "roomId")), capacity: intOrNull(form, "capacity"), teacherFrom: field(form, "teacherFrom") || undefined }));
     return "academics.saved";
-  }, { revalidate: ["/admin/academics/offerings", "/hod"] });
+  }, { revalidate: ["/admin/academics/offerings", "/hod"], fields: { "academics.refuseCodeTaken": "courseId" } });
 }
 
 export async function saveSlotAction(form: FormData): Promise<void> {

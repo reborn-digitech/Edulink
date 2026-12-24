@@ -9,7 +9,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import React from "react";
 import { renderToPipeableStream } from "react-dom/server";
 import { PrismaClient } from "@prisma/client";
-import { councilOverviewSchema, FILING_TEXT, hodHomeSchema, NBA_FILES } from "@edulink/contracts";
+import { councilOverviewSchema, FILING_TEXT, hodHomeSchema, NBA_FILES, YEARLY_GREEN_ITEMS } from "@edulink/contracts";
 import * as academics from "@/lib/academics";
 import { hodHome } from "@/lib/academics-homes";
 import { aicteFieldOf, underUgcButAicte } from "@/lib/academics-rules";
@@ -22,6 +22,7 @@ import type { Locale } from "@/lib/i18n/locales";
 import { predictorFor, recomputeCycle } from "@/lib/iqac";
 import { gatherFacts, naacFacts } from "@/lib/iqac-facts";
 import { buildFiling, disclosureApplies, disclosureState, generateFiling, listFilings } from "@/lib/iqac-filings";
+import { AQAR_FORMS } from "@/lib/aqar-form";
 import { evaluate } from "@/lib/iqac-rules";
 import { listVisits } from "@/lib/peer-visits";
 import type { ActiveContext } from "@/lib/session";
@@ -347,8 +348,8 @@ describe("NAAC-35: the yearly report asks for each green facility by itself", ()
     const cycle = await cycleOf("green", "AFFILIATED_2023", "2025-06-01", "2030-05-31", { options: { GREEN: { WASTE: on }, GREEN_ENERGY: { SOLAR: on, LED: on, OTHER_CLEAN: on }, GREEN_WATER: { RAIN_WATER: { ...on, on: false } }, GREEN_GROUNDS: { NO_PLASTIC: on } } });
     await db.activity.create({ data: { schoolId: schools.green!, kind: "AUDIT_GREEN", title: "ZZ green audit", at: "2025-09-01" } });
     const paper = await paperOf("green", "AQAR", 2025, cycle);
-    expect(paper.metrics.filter((r) => String(r[0]).startsWith("7.1.")).map((r) => r[0])).toEqual(["7.1.1", "7.1.2", "7.1.3", "7.1.4", "7.1.5", "7.1.6", "7.1.7", "7.1.8, 7.1.9"]);
-    expect(green(paper.metrics)).toMatchObject({ "7.1.2": `2: Solar energy; Use of LED bulbs / power efficient equipment. ${FILING_TEXT.greenOtherClean}`, "7.1.3": "In place", "7.1.4": "None", "7.1.5": "1: Ban on use of plastic", "7.1.6": 1, "7.1.7": FILING_TEXT.notRecorded });
+    expect(paper.metrics.filter((r) => String(r[0]).startsWith("7.1.")).map((r) => r[0])).toEqual(["7.1.1", "7.1.2", "7.1.3", "7.1.4", "7.1.5", "7.1.6", "7.1.7", "7.1.8", "7.1.9"]);
+    expect(green(paper.metrics)).toMatchObject({ "7.1.2": `2: Solar energy; Use of LED bulbs / power efficient equipment. ${FILING_TEXT.greenOtherClean}`, "7.1.3": `In place (${FILING_TEXT.yearly.ofCycle})`, "7.1.4": "None", "7.1.5": "1: Ban on use of plastic", "7.1.6": 1, "7.1.7": FILING_TEXT.notRecorded });
     expect(paper.figures).toMatchObject({ "7.1.2": 2, "7.1.4": 0, "7.1.5": 1, "7.1.6": 1 });
     expect(paper.figures["7.1.7"]).toBeUndefined();
     // Nothing on record is no figure on the paper's card either, where a yearly report used to say 0.
@@ -356,12 +357,12 @@ describe("NAAC-35: the yearly report asks for each green facility by itself", ()
     expect(paper.figures).not.toHaveProperty(["2.6.3"]);
     // The self-study keeps the affiliated manual's one metric for all of them.
     expect(green((await paperOf("green", "SSR", 2026, cycle)).metrics)["7.1.2"]).toBe(3);
-    // The list of papers names them so; a report made while it had the older list's numbers keeps that list's names.
+    // The list of papers names them by the form's own questions; a report made while it had the older list's numbers keeps that list's names.
     await person("green", "greenIqac", "IQAC");
     who.ctx = people.greenIqac;
     const named = async () => (await listFilings(people.greenIqac!)).items.find((f) => f.kind === "AQAR")!.figureNames;
     await generateFiling(people.greenIqac!, { kind: "AQAR", year: 2025, cycleId: cycle });
-    expect(await named()).toMatchObject({ "7.1.2": "7.1.2 Energy saving facilities", "7.1.4": "7.1.4 Water conservation facilities", "7.1.5": "7.1.5 Green campus", "7.1.6": "7.1.6 Environment and energy audits" });
+    expect(await named()).toMatchObject(Object.fromEntries([...YEARLY_GREEN_ITEMS, ...AQAR_FORMS.AFFILIATED_UG].filter((x) => ["7.1.2", "7.1.4", "7.1.5", "7.1.6"].includes(x.code)).map((x) => [x.code, `${x.code} ${x.text}`])));
     await db.collegeFiling.updateMany({ where: { schoolId: schools.green!, kind: "AQAR" }, data: { figuresJson: JSON.stringify({ "7.1.2": 4, "7.1.3": 1 }) } });
     expect(await named()).toEqual({ "7.1.2": "7.1.2 Energy, water, waste and green campus", "7.1.3": "7.1.3 Environment and energy audits" });
   });
@@ -377,7 +378,7 @@ describe("NAAC-35: the yearly report asks for each green facility by itself", ()
     const cycle = await cycleOf("owngreen", "AUTONOMOUS_2023", "2025-06-01", "2030-05-31", { GREEN_OPTIONS: { value: 4 } });
     await db.metricScore.create({ data: { schoolId: schools.owngreen!, cycleId: cycle, metricCode: "7.1.3", kind: "QL", runId: "2023:ql_zz", score: 3, note: "ZZ bins and a compost pit.", evidenceJson: "{}" } });
     const rows = green((await paperOf("owngreen", "AQAR", 2025, cycle)).metrics);
-    expect(rows).toMatchObject({ "7.1.2": FILING_TEXT.notRecorded, "7.1.3": "ZZ bins and a compost pit.", "7.1.4": FILING_TEXT.notRecorded, "7.1.7": FILING_TEXT.notRecorded });
+    expect(rows).toMatchObject({ "7.1.2": FILING_TEXT.notRecorded, "7.1.3": `ZZ bins and a compost pit. (${FILING_TEXT.yearly.ofCycle})`, "7.1.4": FILING_TEXT.notRecorded, "7.1.7": FILING_TEXT.notRecorded });
   });
 });
 

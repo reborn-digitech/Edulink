@@ -1268,6 +1268,9 @@
                       "type": "boolean",
                       "nullable": true
                     },
+                    "timeZone": {
+                      "type": "string"
+                    },
                     "streams": {
                       "type": "array",
                       "items": {
@@ -1621,6 +1624,9 @@
                     "schoolChecked": {
                       "type": "boolean",
                       "nullable": true
+                    },
+                    "timeZone": {
+                      "type": "string"
                     },
                     "streams": {
                       "type": "array",
@@ -92756,6 +92762,12 @@
                         "DEGREE"
                       ],
                       "nullable": true
+                    },
+                    "noDegree": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
                     }
                   },
                   "required": [
@@ -149093,7 +149105,7 @@
     },
     "/api/v1/academics/structure": {
       "get": {
-        "summary": "The college's academic structure: departments, programmes with the seats that hold in the running session (seatsFrom: an approval letter's or the number typed), schemes, courses with outcomes, terms, rooms, divisions, bells, faculty",
+        "summary": "The college's academic structure: departments, programmes with the seats that hold in the running session (seatsFrom: an approval letter's or the number typed), schemes, courses with outcomes, terms, rooms, divisions, bells, faculty. `level` is always UG, PG or DIPLOMA, the nearest of the three, and `levelNow` the level itself; `exits` holds every exit where one is an award that an older phone does not know",
         "description": "Roles: ADMIN, PRINCIPAL, HOD, FACULTY. Only while the school has ACADEMICS switched on.",
         "security": [
           {
@@ -149227,7 +149239,11 @@
                             "enum": [
                               "UG",
                               "PG",
-                              "DIPLOMA"
+                              "DIPLOMA",
+                              "CERTIFICATE",
+                              "PG_DIPLOMA",
+                              "INTEGRATED",
+                              "DOCTORATE"
                             ]
                           },
                           "durationYears": {
@@ -149272,7 +149288,8 @@
                                     "DIPLOMA",
                                     "DEGREE",
                                     "HONOURS_DEGREE",
-                                    "ADVANCED_DIPLOMA"
+                                    "ADVANCED_DIPLOMA",
+                                    "PG_DIPLOMA"
                                   ]
                                 },
                                 "credits": {
@@ -149323,6 +149340,103 @@
                               "letter",
                               "typed"
                             ]
+                          },
+                          "levelNow": {
+                            "$ref": "#/properties/programmes/items/properties/level"
+                          },
+                          "exits": {
+                            "type": "array",
+                            "items": {
+                              "$ref": "#/properties/programmes/items/properties/exitPoints/items"
+                            }
+                          },
+                          "months": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 72,
+                            "nullable": true
+                          },
+                          "startYear": {
+                            "type": "integer",
+                            "minimum": 1800,
+                            "maximum": 2100,
+                            "nullable": true
+                          },
+                          "mode": {
+                            "type": "string",
+                            "enum": [
+                              "REGULAR",
+                              "EVENING",
+                              "DISTANCE",
+                              "ONLINE"
+                            ],
+                            "nullable": true
+                          },
+                          "languages": {
+                            "type": "object",
+                            "properties": {
+                              "teaching": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "enum": [
+                                    "ASSAMESE",
+                                    "BENGALI",
+                                    "BODO",
+                                    "DOGRI",
+                                    "ENGLISH",
+                                    "GUJARATI",
+                                    "HINDI",
+                                    "KANNADA",
+                                    "KASHMIRI",
+                                    "KONKANI",
+                                    "MAITHILI",
+                                    "MALAYALAM",
+                                    "MANIPURI",
+                                    "MARATHI",
+                                    "NEPALI",
+                                    "ODIA",
+                                    "PUNJABI",
+                                    "SANSKRIT",
+                                    "SANTALI",
+                                    "SINDHI",
+                                    "TAMIL",
+                                    "TELUGU",
+                                    "URDU",
+                                    "OTHER"
+                                  ]
+                                },
+                                "maxItems": 24
+                              },
+                              "examination": {
+                                "$ref": "#/properties/programmes/items/properties/languages/properties/teaching"
+                              }
+                            },
+                            "required": [
+                              "teaching",
+                              "examination"
+                            ],
+                            "additionalProperties": false,
+                            "nullable": true
+                          },
+                          "examSystem": {
+                            "type": "string",
+                            "enum": [
+                              "ANNUAL",
+                              "SEMESTER",
+                              "TRIMESTER"
+                            ],
+                            "nullable": true
+                          },
+                          "admissionBasis": {
+                            "type": "string",
+                            "enum": [
+                              "MERIT",
+                              "ENTRANCE",
+                              "MERIT_AND_ENTRANCE",
+                              "OTHER"
+                            ],
+                            "nullable": true
                           }
                         },
                         "required": [
@@ -150031,6 +150145,33 @@
                         "additionalProperties": false
                       }
                     },
+                    "closedProgrammes": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "$ref": "#/properties/departments/items/properties/id"
+                          },
+                          "code": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "closedOn": {
+                            "$ref": "#/properties/terms/items/properties/startsOn"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "code",
+                          "name",
+                          "closedOn"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
                     "canEdit": {
                       "type": "boolean"
                     }
@@ -150486,7 +150627,7 @@
     },
     "/api/v1/academics/programmes": {
       "post": {
-        "summary": "A programme made or changed: level, years, intake, regulator, attendance threshold, NEP exit points (each with its credits and, as extraCredits, those the scheme asks over and above of a student who leaves there); the intake is the number typed, which holds only while no approval letter gives the seats, and the structure's intake is what holds; a changed intake is this year's, and the returns keep the earlier number for the years before; a stream that lists more than one council (health sciences, pharmacy, law, management) has no default regulator, and leaving it out is refused 422. `maxYears` is the most years from admission to finish: left as stored when not sent, null takes it away, fewer than the programme's own years is 422, and 422 while it is not open to colleges",
+        "summary": "A programme made or changed: level, years, intake, regulator, attendance threshold, NEP exit points (each with its credits and, as extraCredits, those the scheme asks over and above of a student who leaves there); the intake is the number typed, which holds only while no approval letter gives the seats, and the structure's intake is what holds; a changed intake is this year's, and the returns keep the earlier number for the years before; a stream that lists more than one council (health sciences, pharmacy, law, management) has no default regulator, and leaving it out is refused 422. `maxYears` is the most years from admission to finish: left as stored when not sent, null takes it away, fewer than the programme's own years is 422, and 422 while it is not open to colleges. What the yearly national return asks beside these is left as stored when not sent, and null takes it away: `months` where whole years do not say the length (422 unless they make the same years begun), `startYear`, `mode` (regular, evening, distance, online), `languages` of teaching and of examination, `examSystem` and `admissionBasis`",
         "description": "Roles: ADMIN. Only while the school has ACADEMICS switched on.",
         "security": [
           {
@@ -150590,7 +150731,11 @@
                     "enum": [
                       "UG",
                       "PG",
-                      "DIPLOMA"
+                      "DIPLOMA",
+                      "CERTIFICATE",
+                      "PG_DIPLOMA",
+                      "INTEGRATED",
+                      "DOCTORATE"
                     ]
                   },
                   "durationYears": {
@@ -150659,7 +150804,8 @@
                             "DIPLOMA",
                             "DEGREE",
                             "HONOURS_DEGREE",
-                            "ADVANCED_DIPLOMA"
+                            "ADVANCED_DIPLOMA",
+                            "PG_DIPLOMA"
                           ]
                         },
                         "credits": {
@@ -150687,6 +150833,94 @@
                     "minimum": 1,
                     "maximum": 20,
                     "nullable": true
+                  },
+                  "months": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 72,
+                    "nullable": true
+                  },
+                  "startYear": {
+                    "type": "integer",
+                    "minimum": 1800,
+                    "maximum": 2100,
+                    "nullable": true
+                  },
+                  "mode": {
+                    "type": "string",
+                    "enum": [
+                      "REGULAR",
+                      "EVENING",
+                      "DISTANCE",
+                      "ONLINE"
+                    ],
+                    "nullable": true
+                  },
+                  "languages": {
+                    "type": "object",
+                    "properties": {
+                      "teaching": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "enum": [
+                            "ASSAMESE",
+                            "BENGALI",
+                            "BODO",
+                            "DOGRI",
+                            "ENGLISH",
+                            "GUJARATI",
+                            "HINDI",
+                            "KANNADA",
+                            "KASHMIRI",
+                            "KONKANI",
+                            "MAITHILI",
+                            "MALAYALAM",
+                            "MANIPURI",
+                            "MARATHI",
+                            "NEPALI",
+                            "ODIA",
+                            "PUNJABI",
+                            "SANSKRIT",
+                            "SANTALI",
+                            "SINDHI",
+                            "TAMIL",
+                            "TELUGU",
+                            "URDU",
+                            "OTHER"
+                          ]
+                        },
+                        "maxItems": 24
+                      },
+                      "examination": {
+                        "$ref": "#/properties/languages/properties/teaching"
+                      }
+                    },
+                    "required": [
+                      "teaching",
+                      "examination"
+                    ],
+                    "additionalProperties": false,
+                    "nullable": true
+                  },
+                  "examSystem": {
+                    "type": "string",
+                    "enum": [
+                      "ANNUAL",
+                      "SEMESTER",
+                      "TRIMESTER"
+                    ],
+                    "nullable": true
+                  },
+                  "admissionBasis": {
+                    "type": "string",
+                    "enum": [
+                      "MERIT",
+                      "ENTRANCE",
+                      "MERIT_AND_ENTRANCE",
+                      "OTHER"
+                    ],
+                    "nullable": true
                   }
                 },
                 "required": [
@@ -150697,6 +150931,115 @@
                   "durationYears",
                   "intake",
                   "exitPoints"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/academics/programmes/{programmeId}/close": {
+      "post": {
+        "summary": "Close a programme the college runs no longer, or open it again (`closed: false`); 409 while students study in it or an application to it is undecided. A closed programme, its schemes, courses and divisions leave the structure, and its past years stay in the returns",
+        "description": "Roles: ADMIN. Only while the school has ACADEMICS switched on.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-access": [
+          "ADMIN"
+        ],
+        "x-module": "ACADEMICS",
+        "x-reach": {
+          "ADMIN": "ownSchool"
+        },
+        "x-college": true,
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "changed": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "changed"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No or invalid session",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "This role may not",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or not yours",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid body",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "programmeId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "closed": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "closed"
                 ],
                 "additionalProperties": false
               }
@@ -151163,7 +151506,7 @@
     },
     "/api/v1/academics/courses": {
       "post": {
-        "summary": "A course made or changed: semester, L/T/P credits, kind, outcomes; `noCredit` with hours all nought for one that carries none. `marksPlan` is the course's own table of parts, heads and pass marks: left out it stays, null goes back to the scheme's, and `copyTo` gives other courses of the scheme the same. 409 once a result of the course is published; once a mark is typed or the internals are locked no part comes or goes, the college's maximums stand and an examination's maximum stays at or above every mark typed. All of these are 422 while they are not open to colleges",
+        "summary": "A course made or changed: semester, L/T/P credits, kind, outcomes; `noCredit` with hours all nought for one that carries none. `marksPlan` is the course's own table of parts, heads and pass marks: left out it stays, null goes back to the scheme's, and `copyTo` gives other courses of the scheme the same. 409 once a result of the course is published, for its credits and semester too; once a mark is typed or the internals are locked no part comes or goes, the college's maximums stand and an examination's maximum stays at or above every mark typed. All of these are 422 while they are not open to colleges",
         "description": "Roles: ADMIN. Only while the school has ACADEMICS switched on.",
         "security": [
           {
@@ -151978,9 +152321,124 @@
         }
       }
     },
+    "/api/v1/academics/entries/remove": {
+      "post": {
+        "summary": "Take off a programme, scheme, course, term, room, division or offering made by mistake; 409 once anything uses it, and a second press changes nothing. An HOD: an offering of a department they head",
+        "description": "Roles: ADMIN, HOD. Only while the school has ACADEMICS switched on.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-access": [
+          "ADMIN",
+          "HOD"
+        ],
+        "x-module": "ACADEMICS",
+        "x-reach": {
+          "ADMIN": "ownSchool",
+          "HOD": "ownDesk"
+        },
+        "x-college": true,
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "changed": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "changed"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No or invalid session",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "This role may not",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or not yours",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid body",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "PROGRAMME",
+                      "SCHEME",
+                      "COURSE",
+                      "TERM",
+                      "ROOM",
+                      "DIVISION",
+                      "OFFERING"
+                    ]
+                  },
+                  "id": {
+                    "type": "string",
+                    "pattern": "^c[a-z0-9]{20,}$"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/academics/students": {
       "get": {
-        "summary": "Students' seats in programmes (an HOD's department), how each entered and in which year of study, and who has no seat yet. `entryNotSaid` counts the seats whose way of entry is not said; `entry=NOT_SAID` lists those alone, a hundred to a page",
+        "summary": "Students' seats in programmes (an HOD's departments), how each entered and in which year of study, and who has no seat yet. `entryNotSaid` counts the seats whose way of entry is not said; `entry=NOT_SAID` lists those alone, a hundred to a page. `q` finds by name, student code or PRN, `divisionId` and `studentMembershipId` narrow the list, and `page` gives it fifty at a time with `seatsTotal`",
         "description": "Roles: ADMIN, PRINCIPAL, HOD. Only while the school has ACADEMICS switched on.",
         "security": [
           {
@@ -152141,6 +152599,9 @@
                     },
                     "unseatedTotal": {
                       "type": "integer"
+                    },
+                    "page": {
+                      "type": "integer"
                     }
                   },
                   "required": [
@@ -152201,6 +152662,31 @@
             "schema": {
               "type": "string",
               "pattern": "^c[a-z0-9]{20,}$"
+            }
+          },
+          {
+            "name": "divisionId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/properties/programmeId"
+            }
+          },
+          {
+            "name": "studentMembershipId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/properties/programmeId"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 80
             }
           },
           {
@@ -154021,7 +154507,7 @@
         ]
       },
       "post": {
-        "summary": "An offering made or changed: course, division or shared, faculty, weekly hours, room (an HOD in their department)",
+        "summary": "An offering made or changed: course, division or shared, faculty, weekly hours, room (an HOD in their department). A change of teacher holds from `teacherFrom` (today when left out), and the lectures before it stay with whoever taught them; 409 where the new teacher, room or division has another course at one of its hours, and once students are registered its course and term stay",
         "description": "Roles: ADMIN, HOD. Only while the school has ACADEMICS switched on.",
         "security": [
           {
@@ -154258,6 +154744,10 @@
                     "minimum": 1,
                     "maximum": 2000,
                     "nullable": true
+                  },
+                  "teacherFrom": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
                   }
                 },
                 "required": [
@@ -155335,7 +155825,8 @@
                               "DIPLOMA",
                               "DEGREE",
                               "HONOURS_DEGREE",
-                              "ADVANCED_DIPLOMA"
+                              "ADVANCED_DIPLOMA",
+                              "PG_DIPLOMA"
                             ]
                           },
                           "credits": {
@@ -155355,6 +155846,12 @@
                           "credits"
                         ],
                         "additionalProperties": false
+                      }
+                    },
+                    "exits": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/properties/exitPoints/items"
                       }
                     },
                     "creditsEarned": {
@@ -155719,7 +156216,8 @@
                               "DIPLOMA",
                               "DEGREE",
                               "HONOURS_DEGREE",
-                              "ADVANCED_DIPLOMA"
+                              "ADVANCED_DIPLOMA",
+                              "PG_DIPLOMA"
                             ]
                           },
                           "credits": {
@@ -155739,6 +156237,12 @@
                           "credits"
                         ],
                         "additionalProperties": false
+                      }
+                    },
+                    "exits": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/properties/exitPoints/items"
                       }
                     },
                     "creditsEarned": {
@@ -159134,6 +159638,98 @@
         ]
       }
     },
+    "/api/v1/academics/internal/components/{componentId}/remove": {
+      "post": {
+        "summary": "Take off an internal test nobody has a mark in (its faculty member or the HOD); 409 once a mark is typed or the marks are locked",
+        "description": "Roles: FACULTY, HOD. Only while the school has ACADEMICS switched on.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-access": [
+          "FACULTY",
+          "HOD"
+        ],
+        "x-module": "ACADEMICS",
+        "x-reach": {
+          "FACULTY": "ownDesk",
+          "HOD": "ownDesk"
+        },
+        "x-college": true,
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "changed": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "changed"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No or invalid session",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "This role may not",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or not yours",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid body",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "componentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
     "/api/v1/academics/offerings/{offeringId}/internal/lock": {
       "post": {
         "summary": "The HOD locks the internal marks; the totals are frozen for the exams module and every change after is 409",
@@ -160891,7 +161487,7 @@
     },
     "/api/v1/academics/hod-home": {
       "get": {
-        "summary": "The HOD's department: load, ratio, offerings with course-file flags and assessment status, defaulters (students, each once, and the courses they are short in), condonations, mentoring",
+        "summary": "The departments an HOD heads: load, ratio, offerings with course-file flags and assessment status, defaulters (students, each once, and the courses they are short in), condonations, mentoring",
         "description": "Roles: HOD. Only while the school has ACADEMICS switched on.",
         "security": [
           {
@@ -160935,6 +161531,29 @@
                       ],
                       "additionalProperties": false,
                       "nullable": true
+                    },
+                    "departments": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "$ref": "#/properties/department/properties/id"
+                          },
+                          "code": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "code",
+                          "name"
+                        ],
+                        "additionalProperties": false
+                      }
                     },
                     "term": {
                       "type": "object",
@@ -161150,6 +161769,9 @@
                           "facultyName": {
                             "type": "string",
                             "nullable": true
+                          },
+                          "departmentId": {
+                            "$ref": "#/properties/department/properties/id"
                           }
                         },
                         "required": [
@@ -161339,6 +161961,34 @@
                       ],
                       "additionalProperties": false,
                       "nullable": true
+                    },
+                    "resultsBy": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "departmentId": {
+                            "$ref": "#/properties/department/properties/id"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "results": {
+                            "allOf": [
+                              {
+                                "$ref": "#/properties/results"
+                              }
+                            ],
+                            "nullable": true
+                          }
+                        },
+                        "required": [
+                          "departmentId",
+                          "name",
+                          "results"
+                        ],
+                        "additionalProperties": false
+                      }
                     }
                   },
                   "required": [
@@ -161682,7 +162332,8 @@
                                   "DIPLOMA",
                                   "DEGREE",
                                   "HONOURS_DEGREE",
-                                  "ADVANCED_DIPLOMA"
+                                  "ADVANCED_DIPLOMA",
+                                  "PG_DIPLOMA"
                                 ]
                               },
                               "credits": {
@@ -161702,6 +162353,12 @@
                               "credits"
                             ],
                             "additionalProperties": false
+                          }
+                        },
+                        "exits": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/properties/registration/properties/exitPoints/items"
                           }
                         },
                         "creditsEarned": {
@@ -162682,6 +163339,9 @@
                                 "type": "string"
                               },
                               "durationYears": {
+                                "type": "integer"
+                              },
+                              "months": {
                                 "type": "integer"
                               },
                               "finalYear": {
@@ -168350,6 +169010,9 @@
                                   "type": "string"
                                 },
                                 "durationYears": {
+                                  "type": "integer"
+                                },
+                                "months": {
                                   "type": "integer"
                                 },
                                 "finalYear": {
@@ -178449,6 +179112,40 @@
                               }
                             ],
                             "nullable": true
+                          },
+                          "resultDays": {
+                            "type": "object",
+                            "properties": {
+                              "lastPaperOn": {
+                                "type": "string",
+                                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                              },
+                              "days": {
+                                "type": "integer"
+                              },
+                              "outOn": {
+                                "allOf": [
+                                  {
+                                    "$ref": "#/properties/sessions/items/properties/resultDays/properties/lastPaperOn"
+                                  }
+                                ],
+                                "nullable": true
+                              },
+                              "reason": {
+                                "type": "string",
+                                "nullable": true
+                              }
+                            },
+                            "required": [
+                              "lastPaperOn",
+                              "days",
+                              "outOn",
+                              "reason"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "heldBack": {
+                            "type": "integer"
                           }
                         },
                         "required": [
@@ -182454,6 +183151,9 @@
                             ],
                             "nullable": true
                           },
+                          "open": {
+                            "type": "boolean"
+                          },
                           "parts": {
                             "type": "array",
                             "items": {
@@ -183861,6 +184561,25 @@
                               "additionalProperties": false
                             }
                           },
+                          "notEntered": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "code": {
+                                  "type": "string"
+                                },
+                                "name": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "code",
+                                "name"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
                           "courses": {
                             "type": "array",
                             "items": {
@@ -184181,6 +184900,45 @@
                         ],
                         "additionalProperties": false
                       }
+                    },
+                    "heldBack": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "studentMembershipId": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "code": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "reason": {
+                            "type": "string",
+                            "enum": [
+                              "MARK_MISSING",
+                              "INTERNAL_MISSING",
+                              "BOOK_LOST",
+                              "UNFAIR_MEANS_OPEN",
+                              "RECORD_CHECK"
+                            ]
+                          },
+                          "released": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "studentMembershipId",
+                          "name",
+                          "code",
+                          "reason",
+                          "released"
+                        ],
+                        "additionalProperties": false
+                      }
                     }
                   },
                   "required": [
@@ -184252,6 +185010,1118 @@
             }
           }
         ]
+      }
+    },
+    "/api/v1/exam-cell/sessions/{sessionId}/withheld": {
+      "get": {
+        "summary": "Whose results are held back in a session, with the reason, and who else may be: first whoever a run waits for.",
+        "description": "Roles: EXAM_CONTROLLER, ADMIN, PRINCIPAL. Only while the school has EXAMS switched on.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-access": [
+          "EXAM_CONTROLLER",
+          "ADMIN",
+          "PRINCIPAL"
+        ],
+        "x-module": "EXAMS",
+        "x-college": true,
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "canWrite": {
+                      "type": "boolean"
+                    },
+                    "published": {
+                      "type": "boolean"
+                    },
+                    "standing": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "studentMembershipId": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "code": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "reason": {
+                            "type": "string",
+                            "enum": [
+                              "MARK_MISSING",
+                              "INTERNAL_MISSING",
+                              "BOOK_LOST",
+                              "UNFAIR_MEANS_OPEN",
+                              "RECORD_CHECK"
+                            ]
+                          },
+                          "note": {
+                            "type": "string"
+                          },
+                          "heldAt": {
+                            "type": "string",
+                            "format": "date-time"
+                          }
+                        },
+                        "required": [
+                          "studentMembershipId",
+                          "name",
+                          "code",
+                          "reason",
+                          "note",
+                          "heldAt"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "released": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "studentMembershipId": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "code": {
+                            "type": "string",
+                            "nullable": true
+                          }
+                        },
+                        "required": [
+                          "studentMembershipId",
+                          "name",
+                          "code"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "others": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "studentMembershipId": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "code": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "waiting": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "undecided": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "studentMembershipId",
+                          "name",
+                          "code",
+                          "waiting",
+                          "undecided"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "canWrite",
+                    "published",
+                    "standing",
+                    "released",
+                    "others"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No or invalid session",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "This role may not",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or not yours",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid body",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "sessionId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "summary": "Hold one student's result back with a coded reason, never for dues, so that the others' may be published; sent again it changes the reason or the note. Refused with 409 once that student's result is out.",
+        "description": "Roles: EXAM_CONTROLLER. Only while the school has EXAMS switched on.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-access": [
+          "EXAM_CONTROLLER"
+        ],
+        "x-module": "EXAMS",
+        "x-reach": {
+          "EXAM_CONTROLLER": "ownSchool"
+        },
+        "x-college": true,
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "id": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "count": {
+                      "type": "integer",
+                      "nullable": true
+                    }
+                  },
+                  "required": [
+                    "ok",
+                    "id",
+                    "count"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No or invalid session",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "This role may not",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or not yours",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid body",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "sessionId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "studentMembershipId": {
+                    "type": "string",
+                    "pattern": "^c[a-z0-9]{20,}$"
+                  },
+                  "reason": {
+                    "type": "string",
+                    "enum": [
+                      "MARK_MISSING",
+                      "INTERNAL_MISSING",
+                      "BOOK_LOST",
+                      "UNFAIR_MEANS_OPEN",
+                      "RECORD_CHECK"
+                    ]
+                  },
+                  "note": {
+                    "type": "string",
+                    "maxLength": 300
+                  }
+                },
+                "required": [
+                  "studentMembershipId",
+                  "reason"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Release a result held back, into the next run. After a publication that run is a corrected one, which the principal publishes.",
+        "description": "Roles: EXAM_CONTROLLER. Only while the school has EXAMS switched on.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-access": [
+          "EXAM_CONTROLLER"
+        ],
+        "x-module": "EXAMS",
+        "x-reach": {
+          "EXAM_CONTROLLER": "ownSchool"
+        },
+        "x-college": true,
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "id": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "count": {
+                      "type": "integer",
+                      "nullable": true
+                    }
+                  },
+                  "required": [
+                    "ok",
+                    "id",
+                    "count"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No or invalid session",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "This role may not",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or not yours",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid body",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "sessionId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "studentMembershipId": {
+                    "type": "string",
+                    "pattern": "^c[a-z0-9]{20,}$"
+                  }
+                },
+                "required": [
+                  "studentMembershipId"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/exam-cell/sessions/{sessionId}/missed-papers": {
+      "get": {
+        "summary": "The term's registered papers a student was not entered for: how many wait, those opened as old papers from this session, fifty a page, those taken back, and how many papers of the term belong to another examination, standing on no date sheet and no approved form of this one.",
+        "description": "Roles: EXAM_CONTROLLER, ADMIN, PRINCIPAL. Only while the school has EXAMS switched on.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-access": [
+          "EXAM_CONTROLLER",
+          "ADMIN",
+          "PRINCIPAL"
+        ],
+        "x-module": "EXAMS",
+        "x-college": true,
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "canWrite": {
+                      "type": "boolean"
+                    },
+                    "published": {
+                      "type": "boolean"
+                    },
+                    "waiting": {
+                      "type": "object",
+                      "properties": {
+                        "papers": {
+                          "type": "integer"
+                        },
+                        "students": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "papers",
+                        "students"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "opened": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "studentMembershipId": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "code": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "courseId": {
+                            "type": "string"
+                          },
+                          "courseCode": {
+                            "type": "string"
+                          },
+                          "reason": {
+                            "type": "string",
+                            "enum": [
+                              "NOT_SENT",
+                              "REFUSED",
+                              "SHORT",
+                              "DEBARRED"
+                            ]
+                          },
+                          "percent": {
+                            "type": "number",
+                            "nullable": true
+                          },
+                          "threshold": {
+                            "type": "number",
+                            "nullable": true
+                          }
+                        },
+                        "required": [
+                          "studentMembershipId",
+                          "name",
+                          "code",
+                          "courseId",
+                          "courseCode",
+                          "reason",
+                          "percent",
+                          "threshold"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "total": {
+                      "type": "integer"
+                    },
+                    "page": {
+                      "type": "integer"
+                    },
+                    "pageSize": {
+                      "type": "integer"
+                    },
+                    "elsewhere": {
+                      "type": "object",
+                      "properties": {
+                        "papers": {
+                          "type": "integer"
+                        },
+                        "students": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "papers",
+                        "students"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "takenBack": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "studentMembershipId": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "code": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "courseId": {
+                            "type": "string"
+                          },
+                          "courseCode": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "studentMembershipId",
+                          "name",
+                          "code",
+                          "courseId",
+                          "courseCode"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "mayDrop": {
+                      "type": "boolean"
+                    },
+                    "waitingList": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "code": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "courseCode": {
+                            "type": "string"
+                          },
+                          "reason": {
+                            "$ref": "#/properties/opened/items/properties/reason"
+                          },
+                          "percent": {
+                            "type": "number",
+                            "nullable": true
+                          },
+                          "threshold": {
+                            "type": "number",
+                            "nullable": true
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "code",
+                          "courseCode",
+                          "reason",
+                          "percent",
+                          "threshold"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "stillPassed": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "canWrite",
+                    "published",
+                    "waiting",
+                    "opened",
+                    "total",
+                    "page",
+                    "pageSize"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No or invalid session",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "This role may not",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or not yours",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid body",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "sessionId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000
+            }
+          }
+        ]
+      },
+      "post": {
+        "summary": "Open the papers still waiting as old papers, no attempt used, for a regular session whose results are out: the first publication does it itself. count is how many were opened. One taken back is not among them: name it as paper to open it again. Refused with 409 before the results are out and for a supplementary session.",
+        "description": "Roles: EXAM_CONTROLLER. Only while the school has EXAMS switched on.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-access": [
+          "EXAM_CONTROLLER"
+        ],
+        "x-module": "EXAMS",
+        "x-reach": {
+          "EXAM_CONTROLLER": "ownSchool"
+        },
+        "x-college": true,
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "id": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "count": {
+                      "type": "integer",
+                      "nullable": true
+                    }
+                  },
+                  "required": [
+                    "ok",
+                    "id",
+                    "count"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No or invalid session",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "This role may not",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or not yours",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid body",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "sessionId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "paper": {
+                    "type": "object",
+                    "properties": {
+                      "studentMembershipId": {
+                        "type": "string",
+                        "pattern": "^c[a-z0-9]{20,}$"
+                      },
+                      "courseId": {
+                        "$ref": "#/properties/paper/properties/studentMembershipId"
+                      }
+                    },
+                    "required": [
+                      "studentMembershipId",
+                      "courseId"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Take back one paper opened by mistake. Refused with 409 once a form that was sent carries it, or it is cleared; count is 0 where there was nothing to take back.",
+        "description": "Roles: EXAM_CONTROLLER. Only while the school has EXAMS switched on.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-access": [
+          "EXAM_CONTROLLER"
+        ],
+        "x-module": "EXAMS",
+        "x-reach": {
+          "EXAM_CONTROLLER": "ownSchool"
+        },
+        "x-college": true,
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "id": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "count": {
+                      "type": "integer",
+                      "nullable": true
+                    }
+                  },
+                  "required": [
+                    "ok",
+                    "id",
+                    "count"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No or invalid session",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "This role may not",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or not yours",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid body",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "sessionId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "studentMembershipId": {
+                    "type": "string",
+                    "pattern": "^c[a-z0-9]{20,}$"
+                  },
+                  "courseId": {
+                    "$ref": "#/properties/studentMembershipId"
+                  }
+                },
+                "required": [
+                  "studentMembershipId",
+                  "courseId"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/exam-cell/sessions/{sessionId}/result-delay": {
+      "post": {
+        "summary": "Why a session's result came late, in words that name no student; an empty reason takes them back. Refused with 409 for a result of 30 days or fewer after the last paper.",
+        "description": "Roles: EXAM_CONTROLLER. Only while the school has EXAMS switched on.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-access": [
+          "EXAM_CONTROLLER"
+        ],
+        "x-module": "EXAMS",
+        "x-reach": {
+          "EXAM_CONTROLLER": "ownSchool"
+        },
+        "x-college": true,
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "id": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "count": {
+                      "type": "integer",
+                      "nullable": true
+                    }
+                  },
+                  "required": [
+                    "ok",
+                    "id",
+                    "count"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No or invalid session",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "This role may not",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or not yours",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid body",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "sessionId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string",
+                    "maxLength": 500
+                  }
+                },
+                "required": [
+                  "reason"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
       }
     },
     "/api/v1/exam-cell/sessions/{sessionId}/results/export": {
@@ -184596,6 +186466,27 @@
                           },
                           "waitsForMarks": {
                             "type": "boolean"
+                          },
+                          "missed": {
+                            "type": "object",
+                            "properties": {
+                              "sessionName": {
+                                "type": "string"
+                              },
+                              "reason": {
+                                "type": "string",
+                                "enum": [
+                                  "NOT_SENT",
+                                  "REFUSED",
+                                  "SHORT",
+                                  "DEBARRED"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "sessionName"
+                            ],
+                            "additionalProperties": false
                           }
                         },
                         "required": [
@@ -184658,6 +186549,12 @@
                               }
                             ],
                             "nullable": true
+                          },
+                          "noDegree": {
+                            "type": "boolean",
+                            "enum": [
+                              true
+                            ]
                           }
                         },
                         "required": [
@@ -187695,6 +189592,25 @@
                                   "additionalProperties": false
                                 }
                               },
+                              "notEntered": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "code": {
+                                      "type": "string"
+                                    },
+                                    "name": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "code",
+                                    "name"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
                               "courses": {
                                 "type": "array",
                                 "items": {
@@ -187980,6 +189896,12 @@
                               }
                             ],
                             "nullable": true
+                          },
+                          "noDegree": {
+                            "type": "boolean",
+                            "enum": [
+                              true
+                            ]
                           }
                         },
                         "required": [
@@ -188184,6 +190106,27 @@
                           },
                           "waitsForMarks": {
                             "type": "boolean"
+                          },
+                          "missed": {
+                            "type": "object",
+                            "properties": {
+                              "sessionName": {
+                                "type": "string"
+                              },
+                              "reason": {
+                                "type": "string",
+                                "enum": [
+                                  "NOT_SENT",
+                                  "REFUSED",
+                                  "SHORT",
+                                  "DEBARRED"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "sessionName"
+                            ],
+                            "additionalProperties": false
                           }
                         },
                         "required": [
@@ -188312,6 +190255,41 @@
                           "threshold",
                           "lastDay",
                           "thisTerm"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "heldBack": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "sessionId": {
+                            "type": "string"
+                          },
+                          "sessionName": {
+                            "type": "string"
+                          },
+                          "reason": {
+                            "type": "string",
+                            "enum": [
+                              "MARK_MISSING",
+                              "INTERNAL_MISSING",
+                              "BOOK_LOST",
+                              "UNFAIR_MEANS_OPEN",
+                              "RECORD_CHECK"
+                            ],
+                            "nullable": true
+                          },
+                          "released": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "sessionId",
+                          "sessionName",
+                          "reason",
+                          "released"
                         ],
                         "additionalProperties": false
                       }
@@ -189050,6 +191028,12 @@
                         }
                       ],
                       "nullable": true
+                    },
+                    "noDegree": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
                     }
                   },
                   "required": [
@@ -201637,6 +203621,1009 @@
         }
       }
     },
+    "/api/v1/iqac/yearly-report": {
+      "get": {
+        "summary": "The yearly report to NAAC (AQAR) of an academic year (?year=, else the last one that is over) as it stands: what the college typed for it, the quality cell's members and meetings, the counts for the education policy, the extended profile and every question of the form with the records' figure; `locked` once the report is with the principal, signed off or filed; 422 for a year not begun",
+        "description": "Roles: IQAC, ADMIN, PRINCIPAL. Only while the school has IQAC switched on.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-access": [
+          "IQAC",
+          "ADMIN",
+          "PRINCIPAL"
+        ],
+        "x-module": "IQAC",
+        "x-college": true,
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "year": {
+                      "type": "integer"
+                    },
+                    "canEdit": {
+                      "type": "boolean"
+                    },
+                    "locked": {
+                      "type": "string",
+                      "enum": [
+                        "SIGNED_OFF",
+                        "WITH_PRINCIPAL"
+                      ],
+                      "nullable": true
+                    },
+                    "partA": {
+                      "type": "object",
+                      "properties": {
+                        "plan": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "action": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 1000
+                              },
+                              "outcome": {
+                                "type": "string",
+                                "maxLength": 1000
+                              }
+                            },
+                            "required": [
+                              "action",
+                              "outcome"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "maxItems": 40
+                        },
+                        "contributions": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 1000
+                          },
+                          "maxItems": 5
+                        },
+                        "funds": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "scheme": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 200
+                              },
+                              "agency": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 200
+                              },
+                              "year": {
+                                "type": "integer",
+                                "minimum": 1950,
+                                "maximum": 2100
+                              },
+                              "amountPaise": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 1000000000000
+                              }
+                            },
+                            "required": [
+                              "scheme",
+                              "agency",
+                              "year",
+                              "amountPaise"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "maxItems": 60
+                        },
+                        "links": {
+                          "type": "object",
+                          "properties": {
+                            "3": {
+                              "type": "string",
+                              "maxLength": 500,
+                              "format": "uri",
+                              "pattern": "^https?:\\/\\/"
+                            },
+                            "4": {
+                              "$ref": "#/properties/partA/properties/links/properties/3"
+                            },
+                            "8": {
+                              "$ref": "#/properties/partA/properties/links/properties/3"
+                            },
+                            "9": {
+                              "$ref": "#/properties/partA/properties/links/properties/3"
+                            },
+                            "3-AQAR": {
+                              "$ref": "#/properties/partA/properties/links/properties/3"
+                            },
+                            "1.4.2": {
+                              "$ref": "#/properties/partA/properties/links/properties/3"
+                            },
+                            "2.7.1": {
+                              "$ref": "#/properties/partA/properties/links/properties/3"
+                            }
+                          },
+                          "additionalProperties": false
+                        },
+                        "approvedBy": {
+                          "type": "object",
+                          "properties": {
+                            "body": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 200
+                            },
+                            "on": {
+                              "type": "string",
+                              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                            }
+                          },
+                          "required": [
+                            "body",
+                            "on"
+                          ],
+                          "additionalProperties": false,
+                          "nullable": true
+                        },
+                        "establishedOn": {
+                          "allOf": [
+                            {
+                              "$ref": "#/properties/partA/properties/approvedBy/properties/on"
+                            }
+                          ],
+                          "nullable": true
+                        },
+                        "cellFunds": {
+                          "type": "object",
+                          "properties": {
+                            "received": {
+                              "type": "boolean"
+                            },
+                            "amountPaise": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 1000000000000,
+                              "nullable": true
+                            }
+                          },
+                          "required": [
+                            "received",
+                            "amountPaise"
+                          ],
+                          "additionalProperties": false,
+                          "nullable": true
+                        },
+                        "policy": {
+                          "type": "object",
+                          "properties": {
+                            "disciplines": {
+                              "type": "string",
+                              "maxLength": 4000
+                            },
+                            "creditBank": {
+                              "$ref": "#/properties/partA/properties/policy/properties/disciplines"
+                            },
+                            "skills": {
+                              "$ref": "#/properties/partA/properties/policy/properties/disciplines"
+                            },
+                            "indianKnowledge": {
+                              "$ref": "#/properties/partA/properties/policy/properties/disciplines"
+                            },
+                            "outcomes": {
+                              "$ref": "#/properties/partA/properties/policy/properties/disciplines"
+                            },
+                            "distance": {
+                              "$ref": "#/properties/partA/properties/policy/properties/disciplines"
+                            }
+                          },
+                          "additionalProperties": false
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    "policyWords": {
+                      "type": "integer"
+                    },
+                    "members": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "as": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "as"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "meetings": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                      }
+                    },
+                    "policyCounts": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "label": {
+                            "type": "string"
+                          },
+                          "value": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "label",
+                          "value"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "profile": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/properties/policyCounts/items"
+                      }
+                    },
+                    "questions": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "code": {
+                            "type": "string"
+                          },
+                          "criterion": {
+                            "type": "string"
+                          },
+                          "kind": {
+                            "type": "string",
+                            "enum": [
+                              "QnM",
+                              "QlM"
+                            ]
+                          },
+                          "text": {
+                            "type": "string"
+                          },
+                          "numbers": {
+                            "type": "string"
+                          },
+                          "value": {
+                            "type": "string"
+                          },
+                          "answer": {
+                            "type": "string"
+                          },
+                          "beside": {
+                            "type": "boolean"
+                          },
+                          "fromCycle": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "code",
+                          "criterion",
+                          "kind",
+                          "text",
+                          "numbers",
+                          "value",
+                          "answer",
+                          "beside",
+                          "fromCycle"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "year",
+                    "canEdit",
+                    "locked",
+                    "partA",
+                    "policyWords",
+                    "members",
+                    "meetings",
+                    "policyCounts",
+                    "profile",
+                    "questions"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No or invalid session",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "This role may not",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or not yours",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid body",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "year",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 2000,
+              "maximum": 2100
+            }
+          }
+        ]
+      },
+      "post": {
+        "summary": "Keep parts of the year's report (`partA`: the plan, the contributions, the funds, the links, the approval, the statement on the education policy) and answers to its questions; each part sent replaces that part and the others stand; `was` is the part as the writer had it, and 409 says somebody has changed it since; an answer is of 200 words at most and the statement of 500 in all; 422 once the report is with the principal, signed off or filed. Audited",
+        "description": "Roles: IQAC, ADMIN. Only while the school has IQAC switched on.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-access": [
+          "IQAC",
+          "ADMIN"
+        ],
+        "x-module": "IQAC",
+        "x-reach": {
+          "IQAC": "ownSchool",
+          "ADMIN": "ownSchool"
+        },
+        "x-college": true,
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "year": {
+                      "type": "integer"
+                    },
+                    "canEdit": {
+                      "type": "boolean"
+                    },
+                    "locked": {
+                      "type": "string",
+                      "enum": [
+                        "SIGNED_OFF",
+                        "WITH_PRINCIPAL"
+                      ],
+                      "nullable": true
+                    },
+                    "partA": {
+                      "type": "object",
+                      "properties": {
+                        "plan": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "action": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 1000
+                              },
+                              "outcome": {
+                                "type": "string",
+                                "maxLength": 1000
+                              }
+                            },
+                            "required": [
+                              "action",
+                              "outcome"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "maxItems": 40
+                        },
+                        "contributions": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 1000
+                          },
+                          "maxItems": 5
+                        },
+                        "funds": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "scheme": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 200
+                              },
+                              "agency": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 200
+                              },
+                              "year": {
+                                "type": "integer",
+                                "minimum": 1950,
+                                "maximum": 2100
+                              },
+                              "amountPaise": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 1000000000000
+                              }
+                            },
+                            "required": [
+                              "scheme",
+                              "agency",
+                              "year",
+                              "amountPaise"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "maxItems": 60
+                        },
+                        "links": {
+                          "type": "object",
+                          "properties": {
+                            "3": {
+                              "type": "string",
+                              "maxLength": 500,
+                              "format": "uri",
+                              "pattern": "^https?:\\/\\/"
+                            },
+                            "4": {
+                              "$ref": "#/properties/partA/properties/links/properties/3"
+                            },
+                            "8": {
+                              "$ref": "#/properties/partA/properties/links/properties/3"
+                            },
+                            "9": {
+                              "$ref": "#/properties/partA/properties/links/properties/3"
+                            },
+                            "3-AQAR": {
+                              "$ref": "#/properties/partA/properties/links/properties/3"
+                            },
+                            "1.4.2": {
+                              "$ref": "#/properties/partA/properties/links/properties/3"
+                            },
+                            "2.7.1": {
+                              "$ref": "#/properties/partA/properties/links/properties/3"
+                            }
+                          },
+                          "additionalProperties": false
+                        },
+                        "approvedBy": {
+                          "type": "object",
+                          "properties": {
+                            "body": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 200
+                            },
+                            "on": {
+                              "type": "string",
+                              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                            }
+                          },
+                          "required": [
+                            "body",
+                            "on"
+                          ],
+                          "additionalProperties": false,
+                          "nullable": true
+                        },
+                        "establishedOn": {
+                          "allOf": [
+                            {
+                              "$ref": "#/properties/partA/properties/approvedBy/properties/on"
+                            }
+                          ],
+                          "nullable": true
+                        },
+                        "cellFunds": {
+                          "type": "object",
+                          "properties": {
+                            "received": {
+                              "type": "boolean"
+                            },
+                            "amountPaise": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 1000000000000,
+                              "nullable": true
+                            }
+                          },
+                          "required": [
+                            "received",
+                            "amountPaise"
+                          ],
+                          "additionalProperties": false,
+                          "nullable": true
+                        },
+                        "policy": {
+                          "type": "object",
+                          "properties": {
+                            "disciplines": {
+                              "type": "string",
+                              "maxLength": 4000
+                            },
+                            "creditBank": {
+                              "$ref": "#/properties/partA/properties/policy/properties/disciplines"
+                            },
+                            "skills": {
+                              "$ref": "#/properties/partA/properties/policy/properties/disciplines"
+                            },
+                            "indianKnowledge": {
+                              "$ref": "#/properties/partA/properties/policy/properties/disciplines"
+                            },
+                            "outcomes": {
+                              "$ref": "#/properties/partA/properties/policy/properties/disciplines"
+                            },
+                            "distance": {
+                              "$ref": "#/properties/partA/properties/policy/properties/disciplines"
+                            }
+                          },
+                          "additionalProperties": false
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    "policyWords": {
+                      "type": "integer"
+                    },
+                    "members": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "as": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "as"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "meetings": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                      }
+                    },
+                    "policyCounts": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "label": {
+                            "type": "string"
+                          },
+                          "value": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "label",
+                          "value"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "profile": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/properties/policyCounts/items"
+                      }
+                    },
+                    "questions": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "code": {
+                            "type": "string"
+                          },
+                          "criterion": {
+                            "type": "string"
+                          },
+                          "kind": {
+                            "type": "string",
+                            "enum": [
+                              "QnM",
+                              "QlM"
+                            ]
+                          },
+                          "text": {
+                            "type": "string"
+                          },
+                          "numbers": {
+                            "type": "string"
+                          },
+                          "value": {
+                            "type": "string"
+                          },
+                          "answer": {
+                            "type": "string"
+                          },
+                          "beside": {
+                            "type": "boolean"
+                          },
+                          "fromCycle": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "code",
+                          "criterion",
+                          "kind",
+                          "text",
+                          "numbers",
+                          "value",
+                          "answer",
+                          "beside",
+                          "fromCycle"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "year",
+                    "canEdit",
+                    "locked",
+                    "partA",
+                    "policyWords",
+                    "members",
+                    "meetings",
+                    "policyCounts",
+                    "profile",
+                    "questions"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No or invalid session",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "This role may not",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or not yours",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid body",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "year": {
+                    "type": "integer",
+                    "minimum": 2000,
+                    "maximum": 2100
+                  },
+                  "partA": {
+                    "type": "object",
+                    "properties": {
+                      "plan": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "action": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 1000
+                            },
+                            "outcome": {
+                              "type": "string",
+                              "maxLength": 1000
+                            }
+                          },
+                          "required": [
+                            "action",
+                            "outcome"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "maxItems": 40
+                      },
+                      "contributions": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 1000
+                        },
+                        "maxItems": 5
+                      },
+                      "funds": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "scheme": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 200
+                            },
+                            "agency": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 200
+                            },
+                            "year": {
+                              "type": "integer",
+                              "minimum": 1950,
+                              "maximum": 2100
+                            },
+                            "amountPaise": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 1000000000000
+                            }
+                          },
+                          "required": [
+                            "scheme",
+                            "agency",
+                            "year",
+                            "amountPaise"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "maxItems": 60
+                      },
+                      "links": {
+                        "type": "object",
+                        "properties": {
+                          "3": {
+                            "type": "string",
+                            "maxLength": 500,
+                            "format": "uri",
+                            "pattern": "^https?:\\/\\/"
+                          },
+                          "4": {
+                            "$ref": "#/properties/partA/properties/links/properties/3"
+                          },
+                          "8": {
+                            "$ref": "#/properties/partA/properties/links/properties/3"
+                          },
+                          "9": {
+                            "$ref": "#/properties/partA/properties/links/properties/3"
+                          },
+                          "3-AQAR": {
+                            "$ref": "#/properties/partA/properties/links/properties/3"
+                          },
+                          "1.4.2": {
+                            "$ref": "#/properties/partA/properties/links/properties/3"
+                          },
+                          "2.7.1": {
+                            "$ref": "#/properties/partA/properties/links/properties/3"
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      "approvedBy": {
+                        "type": "object",
+                        "properties": {
+                          "body": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 200
+                          },
+                          "on": {
+                            "type": "string",
+                            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                          }
+                        },
+                        "required": [
+                          "body",
+                          "on"
+                        ],
+                        "additionalProperties": false,
+                        "nullable": true
+                      },
+                      "establishedOn": {
+                        "allOf": [
+                          {
+                            "$ref": "#/properties/partA/properties/approvedBy/properties/on"
+                          }
+                        ],
+                        "nullable": true
+                      },
+                      "cellFunds": {
+                        "type": "object",
+                        "properties": {
+                          "received": {
+                            "type": "boolean"
+                          },
+                          "amountPaise": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 1000000000000,
+                            "nullable": true
+                          }
+                        },
+                        "required": [
+                          "received",
+                          "amountPaise"
+                        ],
+                        "additionalProperties": false,
+                        "nullable": true
+                      },
+                      "policy": {
+                        "type": "object",
+                        "properties": {
+                          "disciplines": {
+                            "type": "string",
+                            "maxLength": 4000
+                          },
+                          "creditBank": {
+                            "$ref": "#/properties/partA/properties/policy/properties/disciplines"
+                          },
+                          "skills": {
+                            "$ref": "#/properties/partA/properties/policy/properties/disciplines"
+                          },
+                          "indianKnowledge": {
+                            "$ref": "#/properties/partA/properties/policy/properties/disciplines"
+                          },
+                          "outcomes": {
+                            "$ref": "#/properties/partA/properties/policy/properties/disciplines"
+                          },
+                          "distance": {
+                            "$ref": "#/properties/partA/properties/policy/properties/disciplines"
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "was": {
+                    "$ref": "#/properties/partA"
+                  },
+                  "answers": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "minLength": 5,
+                          "maxLength": 12
+                        },
+                        "text": {
+                          "type": "string",
+                          "maxLength": 4000
+                        },
+                        "was": {
+                          "type": "string",
+                          "maxLength": 4000
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "text"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "maxItems": 130
+                  }
+                },
+                "required": [
+                  "year"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/iqac/faculty-records/mine": {
       "get": {
         "summary": "A teacher's own record, publications and FDPs, with the kind of master's degree and whether other duties are on record (null until the office writes it)",
@@ -204235,6 +207222,721 @@
                 },
                 "required": [
                   "publish"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/iqac/survey-answers": {
+      "get": {
+        "summary": "The national survey (AISHE) for an academic year (?year=, else the last one that is over), block by block: the lines the sheet prints from the records (final-year results by category and gender, placement with average and median pay, hostels, NCC and NSS, internships, research), what the college typed, what each block still lacks with where to fill it, and what the form's own checks would not accept; 422 for a year not begun",
+        "description": "Roles: IQAC, ADMIN, PRINCIPAL. Only while the school has IQAC switched on.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-access": [
+          "IQAC",
+          "ADMIN",
+          "PRINCIPAL"
+        ],
+        "x-module": "IQAC",
+        "x-college": true,
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "year": {
+                      "type": "integer"
+                    },
+                    "canEdit": {
+                      "type": "boolean"
+                    },
+                    "filed": {
+                      "type": "boolean"
+                    },
+                    "answers": {
+                      "type": "object",
+                      "properties": {
+                        "industryPartners": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "name": {
+                                "type": "string",
+                                "minLength": 2,
+                                "maxLength": 200
+                              },
+                              "since": {
+                                "type": "integer",
+                                "minimum": 1900,
+                                "maximum": 2100
+                              },
+                              "programme": {
+                                "type": "string",
+                                "maxLength": 200
+                              }
+                            },
+                            "required": [
+                              "name"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "maxItems": 300
+                        },
+                        "foreignCollaborations": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "name": {
+                                "type": "string",
+                                "minLength": 2,
+                                "maxLength": 200
+                              },
+                              "country": {
+                                "type": "string"
+                              },
+                              "area": {
+                                "type": "string",
+                                "maxLength": 200
+                              },
+                              "students": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 100000
+                              }
+                            },
+                            "required": [
+                              "name",
+                              "country"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "maxItems": 300
+                        },
+                        "foreignStudents": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "country": {
+                                "$ref": "#/properties/answers/properties/foreignCollaborations/items/properties/country"
+                              },
+                              "men": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 100000
+                              },
+                              "women": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 100000
+                              }
+                            },
+                            "required": [
+                              "country",
+                              "men",
+                              "women"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "maxItems": 249
+                        },
+                        "policy": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "type": "string",
+                            "maxLength": 200
+                          }
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    "listsVersion": {
+                      "type": "string"
+                    },
+                    "blocks": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "code": {
+                            "type": "string",
+                            "enum": [
+                              "ENROLMENT",
+                              "CORPS",
+                              "HOSTELS",
+                              "FOREIGN_STUDENTS",
+                              "RESULTS",
+                              "PLACEMENT",
+                              "DIGITAL",
+                              "POLICY",
+                              "RESEARCH",
+                              "INTERNS",
+                              "APPRENTICES",
+                              "FOREIGN_COLLABORATIONS"
+                            ]
+                          },
+                          "lines": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "field": {
+                                  "type": "string"
+                                },
+                                "fact": {
+                                  "type": "string"
+                                },
+                                "value": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "field",
+                                "fact",
+                                "value"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "missing": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "text": {
+                                  "type": "string"
+                                },
+                                "href": {
+                                  "type": "string",
+                                  "nullable": true
+                                }
+                              },
+                              "required": [
+                                "text",
+                                "href"
+                              ],
+                              "additionalProperties": false
+                            }
+                          }
+                        },
+                        "required": [
+                          "code",
+                          "lines",
+                          "missing"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "warnings": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/properties/blocks/items/properties/missing/items"
+                      }
+                    },
+                    "sheet": {
+                      "type": "object",
+                      "properties": {
+                        "generatedAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "behind": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "generatedAt",
+                        "behind"
+                      ],
+                      "additionalProperties": false,
+                      "nullable": true
+                    }
+                  },
+                  "required": [
+                    "year",
+                    "canEdit",
+                    "filed",
+                    "answers",
+                    "listsVersion",
+                    "blocks",
+                    "warnings",
+                    "sheet"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No or invalid session",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "This role may not",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or not yours",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid body",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "year",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 2000,
+              "maximum": 2100
+            }
+          }
+        ]
+      },
+      "post": {
+        "summary": "Type what the national survey asks and no record holds: its yes-or-no questions (an empty answer takes one back; those not sent stand), partner industry, foreign collaborations and foreign students by country. A list sent replaces the whole list and carries the `listsVersion` it was read with (409 when somebody saved it since); refused (409) once the year's survey is marked filed. Audited",
+        "description": "Roles: IQAC, ADMIN. Only while the school has IQAC switched on.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-access": [
+          "IQAC",
+          "ADMIN"
+        ],
+        "x-module": "IQAC",
+        "x-reach": {
+          "IQAC": "ownSchool",
+          "ADMIN": "ownSchool"
+        },
+        "x-college": true,
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "year": {
+                      "type": "integer"
+                    },
+                    "canEdit": {
+                      "type": "boolean"
+                    },
+                    "filed": {
+                      "type": "boolean"
+                    },
+                    "answers": {
+                      "type": "object",
+                      "properties": {
+                        "industryPartners": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "name": {
+                                "type": "string",
+                                "minLength": 2,
+                                "maxLength": 200
+                              },
+                              "since": {
+                                "type": "integer",
+                                "minimum": 1900,
+                                "maximum": 2100
+                              },
+                              "programme": {
+                                "type": "string",
+                                "maxLength": 200
+                              }
+                            },
+                            "required": [
+                              "name"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "maxItems": 300
+                        },
+                        "foreignCollaborations": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "name": {
+                                "type": "string",
+                                "minLength": 2,
+                                "maxLength": 200
+                              },
+                              "country": {
+                                "type": "string"
+                              },
+                              "area": {
+                                "type": "string",
+                                "maxLength": 200
+                              },
+                              "students": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 100000
+                              }
+                            },
+                            "required": [
+                              "name",
+                              "country"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "maxItems": 300
+                        },
+                        "foreignStudents": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "country": {
+                                "$ref": "#/properties/answers/properties/foreignCollaborations/items/properties/country"
+                              },
+                              "men": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 100000
+                              },
+                              "women": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 100000
+                              }
+                            },
+                            "required": [
+                              "country",
+                              "men",
+                              "women"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "maxItems": 249
+                        },
+                        "policy": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "type": "string",
+                            "maxLength": 200
+                          }
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    "listsVersion": {
+                      "type": "string"
+                    },
+                    "blocks": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "code": {
+                            "type": "string",
+                            "enum": [
+                              "ENROLMENT",
+                              "CORPS",
+                              "HOSTELS",
+                              "FOREIGN_STUDENTS",
+                              "RESULTS",
+                              "PLACEMENT",
+                              "DIGITAL",
+                              "POLICY",
+                              "RESEARCH",
+                              "INTERNS",
+                              "APPRENTICES",
+                              "FOREIGN_COLLABORATIONS"
+                            ]
+                          },
+                          "lines": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "field": {
+                                  "type": "string"
+                                },
+                                "fact": {
+                                  "type": "string"
+                                },
+                                "value": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "field",
+                                "fact",
+                                "value"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "missing": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "text": {
+                                  "type": "string"
+                                },
+                                "href": {
+                                  "type": "string",
+                                  "nullable": true
+                                }
+                              },
+                              "required": [
+                                "text",
+                                "href"
+                              ],
+                              "additionalProperties": false
+                            }
+                          }
+                        },
+                        "required": [
+                          "code",
+                          "lines",
+                          "missing"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "warnings": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/properties/blocks/items/properties/missing/items"
+                      }
+                    },
+                    "sheet": {
+                      "type": "object",
+                      "properties": {
+                        "generatedAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "behind": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "generatedAt",
+                        "behind"
+                      ],
+                      "additionalProperties": false,
+                      "nullable": true
+                    }
+                  },
+                  "required": [
+                    "year",
+                    "canEdit",
+                    "filed",
+                    "answers",
+                    "listsVersion",
+                    "blocks",
+                    "warnings",
+                    "sheet"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No or invalid session",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "This role may not",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or not yours",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid body",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "industryPartners": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "minLength": 2,
+                          "maxLength": 200
+                        },
+                        "since": {
+                          "type": "integer",
+                          "minimum": 1900,
+                          "maximum": 2100
+                        },
+                        "programme": {
+                          "type": "string",
+                          "maxLength": 200
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "maxItems": 300
+                  },
+                  "foreignCollaborations": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "minLength": 2,
+                          "maxLength": 200
+                        },
+                        "country": {
+                          "type": "string"
+                        },
+                        "area": {
+                          "type": "string",
+                          "maxLength": 200
+                        },
+                        "students": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 100000
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "country"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "maxItems": 300
+                  },
+                  "foreignStudents": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "country": {
+                          "$ref": "#/properties/foreignCollaborations/items/properties/country"
+                        },
+                        "men": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 100000
+                        },
+                        "women": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 100000
+                        }
+                      },
+                      "required": [
+                        "country",
+                        "men",
+                        "women"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "maxItems": 249
+                  },
+                  "policy": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string",
+                      "maxLength": 200
+                    }
+                  },
+                  "year": {
+                    "type": "integer",
+                    "minimum": 2000,
+                    "maximum": 2100
+                  },
+                  "listsVersion": {
+                    "type": "string",
+                    "maxLength": 64
+                  }
+                },
+                "required": [
+                  "year"
                 ],
                 "additionalProperties": false
               }

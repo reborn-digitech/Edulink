@@ -9,9 +9,13 @@ import {
   examFormDecideSchema,
   examMarkCorrectSchema,
   examMarksImportSchema,
+  examMissedPaperBackSchema,
+  examReleaseSchema,
+  examResultDelaySchema,
   examRoomSaveSchema,
   examScheduleSaveSchema,
   examSessionSaveSchema,
+  examWithholdSchema,
   graceDecideSchema,
   graceProposeSchema,
   invigilationAssignSchema,
@@ -39,6 +43,9 @@ import type { ActiveContext } from "@/lib/session";
 import { assignInvigilator, buildSeating, createSession, decideForm, decideMalpractice, generateForms, issueHallTickets, markDutyDone, reportMalpractice, saveRemuneration, saveRoom, saveSchedule, setSessionStatus, submitForm, swapInvigilator, updateSession } from "@/lib/exam-cell";
 import { addModerationNote, correctMark, decideGrace, enterMarks, importMarks, importReport, proposeGrace, publishRun, refuseUnconfirmed, runResults } from "@/lib/exam-cell-marks";
 import { addBacklog, addLatePaper, askRevaluation, assignPaper, buildConvocation, buildPrintingLists, decideRevaluation, gradeCardsForPdf, issueDocument, issueGradeCards, moderatePaper, pushCredits, returnAllocation, revokeDocument, saveAllocation, saveControllerSignature, submitPaper, takeLatePaperBack } from "@/lib/exam-cell-after";
+import { dropTakenBack, openMissedPapers, takeMissedBack } from "@/lib/exam-missed-papers";
+import { saveResultDelay } from "@/lib/exam-result-days";
+import { holdResult, releaseResult } from "@/lib/exam-withheld";
 
 /**
  * The exam cell's forms (module EXAMS, 4 Oct 2026): every one posts here with
@@ -372,6 +379,56 @@ export async function publishRunAction(previous: FormState, formData: FormData):
     if (str(formData, "confirmed") !== "1") await refuseUnconfirmed(ctx, str(formData, "sessionId"), str(formData, "runId"));
     await publishRun(ctx, str(formData, "sessionId"), str(formData, "runId"));
     return "examCell.runPublished";
+  });
+}
+
+export async function holdResultAction(previous: FormState, formData: FormData): Promise<FormState> {
+  return run(previous, formData, async (ctx) => {
+    await holdResult(ctx, str(formData, "sessionId"), parsed(examWithholdSchema.safeParse({ studentMembershipId: str(formData, "studentMembershipId"), reason: str(formData, "reason"), note: str(formData, "note") })));
+    return "examCell.holdDone";
+  });
+}
+
+export async function releaseResultAction(previous: FormState, formData: FormData): Promise<FormState> {
+  return run(previous, formData, async (ctx) => {
+    await releaseResult(ctx, str(formData, "sessionId"), parsed(examReleaseSchema.safeParse({ studentMembershipId: str(formData, "studentMembershipId") })));
+    return "examCell.releaseDone";
+  });
+}
+
+export async function openMissedAction(previous: FormState, formData: FormData): Promise<FormState> {
+  return run(previous, formData, async (ctx) => {
+    const r = await openMissedPapers(ctx, str(formData, "sessionId"));
+    return { key: "examCell.missedOpened", vars: { count: r.count ?? 0 } };
+  });
+}
+
+export async function missedBackAction(previous: FormState, formData: FormData): Promise<FormState> {
+  return run(previous, formData, async (ctx) => {
+    const r = await takeMissedBack(ctx, str(formData, "sessionId"), parsed(examMissedPaperBackSchema.safeParse({ studentMembershipId: str(formData, "studentMembershipId"), courseId: str(formData, "courseId") })));
+    return r.stands ? "examCell.missedBackStands" : "examCell.missedBackDone";
+  });
+}
+
+export async function missedAgainAction(previous: FormState, formData: FormData): Promise<FormState> {
+  return run(previous, formData, async (ctx) => {
+    const r = await openMissedPapers(ctx, str(formData, "sessionId"), parsed(examMissedPaperBackSchema.safeParse({ studentMembershipId: str(formData, "studentMembershipId"), courseId: str(formData, "courseId") })));
+    return { key: "examCell.missedOpened", vars: { count: r.count ?? 0 } };
+  });
+}
+
+/** The office's: the registration behind a paper taken back. */
+export async function missedDropAction(previous: FormState, formData: FormData): Promise<FormState> {
+  return run(previous, formData, async (ctx) => {
+    const r = await dropTakenBack(ctx, str(formData, "sessionId"), parsed(examMissedPaperBackSchema.safeParse({ studentMembershipId: str(formData, "studentMembershipId"), courseId: str(formData, "courseId") })));
+    return r.count ? "examCell.missedDropDone" : "examCell.missedNone";
+  });
+}
+
+export async function resultDelayAction(previous: FormState, formData: FormData): Promise<FormState> {
+  return run(previous, formData, async (ctx) => {
+    await saveResultDelay(ctx, str(formData, "sessionId"), parsed(examResultDelaySchema.safeParse({ reason: str(formData, "reason") })).reason);
+    return "examCell.delaySaved";
   });
 }
 

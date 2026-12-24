@@ -2,7 +2,7 @@ import { Fragment } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BooksIcon, GraduationCapIcon, ListChecksIcon, TargetIcon } from "@phosphor-icons/react/ssr";
-import { EXIT_AWARDS, exitCreditsEntered, PROGRAMME_LEVELS, COURSE_KINDS, type AttainmentRules, type ExitPoint } from "@edulink/contracts";
+import { EXIT_AWARDS, exitCreditsEntered, PROGRAMME_LEVELS, COURSE_KINDS, type AcademicsStructure, type AttainmentRules, type ExitPoint } from "@edulink/contracts";
 import { ProgrammeRegulatorFields } from "@/components/academics/programme-regulator-fields";
 import { streamsOf } from "@/lib/streams";
 import { tv } from "@/lib/stream-words";
@@ -17,6 +17,8 @@ import { ModuleOff } from "@/components/module-off";
 import { TD, TH } from "@/components/module-flash";
 import { AWARD_KEY, exitsSentence, KIND_KEY, LEVEL_KEY, OfficeTop } from "@/components/academics/parts";
 import { SchemeRuleFields } from "@/components/academics/scheme-rule-fields";
+import { ProgrammeReturn } from "@/components/academics/programme-return";
+import { ChangeLink, EditBox, RemoveEntry } from "@/components/academics/entry-edit";
 import { CourseMarks, type PlanScheme } from "@/components/academics/course-marks";
 import { CourseCreditFields, MarksPlanEditor, SchemeMarksFields } from "@/components/academics/marks-plan-fields";
 import { MARKS_PLAN_OPEN } from "@/lib/marks-plan";
@@ -26,10 +28,11 @@ import { academicsStructure, programmeSeats, schemesWithoutRules, SUGGESTED_PASS
 import { DEFAULT_ATTAINMENT, underUgcButAicte } from "@/lib/academics-rules";
 import { lettersMissing, seatBodyWords, sessionWords } from "@/lib/approval-seats";
 import { db } from "@/lib/db";
+import { isoToDisplayDate } from "@/lib/dates";
 import { getT } from "@/lib/i18n/server";
 import type { Translate } from "@/lib/i18n/dictionary";
-import { academicsGate, type SearchParams } from "../shared";
-import { saveAttainmentRulesAction, saveCourseAction, saveCourseMarksAction, saveMappingAction, saveOutcomesAction, saveProgrammeAction, saveProgrammeExitsAction, saveProgrammeIntakeAction, saveProgrammeRegulatorAction, saveProgrammeYearsAction, saveSchemeAction } from "../actions";
+import { academicsGate, one, type SearchParams } from "../shared";
+import { closeProgrammeAction, saveAttainmentRulesAction, saveCourseAction, saveCourseMarksAction, saveMappingAction, saveOutcomesAction, saveProgrammeAction, saveProgrammeBasicsAction, saveProgrammeExitsAction, saveProgrammeIntakeAction, saveProgrammeRegulatorAction, saveProgrammeYearsAction, saveSchemeAction } from "../actions";
 import { TableScroll } from "@/components/ui/table-scroll";
 import { fieldClass } from "@/components/ui/field-class";
 
@@ -37,6 +40,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getT())("academics.tabProgrammes") };
 }
 
+const PAGE = "/admin/academics/programmes";
 const DEFAULT_GRADES = "O 10 90\nA+ 9 80\nA 8 70\nB+ 7 60\nB 6 50\nC 5 45\nP 4 40\nF 0 0";
 
 /** An exit's award, its credits and the extra ones, a row for each year; a figure nobody entered is left blank to type. */
@@ -86,6 +90,7 @@ export default async function ProgrammesPage({ searchParams }: { searchParams: S
   const plans = MARKS_PLAN_OPEN && (uses || (canEdit && params.marks === "1"))
     ? { courses: s.courses.map((k) => ({ id: k.id, schemeId: k.schemeId, code: k.code, name: k.name, marksPlan: k.marksPlan ?? null })), schemes: s.schemes.map((sc): PlanScheme => ({ id: sc.id, name: sc.name, internalMax: sc.passingRules.internalMax, externalMax: sc.passingRules.externalMax, minPercent: sc.passingRules.minPercentPerCourse, saved: !unsaved.has(sc.id) })) }
     : null;
+  const edited = canEdit ? s.courses.find((k) => k.id === one(params.edit)) : undefined;
   const dept = new Map(s.departments.map((d) => [d.id, d.name]));
   // The college's streams (5 Oct 2026): a new programme picks one, and its regulator defaults from it.
   const streams = await streamsOf(ctx.schoolId);
@@ -104,11 +109,12 @@ export default async function ProgrammesPage({ searchParams }: { searchParams: S
                 return (
                   <li key={p.id} className="space-y-2 py-3">
                     <p>
-                      <span className="font-semibold text-fg">{p.code}</span> {p.name} <span className="text-fg-muted">· {t(LEVEL_KEY[p.level]!)} · {dept.get(p.departmentId)} · {t("academics.yearsIntake", { years: p.durationYears, intake: p.intake })} · {p.regulator}{p.stream ? ` · ${streamLabel(p.stream, t)}` : ""}</span>{" "}
+                      <span className="font-semibold text-fg">{p.code}</span> {p.name} <span className="text-fg-muted">· {t(LEVEL_KEY[p.level]!)} · {dept.get(p.departmentId)} · {(p.months && p.months % 12 ? t("academics.monthsIntake", { months: p.months, intake: p.intake }) : t("academics.yearsIntake", { years: p.durationYears, intake: p.intake }))} · {p.regulator}{p.stream ? ` · ${streamLabel(p.stream, t)}` : ""}</span>{" "}
                       <Badge tone="info">{t("academics.thresholdBadge", { threshold: p.attendanceThreshold })}</Badge>
                     </p>
                     {!canEdit && underUgcButAicte(p) ? <p className="text-fg-muted">{t("streams.managementUgcWarning")}</p> : null}
                     {p.exitPoints.length ? <p className="text-fg-muted">{exitsSentence(p.exitPoints, t)}</p> : null}
+                    <ProgrammeReturn t={t} programme={p} canEdit={canEdit} open={one(params.return) === p.id} page={PAGE} />
                     <ProgrammeSeats t={t} programme={p} seats={seats} canEdit={canEdit} />
                     {plans ? <ProgrammeYears t={t} programme={p} canEdit={canEdit} /> : null}
                     {canEdit ? (
@@ -139,11 +145,31 @@ export default async function ProgrammesPage({ searchParams }: { searchParams: S
                     ) : pos.length ? (
                       <ul className="list-inside list-disc text-fg-muted">{pos.map((o) => <li key={o.code}>{`${o.code} — ${o.text}`}</li>)}</ul>
                     ) : null}
+                    {canEdit ? <ProgrammeChange t={t} programme={p} departments={s.departments} word={tv("department", streams, t)} /> : null}
                   </li>
                 );
               })}
             </ul>
           )}
+          {s.closedProgrammes?.length ? (
+            <div className="space-y-2 text-sm">
+              <h3 className="font-semibold text-fg">{t("academics.closedProgrammesTitle")}</h3>
+              <ul className="divide-y divide-border">
+                {s.closedProgrammes.map((p) => (
+                  <li key={p.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
+                    <span className="text-fg-muted">{p.code} {p.name} · {t("academics.closedOn", { date: isoToDisplayDate(p.closedOn) })}</span>
+                    {canEdit ? (
+                      <ActionForm action={closeProgrammeAction}>
+                        <input type="hidden" name="programmeId" value={p.id} />
+                        <input type="hidden" name="closed" value="0" />
+                        <Button type="submit" size="sm" variant="secondary" aria-label={`${t("academics.openAgain")}: ${p.code}`}>{t("academics.openAgain")}</Button>
+                      </ActionForm>
+                    ) : null}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
           {canEdit && s.departments.length ? (
             <ActionForm action={saveProgrammeAction} className="grid gap-3 sm:grid-cols-3">
               <SelectField label={tv("department", streams, t)} name="departmentId" required>
@@ -151,7 +177,8 @@ export default async function ProgrammesPage({ searchParams }: { searchParams: S
               </SelectField>
               <TextField label={t("academics.fieldCode")} name="code" required maxLength={20} />
               <TextField label={t("academics.fieldName")} name="name" required maxLength={160} />
-              <TextField label={t("academics.fieldYears")} name="durationYears" type="number" min={1} max={6} defaultValue={3} />
+              <TextField label={t("academics.fieldYears")} name="durationYears" type="number" min={1} max={6} defaultValue={3} hint={t("academics.fieldYearsHint")} />
+              <TextField label={t("academics.fieldMonths")} name="months" type="number" min={1} max={72} hint={t("academics.fieldMonthsHint")} />
               <TextField label={t("academics.fieldIntake")} name="intake" type="number" min={0} max={5000} defaultValue={60} />
               {/* TA-538: the stream, the regulator (no default where the stream lists several councils) and the threshold that follows, said before saving. */}
               <ProgrammeRegulatorFields streams={streams} streamLabels={Object.fromEntries(streams.map((st) => [st, streamLabel(st, t)]))} levels={PROGRAMME_LEVELS.map((l) => ({ value: l, label: t(LEVEL_KEY[l]!) }))} state={region} />
@@ -186,13 +213,13 @@ export default async function ProgrammesPage({ searchParams }: { searchParams: S
                   <p className="text-fg-muted">{sc.gradingTable.map((g) => `${g.grade} ${g.points} (${g.minPercent}%)`).join(" · ")}</p>
                   {canEdit ? (
                     <details className="mt-1" open={unsaved.has(sc.id)}>
-                      <summary className="cursor-pointer font-medium text-fg">{t("academics.changeRules")}</summary>
+                      <summary className="cursor-pointer font-medium text-fg">{t("academics.changeScheme")}</summary>
                       <p className="mt-1 text-fg-muted">{t("academics.changeRulesHint")}</p>
                       <ActionForm action={saveSchemeAction} className="mt-2 grid gap-3 sm:grid-cols-4">
                         <input type="hidden" name="id" value={sc.id} />
                         <input type="hidden" name="programmeId" value={sc.programmeId} />
-                        <input type="hidden" name="name" value={sc.name} />
-                        <input type="hidden" name="effectiveYear" value={sc.effectiveYear} />
+                        <TextField className="sm:col-span-2" label={t("academics.fieldName")} name="name" required maxLength={120} defaultValue={sc.name} />
+                        <TextField className="sm:col-span-2" label={t("academics.fieldEffectiveYear")} name="effectiveYear" type="number" min={2000} max={2100} defaultValue={sc.effectiveYear} />
                         <TextField label={t("academics.fieldPassPercent")} name="minPercentPerCourse" type="number" min={0} max={100} defaultValue={startOf(sc).minPercentPerCourse} hint={t("academics.fieldPassHint")} />
                         <TextField label={t("academics.fieldAtkt")} name="atktLimit" type="number" min={0} max={20} defaultValue={startOf(sc).atktLimit} />
                         <TextField label={t("academics.fieldTotalCredits")} name="totalCredits" type="number" min={1} max={400} defaultValue={startOf(sc).totalCredits} />
@@ -207,6 +234,9 @@ export default async function ProgrammesPage({ searchParams }: { searchParams: S
                           <Button type="submit" size="sm">{t("academics.saveRules")}</Button>
                         </div>
                       </ActionForm>
+                      <div className="mt-3">
+                        <RemoveEntry t={t} kind="SCHEME" id={sc.id} name={sc.name} back={PAGE} />
+                      </div>
                     </details>
                   ) : null}
                   <AttainmentRulesPart t={t} schemeId={sc.id} rules={sc.passingRules.attainment ?? DEFAULT_ATTAINMENT} canEdit={canEdit} />
@@ -242,6 +272,28 @@ export default async function ProgrammesPage({ searchParams }: { searchParams: S
       <Card>
         <CardHeader icon={<BooksIcon weight="duotone" className="size-5" />} title={t("academics.coursesTitle")} description={t("academics.coursesBody")} />
         <CardBody className="space-y-4">
+          {edited ? (
+            <EditBox t={t} name={edited.code} back={PAGE}>
+              <ActionForm action={saveCourseAction} className="grid gap-3 sm:grid-cols-4">
+                <input type="hidden" name="id" value={edited.id} />
+                <input type="hidden" name="schemeId" value={edited.schemeId} />
+                <TextField label={t("academics.fieldCode")} name="code" required maxLength={20} defaultValue={edited.code} />
+                <TextField className="sm:col-span-2" label={t("academics.fieldName")} name="name" required maxLength={160} defaultValue={edited.name} />
+                <TextField label={t("academics.fieldSemester")} name="semester" type="number" min={1} max={12} defaultValue={edited.semester} />
+                <TextField label={t("academics.fieldCreditsL")} name="creditsL" type="number" min={0} max={12} defaultValue={edited.creditsL} />
+                <TextField label={t("academics.fieldCreditsT")} name="creditsT" type="number" min={0} max={12} defaultValue={edited.creditsT} />
+                <TextField label={t("academics.fieldCreditsP")} name="creditsP" type="number" min={0} max={12} defaultValue={edited.creditsP} />
+                <SelectField label={t("academics.fieldKind")} name="kind" defaultValue={edited.kind}>
+                  {COURSE_KINDS.map((k) => <option key={k} value={k}>{t(KIND_KEY[k]!)}</option>)}
+                </SelectField>
+                <TextAreaField className="sm:col-span-3" label={t("academics.fieldCos")} name="outcomes" rows={Math.max(3, edited.outcomes.length)} defaultValue={edited.outcomes.map((o) => `${o.code} | ${o.text}`).join("\n")} hint={t("academics.fieldOutcomesHint")} />
+                <div className="self-end">
+                  <Button type="submit">{t("common.save")}</Button>
+                </div>
+              </ActionForm>
+              <RemoveEntry t={t} kind="COURSE" id={edited.id} name={edited.code} back={PAGE} />
+            </EditBox>
+          ) : null}
           {s.courses.length === 0 ? (
             <EmptyState className="border-0 bg-transparent py-4" title={t("academics.coursesNone")} description={t("academics.coursesNoneBody")} />
           ) : (
@@ -262,7 +314,7 @@ export default async function ProgrammesPage({ searchParams }: { searchParams: S
                 <tbody className="divide-y divide-border">
                   {s.courses.map((k) => (
                     <tr key={k.id}>
-                      <td className={TD}>{k.code}</td>
+                      <td className={TD}>{k.code}{canEdit ? <span className="block"><ChangeLink t={t} href={`${PAGE}?edit=${k.id}`} name={k.code} /></span> : null}</td>
                       <td className={TD}>{k.name}</td>
                       <td className={TD}>{k.semester}</td>
                       <td className={TD}>{k.noCredit ? t("academics.noCredit") : t("academics.creditsLtp", { credits: k.credits, l: k.creditsL, t: k.creditsT, p: k.creditsP })}</td>
@@ -333,6 +385,40 @@ export default async function ProgrammesPage({ searchParams }: { searchParams: S
   );
 }
 
+/** What was typed when the programme was made, to be put right; and the way to close it or, made by mistake, to take it off. */
+function ProgrammeChange({ t, programme: p, departments, word }: { t: Translate; programme: AcademicsStructure["programmes"][number]; departments: AcademicsStructure["departments"]; word: string }) {
+  return (
+    <details>
+      <summary className="cursor-pointer font-medium text-fg">{t("academics.changeProgramme")}</summary>
+      <div className="mt-2 space-y-3">
+        <ActionForm action={saveProgrammeBasicsAction} className="grid gap-3 sm:grid-cols-3">
+          <input type="hidden" name="id" value={p.id} />
+          <TextField label={t("academics.fieldCode")} name="code" required maxLength={20} defaultValue={p.code} />
+          <TextField className="sm:col-span-2" label={t("academics.fieldName")} name="name" required maxLength={160} defaultValue={p.name} />
+          <SelectField label={word} name="departmentId" defaultValue={p.departmentId}>
+            {departments.map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}
+          </SelectField>
+          <SelectField label={t("academics.fieldLevel")} name="level" defaultValue={p.level}>
+            {PROGRAMME_LEVELS.map((l) => <option key={l} value={l}>{t(LEVEL_KEY[l]!)}</option>)}
+          </SelectField>
+          <TextField label={t("academics.fieldYears")} name="durationYears" type="number" min={1} max={6} defaultValue={p.durationYears} hint={t("academics.fieldYearsHint")} />
+          <TextField label={t("academics.fieldMonths")} name="months" type="number" min={1} max={72} defaultValue={p.months ?? ""} hint={t("academics.fieldMonthsHint")} />
+          <div>
+            <Button type="submit" size="sm">{t("common.save")}</Button>
+          </div>
+        </ActionForm>
+        <ActionForm action={closeProgrammeAction} className="flex flex-wrap items-center gap-3">
+          <input type="hidden" name="programmeId" value={p.id} />
+          <input type="hidden" name="closed" value="1" />
+          <Button type="submit" size="sm" variant="secondary">{t("academics.closeProgramme", { name: p.code })}</Button>
+          <span className="text-fg-muted">{t("academics.closeProgrammeHint")}</span>
+        </ActionForm>
+        <RemoveEntry t={t} kind="PROGRAMME" id={p.id} name={p.code} back={PAGE} />
+      </div>
+    </details>
+  );
+}
+
 /** The most years a student has from admission (EXAM-11): the last day of an old paper is counted from it. */
 function ProgrammeYears({ t, programme, canEdit }: { t: Translate; programme: { id: string; maxYears?: number | null }; canEdit: boolean }) {
   const most = programme.maxYears ?? null;
@@ -357,7 +443,7 @@ function ProgrammeSeats({ t, programme, seats, canEdit }: { t: Translate; progra
   const typedYears = rows.filter((r) => r.from === "typed" && r.seats > 0).map((r) => r.label);
   return (
     <>
-    <p className="break-words text-fg-muted">{now.from === "letter" ? t("academics.seatsNowLetter", by(now, " (", ")")) : t(now.seats === 0 ? "academics.seatsNowNone" : "academics.seatsNowTyped", { year: now.label, seats: now.seats })}{lettersMissing(t, now.missing, now.year)}</p>
+    {now.notBegun ? null : <p className="break-words text-fg-muted">{now.from === "letter" ? t("academics.seatsNowLetter", by(now, " (", ")")) : t(now.seats === 0 ? "academics.seatsNowNone" : "academics.seatsNowTyped", { year: now.label, seats: now.seats })}{lettersMissing(t, now.missing, now.year)}</p>}
     <details>
       <summary className="cursor-pointer font-medium text-fg">{t("academics.intakeByYearTitle")}</summary>
       <p className="mt-1 break-words text-fg-muted">{rows.map(lineOf).join(" · ")}</p>

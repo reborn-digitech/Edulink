@@ -193,7 +193,7 @@ describe("the owner's example: Rs 80,000 asked, Rs 10,000 paid, a concession of 
     expect((await myLedger(await as("parent", "PARENT"))).terms[0]).toMatchObject({ demandPaise: R(60_000), netDuePaise: R(50_000), credits: [{ onKey: TODAY, amountPaise: R(20_000) }] });
     const own = await pupilFees(await as("example", "STUDENT"));
     expect(own).toMatchObject({ allowed: true, totals: { outstandingPaise: R(50_000) } });
-    expect(await draw(StudentFeesPage())).toContain(line);
+    expect(await draw(StudentFeesPage({}))).toContain(line);
     expect(await draw(StudentMoneyPage())).toContain(line);
 
     const office = await as("admin", "ADMIN");

@@ -101,7 +101,7 @@ packages/tokens      Design tokens shared by web and phone: palettes, role accen
 docs/api/openapi.json  Generated from the API catalog (npm run api:docs). 1,369 endpoints.
 ```
 
-**Data.** Postgres, Prisma, 365 models, 150 migrations (counted 23 December 2026). The case desk's five tables answer
+**Data.** Postgres, Prisma, 370 models, 151 migrations (counted 23 December 2026). The case desk's five tables answer
 only inside `forCaseDesk` (`src/lib/tenant-context.ts`), on top of the school's own fence. Every school-owned table carries
 `schoolId` and is behind row-level security. The policies are generated (`npm run rls:generate`) and
 verified (`npm run rls:verify`); the app connects as `edulink_app`, which owns nothing and cannot
@@ -121,8 +121,8 @@ expiry, accounts tidy (expired invitations, who is a minor), weekly digest, sche
 health digest, file reclaim, fee reminders, fee reconciliation, circular delivery, text sending, the
 overdue-job watch (`jobs:watch`), the nightly plan-usage count (`usage:sample`), the question-bank
 statistics (`bank:stats`), session reminders (`gigs:remind`), paid seats released for payout
-(`gigs:release`) and library due reminders (`library:remind`). Eleven have been added since, 29 in all on 23 December 2026;
-the newest are `approvals:remind` and `cases:remind`, for colleges. Each writes a JobRun row with a summary; the operator's page calls a job overdue by
+(`gigs:release`) and library due reminders (`library:remind`). Twelve have been added since, 30 in all on 24 December 2026;
+the newest are `approvals:remind`, `cases:remind` and `exams:result-days`, for colleges. Each writes a JobRun row with a summary; the operator's page calls a job overdue by
 its own schedule.
 
 **Transports.** Email, SMS, WhatsApp, push and the fee gateway each sit behind an env-selected

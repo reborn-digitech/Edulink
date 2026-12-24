@@ -1,10 +1,12 @@
 import "server-only";
 import { attendAgainSchema, type AttendAgain } from "@edulink/contracts";
+import { dateKeyInZone } from "./dates";
 import { db } from "./db";
-import { barsStanding, type Bar } from "./attendance-bars";
+import { barsStanding, EVER_SHORT, type Bar } from "./attendance-bars";
 import { coursesOf, lockedInternalsFor } from "./exam-cell-academics";
 import { backlogLapsed, lastDayOf, mayLapseIfLeft } from "./exam-cell-rules";
 import { carriedParts, paperLimits, sittingKey, waitsForCollegeMarks } from "./marks-carry";
+import { collegeZone } from "./on-the-rolls";
 
 /**
  * WHERE EACH OPEN OLD PAPER STANDS TODAY (23 December 2026): until when it may be sat, and whether there is anything to
@@ -28,8 +30,11 @@ export type OldPaper = {
   comesOff: boolean;
 };
 
+/** The college's own day of an instant, as the date the rules count years from: a result published at two at night in India is of that day, not of the day before by Greenwich. */
+export const collegeDayOf = (at: Date, zone: string): Date => new Date(`${dateKeyInZone(at, zone)}T00:00:00Z`);
+
 export async function oldPapersOf(schoolId: string, papers: readonly { studentMembershipId: string; courseId: string; firstFailedAt: Date }[], today: string): Promise<Map<string, OldPaper>> {
-  const [limits, owed, bars] = await Promise.all([paperLimits(schoolId, papers.map((p) => p.studentMembershipId)), carriedParts(schoolId, null, papers), barsStanding(schoolId, papers)]);
+  const [limits, owed, bars, zone] = await Promise.all([paperLimits(schoolId, papers.map((p) => p.studentMembershipId)), carriedParts(schoolId, null, papers), barsStanding(schoolId, papers), collegeZone(schoolId)]);
   // With no result before it a paper is sat whole, whatever its table.
   const passed = papers.filter((p) => {
     const at = owed.get(sittingKey(p));
@@ -40,12 +45,13 @@ export async function oldPapersOf(schoolId: string, papers: readonly { studentMe
   return new Map(
     papers.map((p): [string, OldPaper] => {
       const limit = limits.get(p.studentMembershipId);
-      const lapsed = backlogLapsed(p.firstFailedAt, today, limit);
+      const failedOn = collegeDayOf(p.firstFailedAt, zone);
+      const lapsed = backlogLapsed(failedOn, today, limit);
       const bar = bars.get(sittingKey(p));
       const again = bar && !bar.lifted ? bar : null;
       const waits = !again && waiting.has(sittingKey(p));
-      const lastDay = lastDayOf(p.firstFailedAt, limit);
-      return [sittingKey(p), { lastDay, lapsed, mayLapse: mayLapseIfLeft(p.firstFailedAt, today, limit), waits, again, comesOff: waits || again !== null || (lapsed && lastDay !== lastDayOf(p.firstFailedAt)) }];
+      const lastDay = lastDayOf(failedOn, limit);
+      return [sittingKey(p), { lastDay, lapsed, mayLapse: mayLapseIfLeft(failedOn, today, limit), waits, again, comesOff: waits || again !== null || (lapsed && lastDay !== lastDayOf(failedOn)) }];
     }),
   );
 }
@@ -63,7 +69,7 @@ export type StudentAttendAgain = AttendAgain & { studentMembershipId: string; st
  */
 export async function attendAgainOf(schoolId: string, today: string, term: { id: string; startsOn: string; endsOn: string } | null, studentMembershipId?: string): Promise<StudentAttendAgain[]> {
   const open = await db.backlog.findMany({
-    where: { schoolId, status: "OPEN", ...(studentMembershipId ? { studentMembershipId } : {}), student: { status: "ACTIVE", leftAt: null, academicSeat: { status: "ACTIVE" }, examForms: { some: { coursesJson: { contains: "BARRED" } } } } },
+    where: { schoolId, status: "OPEN", ...(studentMembershipId ? { studentMembershipId } : {}), student: { status: "ACTIVE", leftAt: null, academicSeat: { status: "ACTIVE" }, ...EVER_SHORT } },
     select: { studentMembershipId: true, courseId: true, firstFailedAt: true, student: { select: { studentCode: true, user: { select: { name: true, preferredName: true } } } } },
   });
   if (open.length === 0) return [];

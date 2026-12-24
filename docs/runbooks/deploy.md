@@ -148,7 +148,8 @@ row is still the lock, so a crontab and a runner firing the same minute is
 safe; `/root/jobs` shows whether each job has run. CI's `image` job starts
 the runner from the built image and asserts the schedule came up.
 
-Two jobs are new since 24 December 2026, both for colleges alone and in the app only: `cases:remind` (08:10, the legal days
+Three jobs are new since 24 December 2026, all for colleges alone and in the app only: `exams:result-days` (08:20, a
+result not out 25, 30 and 45 days after the last paper), `cases:remind` (08:10, the legal days
 of a case and a committee member's term) and `approvals:remind` (08:40, papers that run out and the councils' points). Two
 gained work: `retention:sweep` empties old cases, and ends as failed when one could not be emptied, everything else being
 swept; `accounts:tidy` also asks a college student who has turned 18 about a mentor who waited for a guardian's yes. A

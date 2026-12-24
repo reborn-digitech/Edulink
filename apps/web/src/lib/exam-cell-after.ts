@@ -21,13 +21,16 @@ import { pngFrom, SIGNATURE_LIMIT } from "./signatures";
 import { forSchool } from "./tenant-context";
 import { currentTerm, readPassingRules } from "./academics";
 import { internshipCredits } from "./placement-internships";
-import { EXAM_CODE_SHAPE, examDocumentByCode } from "./exam-document-check";
+import { EXAM_CODE_SHAPE, examDocumentByCode, noDegreeOn } from "./exam-document-check";
 import type { ActiveContext } from "./session";
 import { assertAutonomous, barredCourses, cellOf, chargeLess, chargesOf, chargesView, formCourses, paperMarksOf, papersToSit, sessionOf, standingCharges, statusAtLeast, type FormCourse } from "./exam-cell";
 import { examPart, graceCarry, namedCourses, newVersion, oldPaperCreditsTenths, ownSchemesOf, resultsByMarks, sgpaCourses, termResultView, type ResultByMarks } from "./exam-cell-marks";
-import { runsFirstPublishedBetween, sessionsFirstPublished } from "./exam-first-published";
+import { sessionsFirstPublished } from "./exam-first-published";
 import { coursesOf, seatsOf, studentIdsOf, termNames, type CourseFacts } from "./exam-cell-academics";
 import { myAttendAgain, oldPapersOf, type OldPaper } from "./exam-old-papers";
+import { readMissed } from "./attendance-bars";
+import { missedIn } from "./exam-missed-papers";
+import { myHeldResults } from "./exam-withheld";
 import { carriedParts, sittingKey } from "./marks-carry";
 import { finishedByCourses, MARKS_PLAN_OPEN, marksByPart, percentOfMarks, readPartMarks, readResultParts, type CarriedMark, type MarksByPart, type SittingKey } from "./marks-plan";
 import { cgpaHundredths, checkCode, classFor, countingRows, formFee, NOT_SENT, sgpaHundredths, sgpaNumber, tenths, termStatusOf, toMilli } from "./exam-cell-rules";
@@ -156,14 +159,18 @@ export async function correctionsDue(ctx: ActiveContext, sessionId: string): Pro
   return { runDue: states.filter((x) => x === "RUN_DUE").length, publishDue: states.filter((x) => x === "PUBLISH_DUE").length };
 }
 
-async function backlogRows(schoolId: string, where: { studentMembershipId?: string }, today: string): Promise<BacklogRow[]> {
-  const rows = await db.backlog.findMany({ where: { schoolId, ...where }, orderBy: [{ status: "desc" }, { firstFailedAt: "asc" }], take: 300, include: { student: { select: { user: { select: { name: true } } } } } });
+/** `why`: with the reason a paper was missed, which is the student's and the exam cell's to read, whichever it is. */
+async function backlogRows(schoolId: string, where: { studentMembershipId?: string }, today: string, why = true): Promise<BacklogRow[]> {
+  const rows = await db.backlog.findMany({ where: { schoolId, ...where }, orderBy: [{ status: "desc" }, { firstFailedAt: "asc" }], ...(where.studentMembershipId ? {} : { take: 300 }), include: { student: { select: { user: { select: { name: true } } } } } });
   const [courses, old] = await Promise.all([coursesOf(schoolId, rows.map((r) => r.courseId)), oldPapersOf(schoolId, rows, today)]);
   // A student registered on the course again has it on the form as one of the term's own papers, and is not told that there is none to sit.
   const waiting = rows.filter((r) => r.status === "OPEN" && old.get(sittingKey(r))!.waits);
   const forms = waiting.length ? await db.examForm.findMany({ where: { schoolId, studentMembershipId: { in: [...new Set(waiting.map((r) => r.studentMembershipId))] }, session: { status: { notIn: ["PUBLISHED", "CLOSED"] } } }, select: { studentMembershipId: true, coursesJson: true } }) : [];
   const again = new Set(forms.flatMap((f) => papersToSit(f.coursesJson).filter((c) => c.kind === "REGULAR").map((c) => sittingKey({ studentMembershipId: f.studentMembershipId, courseId: c.courseId }))));
-  return rows.map((r) => ({ r, at: old.get(sittingKey(r))! })).map(({ r, at }) => ({
+  // The examination the student was last not entered for it in.
+  const missed = new Map(rows.flatMap((r) => (r.status === "OPEN" ? readMissed(r.missedJson).slice(-1) : []).map((m) => [r.id, m] as const)));
+  const sessions = missed.size > 0 ? new Map((await db.examSession.findMany({ where: { schoolId, id: { in: [...new Set([...missed.values()].map((m) => m.sessionId))] } }, select: { id: true, name: true } })).map((s) => [s.id, s.name])) : new Map<string, string>();
+  return rows.map((r) => ({ r, at: old.get(sittingKey(r))!, m: missed.get(r.id) })).map(({ r, at, m }) => ({
     id: r.id,
     studentMembershipId: r.studentMembershipId,
     studentName: r.student.user.name,
@@ -177,6 +184,7 @@ async function backlogRows(schoolId: string, where: { studentMembershipId?: stri
     lastDay: at.lastDay,
     clearedAt: r.clearedAt?.toISOString() ?? null,
     ...(r.status === "OPEN" && at.waits && !again.has(sittingKey(r)) ? { waitsForMarks: true } : {}),
+    ...(m && sessions.has(m.sessionId) ? { missed: { sessionName: sessions.get(m.sessionId)!, ...(why ? { reason: m.reason } : {}) } } : {}),
   }));
 }
 
@@ -186,26 +194,43 @@ async function creditRows(schoolId: string, where: { studentMembershipId?: strin
   return rows.map((r) => ({ id: r.id, studentMembershipId: r.studentMembershipId, studentName: r.student.user.name, termId: r.termId, termName: terms.get(r.termId) ?? "—", credits: tenths(r.creditsTenths), apaarId: r.apaarId, abcRef: r.abcRef, status: r.status as CreditPushRow["status"], pushedAt: r.pushedAt?.toISOString() ?? null }));
 }
 
-const docRow = (d: { id: string; kind: string; serial: string; code: string; studentMembershipId: string; studentName: string; issuedAt: Date; revokedAt: Date | null }): ExamDocumentRow => ({ id: d.id, kind: d.kind as ExamDocumentRow["kind"], serial: d.serial, code: d.code, studentMembershipId: d.studentMembershipId, studentName: d.studentName, issuedAt: d.issuedAt.toISOString(), revokedAt: d.revokedAt?.toISOString() ?? null });
+const docRow = (d: { id: string; kind: string; serial: string; code: string; studentMembershipId: string; studentName: string; issuedAt: Date; revokedAt: Date | null; dataJson: string }): ExamDocumentRow => ({ id: d.id, kind: d.kind as ExamDocumentRow["kind"], serial: d.serial, code: d.code, studentMembershipId: d.studentMembershipId, studentName: d.studentName, issuedAt: d.issuedAt.toISOString(), revokedAt: d.revokedAt?.toISOString() ?? null, ...(noDegreeOn(d) ? { noDegree: true as const } : {}) });
 
-/** Every published result of one student: the PUBLISHED run of each session, its term row and course rows, in the order the sessions' results first came out. */
+/**
+ * Every published result of one student: the PUBLISHED run of each session, its term row and course rows, in the order
+ * the sessions' results first came out. `ownAt`: the day the student's own first did, later where it was held back.
+ * `missed`: by session, the papers of it the student was not entered for. A term with one is not passed and has no
+ * class, also where its result came out before they were opened and its stored row says otherwise.
+ */
 async function publishedResultsOf(schoolId: string, studentMembershipId: string) {
   const found = await db.termResult.findMany({ where: { schoolId, studentMembershipId, run: { status: "PUBLISHED" } }, include: { run: { select: { id: true, publishedAt: true, session: { select: { id: true, name: true, termId: true, kind: true } } } } }, orderBy: { run: { publishedAt: "asc" } } });
   const first = await sessionsFirstPublished(found.map((t) => t.run.session.id));
   const firstAt = (t: (typeof found)[number]) => first.get(t.run.session.id) ?? t.run.publishedAt?.getTime() ?? 0;
-  const terms = [...found].sort((a, b) => firstAt(a) - firstAt(b));
+  const inOrder = [...found].sort((a, b) => firstAt(a) - firstAt(b));
+  const sessionIds = inOrder.map((t) => t.run.session.id);
+  const [papers, own] = await Promise.all([
+    missedIn(schoolId, sessionIds, [studentMembershipId]),
+    sessionIds.length ? db.resultRun.groupBy({ by: ["sessionId"], where: { sessionId: { in: sessionIds }, publishedAt: { not: null }, terms: { some: { studentMembershipId } } }, _min: { publishedAt: true } }) : [],
+  ]);
+  const ownFirst = new Map(own.map((r) => [r.sessionId, r._min.publishedAt?.getTime()]));
+  const ownAt = (t: (typeof found)[number]) => ownFirst.get(t.run.session.id) ?? firstAt(t);
+  const missed = new Map(sessionIds.map((id) => [id, papers.filter((p) => p.sessionId === id).map((p) => p.courseId)]));
+  const said = inOrder.some((t) => t.status === "PASS" && missed.get(t.run.session.id)!.length > 0);
+  const atktLimit = said ? ((await ownSchemesOf(schoolId, [studentMembershipId])).get(studentMembershipId)?.rules.atktLimit ?? 0) : 0;
+  const terms = inOrder.map((t) => (t.status === "PASS" && missed.get(t.run.session.id)!.length > 0 ? { ...t, status: termStatusOf(missed.get(t.run.session.id)!.length, atktLimit), cls: null } : t));
   const rows = terms.length ? await db.courseResult.findMany({ where: { studentMembershipId, runId: { in: terms.map((t) => t.runId) } } }) : [];
-  return { terms, rows, firstAt };
+  return { terms, rows, firstAt, ownAt, missed };
 }
 
-/** The CGPA and credits of one student from every published result: each course at its latest result that counts (`latest`, countingRows), sessions in the order their results first came out. `lastAt`: when the last of those came out. */
+/** The CGPA and credits of one student from every published result: each course at its latest result that counts (`latest`, countingRows), sessions in the order their results first came out. `lastAt`: when the last of those came out for this student. */
 async function cgpaOf(schoolId: string, studentMembershipId: string) {
-  const [{ terms, rows, firstAt }, backlogs] = await Promise.all([publishedResultsOf(schoolId, studentMembershipId), db.backlog.findMany({ where: { schoolId, studentMembershipId, status: { not: "CLEARED" } }, select: { courseId: true } })]);
+  const [{ terms, rows, firstAt, ownAt, missed }, backlogs] = await Promise.all([publishedResultsOf(schoolId, studentMembershipId), db.backlog.findMany({ where: { schoolId, studentMembershipId, status: { not: "CLEARED" } }, select: { courseId: true } })]);
   const at = new Map(terms.map((t) => [t.runId, firstAt(t)]));
   const withAt = countingRows(rows.map((r) => ({ courseId: r.courseId, creditsTenths: r.creditsTenths, pointsTenths: r.pointsTenths, at: at.get(r.runId) ?? 0, passed: r.status === "PASS", row: r })), new Set(backlogs.map((b) => b.courseId)));
   const latest = new Map<string, (typeof withAt)[number]>();
   for (const r of withAt) if (!latest.has(r.courseId) || latest.get(r.courseId)!.at <= r.at) latest.set(r.courseId, r);
-  return { cgpa: cgpaHundredths(withAt), creditsEarnedTenths: [...latest.values()].filter((r) => r.passed).reduce((a, r) => a + r.creditsTenths, 0), terms, rows, latest: new Map([...latest].map(([id, r]) => [id, r.row])), firstAt, lastAt: latest.size ? Math.max(...[...latest.values()].map((r) => r.at)) : null };
+  const came = new Map(terms.map((t) => [t.runId, ownAt(t)]));
+  return { cgpa: cgpaHundredths(withAt), creditsEarnedTenths: [...latest.values()].filter((r) => r.passed).reduce((a, r) => a + r.creditsTenths, 0), terms, rows, latest: new Map([...latest].map(([id, r]) => [id, r.row])), at, ownAt, missed, lastAt: latest.size ? Math.max(...[...latest.values()].map((r) => came.get(r.row.runId) ?? r.at)) : null };
 }
 
 /**
@@ -281,12 +306,12 @@ export async function programmeCompletion(schoolId: string, studentMembershipId:
  * one failed there and passed in a repeat examination prints the later grade and names that session, and the term's
  * average, credits and standing are worked out again over all of them. The class stays with a term passed outright, as
  * termClass has it for a repeat examination, and so does a distinction in a subject; the percentage is worked out again. A result with no papers of its own (the student sat only old ones) is
- * printed as it stands. A subject `barred` for attendance is one of the term's papers: it is on the card once it has
- * been sat, and until then the term is not passed.
+ * printed as it stands. A subject `barred` for attendance, or one the student was not entered for, is one of the term's
+ * papers: it is on the card once it has been sat, and until then the term is not passed.
  */
 function gradeCardTerm(standing: Awaited<ReturnType<typeof cgpaOf>>, term: Awaited<ReturnType<typeof cgpaOf>>["terms"][number], atktLimit: number, barred: readonly string[], byMarks?: ResultByMarks) {
   const sat = standing.rows.filter((r) => r.runId === term.runId);
-  const since = barred.flatMap((id) => standing.latest.get(id) ?? []);
+  const since = barred.flatMap((id) => satSince(standing, term, id) ?? []);
   const now = [...sat.map((r) => (r.kind === "REGULAR" ? { ...(standing.latest.get(r.courseId) ?? r), kind: r.kind } : r)), ...since.map((r) => ({ ...r, kind: "REGULAR" }))];
   if (now.every((r) => r.runId === term.runId)) return { rows: now, sgpaHundredths: term.sgpaHundredths, creditsEarnedTenths: term.creditsEarnedTenths, status: term.status, cls: term.cls, byMarks };
   const over = sgpaCourses(now);
@@ -299,9 +324,22 @@ async function barredIn(sessionId: string, studentMembershipId: string): Promise
   return barredCourses(form?.coursesJson ?? "[]");
 }
 
-/** The first day a session's result was published, as a date key in the college's zone. */
-async function firstPublishedKey(sessionId: string, timeZone: string): Promise<string | null> {
-  const first = await db.resultRun.findFirst({ where: { sessionId, publishedAt: { not: null } }, orderBy: { publishedAt: "asc" }, select: { publishedAt: true } });
+/** A term's papers with no result of it: barred on the form for attendance, and those the student was not entered for. */
+type Unsat = { barred: string[]; notEntered: string[] };
+/** A student's latest result in a paper not sat in this term, where it came out after the term's own: one failed in an earlier examination says nothing of it. */
+function satSince(standing: Awaited<ReturnType<typeof cgpaOf>>, term: { runId: string }, courseId: string) {
+  const r = standing.latest.get(courseId);
+  return r && (standing.at.get(r.runId) ?? 0) > (standing.at.get(term.runId) ?? 0) ? r : undefined;
+}
+async function unsatIn(standing: Awaited<ReturnType<typeof cgpaOf>>, term: Awaited<ReturnType<typeof cgpaOf>>["terms"][number]): Promise<Unsat> {
+  const barred = await barredIn(term.run.session.id, term.studentMembershipId);
+  const sat = new Set([...barred, ...standing.rows.filter((r) => r.runId === term.runId).map((r) => r.courseId)]);
+  return { barred, notEntered: (standing.missed.get(term.run.session.id) ?? []).filter((id) => !sat.has(id)) };
+}
+
+/** The first day a student's result of a session was out, as a date key in the college's zone: one held back comes later than the others', and its days for a revaluation count from then. */
+async function firstPublishedKey(sessionId: string, studentMembershipId: string, timeZone: string): Promise<string | null> {
+  const first = await db.resultRun.findFirst({ where: { sessionId, publishedAt: { not: null }, terms: { some: { studentMembershipId } } }, orderBy: { publishedAt: "asc" }, select: { publishedAt: true } });
   return first?.publishedAt ? dateKeyInZone(first.publishedAt, timeZone) : null;
 }
 
@@ -364,19 +402,20 @@ export async function myExams(ctx: ActiveContext, childId?: string): Promise<MyE
   const timeZone = await zoneOf(who.schoolId);
   const today = todayKey(timeZone);
   const t = await getT();
-  const [forms, tickets, seats, docs, openBacklogs, revaluations, backlogs, credits, standing, internships] = await Promise.all([
+  const [forms, tickets, seats, docs, openBacklogs, revaluations, backlogs, credits, standing, internships, heldBack] = await Promise.all([
     db.examForm.findMany({ where: { schoolId: who.schoolId, studentMembershipId: sid }, include: { session: true }, orderBy: { createdAt: "desc" } }),
     db.hallTicket.findMany({ where: { schoolId: who.schoolId, studentMembershipId: sid }, include: { session: { select: { name: true } } }, orderBy: { issuedAt: "desc" } }),
     db.seating.findMany({ where: { schoolId: who.schoolId, studentMembershipId: sid, schedule: { session: { status: { notIn: ["CLOSED"] } } } }, include: { schedule: { select: { courseCode: true, courseName: true, at: true } }, room: { select: { name: true } } }, orderBy: { schedule: { at: "asc" } } }),
     db.examDocument.findMany({ where: { schoolId: who.schoolId, studentMembershipId: sid, revokedAt: null }, orderBy: { issuedAt: "desc" } }),
     db.backlog.findMany({ where: { schoolId: who.schoolId, studentMembershipId: sid, status: "OPEN" }, select: { studentMembershipId: true, courseId: true, firstFailedAt: true } }),
     revaluationRows({ schoolId: who.schoolId, studentMembershipId: sid }),
-    backlogRows(who.schoolId, { studentMembershipId: sid }, today),
+    backlogRows(who.schoolId, { studentMembershipId: sid }, today, who.canAct),
     creditRows(who.schoolId, { studentMembershipId: sid }),
     cgpaOf(who.schoolId, sid),
     internshipCredits(sid),
+    myHeldResults(who.schoolId, sid, who.canAct),
   ]);
-  const courseIds = [...forms.flatMap((f) => formCourses(f.coursesJson).map((c) => c.courseId)), ...openBacklogs.map((b) => b.courseId), ...standing.rows.map((r) => r.courseId)];
+  const courseIds = [...forms.flatMap((f) => formCourses(f.coursesJson).map((c) => c.courseId)), ...openBacklogs.map((b) => b.courseId), ...standing.rows.map((r) => r.courseId), ...[...standing.missed.values()].flat()];
   // The fee line says open, paid or waived (QA-42), read from the forms' demands as the cell's session page reads them.
   const [courses, charges, owed] = await Promise.all([coursesOf(who.schoolId, courseIds), chargesOf(db, who.schoolId, forms), oldPapersOf(who.schoolId, openBacklogs, today)]);
   const byMarks = await termsByMarks(who.schoolId, sid, standing);
@@ -385,7 +424,7 @@ export async function myExams(ctx: ActiveContext, childId?: string): Promise<MyE
   const attendAgain = who.seesAttendance && [...owed.values()].some((p) => p.again) ? await myAttendAgain(who.schoolId, today, await currentTerm(who.schoolId, today), sid) : [];
   const results = await Promise.all(
     standing.terms.map(async (term) => {
-      const first = await firstPublishedKey(term.run.session.id, timeZone);
+      const first = await firstPublishedKey(term.run.session.id, sid, timeZone);
       const until = first ? addDaysToKey(first, REVALUATION_WINDOW_DAYS) : null;
       return {
         sessionId: term.run.session.id,
@@ -393,7 +432,7 @@ export async function myExams(ctx: ActiveContext, childId?: string): Promise<MyE
         publishedAt: term.run.publishedAt?.toISOString() ?? null,
         revaluationOpenUntil: until && today <= until ? until : null,
         // That attendance barred a subject is a guardian's to read only under that grant (TA-067).
-        result: termResultView(term, standing.rows.filter((r) => r.runId === term.runId), courses, { name: name.user.name, code: name.studentCode }, byMarks.get(term.runId), who.seesAttendance ? barredCourses(forms.find((f) => f.sessionId === term.run.session.id)?.coursesJson ?? "[]") : []),
+        result: termResultView(term, standing.rows.filter((r) => r.runId === term.runId), courses, { name: name.user.name, code: name.studentCode }, byMarks.get(term.runId), who.seesAttendance ? barredCourses(forms.find((f) => f.sessionId === term.run.session.id)?.coursesJson ?? "[]") : [], (await unsatIn(standing, term)).notEntered),
         // Read as "under correction", not as the old result beside "Marks changed", until the corrected run is published.
         underCorrection: [...new Set(revaluations.filter((r) => r.sessionId === term.run.session.id && r.correction).map((r) => r.courseId))],
       };
@@ -449,6 +488,7 @@ export async function myExams(ctx: ActiveContext, childId?: string): Promise<MyE
     backlogs,
     credits,
     ...(attendAgain.length > 0 ? { attendAgain } : {}),
+    ...(heldBack.length > 0 ? { heldBack } : {}),
   };
 }
 
@@ -466,7 +506,7 @@ export async function askRevaluation(ctx: ActiveContext, input: { sessionId: str
   if (!result) throw new RuleRefusal("examCell.refuseNoResult", 409);
   const timeZone = await zoneOf(schoolId);
   const today = todayKey(timeZone);
-  const first = await firstPublishedKey(s.id, timeZone);
+  const first = await firstPublishedKey(s.id, sid, timeZone);
   if (!first || today > addDaysToKey(first, REVALUATION_WINDOW_DAYS)) throw new RuleRefusal("examCell.refuseRevalWindow", 409, { days: REVALUATION_WINDOW_DAYS });
   if (await db.revaluation.findUnique({ where: { sessionId_courseId_studentMembershipId_kind: { sessionId: s.id, courseId: input.courseId, studentMembershipId: sid, kind: input.kind } }, select: { id: true } })) throw new RuleRefusal("examCell.refuseRevalAsked", 409);
   const fee = input.kind === "PHOTOCOPY" ? s.photocopyFeePaise : s.revalFeePaise;
@@ -857,11 +897,12 @@ export async function afterView(ctx: ActiveContext, opts: { q?: string } = {}): 
   };
 }
 
+const NO_DEGREE: ReadonlySet<string> = new Set(["CERTIFICATE", "DIPLOMA", "PG_DIPLOMA"]);
 export type ExamDocumentData = {
   kind: "GRADE_CARD" | "TRANSCRIPT" | "DEGREE";
   college: { name: string; university: string | null; autonomous: boolean };
   student: { name: string; code: string | null; prn: string | null; programme: string | null };
-  terms: { sessionName: string; publishedOn: string | null; sgpa: number | null; credits: number; status: string; cls: string | null; courses: { code: string; name: string; credits: number; grade: string; points: number; status: string; /** The repeat session the grade is from, on a grade card. */ fromSession?: string; /** The marks by part of a course with its own table, as judged. */ marks?: CourseByParts; distinction?: true }[]; /** Marks got of marks possible, where the programme gives its classes by it. */ percentMilli?: number; /** The credits of old papers passed beside the term's own courses, which `credits` is of. */ oldPaperCredits?: number; /** Its subjects not sat for a shortage of attendance, nor since. */ barred?: { code: string; name: string }[] }[];
+  terms: { sessionName: string; publishedOn: string | null; sgpa: number | null; credits: number; status: string; cls: string | null; courses: { code: string; name: string; credits: number; grade: string; points: number; status: string; /** The repeat session the grade is from, on a grade card. */ fromSession?: string; /** The marks by part of a course with its own table, as judged. */ marks?: CourseByParts; distinction?: true }[]; /** Marks got of marks possible, where the programme gives its classes by it. */ percentMilli?: number; /** The credits of old papers passed beside the term's own courses, which `credits` is of. */ oldPaperCredits?: number; /** Its subjects not sat for a shortage of attendance, nor since. */ barred?: { code: string; name: string }[]; /** Its other papers the student was not entered for, nor sat since. */ notEntered?: { code: string; name: string }[] }[];
   cgpa: number | null;
   /** Every credit the student holds, `internshipCredits` among them; a paper issued before they were counted names none. */
   creditsEarned: number;
@@ -870,6 +911,8 @@ export type ExamDocumentData = {
   /** PERCENT: the programme gives its classes by the percentage of marks, so none is said of the whole programme. */
   classBy?: "PERCENT";
   yearOfPassing: number | null;
+  /** Of a certificate for the whole programme: a certificate, a diploma and a postgraduate diploma are no degree, and the paper does not call them one. */
+  noDegree?: true;
 };
 /** Frozen with a paper: no id of a run in it, so that a corrected earlier session alone does not make a card read as changed. */
 export type CourseByParts = Pick<CourseResultView, "heads" | "total" | "totalMilli" | "maxMilli"> & { parts: (Omit<ResultPart, "carriedFrom"> & { carriedFrom: { sessionName: string } | null })[] };
@@ -908,12 +951,12 @@ export async function issueDocument(ctx: ActiveContext, input: { kind: "GRADE_CA
   const chosen = input.kind !== "GRADE_CARD" ? standing.terms[standing.terms.length - 1]! : input.sessionId ? newestFirst.find((x) => x.run.session.id === input.sessionId) : (newestFirst.find((x) => ownPapers(x.runId)) ?? newestFirst[0]!);
   if (!chosen) throw new RuleRefusal("examCell.refuseNoResult", 409, undefined, "sessionId");
   const printed = input.kind === "DEGREE" ? [] : input.kind === "GRADE_CARD" ? [chosen] : standing.terms;
-  const barredBy = new Map(await Promise.all(printed.map(async (term) => [term.runId, await barredIn(term.run.session.id, student.id)] as const)));
+  const unsatBy = new Map(await Promise.all(printed.map(async (term) => [term.runId, await unsatIn(standing, term)] as const)));
   const [school, seats, ids, courses, signature, sealImg, year] = await Promise.all([
     db.school.findUniqueOrThrow({ where: { id: cell.schoolId }, select: { name: true, affiliatingUniversity: true } }),
     seatsOf(cell.schoolId, [student.id]),
     studentIdsOf(cell.schoolId, [student.id]),
-    coursesOf(cell.schoolId, [...standing.rows.map((r) => r.courseId), ...[...barredBy.values()].flat()]),
+    coursesOf(cell.schoolId, [...standing.rows.map((r) => r.courseId), ...[...unsatBy.values()].flatMap((u) => [...u.barred, ...u.notEntered])]),
     db.signatureImage.findFirst({ where: { schoolId: cell.schoolId, membershipId: cell.membershipId, kind: "PERSON" }, select: { png: true } }),
     db.signatureImage.findFirst({ where: { schoolId: cell.schoolId, kind: "SEAL" }, select: { png: true } }),
     currentAcademicYear(cell.schoolId),
@@ -921,18 +964,19 @@ export async function issueDocument(ctx: ActiveContext, input: { kind: "GRADE_CA
   const sessionNames = new Map(standing.terms.map((x) => [x.runId, x.run.session.name]));
   const rules = await rulesFor(cell.schoolId, student.id, standing);
   const byMarks = await termsByMarks(cell.schoolId, student.id, standing);
-  const card = input.kind === "GRADE_CARD" ? gradeCardTerm(standing, chosen, rules?.atktLimit ?? 0, barredBy.get(chosen.runId)!, byMarks.get(chosen.runId)) : null;
-  const terms = (card ? [{ ...chosen, ...card }] : standing.terms.map((term) => ({ ...term, rows: standing.rows.filter((r) => r.runId === term.runId), byMarks: byMarks.get(term.runId) }))).map((term) => ({ term, old: oldPaperCreditsTenths(term.rows), barred: (barredBy.get(term.runId) ?? []).filter((id) => !standing.latest.has(id)) })).map(({ term, old, barred }) => ({
+  const card = input.kind === "GRADE_CARD" ? gradeCardTerm(standing, chosen, rules?.atktLimit ?? 0, Object.values(unsatBy.get(chosen.runId)!).flat(), byMarks.get(chosen.runId)) : null;
+  const terms = (card ? [{ ...chosen, ...card }] : standing.terms.map((term) => ({ ...term, rows: standing.rows.filter((r) => r.runId === term.runId), byMarks: byMarks.get(term.runId) }))).map((term) => ({ term, old: oldPaperCreditsTenths(term.rows), unsat: (of: keyof Unsat) => (unsatBy.get(term.runId)?.[of] ?? []).filter((id) => !satSince(standing, term, id)) })).map(({ term, old, unsat }) => ({
     sessionName: term.run.session.name,
-    // The day it first came out: a classmate's correction changes nothing on this student's paper.
-    publishedOn: dateKeyInZone(new Date(standing.firstAt(term)), cell.timeZone),
+    // The day this student's own first came out: a classmate's correction changes nothing on the paper, and one held back came later than the others'.
+    publishedOn: dateKeyInZone(new Date(standing.ownAt(term)), cell.timeZone),
     sgpa: sgpaNumber(term.sgpaHundredths),
     credits: tenths(term.creditsEarnedTenths),
     status: term.status,
     cls: term.cls,
     ...(term.byMarks && term.byMarks.percentMilli !== null ? { percentMilli: term.byMarks.percentMilli } : {}),
     ...(old ? { oldPaperCredits: tenths(old) } : {}),
-    ...(barred.length ? { barred: namedCourses(barred, courses) } : {}),
+    ...(unsat("barred").length ? { barred: namedCourses(unsat("barred"), courses) } : {}),
+    ...(unsat("notEntered").length ? { notEntered: namedCourses(unsat("notEntered"), courses) } : {}),
     courses: term.rows.map((r) => ({ code: courses.get(r.courseId)?.code ?? "—", name: courses.get(r.courseId)?.name ?? "—", credits: tenths(r.creditsTenths), grade: r.grade, points: r.pointsTenths / 10, status: r.status, ...(r.runId === term.runId ? {} : { fromSession: sessionNames.get(r.runId) ?? "—" }), ...(r.partsJson ? { marks: courseByParts(r) ?? undefined } : {}), ...(term.byMarks?.distinctions.includes(r.courseId) ? { distinction: true as const } : {}) })).sort((a, b) => a.code.localeCompare(b.code)),
   }));
   const data: ExamDocumentData = {
@@ -946,6 +990,7 @@ export async function issueDocument(ctx: ActiveContext, input: { kind: "GRADE_CA
     cls: classOfProgramme(standing.cgpa, rules),
     ...(rules?.classBy === "PERCENT" ? { classBy: "PERCENT" as const } : {}),
     yearOfPassing: input.kind === "DEGREE" ? yearPassed(standing, cell.timeZone) : null,
+    ...(input.kind === "DEGREE" && NO_DEGREE.has(seats.get(student.id)?.level ?? "") ? { noDegree: true as const } : {}),
   };
   const yearLabel = year?.name ?? todayKey(cell.timeZone).slice(0, 4);
   const prefix = DOC_PREFIX[input.kind];
@@ -1126,7 +1171,10 @@ export async function buildConvocation(ctx: ActiveContext, input: { year: number
   const existing = await db.convocation.findUnique({ where: { schoolId_year: { schoolId: cell.schoolId, year: input.year } } });
   if (existing?.status === "FINAL") throw new RuleRefusal("examCell.refuseConvocationFinal", 409);
   // A day wider than the year on each side: yearPassed below reads the year in the college's own zone.
-  const runs = await runsFirstPublishedBetween(cell.schoolId, new Date(Date.UTC(input.year - 1, 11, 31)), new Date(Date.UTC(input.year + 1, 0, 2)));
+  // Every session with a run published in it, a corrected one too: a result held back comes out with such a run, in the
+  // year after the others' perhaps. Whose year it is, yearPassed says of each.
+  const sessions = await db.resultRun.findMany({ where: { schoolId: cell.schoolId, publishedAt: { gte: new Date(Date.UTC(input.year - 1, 11, 31)), lte: new Date(Date.UTC(input.year + 1, 0, 2)) } }, distinct: ["sessionId"], select: { sessionId: true } });
+  const runs = await db.resultRun.findMany({ where: { schoolId: cell.schoolId, status: "PUBLISHED", sessionId: { in: sessions.map((s) => s.sessionId) } }, select: { id: true } });
   const others = await db.convocation.findMany({ where: { schoolId: cell.schoolId, year: { not: input.year } }, select: { year: true, status: true, finalizedAt: true, listJson: true } });
   const finalAt = new Map(others.flatMap((c) => (c.status === "FINAL" && c.year < input.year && c.finalizedAt ? [[c.year, c.finalizedAt] as const] : [])));
   // The published results that came out after an earlier list was final: the first publications and the corrections.

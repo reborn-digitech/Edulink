@@ -572,7 +572,7 @@ export async function verifyByCode(code: string) {
     // (A3-journeys-21): found by its code alone, named by `examKind`.
     const paper = await examDocumentByCode(clean);
     if (paper && paper.kind && paper.kind !== "HALL_TICKET") {
-      return { valid: paper.valid, kind: null, serial: paper.serial, title: null, schoolName: paper.schoolName, issuedAt: paper.issuedAt, revokedAt: paper.revokedAt, examKind: paper.kind };
+      return { valid: paper.valid, kind: null, serial: paper.serial, title: null, schoolName: paper.schoolName, issuedAt: paper.issuedAt, revokedAt: paper.revokedAt, examKind: paper.kind, ...(paper.noDegree ? { noDegree: true as const } : {}) };
     }
     return { valid: false, kind: null, serial: null, title: null, schoolName: null, issuedAt: null, revokedAt: null };
   }

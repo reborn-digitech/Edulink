@@ -150,6 +150,10 @@ export const examSessionRowSchema = z.object({
   submitted: z.number().int(),
   approved: z.number().int(),
   publishedAt: iso.nullable(),
+  /** From the last paper on the date sheet to the day the result first came out, or to today; absent before the last paper and where the date sheet has none. */
+  resultDays: z.object({ lastPaperOn: dateKey, days: z.number().int(), outOn: dateKey.nullable(), /** Why it came late, in the controller's words. */ reason: z.string().nullable() }).optional(),
+  /** How many students' results are held back now. */
+  heldBack: z.number().int().optional(),
 });
 export type ExamSessionRow = z.infer<typeof examSessionRowSchema>;
 
@@ -196,6 +200,22 @@ export const latePaperBackSchema = z.object({ studentMembershipId: cuid, courseI
 export const PAPER_MARKS = ["LEFT", "BARRED"] as const;
 export const paperMarkSchema = z.enum(PAPER_MARKS);
 export type PaperMark = z.infer<typeof paperMarkSchema>;
+/** Why a student was not entered for a paper of the term: the form was never sent or was refused, attendance in it was short (its classes are attended again first), or the unfair-means committee had debarred the student. */
+export const MISSED_REASONS = ["NOT_SENT", "REFUSED", "SHORT", "DEBARRED"] as const;
+export const missedReasonSchema = z.enum(MISSED_REASONS);
+export type MissedReason = z.infer<typeof missedReasonSchema>;
+/** Backlog.missedJson: one entry for each session the paper was missed in, the newest last; `on` is the day that session's results first came out. */
+export const missedPapersSchema = z.array(z.object({ sessionId: z.string(), reason: missedReasonSchema, percent: z.number().nullable(), threshold: z.number().nullable(), on: dateKey }));
+export type MissedPaper = z.infer<typeof missedPapersSchema>[number];
+/** Why one student's result is held back while the others' come out. Unpaid fees are no reason and never on this list. */
+export const WITHHELD_REASONS = ["MARK_MISSING", "INTERNAL_MISSING", "BOOK_LOST", "UNFAIR_MEANS_OPEN", "RECORD_CHECK"] as const;
+export const withheldReasonSchema = z.enum(WITHHELD_REASONS);
+export type WithheldReason = z.infer<typeof withheldReasonSchema>;
+/** Maharashtra Public Universities Act 2016, sections 88 and 89: a result within 30 days of the examination, at most 45, with the reason for any delay. */
+export const RESULT_DUE_DAYS = 30;
+export const RESULT_LIMIT_DAYS = 45;
+/** The day the exam cell is first told, and then at the two days above. */
+export const RESULT_NOTICE_DAYS = [25, RESULT_DUE_DAYS, RESULT_LIMIT_DAYS] as const;
 const paperMarksSchema = z.array(z.object({ courseId: z.string(), mark: paperMarkSchema, code: z.string().optional(), name: z.string().optional() })).optional();
 /** The charges raised after the form's first one, which `feeDemandId` stays: an old paper added later. */
 const moreChargesSchema = z.array(z.object({ demandId: z.string(), feePaise: z.number().int(), demandStatus: z.string().nullable() })).optional();
@@ -359,6 +379,8 @@ export const examMarksSheetSchema = z.object({
       graceMilli: z.number().int(),
       version: z.number().int(),
       source: examMarkSourceSchema.nullable(),
+      /** After a publication: this student's result was held back and is not out, so the mark is still typed here, by two people. */
+      open: z.boolean().optional(),
       /** One for each of the sheet's parts; a carried mark names its session and cannot be typed over. */
       parts: z.array(z.object({ key: z.string(), entry1: entrySchema, entry2: entrySchema, milli: z.number().int().nullable(), absent: z.boolean(), matched: z.boolean(), graceMilli: z.number().int(), carried: z.object({ milli: z.number().int(), sessionName: z.string() }).nullable() })).optional(),
     }),
@@ -435,16 +457,65 @@ export const termResultViewSchema = z.object({
   oldPaperCredits: z.number().optional(),
   /** The term's subjects a shortage of attendance kept the student from sitting; absent where none, and for a guardian without that grant. */
   barred: z.array(z.object({ code: z.string(), name: z.string() })).optional(),
+  /** The term's other papers the student was not entered for, which count as not passed; without a reason. Absent where none. */
+  notEntered: z.array(z.object({ code: z.string(), name: z.string() })).optional(),
   courses: z.array(courseResultViewSchema),
 });
 export type TermResultView = z.infer<typeof termResultViewSchema>;
 /** GET /api/v1/exam-cell/sessions/{sessionId}/results?runId= — a run's results (the latest when no run is named). */
 /** `toConfirm`: with a draft of a session that has published nothing and has a course with its own table, the figures its courses are judged by, to be confirmed as it is published. */
-export const examResultsSchema = z.object({ run: examRunViewSchema.nullable(), rows: z.array(termResultViewSchema), toConfirm: z.array(courseFiguresSchema).optional() });
+export const examResultsSchema = z.object({ run: examRunViewSchema.nullable(), rows: z.array(termResultViewSchema), toConfirm: z.array(courseFiguresSchema).optional(), /** The students this run left out, their results being held back; absent where there are none. */ heldBack: z.array(z.object({ studentMembershipId: z.string(), name: z.string(), code: z.string().nullable(), reason: withheldReasonSchema, released: z.boolean() })).optional() });
 export type ExamResults = z.infer<typeof examResultsSchema>;
 export const examResultsQuerySchema = z.object({ runId: cuid.optional() });
 /** `file`: RESULTS, the university's columns, when left out; PARTS, one line for each part of a course that has its own table. */
 export const examResultsExportQuerySchema = examResultsQuerySchema.extend({ file: z.enum(["RESULTS", "PARTS"]).optional() });
+
+/** GET /api/v1/exam-cell/sessions/{sessionId}/withheld — whose results are held back, and who else may be. */
+export const examWithheldSchema = z.object({
+  canWrite: z.boolean(),
+  published: z.boolean(),
+  /** Held back now. The note is the exam cell's own. */
+  standing: z.array(z.object({ studentMembershipId: z.string(), name: z.string(), code: z.string().nullable(), reason: withheldReasonSchema, note: z.string(), heldAt: iso })),
+  /** Released since, the corrected result still to be published. */
+  released: z.array(z.object({ studentMembershipId: z.string(), name: z.string(), code: z.string().nullable() })),
+  /** Those entered in the session whose result is not out: first whoever holds the run up, with the courses that wait for a mark, the examination's or the college's own, and an unfair-means case still undecided. */
+  others: z.array(z.object({ studentMembershipId: z.string(), name: z.string(), code: z.string().nullable(), waiting: z.array(z.string()), undecided: z.boolean() })),
+});
+export type ExamWithheldView = z.infer<typeof examWithheldSchema>;
+/** POST the same: hold one student's result back, or put another reason to one held already. */
+export const examWithholdSchema = z.object({ studentMembershipId: cuid, reason: withheldReasonSchema, note: z.string().trim().max(300).optional() });
+/** DELETE the same: the result is released, into the next run. */
+export const examReleaseSchema = z.object({ studentMembershipId: cuid });
+/** GET /api/v1/exam-cell/sessions/{sessionId}/missed-papers — the term's registered papers nobody was entered for by their student. */
+export const examMissedPapersSchema = z.object({
+  canWrite: z.boolean(),
+  published: z.boolean(),
+  /** Papers with no result that are not old papers yet: opened by the first publication, or by POST for a session published before. */
+  waiting: z.object({ papers: z.number().int(), students: z.number().int() }),
+  /** Old papers opened from this session: a page of them, and how many there are. */
+  opened: z.array(z.object({ studentMembershipId: z.string(), name: z.string(), code: z.string().nullable(), courseId: z.string(), courseCode: z.string(), reason: missedReasonSchema, percent: z.number().nullable(), threshold: z.number().nullable() })),
+  total: z.number().int(),
+  page: z.number().int(),
+  pageSize: z.number().int(),
+  /** Papers registered this term, with no result, that stand on no date sheet and no approved form of this session: another examination's, and nothing is opened for them. Absent where there are none. */
+  elsewhere: z.object({ papers: z.number().int(), students: z.number().int() }).optional(),
+  /** Taken back while the student stands registered: opened again by nobody but the controller, one at a time. Absent where there are none. */
+  takenBack: z.array(z.object({ studentMembershipId: z.string(), name: z.string(), code: z.string().nullable(), courseId: z.string(), courseCode: z.string() })).optional(),
+  /** Whether the reader, the office, may drop the registration behind one taken back. */
+  mayDrop: z.boolean().optional(),
+  /** For the controller once a result is out: the papers the button would open, whose and why, the first `pageSize` of them by roll number. */
+  waitingList: z.array(z.object({ name: z.string(), code: z.string().nullable(), courseCode: z.string(), reason: missedReasonSchema, percent: z.number().nullable(), threshold: z.number().nullable() })).optional(),
+  /** Students whose published run still says that the term is passed, though a paper opened since is not: a corrected run puts it right. Absent where there are none. */
+  stillPassed: z.number().int().optional(),
+});
+export type ExamMissedPapers = z.infer<typeof examMissedPapersSchema>;
+export const examMissedPapersQuerySchema = z.object({ page: z.coerce.number().int().min(1).max(1000).optional() });
+/** DELETE the same: one paper opened by mistake is taken back. */
+export const examMissedPaperBackSchema = z.object({ studentMembershipId: cuid, courseId: cuid });
+/** POST the same: every paper that waits, or with `paper` the one taken back before, again. */
+export const examMissedPaperOpenSchema = z.object({ paper: examMissedPaperBackSchema.optional() });
+/** POST /api/v1/exam-cell/sessions/{sessionId}/result-delay — why the result came late; empty takes the words back. */
+export const examResultDelaySchema = z.object({ reason: z.string().trim().max(500) });
 
 /* -------------------------------------------------------------------------- */
 /* After results                                                                */
@@ -495,6 +566,8 @@ export const backlogRowSchema = z.object({
   clearedAt: iso.nullable(),
   /** True where the examination is passed and only the college's own marks were failed: there is no paper to sit until the college locks new ones. */
   waitsForMarks: z.boolean().optional(),
+  /** Where the student was not entered for it: the last such session, and why. The reason is the student's and the exam cell's to read: a guardian's answer never has one, whichever it is. */
+  missed: z.object({ sessionName: z.string(), reason: missedReasonSchema.optional() }).optional(),
 });
 export type BacklogRow = z.infer<typeof backlogRowSchema>;
 export const examDocumentRowSchema = z.object({
@@ -506,6 +579,8 @@ export const examDocumentRowSchema = z.object({
   studentName: z.string(),
   issuedAt: iso,
   revokedAt: iso.nullable(),
+  /** Of kind DEGREE: issued for a certificate, a diploma or a postgraduate diploma, and headed "Certificate". */
+  noDegree: z.literal(true).optional(),
 });
 export type ExamDocumentRow = z.infer<typeof examDocumentRowSchema>;
 export const creditPushRowSchema = z.object({
@@ -567,6 +642,8 @@ export const examDocumentCheckSchema = z.object({
   schoolName: z.string().nullable(),
   issuedAt: iso.nullable(),
   revokedAt: iso.nullable(),
+  /** Of kind DEGREE: issued for a certificate, a diploma or a postgraduate diploma, and headed "Certificate". */
+  noDegree: z.literal(true).optional(),
 });
 export type ExamDocumentCheck = z.infer<typeof examDocumentCheckSchema>;
 
@@ -653,6 +730,8 @@ export const myExamsSchema = z.object({
   credits: z.array(creditPushRowSchema),
   /** Absent where there is nothing to attend again, and for a guardian without the attendance grant. */
   attendAgain: z.array(attendAgainSchema).optional(),
+  /** Published examinations whose result is held back for this student. `reason` is the student's own to read, and null for a guardian; `released`: it comes with the next corrected result. */
+  heldBack: z.array(z.object({ sessionId: z.string(), sessionName: z.string(), reason: withheldReasonSchema.nullable(), released: z.boolean() })).optional(),
 });
 export type MyExams = z.infer<typeof myExamsSchema>;
 export const myExamsQuerySchema = z.object({ childId: cuid.optional() });

@@ -8,7 +8,7 @@ import { CODE_LOOKUPS, consumeByCaller } from "@/lib/rate-limit";
 import { formatDate } from "@/lib/dates";
 import { getT } from "@/lib/i18n/server";
 import { CERTIFICATE_KIND_KEY } from "@/components/certificates/labels";
-import { DOC_KIND_KEY } from "@/components/exam-cell/parts";
+import { docKey } from "@/components/exam-cell/parts";
 import { fieldClass } from "@/components/ui/field-class";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -92,7 +92,7 @@ export default async function CertificateCheckPage({ searchParams }: { searchPar
             {result.serial && (
               <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
                 <dt className="text-fg-muted">{t("certificates.kind")}</dt>
-                <dd className="font-medium text-fg">{result.kind ? t(CERTIFICATE_KIND_KEY[result.kind]) : examKind ? t(DOC_KIND_KEY[examKind]!) : "—"}</dd>
+                <dd className="font-medium text-fg">{result.kind ? t(CERTIFICATE_KIND_KEY[result.kind]) : examKind ? t(docKey({ kind: examKind, noDegree: result && "noDegree" in result ? result.noDegree : undefined })) : "—"}</dd>
                 {/* A college's exam paper (A3-journeys-21) has no certificate heading: its kind is the name. */}
                 {result.title ? (
                   <>

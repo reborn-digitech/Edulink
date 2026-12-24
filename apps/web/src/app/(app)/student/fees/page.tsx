@@ -29,7 +29,7 @@ export async function generateMetadata(): Promise<Metadata> {
  * page says so in one sentence. A college student of 18 pays here, straight to
  * the college as a guardian does, and reads their payments. See docs/decisions/0003.
  */
-export default async function StudentFeesPage({ searchParams }: { searchParams?: Promise<{ checkout?: string }> } = {}) {
+export default async function StudentFeesPage({ searchParams }: { searchParams?: Promise<{ checkout?: string }> }) {
   const ctx = await requireRole("STUDENT");
   const t = await getT();
   const locale = await getLocale();

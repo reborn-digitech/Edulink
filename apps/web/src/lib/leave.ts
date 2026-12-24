@@ -6,6 +6,7 @@ import { headPageHolders } from "./duties";
 import { AccessError } from "./tenancy";
 import { arrangeCover, REGISTER_COVER_ROLES } from "./register-duty";
 import { divisionNames, lecturesDueBetween } from "./academics";
+import { taughtBy } from "./lecture-teacher";
 import { minuteOfDayIn } from "./staff-attendance";
 import { addDaysToKey, dateKeyRange, isDateKey, todayKey, weekdayOfKey } from "./dates";
 import type { ActiveContext } from "./session";
@@ -619,7 +620,7 @@ export async function cancelLeave(ctx: ActiveContext, leaveId: string): Promise<
             where: {
               schoolId: ctx.schoolId,
               dateKey: { gte: releaseFrom, lte: request.toDateKey },
-              offering: { facultyMembershipId: request.teacherMembershipId },
+              ...taughtBy(request.teacherMembershipId),
               substituteMembershipId: { not: null },
               cancelledAt: null,
               attendance: { none: {} },

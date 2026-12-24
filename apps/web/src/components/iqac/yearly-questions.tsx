@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { CaretDownIcon } from "@phosphor-icons/react/ssr";
 import { yearlyNumber, type IqacPredictor, type IqacYearlyQuestion } from "@edulink/contracts";
 import type { Translate } from "@/lib/i18n/dictionary";
@@ -27,6 +28,7 @@ export function YearlyQuestionsCard({ t, predictor: p, rows, back }: { t: Transl
         </summary>
         <CardBody className="space-y-3 pt-0">
           <p className="text-sm text-fg-muted">{t(p.cycle.ownManual ? "iqac.yearlyOwnIntro" : "iqac.yearlyIntro")}</p>
+          <Link className="text-sm text-accent-strong underline" href="/iqac/documents/yearly">{t("iqac.aqarOpenPage")}</Link>
           {p.yearly.map((q) => (
             <YearlyQuestion key={q.code} t={t} question={q} cycleId={p.cycle.id} canEdit={p.canEdit} rows={rows} back={back} />
           ))}

@@ -22,6 +22,7 @@ import { InsightsSummaryCard } from "@/components/iqac/insights";
 import { RankingLines } from "@/components/iqac/ranking-lines";
 import { yearsLine } from "@/components/iqac/predictor-cycle";
 import { naacInsights } from "@/lib/iqac-insights";
+import { schoolZone } from "@/lib/school-zone";
 import { openCycleAction, recomputeAction } from "./actions";
 import { ActionForm } from "@/components/ui/action-form";
 
@@ -186,7 +187,7 @@ export default async function IqacHome({ searchParams }: { searchParams: Promise
         </CardBody>
       </Card>
 
-      {disclosure ? <DisclosureCard t={t} locale={locale} disclosure={disclosure} applies={disclosureOn} canEdit={canEdit} /> : null}
+      {disclosure ? <DisclosureCard t={t} locale={locale} zone={await schoolZone(ctx.schoolId)} disclosure={disclosure} applies={disclosureOn} canEdit={canEdit} /> : null}
 
       {ctx.role !== "IQAC" ? null : (
         <Card>

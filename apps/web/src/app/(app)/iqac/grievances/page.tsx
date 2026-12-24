@@ -5,7 +5,8 @@ import { institutionKindOf, isModuleOn } from "@/lib/modules";
 import { isCollegeKind } from "@/lib/institution";
 import { grievanceDesk } from "@/lib/iqac";
 import { getLocale, getT } from "@/lib/i18n/server";
-import { formatMonthKey } from "@/lib/dates";
+import { dateKeyInZone, formatMonthKey } from "@/lib/dates";
+import { schoolZone } from "@/lib/school-zone";
 import { PageHeader } from "@/components/ui/page-header";
 import { Card, CardBody, CardHeader, StatTile } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -43,7 +44,7 @@ export default async function GrievancesPage({ searchParams }: { searchParams: P
       </div>
     );
   }
-  const g = await grievanceDesk(ctx, month);
+  const [g, zone] = await Promise.all([grievanceDesk(ctx, month), schoolZone(ctx.schoolId)]);
   const back = `/iqac/grievances${month ? `?month=${month}` : ""}`;
   const s = g.summary;
   return (
@@ -93,7 +94,7 @@ export default async function GrievancesPage({ searchParams }: { searchParams: P
             <Card key={x.id} data-testid={`grievance-${x.id}`}>
               <CardHeader
                 title={[tt("iqac.grievanceKind." + x.kind), " · ", x.by].join("")}
-                description={[tt("iqac.committeeKind." + x.committee), " · ", day(x.filedOn ?? x.filedAt.slice(0, 10), locale), " · ", words.due(day(x.dueOn, locale))].join("")}
+                description={[tt("iqac.committeeKind." + x.committee), " · ", day(x.filedOn ?? dateKeyInZone(new Date(x.filedAt), zone), locale), " · ", words.due(day(x.dueOn, locale))].join("")}
                 action={
                   <span className="flex flex-wrap gap-2">
                     {x.overdue ? <Badge tone="danger">{t("iqac.overdueBadge")}</Badge> : null}

@@ -155,7 +155,7 @@ export function OfficeAcademicsScreen() {
           </Card>
           <Card title={t("academics.programmesTitle")}>
             {d.programmes.map((p) => (
-              <Row key={p.id} title={`${p.code} · ${p.name}`} caption={[t(`academics.level${p.level}` as TranslationKey), t("deskParity.programmeLine", { years: p.durationYears, intake: p.intake }), ...(p.seatsFrom ? [t(p.seatsFrom === "letter" ? "academics.seatsByLetter" : "academics.seatsByTyped")] : [])].join(" · ")} />
+              <Row key={p.id} title={`${p.code} · ${p.name}`} caption={[t(`academics.level${p.levelNow ?? p.level}` as TranslationKey), p.months && p.months % 12 ? t("academics.monthsIntake", { months: p.months, intake: p.intake }) : t("deskParity.programmeLine", { years: p.durationYears, intake: p.intake }), ...(p.seatsFrom ? [t(p.seatsFrom === "letter" ? "academics.seatsByLetter" : "academics.seatsByTyped")] : [])].join(" · ")} />
             ))}
           </Card>
           <Card title={t("academics.termsTitle")}>

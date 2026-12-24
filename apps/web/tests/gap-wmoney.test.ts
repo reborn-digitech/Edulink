@@ -260,11 +260,11 @@ describe("MON-10: a college's fee pages speak of a college and students, a schoo
   it("the student's, the guardian's and the office's pages at the college name no school and no pupil", async () => {
     await person("minor", "STUDENT", "college", at(`${Number(TODAY.slice(0, 4)) - 13}-01-01`));
     await as("minor", "STUDENT");
-    expect(await words(StudentFeesPage())).toContain("Your college shows fees to students from the age of 14.");
+    expect(await words(StudentFeesPage({}))).toContain("Your college shows fees to students from the age of 14.");
     const { receiptId } = await pay("ishita", 2_000);
     const pages: [string, string][] = [];
     await as("ishita", "STUDENT");
-    pages.push(["student/fees", await words(StudentFeesPage())], ["receipt", await words(FeeReceiptPage({ params: Promise.resolve({ receiptId: receiptId! }) }))]);
+    pages.push(["student/fees", await words(StudentFeesPage({}))], ["receipt", await words(FeeReceiptPage({ params: Promise.resolve({ receiptId: receiptId! }) }))]);
     await as("ishitaParent", "PARENT", null);
     pages.push(["parent/fees", await words(ParentFeesPage(asks()))]);
     await as("accounts", "ACCOUNTS");
@@ -284,7 +284,7 @@ describe("MON-10: a college's fee pages speak of a college and students, a schoo
     await db.school.update({ where: { id: ids.school! }, data: { feeUpiId: "zzwschool@upi", feeUpiPayee: "ZZ Wmoney School" } });
     await person("child", "STUDENT", "school", at(`${Number(TODAY.slice(0, 4)) - 10}-01-01`));
     await as("child", "STUDENT", "school");
-    expect(await words(StudentFeesPage())).toContain("Your school shows fees to pupils from age 14.");
+    expect(await words(StudentFeesPage({}))).toContain("Your school shows fees to pupils from age 14.");
     await as("head", "ADMIN", "school");
     const settings = await words(FeeSettingsPage());
     for (const key of ["fees.settingsIntro", "fees.gatewayIntro", "fees.pupilViewTitle", "fees.pupilViewAge", "fees.pupilViewAgeHint"] as const) expect(settings).toContain(t(key));
@@ -296,7 +296,7 @@ describe("MON-10: a college's fee pages speak of a college and students, a schoo
 
 describe("MON-24: on a phone each instalment is a block of its own", () => {
   it.each([
-    ["student/fees", () => StudentFeesPage(), "STUDENT", "ishita", "Outstanding"],
+    ["student/fees", () => StudentFeesPage({}), "STUDENT", "ishita", "Outstanding"],
     ["student/money", () => StudentMoneyPage(), "STUDENT", "ishita", "You owe"],
     ["parent/fees", () => ParentFeesPage(asks()), "PARENT", "ishitaParent", "Outstanding"],
     ["parent/money", () => ParentMoneyPage(asks()), "PARENT", "ishitaParent", "Still owed"],

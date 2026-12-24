@@ -54,7 +54,7 @@ type BatchStudent = Awaited<ReturnType<typeof batchStudents>>[number];
 const levelPlace = (level: string) => (PROGRAMME_LEVELS as readonly string[]).indexOf(level) + (level ? 0 : 100);
 
 /** The table of the students given: a whole batch, one programme's, or those of a batch who passed. */
-async function tableOf(batchYear: number, students: readonly BatchStudent[]): Promise<{ table: PlacementTable; highestRupees: number | null }> {
+async function tableOf(batchYear: number, students: readonly BatchStudent[]): Promise<{ table: PlacementTable; highestRupees: number | null; /** Each student placed, with the best yearly pay among their offers (null: no pay is written). */ placed: Map<string, number | null> }> {
   const ids = students.map((s) => s.id);
   const [everyProfile, everyOffer] = await Promise.all([
     ids.length ? db.placementProfile.findMany({ where: { studentMembershipId: { in: ids } }, select: { studentMembershipId: true, higherStudies: true, entrepreneur: true, updatedAt: true } }) : [],
@@ -127,9 +127,13 @@ async function tableOf(batchYear: number, students: readonly BatchStudent[]): Pr
     }
   }
 
-  // Level and length together: a three-year degree and a four-year one are never one line.
+  // Level and length together: a three-year degree and a four-year one are never one line, nor a course of 6 months and
+  // one of 12, both of which have one year begun. Twelve months and one year are the same length, whichever was typed.
+  const courseIds = [...new Set(students.flatMap((s) => s.programmeId ?? []))];
+  const monthsOf = new Map((courseIds.length ? await db.programme.findMany({ where: { id: { in: courseIds } }, select: { id: true, months: true } }) : []).map((p) => [p.id, p.months]));
+  const length = (s: BatchStudent) => (s.programmeId ? monthsOf.get(s.programmeId) : null) ?? (s.durationYears ?? 0) * 12;
   const groups = new Map<string, BatchStudent[]>();
-  for (const s of students) groups.set(`${s.level ?? ""}|${s.durationYears ?? 0}`, [...(groups.get(`${s.level ?? ""}|${s.durationYears ?? 0}`) ?? []), s]);
+  for (const s of students) groups.set(`${s.level ?? ""}|${length(s)}`, [...(groups.get(`${s.level ?? ""}|${length(s)}`) ?? []), s]);
   const byLevel = [...groups.values()]
     .map((of) => {
       const here = new Set(of.map((s) => s.id));
@@ -137,6 +141,7 @@ async function tableOf(batchYear: number, students: readonly BatchStudent[]): Pr
       return {
         level: of[0]!.level ?? "",
         durationYears: of[0]!.durationYears ?? 0,
+        ...(length(of[0]!) % 12 ? { months: length(of[0]!) } : {}),
         finalYear: of.length,
         placed: of.filter((s) => placedIds.has(s.id)).length,
         higherStudies: of.filter((s) => higherIds.has(s.id)).length,
@@ -145,7 +150,7 @@ async function tableOf(batchYear: number, students: readonly BatchStudent[]): Pr
         unmarkedOffers: count(unmarked),
       };
     })
-    .sort((a, b) => levelPlace(a.level) - levelPlace(b.level) || a.durationYears - b.durationYears);
+    .sort((a, b) => levelPlace(a.level) - levelPlace(b.level) || (a.months ?? a.durationYears * 12) - (b.months ?? b.durationYears * 12));
 
   const table: PlacementTable = {
     batchYear,
@@ -166,7 +171,7 @@ async function tableOf(batchYear: number, students: readonly BatchStudent[]): Pr
     internships: { offers: internships.length, students: new Set(internships.map((o) => o.studentMembershipId)).size },
     byLevel,
   };
-  return { table, highestRupees: best.size ? Math.max(...best.values()) : null };
+  return { table, highestRupees: best.size ? Math.max(...best.values()) : null, placed: new Map([...placedIds].map((who) => [who, best.get(who) ?? null])) };
 }
 
 /**
@@ -316,7 +321,7 @@ async function nbaRows(schoolId: string, batchYears: readonly number[]): Promise
         ...enrolments.filter((e) => e.programmeId === p.id && e.yearOfEntry === entry).map((e) => e.studentMembershipId),
       ].filter((id) => !cancelled.has(`${id}|${p.id}`) && !joinedLater.has(`${id}|${p.id}`))).size;
       if (t.finalYear === 0 && admitted === 0) continue;
-      const management = p.level === "PG" && (p.stream ?? (streams.length === 1 ? streams[0] : null)) === "MANAGEMENT";
+      const management = (p.level === "PG" || p.level === "PG_DIPLOMA") && (p.stream ?? (streams.length === 1 ? streams[0] : null)) === "MANAGEMENT";
       const index = !management ? t.placementIndex : admitted > 0 ? Math.round(((t.placed + t.higherStudies + 1.2 * t.entrepreneurs) / admitted) * 1000) / 1000 : null;
       rows.push([batchYear, p.name, admitted, t.finalYear, t.placed, t.higherStudies, t.entrepreneurs, index, management ? "(X + Y + 1.2 Z) / admitted" : "(X + Y + Z) / N", t.medianSalaryRupees, highestRupees, t.internships?.offers ?? 0, t.unmarkedOffers ?? 0]);
     }
@@ -342,8 +347,9 @@ export async function placementExport(ctx: ActiveContext, kind: "NBA" | "NIRF" |
   }
   if (kind === "NIRF") {
     const rows: (string | number | null)[][] = [
-      ["batch_year", "level", "course_years", "graduating_students", "placed", "median_salary_rupees", "higher_studies", ...NOT_COUNTED_HEAD],
-      ...tables.flatMap((t) => (t.byLevel ?? []).map((l) => [t.batchYear, l.level || "not on record", l.durationYears || null, l.finalYear, l.placed, l.medianSalaryRupees, l.higherStudies, l.internshipOffers, l.unmarkedOffers])),
+      ["batch_year", "level", "course_years", "graduating_students", "placed", "median_salary_rupees", "higher_studies", ...NOT_COUNTED_HEAD, "course_months"],
+      // A course that is not of whole years has its length in months alone: its years are years begun.
+      ...tables.flatMap((t) => (t.byLevel ?? []).map((l) => [t.batchYear, l.level || "not on record", l.months ? null : l.durationYears || null, l.finalYear, l.placed, l.medianSalaryRupees, l.higherStudies, l.internshipOffers, l.unmarkedOffers, (l.months ?? l.durationYears * 12) || null])),
     ];
     rows.push([], ["batch_year", "company", "offers", "median_package_rupees"]);
     for (const t of tables) for (const c of t.byCompany) rows.push([t.batchYear, c.company, c.offers, c.medianRupees]);

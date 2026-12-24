@@ -69,7 +69,7 @@ export function MarksCard({ session, onDone, onError }: { session: ExamSessionVi
                     return (
                       <View key={box} style={{ gap: th.space[1] }}>
                         <Text variant="sm" tone={m.carried ? "muted" : undefined}>{`${name}: ${stands}`}</Text>
-                        {sheet.canEnter && !m.carried ? <Field label={p ? t("examCell.yourEntryForPart", { name: r.name, part: p.name }) : t("examCell.yourEntryFor", { name: r.name })} placeholder={t("examCell.entryPlaceholder")} value={typed[box] ?? ""} onChangeText={(v) => setTyped((had) => ({ ...had, [box]: v }))} autoCapitalize="characters" maxLength={8} /> : null}
+                        {(sheet.canEnter || r.open) && !m.carried ? <Field label={p ? t("examCell.yourEntryForPart", { name: r.name, part: p.name }) : t("examCell.yourEntryFor", { name: r.name })} placeholder={t("examCell.entryPlaceholder")} value={typed[box] ?? ""} onChangeText={(v) => setTyped((had) => ({ ...had, [box]: v }))} autoCapitalize="characters" maxLength={8} /> : null}
                       </View>
                     );
                   })}
@@ -77,7 +77,7 @@ export function MarksCard({ session, onDone, onError }: { session: ExamSessionVi
               ))
             }
           </ShowMore>
-          {sheet.canEnter ? (
+          {sheet.canEnter || sheet.rows.some((r) => r.open) ? (
             <>
               <Button label={t("examCell.saveEntry")} disabled={boxes.length === 0 || save.isPending} busy={save.isPending} onPress={() => save.mutate()} />
               <OfflineDecisionNote />

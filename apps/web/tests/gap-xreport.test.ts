@@ -391,7 +391,7 @@ describe("the NAAC metrics by name (REP-6, REP-25)", () => {
     for (const r of [...said.ranked, ...said.qualitative]) expect(r.sentence, r.code).toContain(`${r.code} ${(await import("@/lib/naac-names")).metricName(t, "AFFILIATED_UG", r.code)}`);
     await generateFiling(await as("iqac"), { kind: "AQAR", year: YEAR, cycleId: null });
     const item = collegeFilingsSchema.parse(await listFilings(await as("iqac"))).items.find((x) => x.kind === "AQAR")!;
-    expect(item.figureNames!["2.1.1"]).toBe("2.1.1 Seats filled (%)");
+    expect(item.figureNames!["2.1.1"]).toBe(`2.1.1 ${(await import("@/lib/aqar-form")).AQAR_FORMS.AFFILIATED_UG.find((x) => x.code === "2.1.1")!.text} (%)`);
     for (const kind of ["AICTE_DISCLOSURE", "NIRF", "AISHE", "IIQA", "AFFILIATION_RETURN"] as const) await generateFiling(await as("iqac"), { kind, year: YEAR, cycleId: null });
     for (const f of collegeFilingsSchema.parse(await listFilings(await as("iqac"))).items) expect(Object.keys(f.figures).filter((k) => !f.figureNames![k]), f.kind).toEqual([]);
   });

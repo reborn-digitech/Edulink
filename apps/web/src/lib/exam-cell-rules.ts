@@ -292,7 +292,7 @@ const yearsOn = (day: Date, years: number): string => {
   d.setUTCFullYear(d.getUTCFullYear() + years);
   return d.toISOString().slice(0, 10);
 };
-/** The last day a backlog may be sat: BACKLOG_LIMIT_YEARS after the first failure, as a date key. */
+/** The last day a backlog may be sat: BACKLOG_LIMIT_YEARS after the first failure, as a date key. The years are counted from the date's own day, so a caller passes the college's day (`collegeDayOf` in exam-old-papers.ts), never the bare instant. */
 export function backlogLastDay(firstFailedAt: Date): string {
   return yearsOn(firstFailedAt, BACKLOG_LIMIT_YEARS);
 }

@@ -14,7 +14,7 @@ import * as React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { PrismaClient } from "@prisma/client";
-import { iqacPredictorSchema, NAAC_FRAMEWORKS } from "@edulink/contracts";
+import { FILING_TEXT, iqacPredictorSchema, NAAC_FRAMEWORKS } from "@edulink/contracts";
 import { ENDPOINTS } from "@/lib/api-catalog";
 import { YearlyQuestionsCard } from "@/components/iqac/yearly-questions";
 import { I18nProvider } from "@/lib/i18n";
@@ -86,6 +86,8 @@ async function write(at: College, cycleId: string, metricCode: string, body: unk
   return { status: res.status, body: (await res.json()) as Record<string, unknown> };
 }
 const cited = (at: College) => [{ type: "Activity", id: at.activity }];
+/** As the yearly report prints an answer kept with the cycle: none of these was typed for the year itself. */
+const ofCycle = (words: string) => `${words} (${FILING_TEXT.yearly.ofCycle})`;
 const printed = async (at: College, cycleId: string, code: string, kind: "AQAR" | "SSR" = "AQAR") =>
   (JSON.parse((await buildFiling(at.id, kind, YEAR, cycleId)).body) as FilingDocument).sections.flatMap((s) => s.table?.rows ?? []).find((r) => r[0] === code)?.[4];
 const described = (list: "AFFILIATED_UG" | "AUTONOMOUS") => NAAC_FRAMEWORKS[list].metrics.filter((m) => m.kind === "QL").map((m) => m.code);
@@ -120,7 +122,7 @@ describe("N-1: a college NAAC grades by a manual of its own writes its yearly re
     expect(p.yearly!.map((q) => q.code)).toEqual(described("AFFILIATED_UG"));
     expect(p.yearly!.find((q) => q.code === "1.1.1")).toMatchObject({ note: "ZZ how the syllabus is delivered", evidence: [{ label: `ZZ camp (01/08/${YEAR})` }] });
     expect(p).toMatchObject({ criteria: [], cheapest: [], trend: [], cycle: { cgpa: null, grade: null, scoredCount: 0 } });
-    expect(await printed(c.law, cycle, "1.1.1")).toBe("ZZ how the syllabus is delivered");
+    expect(await printed(c.law, cycle, "1.1.1")).toBe(ofCycle("ZZ how the syllabus is delivered"));
     expect(await db.metricScore.count({ where: { cycleId: cycle, score: { not: null } } })).toBe(0);
     expect(await db.metricScore.count({ where: { cycleId: cycle, kind: "QL", value: { not: null } } })).toBe(0);
     // A score is still refused there.
@@ -137,7 +139,7 @@ describe("N-1: a college NAAC grades by a manual of its own writes its yearly re
     expect(before).not.toHaveProperty("score");
     expect((await write(c.law, cycle, "7.2.1", { note: "ZZ corrected" })).status).toBe(200);
     expect((await predictorFor(ctx(c.law), cycle)).yearly!.find((q) => q.code === "7.2.1")).toMatchObject({ note: "ZZ corrected", evidence: [{ label: "ZZ camp" }] });
-    expect(await printed(c.law, cycle, "7.2.1")).toBe("ZZ corrected");
+    expect(await printed(c.law, cycle, "7.2.1")).toBe(ofCycle("ZZ corrected"));
   }, 60_000);
 
   it("a cycle moved to the list of 2023 keeps the answer as last corrected, not the one scored before it", async () => {
@@ -146,8 +148,8 @@ describe("N-1: a college NAAC grades by a manual of its own writes its yearly re
     await db.metricScore.createMany({ data: ["7.2.1", "7.3.1"].map((metricCode) => ({ schoolId: c.law.id, cycleId: cycle, metricCode, kind: "QL", runId: "ql_zz", value: 3, score: 3, note: `ZZ before ${metricCode}`, evidenceJson })) });
     expect((await write(c.law, cycle, "7.2.1", { note: "ZZ corrected" })).status).toBe(200);
     await moveCycle(ctx(c.law), cycle);
-    expect(await printed(c.law, cycle, "7.2.1")).toBe("ZZ corrected");
-    expect(await printed(c.law, cycle, "7.3.1")).toBe("ZZ before 7.3.1");
+    expect(await printed(c.law, cycle, "7.2.1")).toBe(ofCycle("ZZ corrected"));
+    expect(await printed(c.law, cycle, "7.3.1")).toBe(ofCycle("ZZ before 7.3.1"));
   }, 60_000);
 
   it("a file cited before it became the minutes of an ICC's meeting has no link here any more", async () => {
@@ -201,9 +203,11 @@ describe("N-2: the older questions a list of 2023 has no place for", () => {
     const before = await predictorFor(ctx(at), cycle);
     expect(before.yearly!.map((q) => q.code)).toEqual(codes);
     for (const code of codes) {
-      expect(await printed(at, cycle, code)).toBe("Not recorded in the platform");
+      // The autonomous form joins the older list's 2.5.3 and 2.5.4 in one question.
+      const asked = code === "2.5.4" ? "2.5.3" : code;
+      expect(await printed(at, cycle, asked)).toBe("Not recorded in the platform");
       expect((await write(at, cycle, code, { note: `ZZ answer ${code}`, evidence: cited(at) })).status).toBe(200);
-      expect(await printed(at, cycle, code)).toBe(`ZZ answer ${code}`);
+      expect(await printed(at, cycle, asked)).toBe(ofCycle(`ZZ answer ${code}`));
     }
     const after = await predictorFor(ctx(at), cycle);
     expect(after.cycle).toMatchObject({ cgpa: before.cycle.cgpa, scoredCount: before.cycle.scoredCount });
@@ -231,7 +235,7 @@ describe("N-2: the older questions a list of 2023 has no place for", () => {
     const before = await recomputeCycle(ctx(c.arts), cycle);
     await db.metricScore.create({ data: { schoolId: c.arts.id, cycleId: cycle, metricCode: "7.2.1", kind: "QL", runId: "aqar:ql_zz", note: "ZZ for the report", evidenceJson: "{}" } });
     expect(await cgpaFromRows(cycle, "AFFILIATED_UG")).toBe(before.cycle.cgpa);
-    expect(await printed(c.arts, cycle, "7.2.1")).toBe("ZZ for the report");
+    expect(await printed(c.arts, cycle, "7.2.1")).toBe(ofCycle("ZZ for the report"));
   }, 60_000);
 });
 

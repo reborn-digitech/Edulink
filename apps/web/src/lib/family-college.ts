@@ -68,19 +68,19 @@ export async function divisionNameOf(s: { schoolId: string; membershipId: string
   return row?.class.name ?? null;
 }
 
-/** What the days' own lectures say over the term's grid, by slot and day: who stands in, what is cancelled, the student's mark. Read only: a lecture nobody has opened yet is as the grid has it. */
+/** What the days' own lectures say over the term's grid, by slot and day: who stands in, who taught it where the course has changed hands since, what is cancelled, the student's mark. Read only: a lecture nobody has opened yet is as the grid has it. */
 async function lecturesOver(s: CollegeStudent, slotIds: string[], dateKeys: string[]) {
   const rows = slotIds.length
     ? await db.lecture.findMany({
         where: { schoolId: s.schoolId, dateKey: { in: dateKeys }, slotId: { in: slotIds } },
-        select: { slotId: true, dateKey: true, cancelledAt: true, substituteMembershipId: true, attendance: { where: { studentMembershipId: s.membershipId }, select: { status: true } } },
+        select: { slotId: true, dateKey: true, cancelledAt: true, substituteMembershipId: true, facultyMembershipId: true, attendance: { where: { studentMembershipId: s.membershipId }, select: { status: true } } },
       })
     : [];
-  const names = await namesOf(rows.map((r) => r.substituteMembershipId));
+  const names = await namesOf(rows.flatMap((r) => [r.substituteMembershipId, r.facultyMembershipId]));
   return new Map(
     rows.map((r) => [
       `${r.slotId}|${r.dateKey}`,
-      { cancelled: r.cancelledAt !== null, substituteId: r.substituteMembershipId, substitute: r.substituteMembershipId ? (names.get(r.substituteMembershipId) ?? null) : null, mark: (r.attendance[0]?.status ?? null) as CollegeDay["lectures"][number]["mark"] },
+      { cancelled: r.cancelledAt !== null, substituteId: r.substituteMembershipId, substitute: r.substituteMembershipId ? (names.get(r.substituteMembershipId) ?? null) : null, teacher: r.facultyMembershipId ? (names.get(r.facultyMembershipId) ?? null) : null, mark: (r.attendance[0]?.status ?? null) as CollegeDay["lectures"][number]["mark"] },
     ]),
   );
 }
@@ -114,7 +114,7 @@ async function heldToday(s: CollegeStudent, week: CollegeWeek | null, today: str
   const over = await lecturesOver(s, cells.map((c) => c.slotId), [today]);
   return cells.flatMap((c) => {
     const l = over.get(`${c.slotId}|${today}`);
-    return l?.cancelled ? [] : [{ ...c, facultyName: l?.substitute ?? c.facultyName, mark: l?.mark ?? null }];
+    return l?.cancelled ? [] : [{ ...c, facultyName: l?.substitute ?? l?.teacher ?? c.facultyName, mark: l?.mark ?? null }];
   });
 }
 
@@ -165,7 +165,7 @@ export async function collegeWeekGrid(s: CollegeStudent, opts: { weekOf: string;
   const slots = held.flatMap(({ c, dateKey }): (SlotView & { lectureKind: string; batchName: string | null })[] => {
     const l = over.get(`${c.slotId}|${dateKey}`);
     if (l?.cancelled) return [];
-    return [{ id: c.slotId, classId: c.offeringId, className: c.divisionName ?? "", periodId: c.periodId, weekday: c.weekday, subject: lectureTitle(c), room: c.roomName, teacherMembershipId: null, teacherName: c.facultyName, coveringMembershipId: l?.substituteId ?? null, coveringName: l?.substitute ?? null, uncovered: false, borrowed: false, lectureKind: c.kind, batchName: c.labBatchName ?? null }];
+    return [{ id: c.slotId, classId: c.offeringId, className: c.divisionName ?? "", periodId: c.periodId, weekday: c.weekday, subject: lectureTitle(c), room: c.roomName, teacherMembershipId: null, teacherName: l?.teacher ?? c.facultyName, coveringMembershipId: l?.substituteId ?? null, coveringName: l?.substitute ?? null, uncovered: false, borrowed: false, lectureKind: c.kind, batchName: c.labBatchName ?? null }];
   });
   return { termName: [...names.values()][0] ?? null, grid: { ...frame, slots } };
 }

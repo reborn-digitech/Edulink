@@ -255,6 +255,7 @@ export * from "./v1/payroll";
 export * from "./v1/library";
 export * from "./v1/hostel";
 export * from "./v1/academics";
+export * from "./v1/programme-facts";
 export * from "./v1/college-office";
 export * from "./v1/college-exams";
 export * from "./v1/placement";

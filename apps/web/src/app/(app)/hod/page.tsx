@@ -10,13 +10,16 @@ import { ModuleOff } from "@/components/module-off";
 import { LINK, ModuleFlash, NUM, TD, TH } from "@/components/module-flash";
 import { LoadWords, TeachersNeeded, TeachersNotes } from "@/components/academics/load";
 import { partRatesLine } from "@/components/exam-cell/course-parts";
-import { OfferingForm } from "@/components/academics/offering-form";
+import { ChangeLink } from "@/components/academics/entry-edit";
+import { OfferingEdit, OfferingForm } from "@/components/academics/offering-form";
 import { SubstitutionBoard } from "@/components/academics/substitution-board";
 import { requireRole } from "@/lib/tenancy";
 import { institutionKindOf, isModuleOn } from "@/lib/modules";
 import { isCollegeKind } from "@/lib/institution";
 import { hodHome } from "@/lib/academics-homes";
-import { academicsStructure, lectureSubstitutions } from "@/lib/academics";
+import { academicsStructure, lectureSubstitutions, listOfferings } from "@/lib/academics";
+import type { HodHome } from "@edulink/contracts";
+import type { Translate } from "@/lib/i18n/dictionary";
 import { getLocale, getT } from "@/lib/i18n/server";
 import { formatDateKey } from "@/lib/dates";
 import { componentsStateText, mentoringSummaryText, weeksTaughtText } from "@/lib/count-copy";
@@ -30,7 +33,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * The HOD home (the college's academics, 4 October 2026): the department's
+ * The HOD home (the college's academics, 4 October 2026), of every department they head: the department's
  * faculty and their load against what is asked of them, the teachers needed, the
  * offerings with their course files' coverage and the internal marks' state,
  * defaulters and condonations waiting, today's lectures of faculty who are
@@ -59,10 +62,14 @@ export default async function HodHomePage({ searchParams }: { searchParams: Prom
     );
   }
 
+  const departments = home.departments ?? [home.department];
+  const nameOf = new Map(departments.length > 1 ? departments.map((d) => [d.id, d.name]) : []);
   const [s, board] = await Promise.all([academicsStructure(ctx), lectureSubstitutions(ctx)]);
+  // One course is changed at a time (`?edit=`), and only one of the head's own departments.
+  const edited = home.term && typeof params.edit === "string" && home.offerings.some((o) => o.offeringId === params.edit) ? (await listOfferings(ctx, { termId: home.term.id })).offerings.find((o) => o.id === params.edit) : undefined;
   return (
     <div className="space-y-6">
-      <PageHeader title={t("academics.hodHomeTitle", { department: home.department.name })} description={home.term?.name ?? t("academics.noTermBody")} />
+      <PageHeader title={t("academics.hodHomeTitle", { department: departments.map((d) => d.name).join(", ") })} description={home.term?.name ?? t("academics.noTermBody")} />
       <ModuleFlash t={t} params={params} />
       {/* My duties (5 Oct 2026). */}
       <DutyCards ctx={ctx} t={t} />
@@ -82,6 +89,7 @@ export default async function HodHomePage({ searchParams }: { searchParams: Prom
       <Card>
         <CardHeader icon={<ChalkboardTeacherIcon weight="duotone" className="size-5" />} title={t("academics.deptOfferingsTitle")} description={t("academics.deptOfferingsBody")} />
         <CardBody className="space-y-4">
+          {edited ? <OfferingEdit key={edited.id} t={t} s={s} termId={edited.termId} departmentIds={departments.map((d) => d.id)} offering={edited} today={board.dateKey} back="/hod" /> : null}
           {home.offerings.length === 0 ? (
             <EmptyState className="border-0 bg-transparent py-4" title={t("academics.offeringsNone")} description={t("academics.offeringsNoneBody")} />
           ) : (
@@ -100,7 +108,8 @@ export default async function HodHomePage({ searchParams }: { searchParams: Prom
                   {home.offerings.map((o) => (
                     <tr key={o.offeringId}>
                       <td className={TD}>
-                        <Link className={LINK} href={`/faculty/offerings/${o.offeringId}`}>{o.courseCode}</Link> <span className="text-fg-muted">{[o.courseName, o.divisionName].filter(Boolean).join(" · ")}</span>
+                        <Link className={LINK} href={`/faculty/offerings/${o.offeringId}`}>{o.courseCode}</Link> <span className="text-fg-muted">{[o.courseName, o.divisionName, nameOf.get(o.departmentId ?? "")].filter(Boolean).join(" · ")}</span>
+                        <span className="block"><ChangeLink t={t} href={`/hod?edit=${o.offeringId}`} name={o.courseCode} /></span>
                       </td>
                       <td className={TD}>{o.facultyName ?? <Badge tone="warn">{t("academics.unstaffed")}</Badge>}</td>
                       <td className={TD}>
@@ -114,7 +123,7 @@ export default async function HodHomePage({ searchParams }: { searchParams: Prom
               </table>
             </TableScroll>
           )}
-          {home.term ? <OfferingForm t={t} s={s} termId={home.term.id} departmentId={home.department.id} /> : null}
+          {home.term ? <OfferingForm t={t} s={s} termId={home.term.id} departmentIds={departments.map((d) => d.id)} /> : null}
         </CardBody>
       </Card>
       <Card>
@@ -130,6 +139,7 @@ export default async function HodHomePage({ searchParams }: { searchParams: Prom
           </ul>
           {home.ratio.map((r) => (
             <div key={r.departmentId} className="text-sm">
+              {departments.length > 1 ? <p className="font-medium text-fg">{r.name}</p> : null}
               <TeachersNeeded t={t} ratio={r} />
             </div>
           ))}
@@ -144,25 +154,19 @@ export default async function HodHomePage({ searchParams }: { searchParams: Prom
       </Card>
       <div className="grid gap-4 lg:grid-cols-2">
         <Card>
-          <CardHeader icon={<ChartLineUpIcon weight="duotone" className="size-5" />} title={t("academics.resultsTitle")} description={home.results ? t("collegeHub.hodResultsTerm", { term: home.results.termName, passed: home.results.passed, appeared: home.results.appeared, rate: home.results.passRatePercent }) : t("collegeHub.hodResultsNone")} />
+          <CardHeader icon={<ChartLineUpIcon weight="duotone" className="size-5" />} title={t("academics.resultsTitle")} description={home.resultsBy ? undefined : home.results ? t("collegeHub.hodResultsTerm", { term: home.results.termName, passed: home.results.passed, appeared: home.results.appeared, rate: home.results.passRatePercent }) : t("collegeHub.hodResultsNone")} />
           <CardBody className="space-y-2 text-sm">
-            {home.results ? (
-              <>
-                <ul className="space-y-1">
-                  {home.results.byCourse.map((c) => (
-                    <li key={c.key}>
-                      <div className="flex justify-between gap-3">
-                      <span>{c.label}</span>
-                      <span className="tabular-nums text-fg-muted">{c.appeared ? t("collegeHub.passRateLine", { passed: c.passed, appeared: c.appeared, rate: c.passRatePercent }) : t("collegeHub.passRateNone")}</span>
-                      </div>
-                      {c.parts ? <p className="text-xs text-fg-muted">{partRatesLine(t, c.parts)}</p> : null}
-                    </li>
-                  ))}
-                </ul>
-                {home.results.toppers.length ? <p className="text-fg-muted">{t("collegeHub.toppersLine", { names: home.results.toppers.map((x) => t("collegeHub.topperOne", { name: x.name, sgpa: x.sgpa.toFixed(2) })).join(", ") })}</p> : null}
-                {home.results.repeat ? <p className="text-fg-muted">{t("collegeHub.repeatLine", { passed: home.results.repeat.passed, appeared: home.results.repeat.appeared })}</p> : null}
-                <p className="text-fg-muted">{t("collegeHub.openBacklogs", { count: home.results.openBacklogs })}</p>
-              </>
+            {home.resultsBy ? (
+              // A head of more than one department reads each one's figures under its own name.
+              home.resultsBy.map((d) => (
+                <section key={d.departmentId} className="space-y-1">
+                  <h3 className="font-semibold text-fg">{d.name}</h3>
+                  <p className="text-fg-muted">{d.results ? t("collegeHub.hodResultsTerm", { term: d.results.termName, passed: d.results.passed, appeared: d.results.appeared, rate: d.results.passRatePercent }) : t("collegeHub.hodResultsNone")}</p>
+                  {d.results ? <DepartmentResults t={t} results={d.results} /> : null}
+                </section>
+              ))
+            ) : home.results ? (
+              <DepartmentResults t={t} results={home.results} />
             ) : null}
             <p className="text-fg-muted">{mentoringSummaryText(t, home.mentoringGroups, home.mentees)}</p>
           </CardBody>
@@ -198,5 +202,27 @@ export default async function HodHomePage({ searchParams }: { searchParams: Prom
         </CardBody>
       </Card>
     </div>
+  );
+}
+
+/** One department's results in the latest term: by course, the best students, the repeat examination and the open backlogs. */
+function DepartmentResults({ t, results: r }: { t: Translate; results: NonNullable<HodHome["results"]> }) {
+  return (
+    <>
+      <ul className="space-y-1">
+        {r.byCourse.map((c) => (
+          <li key={c.key}>
+            <div className="flex justify-between gap-3">
+            <span>{c.label}</span>
+            <span className="tabular-nums text-fg-muted">{c.appeared ? t("collegeHub.passRateLine", { passed: c.passed, appeared: c.appeared, rate: c.passRatePercent }) : t("collegeHub.passRateNone")}</span>
+            </div>
+            {c.parts ? <p className="text-xs text-fg-muted">{partRatesLine(t, c.parts)}</p> : null}
+          </li>
+        ))}
+      </ul>
+      {r.toppers.length ? <p className="text-fg-muted">{t("collegeHub.toppersLine", { names: r.toppers.map((x) => t("collegeHub.topperOne", { name: x.name, sgpa: x.sgpa.toFixed(2) })).join(", ") })}</p> : null}
+      {r.repeat ? <p className="text-fg-muted">{t("collegeHub.repeatLine", { passed: r.repeat.passed, appeared: r.repeat.appeared })}</p> : null}
+      <p className="text-fg-muted">{t("collegeHub.openBacklogs", { count: r.openBacklogs })}</p>
+    </>
   );
 }

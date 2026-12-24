@@ -8,7 +8,7 @@ import { audit } from "./audit";
 import { notify } from "./notify";
 import { readJson, writeJson } from "./json";
 import { isDateKey, todayKey } from "./dates";
-import { academicsCaller, departmentOfMember, headsDepartment, nameOf, namesOf, readAttainmentRules, readCodes, readOutcomes, type Caller } from "./academics";
+import { academicsCaller, departmentsOfMember, headsDepartment, nameOf, namesOf, readAttainmentRules, readCodes, readOutcomes, type Caller } from "./academics";
 import { ATTAINMENT_TARGET_PERCENT, attainmentLevel, combinedLevel, coverage, marksLevel, poAttainment, termElapsed } from "./academics-rules";
 import { coursesOf, type CourseFacts } from "./exam-cell-academics";
 import type { ActiveContext } from "./session";
@@ -172,7 +172,7 @@ async function fileAccess(c: Caller, offeringId: string) {
   const isFaculty = o.facultyMembershipId === c.membershipId;
   const isHod = c.role === "HOD" && (await headsDepartment(c, dept));
   let canRead = isFaculty || isHod || c.role === "ADMIN" || c.role === "PRINCIPAL";
-  if (!canRead && (c.role === "FACULTY" || c.role === "HOD")) canRead = (await departmentOfMember(c.schoolId, c.membershipId)) === dept;
+  if (!canRead && (c.role === "FACULTY" || c.role === "HOD")) canRead = (await departmentsOfMember(c.schoolId, c.membershipId)).includes(dept);
   if (!canRead && c.role === "STUDENT") canRead = Boolean(await db.courseRegistration.findFirst({ where: { offeringId, studentMembershipId: c.membershipId, status: "REGISTERED" }, select: { id: true } }));
   if (!canRead) throw new AccessError("academics.refuseNotYours");
   return { o, isFaculty, isHod };

@@ -118,6 +118,8 @@ export const teacherLeftOutReasonSchema = z.enum(TEACHER_LEFT_OUT_REASONS);
 export type TeacherLeftOutReason = z.infer<typeof teacherLeftOutReasonSchema>;
 /** The FilingWorksheet row, one a year, that keeps who was taken off. It is the quality desk's and stays out of the councils' WORKSHEET_KINDS (council-filings.ts). */
 export const TEACHERS_COUNTED_KIND = "TEACHERS_COUNTED";
+/** The FilingWorksheet row, one a year, that keeps what the college types for its yearly report to NAAC. It too stays out of WORKSHEET_KINDS. */
+export const AQAR_PART_A_KIND = "AQAR_PART_A";
 /** The purpose under which a letter, a reply, a receipt or a visit's report is stored (IqacFile.purpose). Like a complaint's paper it is never evidence. */
 export const APPROVAL_FILE_PURPOSE = "APPROVAL";
 /** The committee whose subject an awareness programme was about: a fact beside the activity's kind, whose list an installed phone reads strictly. */
@@ -560,6 +562,76 @@ export const teachersCountedSchema = z.object({
 });
 export type TeachersCountedView = z.infer<typeof teachersCountedSchema>;
 
+/* What the college types for its yearly report to NAAC (AQAR) ------------------ */
+
+/** The statement on the education policy: six heads, in the form's order, and 500 words in all. */
+export const AQAR_POLICY_HEADS = ["disciplines", "creditBank", "skills", "indianKnowledge", "outcomes", "distance"] as const;
+export type AqarPolicyHead = (typeof AQAR_POLICY_HEADS)[number];
+export const AQAR_POLICY_WORDS = 500;
+/** A described question is answered in 100 to 200 words. */
+export const AQAR_ANSWER_WORDS = { least: 100, most: 200 } as const;
+export const AQAR_CONTRIBUTIONS = 5;
+/** The items of the form that ask for a page of the college's website: the item's own number, and for 3 the report of the year before. */
+export const AQAR_LINK_ITEMS = ["3", "3-AQAR", "4", "8", "9", "1.4.2", "2.7.1"] as const;
+export type AqarLinkItem = (typeof AQAR_LINK_ITEMS)[number];
+export const wordsIn = (text: string): number => text.trim().split(/\s+/).filter(Boolean).length;
+
+const aqarLine = (most: number) => z.string().trim().min(1).max(most);
+const aqarLinkSchema = z.string().trim().max(500).url().regex(/^https?:\/\//i);
+const aqarPolicyText = z.string().trim().max(4000).optional();
+export const aqarPartASchema = z.object({
+  plan: z.array(z.object({ action: aqarLine(1000), /** Empty until the year has shown what came of it. */ outcome: z.string().trim().max(1000) })).max(40).optional(),
+  contributions: z.array(aqarLine(1000)).max(AQAR_CONTRIBUTIONS).optional(),
+  funds: z.array(z.object({ scheme: aqarLine(200), agency: aqarLine(200), year: z.number().int().min(1950).max(2100), amountPaise: z.number().int().min(0).max(1_000_000_000_000) })).max(60).optional(),
+  links: z.object({ "3": aqarLinkSchema, "3-AQAR": aqarLinkSchema, "4": aqarLinkSchema, "8": aqarLinkSchema, "9": aqarLinkSchema, "1.4.2": aqarLinkSchema, "2.7.1": aqarLinkSchema }).partial().optional(),
+  approvedBy: z.object({ body: aqarLine(200), on: realDateKey }).nullable().optional(),
+  /** Items 6 and 10 of the form: the day the quality cell was set up, and whether an agency paid for its work in the year. */
+  establishedOn: realDateKey.nullable().optional(),
+  cellFunds: z.object({ received: z.boolean(), amountPaise: z.number().int().min(0).max(1_000_000_000_000).nullable() }).nullable().optional(),
+  policy: z.object({ disciplines: aqarPolicyText, creditBank: aqarPolicyText, skills: aqarPolicyText, indianKnowledge: aqarPolicyText, outcomes: aqarPolicyText, distance: aqarPolicyText }).optional(),
+});
+export type AqarPartA = z.infer<typeof aqarPartASchema>;
+/**
+ * Each part sent replaces that part whole and the others stand; an empty text takes the year's answer back. `was` is the
+ * part, or the answer, as the writer had it on the screen: where it has changed since, nothing is saved (409).
+ */
+export const aqarSaveSchema = z
+  .object({ year: z.number().int().min(2000).max(2100), partA: aqarPartASchema.optional(), was: aqarPartASchema.optional(), answers: z.array(z.object({ code: z.string().trim().min(5).max(12), text: z.string().trim().max(4000), was: z.string().trim().max(4000).optional() })).max(130).optional() })
+  .refine((v) => Object.keys(v.partA ?? {}).length > 0 || (v.answers?.length ?? 0) > 0, { path: ["partA"] });
+export const aqarQuerySchema = z.object({ year: z.coerce.number().int().min(2000).max(2100).optional() });
+const aqarLineOfReport = z.object({ label: z.string(), value: z.string() });
+export const aqarViewSchema = z.object({
+  year: z.number().int(),
+  canEdit: z.boolean(),
+  /** Why nothing can be changed: the year's report is signed off or filed, or waits for the principal. */
+  locked: z.enum(["SIGNED_OFF", "WITH_PRINCIPAL"]).nullable(),
+  partA: aqarPartASchema,
+  policyWords: z.number().int(),
+  members: z.array(z.object({ name: z.string(), as: z.string() })),
+  meetings: z.array(dateKey),
+  /** What the records count for the statement on the education policy, and the extended profile: the report's own lines, in the reader's language. */
+  policyCounts: z.array(aqarLineOfReport),
+  profile: z.array(aqarLineOfReport),
+  questions: z.array(
+    z.object({
+      code: z.string(),
+      criterion: z.string(),
+      kind: z.enum(["QnM", "QlM"]),
+      text: z.string(),
+      /** The year's own numbers behind the figure, in the reader's language, and the figure (a share with its %, an amount with its share beside it) or the answer the report prints now; empty where there is none. */
+      numbers: z.string(),
+      value: z.string(),
+      /** This year's own typed answer; empty: none. */
+      answer: z.string(),
+      /** The value is the records' and the typed answer is printed beside it. */
+      beside: z.boolean(),
+      /** With no answer of its own the year prints what was written for the cycle, which may be another year's. */
+      fromCycle: z.boolean(),
+    }),
+  ),
+});
+export type AqarView = z.infer<typeof aqarViewSchema>;
+
 /* Filings -------------------------------------------------------------------- */
 
 /** `departmentId`: the engineering department an NBA SAR is for (one SAR per department per year); every other kind is the college's and ignores it. */
@@ -596,6 +668,109 @@ export const collegeFilingSchema = z.object({
 });
 export const collegeFilingsSchema = z.object({ items: z.array(collegeFilingSchema), canGenerate: z.boolean(), canSignOff: z.boolean(), /** As on the faculty records: read before a return is made or signed. */ recordsDiffer: z.array(missingLineSchema).optional() });
 export const collegeFilingSignoffSchema = z.object({ decision: z.enum(["SIGN", "RETURN"]), note: z.string().trim().max(4000).default("") });
+
+/* The national survey's typed answers (AISHE) --------------------------------- */
+
+/** The FilingWorksheet row, one a year, that keeps what the national survey asks and no record holds. It is the quality desk's and stays out of the councils' WORKSHEET_KINDS. */
+export const AISHE_ANSWERS_KIND = "AISHE_ANSWERS";
+/** The countries of ISO 3166-1, by their two letters; their names are the reader's own (Intl.DisplayNames). */
+export const COUNTRY_CODES: readonly string[] = (
+  "AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ " +
+  "DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP " +
+  "KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM " +
+  "PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ " +
+  "UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW"
+).split(" ");
+/** The survey's blocks that this sheet fills beside its programmes, teachers and scholarships, in the form's own order. */
+export const AISHE_BLOCKS = ["ENROLMENT", "CORPS", "HOSTELS", "FOREIGN_STUDENTS", "RESULTS", "PLACEMENT", "DIGITAL", "POLICY", "RESEARCH", "INTERNS", "APPRENTICES", "FOREIGN_COLLABORATIONS"] as const;
+export type AisheBlockCode = (typeof AISHE_BLOCKS)[number];
+/**
+ * The questions the college answers itself. `needs`: asked only where that other one is not answered No. A question of a
+ * block that the records can answer (an NCC roll, a hostel) is asked only where the records hold nothing.
+ */
+export const AISHE_QUESTIONS: readonly { code: string; kind: "YES_NO" | "NUMBER"; block: AisheBlockCode; needs?: string; fromRecords?: true }[] = [
+  { code: "ncc", kind: "YES_NO", block: "CORPS", fromRecords: true },
+  { code: "nss", kind: "YES_NO", block: "CORPS", fromRecords: true },
+  { code: "hostel", kind: "YES_NO", block: "HOSTELS", fromRecords: true },
+  { code: "foreignStudents", kind: "YES_NO", block: "FOREIGN_STUDENTS", fromRecords: true },
+  { code: "placementCell", kind: "YES_NO", block: "PLACEMENT" },
+  { code: "digitalPayment", kind: "YES_NO", block: "DIGITAL" },
+  { code: "digitalLibrary", kind: "YES_NO", block: "DIGITAL" },
+  { code: "erp", kind: "YES_NO", block: "DIGITAL" },
+  { code: "rfid", kind: "YES_NO", block: "DIGITAL" },
+  { code: "rfidAttendance", kind: "YES_NO", block: "DIGITAL", needs: "rfid" },
+  { code: "rfidAssets", kind: "YES_NO", block: "DIGITAL", needs: "rfid" },
+  { code: "rfidAccess", kind: "YES_NO", block: "DIGITAL", needs: "rfid" },
+  { code: "nepFollowed", kind: "YES_NO", block: "POLICY" },
+  { code: "nheqf", kind: "YES_NO", block: "POLICY" },
+  { code: "creditFramework", kind: "YES_NO", block: "POLICY" },
+  { code: "fourYearUg", kind: "YES_NO", block: "POLICY" },
+  { code: "developmentPlan", kind: "YES_NO", block: "POLICY" },
+  { code: "industryAgreements", kind: "NUMBER", block: "POLICY" },
+  { code: "swayam", kind: "YES_NO", block: "POLICY" },
+  { code: "swayamStudents", kind: "NUMBER", block: "POLICY", needs: "swayam" },
+  { code: "creditBank", kind: "YES_NO", block: "POLICY" },
+  { code: "creditBankStudents", kind: "NUMBER", block: "POLICY", needs: "creditBank" },
+  { code: "entryExit", kind: "YES_NO", block: "POLICY" },
+  { code: "nirf", kind: "YES_NO", block: "POLICY" },
+  { code: "otherRankings", kind: "YES_NO", block: "POLICY" },
+  { code: "electives", kind: "YES_NO", block: "POLICY" },
+  { code: "multidisciplinary", kind: "YES_NO", block: "POLICY" },
+  { code: "dualProgramme", kind: "YES_NO", block: "POLICY" },
+  { code: "jointProgramme", kind: "YES_NO", block: "POLICY" },
+  { code: "indianKnowledge", kind: "YES_NO", block: "POLICY" },
+  { code: "industryCourse", kind: "YES_NO", block: "POLICY" },
+  { code: "internshipDegree", kind: "YES_NO", block: "POLICY" },
+  { code: "researchCell", kind: "YES_NO", block: "RESEARCH" },
+  { code: "projectsGovernment", kind: "NUMBER", block: "RESEARCH", needs: "researchCell" },
+  { code: "projectsIndustry", kind: "NUMBER", block: "RESEARCH", needs: "researchCell" },
+  { code: "startUps", kind: "NUMBER", block: "RESEARCH", needs: "researchCell" },
+  { code: "internshipCell", kind: "YES_NO", block: "INTERNS" },
+  { code: "apprenticeshipCell", kind: "YES_NO", block: "APPRENTICES" },
+  { code: "apprenticesMen", kind: "NUMBER", block: "APPRENTICES", needs: "apprenticeshipCell" },
+  { code: "apprenticesWomen", kind: "NUMBER", block: "APPRENTICES", needs: "apprenticeshipCell" },
+  { code: "apprenticeshipProgramme", kind: "YES_NO", block: "APPRENTICES" },
+  { code: "foreignCollaborations", kind: "YES_NO", block: "FOREIGN_COLLABORATIONS", fromRecords: true },
+];
+/** Whether an answer fits its question: YES or NO, or a whole number. Empty takes the answer back. */
+export const aisheAnswerFits = (code: string, value: string): boolean => {
+  const kind = AISHE_QUESTIONS.find((q) => q.code === code)?.kind;
+  return !!kind && (value === "" || (kind === "YES_NO" ? value === "YES" || value === "NO" : /^\d{1,6}$/.test(value)));
+};
+const countryCode = z.string().refine((v) => COUNTRY_CODES.includes(v), "country");
+const abroad = countryCode.refine((v) => v !== "IN", "aisheSurvey.refuseIndia");
+const oncePerCountry = (rows: readonly { country: string }[]) => new Set(rows.map((r) => r.country)).size === rows.length;
+export const aisheIndustryPartnerSchema = z.object({ name: z.string().trim().min(2).max(200), since: z.number().int().min(1900).max(2100).optional(), programme: z.string().trim().max(200).optional() });
+export const aisheForeignCollaborationSchema = z.object({ name: z.string().trim().min(2).max(200), country: abroad, area: z.string().trim().max(200).optional(), students: z.number().int().min(0).max(100_000).optional() });
+export const aisheForeignStudentsSchema = z.object({ country: abroad, men: z.number().int().min(0).max(100_000), women: z.number().int().min(0).max(100_000) }).refine((r) => r.men + r.women > 0, { message: "aisheSurvey.refuseNoStudents", path: ["men"] });
+/** The stored answers of a year: counts and names of institutions only, never of a person, and nothing on religion or disability. */
+export const aisheAnswersSchema = z.object({
+  industryPartners: z.array(aisheIndustryPartnerSchema).max(300).optional(),
+  foreignCollaborations: z.array(aisheForeignCollaborationSchema).max(300).optional(),
+  foreignStudents: z.array(aisheForeignStudentsSchema).max(COUNTRY_CODES.length).refine(oncePerCountry, "aisheSurvey.refuseCountryTwice").optional(),
+  policy: z.record(z.string().max(40), z.string().max(200)).optional(),
+});
+export type AisheAnswers = z.infer<typeof aisheAnswersSchema>;
+export const aisheAnswersQuerySchema = z.object({ year: z.coerce.number().int().min(2000).max(2100).optional() });
+/** `policy` is joined to what stands, question by question, an empty answer taking one back. A list sent replaces the whole list, so it carries the `listsVersion` it was read with. */
+export const aisheAnswersSaveSchema = aisheAnswersSchema.extend({ year: z.number().int().min(2000).max(2100), listsVersion: z.string().max(64).optional() });
+/** One line of the sheet, in English as the survey prints it. */
+export const aisheLineSchema = z.object({ field: z.string(), fact: z.string(), value: z.string() });
+export const aisheSurveySchema = z.object({
+  year: z.number().int(),
+  canEdit: z.boolean(),
+  /** The year's survey is marked filed: its answers no longer change. */
+  filed: z.boolean(),
+  answers: aisheAnswersSchema,
+  listsVersion: z.string(),
+  /** Each block with the lines the sheet prints of it and what it still lacks; none lacking: complete. */
+  blocks: z.array(z.object({ code: z.enum(AISHE_BLOCKS), lines: z.array(aisheLineSchema), missing: z.array(missingLineSchema) })),
+  /** The form's own checks that these records would not pass. */
+  warnings: z.array(missingLineSchema),
+  /** The last sheet made for the year, and whether answers were saved after it. */
+  sheet: z.object({ generatedAt: z.string().datetime(), behind: z.boolean() }).nullable(),
+});
+export type AisheSurvey = z.infer<typeof aisheSurveySchema>;
 
 /* The home ------------------------------------------------------------------- */
 

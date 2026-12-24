@@ -20,7 +20,7 @@ type Lists = { programmes: { id: string; code: string; durationYears?: number }[
  * reset the entry year, the semester and the division of whoever was given a new roll number. What differs from the
  * seat held is listed before it is saved.
  */
-export function SeatForm({ student: first, seats, unseated, ...lists }: Lists & Seats & { student: string }) {
+export function SeatForm({ student: first, seats, unseated, list, ...lists }: Lists & Pick<Seats, "seats" | "unseated"> & { student: string; /** The list as it stands on the page, to come back to. */ list: string }) {
   const t = useT();
   const [student, setStudent] = useState(first);
   // A form set back by the browser shows the seat held again, so what is listed as changing starts again with it.
@@ -29,6 +29,7 @@ export function SeatForm({ student: first, seats, unseated, ...lists }: Lists & 
   const known = seat !== null || unseated.some((u) => u.studentMembershipId === student);
   return (
     <form id="seat" action={saveSeatAction} onReset={() => { setStudent(first); setRound((n) => n + 1); }} className="grid scroll-mt-24 gap-3 sm:grid-cols-3">
+      <input type="hidden" name="list" value={list} />
       <SelectField label={t("academics.colStudent")} name="studentMembershipId" required defaultValue={known ? first : ""} onChange={(e) => setStudent(e.target.value)}>
         <option value="">{t("academics.chooseSeatStudent")}</option>
         {unseated.map((u) => <option key={u.studentMembershipId} value={u.studentMembershipId}>{`${u.name}${u.studentCode ? ` · ${u.studentCode}` : ""}`}</option>)}

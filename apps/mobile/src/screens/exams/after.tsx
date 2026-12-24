@@ -9,11 +9,13 @@ import { unwrap } from "@/lib/query";
 import { useLocale, useT } from "@/lib/i18n";
 import { usePrivateScreen } from "@/lib/private-screen";
 import { useTheme } from "@/lib/theme";
+import { formatDate } from "@/lib/dates";
+import { useZone } from "@/lib/institution";
 import { Chips, Notice, formatDateKey } from "../staff/shared";
 import { Pill } from "../family/shared";
 import { ModuleOffScreen, OfflineDecisionNote, useModuleOn } from "@/screens/shared/desk";
 import { demandStatusLabel } from "../shared/fees";
-import { BACKLOG_KEY, REVAL_KIND_KEY, REVAL_OUTCOME_KEY, marks as said } from "./words";
+import { BACKLOG_KEY, REVAL_KIND_KEY, REVAL_OUTCOME_KEY, marks as said, missedText } from "./words";
 
 type Outcome = "PROVIDED" | "UNCHANGED" | "CHANGED";
 
@@ -81,7 +83,7 @@ export function ExamAfterScreen() {
               </Text>
             ) : null}
             {openBacklogs.slice(0, 30).map((b) => (
-              <Row key={b.id} title={`${b.studentName} · ${b.courseCode}`} caption={[b.courseName, t("deskParity.backlogAttempts", { count: b.attempts }), t("deskParity.backlogLastDay", { date: formatDateKey(b.lastDay, locale) }), ...(b.waitsForMarks ? [t("examCell.waitsForMarks")] : [])].join(" · ")} right={<Pill label={t(BACKLOG_KEY[b.status]!)} tone="warn" />} />
+              <Row key={b.id} title={`${b.studentName} · ${b.courseCode}`} caption={[b.courseName, t("deskParity.backlogAttempts", { count: b.attempts }), t("deskParity.backlogLastDay", { date: formatDateKey(b.lastDay, locale) }), ...(b.waitsForMarks ? [t("examCell.waitsForMarks")] : []), ...(b.missed ? [missedText(t, b.missed)] : [])].join(" · ")} right={<Pill label={t(BACKLOG_KEY[b.status]!)} tone="warn" />} />
             ))}
             {openBacklogs.length > 30 && (d.backlogsTotal ?? 0) <= d.backlogs.length ? (
               <Text variant="xs" tone="muted">
@@ -98,8 +100,8 @@ export function ExamAfterScreen() {
 /** One revaluation asked: the facts, the outcome chips (a photocopy's one outcome; a revaluation's two), the new mark, the note. */
 function RevaluationCard({ row, canWrite, onDone }: { row: RevaluationRow; canWrite: boolean; onDone: (n: { tone: "ok" | "danger"; text: string }) => void }) {
   const t = useT();
+  const zone = useZone();
   const th = useTheme();
-  const { locale } = useLocale();
   const qc = useQueryClient();
   const options: Outcome[] = row.kind === "PHOTOCOPY" ? ["PROVIDED"] : ["UNCHANGED", "CHANGED"];
   const [open, setOpen] = useState(false);
@@ -131,7 +133,7 @@ function RevaluationCard({ row, canWrite, onDone }: { row: RevaluationRow; canWr
   });
   return (
     <View style={{ gap: th.space[2], paddingVertical: th.space[2], borderTopWidth: 1, borderColor: th.border }}>
-      <Row title={`${row.studentName} · ${row.courseCode}`} caption={[row.sessionName, t(REVAL_KIND_KEY[row.kind]!), row.oldExternalMilli === null ? null : t("deskParity.revalOldMark", { marks: row.oldExternalMilli / 1000 }), t("deskParity.askedOn", { date: formatDateKey(row.askedAt.slice(0, 10), locale) }), row.demandStatus ? `${t("deskParity.revalFee")} ${demandStatusLabel(t, row.demandStatus)}` : null].filter(Boolean).join(" · ")} />
+      <Row title={`${row.studentName} · ${row.courseCode}`} caption={[row.sessionName, t(REVAL_KIND_KEY[row.kind]!), row.oldExternalMilli === null ? null : t("deskParity.revalOldMark", { marks: row.oldExternalMilli / 1000 }), t("deskParity.askedOn", { date: formatDate(row.askedAt, zone) }), row.demandStatus ? `${t("deskParity.revalFee")} ${demandStatusLabel(t, row.demandStatus)}` : null].filter(Boolean).join(" · ")} />
       {error ? (
         <Text variant="sm" tone="danger" accessibilityLiveRegion="polite">
           {error}

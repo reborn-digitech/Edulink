@@ -503,6 +503,13 @@ export async function carryPlace(tx: Tx, input: { schoolId: string; from: string
   return { stockMoved, assetsMoved: assets.length };
 }
 
+/** Whether the stores keep anything in this room, by its name or by one read as it. */
+export async function storesUseRoom(tx: Tx, schoolId: string, room: { name: string }): Promise<boolean> {
+  const [rooms, inUse] = await Promise.all([roomsHere(tx, schoolId), placesInUse(tx, schoolId)]);
+  const roomOf = roomReader(rooms);
+  return inUse.some((p) => p === room.name || roomOf(p)?.name === room.name);
+}
+
 /** The places in use that are no room of the college, with what each holds, for the office to say which are a room under another name. */
 async function unplacedPlaces(schoolId: string): Promise<InventoryUnplaced[]> {
   const { unplaced } = await placesByRoom(schoolId);

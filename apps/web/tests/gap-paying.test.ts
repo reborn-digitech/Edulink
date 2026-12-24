@@ -139,7 +139,7 @@ describe("EXTRA-P05: Farhan, 20, pays his own college fees from his own login", 
     await self(farhan);
     const money = await draw(StudentMoneyPage());
     expect(money).toContain(t("collegeOffice.moneyHowToPay").replaceAll("'", "&#x27;"));
-    const fees = await draw(StudentFeesPage());
+    const fees = await draw(StudentFeesPage({}));
     expect(fees).not.toContain(t("fees.pupilNotAllowedOff"));
     expect(fees).not.toContain(t("fees.pupilAskGrownUp"));
     for (const words of ["ZZ Odd semester", "₹12,000", 'data-testid="fees-pay-online"', 'data-testid="fees-pay-upi"', "ZZ Bank, A/c 1234"]) expect(fees).toContain(words);
@@ -263,7 +263,7 @@ describe("EXTRA-P05: who may, by the one rule", () => {
     const due = await demand(college, s, "ZZ A", 1_000);
     await self(s);
     const why = "Your date of birth is not on your college";
-    expect(await draw(StudentFeesPage())).toContain(why);
+    expect(await draw(StudentFeesPage({}))).toContain(why);
     const money = await draw(StudentMoneyPage());
     expect(money).toContain(why);
     expect(money).not.toContain('href="/student/fees"');
@@ -294,7 +294,7 @@ describe("EXTRA-P05: who may, by the one rule", () => {
     const view = await pupilFees(ctx);
     expect(view.allowed).toBe(true);
     expect(view.pay).toBeUndefined();
-    const page = await draw(StudentFeesPage());
+    const page = await draw(StudentFeesPage({}));
     expect(page).toContain(t("fees.pupilAskGrownUp"));
     expect(page).not.toContain('data-testid="fees-pay-');
     await expect(startUpiPayment(ctx, { studentMembershipId: s.m, demandIds: [due] })).rejects.toThrow("fees.refuseFamily");

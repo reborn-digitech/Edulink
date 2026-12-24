@@ -1,4 +1,5 @@
 import "server-only";
+import { missedPapersSchema, type MissedPaper } from "@edulink/contracts";
 import { db } from "./db";
 import { attendanceRows } from "./academics-attendance";
 import { formCourses, papersToSit } from "./exam-cell";
@@ -11,7 +12,8 @@ import { sittingKey, type Sitting, type SittingKey } from "./marks-plan";
  * A SUBJECT BARRED FOR ATTENDANCE IS ATTENDED AGAIN (the owner, 23 December 2026: "Classes again"). The student attends
  * its classes with the next batch, reaches the limit, and then sits its examination. Nothing of this is stored: what
  * counts is the LAST thing that happened to the student in the subject, read from the forms, the results and the
- * condonations. A bar with no sitting after it means classes again; once the student has been entered for its
+ * condonations. A student whose whole form was kept back has no mark on a form, so the shortage is read from the paper
+ * missed (exam-missed-papers.ts). A bar with no sitting after it means classes again; once the student has been entered for its
  * examination it is an ordinary old paper, and so it is where the shortage was condoned afterwards, or where the
  * classes were attended again up to the limit and that term's form was never sent.
  */
@@ -19,10 +21,28 @@ import { sittingKey, type Sitting, type SittingKey } from "./marks-plan";
 /** A bar and the class it came from. `lifted`: condoned since, or its classes attended again up to the limit; never looked at on a caller's transaction (`client`). */
 export type Bar = { sessionId: string; termId: string; termName: string; percent: number | null; threshold: number | null; lifted: boolean };
 
+/** The sessions in which a student was not entered for an old paper (Backlog.missedJson), the newest last. */
+export const readMissed = (raw: string | null): MissedPaper[] => missedPapersSchema.safeParse(readJson<unknown>(raw, [])).data ?? [];
+/** Of students: those attendance ever kept from a paper, whether the subject alone was left off a form or no form was sent. Cheap at a college where nobody was. */
+export const EVER_SHORT = { OR: [{ examForms: { some: { coursesJson: { contains: "BARRED" } } } }, { examBacklogs: { some: { missedJson: { contains: "SHORT" } } } }] };
+
 /** From the day a session's forms are locked, what is on them has happened. */
 const LOCKED = ["CONDUCT", "ASSESSMENT", "PUBLISHED", "CLOSED"];
 const SESSION = { select: { id: true, termId: true, createdAt: true } } as const;
 type Session = { id: string; termId: string; createdAt: Date };
+type Event = Sitting & { session: Session; bar?: { percent: number | null; threshold: number | null } };
+
+/** The papers missed for a shortage with no form that says so, each as a bar of the session it was missed in. */
+async function shortEvents(schoolId: string, papers: readonly Sitting[], client: typeof db): Promise<Event[]> {
+  const rows = await client.backlog.findMany({ where: { schoolId, studentMembershipId: { in: [...new Set(papers.map((p) => p.studentMembershipId))] }, missedJson: { contains: "SHORT" } }, select: { studentMembershipId: true, courseId: true, missedJson: true } });
+  const short = rows.flatMap((b) => readMissed(b.missedJson).filter((m) => m.reason === "SHORT").map((m) => ({ ...b, ...m })));
+  if (short.length === 0) return [];
+  const sessions = new Map((await client.examSession.findMany({ where: { schoolId, id: { in: [...new Set(short.map((m) => m.sessionId))] } }, ...SESSION })).map((x) => [x.id, x]));
+  return short.flatMap((m) => {
+    const session = sessions.get(m.sessionId);
+    return session ? [{ studentMembershipId: m.studentMembershipId, courseId: m.courseId, session, bar: { percent: m.percent, threshold: m.threshold } }] : [];
+  });
+}
 
 /**
  * The bar each of these papers stands under, by `sittingKey`; one with none is not in the answer. With `beforeTerm`,
@@ -38,7 +58,6 @@ export async function barsStanding(schoolId: string, papers: readonly Sitting[],
     where: { schoolId, studentMembershipId: { in: [...new Set(papers.map((p) => p.studentMembershipId))] }, coursesJson: { contains: "BARRED" }, session: { status: { in: LOCKED } } },
     select: { status: true, studentMembershipId: true, coursesJson: true, eligibilityJson: true, session: SESSION },
   });
-  type Event = Sitting & { session: Session; bar?: { percent: number | null; threshold: number | null } };
   // As publishRun takes them: an approved form, or one with nothing left to sit, which was never sent.
   const bars = forms
     .filter((f) => f.status === "APPROVED" || papersToSit(f.coursesJson).length === 0)
@@ -49,6 +68,7 @@ export async function barsStanding(schoolId: string, papers: readonly Sitting[],
         return { studentMembershipId: f.studentMembershipId, courseId: c.courseId, session: f.session, bar: { percent: figure?.percent ?? null, threshold: figure?.threshold ?? null } };
       });
     })
+    .concat(await shortEvents(schoolId, papers, client))
     .filter((e) => asked.has(sittingKey(e)));
   if (bars.length === 0) return out;
   const barred = new Set(bars.map(sittingKey));
@@ -171,7 +191,7 @@ export async function withoutEarlierClass<L extends { termId: string }>(schoolId
   const before = new Set(terms.filter((x) => x.startsOn < now).map((x) => x.id));
   const earlier = new Set([...locks].filter(([, lock]) => before.has(lock.termId)).map(([key]) => key));
   if (earlier.size === 0) return locks;
-  const regs = (await db.courseRegistration.findMany({ where: { schoolId, termId, status: "REGISTERED", student: { examForms: { some: { coursesJson: { contains: "BARRED" } } } } }, select: { studentMembershipId: true, offering: { select: { courseId: true } } } }))
+  const regs = (await db.courseRegistration.findMany({ where: { schoolId, termId, status: "REGISTERED", student: EVER_SHORT }, select: { studentMembershipId: true, offering: { select: { courseId: true } } } }))
     .map((r) => ({ studentMembershipId: r.studentMembershipId, courseId: r.offering.courseId }))
     .filter((r) => earlier.has(sittingKey(r)));
   const bars = await barsStanding(schoolId, regs, { beforeTerm: termId });

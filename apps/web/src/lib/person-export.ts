@@ -21,6 +21,7 @@ import { pupilFees } from "./fees-family";
 import { familyCertificates } from "./certificates";
 import { familyRequests } from "./certificate-requests";
 import { casesExport } from "./cases/export";
+import { myExams } from "./exam-cell-after";
 
 /**
  * A person's own data as one document — the DPDP Act's section 11, the
@@ -159,6 +160,14 @@ export async function personExport(ctx: Reader, studentMembershipId?: string | n
   // ---- the papers issued and the papers asked for, for either reader (an adult's guardian is refused the export).
   put("certificates", (await familyCertificates(ctx)).items.filter((c) => c.studentMembershipId === id));
   put("certificateRequests", await section(async () => (await familyRequests(ctx, ctx.role === "PARENT" ? id : undefined)).items));
+  // ---- a college's results still to come and the papers to sit again, as "My exams" shows them; no section where there are none.
+  if (enrolments) {
+    const exams = await section(async () => {
+      const { heldBack = [], backlogs } = await myExams(ctx, ctx.role === "PARENT" ? id : undefined);
+      return { heldBack, backlogs };
+    });
+    if ("backlogs" in exams && exams.heldBack.length + exams.backlogs.length > 0) put("examsToCome", exams);
+  }
   // ---- their own complaint or order at a college's case desk (24 Dec 2026): no section at all while there is none.
   const cases = await casesExport({ schoolId: subject.schoolId, studentMembershipId: id, role: ctx.role });
   if (cases) put("cases", cases);

@@ -35,8 +35,10 @@ export default async function StructuresPage({ searchParams }: { searchParams: P
   const [t, locale, kind] = await Promise.all([getT(), getLocale(), institutionKindOf(ctx.schoolId)]);
   const { ok, error } = await searchParams;
   if (!isCollegeKind(kind ?? "SCHOOL")) return <NotCollege t={t} />;
-  const [list, heads, programmes, settings] = await Promise.all([listCollegeStructures(ctx), listHeads(ctx.schoolId), db.programme.findMany({ where: { schoolId: ctx.schoolId, archivedAt: null }, orderBy: { code: "asc" }, select: { id: true, code: true, name: true } }), officeSettings(ctx.schoolId)]);
-  const name = new Map(programmes.map((p) => [p.id, `${p.code} · ${p.name}`]));
+  const [list, heads, everyProgramme, settings] = await Promise.all([listCollegeStructures(ctx), listHeads(ctx.schoolId), db.programme.findMany({ where: { schoolId: ctx.schoolId }, orderBy: { code: "asc" }, select: { id: true, code: true, name: true, archivedAt: true } }), officeSettings(ctx.schoolId)]);
+  // A closed programme keeps its name on what is on record; a new structure is offered for the open ones alone.
+  const programmes = everyProgramme.filter((p) => !p.archivedAt);
+  const name = new Map(everyProgramme.map((p) => [p.id, `${p.code} · ${p.name}`]));
   const canWrite = ctx.role !== "PRINCIPAL";
   const toConfirm = canWrite ? await yearsToConfirm(ctx) : [];
   const notPlaced = canWrite ? await studentsNotPlaced(ctx.schoolId) : [];

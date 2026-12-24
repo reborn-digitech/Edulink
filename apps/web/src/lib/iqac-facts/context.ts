@@ -99,7 +99,7 @@ export async function factsContext(schoolId: string, windowFrom: string, windowT
   const [people, activities, programmes] = await Promise.all([
     sessionsOf(schoolId, years).then((sessions) => readPeople({ schoolId, zone, autonomous, begun, sessions })),
     readActivities(schoolId, windowFrom, windowTo),
-    readProgrammes(schoolId),
+    readProgrammes(schoolId, years[0]!, years[years.length - 1]!),
   ]);
   return {
     schoolId,

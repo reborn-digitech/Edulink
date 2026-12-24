@@ -1,5 +1,6 @@
 import { itemKey, type CouncilView } from "@edulink/contracts";
 import type { Translate } from "@/lib/i18n/dictionary";
+import { dateKeyInZone } from "@/lib/dates";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -14,7 +15,7 @@ import { saveWorksheetAction } from "@/app/(app)/iqac/documents/council-actions"
  * qualitative ones the HOD self-assesses and writes. Shared by the IQAC's
  * /iqac/documents/{pci|bci|ncte|nba} and the HOD's /hod/nba.
  */
-export function CouncilWorksheet({ t, locale, view, back }: { t: Translate; locale: string; view: CouncilView; back: string }) {
+export function CouncilWorksheet({ t, locale, zone, view, back }: { t: Translate; locale: string; /** The college's time zone, whose day a save is of. */ zone: string; view: CouncilView; back: string }) {
   const tt = keyed(t);
   const ns = view.kind === "BCI_RETURN" ? "bciItem" : view.kind === "NCTE_RETURN" ? "ncteItem" : "nbaItem";
   const nba = view.kind === "NBA_SAR";
@@ -40,7 +41,7 @@ export function CouncilWorksheet({ t, locale, view, back }: { t: Translate; loca
         <p className="text-sm text-fg-muted">{t("councilFilings.noWorksheet")}</p>
       ) : (
         <Card>
-          <CardHeader title={nba ? t("councilFilings.criteriaTitle") : t("councilFilings.checklistTitle")} description={view.canEdit ? (view.updatedAt ? t("councilFilings.updatedOn", { date: day(view.updatedAt.slice(0, 10), locale) }) : undefined) : view.signedOff ? t("councilFilings.refuseSignedOff") : view.withPrincipal ? t("councilFilings.refuseWithPrincipal") : t("councilFilings.readOnly")} />
+          <CardHeader title={nba ? t("councilFilings.criteriaTitle") : t("councilFilings.checklistTitle")} description={view.canEdit ? (view.updatedAt ? t("councilFilings.updatedOn", { date: day(dateKeyInZone(new Date(view.updatedAt), zone), locale) }) : undefined) : view.signedOff ? t("councilFilings.refuseSignedOff") : view.withPrincipal ? t("councilFilings.refuseWithPrincipal") : t("councilFilings.readOnly")} />
           <CardBody>
             <form action={saveWorksheetAction} className="space-y-4">
               <input type="hidden" name="back" value={back} />

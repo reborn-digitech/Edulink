@@ -196,6 +196,10 @@ const marksLines = (t: Translate, m: CourseByParts): string[] => [m.total?.met =
 /** The degree's sentence: no class where the programme gives none by its average, and no average where there is none. */
 function degreeText(data: Paper["data"], t: Translate): string {
   const said = { name: data.student.name, programme: data.student.programme ?? "—", year: data.yearOfPassing ?? "—" };
+  if (data.noDegree) {
+    if (data.classBy !== "PERCENT") return t("examCell.awardText", { ...said, cgpa: data.cgpa?.toFixed(2) ?? "—", cls: clsText(data.cls, t) });
+    return data.cgpa === null ? t("examCell.awardTextPlain", said) : t("examCell.awardTextNoClass", { ...said, cgpa: data.cgpa.toFixed(2) });
+  }
   if (data.classBy !== "PERCENT") return t("examCell.degreeText", { ...said, cgpa: data.cgpa?.toFixed(2) ?? "—", cls: clsText(data.cls, t) });
   return data.cgpa === null ? t("examCell.degreeTextPlain", said) : t("examCell.degreeTextNoClass", { ...said, cgpa: data.cgpa.toFixed(2) });
 }
@@ -223,7 +227,7 @@ function examDocumentPage({ row, data }: Paper, t: Translate, origin: string) {
     <>
       <Text style={styles.college}>{data.college.name}</Text>
       {data.college.university ? <Text style={styles.university}>{data.college.autonomous ? t("examCell.pdfAutonomousUnder", { university: data.college.university }) : data.college.university}</Text> : null}
-      <Text style={styles.title}>{t(KIND_TITLE[data.kind])}</Text>
+      <Text style={styles.title}>{t(data.noDegree ? "examCell.docAward" : KIND_TITLE[data.kind])}</Text>
       <View style={styles.facts}>
         <Fact label={t("examCell.pdfSerial")} value={row.serial} />
         <Fact label={t("examCell.pdfName")} value={data.student.name} />
@@ -269,6 +273,7 @@ function examDocumentPage({ row, data }: Paper, t: Translate, origin: string) {
               </View>
             ))}
             {term.barred ? <Text style={{ fontSize: 8.5, paddingHorizontal: 4, paddingTop: 4 }}>{t("examCell.barredInTerm", { courses: courseNames(term.barred) })}</Text> : null}
+            {term.notEntered ? <Text style={{ fontSize: 8.5, paddingHorizontal: 4, paddingTop: 4 }}>{t("examCell.notEnteredInTerm", { courses: courseNames(term.notEntered) })}</Text> : null}
             <View style={styles.summary} wrap={false}>
               <Text>{t("examCell.pdfSgpa", { sgpa: term.sgpa?.toFixed(2) ?? "—" })}</Text>
               {term.oldPaperCredits ? null : <Text>{t("examCell.pdfCreditsEarned", { credits: term.credits })}</Text>}
@@ -299,7 +304,7 @@ function examDocumentPage({ row, data }: Paper, t: Translate, origin: string) {
 
 export async function renderExamDocumentPdf(paper: Paper, t: Translate, origin: string): Promise<Buffer> {
   ensureFonts();
-  return renderToBuffer(<Document title={t(KIND_TITLE[paper.data.kind])}>{examDocumentPage(paper, t, origin)}</Document>);
+  return renderToBuffer(<Document title={t(paper.data.noDegree ? "examCell.docAward" : KIND_TITLE[paper.data.kind])}>{examDocumentPage(paper, t, origin)}</Document>);
 }
 
 /** A class's grade cards in one file, each starting on a page of its own. */

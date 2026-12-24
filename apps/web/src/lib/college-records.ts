@@ -12,6 +12,7 @@ import { myStudentConsent } from "./student-consent";
 import type { ActiveContext } from "./session";
 import { isModuleOn } from "./modules";
 import { programmeCompletion } from "./exam-cell-after";
+import { lastSemester } from "./programme-facts";
 import { dateKeyInZone, isDateKey, todayKey } from "./dates";
 import { RuleRefusal } from "./rule-refusal";
 
@@ -66,13 +67,13 @@ const COMPLETION_KINDS: readonly string[] = ["PROVISIONAL", "COURSE_COMPLETION"]
  */
 async function earlierTermsMayBeMissing(schoolId: string, studentMembershipId: string): Promise<boolean> {
   const [seat, results, student] = await Promise.all([
-    db.studentProgramme.findFirst({ where: { schoolId, studentMembershipId }, select: { semester: true, programme: { select: { durationYears: true } } } }),
+    db.studentProgramme.findFirst({ where: { schoolId, studentMembershipId }, select: { semester: true, programme: { select: { durationYears: true, months: true } } } }),
     db.courseResult.findMany({ where: { schoolId, studentMembershipId, kind: "REGULAR", run: { status: "PUBLISHED" } }, distinct: ["courseId"], select: { courseId: true } }),
     db.membership.findFirstOrThrow({ where: { id: studentMembershipId, schoolId }, select: { leftAt: true, school: { select: { timezone: true } } } }),
   ]);
   if (!seat) return true;
   // Whatever earlier term is missing here, a programme of six semesters is not completed by somebody seated in the third.
-  if (seat.semester < seat.programme.durationYears * 2) return false;
+  if (seat.semester < lastSemester(seat.programme)) return false;
   const today = todayKey(student.school.timezone);
   const [courses, taken] = await Promise.all([
     db.course.findMany({ where: { schoolId, id: { in: results.map((r) => r.courseId) } }, select: { semester: true } }),

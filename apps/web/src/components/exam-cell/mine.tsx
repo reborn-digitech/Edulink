@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/states";
 import { PageHeader } from "@/components/ui/page-header";
 import type { Translate } from "@/lib/i18n/dictionary";
-import { BACKLOG_STATUS_KEY, CREDIT_STATUS_KEY, DOC_KIND_KEY, FORM_STATUS_KEY, Flash, Hidden, KIND_KEY, REVAL_KIND_KEY, REVAL_OUTCOME_KEY, TermResultCard, day, lastDayText, maySend, money, when } from "./parts";
+import { BACKLOG_STATUS_KEY, CREDIT_STATUS_KEY, FORM_STATUS_KEY, Flash, HELD_REASON_KEY, Hidden, KIND_KEY, REVAL_KIND_KEY, REVAL_OUTCOME_KEY, TermResultCard, day, docKey, lastDayText, maySend, missedText, money, when } from "./parts";
 import { addBacklogAction, askRevaluationAction, submitFormAction } from "@/app/(app)/exam-cell/actions";
 import { AttendAgainCard } from "@/components/academics/attend-again";
 import { DESK_KEY } from "@/components/college-office/parts";
@@ -30,7 +30,7 @@ const askable = (parts: MyExams["results"][number]["result"]["courses"][number][
  */
 export function MyExamsView({ data, t, locale, back, ok, error, switcher, title }: { data: MyExams; t: Translate; locale: string; back: string; ok?: string; error?: string; switcher?: ReactNode; title: string }) {
   const act = data.canAct;
-  const nothing = data.forms.length === 0 && data.results.length === 0 && data.tickets.length === 0;
+  const nothing = data.forms.length === 0 && data.results.length === 0 && !data.heldBack && data.tickets.length === 0;
   return (
     <div className="space-y-5">
       <PageHeader title={title} description={t("examCell.mineIntro", { name: data.name })} />
@@ -124,6 +124,16 @@ export function MyExamsView({ data, t, locale, back, ok, error, switcher, title 
           <CardHeader title={t("examCell.standingTitle")} description={t("examCell.standingLine", { cgpa: data.cgpa?.toFixed(2) ?? "—", credits: data.creditsEarned })} />
         </Card>
       ) : null}
+      {data.heldBack ? (
+        <Card>
+          <CardHeader title={t("examCell.mineHeldTitle")} />
+          <CardBody className="space-y-1 text-sm">
+            {data.heldBack.map((h) => (
+              <p key={h.sessionId}>{h.released ? t("examCell.mineHeldReleased", { session: h.sessionName }) : h.reason ? t("examCell.mineHeld", { session: h.sessionName, reason: t(HELD_REASON_KEY[h.reason]) }) : t("examCell.mineHeldNoReason", { session: h.sessionName })}</p>
+            ))}
+          </CardBody>
+        </Card>
+      ) : null}
       {data.results.map((r) => (
         <TermResultCard
           key={r.sessionId}
@@ -160,7 +170,7 @@ export function MyExamsView({ data, t, locale, back, ok, error, switcher, title 
             {data.documents.map((d) => (
               <p key={d.id}>
                 <a href={`/api/v1/exam-cell/documents/${d.id}/pdf`} className="font-medium text-accent-strong hover:underline">
-                  {t(DOC_KIND_KEY[d.kind]!)}
+                  {t(docKey(d))}
                 </a>{" "}
                 · {d.serial} · {day(d.issuedAt, locale)}
               </p>
@@ -188,7 +198,7 @@ export function MyExamsView({ data, t, locale, back, ok, error, switcher, title 
           <CardBody className="space-y-1 text-sm">
             {data.backlogs.map((b) => (
               <p key={b.id}>
-                {b.courseCode} {b.courseName} · {[t(BACKLOG_STATUS_KEY[b.status]!), lastDayText(t, b), b.waitsForMarks ? t("examCell.waitsForMarks") : null].filter(Boolean).join(" · ")}
+                {b.courseCode} {b.courseName} · {[t(BACKLOG_STATUS_KEY[b.status]!), lastDayText(t, b), b.waitsForMarks ? t("examCell.waitsForMarks") : null, missedText(t, b)].filter(Boolean).join(" · ")}
               </p>
             ))}
           </CardBody>

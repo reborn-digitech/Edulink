@@ -262,7 +262,7 @@ describe("NBA-02: a course outcome's level", () => {
     const of = (code: string) => section.table!.rows.find((r) => r[0] === code)![at];
     expect(of("ZZZ101")).toBe("Internal marks 30%, final examination 70%");
     // The printed page's wide column stays the list of programme outcomes.
-    expect(section.table!.head[section.table!.wide!]).toBe("PO attainment");
+    expect([section.table!.wide!].flat().map((i) => section.table!.head[i])).toEqual(["PO attainment"]);
     expect(of("AAA101")).toBe("Internal marks; the final examination's result is not published");
     await saveRules();
     const unset = (await councilDocument(id.college!, "NBA_SAR", year, id.dept!, { snapshot: "live" })).document;

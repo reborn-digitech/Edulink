@@ -6,7 +6,7 @@ This guide is for a head of department at a college, whose home is `/hod` ("Depa
 
 ## How do I read the department's state?
 
-Open `/hod`. The page is headed with your department's name and the current term. If you head no department yet it says "You head no department yet" and offers "My teaching"; the office names each department's head on its academics set-up page.
+Open `/hod`. The page is headed with your department's name and the current term. If you head no department yet it says "You head no department yet" and offers "My teaching"; the office names each department's head on its academics set-up page. If you head two departments, every list and figure here and on the pages below is of both: the page is headed with both names, each course says whose it is, and the teachers needed and the results stand under each department's own name.
 
 1. The four tiles: "Courses this term", "Course files behind", "Below the rule" (press it for the defaulters page) and "Condonations waiting" (press it for the condonations page).
 2. "The department's courses this term" lists each offering with its "Faculty" ("No faculty yet" when unstaffed), "Coverage" (weeks taught of planned, "Behind" when two or more weeks behind the term), "Internal marks" (the tests, countersigned and released, or "Locked") and "Below the rule". A course code opens its course file.
@@ -23,11 +23,13 @@ Open `/hod` and use the form under the courses table. It offers only your depart
 1. Choose the "Course" (shown with its semester), the "Division" or leave "Shared across divisions" for an elective, the "Faculty", the "Room" and the hours a week: "Lecture hours a week", "Tutorial hours a week", "Practical hours a week". "Capacity" is seats for an elective; blank means no limit.
 2. Press "Offer it".
 
-The offering appears in the table and on the faculty member's "My courses this term". The office puts its hours on the weekly timetable; lectures are made from the timetable when the faculty member first opens the day. An offering already made can be changed by the office on the academics pages.
+The offering appears in the table and on the faculty member's "My courses this term". The office puts its hours on the weekly timetable; lectures are made from the timetable when the faculty member first opens the day.
+
+"Change" on a course's row of the table changes its faculty member, room, division, capacity or hours. To hand a course over in the middle of a term, choose the new teacher and "The new teacher's first day": lectures before that day stay with whoever taught them, and both teachers are told. A teacher who already has a class at one of the course's hours is refused; move the hour first, or choose another. An offering made by mistake can be removed while nothing uses it: no student registered, no hour on the timetable, no test. The office can do the same.
 
 ## How do I arrange cover for a colleague who is away?
 
-Open `/hod`. "Lectures to cover on {date}" lists today's lectures of your department whose faculty member is "On leave" or "Absent" on the staff register, and who stands in.
+Open `/hod`. "Lectures to cover on {date}" lists today's lectures of your department, or of every department you head, whose faculty member is "On leave" or "Absent" on the staff register, and who stands in.
 
 1. Beside the lecture, choose "Who stands in" from the free colleagues, or leave "Nobody yet".
 2. Press "Save" beside it.
@@ -72,7 +74,7 @@ The office sets the department's floor on the academics set-up page: at or above
 
 Open `/faculty/mentoring` ("Mentoring"), or the "Mentoring" button on `/hod`. Below the existing groups the card "Form a mentoring group" says "A mentor and up to {max} students for the term."
 
-1. Give the group a "Name", choose the "Term" and the "Mentor".
+1. Give the group a "Name", choose the "Term" and the "Mentor", who must be of a department you head.
 2. Tick the "Students in the group" (each shown with their programme code).
 3. Press "Save the group".
 

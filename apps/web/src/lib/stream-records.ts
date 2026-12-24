@@ -28,7 +28,7 @@ import type { Role } from "./constants";
 import type { SchoolModuleCode } from "@edulink/contracts";
 import { lawInternshipSummary, nssSummary, practicalRecordSummary, teachingPracticeSummary } from "./stream-summaries";
 import { SEATED_NOW } from "./academics";
-import { attendedAgain } from "./attendance-bars";
+import { attendedAgain, EVER_SHORT } from "./attendance-bars";
 
 /**
  * STREAM RECORDS (the owner's decision of 5 October 2026; the codes and the
@@ -219,7 +219,7 @@ async function visitorsOf(schoolId: string, divisionIds: string[]): Promise<{ st
       term: { endsOn: { gte: todayKey(zone) } },
       offering: { divisionId: { in: divisionIds }, OR: [{ practicalHours: { gt: 0 } }, { course: { creditsP: { gt: 0 } } }, { slots: { some: { labBatchId: { not: null } } } }] },
       // Cheap for a college where nobody was ever barred from one subject.
-      student: { academicSeat: SEATED_NOW, examForms: { some: { coursesJson: { contains: "BARRED" } } } },
+      student: { academicSeat: SEATED_NOW, ...EVER_SHORT },
     },
     select: { studentMembershipId: true, termId: true, student: { select: { academicSeat: { select: { divisionId: true } }, user: { select: { name: true, preferredName: true } } } }, offering: { select: { divisionId: true, courseId: true, course: { select: { schemeId: true, semester: true } } } } },
   });

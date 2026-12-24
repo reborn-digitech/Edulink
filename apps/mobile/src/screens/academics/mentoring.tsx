@@ -8,6 +8,7 @@ import { useT } from "@/lib/i18n";
 import { Chips, Notice } from "../staff/shared";
 import { FLAG_KEY } from "./words";
 import { formatDate } from "@/lib/dates";
+import { useZone } from "@/lib/institution";
 
 /**
  * A mentor's groups on the phone (the college's academics, 4 Oct 2026) —
@@ -17,6 +18,7 @@ import { formatDate } from "@/lib/dates";
  */
 export function MentoringScreen() {
   const t = useT();
+  const zone = useZone();
   const qc = useQueryClient();
   const view = useQuery({ queryKey: ["academics", "mentoring"], queryFn: async () => mentoringSchema.parse(unwrap(await api().get("/api/v1/academics/mentoring"))) });
   const [student, setStudent] = useState<Record<string, string>>({});
@@ -37,12 +39,12 @@ export function MentoringScreen() {
       {notice ? <Notice text={notice.text} tone={notice.tone} /> : null}
       {view.isPending ? <Loading /> : null}
       {view.isError ? <Failed message={view.error.message} onRetry={() => void view.refetch()} /> : null}
-      {view.data && view.data.groups.length === 0 ? <Empty icon="users" title={t("academics.mentoringNone")} body={t("academics.mentoringNoneBody")} action={<Button label={t("common.retry")} variant="secondary" onPress={() => void view.refetch()} />} /> : null}
+      {view.data && view.data.groups.length === 0 ? <Empty icon="users" title={t("academics.mentoringNone")} body={t(view.data.canOrganise ? "academics.mentoringOnWeb" : "academics.mentoringNoneBody")} action={<Button label={t("common.retry")} variant="secondary" onPress={() => void view.refetch()} />} /> : null}
       {view.data?.groups.map((g) => {
         const who = student[g.id] ?? g.members[0]?.studentMembershipId ?? "";
         return (
           <Card key={g.id} title={g.name}>
-            <Text variant="sm" tone="muted">{t("academics.mentorLine", { name: g.facultyName, n: g.members.length })}</Text>
+            <Text variant="sm" tone="muted">{t(g.members.length === 1 ? "academics.mentorLineOne" : "academics.mentorLine", { name: g.facultyName, n: g.members.length })}</Text>
             {g.members.map((m) => (
               <Row key={m.studentMembershipId} title={m.name} caption={m.flag !== "NONE" ? t(FLAG_KEY[m.flag]!) : undefined} />
             ))}
@@ -55,7 +57,7 @@ export function MentoringScreen() {
               </>
             ) : null}
             {g.notes.slice(0, 5).map((n) => (
-              <Row key={n.id} title={n.studentName} caption={`${formatDate(n.at)} · ${n.note}`} />
+              <Row key={n.id} title={n.studentName} caption={`${formatDate(n.at, zone)} · ${n.note}`} />
             ))}
           </Card>
         );

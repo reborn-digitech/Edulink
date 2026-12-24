@@ -17,6 +17,7 @@ import { IqacFlash } from "@/components/iqac/parts";
 import { CouncilWorksheet } from "@/components/iqac/council-worksheet";
 import { NbaInsightsSection } from "@/components/iqac/insights";
 import { nbaInsights } from "@/lib/iqac-insights";
+import { schoolZone } from "@/lib/school-zone";
 import { FormerNote, NbaReportPage, nbaCourses } from "@/components/iqac/nba-report-page";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -105,7 +106,7 @@ export default async function HodNbaPage({ searchParams }: { searchParams: Promi
           </Card>
           <p className="text-sm text-fg-muted">{view.departmentName}</p>
           {insights ? <NbaInsightsSection t={t} insights={insights} role={ctx.role} locale={locale} simulatorHref={`/hod/nba/simulator?year=${view.year}${programme}`} /> : null}
-          <CouncilWorksheet t={t} locale={locale} view={view} back={`/hod/nba?year=${view.year}${view.departmentId ? `&departmentId=${view.departmentId}` : ""}${programme}`} />
+          <CouncilWorksheet t={t} locale={locale} zone={await schoolZone(ctx.schoolId)} view={view} back={`/hod/nba?year=${view.year}${view.departmentId ? `&departmentId=${view.departmentId}` : ""}${programme}`} />
         </>
       )}
     </div>

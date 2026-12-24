@@ -9,7 +9,7 @@ import { listProjects } from "./placement-projects";
 import { assertGuardianAccess } from "./tenancy";
 import { parentMaySee } from "./student-consent";
 import { addDaysToKey, isDateKey, todayKey } from "./dates";
-import { academicsCaller, academicsSettings, currentTerm, departmentOfMember, divisionNames, hodDepartment, loadAndRatios, nameOf, namesOf, teacherLoads, termView, timetableFor, zoneOf, type Caller } from "./academics";
+import { academicsCaller, academicsSettings, currentTerm, departmentsOfMember, divisionNames, hodDepartments, loadAndRatios, nameOf, namesOf, teacherLoads, termView, timetableFor, zoneOf, type Caller } from "./academics";
 import { attendanceRows, condonationsFor, lecturesFor } from "./academics-attendance";
 import { releasedMarksFor, toModerateFor } from "./academics-assessment";
 import { coverageBy } from "./academics-coursefile";
@@ -33,7 +33,7 @@ async function offeringSummaries(c: Caller, where: Record<string, unknown>, term
   if (!termId) return [];
   const offerings = await db.courseOffering.findMany({
     where: { schoolId: c.schoolId, termId, ...where },
-    select: { id: true, divisionId: true, facultyMembershipId: true, course: { select: { code: true, name: true } }, lock: { select: { id: true } }, components: { select: { moderatedAt: true, releasedAt: true } }, _count: { select: { registrations: { where: { status: "REGISTERED" } } } } },
+    select: { id: true, divisionId: true, facultyMembershipId: true, course: { select: { code: true, name: true, scheme: { select: { programme: { select: { departmentId: true } } } } } }, lock: { select: { id: true } }, components: { select: { moderatedAt: true, releasedAt: true } }, _count: { select: { registrations: { where: { status: "REGISTERED" } } } } },
     orderBy: { course: { code: "asc" } },
   });
   const ids = offerings.map((o) => o.id);
@@ -61,6 +61,7 @@ async function offeringSummaries(c: Caller, where: Record<string, unknown>, term
       locked: Boolean(o.lock),
       defaulters: short.length,
       short,
+      departmentId: o.course.scheme.programme.departmentId,
       facultyName: o.facultyMembershipId ? (names.get(o.facultyMembershipId) ?? null) : null,
     };
   });
@@ -83,24 +84,24 @@ export async function facultyHome(ctx: ActiveContext, day?: string): Promise<Fac
   // An earlier day's lectures, asked for by the web's day stepper (TA-059): a register not marked on its own day is
   // still reached; never a day after today.
   const shownDay = facultyDaySteps(day, today).day;
-  const [me, term, settings, deptId] = await Promise.all([
+  const [me, term, settings, deptIds] = await Promise.all([
     db.membership.findUniqueOrThrow({ where: { id: c.membershipId }, select: { user: { select: { name: true, preferredName: true } } } }),
     currentTerm(c.schoolId, today),
     academicsSettings(c.schoolId),
-    departmentOfMember(c.schoolId, c.membershipId),
+    departmentsOfMember(c.schoolId, c.membershipId),
   ]);
-  const [dept, todayLectures, offerings, groups, toModerate, loads] = await Promise.all([
-    deptId ? db.department.findUnique({ where: { id: deptId }, select: { name: true } }) : Promise.resolve(null),
+  const [depts, todayLectures, offerings, groups, toModerate, loads] = await Promise.all([
+    db.department.findMany({ where: { id: { in: deptIds }, schoolId: c.schoolId }, orderBy: { code: "asc" }, select: { name: true } }),
     lecturesFor(c, shownDay),
     offeringSummaries(c, { facultyMembershipId: c.membershipId }, term?.id ?? null, today, term),
     db.mentoringGroup.count({ where: { schoolId: c.schoolId, facultyMembershipId: c.membershipId, ...(term ? { termId: term.id } : {}) } }),
     toModerateFor(c),
-    teacherLoads(c.schoolId, term?.id ?? null, settings, [{ membershipId: c.membershipId, role: c.role, departmentId: deptId }]),
+    teacherLoads(c.schoolId, term?.id ?? null, settings, [{ membershipId: c.membershipId, role: c.role, departmentId: deptIds[0] ?? null }]),
   ]);
   const { hours, ...load } = loads.get(c.membershipId)!;
   return {
     name: nameOf(me.user),
-    departmentName: dept?.name ?? null,
+    departmentName: depts.map((d) => d.name).join(", ") || null,
     term: term ? termView(term, today) : null,
     today: todayLectures,
     offerings: offerings.map((o) => ({ offeringId: o.offeringId, courseCode: o.courseCode, courseName: o.courseName, divisionName: o.divisionName, registered: o.registered, planned: o.planned, taught: o.taught, behind: o.behind, components: o.components, moderated: o.moderated, released: o.released, locked: o.locked, defaulters: o.defaulters })),
@@ -134,25 +135,29 @@ async function departmentProjects(ctx: ActiveContext): Promise<HodHome["projects
 export async function hodHome(ctx: ActiveContext): Promise<HodHome> {
   const c = await academicsCaller(ctx, ["HOD"]);
   const today = todayKey(c.timeZone);
-  const [dept, term, settings] = await Promise.all([hodDepartment(c), currentTerm(c.schoolId, today), academicsSettings(c.schoolId)]);
+  const [depts, term, settings] = await Promise.all([hodDepartments(c), currentTerm(c.schoolId, today), academicsSettings(c.schoolId)]);
   // Whether the projects card is drawn at all (DS-7, 10 Oct 2026): the card's page says "Placement is not switched on" otherwise.
   const placementOn = await isModuleOn(c.schoolId, "PLACEMENT");
+  const [dept] = depts;
   if (!dept) return { department: null, term: term ? termView(term, today) : null, load: [], ratio: [], offerings: [], defaulters: 0, condonationsWaiting: 0, mentoringGroups: 0, mentees: 0, resultsAvailable: false, projects: [], placementOn };
-  const deptWhere = { course: { scheme: { programme: { departmentId: dept.id } } } };
+  const ids = depts.map((d) => d.id);
+  const deptWhere = { course: { scheme: { programme: { departmentId: { in: ids } } } } };
   const [{ load, ratios }, offerings, condonations, staff] = await Promise.all([
-    loadAndRatios(c.schoolId, term?.id ?? null, settings, dept.id),
+    loadAndRatios(c.schoolId, term?.id ?? null, settings, ids),
     offeringSummaries(c, deptWhere, term?.id ?? null, today, term),
     condonationsFor(c, "OPEN"),
-    db.departmentFaculty.findMany({ where: { departmentId: dept.id }, select: { membershipId: true } }),
+    db.departmentFaculty.findMany({ where: { departmentId: { in: ids } }, select: { membershipId: true } }),
   ]);
   const mentors = [...staff.map((s) => s.membershipId), c.membershipId];
-  const [results, projects] = await Promise.all([departmentResults(c.schoolId, dept.id), departmentProjects(ctx)]);
+  const [resultsBy, projects] = await Promise.all([Promise.all(depts.map(async (d) => ({ departmentId: d.id, name: d.name, results: (await departmentResults(c.schoolId, d.id)) ?? null }))), departmentProjects(ctx)]);
+  const results = resultsBy.find((r) => r.results)?.results ?? null;
   const [groups, mentees] = await Promise.all([
     db.mentoringGroup.count({ where: { schoolId: c.schoolId, facultyMembershipId: { in: mentors }, ...(term ? { termId: term.id } : {}) } }),
     db.mentoringMember.count({ where: { schoolId: c.schoolId, group: { facultyMembershipId: { in: mentors }, ...(term ? { termId: term.id } : {}) } } }),
   ]);
   return {
     department: { id: dept.id, code: dept.code, name: dept.name },
+    departments: depts.map(({ id, code, name }) => ({ id, code, name })),
     term: term ? termView(term, today) : null,
     load,
     ratio: ratios,
@@ -166,6 +171,7 @@ export async function hodHome(ctx: ActiveContext): Promise<HodHome> {
     // The exam cell's published results for the department (exam-cell-marks.ts resultsForDepartment), latest term first.
     resultsAvailable: results !== null,
     results,
+    ...(resultsBy.length > 1 ? { resultsBy } : {}),
     // Students' projects with their guides (the placement module's listProjects), while PLACEMENT is on.
     projects,
     placementOn,

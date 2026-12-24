@@ -3,7 +3,7 @@ import Link from "next/link";
 import { requireRole } from "@/lib/tenancy";
 import { isModuleOn } from "@/lib/modules";
 import { myPublicProfile } from "@/lib/faculty-profile";
-import { formatDateKey } from "@/lib/dates";
+import { dateKeyInZone, formatDateKey } from "@/lib/dates";
 import { getLocale, getT } from "@/lib/i18n/server";
 import { PageHeader } from "@/components/ui/page-header";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
@@ -64,7 +64,7 @@ export default async function FacultyProfilePage({ searchParams }: { searchParam
         <>
           <Card>
             <CardBody className="flex flex-wrap items-center gap-3 pt-5 text-sm">
-              <span className="text-fg">{mine.publishedAt ? t("collegeDesks.profilePublished", { date: formatDateKey(mine.publishedAt.slice(0, 10), { day: "numeric", month: "short", year: "numeric" }, locale) }) : t("collegeDesks.profileNotPublished")}</span>
+              <span className="text-fg">{mine.publishedAt ? t("collegeDesks.profilePublished", { date: formatDateKey(dateKeyInZone(new Date(mine.publishedAt), zone), { day: "numeric", month: "short", year: "numeric" }, locale) }) : t("collegeDesks.profileNotPublished")}</span>
               <ActionForm action={setPublicProfileAction}>
                 <input type="hidden" name="publish" value="1" />
                 <Button type="submit" size="sm">{t(mine.publishedAt ? "collegeDesks.profileRefresh" : "collegeDesks.profilePublish")}</Button>

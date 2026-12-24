@@ -188,6 +188,21 @@ describe("a college student's exams on the phone", () => {
     expect(await screen.findByText("Form submitted, without the subjects in which attendance is short.")).toBeTruthy();
   });
 
+  it("names a paper of the term the student was not entered for, and an old paper with no reason where the answer has none", async () => {
+    const [first] = mine().results;
+    const data = mine({ backlogs: [{ ...mine().backlogs[0]!, attempts: 0, missed: { sessionName: "ZZ Winter 2026" } }], results: [{ ...first, result: { ...first!.result, status: "ATKT", cls: null, notEntered: [{ code: "PHY101", name: "ZZ Mechanics" }] } }] });
+    await mountStaff(<CollegeExamsScreen />, "STUDENT", { "GET /api/v1/exam-cell/mine": () => json(data) }, { me: atCollege("STUDENT", ["EXAMS"]) });
+    expect(await screen.findByText("Not entered: PHY101 ZZ Mechanics")).toBeTruthy();
+    expect(screen.getByText(/not entered in ZZ Winter 2026(?!:)/)).toBeTruthy();
+  });
+
+  it("calls the paper of a diploma a certificate and that of a degree a degree certificate", async () => {
+    const [d] = mine().documents;
+    await mountStaff(<CollegeExamsScreen />, "STUDENT", { "GET /api/v1/exam-cell/mine": () => json(mine({ documents: [{ ...d!, kind: "DEGREE", serial: "DC/1", noDegree: true }, { ...d!, id: ID(41), kind: "DEGREE", serial: "DC/2" }] })) }, { me: atCollege("STUDENT", ["EXAMS"]) });
+    expect(await screen.findByText("Certificate")).toBeTruthy();
+    expect(screen.getByText("Degree certificate")).toBeTruthy();
+  });
+
   it("lists the classes to attend again, with the figure that barred the subject and how it stands this term", async () => {
     const row = { courseId: ID(1), courseCode: "PHY101", courseName: "ZZ Mechanics", barredTerm: "ZZ Odd 2026", percent: 62, threshold: 75, lastDay: "2034-01-20" };
     await mountStaff(<CollegeExamsScreen />, "STUDENT", { "GET /api/v1/exam-cell/mine": () => json(mine({ attendAgain: [{ ...row, thisTerm: "NOT_TAUGHT" }, { ...row, courseId: ID(2), courseCode: "PHY102", thisTerm: null }] })) }, { me: atCollege("STUDENT", ["EXAMS"]) });
@@ -203,6 +218,20 @@ describe("a college student's exams on the phone", () => {
     await mountStaff(<CollegeExamsScreen />, "STUDENT", { "GET /api/v1/exam-cell/mine": () => json(mine({ forms: [form], backlogs: [waiting] })) }, { me: atCollege("STUDENT", ["EXAMS"]) });
     expect(await screen.findByText("PHY203: by the university's order ZZ/Exam/41 of 01/09/2026")).toBeTruthy();
     expect(screen.getByText(/no paper to sit, waits for new marks from the college$/)).toBeTruthy();
+  });
+
+  it("says that a result is held back and why, that one released is still to come, and why an old paper was never sat", async () => {
+    const missed = { ...mine().backlogs[0]!, attempts: 0, missed: { sessionName: "ZZ Winter 2026", reason: "NOT_SENT" } };
+    const heldBack = [
+      { sessionId: ID(20), sessionName: "ZZ Winter 2026", reason: "MARK_MISSING", released: false },
+      { sessionId: ID(21), sessionName: "ZZ Summer 2026", reason: null, released: true },
+      { sessionId: ID(22), sessionName: "ZZ Winter 2025", reason: null, released: false },
+    ];
+    await mountStaff(<CollegeExamsScreen />, "STUDENT", { "GET /api/v1/exam-cell/mine": () => json(mine({ backlogs: [missed], heldBack })) }, { me: atCollege("STUDENT", ["EXAMS"]) });
+    expect(await screen.findByText("ZZ Winter 2026: this result is held back. Reason: an examination mark is still to come. It comes with a corrected result.")).toBeTruthy();
+    expect(screen.getByText(/ZZ Summer 2026: this result is no longer held back/)).toBeTruthy();
+    expect(screen.getByText(/ZZ Winter 2025: this result is held back. The college's exam cell gives the reason/)).toBeTruthy();
+    expect(screen.getByText(/not entered in ZZ Winter 2026: exam form not sent/)).toBeTruthy();
   });
 
   it("shows the charge for papers added after the fee was paid (EXAM-08)", async () => {
@@ -358,6 +387,18 @@ describe("the exam controller's home on the phone", () => {
     expect(screen.getByText("This run corrects a published result: the principal publishes it.")).toBeTruthy();
     // A session still taking forms has no result to read.
     expect(calls().some((c) => c.line.includes(`${ID(33)}/results`))).toBe(false);
+  });
+
+  it("says how many days a result has taken since the last paper, how long a late one took, and how many are held back", async () => {
+    const row = (id: number, over: Record<string, unknown>) => ({ id: ID(id), name: `ZZ Session ${id}`, kind: "REGULAR", termId: ID(80), termName: "ZZ Odd term", status: "CONDUCT", formOpensAt: at, formClosesAt: at, forms: 3, submitted: 3, approved: 3, publishedAt: null, ...over });
+    const days = (days: number, outOn: string | null) => ({ lastPaperOn: "2026-11-10", days, outOn, reason: null });
+    await mountStaff(<ExamCellHome />, "EXAM_CONTROLLER", {
+      "GET /api/v1/exam-cell": () => json({ autonomous: false, canWrite: true, canApproveGrace: false, signatureSet: true, terms: [], feeHeads: [], graceWaiting: [], sessions: [row(31, { resultDays: days(26, null), heldBack: 2 }), row(32, { status: "CLOSED", resultDays: days(46, "2026-12-26") }), row(33, { status: "CLOSED", resultDays: days(12, "2026-11-22") })] }),
+    }, { me: atCollege("EXAM_CONTROLLER", ["ACADEMICS", "EXAMS"]) });
+    expect(await screen.findByText(/result not out. Days so far: 26$/)).toBeTruthy();
+    expect(screen.getByText(/results held back: 2$/)).toBeTruthy();
+    // One out in its time needs no line.
+    expect(screen.getAllByText(/Days until the result/)).toHaveLength(1);
   });
 
   it("with no sessions offers the web, and with EXAMS off says so as the role's home", async () => {

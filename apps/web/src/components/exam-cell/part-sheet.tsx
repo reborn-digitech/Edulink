@@ -81,7 +81,7 @@ export function PartSheet({ t, sessionId, sheet, parts, back }: { t: Translate; 
                         ) : (
                           <Badge tone={m.entry1 && m.entry2 ? "danger" : "neutral"}>{t(m.entry1 && m.entry2 ? "examCell.mismatch" : "examCell.waitingEntry")}</Badge>
                         )}
-                        {sheet.canEnter ? <input name={`marks_${r.studentMembershipId}_${p.key}`} aria-label={t("examCell.yourEntryForPart", { name: r.name, part: p.name })} placeholder={t("examCell.entryPlaceholder")} className={fieldClass("block w-32")} /> : null}
+                        {sheet.canEnter || r.open ? <input name={`marks_${r.studentMembershipId}_${p.key}`} aria-label={t("examCell.yourEntryForPart", { name: r.name, part: p.name })} placeholder={t("examCell.entryPlaceholder")} className={fieldClass("block w-32")} /> : null}
                       </td>
                     );
                   })}
@@ -99,7 +99,7 @@ export function PartSheet({ t, sessionId, sheet, parts, back }: { t: Translate; 
               ))}
             </tbody>
           </table>
-          {sheet.canEnter ? (
+          {sheet.canEnter || sheet.rows.some((r) => r.open) ? (
             <div className="p-4">
               <Button type="submit">{t("examCell.saveEntry")}</Button>
             </div>

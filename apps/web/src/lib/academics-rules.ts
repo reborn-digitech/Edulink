@@ -16,7 +16,7 @@
  *     syllabus module's rule (behind when two or more weeks short).
  */
 
-import { FACULTY_DESIGNATIONS, STREAM_PRESETS, teachingHoursAsked, type AicteField, type AttainmentRules, type StreamCode, type TeachingHoursCouncil } from "@edulink/contracts";
+import { FACULTY_DESIGNATIONS, FIRST_DEGREE_LEVELS, STREAM_PRESETS, teachingHoursAsked, type AicteField, type AttainmentRules, type StreamCode, type TeachingHoursCouncil } from "@edulink/contracts";
 
 export type Mark = "PRESENT" | "ABSENT" | "LATE";
 
@@ -163,6 +163,7 @@ export function hoursCouncilOf(programmes: readonly NormProgramme[]): TeachingHo
 /** No stream is of design or of planning, so such a course is known by its name: "Machine design" of an M.Tech is neither. */
 const DESIGN = /\b[BM]\.?\s?Des(ign)?\b|\b(bachelor|master)s? of design\b/i;
 const PLANNING = /\b[BM]\.?\s?Plan(ning)?\b|\b(bachelor|master)s? of (\w+ (and \w+ )?)?planning\b/i;
+const COMPUTER_APPLICATIONS = /\bP\.?\s?G\.?\s?D\.?\s?C\.?\s?A\b|computer application/i;
 
 /**
  * The row of AICTE's table of teachers for a programme. BCA and MCA are of the management stream and have its numbers.
@@ -174,6 +175,8 @@ export function aicteFieldOf(p: NormProgramme): AicteField | null {
   const called = `${p.code ?? ""} ${p.name ?? ""}`;
   if (PLANNING.test(called)) return p.level === "UG" && (p.durationYears ?? 4) > 4 ? null : "PLANNING";
   if (DESIGN.test(called)) return "DESIGN";
+  // A PGDM is asked what an MBA is; a postgraduate diploma in computer applications is none, and has no row.
+  if (p.level === "PG_DIPLOMA" && COMPUTER_APPLICATIONS.test(called)) return "COMPUTER_APPLICATIONS";
   return p.stream === "ENGINEERING" || p.stream === "MANAGEMENT" ? p.stream : null;
 }
 
@@ -182,7 +185,7 @@ export function aicteFieldOf(p: NormProgramme): AicteField | null {
  * (ADMIT-05). Known by the degree's letters or its name; an integrated law degree (BBA LL.B.) answers to the Bar Council.
  */
 export function underUgcButAicte(p: { code: string; name: string; regulator: string; level: string }): boolean {
-  if (p.regulator !== "UGC" || p.level !== "UG") return false;
+  if (p.regulator !== "UGC" || !FIRST_DEGREE_LEVELS.includes(p.level)) return false;
   const called = `${p.code} ${p.name}`.replace(/\./g, "");
   return !/\bLL\s?B\b/i.test(called) && /\b(BBA|BCA|BMS)\b|\bbachelors? (of|in) (business administration|computer applications?|management studies)\b/i.test(called);
 }

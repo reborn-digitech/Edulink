@@ -577,4 +577,3 @@ export async function placeFromSheet(ctx: ActiveContext, input: { text: string; 
   }
   return settle(ctx, wanted, { preview: input.preview === true, correct: false, refused });
 }
-

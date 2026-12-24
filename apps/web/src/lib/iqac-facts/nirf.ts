@@ -5,14 +5,15 @@ import { db } from "../db";
 import { finishedInTime, type FinishedBatch } from "../final-year-results";
 import type { Translate, TranslationKey } from "../i18n/dictionary";
 import type { NirfFacts } from "../iqac-rules";
+import { naacLevelsOut, ranIn } from "../programme-facts";
 import { collegeZone, countedTeachers, leftOutOf, leftOutReason, onRolls, onStaff, rollOf, sessionsOf, staffOf, yearSpan, yearsHere, type StaffPerson } from "../on-the-rolls";
-import { academicYearAt, factsContext, TEACHER_ROLES, yearEnd, type GroupFacts, type UnsureCounts, type YearTeachers } from "./context";
+import { academicYearAt, factsContext, TEACHER_ROLES, type GroupFacts, type UnsureCounts, type YearTeachers } from "./context";
 import { people as peopleFacts, peopleByYear } from "./people";
 import { placement } from "./placement";
 
 /** The full-time teachers the ranking does not count, by why: the office can fill the records of the first two. */
 export type TeachersNotCounted = { noMasters: number; noQualification: number; oneSemester: number };
-type Figures = { inputs: NirfFacts; teachers: StaffPerson[]; notCounted: TeachersNotCounted; batches: FinishedBatch[]; /** The years of entry in the strength whose seats were the number typed on a course, no approval letter giving them. */ noLetter: number };
+type Figures = { inputs: NirfFacts; teachers: StaffPerson[]; notCounted: TeachersNotCounted; batches: FinishedBatch[]; /** The years of entry in the strength whose seats were the number typed on a course, no approval letter giving them. */ noLetter: number; /** The levels of the college's programmes that stand in neither the students nor the seats (naacLevelsOut). */ levelsOut: string[] };
 
 /** What the ranking's sheet and every page that shows its estimate read, over the same three years. */
 export type Ranking = Figures & {
@@ -67,6 +68,7 @@ export function rankingBasis(t: Translate, r: Ranking): RankingBasis {
       t("insights.nirfYears", { first: first!, second: second!, third: third! }),
       t(counted.length ? "insights.nirfBatches" : "insights.nirfNoBatch", { n: counted.length }),
       ...(counted.length && noFinals.length ? [t("insights.nirfNoFinals", { programmes: noFinals.join(", ") })] : []),
+      ...(r.levelsOut.length ? [t("insights.nirfLevelsOut", { levels: r.levelsOut.map((l) => t(`academics.level${l}` as TranslationKey)).join(", ") })] : []),
       ...line("nirfNoLetter", r.noLetter),
       ...line("nirfFinishNotKnown", sum((b) => b.notKnown)),
       ...line("nirfNoMasters", r.notCounted.noMasters),
@@ -83,11 +85,12 @@ export const nirfFacts = async (schoolId: string, gathered: Pick<GroupFacts, "fa
 async function figuresOf(schoolId: string, gathered: Pick<GroupFacts, "facts">, now: Date): Promise<Figures> {
   const zone = await collegeZone(schoolId);
   const year = Math.min(academicYearAt(now), academicYearAt(new Date()));
-  const [people, students, sessions, programmes, leftOut, seatsIn, batches] = await Promise.all([
+  const [{ kind }, people, students, sessions, programmes, leftOut, seatsIn, batches] = await Promise.all([
+    db.school.findUniqueOrThrow({ where: { id: schoolId }, select: { kind: true } }),
     staffOf(schoolId, TEACHER_ROLES, zone),
     rollOf(schoolId, zone),
     sessionsOf(schoolId, [year]),
-    db.programme.findMany({ where: { schoolId, OR: [{ archivedAt: null }, { archivedAt: { gt: yearEnd(year) } }] }, select: { id: true, intake: true, durationYears: true } }),
+    db.programme.findMany({ where: { schoolId, ...ranIn(year) }, select: { id: true, level: true, intake: true, durationYears: true } }),
     leftOutOf(schoolId, [year]),
     approvedSeats(schoolId),
     // The batches that passed out in the year and the two before it, as the placement figures beside them.
@@ -112,12 +115,15 @@ async function figuresOf(schoolId: string, gathered: Pick<GroupFacts, "facts">, 
   const women = (xs: { gender: string | null }[]) => { const known = xs.filter((x) => x.gender); return known.length ? (known.filter((x) => x.gender === "F").length / known.length) * 100 : null; };
   // N is the sanctioned strength of every year of every programme (TA-074), each year of study by the seats approved for
   // the year its students entered in (RANK-05), not one year's intake, which made a college of one teacher to sixty read
-  // one to twenty.
-  const batchSeats = programmes.flatMap((p) => Array.from({ length: Math.max(1, p.durationYears) }, (_, i) => ({ year: year - i, ...seatsIn(p, year - i) })));
+  // one to twenty. The students set against it are NAAC's own count (iqac-facts/people.ts), so the seats and the share of
+  // women leave out the same levels.
+  const out = naacLevelsOut(kind === "AUTONOMOUS_COLLEGE");
+  const levelsOut = out.filter((l) => programmes.some((p) => p.level === l));
+  const batchSeats = programmes.filter((p) => !out.includes(p.level)).flatMap((p) => Array.from({ length: Math.max(1, p.durationYears) }, (_, i) => ({ year: year - i, ...seatsIn(p, year - i) })));
   const strength = batchSeats.reduce((a, s) => a + s.seats, 0);
   const noLetter = new Set(batchSeats.filter((s) => s.from === "typed" && s.seats > 0).map((s) => s.year)).size;
   const intake = strength > 0 ? strength : null;
-  const out = gathered.facts.outgoing;
+  const outgoing = gathered.facts.outgoing;
   const shares = batches.filter((b) => b.admitted > 0).map((b) => (b.finished / b.admitted) * 100);
   const inputs: NirfFacts = {
     faculty: n || null,
@@ -126,12 +132,12 @@ async function figuresOf(schoolId: string, gathered: Pick<GroupFacts, "facts">, 
     f1: frac((x) => x <= 8),
     f2: frac((x) => x > 8 && x <= 15),
     f3: frac((x) => x > 15),
-    placedPct: out ? ((gathered.facts.placed ?? 0) / out) * 100 : null,
-    higherPct: out ? ((gathered.facts.higherStudies ?? 0) / out) * 100 : null,
+    placedPct: outgoing ? ((gathered.facts.placed ?? 0) / outgoing) * 100 : null,
+    higherPct: outgoing ? ((gathered.facts.higherStudies ?? 0) / outgoing) * 100 : null,
     // The average over the batches on record; with none there is no figure, never a nought.
     passInTimePct: shares.length ? shares.reduce((a, x) => a + x, 0) / shares.length : null,
-    womenStudentsPct: women(students.filter((x) => onRolls(x, sessions.get(year)!.odd))),
+    womenStudentsPct: women(students.filter((x) => !out.includes(x.seat?.level ?? "") && onRolls(x, sessions.get(year)!.odd))),
     womenFacultyPct: women(onStaffThen),
   };
-  return { inputs, teachers, notCounted, batches, noLetter };
+  return { inputs, teachers, notCounted, batches, noLetter, levelsOut };
 }

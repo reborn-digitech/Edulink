@@ -103,7 +103,8 @@ export function NotificationList({ items }: { items: NotificationItem[] }) {
                 <span className="flex items-center gap-2">
                   <span
                     className={cn(
-                      "min-w-0 truncate",
+                      // Two lines on a narrow screen: what happened often stands at the end of the title.
+                      "min-w-0 line-clamp-2 break-words sm:line-clamp-1",
                       item.read ? "font-medium text-fg" : "font-bold text-fg",
                     )}
                   >

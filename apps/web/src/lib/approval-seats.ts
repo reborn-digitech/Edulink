@@ -17,6 +17,9 @@ import { readJson } from "./json";
  * and a 0 on a letter (`from` "letter") admits nobody. Seats the principal gives beyond the number (supernumerary) are
  * never part of it.
  *
+ * A year before the programme's first (Programme.startYear) has no seats, whatever number is typed on it (`notBegun`),
+ * unless a letter gives that year some.
+ *
  * Nothing is copied back to the course: Programme.intake stays this year's typed number.
  */
 export type ApprovedSeats = {
@@ -34,6 +37,8 @@ export type ApprovedSeats = {
   missing: ApprovalBody[];
   /** Every body whose letter gives this year's seats, with its own number: the lowest of them is `seats`. */
   given: { body: ApprovalBody; seats: number; letter: string | null }[];
+  /** The programme is first taught in a later year: `seats` is 0 and is no number typed. */
+  notBegun?: true;
 };
 export type SeatsIn = (programme: { id: string; intake: number }, year: number) => ApprovedSeats;
 type Kept = { seats: number; letter: string | null; letterOn: string | null };
@@ -68,6 +73,7 @@ export async function approvedSeats(schoolId: string, client: Client = db): Prom
       select: {
         id: true,
         regulator: true,
+        startYear: true,
         approvedSeats: {
           where: { schoolId, approval: { state: "GRANTED", kind: { in: [...SEAT_LETTER_KINDS] } } },
           select: { seats: true, approval: { select: { id: true, kind: true, body: true, state: true, letterNumber: true, letterDate: true, fromSession: true, toSession: true, validUntil: true, appliedOn: true } } },
@@ -75,12 +81,13 @@ export async function approvedSeats(schoolId: string, client: Client = db): Prom
       },
     }),
   ]);
-  const of = new Map(programmes.map((p) => [p.id, { council: p.regulator, letters: p.approvedSeats.map((s) => ({ ...s.approval, seats: s.seats })).sort(newestLetterFirst) }]));
+  const of = new Map(programmes.map((p) => [p.id, { council: p.regulator, first: p.startYear, letters: p.approvedSeats.map((s) => ({ ...s.approval, seats: s.seats })).sort(newestLetterFirst) }]));
   return (programme, year) => {
-    const { council, letters } = of.get(programme.id) ?? { council: "UGC", letters: [] };
+    const { council, first, letters } = of.get(programme.id) ?? { council: "UGC", first: null, letters: [] };
     const here = letters.filter((l) => givesSeatsFor(l, year));
     const missing = [...(council === "UGC" ? [] : [council]), "UNIVERSITY"].filter((b): b is ApprovalBody => (APPROVAL_BODIES as readonly string[]).includes(b) && !here.some((l) => l.body === b));
     const latest = APPROVAL_BODIES.flatMap((body) => here.find((l): l is typeof l & { seats: number } => l.body === body && l.seats !== null) ?? []);
+    if (!latest.length && first !== null && year < first) return { seats: 0, letter: null, letterOn: null, typed: false, from: "typed", approvalId: null, body: null, missing, given: [], notBegun: true };
     if (!latest.length) return { ...typed(programme, year), missing };
     const lowest = latest.reduce((low, l) => (l.seats < low.seats ? l : low));
     return { seats: lowest.seats, letter: lowest.letterNumber, letterOn: lowest.letterDate, typed: false, from: "letter", approvalId: lowest.id, body: lowest.body as ApprovalBody, missing, given: latest.map((l) => ({ body: l.body as ApprovalBody, seats: l.seats, letter: l.letterNumber })) };

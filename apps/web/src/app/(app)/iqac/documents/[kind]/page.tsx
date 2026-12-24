@@ -19,6 +19,7 @@ import { DeskNav, IqacFlash, keyed } from "@/components/iqac/parts";
 import { CouncilWorksheet } from "@/components/iqac/council-worksheet";
 import { NbaInsightsSection, NirfInsightsSection } from "@/components/iqac/insights";
 import { nbaInsights, nirfInsights } from "@/lib/iqac-insights";
+import { schoolZone } from "@/lib/school-zone";
 import { FormerNote, NbaReportPage, nbaCourses } from "@/components/iqac/nba-report-page";
 
 const KINDS: Record<string, CollegeFilingKind> = { pci: "PCI_INSPECTION", bci: "BCI_RETURN", ncte: "NCTE_RETURN", nba: "NBA_SAR" };
@@ -127,7 +128,7 @@ export default async function CouncilPage({ params, searchParams }: { params: Pr
             </CardBody>
           </Card>
           {insights ? <NbaInsightsSection t={t} insights={insights} role={ctx.role} locale={locale} simulatorHref={`/iqac/simulator?kind=nba&year=${view.year}${of}`} /> : null}
-          <CouncilWorksheet t={t} locale={locale} view={view} back={back} />
+          <CouncilWorksheet t={t} locale={locale} zone={await schoolZone(ctx.schoolId)} view={view} back={back} />
         </>
       )}
     </div>

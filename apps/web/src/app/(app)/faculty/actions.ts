@@ -6,7 +6,7 @@ import { field, intField, runAction } from "@/lib/module-actions";
 import { RuleRefusal } from "@/lib/rule-refusal";
 import { addSingleClass, markLecture, removeSingleClass } from "@/lib/academics-attendance";
 import { parseTimeOfDay } from "@/lib/school-day";
-import { lockInternal, moderateComponent, releaseComponent, saveComponent, saveInternalMarks } from "@/lib/academics-assessment";
+import { lockInternal, moderateComponent, releaseComponent, removeComponent, saveComponent, saveInternalMarks } from "@/lib/academics-assessment";
 import { addCourseFileItem, reviewCourseFile, saveCoursePlan } from "@/lib/academics-coursefile";
 import { addMentoringNote, saveMentoringGroup } from "@/lib/academics-mentoring";
 import { discard, storeAttachments } from "@/lib/uploads";
@@ -69,6 +69,14 @@ export async function saveComponentAction(previous: FormState, form: FormData): 
     },
     { revalidate: [offeringPath(form, "marks")] },
   );
+}
+
+/** An internal test put there by mistake, taken off while nobody has a mark in it. */
+export async function removeComponentAction(previous: FormState, form: FormData): Promise<FormState> {
+  return answerForm(previous, form, async () => {
+    await removeComponent(await requireApiUser(), field(form, "componentId"));
+    return "academics.entryRemoved";
+  }, { revalidate: [offeringPath(form, "marks")] });
 }
 
 /** One component's marks from the grid ("mark:<membershipId>", blank skipped, "AB" absent) or a pasted sheet. */

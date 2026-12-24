@@ -112,6 +112,11 @@ export const meSchema = z.object({
    */
   schoolChecked: z.boolean().nullable().optional(),
   /**
+   * The ACTIVE school's time zone (24 Dec 2026): the phone writes the day of an instant, a result published at two at
+   * night, by it. Absent with no school on the session and from an older server, and then the phone's own zone is read.
+   */
+  timeZone: z.string().optional(),
+  /**
    * The ACTIVE college's streams (5 Oct 2026), STREAMS order; empty at a school
    * or with no school. An older server says nothing, which reads as none.
    */

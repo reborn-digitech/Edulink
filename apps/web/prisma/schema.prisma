@@ -624,6 +624,12 @@ model School {
   conductCodes           ConductCode[]
   conductDeclarations    ConductDeclaration[]
   nbaReports             NbaReport[]
+  // college-wave-one (25 Dec 2026): results held back, corrections of locked marks, the steps of an unfair-means case, the university's registration, earlier accreditations.
+  examWithheld            ExamWithheld[]
+  internalCorrections     InternalCorrection[]
+  malpracticeSteps        MalpracticeStep[]
+  universityRegistrations UniversityRegistration[]
+  accreditationRecords    AccreditationRecord[]
 
   @@index([code])
   @@index([admissionsContactMembershipId])
@@ -1030,6 +1036,10 @@ model Membership {
   committeeSeats       CommitteeMember[]         @relation("CommitteeSeatOf")
   caseParts            CaseParty[]               @relation("CasePartyOf")
   conductDeclarations  ConductDeclaration[]      @relation("ConductDeclarationOf")
+  // college-wave-one (25 Dec 2026): a result held back, a correction of a locked mark, the registration with the university.
+  examWithheld           ExamWithheld[]          @relation("ExamWithheldStudent")
+  internalCorrections    InternalCorrection[]    @relation("InternalCorrectionOf")
+  universityRegistration UniversityRegistration? @relation("UniversityRegistrationOf")
 
   @@unique([userId, schoolId, role])
   @@index([schoolId, role, status])
@@ -5349,6 +5359,9 @@ model PupilRecord {
   /// The student's own, at a college. Never a sign-in, never messaged, never shown to the assistant.
   studentPhone           String?
   studentEmail           String?
+  /// JSON: a second programme the student follows elsewhere at the same time: its name, institution, mode, and the day the
+  /// office saw that the hours do not clash. Null: none told. No number of that institution is kept.
+  otherProgrammeJson     String?
   /// When the office last asked the family to fill it in, and when the family last did.
   requestedAt            DateTime?
   familyFilledAt         DateTime?
@@ -5360,6 +5373,31 @@ model PupilRecord {
   student Membership @relation(fields: [studentMembershipId], references: [id], onDelete: Cascade)
 
   @@index([schoolId])
+}
+
+/// A student's registration with the affiliating university: sent, objected to, answered, decided. One row for each
+/// student. The number the university gives is PupilRecord.prn and is not kept a second time; a council's number, an
+/// Aadhaar number, and a caste or disability named in an objection are never kept.
+model UniversityRegistration {
+  id                  String   @id @default(cuid())
+  schoolId            String
+  studentMembershipId String   @unique
+  /// The day it went to the university, and the list or letter it went under. Days are YYYY-MM-DD.
+  sentOn              String?
+  reference           String?
+  /// JSON [{ on, text, repliedOn, reply }]: the university's objections in order, each with the college's answer.
+  objectionsJson      String   @default("[]")
+  /// ELIGIBLE | PROVISIONAL | NOT_ELIGIBLE; null: no answer yet.
+  result              String?
+  resultOn            String?
+  updatedByUserId     String
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  school  School     @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  student Membership @relation("UniversityRegistrationOf", fields: [studentMembershipId], references: [id], onDelete: Cascade)
+
+  @@index([schoolId, sentOn])
 }
 
 /// A certificate the office designs once and issues many times: a kind (TC,
@@ -8321,6 +8359,19 @@ model Programme {
   /// The most years from the day of admission; null: today's rule for an old paper.
   maxYears            Int?
 
+  /// What the yearly national return asks of a programme; null: not said. The length in months, where whole years do not
+  /// say it (durationYears stays the number of years begun), and the first calendar year it was taught.
+  months              Int?
+  startYear           Int?
+  /// REGULAR | EVENING | DISTANCE | ONLINE. Null reads as REGULAR.
+  mode                String?
+  /// JSON { teaching: string[], examination: string[] }: language codes.
+  languagesJson       String?
+  /// ANNUAL | SEMESTER | TRIMESTER
+  examSystem          String?
+  /// MERIT | ENTRANCE | MERIT_AND_ENTRANCE | OTHER
+  admissionBasis      String?
+
   school     School             @relation(fields: [schoolId], references: [id], onDelete: Cascade)
   department Department         @relation(fields: [departmentId], references: [id], onDelete: Cascade)
   schemes    Scheme[]
@@ -8506,6 +8557,9 @@ model CourseOffering {
   courseId            String
   divisionId          String?
   facultyMembershipId String?
+  /// JSON [{ membershipId, until }]: who taught it before and the last day of each (YYYY-MM-DD), the oldest first, so that a
+  /// past day's lecture made late from the timetable is not the new teacher's. Null: the teacher never changed since 25 Dec 2026.
+  teachersBeforeJson  String?
   lectureHours        Int     @default(0)
   tutorialHours       Int     @default(0)
   practicalHours      Int     @default(0)
@@ -8520,6 +8574,7 @@ model CourseOffering {
   lectures         Lecture[]
   components       InternalComponent[]
   lock             InternalLock?
+  corrections      InternalCorrection[]
   courseFile       CourseFile?
   /// Stream records (5 Oct 2026): the practical record kept on it.
   practicalRecords PracticalRecord[]
@@ -8613,6 +8668,10 @@ model Lecture {
   kind                   String    @default("LECTURE")
   roomId                 String?
   substituteMembershipId String?
+  /// Who the course's teacher was on that day (a Membership), written when the teacher of the offering is changed, or when a
+  /// past day is made late (CourseOffering.teachersBeforeJson); null: the offering's teacher of today. A substitute stays in
+  /// the column above.
+  facultyMembershipId    String?
   cancelledAt            DateTime?
   createdAt              DateTime  @default(now())
 
@@ -8625,6 +8684,7 @@ model Lecture {
 
   @@unique([offeringId, dateKey, slotId])
   @@index([schoolId, dateKey])
+  @@index([facultyMembershipId])
 }
 
 /// A student's mark at one lecture. clientId is the batch the phone minted: a second delivery of it writes nothing.
@@ -8715,6 +8775,7 @@ model InternalComponent {
   school   School         @relation(fields: [schoolId], references: [id], onDelete: Cascade)
   offering CourseOffering @relation(fields: [offeringId], references: [id], onDelete: Cascade)
   marks    InternalMark[]
+  corrections InternalCorrection[]
 
   @@unique([offeringId, name])
 }
@@ -8754,6 +8815,40 @@ model InternalLock {
   offering CourseOffering @relation(fields: [offeringId], references: [id], onDelete: Cascade)
 
   @@index([schoolId, termId])
+}
+
+/// One student's mark in one test, to be put right after the internal marks were locked: asked for with a reason, agreed or
+/// refused by another person. The old mark and the new one both stay here; an agreed one also writes InternalMark and works
+/// the locked total out again. The partial unique index "InternalCorrection_one_pending" (migration college_wave_one)
+/// allows one waiting request per test and student.
+model InternalCorrection {
+  id                  String    @id @default(cuid())
+  schoolId            String
+  offeringId          String
+  componentId         String
+  studentMembershipId String
+  /// Tenths, as InternalMark; null: absent. `from` is the mark as it stood when it was asked, and must still stand when it is agreed.
+  fromTenths          Int?
+  toTenths            Int?
+  /// Never health, and never another student's name.
+  reason              String
+  /// PENDING | AGREED | REFUSED | WITHDRAWN
+  status              String    @default("PENDING")
+  askedByUserId       String
+  createdAt           DateTime  @default(now())
+  decidedByUserId     String?
+  decidedAt           DateTime?
+  decisionNote        String?
+
+  school    School            @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  offering  CourseOffering    @relation(fields: [offeringId], references: [id], onDelete: Cascade)
+  component InternalComponent @relation(fields: [componentId], references: [id], onDelete: Cascade)
+  student   Membership        @relation("InternalCorrectionOf", fields: [studentMembershipId], references: [id], onDelete: Cascade)
+
+  @@index([schoolId, status])
+  @@index([offeringId])
+  @@index([componentId])
+  @@index([studentMembershipId])
 }
 
 /// An offering's course file: the plan by week with the outcomes each covers and the day it was taught, and the HOD's review.
@@ -8882,6 +8977,8 @@ model ExamSession {
   feeHeadId          String?
   /// DRAFT | FORMS | CONDUCT | ASSESSMENT | PUBLISHED | CLOSED
   status             String    @default("DRAFT")
+  /// Why the results came out late, in the controller's words. Never a student's name.
+  lateResultReason   String?
   createdByUserId    String?
   createdAt          DateTime  @default(now())
   updatedAt          DateTime  @updatedAt
@@ -8901,6 +8998,7 @@ model ExamSession {
   revaluations Revaluation[]
   papers       QuestionPaper[]
   printing     PrintingList[]
+  withheld     ExamWithheld[]
   allocations  AssessmentAllocation[]
 
   @@unique([schoolId, name])
@@ -8953,6 +9051,8 @@ model HallTicket {
   studentMembershipId String
   number              String
   code                String   @unique
+  /// The seat number the university gave for this session; null: the college's own number above is printed.
+  universitySeatNo    String?
   issuedByUserId      String
   issuedAt            DateTime @default(now())
 
@@ -8961,6 +9061,7 @@ model HallTicket {
   student Membership  @relation("HallTicketStudent", fields: [studentMembershipId], references: [id], onDelete: Cascade)
 
   @@unique([sessionId, number])
+  @@unique([sessionId, universitySeatNo])
   @@index([schoolId, studentMembershipId])
 }
 
@@ -8977,6 +9078,8 @@ model ExamSchedule {
   at          DateTime
   durationMin Int      @default(180)
   createdAt   DateTime @default(now())
+  /// JSON { received, used, spoilt, left, byUserId, at }: the paper's blank answer books. Counts only; null: not entered.
+  booksJson   String?
 
   session     ExamSession            @relation(fields: [sessionId], references: [id], onDelete: Cascade)
   rooms       ExamRoom[]
@@ -9001,6 +9104,9 @@ model ExamRoom {
   roomId     String?
   name       String
   capacity   Int
+  /// When its attendance was closed, and by whom; null: still open, or never marked here.
+  closedAt       DateTime?
+  closedByUserId String?
 
   session      ExamSession    @relation(fields: [sessionId], references: [id], onDelete: Cascade)
   schedule     ExamSchedule   @relation(fields: [scheduleId], references: [id], onDelete: Cascade)
@@ -9021,6 +9127,13 @@ model Seating {
   seatNo              Int
   formId              String
   studentMembershipId String
+  /// What the hall's own sheet says: present or absent (null: not marked), the number printed on the answer book, and a JSON
+  /// list of the supplements' numbers; who marked it last and when. Never a mark, and never why somebody was absent.
+  present             Boolean?
+  answerBook          String?
+  supplementsJson     String?
+  markedByUserId      String?
+  markedAt            DateTime?
 
   schedule ExamSchedule @relation(fields: [scheduleId], references: [id], onDelete: Cascade)
   room     ExamRoom     @relation(fields: [examRoomId], references: [id], onDelete: Cascade)
@@ -9069,12 +9182,59 @@ model Malpractice {
   decidedByUserId     String?
   decidedAt           DateTime?
   createdAt           DateTime  @default(now())
+  /// The case's number, given once and never used again; null on a case from before 25 Dec 2026 until it is next opened.
+  number              String?
+  /// What was found, as a code. The note above is the report; emptied after the years a case is kept.
+  offenceCode         String?
+  /// The flying squad's visit the case was opened from; one for each student a visit names.
+  squadVisitId        String?
+  /// CASE_HOLDS: stops the deletion of the report, the steps and their papers after five years. Null: no hold.
+  holdCode            String?
 
   session  ExamSession  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
   schedule ExamSchedule @relation(fields: [scheduleId], references: [id], onDelete: Cascade)
   student  Membership   @relation("MalpracticeStudent", fields: [studentMembershipId], references: [id], onDelete: Cascade)
 
+  squadVisit ExamSquadVisit? @relation(fields: [squadVisitId], references: [id], onDelete: SetNull)
+  steps      MalpracticeStep[]
+
+  @@unique([schoolId, number])
+  @@unique([squadVisitId, studentMembershipId])
   @@index([schoolId, sessionId])
+}
+
+/// One dated step of an unfair-means case: what was seized, the notice, the student's reply, the hearing, the decision,
+/// the appeal and its result. A wrong step is struck with its reason and never edited. The decision that stands is
+/// Malpractice.decision, which the results read; a step keeps the one given on its day. Never health, and never
+/// another student's name.
+model MalpracticeStep {
+  id             String    @id @default(cuid())
+  schoolId       String
+  malpracticeId  String
+  /// SEIZED | NOTICE | REPLY | HEARING | DECISION | APPEAL | APPEAL_DECISION | OTHER
+  kind           String
+  /// The day it happened (YYYY-MM-DD), which may be before the day it was typed.
+  onDay          String
+  text           String    @default("")
+  /// DECISION and APPEAL_DECISION only: MALPRACTICE_DECISIONS.
+  decision       String?
+  /// JSON [{ name, role, membershipId? }]: who sat, for a hearing.
+  membersJson    String    @default("[]")
+  /// The case's own paper: never an IqacFile, and opened only at the case's own door.
+  fileId         String?
+  byUserId       String
+  createdAt      DateTime  @default(now())
+  struckAt       DateTime?
+  struckByUserId String?
+  struckReason   String?
+
+  school      School      @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  malpractice Malpractice @relation(fields: [malpracticeId], references: [id], onDelete: Cascade)
+
+  @@index([schoolId])
+  @@index([malpracticeId, onDay])
+  /// Every stored file opened asks whether it is a step's paper (lib/files.ts).
+  @@index([fileId])
 }
 
 /// What a paper setter, moderator, invigilator or assessor is owed for a session: a record, never a payment (decision 0003).
@@ -9131,6 +9291,10 @@ model ExamMark {
   updatedAt           DateTime  @updatedAt
   /// JSON by part: first and second entry with who and when, the standing mark, its grace. Null: a course without a table. externalMilli holds the sum and matched is true only when every part agrees.
   partsJson           String?
+  /// The total and the grade the university's file printed, kept to be compared and never used in a result: on the version
+  /// the import wrote, or on the standing one where the file's marks were already there. A later version does not carry them.
+  universityTotalMilli Int?
+  universityGrade      String?
 
   session ExamSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
   student Membership  @relation("ExamMarkStudent", fields: [studentMembershipId], references: [id], onDelete: Cascade)
@@ -9306,6 +9470,10 @@ model Backlog {
   attempts             Int       @default(1)
   /// The last session whose published result counted an attempt, so a rerun of one session counts it once.
   lastSessionId        String?
+  /// JSON [{ sessionId, reason, percent, threshold, on }]: the sessions that had the paper and in which the student was not
+  /// entered for it, the newest last: NOT_SENT | REFUSED | SHORT | DEBARRED. SHORT means classes again
+  /// (attendance-bars.ts). A missed paper uses no attempt. Null: none, or a row made before 25 Dec 2026.
+  missedJson           String?
   /// OPEN | CLEARED | LAPSED
   status               String    @default("OPEN")
   createdAt            DateTime  @default(now())
@@ -9316,6 +9484,32 @@ model Backlog {
 
   @@unique([studentMembershipId, courseId])
   @@index([schoolId, status])
+}
+
+/// A student whose result is held back from a session's run while the others' go out: one mark or one case is still
+/// missing. The reason is a code (MARK_MISSING, INTERNAL_MISSING, BOOK_LOST, UNFAIR_MEANS_OPEN, RECORD_CHECK) and never
+/// dues. A release is dated, and the result then comes in a corrected run; a student held back again is a new row. The
+/// partial unique index "ExamWithheld_one_standing" (migration college_wave_one) allows one unreleased row per student
+/// and session, so a repeated press adds nothing.
+model ExamWithheld {
+  id                  String    @id @default(cuid())
+  schoolId            String
+  sessionId           String
+  studentMembershipId String
+  reasonCode          String
+  /// The controller's own words, for the examination cell alone. Never health, and never another student's name.
+  note                String    @default("")
+  byUserId            String
+  createdAt           DateTime  @default(now())
+  releasedAt          DateTime?
+  releasedByUserId    String?
+
+  school  School      @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  session ExamSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  student Membership  @relation("ExamWithheldStudent", fields: [studentMembershipId], references: [id], onDelete: Cascade)
+
+  @@index([schoolId, studentMembershipId])
+  @@index([sessionId])
 }
 
 /// Credits earned in a term, to be sent to the Academic Bank of Credits
@@ -9782,7 +9976,7 @@ model Internship {
   industryGrade           String?
   facultyVisitAt          DateTime?
   vivaMarks               Int?
-  /// PROPOSED | APPROVED | SUBMITTED | EVALUATED | CREDITED | REFUSED
+  /// PROPOSED | APPROVED | SUBMITTED | EVALUATED | CREDITED | REFUSED | CANCELLED
   status                  String    @default("PROPOSED")
   parentDeclarationFileId String?
   decidedByUserId         String?
@@ -9792,6 +9986,22 @@ model Internship {
   creditedByUserId        String?
   createdAt               DateTime  @default(now())
   updatedAt               DateTime  @updatedAt
+
+  /// JSON { city, mode, sector, host: { name, role, phone, email } }: where and how it is done, and whom to ask there.
+  detailJson              String?
+  /// What the host pays for a month, in paise; 0: nothing, null: not said. A record, never a payment (decision 0003).
+  stipendPaise            Int?
+  certificateFileId       String?
+  /// The days of attendance the supervising teacher confirms.
+  daysConfirmed           Int?
+  /// JSON [{ on, mode, note, byUserId }]: the teacher's visits; facultyVisitAt stays the last of them.
+  visitsJson              String?
+  /// JSON [{ item, marks, outOf }] in whole marks; vivaMarks stays the mark given.
+  itemMarksJson           String?
+  /// Status CANCELLED, before it is evaluated: why, when and by whom. The row stays and counts nowhere.
+  cancelledReason         String?
+  cancelledAt             DateTime?
+  cancelledByUserId       String?
 
   school  School     @relation(fields: [schoolId], references: [id], onDelete: Cascade)
   student Membership @relation("InternshipOf", fields: [studentMembershipId], references: [id], onDelete: Cascade)
@@ -9985,6 +10195,38 @@ model AccreditationCycle {
   @@index([schoolId, status])
 }
 
+/// An accreditation the college has had, cycle by cycle: what the council gave, and from which day to which. History to be
+/// shown and printed. The grade in force stays School.naacGrade and naacValidUntil, and an NBA award stays in the
+/// approvals register (CollegeApproval); neither is written from here.
+model AccreditationRecord {
+  id              String   @id @default(cuid())
+  schoolId        String
+  /// NAAC | OTHER
+  body            String
+  /// The other body's name; "" for NAAC.
+  title           String   @default("")
+  /// The first is 1, with every body: with the name above and the word below it makes a repeated press harmless.
+  cycleNumber     Int      @default(1)
+  /// A second assessment asked for inside the same cycle, with a certificate of its own.
+  reassessment    Boolean  @default(false)
+  grade           String?
+  /// The points as printed on the certificate (3.26), as AccreditationCycle.cgpa.
+  cgpa            Float?
+  /// Its first and last day, YYYY-MM-DD, as printed: an extension by a notice is never written into it.
+  fromOn          String?
+  toOn            String?
+  /// The certificate: an IqacFile of purpose APPROVAL.
+  fileId          String?
+  createdByUserId String
+  updatedByUserId String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  school School @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+
+  @@unique([schoolId, body, title, cycleNumber, reassessment])
+}
+
 /// A metric's value and 0–4 score at one computation. APPEND-ONLY: a
 /// recomputation writes a new row per quantitative metric under one `runId`,
 /// a qualitative score is a new row too, so the trend by term is read from
@@ -10036,6 +10278,18 @@ model ResearchItem {
   createdAt           DateTime @default(now())
   updatedAt           DateTime @updatedAt
 
+  /// JSON of the kind's own particulars: a publication's journal, authors and identifiers, a patent's numbers and days,
+  /// citations with their day, a grant's agency. Null: nothing said.
+  detailJson         String?
+  /// JSON string[]: every teacher of the college on the item (Membership ids), the one above first. One item, counted
+  /// once for the college and once for each of them. Null: the one above alone.
+  facultyIdsJson     String?
+  /// When the quality cell's desk last checked the entry, and who did; an edit empties both.
+  checkedAt          DateTime?
+  checkedByUserId    String?
+  /// The day the paper was retracted (YYYY-MM-DD). It stays on the list and leaves every count.
+  retractedOn        String?
+
   school  School      @relation(fields: [schoolId], references: [id], onDelete: Cascade)
   faculty Membership? @relation("ResearchItemFaculty", fields: [facultyMembershipId], references: [id], onDelete: SetNull)
   /// What was done under this agreement.
@@ -10069,6 +10323,12 @@ model Activity {
   /// The agreement (a ResearchItem of kind MOU of the same college) the activity was done under.
   agreementId String?
   agreement   ResearchItem? @relation("ActivityAgreement", fields: [agreementId], references: [id], onDelete: SetNull)
+
+  /// The last day (YYYY-MM-DD), where it ran for more than the one day above.
+  endsOn      String?
+  /// JSON: who organised it, the college's part, each teacher's part, place, partner, sponsor, budget, men and women,
+  /// themes, goals and what came of it. Null: nothing said. Never a person's caste, religion or health.
+  detailJson  String?
 
   @@index([schoolId, kind, at])
   @@index([agreementId])
@@ -10254,6 +10514,9 @@ model FacultyRecord {
   masterInEngineering   Boolean?
   /// Whether other duties lower the teaching hours. Which duties is never asked.
   loadRelief            Boolean?
+
+  /// JSON { orcid, scopus, webOfScience, vidwan, googleScholar }: the teacher's public researcher numbers. Never a password.
+  researcherIdsJson     String?
 
   school        School                @relation(fields: [schoolId], references: [id], onDelete: Cascade)
   membership    Membership            @relation("FacultyRecordOf", fields: [membershipId], references: [id], onDelete: Cascade)
@@ -10603,6 +10866,8 @@ model ExamSquadVisit {
 
   school   School       @relation(fields: [schoolId], references: [id], onDelete: Cascade)
   schedule ExamSchedule @relation(fields: [scheduleId], references: [id], onDelete: Cascade)
+  /// The unfair-means cases opened from this visit.
+  cases    Malpractice[]
 
   @@index([schoolId, at])
   @@index([scheduleId])
@@ -10882,7 +11147,7 @@ model PeerTeamVisit {
   toDate          String
   /// JSON array of { name, role } — the visiting team as they were announced.
   teamJson        String   @default("[]")
-  /// PLANNED | DONE
+  /// PLANNED | DONE | CANCELLED
   status          String   @default("PLANNED")
   createdByUserId String
   createdAt       DateTime @default(now())
@@ -10893,6 +11158,8 @@ model PeerTeamVisit {
   outcome         String?
   /// The programme visited, for NBA (as departmentId beside it, no foreign key). Empty on a visit made before 24 Dec 2026, which opens no file to a head.
   programmeId     String?
+  /// Why a visit was called off; it stays on the list.
+  cancelledReason String?
 
   school School          @relation(fields: [schoolId], references: [id], onDelete: Cascade)
   items  PeerVisitItem[]

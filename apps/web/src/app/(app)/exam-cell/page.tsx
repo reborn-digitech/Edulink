@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowCounterClockwiseIcon, ChartBarIcon, ClipboardTextIcon, ExamIcon, SealCheckIcon } from "@phosphor-icons/react/ssr";
+import { RESULT_DUE_DAYS, RESULT_NOTICE_DAYS } from "@edulink/contracts";
 import { requireRole } from "@/lib/tenancy";
 import { institutionKindOf, isModuleOn } from "@/lib/modules";
 import { isCollegeKind } from "@/lib/institution";
@@ -16,7 +17,7 @@ import { DateField, SelectField, TextField } from "@/components/ui/field";
 import { ActionForm } from "@/components/ui/action-form";
 import { DateTimeField } from "@/components/ui/date-time-field";
 import { FileField } from "@/components/ui/file-field";
-import { CellOff, Flash, Hidden, SESSION_STATUS_KEY, KIND_KEY, day } from "@/components/exam-cell/parts";
+import { CellOff, Flash, Hidden, SESSION_STATUS_KEY, KIND_KEY, day, daysLine } from "@/components/exam-cell/parts";
 import { createSessionAction, decideGraceAction, signatureAction } from "./actions";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -112,7 +113,14 @@ export default async function ExamCellPage({ searchParams }: { searchParams: Pro
                     <p className="mt-0.5 text-xs text-fg-muted">
                       {s.termName} · {t(KIND_KEY[s.kind]!)} · {t("examCell.formsCount", { forms: s.forms, submitted: s.submitted, approved: s.approved })}
                       {s.publishedAt ? ` · ${t("examCell.publishedOn", { date: day(s.publishedAt, locale) })}` : ""}
+                      {s.heldBack ? ` · ${t("examCell.homeHeld", { count: s.heldBack })}` : ""}
                     </p>
+                    {s.resultDays && (!s.resultDays.outOn || s.resultDays.days > RESULT_DUE_DAYS) ? (
+                      <p className={`mt-0.5 text-xs ${s.resultDays.days >= RESULT_NOTICE_DAYS[0] ? "font-medium text-warn" : "text-fg-muted"}`}>
+                        {daysLine(t, s.resultDays)}
+                        {s.resultDays.reason ? ` · ${t("examCell.delayLine", { reason: s.resultDays.reason })}` : ""}
+                      </p>
+                    ) : null}
                   </div>
                   <Badge tone={s.status === "PUBLISHED" ? "ok" : s.status === "FORMS" ? "accent" : "neutral"}>{t(SESSION_STATUS_KEY[s.status]!)}</Badge>
                 </li>

@@ -39,6 +39,8 @@ export default async function MarksPage({ params, searchParams }: { params: Prom
   const sheet = courseId ? await marksSheet(ctx, s.id, courseId) : null;
   const back = `/exam-cell/sessions/${s.id}/marks${courseId ? `?course=${courseId}` : ""}`;
   const w = s.canWrite;
+  // After a publication the boxes stand open for a student whose result was held back.
+  const entry = sheet ? sheet.canEnter || sheet.rows.some((r) => r.open) : false;
   // Before publication a mark an approved grace stands over is corrected here too (TA-560): its entry is closed.
   const correctable = sheet ? correctableRows(sheet, s.status) : [];
   return (
@@ -70,7 +72,7 @@ export default async function MarksPage({ params, searchParams }: { params: Prom
                     <th className="px-3 py-2 font-medium">{t("examCell.entryOne")}</th>
                     <th className="px-3 py-2 font-medium">{t("examCell.entryTwo")}</th>
                     <th className="px-3 py-2 font-medium">{t("examCell.colExternal")}</th>
-                    {sheet.canEnter ? <th className="px-3 py-2 font-medium">{t("examCell.yourEntry")}</th> : null}
+                    {entry ? <th className="px-3 py-2 font-medium">{t("examCell.yourEntry")}</th> : null}
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border">
@@ -97,17 +99,21 @@ export default async function MarksPage({ params, searchParams }: { params: Prom
                           <Badge tone="neutral">{t("examCell.waitingEntry")}</Badge>
                         )}
                       </td>
-                      {sheet.canEnter ? (
+                      {entry ? (
                         <td className="px-3 py-2">
-                          <input type="hidden" name="studentMembershipId" value={r.studentMembershipId} />
-                          <input name={`marks_${r.studentMembershipId}`} aria-label={t("examCell.yourEntryFor", { name: r.name })} placeholder={t("examCell.entryPlaceholder")} className={fieldClass("w-32")} />
+                          {sheet.canEnter || r.open ? (
+                            <>
+                              <input type="hidden" name="studentMembershipId" value={r.studentMembershipId} />
+                              <input name={`marks_${r.studentMembershipId}`} aria-label={t("examCell.yourEntryFor", { name: r.name })} placeholder={t("examCell.entryPlaceholder")} className={fieldClass("w-32")} />
+                            </>
+                          ) : null}
                         </td>
                       ) : null}
                     </tr>
                   ))}
                 </tbody>
               </table>
-              {sheet.canEnter ? (
+              {entry ? (
                 <div className="p-4">
                   <Button type="submit">{t("examCell.saveEntry")}</Button>
                 </div>

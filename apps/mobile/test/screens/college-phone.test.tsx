@@ -71,6 +71,18 @@ describe("the HOD's results and projects", () => {
     expect(screen.getByText("Supplementary examination, counted apart. Papers passed: 4 of 20.")).toBeTruthy();
   });
 
+  it("a head of two departments reads both names, whose each course is, and each one's results apart", async () => {
+    const results = { termName: "ZZ Winter 2026", appeared: 40, passed: 34, passRatePercent: 85, byCourse: [], toppers: [], openBacklogs: 3 };
+    const [physics, chemistry] = [{ id: id("zzdept1"), code: "PHY", name: "ZZ Physics" }, { id: id("zzdept2"), code: "CHE", name: "ZZ Chemistry" }];
+    const course = { offeringId: id("zzo1"), courseCode: "CHE101", courseName: "ZZ Bonds", divisionName: null, registered: 1, planned: 10, taught: 4, behind: false, components: 0, moderated: 0, released: 0, locked: false, defaulters: 0, facultyName: "ZZ Rao", departmentId: chemistry!.id };
+    await mountStaff(<HodHomeScreen />, "HOD", hodAnswers(hodHome({ departments: [physics, chemistry], offerings: [course], results, resultsBy: [{ departmentId: physics!.id, name: "ZZ Physics", results: null }, { departmentId: chemistry!.id, name: "ZZ Chemistry", results }] })), { me: atCollege("HOD", ["ACADEMICS"]) });
+    expect(await screen.findByText(/ZZ Physics, ZZ Chemistry/)).toBeTruthy();
+    expect(screen.getByText(/^ZZ Chemistry · ZZ Rao/)).toBeTruthy();
+    expect(screen.getByText("ZZ Physics")).toBeTruthy();
+    expect(screen.getByText("ZZ Chemistry")).toBeTruthy();
+    expect(screen.getAllByText("ZZ Winter 2026: 34 of 40 passed (85 %).")).toHaveLength(1);
+  });
+
   it("says no results are published yet and no projects are listed (results null, or absent from an older server)", async () => {
     await mountStaff(<HodHomeScreen />, "HOD", hodAnswers(hodHome({ results: null })), { me: atCollege("HOD", ["ACADEMICS"]) });
     expect(await screen.findByText(/No results published for the department yet/)).toBeTruthy();

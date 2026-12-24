@@ -80,6 +80,8 @@ const daysOn = async (who: string) => {
 };
 
 beforeAll(async () => {
+  // Noon of the day the suite calls today: just after midnight three punches of the last minutes fell on the day before (24 December 2026).
+  vi.useFakeTimers({ toFake: ["Date"], now: new Date(`${TODAY}T12:00:00+05:30`), shouldAdvanceTime: true });
   const school = async (tag: string, kind: string) =>
     (await db.school.create({ data: { name: `ZZ Gap staffing ${tag} ${STAMP}`, slug: `zz-gap-staffing-${tag.toLowerCase()}-${STAMP}`, code: `ZGF${tag[0]}${String(STAMP).slice(-6)}`, contactEmail: `zz-gap-staffing-${tag.toLowerCase()}-${STAMP}@test.invalid`, timezone: "Asia/Kolkata", kind, teachingDays: "1,2,3,4,5,6", staffCheckInMinute: 540, staffLateGraceMinutes: 10 }, select: { id: true } })).id;
   ids.college = await school("College", "COLLEGE");
@@ -96,6 +98,7 @@ beforeAll(async () => {
 }, 60_000);
 
 afterAll(async () => {
+  vi.useRealTimers();
   __resetCookies();
   __setHeaders({});
   for (const id of [ids.college, ids.pay, ids.school]) {

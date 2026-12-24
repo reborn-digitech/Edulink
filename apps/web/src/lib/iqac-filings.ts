@@ -10,7 +10,6 @@ import {
   NEWER_LIST,
   OLDER_LIST,
   YEARLY_GREEN_ITEMS,
-  yearlyNumber,
   SOCIAL_CATEGORIES,
   STREAM_PRESETS,
   APPROVAL_FILE_PURPOSE,
@@ -45,14 +44,18 @@ import { gatherFacts, naacFacts, rankingOf, readEntered, WINDOW_SUM_INPUTS, type
 import { spendingOf } from "./iqac-facts/campus";
 import { academicYears, MAX_WINDOW_YEARS } from "./iqac-facts/context";
 import { seatYears } from "./iqac-facts/seats";
-import { evaluate, nirfSubs, round2, shareBeforeCut, SURVEY_MIN_RESPONSES } from "./iqac-rules";
+import { evaluate, type Facts, nirfSubs, round2, shareBeforeCut, SURVEY_MIN_RESPONSES } from "./iqac-rules";
 import { studentAid, type AidYear } from "./student-aid";
 import { ticked } from "./iqac-facts/entered";
 import { frameworkOf, iqacActor, iqacHash, writtenAnswers, type Desk, type Written } from "./iqac";
 import { ownManualOf, type OwnManual } from "./naac-own-manual";
+import type { AqarFormCode } from "./aqar-form";
+import { aqarParts, type GreenRow, questionOfFigure, type SayWord } from "./aqar-part-a";
 import { collegeZone, daySpan, onRolls, onStaff, rollOf, sessionsOf, staffDay, staffOf, yearOfStudyIn, yearSpan, yearsHere, type Span, type StaffPerson } from "./on-the-rolls";
+import { lengthOnPaper, levelOnPaper, naacLevelsOut, programmeFactRows, ranIn } from "./programme-facts";
 import { todayKey } from "./dates";
 import { schoolZone } from "./school-zone";
+import { placedBy } from "./teachers-there";
 import { takeOwnUpload } from "./fresh-file";
 import { deleteStoredFile } from "./storage";
 import { ROLE_META, type Role } from "./constants";
@@ -89,7 +92,7 @@ import type { ActiveContext } from "./session";
 export type FilingSection = {
   heading: string;
   rows?: [string, string][];
-  table?: { head: string[]; rows: (string | number)[][]; wide?: number };
+  table?: { head: string[]; rows: (string | number)[][]; /** The column, or columns, that hold sentences. */ wide?: number | number[]; /** The share of each column, where `wide` does not do. */ widths?: number[] };
   paragraphs?: string[];
   /** Which of the paragraphs head the ones after them: set in bold, and never left alone at a page's end. */
   leads?: number[];
@@ -97,6 +100,10 @@ export type FilingSection = {
   letters?: { list: DisclosedLetter[]; found: number };
   committees?: DisclosedCommittee[];
 };
+/** A head with nothing under it tells its reader nothing: a section whose table has no row says so in words, before its other lines. */
+export function saysWhenEmpty(section: FilingSection): FilingSection {
+  return section.table && !section.table.rows.length ? { ...section, table: undefined, paragraphs: [L.notRecorded, ...(section.paragraphs ?? [])] } : section;
+}
 export type FilingDocument = { title: string; subtitle: string; school: string; sections: FilingSection[]; footer: string; /** The published disclosure only: it shows the yearly ledger totals, which a person ticked. */ finance?: true };
 export type BuiltFiling = { format: "PDF" | "CSV"; body: string; figures: Record<string, number>; /** A council's return only (R-21): the no-history values it read, JSON, for the generator to store. */ snapshot?: string; /** The engineering report in the Board's present formats: the row the paper was made from. */ nbaReportId?: string };
 
@@ -106,7 +113,7 @@ export const windowOf = (y: number) => ({ from: `${y}-06-01`, to: `${y + 1}-05-3
 const inEnglish = translator("en", "COLLEGE");
 export const said = (list: "institution.kind" | "college.nirf" | "iqac.designation" | "iqac.qualification" | "iqac.appointment", code: string | null | undefined) => (code ? inEnglish(`${list}.${code}` as TranslationKey) : "");
 /** A day as a paper prints it, "31 March 2029". */
-const dayWords = (key: string) => new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${key}T00:00:00Z`));
+export const dayWords = (key: string) => new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${key}T00:00:00Z`));
 const or = (v: string | number | null | undefined) => (v === null || v === undefined || v === "" ? L.notRecorded : String(v));
 
 export async function schoolProfile(schoolId: string) {
@@ -130,13 +137,12 @@ export function profileRows(p: Awaited<ReturnType<typeof schoolProfile>>): [stri
 /**
  * Programmes with intake, students on them, and results — what several filings share. The students are those on the
  * rolls in the span (a year's session, or a day), never those seated on the day the file is made. `only` narrows it to
- * the programmes named, and the count of students it could not place with them.
+ * the programmes named, and the count of students it could not place with them; `open` leaves out a programme closed by now.
  */
-async function programmeTable(schoolId: string, year: number, span: Span, zone: string, only?: ReadonlySet<string>) {
-  const asOf = new Date(`${year + 1}-05-31T23:59:59.999Z`);
+async function programmeTable(schoolId: string, year: number, span: Span, zone: string, only?: ReadonlySet<string>, open = false) {
   const [programmes, roll, enrolments, records, seatsIn] = await Promise.all([
-    // A programme closed after the year was running in it (as the NBA report reads them).
-    db.programme.findMany({ where: { schoolId, ...(only ? { id: { in: [...only] } } : {}), OR: [{ archivedAt: null }, { archivedAt: { gt: asOf } }] }, orderBy: { code: "asc" }, select: { id: true, code: true, name: true, level: true, durationYears: true, intake: true, departmentId: true, regulator: true, stream: true } }),
+    // A programme closed since the year was running in it (as the NBA report reads them).
+    db.programme.findMany({ where: { schoolId, ...(only ? { id: { in: [...only] } } : {}), ...(open ? { archivedAt: null } : {}), ...ranIn(year) }, orderBy: { code: "asc" }, select: { id: true, code: true, name: true, level: true, durationYears: true, months: true, intake: true, departmentId: true, regulator: true, stream: true } }),
     rollOf(schoolId, zone),
     db.programmeEnrolment.findMany({ where: { schoolId }, select: { studentMembershipId: true, programmeId: true, category: true } }),
     db.pupilRecord.findMany({ where: { schoolId, category: { not: null } }, select: { studentMembershipId: true, category: true } }),
@@ -160,14 +166,14 @@ async function programmeTable(schoolId: string, year: number, span: Span, zone: 
 /** One student of a programme, as the tables by category and sex count them. */
 type CountedStudent = { gender: string | null; category: RecordedCategory | null; feeGroup: string | null; yearOfStudy: number };
 /** Men, women, transgender students, those whose sex is not on record, and all of them. */
-const bySex = (xs: readonly CountedStudent[]) => {
+export const bySex = (xs: readonly { gender: string | null }[]) => {
   const of = (g: string) => xs.filter((x) => x.gender === g).length;
   return [of("M"), of("F"), of("T"), xs.length - of("M") - of("F") - of("T"), xs.length] as const;
 };
-const SEX_HEAD = [L.male, L.female, L.transgender, L.genderNotOnRecord, L.total] as const;
+export const SEX_HEAD = [L.male, L.female, L.transgender, L.genderNotOnRecord, L.total] as const;
 /** The students in each category that has any, and last those with none on record, said also when there are none: so a table adds up. */
-function byCategory(xs: readonly CountedStudent[]): [string, CountedStudent[]][] {
-  const named = [...SOCIAL_CATEGORIES, "NT" as const].map((c): [string, CountedStudent[]] => [FILING_CATEGORY[c], xs.filter((x) => x.category === c)]);
+export function byCategory<T extends { category: RecordedCategory | null }>(xs: readonly T[]): [string, T[]][] {
+  const named = [...SOCIAL_CATEGORIES, "NT" as const].map((c): [string, T[]] => [FILING_CATEGORY[c], xs.filter((x) => x.category === c)]);
   return [...named.filter(([, on]) => on.length > 0), [L.categoryNotOnRecord, xs.filter((x) => x.category === null)]];
 }
 const studentsOf = (programmes: readonly { students: CountedStudent[] }[]) => programmes.flatMap((p) => p.students);
@@ -210,9 +216,9 @@ function evidenceCount(raw: string): number {
 }
 
 /** A batch as the files name it, saying when the placement cell has not published it or its figures changed since. */
-const batchName = (b: { batchYear: number; state: "PUBLISHED" | "CHANGED" | "UNPUBLISHED" }) => (b.state === "PUBLISHED" ? String(b.batchYear) : `${b.batchYear} (${b.state === "CHANGED" ? L.changedSincePublished : L.notYetPublished})`);
+export const batchName = (b: { batchYear: number; state: "PUBLISHED" | "CHANGED" | "UNPUBLISHED" }) => (b.state === "PUBLISHED" ? String(b.batchYear) : `${b.batchYear} (${b.state === "CHANGED" ? L.changedSincePublished : L.notYetPublished})`);
 
-const levelName = (l: { level: string; durationYears: number }) => (l.level ? `${l.level}, ${l.durationYears} ${L.yearCourse}` : `${L.programmes} ${L.notRecorded}`);
+const levelName = (l: { level: string; durationYears: number; months?: number | null }) => (l.level ? `${levelOnPaper(l.level)}, ${l.months ? lengthOnPaper(l) : `${l.durationYears} ${L.yearCourse}`}` : L.programmeNotOnRecord);
 
 /** What stands beside a batch's placed count: the internships that are not in it, and the offers in it that nobody has marked. */
 export const offersNotCounted = (batches: readonly { batchYear: number; internshipOffers: number; unmarkedOffers: number }[]): string[] =>
@@ -285,10 +291,10 @@ function listOfPaper(kind: CollegeFilingKind, college: string, cycle: { framewor
   return kind === "AQAR" ? OLDER_LIST[list] : list;
 }
 
-async function naacPaper(paper: Paper, kind: "SSR" | "AQAR"): Promise<BuiltFiling> {
-  const { p, w, cycle, entered, year } = paper;
-  // The self-study follows the cycle's own list. The yearly report keeps the older one, its numbers and its words: the
-  // council has not said that its form follows the manuals of 2023.
+async function naacContext(paper: Paper, kind: "SSR" | "AQAR"): Promise<NaacPaper> {
+  const { p, w, cycle, entered } = paper;
+  // The self-study follows the cycle's own list. The yearly report counts by the older one, whose rules NAAC's
+  // yearly form still has: the council has not said that it follows the manuals of 2023. Its numbers are the form's (aqar-form.ts).
   const fw = frameworkOf(listOfPaper(kind, p.kind, cycle));
   // The SSR reads the cycle's five years; the AQAR the one academic year.
   const from = kind === "SSR" && cycle ? cycle.windowFrom : w.from;
@@ -297,22 +303,26 @@ async function naacPaper(paper: Paper, kind: "SSR" | "AQAR"): Promise<BuiltFilin
   // window holds its year (TA-076); the year's own rows give the rest.
   const yearly: Entered = kind === "AQAR" ? (cycle && cycle.windowFrom <= w.from && cycle.windowTo >= w.to ? Object.fromEntries(Object.entries(entered).filter(([k]) => !(WINDOW_SUM_INPUTS as readonly string[]).includes(k))) as Entered : {}) : entered;
   const gathered = naacFacts(fw.code, await gatherFacts(paper.schoolId, from, to, yearly, paper.asOf, { doctoratesOnly: kind === "AQAR" }));
-  const c: NaacPaper = { ...paper, kind, fw, own: await ownManualOf(paper.schoolId), from, to, gathered, typed: yearly };
-  const meetings = kind === "AQAR" ? [await meetingsSection(c)] : [];
-  const metrics = await metricSections(c);
+  return { ...paper, kind, fw, own: await ownManualOf(paper.schoolId), from, to, gathered, typed: yearly };
+}
+
+async function naacPaper(paper: Paper, kind: "SSR" | "AQAR"): Promise<BuiltFiling> {
+  const c = await naacContext(paper, kind);
+  const { p, year, from, to } = c;
+  const { before, metrics, figures, form } = kind === "AQAR" ? await yearlyOrder(c) : await selfStudyOrder(c);
   const seats = await seatSections(c);
-  const doc: FilingDocument = { title: FILING_TITLE[kind], subtitle: `${p.name} · ${kind === "SSR" ? `${from} – ${to}` : yearLabel(year)}`, school: p.name, sections: [institutionSection(c), ...[...meetings, ...metrics].map((x) => x.section), spendingSection(c), await studentsHelpedSection(c), ...seats, whoIsCountedSection(c), ...partYearSection(c), noteSection(c)], footer: paper.footer };
-  // The documents page prints the first twelve figures, so the metrics' stand before the count of meetings.
-  return { format: "PDF", body: JSON.stringify(doc), figures: Object.assign({}, ...[...metrics, ...meetings].map((x) => x.figures)) };
+  const doc: FilingDocument = { title: FILING_TITLE[kind], subtitle: `${p.name} · ${kind === "SSR" ? `${from} – ${to}` : yearLabel(year)}`, school: p.name, sections: [institutionSection(c, form), ...before, ...metrics, spendingSection(c), await studentsHelpedSection(c), ...seats, whoIsCountedSection(c), ...partYearSection(c), noteSection(c)], footer: paper.footer };
+  return { format: "PDF", body: JSON.stringify(doc), figures };
 }
 
-const institutionSection = (c: NaacPaper): FilingSection => ({ heading: L.institution, rows: [...profileRows(c.p), [c.kind === "SSR" ? L.window : L.year, c.kind === "SSR" ? `${dayWords(c.from)} – ${dayWords(c.to)}` : yearLabel(c.year)], [L.framework, L.manualOf[c.fw.code]]], ...(c.own ? { paragraphs: [c.kind === "SSR" ? L.ownManual[c.own] : L.ownManualYearly] } : {}) });
-
-/** The IQAC's meetings of the year: the yearly report's alone. */
-async function meetingsSection(c: NaacPaper): Promise<FiguredSection> {
-  const meetings = await db.committeeMeeting.count({ where: { schoolId: c.schoolId, at: { gte: c.w.from, lte: c.w.to }, committee: { kind: "IQAC" } } });
-  return { section: { heading: L.iqacMeetings, rows: [[L.iqacMeetings, String(meetings)]] }, figures: { iqacMeetings: meetings } };
+/** The sections between the identity rows and the tables behind the shares, and the figures the filing's row keeps. */
+type NaacOrder = { before: FilingSection[]; metrics: FilingSection[]; figures: Record<string, number>; /** The yearly report alone: the form its questions are from. */ form?: AqarFormCode };
+async function selfStudyOrder(c: NaacPaper): Promise<NaacOrder> {
+  const metrics = await metricSections(c);
+  return { before: [], metrics: metrics.map((x) => x.section), figures: Object.assign({}, ...metrics.map((x) => x.figures)) };
 }
+
+const institutionSection = (c: NaacPaper, form?: AqarFormCode): FilingSection => ({ heading: L.institution, rows: [...profileRows(c.p), [c.kind === "SSR" ? L.window : L.year, c.kind === "SSR" ? `${dayWords(c.from)} – ${dayWords(c.to)}` : yearLabel(c.year)], [L.framework, form ? L.yearly.forms[form] : L.manualOf[c.fw.code]]], ...(c.own ? { paragraphs: [c.kind === "SSR" ? L.ownManual[c.own] : L.ownManualYearly] } : {}) });
 
 /** What the coordinator wrote for each described metric of the paper's list. */
 async function writtenFor(c: NaacPaper): Promise<Map<string, string>> {
@@ -326,47 +336,40 @@ async function writtenFor(c: NaacPaper): Promise<Map<string, string>> {
  * number for all of them answers none. Waste, and an item nobody ticked, take what the coordinator wrote for the same
  * metric on the autonomous list of 2023, which has these numbers too.
  */
-async function greenItems(c: NaacPaper): Promise<{ figures: Record<string, number>; rows: CsvRow[] }> {
+async function greenItems(c: NaacPaper): Promise<{ figures: Record<string, number>; rows: (say: SayWord) => GreenRow[] }> {
   const figures: Record<string, number> = {};
   const wrote = c.cycle?.framework === "AUTONOMOUS_2023" ? await writtenAnswers(c.cycle, "SSR") : new Map<string, Written[]>();
-  const rows = YEARLY_GREEN_ITEMS.map((x): CsvRow => {
-    const kinds = Object.entries(x.kinds);
-    const there = x.list ? kinds.filter(([code]) => ticked(c.typed, x.list, code)).map(([, words]) => words) : [];
+  for (const x of YEARLY_GREEN_ITEMS) if (x.list && c.typed.options?.[x.list] !== undefined) figures[x.code] = Object.keys(x.kinds).filter((code) => ticked(c.typed, x.list, code)).length;
+  const rows = (say: SayWord) => YEARLY_GREEN_ITEMS.map((x): GreenRow => {
+    const there = x.list ? Object.entries(x.kinds).filter(([code]) => ticked(c.typed, x.list, code)).map(([code, words]) => say.tick(x.list, code, words)) : [];
     // Another clean source, a windmill say, counts on the autonomous list and is none of this item's kinds: it is named, not counted.
-    const besides = x.list === "GREEN_ENERGY" && ticked(c.typed, x.list, "OTHER_CLEAN") ? L.greenOtherClean : "";
+    const besides = x.list === "GREEN_ENERGY" && ticked(c.typed, x.list, "OTHER_CLEAN") ? say.word("greenOtherClean") : "";
     const answered = x.list ? c.typed.options?.[x.list] !== undefined : c.typed.options?.GREEN?.[x.facility] !== undefined;
     const written = (wrote.get(x.code) ?? []).map((q) => q.note).filter(Boolean).join(" ");
-    if (x.list && answered) figures[x.code] = there.length;
-    const value = there.length ? `${there.length}: ${there.join("; ")}` : ticked(c.typed, "GREEN", x.facility) ? (x.list ? L.greenKindsNotSaid : L.greenInPlace) : answered && !besides ? L.greenNone : "";
-    return [x.code, x.text, x.kind, "", [value === L.greenNone && written ? "" : value, besides, written].filter(Boolean).join(". ") || L.notRecorded];
+    const none = answered && !besides && !written ? say.word("greenNone") : "";
+    const value = there.length ? `${there.length}: ${there.join("; ")}` : ticked(c.typed, "GREEN", x.facility) ? say.word(x.list ? "greenKindsNotSaid" : "greenInPlace") : none;
+    return { code: x.code, text: x.text, kind: x.kind, value: [value, besides, written].filter(Boolean).join(". ") };
   });
   return { figures, rows };
 }
 
-/** The metrics, a section for each criterion: a counted one with its value, a described one with the coordinator's note. */
+/** The self-study's metrics, a section for each criterion: a counted one with its value, a described one with the coordinator's note. */
 async function metricSections(c: NaacPaper): Promise<FiguredSection[]> {
   const ql = await writtenFor(c);
-  const yearly = c.kind === "AQAR" ? await greenItems(c) : null;
   return NAAC_CRITERIA.map((criterion) => {
     const figures: Record<string, number> = {};
     const rows: CsvRow[] = [];
     for (const m of c.fw.metrics.filter((x) => x.ki.split(".")[0] === criterion.code)) {
-      const number = yearly ? yearlyNumber(m.code) : m.code;
-      if (yearly && m.formula === "GREEN_FACILITIES") {
-        Object.assign(figures, yearly.figures);
-        rows.push(...yearly.rows);
-      } else if (m.kind === "QN" && m.formula) {
+      if (m.kind === "QN" && m.formula) {
         const ev = evaluate(m.formula, c.gathered.facts, c.fw.code);
         // A figure that is not on record is no figure, rather than 0: the paper says "Not recorded", and so does its card by leaving it out.
-        if (ev.value !== null) figures[number] = ev.value;
-        rows.push([number, m.text, "QnM", m.weight, ev.value === null ? L.notRecorded : ev.value]);
+        if (ev.value !== null) figures[m.code] = ev.value;
+        rows.push([m.code, m.text, "QnM", m.weight, ev.value === null ? L.notRecorded : ev.value]);
       } else {
-        rows.push([number, m.text, m.kind === "QN" ? "QnM" : "QlM", m.weight, ql.get(m.code) ?? L.notRecorded]);
+        rows.push([m.code, m.text, m.kind === "QN" ? "QnM" : "QlM", m.weight, ql.get(m.code) ?? L.notRecorded]);
       }
     }
-    // The yearly report's own order: its audits come between the green campus and the access.
-    if (yearly && criterion.code === "7") rows.sort((a, b) => parseFloat(String(a[0]).slice(2)) - parseFloat(String(b[0]).slice(2)));
-    return { section: { heading: `${L.criterion} ${criterion.code}: ${criterion.name}`, table: { head: [L.metric, L.metric, L.type, L.weight, L.value], rows, wide: 1 } }, figures };
+    return { section: { heading: `${L.criterion} ${criterion.code}: ${criterion.name}`, table: { head: [L.number, L.metric, L.type, L.weight, L.value], rows, wide: 1 } }, figures };
   });
 }
 
@@ -383,7 +386,7 @@ function spendingSection(c: NaacPaper): FilingSection {
 
 /** Whom metric 5.1.1 counts, a government's help and the college's own apart, as the yearly report asks for them. */
 async function studentsHelpedSection(c: NaacPaper): Promise<FilingSection> {
-  const years = await studentAid(c.schoolId, c.gathered.byYear.map((y) => y.year), { withoutDiploma: c.p.kind === "AUTONOMOUS_COLLEGE" }); // the years begun and the students, as the metric counts them
+  const years = await studentAid(c.schoolId, c.gathered.byYear.map((y) => y.year), { without: naacLevelsOut(c.p.kind === "AUTONOMOUS_COLLEGE") }); // the years begun and the students, as the metric counts them
   const other = years.some((y) => y.other.size > 0);
   const line = (name: string, of: (count: (y: AidYear) => number) => number) => [name, of((y) => y.government.size), of((y) => y.institution.size), ...(other ? [of((y) => y.other.size)] : []), of((y) => y.students.size)];
   return {
@@ -395,8 +398,26 @@ async function studentsHelpedSection(c: NaacPaper): Promise<FilingSection> {
 
 const paperYears = (c: NaacPaper) => academicYears(c.from, c.to).slice(0, MAX_WINDOW_YEARS);
 
+/**
+ * The students NAAC and the ranking count in a year (iqac-facts/people.ts: the rolls of the odd semester, without the
+ * levels of naacLevelsOut), each with their category and sex, so that a table of them adds up to the number printed
+ * beside it; and how many the levels left out have.
+ */
+async function countedByCategory(schoolId: string, year: number, zone: string, autonomous: boolean) {
+  const out = naacLevelsOut(autonomous);
+  const [roll, sessions, records] = await Promise.all([rollOf(schoolId, zone), sessionsOf(schoolId, [year]), db.pupilRecord.findMany({ where: { schoolId, category: { not: null } }, select: { studentMembershipId: true, category: true } })]);
+  const category = new Map(records.map((r) => [r.studentMembershipId, recordedCategory(r.category)]));
+  const on = roll.filter((s) => onRolls(s, sessions.get(year)!.odd));
+  return {
+    counted: on.filter((s) => !out.includes(s.seat?.level ?? "")).map((s) => ({ gender: s.gender, category: category.get(s.id) ?? null })),
+    leftOut: out.map((level) => ({ level, students: on.filter((s) => s.seat?.level === level).length })),
+  };
+}
+/** "Doctorate 2; Certificate 1". */
+const levelsWithStudents = (levels: readonly { level: string; students: number }[]) => levels.map((l) => `${inEnglish(`academics.level${l.level}` as TranslationKey)} ${l.students}`).join("; ");
+
 /** The seats and the admissions of each year begun, which metrics 2.1.1 and 2.1.2 divide, and the latest year's students by category. */
-async function seatSections({ schoolId, from, to, zone, gathered }: NaacPaper): Promise<FilingSection[]> {
+async function seatSections({ schoolId, from, to, zone, gathered, p }: NaacPaper): Promise<FilingSection[]> {
   const begun = gathered.byYear.map((y) => y.year);
   const latest = begun.at(-1);
   if (latest === undefined) return [];
@@ -407,14 +428,15 @@ async function seatSections({ schoolId, from, to, zone, gathered }: NaacPaper): 
   const tabled = years.filter((y) => y.setAside !== null);
   const all = (tabled.length ? tabled : years).reduce((a, y) => ({ setAside: tabled.length ? (a.setAside ?? 0) + y.setAside! : null, filled: a.filled + y.filled, noKind: a.noKind + y.noKind, seats: a.seats + y.seats }), { setAside: null as number | null, filled: 0, noKind: 0, seats: 0 });
   const window = academicYears(from, to).slice(0, MAX_WINDOW_YEARS).length;
-  const { rows: programmes } = await programmeTable(schoolId, latest, (await sessionsOf(schoolId, [latest])).get(latest)!.odd, zone);
+  const { counted, leftOut } = await countedByCategory(schoolId, latest, zone, p.kind === "AUTONOMOUS_COLLEGE");
+  const others = leftOut.filter((l) => l.students > 0);
   return [
     {
       heading: L.seatsByYear,
       rows: [...(begun.length < window ? [[L.yearsCounted, L.yearsCountedOf.replace("{n}", String(begun.length)).replace("{of}", String(window))] as [string, string]] : []), [L.note, L.seatsBasis]],
       table: { head: [L.year, L.intake, L.admittedFirstYear, L.reservedSetAside, L.reservedFilled], rows: [...years.map((y) => [yearLabel(y.year), y.approved, y.admitted, y.setAside ?? L.notRecorded, filled(y)]), [L.allYears, sum((y) => y.approved), sum((y) => y.admitted), all.setAside ?? L.notRecorded, filled(all)]] },
     },
-    { heading: `${L.studentsByCategory}, ${yearLabel(latest)}`, table: { head: [L.category, ...SEX_HEAD], rows: byCategory(studentsOf(programmes)).map(([word, on]) => [word, ...bySex(on)]), wide: 0 } },
+    { heading: `${L.studentsByCategory}, ${yearLabel(latest)}`, table: { head: [L.category, ...SEX_HEAD], rows: byCategory(counted).map(([word, on]) => [word, ...bySex(on)]), wide: 0 }, ...(others.length ? { paragraphs: [`${L.studentsNotInTable}: ${levelsWithStudents(others)}`] } : {}) },
   ];
 }
 
@@ -458,6 +480,32 @@ function noteSection(c: NaacPaper): FilingSection {
   return { heading: L.note, paragraphs: [...(noResult?.startsWith("results:") ? [`${L.noFinalResult}: ${noResult.slice("results:".length)}`] : []), ...(unmarked?.startsWith("unmarked:") ? [`${L.offersNotMarked}: ${unmarked.slice("unmarked:".length)}`] : []), ...(studying?.startsWith("studying:") ? [`${L.stillStudying}: ${studying.slice("studying:".length).split(",").join(", ")}`] : []), ...leftOutLines(c), L.notAScore] };
 }
 
+/* The yearly report in the order of NAAC's own form (aqar-part-a.ts), 24 December 2026 */
+
+/** A paper's figures for a reader: which of NAAC's forms it was made on is kept among them and is none. */
+const shownFigures = (figures: Record<string, number>): Record<string, number> => Object.fromEntries(Object.entries(figures).filter(([key]) => key !== "yearlyForm"));
+/** The year's amounts as they were typed. A share needs the year's total too; an amount that is asked for itself does not. */
+function withSpending(c: NaacPaper): Facts {
+  const [year] = spendingOf(c.typed, paperYears(c)).years;
+  const facts = c.gathered.facts;
+  return { ...facts, infraLakhs: year?.infra ?? facts.infraLakhs ?? null, maintenanceLakhs: year?.maintenance ?? facts.maintenanceLakhs ?? null };
+}
+const yearlySource = async (c: NaacPaper) =>
+  aqarParts({ schoolId: c.schoolId, year: c.year, w: c.w, zone: c.zone, list: c.fw.code, p: c.p, facts: withSpending(c), written: await writtenFor(c), green: await greenItems(c), yearWord: yearLabel(c.year), dayWords });
+async function yearlyOrder(c: NaacPaper): Promise<NaacOrder> {
+  const { before, criteria, figures, form } = await yearlySource(c);
+  return { before, metrics: criteria, figures, form };
+}
+/** What the page of the yearly report shows: the parts of the paper as they would be printed now, on the college's latest cycle. */
+export async function yearlyParts(schoolId: string, year: number): ReturnType<typeof aqarParts> {
+  return yearlySource(await naacContext(await paperOf(schoolId, "AQAR", year, null), "AQAR"));
+}
+/** The metric list and the college's kind, which say with the year which of NAAC's forms it fills. */
+export async function yearlyFormOf(schoolId: string, year: number): Promise<[NaacListCode, string]> {
+  const { p, cycle } = await paperOf(schoolId, "AQAR", year, null);
+  return [listOfPaper("AQAR", p.kind, cycle), p.kind];
+}
+
 /** Whom a year's figures count, as the CSV papers say it: the students of the odd semester, the teachers of the year. */
 const whoIsCountedLines = (year: number, unsure: Counted, teachers: YearTeachers[]) => {
   const latest = teachers.slice(-1);
@@ -470,8 +518,10 @@ async function iiqaPaper({ schoolId, year, p, w, entered, asOf }: Paper): Promis
   const gathered = await gatherFacts(schoolId, `${year - 4}-06-01`, w.to, entered, asOf);
   // A draft, and a report the principal sent back or has not signed, are not reports filed (NAAC-19).
   const aqars = await db.collegeFiling.findMany({ where: { schoolId, kind: "AQAR", status: "FILED" }, orderBy: { year: "asc" }, select: { year: true }, distinct: ["year"] });
+  // The letter speaks of its own year, as the students and the teachers beside it do: not of every year gathered above.
+  const ofYear = await db.programme.count({ where: { schoolId, ...ranIn(year) } });
   const notFiled = [4, 3, 2, 1, 0].map((n) => year - n).filter((y) => !aqars.some((a) => a.year === y));
-  const figures = { students: gathered.facts.studentsLatest ?? 0, fullTimeTeachers: gathered.facts.teachersLatest ?? 0, programmes: gathered.facts.programmes ?? 0, aqarsFiled: aqars.length };
+  const figures = { students: gathered.facts.studentsLatest ?? 0, fullTimeTeachers: gathered.facts.teachersLatest ?? 0, programmes: ofYear, aqarsFiled: aqars.length };
   const rows: CsvRow[] = [
     ...profileRows(p).map(([k, v]) => [L.institution, k, v]),
     [L.programmes, L.programmes, figures.programmes],
@@ -491,11 +541,11 @@ async function iiqaPaper({ schoolId, year, p, w, entered, asOf }: Paper): Promis
 /** The marks the published formulas give, or null where the college's own list of marks is not held (RANK-09). */
 type Marks = ReturnType<typeof nirfSubs> | null;
 
-async function nirfPaper({ schoolId, year }: Paper): Promise<BuiltFiling> {
+async function nirfPaper({ schoolId, year, zone, p }: Paper): Promise<BuiltFiling> {
   const r = await rankingOf(schoolId, year);
   const marks = r.estimated ? nirfSubs(r.inputs) : null;
   const notes = whoIsCountedLines(year, r.unsure, r.teachersBy);
-  const rows: CsvRow[] = [...(marks ? [] : [[L.note, "", L.noEstimate, L.noEstimateText]]), ...nirfStrengthRows(r), ...(await nirfCategoryRows(schoolId, year)), ...nirfFacultyRows(r, marks), ...nirfGraduationRows(r, marks), ...(await nirfBatchRows(schoolId, year)), ...nirfWomenRows(r, marks), ...notes.map(([k, v]) => [L.note, "", k, v])];
+  const rows: CsvRow[] = [...(marks ? [] : [[L.note, "", L.noEstimate, L.noEstimateText]]), ...nirfStrengthRows(r), ...nirfCategoryRows(r, await countedByCategory(schoolId, year, zone, p.kind === "AUTONOMOUS_COLLEGE")), ...nirfFacultyRows(r, marks), ...nirfGraduationRows(r, marks), ...(await nirfBatchRows(schoolId, year)), ...nirfWomenRows(r, marks), ...notes.map(([k, v]) => [L.note, "", k, v])];
   // A mark that cannot be worked out is left out: a nought would read as a mark given.
   const given = Object.entries(marks ?? {}).filter((m): m is [string, number] => m[1] !== null);
   const figures = { faculty: r.inputs.faculty ?? 0, students: r.students ?? 0, ...Object.fromEntries(given) };
@@ -511,11 +561,11 @@ const nirfStrengthRows = ({ inputs, students }: Ranking): CsvRow[] => [
   ["TLR", "SS", L.enrolled, students ?? L.notRecorded],
 ];
 
-/** The students of the year's odd semester by their own category. */
-async function nirfCategoryRows(schoolId: string, year: number): Promise<CsvRow[]> {
-  const { rows } = await programmeTable(schoolId, year, (await sessionsOf(schoolId, [year])).get(year)!.odd, await collegeZone(schoolId));
-  return byCategory(studentsOf(rows)).map(([word, on]) => ["TLR", "SS", word, on.length]);
-}
+/** The students enrolled by their own category, and the levels that stand in none of the lines of seats and students. */
+const nirfCategoryRows = ({ levelsOut }: Ranking, { counted, leftOut }: Awaited<ReturnType<typeof countedByCategory>>): CsvRow[] => {
+  const others = leftOut.filter((l) => l.students > 0 || levelsOut.includes(l.level));
+  return [...byCategory(counted).map(([word, on]): CsvRow => ["TLR", "SS", word, on.length]), ...(others.length ? [["TLR", "SS", L.levelsNotCounted, levelsWithStudents(others)]] : [])];
+};
 
 /** The teachers counted, and how many full-time ones are not, by why. */
 const nirfFacultyRows = ({ inputs, notCounted }: Ranking, marks: Marks): CsvRow[] => [
@@ -584,22 +634,38 @@ async function aishePaper(paper: Paper): Promise<BuiltFiling> {
   const nonTeaching = await nonTeachingOn(schoolId, day, zone, faculty);
   const yl = yearLabel(year);
   const [help] = await studentAid(schoolId, [year]);
+  const { aisheRows } = await import("./aishe-blocks");
   const rows: CsvRow[] = [
     ...profileRows(p).map(([k, v]) => [L.institution, k, "", v]),
     ...aisheProgrammeRows(programmes),
+    ...(await programmeFactRows(schoolId, year, zone, programmes, L.programmes)),
     ...aisheCategoryRows(programmes),
     ...aisheTeacherRows(faculty),
     [L.nonTeaching, L.nonTeaching, L.count, nonTeaching],
     ...(await aisheScholarshipRows(help!)),
+    ...aisheRows(await surveyBlocks(paper, programmes, session, day)),
     ...countedLines([[L.countedStudentsYear, yl], [L.countedTeachersDay, dayWords(day)]], { ...notes, teachersNoJoiningDay: undated(faculty.map((f) => f.person)) }).map(([k, v]) => [L.whoIsCounted, k, "", v]),
   ];
   const figures = { programmes: programmes.length, enrolled: programmes.reduce((a, x) => a + x.enrolled, 0), categoryNotOnRecord: studentsOf(programmes).filter((s) => s.category === null).length, teachers: faculty.length, nonTeaching, scholarships: help!.scholars.size };
   return { format: "CSV", body: csvOf([L.section, L.field, L.fact, L.value], rows), figures };
 }
 
+/** The survey's other blocks (aishe-blocks.ts), from the same programmes, session and day as the sheet's own lines. */
+async function surveyBlocks({ schoolId, year, zone }: Paper, programmes: readonly TableProgramme[], session: Span, day: string) {
+  const [{ aisheBlocks }, { readAisheAnswers }] = await Promise.all([import("./aishe-blocks"), import("./aishe-answers")]);
+  return aisheBlocks({ schoolId, year, zone, session, day, programmes, answers: (await readAisheAnswers(schoolId, year)).answers });
+}
+
+/** The same blocks for the survey's own page, before any sheet is made. */
+export async function surveyBlocksOf(schoolId: string, year: number) {
+  const paper = await paperOf(schoolId, "AISHE", year, null);
+  const { session, day } = await surveyDay(paper);
+  return surveyBlocks(paper, (await programmeTable(schoolId, year, session, paper.zone)).rows, session, day);
+}
+
 /** Each programme with its students by sex. */
 const aisheProgrammeRows = (programmes: readonly TableProgramme[]): CsvRow[] =>
-  programmes.map((x) => [L.programmes, `${x.code} ${x.name} (${x.level}, ${x.durationYears})`, [L.intake, L.enrolled, ...SEX_HEAD.slice(0, 4)].join(" / "), [x.intake, x.enrolled, ...bySex(x.students).slice(0, 4)].join(" / ")]);
+  programmes.map((x) => [L.programmes, `${x.code} ${x.name} (${levelOnPaper(x.level)}, ${lengthOnPaper(x)})`, [L.intake, L.enrolled, ...SEX_HEAD.slice(0, 4)].join(" / "), [x.intake, x.enrolled, ...bySex(x.students).slice(0, 4)].join(" / ")]);
 
 /**
  * The survey's block 3: each year of study of each programme by the student's own category and sex, then the college's
@@ -687,40 +753,40 @@ type DisclosedProgramme = { id: string; departmentId: string; regulator: string;
  *
  * Pharmacy answers to the Pharmacy Council alone, so beside engineering or management it is left out; a college whose only
  * programmes of the disclosure are pharmacy's keeps the page its stream brings.
+ *
+ * `open`: the page anyone can read is of the programmes open on the day it is published; the filing is of those of its year.
  */
-async function disclosureScope(schoolId: string, year: number) {
+async function disclosureScope(schoolId: string, year: number, open: boolean) {
   const streams = await streamsOf(schoolId);
   const all: DisclosedProgramme[] = await db.programme.findMany({ where: { schoolId, OR: [{ archivedAt: null }, { archivedAt: { gt: new Date(`${year - 2}-06-01T00:00:00.000Z`) } }] }, select: { id: true, departmentId: true, regulator: true, stream: true, archivedAt: true } });
-  const running = all.filter((p) => !p.archivedAt || p.archivedAt > new Date(`${year + 1}-05-31T23:59:59.999Z`));
+  // One closed within the year had its last students and their teachers in it.
+  const ran = new Set((await db.programme.findMany({ where: { schoolId, ...(open ? { archivedAt: null } : {}), ...ranIn(year) }, select: { id: true } })).map((p) => p.id));
+  const running = all.filter((p) => ran.has(p.id));
   const pharmacy = (p: DisclosedProgramme) => (p.stream ?? streams.join()) === "PHARMACY";
   const pharmacyAlone = !running.some((p) => underAicte(p, streams) && !pharmacy(p));
   const technical = (p: DisclosedProgramme) => underAicte(p, streams) && (pharmacyAlone || !pharmacy(p));
+  const theirs = (p: DisclosedProgramme) => technical(p) && !(open && p.archivedAt);
   return {
     // Named only where the tables would otherwise take other programmes' students.
-    only: all.every(technical) ? undefined : { programmeIds: all.filter(technical).map((p) => p.id) },
+    only: all.every(theirs) ? undefined : { programmeIds: all.filter(theirs).map((p) => p.id) },
     departments: running.every(technical) ? null : { technical: new Set(running.filter(technical).map((p) => p.departmentId)), any: new Set(running.map((p) => p.departmentId)) },
   };
 }
 
 type FacultyRow = Awaited<ReturnType<typeof facultyTable>>[number];
 /**
- * The teachers of the technical departments, a person's department read in the councils' returns' own order (the one they
- * head, the one they belong to, the one on their record), and how many have none that says whose they are. The principal
- * stands in the list whatever department they come from, as the head of the whole college; one who was principal before
- * the span is read by their department like anybody else.
+ * The teachers of the technical departments, a person's department read as the ratio and the councils' returns read it
+ * (placedBy, teachers-there.ts) among those that run a course, and how many have none that says whose they are. The
+ * principal stands in the list whatever department they come from, as the head of the whole college; one who was
+ * principal before the span is read by their department like anybody else.
  */
 async function technicalFaculty(schoolId: string, faculty: FacultyRow[], departments: { technical: ReadonlySet<string>; any: ReadonlySet<string> }, span: Span): Promise<{ rows: FacultyRow[]; unplaced: number }> {
   const [headed, links] = await Promise.all([
-    db.department.findMany({ where: { schoolId, hodMembershipId: { not: null } }, select: { id: true, hodMembershipId: true } }),
+    db.department.findMany({ where: { schoolId, hodMembershipId: { not: null }, id: { in: [...departments.any] } }, orderBy: { code: "asc" }, select: { id: true, hodMembershipId: true } }),
     db.departmentFaculty.findMany({ where: { schoolId }, select: { membershipId: true, departmentId: true } }),
   ]);
-  const departmentsOf = (p: StaffPerson): string[] => {
-    const heads = headed.filter((d) => p.ids.includes(d.hodMembershipId!)).map((d) => d.id);
-    if (heads.length) return heads;
-    const own = links.filter((l) => p.ids.includes(l.membershipId)).map((l) => l.departmentId);
-    return own.length || !p.departmentId ? own : [p.departmentId];
-  };
-  const placed = faculty.map((row) => ({ row, of: departmentsOf(row.person).filter((d) => departments.any.has(d)) }));
+  const departmentOf = placedBy(links, headed);
+  const placed = faculty.map((row) => ({ row, of: [departmentOf(row.person)].filter((d): d is string => d !== null && departments.any.has(d)) }));
   const head = (x: (typeof placed)[number]) => onStaff({ ...x.row.person, places: x.row.person.places.filter((place) => place.role === "PRINCIPAL") }, span);
   return { rows: placed.filter((x) => head(x) || x.of.some((d) => departments.technical.has(d))).map((x) => x.row), unplaced: placed.filter((x) => x.of.length === 0 && !head(x)).length };
 }
@@ -814,10 +880,10 @@ export async function disclosureDocument(schoolId: string, year: number, asOf: D
   const zone = await collegeZone(schoolId);
   const today = todayKey(zone);
   const session = of === "YEAR" ? (await sessionsOf(schoolId, [year])).get(year)!.session : daySpan(today);
-  const scope = await disclosureScope(schoolId, year);
+  const scope = await disclosureScope(schoolId, year, of === "TODAY");
   const inService = of === "YEAR" ? yearSpan(year) : daySpan(today);
   const [{ rows: programmes, notes }, everybody, committees, batches, finance] = await Promise.all([
-    programmeTable(schoolId, year, session, zone, scope.only && new Set(scope.only.programmeIds)),
+    programmeTable(schoolId, year, session, zone, scope.only && new Set(scope.only.programmeIds), of === "TODAY"),
     facultyTable(schoolId, inService, asOf, zone),
     committeesToShow(schoolId),
     filedBatches(schoolId, year - 2, year + 1, scope.only),
@@ -826,7 +892,10 @@ export async function disclosureDocument(schoolId: string, year: number, asOf: D
   const letters = of === "TODAY" ? await lettersToShow(schoolId) : null;
   const { rows: faculty, unplaced } = scope.departments ? await technicalFaculty(schoolId, everybody, scope.departments, inService) : { rows: everybody, unplaced: 0 };
   const results = await Promise.all([year - 2, year - 1, year].map(async (y) => ({ y, ...(await resultsOf(schoolId, y, scope.only?.programmeIds)) })));
-  const scopeLine: [string, string][] = scope.only || scope.departments ? [[L.disclosureScope, L.disclosureScopeText]] : [];
+  // A college of technical programmes alone names all its teachers, also beside a programme closed since: only the figures leave that one out.
+  const scopeLine: [string, string][] = scope.departments ? [[L.disclosureScope, L.disclosureScopeText]] : scope.only ? [[L.disclosureFigures, L.disclosureFiguresText]] : [];
+  // That none of these programmes is running is a fact of its own, and nothing that the college has left out.
+  const ofThese = (s: FilingSection): FilingSection => (programmes.length || s.table?.rows.length ? s : { heading: s.heading, paragraphs: [L.noneOpen, ...(s.paragraphs ?? [])] });
   const beside = offersNotCounted(batches);
   // On the page anyone can open, the middle of one or two salaries is a person's own pay: held back as an exit survey's average is.
   const median = (s: (typeof batches)[number]) => (s.medianSalaryRupees === null ? L.notRecorded : of === "TODAY" && s.placed < SURVEY_MIN_RESPONSES ? L.medianOfFew : s.medianSalaryRupees);
@@ -835,17 +904,18 @@ export async function disclosureDocument(schoolId: string, year: number, asOf: D
     subtitle: `${p.name} · ${yearLabel(year)}`,
     school: p.name,
     footer: `${p.name} · ${L.generatedFrom}`,
-    sections: [
+    sections: ([
       { heading: L.institution, rows: profileRows(p) },
       ...(letters?.found ? [{ heading: "", letters }] : []),
-      { heading: L.programmes, table: { head: [L.programmeCode, L.programmeName, L.level, L.duration, L.intake, L.enrolled], rows: programmes.map((x) => [x.code, x.name, x.level, x.durationYears, x.intake, x.enrolled]), wide: 1 } },
-      { heading: L.faculty, table: { head: [L.facultyName, L.designation, L.qualification, L.experience, L.appointment], rows: faculty.map((f) => [f.name, f.designation, f.qualification || L.notRecorded, f.experience, f.appointment || L.notRecorded]), wide: 0 }, ...(unplaced ? { paragraphs: [`${L.teachersNoDepartment}: ${unplaced}`] } : {}) },
+      ofThese({ heading: L.programmes, table: { head: [L.programmeCode, L.programmeName, L.level, L.duration, L.intake, L.enrolled], rows: programmes.map((x) => [x.code, x.name, levelOnPaper(x.level), lengthOnPaper(x), x.intake, x.enrolled]), wide: 1 } }),
+      ofThese({ heading: L.faculty, table: { head: [L.facultyName, L.designation, L.qualification, L.experience, L.appointment], rows: faculty.map((f) => [f.name, f.designation, f.qualification || L.notRecorded, f.experience, f.appointment || L.notRecorded]), wide: 0 }, ...(unplaced ? { paragraphs: [`${L.teachersNoDepartment}: ${unplaced}`] } : {}) }),
       { heading: L.results, table: { head: [L.year, L.appeared, L.passed, L.passPct], rows: results.map((r) => r.appeared ? [yearLabel(r.y), r.appeared, r.passed, round2((r.passed / r.appeared) * 100)] : [yearLabel(r.y), L.notRecorded, L.notRecorded, L.notRecorded]) } },
       { heading: L.placement, table: { head: [L.batch, L.outgoing, L.placed, L.higher, L.median], rows: batches.map((s) => [batchName(s), s.finalYear, s.placed, s.higherStudies, median(s)]) }, ...(beside.length ? { paragraphs: beside } : {}) },
       { heading: L.committees, table: { head: [L.committee, L.members], rows: committees.map((c) => [c.name, membersLine(c)]), wide: 1 }, ...(of === "TODAY" ? { committees } : {}) },
       finance,
       { heading: L.whoIsCounted, rows: [...scopeLine, ...(of === "YEAR" ? countedLines([[L.countedStudentsYear, yearLabel(year)], [L.countedTeachersYear, yearLabel(year)]], { ...notes, teachersNoJoiningDay: undated(faculty.map((f) => f.person)) }) : [[L.countedStudentsDay, dayWords(today)], [L.countedTeachersDay, dayWords(today)]] satisfies [string, string][])] },
-    ],
+      // The open page says of the committees itself that none is on record.
+    ] satisfies FilingSection[] as FilingSection[]).map((s) => (s.committees ? s : saysWhenEmpty(s))),
     ...(finance.table ? { finance: true as const } : {}),
   };
   const figures = { programmes: programmes.length, intake: programmes.reduce((a, x) => a + x.intake, 0), faculty: faculty.length, committees: committees.length, ...resultFigures({ appeared: results.reduce((a, r) => a + r.appeared, 0), passed: results.reduce((a, r) => a + r.passed, 0) }) };
@@ -885,7 +955,8 @@ async function nbaTold(desk: Desk, rows: readonly FilingRow[]): Promise<Map<stri
 /**
  * A paper's figures by their names: a metric's short name after its number, the words of any other. The yearly report
  * numbers the green items of 7.1 as the autonomous list of 2023 does (NAAC-35), whatever list the college is on; a report
- * made while it still had the older list's numbers has no 7.1.6 and keeps the names of its own list.
+ * made while it still had the older list's numbers has no 7.1.6 and keeps the names of its own list, and one made on
+ * NAAC's form (24 December 2026) names its figures by the form's own questions, in English as NAAC has them.
  */
 function figureNames(t: Translate, f: { kind: CollegeFilingKind; figures: Record<string, number> }, list: NaacListCode): Record<string, string> {
   const green: NaacListCode = f.kind === "AQAR" && "7.1.6" in f.figures ? "AUTONOMOUS_2023" : list;
@@ -893,6 +964,8 @@ function figureNames(t: Translate, f: { kind: CollegeFilingKind; figures: Record
     Object.keys(f.figures).flatMap((key) => {
       const words = `councilFilings.figure.${key}` as TranslationKey;
       const of = key.startsWith("7.1.") ? green : list;
+      const asked = f.kind === "AQAR" ? questionOfFigure(f.figures, key) : undefined;
+      if (asked) return [[key, `${key} ${asked}`]];
       const name = metricName(t, of, key) ? metricNamed(t, of, key) : t(words);
       return name === words ? [] : [[key, name]];
     }),
@@ -907,7 +980,7 @@ export async function listFilings(ctx: ActiveContext) {
   const [t, locale, differ] = await Promise.all([getT(), getLocale(), recordsThatDiffer(desk.schoolId)]);
   const subjects = await subjectsOfFilings(desk.schoolId, views, t);
   const kind = (await db.school.findUniqueOrThrow({ where: { id: desk.schoolId }, select: { kind: true } })).kind;
-  return { items: views.map((f, i) => ({ ...f, figureNames: figureNames(t, f, listOfPaper(f.kind, kind, rows[i]!.cycle)), ...(subjects.get(f.id) ? { subject: subjects.get(f.id) } : {}) })), canGenerate: desk.role === "IQAC" || desk.role === "ADMIN", canSignOff: desk.role === "PRINCIPAL", recordsDiffer: recordsDifferLines(t, locale, differ, true) };
+  return { items: views.map((f, i) => ({ ...f, figures: shownFigures(f.figures), figureNames: figureNames(t, f, listOfPaper(f.kind, kind, rows[i]!.cycle)), ...(subjects.get(f.id) ? { subject: subjects.get(f.id) } : {}) })), canGenerate: desk.role === "IQAC" || desk.role === "ADMIN", canSignOff: desk.role === "PRINCIPAL", recordsDiffer: recordsDifferLines(t, locale, differ, true) };
 }
 
 type FilingAsked = { kind: CollegeFilingKind; year: number; cycleId: string | null; departmentId?: string | null; programmeId?: string | null; again?: boolean };
@@ -928,7 +1001,7 @@ export async function generateFiling(ctx: ActiveContext, input: FilingAsked) {
  */
 export async function generateFilingAs(desk: Desk, input: FilingAsked): Promise<string> {
   const { assertFilingApplies, formerClosed, lockReturn, nbaDepartments, refuseNbaDepartment } = await import("./council-filings");
-  await assertFilingApplies(desk.schoolId, input.kind);
+  await assertFilingApplies(desk.schoolId, input.kind, input.year);
   if (input.cycleId && !(await db.accreditationCycle.findFirst({ where: { id: input.cycleId, schoolId: desk.schoolId }, select: { id: true } }))) throw new AccessError("iqac.refuseNoCycle", "NOT_FOUND");
   const programmeId = input.kind === "NBA_SAR" ? (input.programmeId ?? null) : null;
   const departmentId = programmeId ? await departmentOfReport(desk, programmeId, input.year) : input.kind === "NBA_SAR" ? (input.departmentId ?? null) : null;
@@ -939,10 +1012,10 @@ export async function generateFilingAs(desk: Desk, input: FilingAsked): Promise<
   // A year already filed is not made again by accident (A3-journeys-35): a second draft beside the filed one only when asked.
   if (!departmentId && !input.again && (await db.collegeFiling.findFirst({ where: { schoolId: desk.schoolId, kind: input.kind, year: input.year, status: "FILED" }, select: { id: true } }))) throw new RuleRefusal("iqac.refuseFiledAgain", 409, { year: yearLabel(input.year) }, "again");
   // Generated from the rows as they stand, with the no-history values it read frozen beside the body (R-21).
-  // The paper's hour is read before it is built, so an answer saved meanwhile is later than the paper (EXTRA-Q02); for a
-  // programme's report once no save of it is under way, which would carry an earlier hour than the paper and not be in it.
+  // The paper's hour is read before it is built, so an answer saved meanwhile is later than the paper (EXTRA-Q02); and
+  // once no save of its answers is under way, which would carry an earlier hour than the paper and not be in it.
   const own: ReturnOfYear = { schoolId: desk.schoolId, kind: input.kind, year: input.year, departmentId, ...(programmeId ? { programmeId } : {}) };
-  const generatedAt = programmeId ? await hourAfterSaves(own) : new Date();
+  const generatedAt = await hourAfterSaves(own);
   const built = await buildFiling(desk.schoolId, input.kind, input.year, input.cycleId, departmentId, { snapshot: "live", programmeId });
   const nbaReportId = built.nbaReportId ?? null;
   const data = { generatedAt, cycleId: input.cycleId, format: built.format, body: built.body, hash: iqacHash(built.body), figuresJson: JSON.stringify(built.figures), snapshotJson: built.snapshot ?? "{}", generatedByUserId: desk.userId };
@@ -971,13 +1044,13 @@ async function departmentOfReport(desk: Desk, programmeId: string, year: number)
   return (await nbaReportMayBeMade(desk, programmeId, year)).departmentId;
 }
 
-/** The hour once every save of the report, and of the college's part it prints, that was under way has ended. */
+/** The hour once every save of the return's answers, and of the college's part a programme's report prints, that was under way has ended. */
 async function hourAfterSaves(own: ReturnOfYear): Promise<Date> {
   const { lockReturn } = await import("./council-filings");
   return db.$tenantTransaction(async (raw) => {
     const tx = raw as typeof db;
     await lockReturn(tx, own);
-    await lockReturn(tx, { ...own, programmeId: NBA_COLLEGE_SCOPE });
+    if (own.programmeId) await lockReturn(tx, { ...own, programmeId: NBA_COLLEGE_SCOPE });
     return new Date();
   });
 }
@@ -1161,11 +1234,20 @@ export async function disclosureState(ctx: ActiveContext) {
   return { publishedAt: row?.publishedAt?.toISOString() ?? null, slug: school.slug, url: `/public/disclosure/${school.slug}`, finance: live?.finance === true, goesOut: await goesOut(desk.schoolId, live) };
 }
 
-/** What a publishing now would list of letters and committees, for the college to read first, and whether the page now up lists something else. */
+/** The session a publishing on a day is of. */
+const disclosedYear = (now: Date) => (now.getUTCMonth() >= 5 ? now.getUTCFullYear() : now.getUTCFullYear() - 1);
+
+/** What a publishing now would list of letters and committees, for the college to read first, and whether the page now up lists something else: a letter, a committee, or a programme closed or renamed since. */
 async function goesOut(schoolId: string, live: Partial<FilingDocument> | null): Promise<DisclosureGoesOut> {
-  const [letters, committees] = await Promise.all([lettersToShow(schoolId), committeesToShow(schoolId)]);
-  const up = { letters: live?.sections?.find((s) => s.letters)?.letters ?? { list: [], found: 0 }, committees: live?.sections?.find((s) => s.committees)?.committees ?? null };
-  return { letters: letters.list, lettersFound: letters.found, committees, behind: live !== null && JSON.stringify(up) !== JSON.stringify({ letters, committees }) };
+  const year = disclosedYear(new Date());
+  const [letters, committees, scope] = await Promise.all([lettersToShow(schoolId), committeesToShow(schoolId), disclosureScope(schoolId, year, true)]);
+  const open = await db.programme.findMany({ where: { schoolId, archivedAt: null, ...(scope.only ? { id: { in: scope.only.programmeIds } } : {}), ...ranIn(year) }, orderBy: { code: "asc" }, select: { code: true, name: true } });
+  const up = {
+    letters: live?.sections?.find((s) => s.letters)?.letters ?? { list: [], found: 0 },
+    committees: live?.sections?.find((s) => s.committees)?.committees ?? null,
+    programmes: live?.sections?.find((s) => s.heading === L.programmes)?.table?.rows.map((r) => [r[0], r[1]]) ?? [],
+  };
+  return { letters: letters.list, lettersFound: letters.found, committees, behind: live !== null && JSON.stringify(up) !== JSON.stringify({ letters, committees, programmes: open.map((p) => [p.code, p.name]) }) };
 }
 
 /** A page still published at a college whose streams no longer bring the disclosure (TA-265): the desk's card offers its take-down. */
@@ -1187,8 +1269,7 @@ export async function setDisclosure(ctx: ActiveContext, publish: boolean, { fina
   if (publish && !applies) throw new AccessError("councilFilings.refuseNotApplicable", "NOT_FOUND");
   const school = await db.school.findUniqueOrThrow({ where: { id: desk.schoolId }, select: { slug: true } });
   if (publish) {
-    const year = now.getUTCMonth() >= 5 ? now.getUTCFullYear() : now.getUTCFullYear() - 1;
-    const { document } = await disclosureDocument(desk.schoolId, year, now, "TODAY", { finance });
+    const { document } = await disclosureDocument(desk.schoolId, disclosedYear(now), now, "TODAY", { finance });
     const snapshotJson = JSON.stringify(document);
     await db.disclosurePage.upsert({ where: { schoolId: desk.schoolId }, create: { schoolId: desk.schoolId, schoolSlug: school.slug, publishedAt: now, snapshotJson, hash: iqacHash(snapshotJson) }, update: { schoolSlug: school.slug, publishedAt: now, snapshotJson, hash: iqacHash(snapshotJson) } });
   } else {

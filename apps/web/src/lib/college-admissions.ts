@@ -34,7 +34,7 @@ import { AccessError } from "./access-error";
 import { RuleRefusal } from "./rule-refusal";
 import { audit } from "./audit";
 import { letterSeatsIn } from "./approvals";
-import { approvedSeats, lettersMissing, seatBodyWords, sessionWords } from "./approval-seats";
+import { approvedSeats, lettersMissing, seatBodyWords, sessionWords, typedSeats } from "./approval-seats";
 import { readJson, writeJson } from "./json";
 import { addDaysToKey, formatDateKey, isDateKey, todayKey } from "./dates";
 import { markOfNewAccount } from "./under-eighteen";
@@ -302,7 +302,7 @@ export async function listRounds(ctx: ActiveContext): Promise<{ rounds: Admissio
 }
 
 async function programmeOf(schoolId: string, programmeId: string) {
-  const p = await db.programme.findFirst({ where: { id: programmeId, schoolId }, select: { id: true, code: true, name: true } });
+  const p = await db.programme.findFirst({ where: { id: programmeId, schoolId, archivedAt: null }, select: { id: true, code: true, name: true } });
   if (!p) throw new AccessError("collegeOffice.refuseProgramme");
   return p;
 }
@@ -528,7 +528,9 @@ async function assertSeatFree(client: SeatCheckClient, t: Translate, schoolId: s
   }
   const programme = await client.programme.findFirst({ where: { id: a.programmeId, schoolId }, select: { id: true, name: true, intake: true } });
   if (!programme) return;
-  const here = (await approvedSeats(schoolId, client))(programme, round.intakeYear);
+  const held = (await approvedSeats(schoolId, client))(programme, round.intakeYear);
+  // Whoever is admitted for a year before the programme's first is still held to the number typed: no seats there would read as no limit.
+  const here = held.notBegun ? { ...held, seats: (await typedSeats(schoolId, client))(programme, round.intakeYear).seats } : held;
   if (here.from === "typed" && here.seats === 0) return;
   const admitted = await client.collegeApplication.count({ where: { ...taken, programmeId: a.programmeId } });
   if (admitted < here.seats) return;

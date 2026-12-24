@@ -11,7 +11,8 @@ import { ModuleOff } from "@/components/module-off";
 import { OfficeTop, roomKindLabel } from "@/components/academics/parts";
 import { academicsStructure } from "@/lib/academics";
 import { getT } from "@/lib/i18n/server";
-import { academicsGate, type SearchParams } from "../shared";
+import { ChangeLink, EditBox, RemoveEntry } from "@/components/academics/entry-edit";
+import { academicsGate, one, type SearchParams } from "../shared";
 import { createDivisionAction, saveRoomAction, saveTermAction } from "../actions";
 import { isoToDisplayDate, todayKey } from "@/lib/dates";
 import { registrationWindow } from "@/lib/academics-rules";
@@ -21,6 +22,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getT())("academics.tabTerms") };
 }
 
+const PAGE = "/admin/academics/terms";
+
 /** Terms with their registration windows, rooms and labs with their capacity, and the divisions of each programme. */
 export default async function TermsPage({ searchParams }: { searchParams: SearchParams }) {
   const { ctx, t, on, college, canEdit, streams } = await academicsGate();
@@ -28,6 +31,10 @@ export default async function TermsPage({ searchParams }: { searchParams: Search
   const params = await searchParams;
   const [s, school] = await Promise.all([academicsStructure(ctx), db.school.findUnique({ where: { id: ctx.schoolId! }, select: { timezone: true } })]);
   const today = todayKey(school?.timezone ?? "Asia/Kolkata");
+  // One entry is changed at a time (`?edit=`), in the card it stands in.
+  const chosen = canEdit ? one(params.edit) : undefined;
+  const [term, room, division] = [s.terms.find((x) => x.id === chosen), s.rooms.find((x) => x.id === chosen), s.divisions.find((x) => x.id === chosen)];
+  const change = (id: string, name: string) => (canEdit ? <ChangeLink t={t} href={`${PAGE}?edit=${id}`} name={name} /> : null);
   return (
     <div className="space-y-6">
       <OfficeTop t={t} current="terms" params={params} />
@@ -50,10 +57,28 @@ export default async function TermsPage({ searchParams }: { searchParams: Search
                     if (state === "OPEN") return <Badge tone="ok">{t("academics.registrationOpenUntil", { date: isoToDisplayDate(term.registrationClosesOn) })}</Badge>;
                     return <Badge tone="neutral">{t("academics.registrationClosed")}</Badge>;
                   })()}
+                  {change(term.id, term.name)}
                 </li>
               ))}
             </ul>
           )}
+          {term ? (
+            <EditBox t={t} name={term.name} back={PAGE}>
+              <ActionForm action={saveTermAction} className="grid gap-3 sm:grid-cols-3">
+                <input type="hidden" name="id" value={term.id} />
+                <TextField label={t("academics.fieldName")} name="name" required maxLength={80} defaultValue={term.name} />
+                <TextField label={t("academics.fieldAcademicYear")} name="academicYear" required pattern="\d{4}[–\-]\d{2}" defaultValue={term.academicYear} />
+                <DateField label={t("academics.fieldStartsOn")} name="startsOn" required defaultValue={term.startsOn} />
+                <DateField label={t("academics.fieldEndsOn")} name="endsOn" required defaultValue={term.endsOn} />
+                <DateField label={t("academics.fieldOpensOn")} name="registrationOpensOn" required defaultValue={term.registrationOpensOn} />
+                <DateField label={t("academics.fieldClosesOn")} name="registrationClosesOn" required defaultValue={term.registrationClosesOn} />
+                <div>
+                  <Button type="submit">{t("common.save")}</Button>
+                </div>
+              </ActionForm>
+              <RemoveEntry t={t} kind="TERM" id={term.id} name={term.name} back={PAGE} />
+            </EditBox>
+          ) : null}
           {canEdit ? (
             <ActionForm action={saveTermAction} className="grid gap-3 sm:grid-cols-3">
               <TextField label={t("academics.fieldName")} name="name" required maxLength={80} />
@@ -80,13 +105,29 @@ export default async function TermsPage({ searchParams }: { searchParams: Search
             <ul className="flex flex-wrap gap-2 text-sm">
               {s.rooms.map((r) => (
                 <li key={r.id} className="rounded-[var(--radius-md)] border border-border px-3 py-1.5">
-                  <span className="font-medium text-fg">{r.name}</span> <span className="text-fg-muted">· {roomKindLabel(r.kind, t, streams)} · {t("academics.seats", { n: r.capacity })}</span>
+                  <span className="font-medium text-fg">{r.name}</span> <span className="text-fg-muted">· {roomKindLabel(r.kind, t, streams)} · {t("academics.seats", { n: r.capacity })}</span> {change(r.id, r.name)}
                 </li>
               ))}
             </ul>
           )}
+          {room ? (
+            <EditBox t={t} name={room.name} back={PAGE}>
+              <ActionForm action={saveRoomAction} className="grid gap-3 sm:grid-cols-4">
+                <input type="hidden" name="id" value={room.id} />
+                <TextField label={t("academics.fieldName")} name="name" required maxLength={60} defaultValue={room.name} />
+                <TextField label={t("academics.fieldCapacity")} name="capacity" type="number" min={1} max={2000} defaultValue={room.capacity} />
+                <SelectField label={t("academics.fieldRoomKind")} name="kind" defaultValue={room.kind}>
+                  {ROOM_KINDS.map((k) => <option key={k} value={k}>{roomKindLabel(k, t, streams)}</option>)}
+                </SelectField>
+                <div className="self-end">
+                  <Button type="submit">{t("common.save")}</Button>
+                </div>
+              </ActionForm>
+              <RemoveEntry t={t} kind="ROOM" id={room.id} name={room.name} back={PAGE} />
+            </EditBox>
+          ) : null}
           {canEdit ? (
-            <form action={saveRoomAction} className="grid gap-3 sm:grid-cols-4">
+            <ActionForm action={saveRoomAction} className="grid gap-3 sm:grid-cols-4">
               <TextField label={t("academics.fieldName")} name="name" required maxLength={60} />
               <TextField label={t("academics.fieldCapacity")} name="capacity" type="number" min={1} max={2000} defaultValue={60} />
               <SelectField label={t("academics.fieldRoomKind")} name="kind" defaultValue="CLASSROOM">
@@ -95,7 +136,7 @@ export default async function TermsPage({ searchParams }: { searchParams: Search
               <div className="self-end">
                 <Button type="submit">{t("academics.addRoom")}</Button>
               </div>
-            </form>
+            </ActionForm>
           ) : null}
         </CardBody>
       </Card>
@@ -109,11 +150,16 @@ export default async function TermsPage({ searchParams }: { searchParams: Search
             <ul className="divide-y divide-border text-sm">
               {s.divisions.map((d) => (
                 <li key={d.id} className="py-2">
-                  <span className="font-medium text-fg">{d.name}</span> <span className="text-fg-muted">· {s.programmes.find((p) => p.id === d.programmeId)?.code} · {t("academics.yearOfStudy", { year: d.yearOfStudy })} · {d.academicYear} · {t("academics.studentsCount", { n: d.students })}</span>
+                  <span className="font-medium text-fg">{d.name}</span> <span className="text-fg-muted">· {s.programmes.find((p) => p.id === d.programmeId)?.code} · {t("academics.yearOfStudy", { year: d.yearOfStudy })} · {d.academicYear} · {t("academics.studentsCount", { n: d.students })}</span> {change(d.id, d.name)}
                 </li>
               ))}
             </ul>
           )}
+          {division ? (
+            <EditBox t={t} name={division.name} back={PAGE}>
+              <RemoveEntry t={t} kind="DIVISION" id={division.id} name={division.name} back={PAGE} />
+            </EditBox>
+          ) : null}
           {canEdit && s.programmes.length ? (
             <ActionForm action={createDivisionAction} className="grid gap-3 sm:grid-cols-4">
               <SelectField label={t("academics.fieldProgramme")} name="programmeId" required>

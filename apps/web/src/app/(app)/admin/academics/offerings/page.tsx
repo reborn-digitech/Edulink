@@ -8,9 +8,11 @@ import { ModuleOff } from "@/components/module-off";
 import { LINK, NUM, TD, TH } from "@/components/module-flash";
 import { KIND_KEY, OfficeTop } from "@/components/academics/parts";
 import { LoadWords, TeachersNeeded, TeachersNotes } from "@/components/academics/load";
-import { OfferingForm } from "@/components/academics/offering-form";
+import { ChangeLink } from "@/components/academics/entry-edit";
+import { OfferingEdit, OfferingForm } from "@/components/academics/offering-form";
 import { TermPicker } from "@/components/academics/term-picker";
-import { academicsStructure, listOfferings } from "@/lib/academics";
+import { academicsStructure, listOfferings, zoneOf } from "@/lib/academics";
+import { todayKey } from "@/lib/dates";
 import { getT } from "@/lib/i18n/server";
 import { academicsGate, one, type SearchParams } from "../shared";
 import { TableScroll } from "@/components/ui/table-scroll";
@@ -25,6 +27,8 @@ export default async function OfferingsPage({ searchParams }: { searchParams: Se
   if (!on) return <ModuleOff page module="ACADEMICS" t={t} college={college} />;
   const params = await searchParams;
   const [s, o] = await Promise.all([academicsStructure(ctx), listOfferings(ctx, { termId: one(params.termId) })]);
+  const edited = canEdit ? o.offerings.find((x) => x.id === one(params.edit)) : undefined;
+  const back = `/admin/academics/offerings${o.termId ? `?termId=${o.termId}` : ""}`;
   return (
     <div className="space-y-6">
       <OfficeTop t={t} current="offerings" params={params} />
@@ -32,6 +36,7 @@ export default async function OfferingsPage({ searchParams }: { searchParams: Se
       <Card>
         <CardHeader icon={<ChalkboardTeacherIcon weight="duotone" className="size-5" />} title={t("academics.offeringsTitle")} description={t("academics.offeringsBody")} />
         <CardBody className="space-y-4">
+          {edited ? <OfferingEdit key={edited.id} t={t} s={s} termId={edited.termId} offering={edited} today={todayKey(await zoneOf(ctx.schoolId!))} back={back} /> : null}
           {o.offerings.length === 0 ? (
             <EmptyState className="border-0 bg-transparent py-4" title={t("academics.offeringsNone")} description={t("academics.offeringsNoneBody")} />
           ) : (
@@ -51,7 +56,7 @@ export default async function OfferingsPage({ searchParams }: { searchParams: Se
                   {o.offerings.map((x) => (
                     <tr key={x.id}>
                       <td className={TD}>
-                        <Link className={LINK} href={`/admin/academics/attendance?offeringId=${x.id}`}>{x.courseCode}</Link> <span className="text-fg-muted">{x.courseName}</span>
+                        <Link className={LINK} href={`/admin/academics/attendance?offeringId=${x.id}`}>{x.courseCode}</Link> <span className="text-fg-muted">{x.courseName}</span>{canEdit ? <span className="block"><ChangeLink t={t} href={`${back}&edit=${x.id}`} name={x.courseCode} /></span> : null}
                       </td>
                       <td className={TD}>{t(KIND_KEY[x.kind]!)}</td>
                       <td className={TD}>{x.divisionName ?? t("academics.sharedAcrossDivisions")}</td>

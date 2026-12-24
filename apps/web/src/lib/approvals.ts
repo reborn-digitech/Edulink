@@ -140,8 +140,8 @@ function expected(letters: readonly Letter[], regulators: readonly string[], col
 
 /* ------------------------------------------------------- the courses of a session */
 
-type Programme = { id: string; code: string; name: string; regulator: string; intake: number; archivedAt: Date | null };
-const readProgrammes = (schoolId: string): Promise<Programme[]> => db.programme.findMany({ where: { schoolId }, orderBy: { code: "asc" }, select: { id: true, code: true, name: true, regulator: true, intake: true, archivedAt: true } });
+type Programme = { id: string; code: string; name: string; regulator: string; intake: number; archivedAt: Date | null; startYear: number | null };
+const readProgrammes = (schoolId: string): Promise<Programme[]> => db.programme.findMany({ where: { schoolId }, orderBy: { code: "asc" }, select: { id: true, code: true, name: true, regulator: true, intake: true, archivedAt: true, startYear: true } });
 
 /**
  * The seats and the letters behind them are `approvedSeats`', the one rule that admission and every return read too. The
@@ -151,8 +151,8 @@ async function coursesIn(schoolId: string, zone: string, programmes: readonly Pr
   const [seatsOf, filled] = await Promise.all([approvedSeats(schoolId), seatYears(schoolId, sessions, zone)]);
   return sessions.map((session, i) => {
     const admittedIn = filled[i]!.byProgramme;
-    // A course closed since then stays in the sessions it ran in, or a letter speaks of it.
-    const here = programmes.filter((p) => !p.archivedAt || p.archivedAt > yearEnd(session) || admittedIn.has(p.id));
+    // A course closed since then stays in the sessions it ran in; one first taught later stands in an earlier session only where a letter gives it seats then.
+    const here = programmes.filter((p) => ((!p.archivedAt || p.archivedAt > yearEnd(session)) && ((p.startYear ?? session) <= session || seatsOf(p, session).from === "letter")) || admittedIn.has(p.id));
     return {
       session,
       courses: here.map((p) => {

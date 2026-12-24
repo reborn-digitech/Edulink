@@ -523,6 +523,8 @@ export const placementTableSchema = z.object({
       z.object({
         level: z.string(),
         durationYears: z.number().int(),
+        /** The length of a course that is not of whole years; `durationYears` counts a year begun. */
+        months: z.number().int().optional(),
         finalYear: z.number().int(),
         placed: z.number().int(),
         higherStudies: z.number().int(),

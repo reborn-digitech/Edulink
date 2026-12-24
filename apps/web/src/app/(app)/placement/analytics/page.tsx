@@ -115,8 +115,8 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
           <CardBody className="space-y-1 text-sm">
             {top.byLevel?.length ? null : nobody}
             {(top.byLevel ?? []).map((l) => (
-              <div key={`${l.level}${l.durationYears}`} className="flex justify-between gap-3">
-                <span>{l.level ? t("placement.levelYears", { level: t(LEVEL_KEY[l.level] ?? "academics.levelUG"), years: l.durationYears }) : t("placement.noProgramme")}</span>
+              <div key={`${l.level}${l.months ?? l.durationYears * 12}`} className="flex justify-between gap-3">
+                <span>{!l.level ? t("placement.noProgramme") : l.months ? t("placement.levelMonths", { level: t(LEVEL_KEY[l.level] ?? "academics.levelUG"), months: l.months }) : t("placement.levelYears", { level: t(LEVEL_KEY[l.level] ?? "academics.levelUG"), years: l.durationYears })}</span>
                 <span className="text-right text-fg-muted">
                   {t("placement.levelLine", { finalYear: l.finalYear, placed: l.placed, higher: l.higherStudies })}
                   {l.medianSalaryRupees === null ? "" : ` · ${t("placement.colMedian")}: ${lpa(l.medianSalaryRupees, t)}`}

@@ -9,7 +9,7 @@ import { PageHeader } from "@/components/ui/page-header";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { BACKLOG_STATUS_KEY, CREDIT_STATUS_KEY, CellOff, DOC_KIND_KEY, Flash, Hidden, Labelled, REVAL_KIND_KEY, REVAL_OUTCOME_KEY, day, lastDayText, marks, money } from "@/components/exam-cell/parts";
+import { BACKLOG_STATUS_KEY, CREDIT_STATUS_KEY, CellOff, Flash, Hidden, Labelled, REVAL_KIND_KEY, REVAL_OUTCOME_KEY, day, docKey, lastDayText, marks, missedText, money } from "@/components/exam-cell/parts";
 import { PrintClassCards } from "@/components/exam-cell/print-class-cards";
 import { classCardsReadyAction, convocationAction, decideRevaluationAction, issueDocumentAction, issueGradeCardsAction, pushCreditsAction, revokeDocumentAction } from "../actions";
 import { fieldClass } from "@/components/ui/field-class";
@@ -137,11 +137,11 @@ export default async function AfterPage({ searchParams }: { searchParams: Promis
           {(a.backlogsTotal ?? 0) > a.backlogs.length ? <p className="px-5 py-2 text-xs text-fg-muted">{t("examCell.backlogsShown", { shown: a.backlogs.length, total: a.backlogsTotal! })}</p> : null}
           <ul className="divide-y divide-border">
             {a.backlogs.map((b) => (
-              <li key={b.id} className="flex flex-wrap items-center justify-between gap-2 px-5 py-2 text-sm">
-                <span>
-                  {b.studentName} · {b.courseCode} {b.courseName} · {[t("examCell.attempts", { count: b.attempts }), lastDayText(t, b), b.waitsForMarks ? t("examCell.waitsForMarks") : null].filter(Boolean).join(" · ")}
+              <li key={b.id} className="flex items-center justify-between gap-3 px-5 py-2 text-sm">
+                <span className="min-w-0 flex-1 break-words">
+                  {b.studentName} · {b.courseCode} {b.courseName} · {[t("examCell.attempts", { count: b.attempts }), lastDayText(t, b), b.waitsForMarks ? t("examCell.waitsForMarks") : null, missedText(t, b)].filter(Boolean).join(" · ")}
                 </span>
-                <Badge tone={b.status === "OPEN" ? "warn" : b.status === "CLEARED" ? "ok" : "danger"}>{t(BACKLOG_STATUS_KEY[b.status]!)}</Badge>
+                <Badge className="shrink-0" tone={b.status === "OPEN" ? "warn" : b.status === "CLEARED" ? "ok" : "danger"}>{t(BACKLOG_STATUS_KEY[b.status]!)}</Badge>
               </li>
             ))}
           </ul>
@@ -157,7 +157,7 @@ export default async function AfterPage({ searchParams }: { searchParams: Promis
                 <a href={`/api/v1/exam-cell/documents/${d.id}/pdf`} className="font-medium text-accent-strong hover:underline">
                   {d.serial}
                 </a>{" "}
-                · {t(DOC_KIND_KEY[d.kind]!)} · {d.studentName} · {day(d.issuedAt, locale)}
+                · {t(docKey(d))} · {d.studentName} · {day(d.issuedAt, locale)}
                 {d.revokedAt ? (
                   <>
                     {" "}

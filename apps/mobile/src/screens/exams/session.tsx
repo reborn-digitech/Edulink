@@ -11,7 +11,9 @@ import { useLocale, useT } from "@/lib/i18n";
 import { usePrivateScreen } from "@/lib/private-screen";
 import { useRole } from "@/lib/session";
 import { useTheme } from "@/lib/theme";
-import { Notice, formatDateKey } from "../staff/shared";
+import { formatDate } from "@/lib/dates";
+import { useZone } from "@/lib/institution";
+import { Notice } from "../staff/shared";
 import { Confirm, Pill } from "../family/shared";
 import { ModuleOffScreen, OfflineDecisionNote, useModuleOn } from "@/screens/shared/desk";
 import { MarksCard } from "./marks-card";
@@ -158,6 +160,7 @@ export function ExamSessionScreen() {
 /** One submitted form: the student, the courses, eligibility and no-dues, the fee; approve (the fee waived with a reason) or refuse with one. One already approved is only sent back. */
 function FormRow({ form, canWrite, onDone, onError }: { form: ExamFormRow; canWrite: boolean; onDone: (text: string) => void; onError: (text: string) => void }) {
   const t = useT();
+  const zone = useZone();
   const th = useTheme();
   const { locale } = useLocale();
   const [mode, setMode] = useState<"none" | "approve" | "refuse">("none");
@@ -185,7 +188,7 @@ function FormRow({ form, canWrite, onDone, onError }: { form: ExamFormRow; canWr
     form.eligible ? null : t("deskParity.formNotEligible"),
     form.noDues ? null : t("deskParity.formNoDuesOpen"),
     `${t("deskParity.formFee")} ${(form.feePaise / 100).toLocaleString(locale)}${form.lateFeePaise > 0 ? ` + ${(form.lateFeePaise / 100).toLocaleString(locale)}` : ""}`,
-    form.submittedAt ? t("deskParity.formSubmittedOn", { date: formatDateKey(form.submittedAt.slice(0, 10), locale) }) : null,
+    form.submittedAt ? t("deskParity.formSubmittedOn", { date: formatDate(form.submittedAt, zone) }) : null,
   ]
     .filter(Boolean)
     .join(" · ");

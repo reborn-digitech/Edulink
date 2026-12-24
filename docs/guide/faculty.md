@@ -26,6 +26,8 @@ Open `/faculty`, find the lecture under "Lectures on {date}" and press "Mark the
 
 A line under a name such as "Absent — Illness, told by the student" (or "told by the family") means a note was filed ahead for that day. It marks nobody and changes no percentage: the mark is yours. The lecture's faculty member (or whoever stands in) and the head of department see it.
 
+If the course passed to you, or from you, in the middle of the term, each lecture stays with whoever taught it: that teacher marks and corrects it, and the new teacher can read the earlier registers.
+
 A student who attends the subject again after a shortage in an earlier term is on this register with the others, also one of another division, and is marked in the same way: the attendance that lets them sit the examination is counted from this class alone.
 
 The phone marks the same register. A second press of the same form writes nothing twice. A student's exam form is decided on the attendance of the day it is sent, so from then on that student's own marks up to and including that day stay as they are: the register shows the mark that stands and "Closed: exam form sent on {date}" in place of the choices. Everybody else can still be marked and corrected, and a lecture nobody had marked can be marked later; it then counts for them and not for the student whose form is in. A form the examination cell has refused closes nothing: the student's marks can be corrected until the form is sent again, and the attendance is then read afresh. If a form arrives while you mark, "Save" says "The lecture is marked, except for students who had already sent their exam form: their attendance up to that day stays as it was." When every student has sent a form there is no "Save", and the page says "Every student here has already sent their exam form. Attendance up to and including the day a form was sent stays as it is; later lectures can still be marked." A lecture that is not yet markable says "This lecture cannot be marked now."
@@ -51,6 +53,8 @@ Open the course from `/faculty` and choose the "Internal marks" tab. The card is
 1. Add each test with "Name", "Kind" ("Unit test", "Assignment", "Practical", "Viva" or "Project"), "Out of", "Weight" and the "Outcomes" it tests, then press "Add test". The weights may not pass the scheme's internal total.
 2. To enter marks, choose the "Test", type each student's marks in the box beside their name (AB for absent), or paste a sheet in "Or paste a sheet": one student a line, roll number or student code, then the marks. Press "Save". A mark above the most the test carries is refused with the student's name, at that student's box, and what you typed stays.
 3. Each test shows "{n} of {of} entered" and "Not countersigned" until a colleague countersigns it.
+
+"Change or remove this test" under a test puts its name, kind, marks or outcomes right. A test nobody has a mark in yet can be removed there. Neither is possible once the test is released or the course is locked.
 
 A change to a test's marks takes its countersign away, so the colleague signs again. Once the HOD has released a test to the students it can no longer be entered, and once the HOD has locked the course the page says "Locked by {name}: no change is possible." The locked totals are what the exam cell takes into the results.
 

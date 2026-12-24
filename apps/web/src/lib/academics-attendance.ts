@@ -1,7 +1,7 @@
 import "server-only";
 import type { z } from "zod";
 import type { attendanceReportSchema, AttendancePart, ClassKind as ExactKind, Condonation, CourseAttendance, eligibilitySchema, LectureRow, LectureSheet, lecturesSchema, singleClassSaveSchema } from "@edulink/contracts";
-import { attendanceByKind, condoneRule, SINGLE_CLASS_KINDS } from "@edulink/contracts";
+import { attendanceByKind, condoneRule, FIRST_DEGREE_LEVELS, SINGLE_CLASS_KINDS } from "@edulink/contracts";
 import { db } from "./db";
 import { AccessError } from "./access-error";
 import { absenceNotesOn } from "./absence-notes";
@@ -9,8 +9,9 @@ import { RuleRefusal } from "./rule-refusal";
 import { audit } from "./audit";
 import { notify, notifyGuardians } from "./notify";
 import { dateKeyInZone, dateKeyRange, isDateKey, parseTeachingDays, todayKey, weekdayOfKey } from "./dates";
-import { academicsCaller, currentTerm, divisionNames, ensureLecturesForDay, headsDepartment, hodDepartment, hodDepartments, nameOf, registeredStudying, studyingOn, type Caller } from "./academics";
+import { academicsCaller, currentTerm, divisionNames, ensureLecturesForDay, headsDepartment, hodDepartments, nameOf, registeredStudying, studyingOn, type Caller } from "./academics";
 import { canMissMore, isEligible, percentOf } from "./academics-rules";
+import { taughtBy, taughtEver, teacherOfLecture } from "./lecture-teacher";
 import { batchMemberIds, holdsOn, memberOn } from "./stream-records";
 import { NOT_SENT } from "./exam-cell-rules";
 import type { ActiveContext } from "./session";
@@ -209,7 +210,7 @@ async function coursesOfOfferings(offeringIds: readonly (string | null)[]): Prom
  * defaulter lists, the condonation desk and the exams module. `lowest` is the
  * figure a condonation is weighed on: the lowest of the kinds of class that fall short.
  */
-export async function attendanceRows(schoolId: string, termId: string, filter: { studentMembershipId?: string; studentMembershipIds?: string[]; offeringIds?: string[]; departmentId?: string } = {}): Promise<(CourseAttendance & { studentMembershipId: string; courseId: string; name: string; departmentId: string; lowest: number | null })[]> {
+export async function attendanceRows(schoolId: string, termId: string, filter: { studentMembershipId?: string; studentMembershipIds?: string[]; offeringIds?: string[]; departmentIds?: string[] } = {}): Promise<(CourseAttendance & { studentMembershipId: string; courseId: string; name: string; departmentId: string; lowest: number | null })[]> {
   const term = await db.academicTerm.findUniqueOrThrow({ where: { id: termId }, select: { startsOn: true, endsOn: true } });
   const regs = await db.courseRegistration.findMany({
     where: {
@@ -220,7 +221,7 @@ export async function attendanceRows(schoolId: string, termId: string, filter: {
       ...(filter.studentMembershipId ? { studentMembershipId: filter.studentMembershipId } : {}),
       ...(filter.studentMembershipIds ? { studentMembershipId: { in: filter.studentMembershipIds } } : {}),
       ...(filter.offeringIds ? { offeringId: { in: filter.offeringIds } } : {}),
-      ...(filter.departmentId ? { offering: { course: { scheme: { programme: { departmentId: filter.departmentId } } } } } : {}),
+      ...(filter.departmentIds ? { offering: { course: { scheme: { programme: { departmentId: { in: filter.departmentIds } } } } } } : {}),
     },
     select: {
       studentMembershipId: true,
@@ -294,13 +295,12 @@ export async function eligibilityForTerm(termId: string, opts: { studentMembersh
   return rows.map((r) => ({ studentMembershipId: r.studentMembershipId, name: r.name, offeringId: r.offeringId, courseCode: r.courseCode, percent: r.percent, threshold: r.threshold, condoned: r.condoned, eligible: r.eligible }));
 }
 
-/** GET /academics/eligibility — the list as the office, the head, an HOD (their department) or the exam controller reads it. */
+/** GET /academics/eligibility — the list as the office, the head, an HOD (their departments) or the exam controller reads it. */
 export async function eligibilityList(ctx: ActiveContext, termId: string): Promise<z.infer<typeof eligibilitySchema>> {
   const c = await academicsCaller(ctx, ["ADMIN", "PRINCIPAL", "HOD", "EXAM_CONTROLLER"]);
   const term = await db.academicTerm.findFirst({ where: { id: termId, schoolId: c.schoolId }, select: { id: true } });
   if (!term) throw new AccessError("access.entryNotFound", "NOT_FOUND");
-  const dept = c.role === "HOD" ? await hodDepartment(c) : null;
-  const rows = await attendanceRows(c.schoolId, term.id, c.role === "HOD" ? { departmentId: dept?.id ?? "-" } : {});
+  const rows = await attendanceRows(c.schoolId, term.id, c.role === "HOD" ? { departmentIds: (await hodDepartments(c)).map((d) => d.id) } : {});
   return { termId: term.id, rows: rows.map((r) => ({ studentMembershipId: r.studentMembershipId, name: r.name, offeringId: r.offeringId, courseCode: r.courseCode, percent: r.percent, threshold: r.threshold, condoned: r.condoned, eligible: r.eligible })) };
 }
 
@@ -345,17 +345,16 @@ export async function attendanceReport(ctx: ActiveContext, query: { termId?: str
   const today = todayKey(c.timeZone);
   const term = query.termId ? await db.academicTerm.findFirst({ where: { id: query.termId, schoolId: c.schoolId } }) : await currentTerm(c.schoolId, today);
   if (!term) return { termId: null, rows: [], noticesSent: 0 };
-  const filter: { offeringIds?: string[]; departmentId?: string } = {};
+  const filter: { offeringIds?: string[]; departmentIds?: string[] } = {};
   if (c.role === "FACULTY") {
     const mine = await db.courseOffering.findMany({ where: { schoolId: c.schoolId, termId: term.id, facultyMembershipId: c.membershipId, ...(query.offeringId ? { id: query.offeringId } : {}) }, select: { id: true } });
     filter.offeringIds = mine.map((m) => m.id);
   } else if (c.role === "HOD") {
-    const dept = await hodDepartment(c);
-    filter.departmentId = dept?.id ?? "-";
+    filter.departmentIds = (await hodDepartments(c)).map((d) => d.id).filter((id) => !query.departmentId || id === query.departmentId);
     if (query.offeringId) filter.offeringIds = [query.offeringId];
   } else {
     if (query.offeringId) filter.offeringIds = [query.offeringId];
-    if (query.departmentId) filter.departmentId = query.departmentId;
+    if (query.departmentId) filter.departmentIds = [query.departmentId];
   }
   let rows = await attendanceRows(c.schoolId, term.id, filter);
   if (query.defaultersOnly === "1") rows = rows.filter((r) => !r.eligible);
@@ -377,6 +376,7 @@ const LECTURE_SELECT = {
   kind: true,
   roomId: true,
   substituteMembershipId: true,
+  facultyMembershipId: true,
   offering: { select: { divisionId: true, facultyMembershipId: true, roomId: true, course: { select: { code: true, name: true, scheme: { select: { programme: { select: { departmentId: true } } } } } }, _count: { select: { registrations: { where: { status: "REGISTERED" } } } } } },
   _count: { select: { attendance: true } },
   // A LAB lecture for one batch (stream records, 5 Oct 2026): its roster is the batch's.
@@ -403,9 +403,9 @@ async function lectureRows(lectures: LectureFull[], me: string): Promise<Lecture
 /** A teaching member's lectures on a day — their own offerings' and any they stand in for — made from the timetable on first read. */
 export async function lecturesFor(c: Caller, date?: string): Promise<z.infer<typeof lecturesSchema>> {
   const dateKey = date && isDateKey(date) ? date : todayKey(c.timeZone);
-  const mine = await db.courseOffering.findMany({ where: { schoolId: c.schoolId, facultyMembershipId: c.membershipId }, select: { id: true } });
+  const mine = await db.courseOffering.findMany({ where: { schoolId: c.schoolId, ...taughtEver(c.membershipId) }, select: { id: true } });
   const { closed } = await ensureLecturesForDay(c.schoolId, dateKey, mine.map((m) => m.id));
-  const lectures = await db.lecture.findMany({ where: { schoolId: c.schoolId, dateKey, cancelledAt: null, OR: [{ offering: { facultyMembershipId: c.membershipId }, substituteMembershipId: null }, { substituteMembershipId: c.membershipId }] }, select: LECTURE_SELECT, orderBy: { startMinute: "asc" } });
+  const lectures = await db.lecture.findMany({ where: { schoolId: c.schoolId, dateKey, cancelledAt: null, OR: [{ AND: [taughtBy(c.membershipId)], substituteMembershipId: null }, { substituteMembershipId: c.membershipId }] }, select: LECTURE_SELECT, orderBy: { startMinute: "asc" } });
   return { dateKey, closed, lectures: await lectureRows(lectures, c.membershipId) };
 }
 
@@ -471,10 +471,11 @@ function placeOf(r: ClassReg, dateKey: string, timeZone: string): { listed: bool
 async function lectureFor(c: Caller, lectureId: string, mode: "read" | "mark") {
   const lecture = await db.lecture.findFirst({ where: { id: lectureId, schoolId: c.schoolId }, select: { ...LECTURE_SELECT, cancelledAt: true, offering: { select: { ...LECTURE_SELECT.offering.select, termId: true, courseId: true } } } });
   if (!lecture) throw new AccessError("access.entryNotFound", "NOT_FOUND");
-  const own = lecture.substituteMembershipId ? lecture.substituteMembershipId === c.membershipId : lecture.offering.facultyMembershipId === c.membershipId;
+  const own = (lecture.substituteMembershipId ?? teacherOfLecture(lecture)) === c.membershipId;
+  // The course's teacher of today reads the lectures of whoever taught it before, whose they stay.
+  const reads = c.role === "ADMIN" || c.role === "PRINCIPAL" || (lecture.facultyMembershipId !== null && lecture.offering.facultyMembershipId === c.membershipId);
   const hod = c.role === "HOD" && (await headsDepartment(c, lecture.offering.course.scheme.programme.departmentId));
-  const office = c.role === "ADMIN" || c.role === "PRINCIPAL";
-  if (!own && !hod && !(office && mode === "read")) throw new AccessError("academics.refuseNotYours");
+  if (!own && !hod && !(reads && mode === "read")) throw new AccessError("academics.refuseNotYours");
   return { lecture, canMark: own || hod };
 }
 
@@ -873,7 +874,7 @@ export async function lectureDayByDepartment(schoolId: string, dateKey: string):
 /* ------------------------------------- the excused, for the Bar Council */
 
 /** Whether the college teaches a law degree, whose excused students the Bar Council is sent. */
-export const hasLawDegree = async (schoolId: string): Promise<boolean> => (await db.programme.count({ where: { schoolId, regulator: "BCI", level: "UG" } })) > 0;
+export const hasLawDegree = async (schoolId: string): Promise<boolean> => (await db.programme.count({ where: { schoolId, regulator: "BCI", level: { in: [...FIRST_DEGREE_LEVELS] } } })) > 0;
 
 export type ExcusedRow = { studentMembershipId: string; name: string; prn: string | null; programmeCode: string; courseCode: string; courseName: string; percent: number | null; overallPercent: number | null; ground: string; decisionNote: string | null; decidedBy: string | null; decidedAt: Date | null; counts: boolean };
 

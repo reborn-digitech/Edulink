@@ -183,7 +183,7 @@ export async function listColleges(session: ActiveContext, opts: CollegesOpts = 
     const on = new Set(modules.filter((m) => m.schoolId === s.id).map((m) => m.module));
     const row = await withSchoolAccess(session, s.id, async () => {
       const [programmes, seatsIn, students, health] = await Promise.all([
-        db.programme.findMany({ where: { schoolId: s.id, archivedAt: null }, orderBy: { code: "asc" }, select: { id: true, code: true, name: true, intake: true } }),
+        db.programme.findMany({ where: { schoolId: s.id, archivedAt: null }, orderBy: { code: "asc" }, select: { id: true, code: true, name: true, intake: true, startYear: true } }),
         approvedSeats(s.id),
         db.membership.count({ where: { schoolId: s.id, role: "STUDENT", status: "ACTIVE", leftAt: null } }),
         // One row's unknown zone (A3-journeys-2) must not take down the list for every college: read it as India's.
@@ -199,9 +199,9 @@ export async function listColleges(session: ActiveContext, opts: CollegesOpts = 
         targetId: s.id,
         meta: { programmes: programmes.length, students, lecturesScheduled: health.lecturesScheduled },
       });
-      // The seats that hold in the college's running session, with no word of the letters themselves.
+      // The seats that hold in the college's running session, or those a course first taught later begins with, with no word of the letters themselves.
       const running = academicYearAt(new Date(`${todayKey(safeTimeZone(s.timezone), now)}T00:00:00Z`));
-      const rows = programmes.map((p) => { const { seats, from } = seatsIn(p, running); return { code: p.code, name: p.name, intake: seats, seatsFrom: from }; });
+      const rows = programmes.map((p) => { const { seats, from } = seatsIn(p, Math.max(running, p.startYear ?? running)); return { code: p.code, name: p.name, intake: seats, seatsFrom: from }; });
       return { programmes: rows, students, health };
       // Recorded in the college's visitor book as the list of colleges, not as a look inside it (decision 0009, TA-410).
     }, { via: "COLLEGES_LIST" });

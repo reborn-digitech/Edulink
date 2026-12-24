@@ -68,7 +68,9 @@ export default async function CollegeAdmissionsPage({ searchParams }: { searchPa
       </div>
     );
   }
-  const [{ rounds }, programmes] = await Promise.all([listRounds(ctx), db.programme.findMany({ where: { schoolId: ctx.schoolId, archivedAt: null }, orderBy: { code: "asc" }, select: { id: true, code: true, name: true, regulator: true } })]);
+  const [{ rounds }, everyProgramme] = await Promise.all([listRounds(ctx), db.programme.findMany({ where: { schoolId: ctx.schoolId }, orderBy: { code: "asc" }, select: { id: true, code: true, name: true, regulator: true, archivedAt: true } })]);
+  // A closed programme keeps its name on the applications it had; only the open ones are offered.
+  const programmes = everyProgramme.filter((p) => !p.archivedAt);
   const round = rounds.find((r) => r.id === sp.round) ?? rounds[0] ?? null;
   const [vacancy, apps, allotments, letters] = round
     ? await Promise.all([vacancyReport(ctx, round.id), listApplications(ctx, { roundId: round.id }), db.capAllotment.findMany({ where: { roundId: round.id, schoolId: ctx.schoolId, applications: { none: {} } }, orderBy: { meritNumber: "asc" }, take: 300 }), lettersBesideRound(ctx, round.id)])
@@ -97,7 +99,7 @@ export default async function CollegeAdmissionsPage({ searchParams }: { searchPa
       <TextField name="email" type="email" maxLength={200} label={t("collegeOffice.studentEmail")} />
     </>
   );
-  const pname = new Map(programmes.map((p) => [p.id, p.code]));
+  const pname = new Map(everyProgramme.map((p) => [p.id, p.code]));
   const write = ctx.role === "ADMIN";
   const vacancyLines = vacancy?.seatRows
     ? vacancy.seatRows.map((v) => ({ ...v, key: v.kind as string, label: seatWords(t, v.kind) }))

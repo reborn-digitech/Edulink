@@ -1,5 +1,6 @@
 import "server-only";
 import {
+  FIRST_DEGREE_LEVELS,
   academicYearWindow,
   bciMinimumWeeks,
   CORPS,
@@ -22,6 +23,7 @@ import { db } from "./db";
 import { readJsonArray } from "./json";
 import { addDaysToKey, dateKeyInZone, todayKey } from "./dates";
 import { batchStudents } from "./placement-record";
+import { ranIn } from "./programme-facts";
 
 /**
  * THE STREAM RECORDS' SUMMARIES (5 October 2026), what the council filings
@@ -121,7 +123,7 @@ function weeksServed(spans: { fromKey: string; toKey: string }[], upTo: string):
 export async function lawInternshipSummary(schoolId: string, year: number): Promise<LawInternshipSummary> {
   const w = academicYearWindow(year);
   const programmes = await lawProgrammes(schoolId);
-  const held = new Map(programmes.filter((p) => p.level === "UG").map((p) => [p.id, p]));
+  const held = new Map(programmes.filter((p) => FIRST_DEGREE_LEVELS.includes(p.level)).map((p) => [p.id, p]));
   const [seats, batch] = programmes.length
     ? await Promise.all([
         db.studentProgramme.findMany({ where: { schoolId, programmeId: { in: programmes.map((p) => p.id) } }, select: { studentMembershipId: true, programmeId: true, entryYear: true, status: true, student: { select: { leftAt: true, user: { select: { name: true, preferredName: true } } } } } }),
@@ -173,14 +175,14 @@ export async function lawInternshipSummary(schoolId: string, year: number): Prom
 /* ---------------------------------------------------- teaching practice */
 
 /**
- * The return's own education programmes (TA-475): those whose stream is EDUCATION and not archived, or — at a
- * college whose only stream is education — every programme not archived; streamProgrammes' rule in
+ * The return's own education programmes (TA-475): those whose stream is EDUCATION that ran in the year, or — at a
+ * college whose only stream is education — every programme that did; streamProgrammes' rule in
  * council-filings.ts, which the NCTE return reads, kept here because that file imports this one.
  */
-async function educationProgrammes(schoolId: string): Promise<Map<string, { code: string; name: string; durationYears: number }>> {
+async function educationProgrammes(schoolId: string, year: number): Promise<Map<string, { code: string; name: string; durationYears: number }>> {
   const [school, programmes] = await Promise.all([
     db.school.findUnique({ where: { id: schoolId }, select: { streamsJson: true } }),
-    db.programme.findMany({ where: { schoolId, archivedAt: null }, select: { id: true, stream: true, code: true, name: true, durationYears: true } }),
+    db.programme.findMany({ where: { schoolId, ...ranIn(year) }, select: { id: true, stream: true, code: true, name: true, durationYears: true } }),
   ]);
   const streams = parseStreams(school?.streamsJson);
   const own = programmes.filter((p) => p.stream === "EDUCATION");
@@ -214,7 +216,7 @@ export async function teachingPracticeSummary(schoolId: string, year: number, no
     db.school.findUnique({ where: { id: schoolId }, select: { timezone: true } }),
     db.practiceSchool.findMany({ where: { schoolId, archivedAt: null }, select: { id: true, name: true, udise: true } }),
     db.teachingPracticePosting.findMany({ where: { schoolId, cancelledAt: null }, select: { id: true, studentMembershipId: true, practiceSchoolId: true, fromKey: true, toKey: true, lessonsPlanned: true, observations: { select: { at: true } } } }),
-    educationProgrammes(schoolId),
+    educationProgrammes(schoolId, year),
     batchStudents(schoolId, year + 1),
     db.studentProgramme.findMany({ where: { schoolId }, select: { studentMembershipId: true, programmeId: true, entryYear: true } }),
     db.programmeEnrolment.findMany({ where: { schoolId }, select: { studentMembershipId: true, programmeId: true, yearOfEntry: true } }),

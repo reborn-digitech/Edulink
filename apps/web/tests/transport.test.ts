@@ -21,14 +21,14 @@
  * ends the old one; retention takes a bus's positions past their days; and
  * the arithmetic (pass times, the arrival range, the map's tiles) holds.
  */
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { PrismaClient } from "@prisma/client";
 import { createSession, getSession, type ActiveContext } from "@/lib/session";
 import { __resetCookies, __setHeaders } from "../tests/stubs/next-headers";
 import { gateRequest } from "@/lib/role-gate";
 import { ModuleOffError } from "@/lib/access-error";
 import { AccessError } from "@/lib/tenancy";
-import { zonedStartOfDay } from "@/lib/dates";
+import { todayKey, zonedStartOfDay } from "@/lib/dates";
 import { RETENTION_DEFAULTS } from "@/lib/env";
 import { sweepExpired } from "@/lib/retention";
 import { actionKey } from "@/lib/safety-labels";
@@ -73,6 +73,8 @@ async function as(userId: string, role: string, schoolId: string | null): Promis
 }
 
 beforeAll(async () => {
+  // Noon by the school's clock: in the ten minutes after its midnight the morning's trip is not late yet, and two cases failed (24 December 2026).
+  vi.useFakeTimers({ toFake: ["Date"], now: new Date(`${todayKey(TZ)}T12:00:00+05:30`), shouldAdvanceTime: true });
   const mkSchool = (tag: string) => db.school.create({ data: { name: `ZZ Transport ${tag} ${STAMP}`, slug: `zz-transport-${tag.toLowerCase()}-${STAMP}`, code: `ZTR${tag[0]}${String(STAMP).slice(-5)}`, contactEmail: `zz-tr-${tag.toLowerCase()}-${STAMP}@test.invalid`, timezone: TZ, teachingDays: "0,1,2,3,4,5,6" }, select: { id: true } });
   ids.school = (await mkSchool("Road")).id;
   ids.off = (await mkSchool("Lane")).id;
@@ -106,6 +108,7 @@ beforeAll(async () => {
 });
 
 afterAll(async () => {
+  vi.useRealTimers();
   __resetCookies();
   __setHeaders({});
   await db.session.deleteMany({ where: { user: { email: { contains: `-${STAMP}@test.invalid` } } } });

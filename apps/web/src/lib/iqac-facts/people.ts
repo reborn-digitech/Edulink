@@ -1,5 +1,6 @@
 import "server-only";
 import { countedTeachers, leftOutOf, leftOutReason, onRolls, onStaff, rollOf, serviceIn, staffOf, teachersOfYear, yearSpan, yearsHere, type sessionsOf, type StaffPerson } from "../on-the-rolls";
+import { naacLevelsOut } from "../programme-facts";
 import { factGroup, STAFF_ROLES, TEACHER_ROLES, type FactsContext, type UnsureCounts, type YearPeople, type YearTeachers } from "./context";
 
 /**
@@ -9,9 +10,9 @@ import { factGroup, STAFF_ROLES, TEACHER_ROLES, type FactsContext, type UnsureCo
 /** The people of each year begun, for the context every group reads. */
 export async function readPeople(of: { schoolId: string; zone: string; autonomous: boolean; begun: number[]; sessions: Awaited<ReturnType<typeof sessionsOf>> }): Promise<Pick<FactsContext, "counted" | "rolls" | "fullTimeBy" | "staffBy" | "leftOut" | "teachersBy">> {
   const [students, teachers, people, named] = await Promise.all([rollOf(of.schoolId, of.zone), staffOf(of.schoolId, TEACHER_ROLES, of.zone), staffOf(of.schoolId, STAFF_ROLES, of.zone), leftOutOf(of.schoolId, of.begun)]);
-  // NAAC's own count (extended profile 1.1): on the rolls in the year's odd semester; an autonomous college leaves its
-  // diploma students out. The platform has no level for a doctoral or a certificate programme, so neither is told apart.
-  const counted = of.autonomous ? students.filter((s) => s.seat?.level !== "DIPLOMA") : students;
+  // NAAC's own count (extended profile 1.1): on the rolls in the year's odd semester, without the levels it leaves out.
+  const out = naacLevelsOut(of.autonomous);
+  const counted = students.filter((s) => !s.seat || !out.includes(s.seat.level));
   // By every place the person holds, for the groups that read a row by one of them (awards, mentoring groups).
   const leftOut = new Map([...named].map(([y, off]) => [y, new Map(people.flatMap((p) => { const why = leftOutReason(p, off); return why ? p.ids.map((i) => [i, why] as const) : []; }))]));
   const fullTimeBy = new Map(of.begun.map((y) => [y, countedTeachers(teachers, y, leftOut.get(y))]));

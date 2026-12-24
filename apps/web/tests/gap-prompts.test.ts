@@ -360,4 +360,3 @@ describe("the job", () => {
     await expect(runJob("cases:remind", at("2026-07-05"))).rejects.toThrow(/only on named tenants/);
   });
 });
-

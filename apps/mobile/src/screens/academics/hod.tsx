@@ -1,7 +1,8 @@
 import { useState } from "react";
+import { View } from "react-native";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "expo-router";
-import { condonationSchema, condonationsSchema, hodHomeSchema } from "@edulink/contracts";
+import { condonationSchema, condonationsSchema, hodHomeSchema, type HodHome } from "@edulink/contracts";
 import { Button, Card, Failed, Loading, Row, Screen, Stat, Text } from "@/components";
 import { api } from "@/lib/api";
 import { unwrap } from "@/lib/query";
@@ -15,7 +16,7 @@ import { GROUND_KEY, loadText, teachersText, weeksTaughtText } from "./words";
 
 /**
  * The HOD's department on the phone (the college's academics, 4 Oct 2026) —
- * the web's /hod: the department's courses with their course files' coverage
+ * the web's /hod, of every department they head: the department's courses with their course files' coverage
  * and marks' state, the load and the ratio, defaulters, the exam cell's published results (pass rate,
  * by course, toppers, open backlogs) and the students' projects, and the
  * condonation asks to approve, forward or refuse. Allotment, the substitution board and the defaulter list are
@@ -43,8 +44,10 @@ export function HodHomeScreen() {
   });
   if (!on) return <CollegeRoleHome role="HOD" />;
   const h = home.data;
+  const departments = h?.departments ?? (h?.department ? [h.department] : []);
+  const several = departments.length > 1;
   return (
-    <Screen title={h?.department ? t("academics.hodHomeTitle", { department: h.department.name }) : t("role.hod")} description={h?.term?.name} refreshing={home.isRefetching} onRefresh={() => void home.refetch()}>
+    <Screen title={h?.department ? t("academics.hodHomeTitle", { department: departments.map((d) => d.name).join(", ") }) : t("role.hod")} description={h?.term?.name} refreshing={home.isRefetching} onRefresh={() => void home.refetch()}>
       {notice ? <Notice text={notice.text} tone={notice.tone} /> : null}
       {home.isPending ? <Loading /> : null}
       {home.isError ? <Failed message={home.error.message} onRetry={() => void home.refetch()} /> : null}
@@ -65,7 +68,7 @@ export function HodHomeScreen() {
               <Row
                 key={o.offeringId}
                 title={`${o.courseCode} · ${o.courseName}`}
-                caption={[o.facultyName ?? t("academics.unstaffed"), weeksTaughtText(t, o.taught, o.planned), o.behind ? t("academics.behind") : null, o.locked ? t("academics.lockedBadge") : null].filter(Boolean).join(" · ")}
+                caption={[several ? departments.find((d) => d.id === o.departmentId)?.name : null, o.divisionName, o.facultyName ?? t("academics.unstaffed"), weeksTaughtText(t, o.taught, o.planned), o.behind ? t("academics.behind") : null, o.locked ? t("academics.lockedBadge") : null].filter(Boolean).join(" · ")}
                 onPress={() => router.push(`/(app)/offering?id=${o.offeringId}` as never)}
               />
             ))}
@@ -74,7 +77,7 @@ export function HodHomeScreen() {
           {h.load.length || h.ratio.length ? (
             <Card title={t("academics.loadTitle")}>
               {h.ratio.map((r) => (
-                <Text key={r.departmentId} variant="sm" tone={r.withinNorm ? "muted" : "warn"}>{teachersText(t, r)}</Text>
+                <Text key={r.departmentId} variant="sm" tone={r.withinNorm ? "muted" : "warn"}>{`${several ? `${r.name}: ` : ""}${teachersText(t, r)}`}</Text>
               ))}
               {h.ratio.some((r) => r.needed !== undefined) ? <Text variant="sm" tone="muted">{t("academics.teachersCounted")}</Text> : null}
               {h.ratio.some((r) => r.quarterFewer) ? <Text variant="sm" tone="muted">{t("academics.teachersQuarterFewer")}</Text> : null}
@@ -86,16 +89,16 @@ export function HodHomeScreen() {
           ) : null}
           {/* The department's results for the latest term the exam cell published, and the students' projects (the web's /hod, 4 Oct 2026). */}
           <Card title={t("academics.resultsTitle")}>
-            {h.results ? (
-              <>
-                <Text variant="sm">{t("collegeHub.hodResultsTerm", { term: h.results.termName, passed: h.results.passed, appeared: h.results.appeared, rate: h.results.passRatePercent })}</Text>
-                {h.results.byCourse.map((c) => (
-                  <Row key={c.key} title={c.label} caption={t("collegeHub.passRateLine", { passed: c.passed, appeared: c.appeared, rate: c.passRatePercent })} />
-                ))}
-                {h.results.toppers.length > 0 ? <Text variant="sm" tone="muted">{t("collegeHub.toppersLine", { names: h.results.toppers.map((x) => t("collegeHub.topperOne", { name: x.name, sgpa: x.sgpa.toFixed(2) })).join(", ") })}</Text> : null}
-                {h.results.repeat ? <Text variant="sm" tone="muted">{t("collegeHub.repeatLine", { passed: h.results.repeat.passed, appeared: h.results.repeat.appeared })}</Text> : null}
-                <Text variant="sm" tone={h.results.openBacklogs > 0 ? "warn" : "muted"}>{t("collegeHub.openBacklogs", { count: h.results.openBacklogs })}</Text>
-              </>
+            {h.resultsBy ? (
+              // A head of more than one department reads each one's figures under its own name.
+              h.resultsBy.map((d) => (
+                <View key={d.departmentId}>
+                  <Text variant="sm" bold>{d.name}</Text>
+                  {d.results ? <DepartmentResults results={d.results} /> : <Text variant="sm" tone="muted">{t("collegeHub.hodResultsNone")}</Text>}
+                </View>
+              ))
+            ) : h.results ? (
+              <DepartmentResults results={h.results} />
             ) : (
               <Text variant="sm" tone="muted">{t("collegeHub.hodResultsNone")}</Text>
             )}
@@ -138,5 +141,21 @@ export function HodHomeScreen() {
       <Button label={t("academics.myTeaching")} variant="secondary" onPress={() => router.push("/(app)/teaching" as never)} />
       <Button label={t("academics.mentoringTitle")} variant="secondary" onPress={() => router.push("/(app)/academics-mentoring" as never)} />
     </Screen>
+  );
+}
+
+/** One department's results in the latest term the exam cell published, as the web's /hod draws them. */
+function DepartmentResults({ results: r }: { results: NonNullable<HodHome["results"]> }) {
+  const t = useT();
+  return (
+    <>
+      <Text variant="sm">{t("collegeHub.hodResultsTerm", { term: r.termName, passed: r.passed, appeared: r.appeared, rate: r.passRatePercent })}</Text>
+      {r.byCourse.map((c) => (
+        <Row key={c.key} title={c.label} caption={c.appeared ? t("collegeHub.passRateLine", { passed: c.passed, appeared: c.appeared, rate: c.passRatePercent }) : t("collegeHub.passRateNone")} />
+      ))}
+      {r.toppers.length > 0 ? <Text variant="sm" tone="muted">{t("collegeHub.toppersLine", { names: r.toppers.map((x) => t("collegeHub.topperOne", { name: x.name, sgpa: x.sgpa.toFixed(2) })).join(", ") })}</Text> : null}
+      {r.repeat ? <Text variant="sm" tone="muted">{t("collegeHub.repeatLine", { passed: r.repeat.passed, appeared: r.repeat.appeared })}</Text> : null}
+      <Text variant="sm" tone={r.openBacklogs > 0 ? "warn" : "muted"}>{t("collegeHub.openBacklogs", { count: r.openBacklogs })}</Text>
+    </>
   );
 }

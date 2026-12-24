@@ -7,6 +7,10 @@ import { getLocale, getT } from "@/lib/i18n/server";
 import { sessionView } from "@/lib/exam-cell";
 import { publishNeedsPrincipal, resultsView } from "@/lib/exam-cell-marks";
 import { correctionsDue } from "@/lib/exam-cell-after";
+import { missedView } from "@/lib/exam-missed-papers";
+import { sessionResultDays } from "@/lib/exam-result-days";
+import { withheldView } from "@/lib/exam-withheld";
+import { MissedPapersCard, ResultDaysCard, WithheldCard } from "@/components/exam-cell/results-desk";
 import { FiguresToConfirm } from "@/components/exam-cell/course-parts";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -27,14 +31,15 @@ export async function generateMetadata(): Promise<Metadata> {
  * one before is superseded and kept), and cut the file for the university.
  * After publication a run needs a reason: a change is a new run.
  */
-export default async function ResultsPage({ params, searchParams }: { params: Promise<{ sessionId: string }>; searchParams: Promise<{ run?: string; ok?: string; error?: string }> }) {
+export default async function ResultsPage({ params, searchParams }: { params: Promise<{ sessionId: string }>; searchParams: Promise<{ run?: string; missed?: string; ok?: string; error?: string }> }) {
   const ctx = await requireRole("EXAM_CONTROLLER", "ADMIN", "PRINCIPAL");
   const [t, locale, on, kind] = await Promise.all([getT(), getLocale(), isModuleOn(ctx.schoolId, "EXAMS"), institutionKindOf(ctx.schoolId)]);
   if (!on) return <CellOff t={t} college={isCollegeKind(kind)} />;
   const { sessionId } = await params;
-  const { run, ok, error } = await searchParams;
+  const { run, missed: missedPage, ok, error } = await searchParams;
   const s = await sessionView(ctx, sessionId);
-  const [results, due, principalPublishes] = await Promise.all([resultsView(ctx, s.id, s.runs.some((r) => r.id === run) ? run : undefined), correctionsDue(ctx, s.id), publishNeedsPrincipal(ctx, s.id)]);
+  // While the forms are taken nobody is entered yet, so nothing is missed.
+  const [results, due, principalPublishes, held, missed, days] = await Promise.all([resultsView(ctx, s.id, s.runs.some((r) => r.id === run) ? run : undefined), correctionsDue(ctx, s.id), publishNeedsPrincipal(ctx, s.id), withheldView(ctx, s.id), s.kind === "REGULAR" && s.status !== "DRAFT" && s.status !== "FORMS" ? missedView(ctx, s.id, { page: Number(missedPage) >= 1 ? Math.floor(Number(missedPage)) : 1 }) : null, sessionResultDays(ctx, s.id)]);
   const back = `/exam-cell/sessions/${s.id}/results`;
   // The draft this reader may publish.
   const draft = s.runs.find((r) => r.status === "DRAFT" && (principalPublishes ? ctx.role === "PRINCIPAL" : s.canWrite));
@@ -57,15 +62,16 @@ export default async function ResultsPage({ params, searchParams }: { params: Pr
             </p>
           ) : null}
           {s.runs.map((r) => (
-            <div key={r.id} className="flex flex-wrap items-center justify-between gap-2 text-sm">
-              <Link href={`${back}?run=${r.id}`} className="font-medium text-accent-strong hover:underline">
+            <div key={r.id} className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-sm sm:flex-nowrap">
+              <Link href={`${back}?run=${r.id}`} className="shrink-0 font-medium text-accent-strong hover:underline">
                 {t("examCell.runNumber", { number: r.number })}
               </Link>
-              <span className="text-fg-muted">
+              <span className="order-last w-full min-w-0 break-words text-fg-muted sm:order-none sm:w-auto sm:flex-1">
                 {when(r.computedAt, locale)} · {t("examCell.runSummarySat", { appeared: r.appeared ?? r.students, students: r.students, passed: r.passed, atkt: r.atkt, failed: r.failed, rate: r.passRatePercent })}
                 {r.reason ? ` · ${r.reason}` : ""}
               </span>
-              <div className="flex items-center gap-2">
+              {/* At most half the row: a draft's sentence, or why it was not published, wraps here and leaves the run its room. */}
+              <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2 sm:max-w-1/2 sm:shrink-0 sm:justify-end">
                 <Badge tone={r.status === "PUBLISHED" ? "ok" : r.status === "DRAFT" ? "accent" : "neutral"}>{t(RUN_STATUS_KEY[r.status]!)}</Badge>
                 {/* After a publication, or before the first one once a correction stands (TA-560), the principal publishes. */}
                 {r.id === draft?.id ? figures ? (
@@ -123,6 +129,10 @@ export default async function ResultsPage({ params, searchParams }: { params: Pr
           </CardBody>
         </Card>
       ) : null}
+      {days ? <ResultDaysCard t={t} sessionId={s.id} days={days} canWrite={s.canWrite} back={back} /> : null}
+      <WithheldCard t={t} locale={locale} session={s} held={held} back={back} />
+      {missed ? <MissedPapersCard t={t} sessionId={s.id} missed={missed} back={back} /> : null}
+      {results.run && results.heldBack ? <p className="text-sm text-fg-muted">{t("examCell.heldInRun", { number: results.run.number, names: results.heldBack.map((h) => [h.name, h.code].filter(Boolean).join(" · ")).join(", ") })}</p> : null}
       {results.rows.map((r) => (
         <TermResultCard key={r.studentMembershipId} result={r} t={t} title={[r.name, r.code].filter(Boolean).join(" · ")} />
       ))}

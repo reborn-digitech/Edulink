@@ -100,6 +100,8 @@ const SKIP_EXACT = new Set([
   "vidura:gaps",
   // approvals (24 Dec 2026): a job's name, a code the crontab and /root/jobs key on (its words are root.jobDescApprovalsRemind).
   "approvals:remind",
+  // results on time (24 Dec 2026): a job's name, a code the crontab and /root/jobs key on (its words are root.jobDescResultDays).
+  "exams:result-days",
   // The class on a college's sample certificate: a degree's short name, as every certificate prints it.
   "FY B.Com. · A",
 ]);
@@ -260,8 +262,8 @@ function userVisible(source: string): string[] {
     .filter((s) => !/&&|\|\||=>|\w\(\)/.test(s))
     // A statement written for the database is not a sentence for a person (14 Nov 2026, with the fixes for TA-015 and
     // TA-008, whose record counts and row-security check are raw SQL): a template that opens with SELECT, optionally
-    // inside a bracket, is read by Postgres and never by anybody at a screen.
-    .filter((s) => !/^\(?\s*SELECT\s/.test(s));
+    // inside a bracket or EXISTS, is read by Postgres and never by anybody at a screen.
+    .filter((s) => !/^\(?\s*(EXISTS \()?SELECT\s/.test(s));
 }
 
 function scan(): Finding[] {
@@ -332,7 +334,9 @@ function scan(): Finding[] {
       // the embedding model's query instructions, which the model card wants in English whatever
       // the question's language, read by the model and never by a person; assistant-retrieval.ts's
       // one string is the SQL expression its full-text index is built on. None reaches a page.
-      (f) => !f.includes("i18n") && !f.endsWith("/places.ts") && !f.includes("/api-catalog/") && !f.endsWith("/lib/env.ts") && !f.endsWith("/lib/gig-gateway-env.ts") && !f.endsWith("/lib/message-templates.ts") && !f.endsWith("/lib/filing-codes.ts") && !f.endsWith("/lib/filings.ts") && !f.endsWith("/lib/module-file-headings.ts") && !f.endsWith("/lib/tally-export.ts") && !f.endsWith("/lib/peer-visits.ts") && !f.endsWith("/lib/assistant-env.ts") && !f.endsWith("/lib/assistant-model.ts") && !f.endsWith("/lib/assistant-retrieval.ts") && !f.endsWith("/lib/assistant/prompt.ts") && !f.endsWith("/lib/assistant/exams.ts") && !f.endsWith("/lib/assistant/summary.ts") && !f.endsWith("/lib/assistant/router.ts") && !f.endsWith("/lib/quiz-style.ts") && !f.endsWith("/lib/quiz-jobs.ts") && !f.endsWith("/lib/competition-crawl-jobs.ts"),
+      // …and the questions of NAAC's yearly report (24 Dec 2026): src/lib/aqar-form.ts holds them in the council's own words,
+      // under its own numbers, as the English report prints them; a translated question would not be the one the council asks.
+      (f) => !f.includes("i18n") && !f.endsWith("/places.ts") && !f.includes("/api-catalog/") && !f.endsWith("/lib/env.ts") && !f.endsWith("/lib/gig-gateway-env.ts") && !f.endsWith("/lib/message-templates.ts") && !f.endsWith("/lib/filing-codes.ts") && !f.endsWith("/lib/aqar-form.ts") && !f.endsWith("/lib/filings.ts") && !f.endsWith("/lib/module-file-headings.ts") && !f.endsWith("/lib/tally-export.ts") && !f.endsWith("/lib/peer-visits.ts") && !f.endsWith("/lib/assistant-env.ts") && !f.endsWith("/lib/assistant-model.ts") && !f.endsWith("/lib/assistant-retrieval.ts") && !f.endsWith("/lib/assistant/prompt.ts") && !f.endsWith("/lib/assistant/exams.ts") && !f.endsWith("/lib/assistant/summary.ts") && !f.endsWith("/lib/assistant/router.ts") && !f.endsWith("/lib/quiz-style.ts") && !f.endsWith("/lib/quiz-jobs.ts") && !f.endsWith("/lib/competition-crawl-jobs.ts"),
     )
       // website-builder A (15 Oct 2026): the school website's renderer (src/lib/site-render.ts) is HTML markup in template
       // literals — tags, attributes, CSS — and every word a reader sees in it comes from the dictionary (site.*) in the

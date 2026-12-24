@@ -199,7 +199,7 @@ export async function gatherSiteData(schoolId: string, config: SiteConfig, now: 
       college ? Promise.resolve([]) : db.class.findMany({ where: { schoolId, archivedAt: null }, orderBy: [{ gradeLevel: "asc" }, { name: "asc" }], take: 80, select: { id: true, name: true } }),
       college ? Promise.resolve([]) : db.timetableSlot.findMany({ where: { schoolId }, select: { classId: true, subject: true }, distinct: ["classId", "subject"] }),
       college
-        ? db.department.findMany({ where: { schoolId }, orderBy: { name: "asc" }, take: 40, select: { name: true, programmes: { where: { archivedAt: null }, orderBy: { name: "asc" }, select: { name: true, level: true, durationYears: true } } } })
+        ? db.department.findMany({ where: { schoolId }, orderBy: { name: "asc" }, take: 40, select: { name: true, programmes: { where: { archivedAt: null }, orderBy: { name: "asc" }, select: { name: true, level: true, durationYears: true, months: true } } } })
         : Promise.resolve([]),
       isModuleOn(schoolId, "ADMISSIONS").then((on) => (on ? db.admissionCycle.findFirst({ where: { schoolId, status: "OPEN" }, orderBy: { createdAt: "desc" }, select: { name: true, opensAt: true, closesAt: true, gradesJson: true } }) : null)),
       db.schoolSiteFile.findMany({ where: { schoolId }, select: { fileId: true, size: true, kind: true } }),
@@ -248,7 +248,7 @@ export async function gatherSiteData(schoolId: string, config: SiteConfig, now: 
       events: events.map((e) => ({ title: e.name, startKey: e.startDateKey, endKey: e.endDateKey, kind: (kinds as string[]).includes(e.kind) ? (e.kind as SiteEventItem["kind"]) : "EVENT" })),
       academics: {
         classes: classes.map((c) => ({ name: c.name, subjects: [...(subjectsOf.get(c.id) ?? [])].sort() })),
-        departments: departments.map((d) => ({ name: d.name, programmes: d.programmes.map((p) => ({ name: p.name, level: p.level, years: p.durationYears })) })),
+        departments: departments.map((d) => ({ name: d.name, programmes: d.programmes.map((p) => ({ name: p.name, level: p.level, years: p.durationYears, months: p.months })) })),
       },
       admissionsCycle: cycle
         ? {

@@ -1,4 +1,5 @@
 import "server-only";
+import type { Prisma } from "@prisma/client";
 import { cache } from "react";
 import {
   isCollegeKind,
@@ -58,10 +59,11 @@ export async function hasStream(schoolId: string | null | undefined, stream: Str
 /**
  * Which of these colleges run a programme recorded under AICTE, whatever their streams (an arts or commerce college's
  * BBA). A pharmacy programme does not count: the Pharmacy Council alone decides on it. One with no stream recorded is
- * read as the college's only stream, as the disclosure reads it (underAicte).
+ * read as the college's only stream, as the disclosure reads it (underAicte). `when`: the programmes open now, or those
+ * another question is about, as the disclosure of a year gone by is of the programmes that ran in it.
  */
-export async function collegesWithAicteProgramme(schoolIds: string[]): Promise<Set<string>> {
-  const rows = await db.programme.findMany({ where: { schoolId: { in: schoolIds }, regulator: "AICTE", archivedAt: null }, select: { schoolId: true, stream: true, school: { select: { streamsJson: true } } } });
+export async function collegesWithAicteProgramme(schoolIds: string[], when: Prisma.ProgrammeWhereInput = { archivedAt: null }): Promise<Set<string>> {
+  const rows = await db.programme.findMany({ where: { schoolId: { in: schoolIds }, regulator: "AICTE", ...when }, select: { schoolId: true, stream: true, school: { select: { streamsJson: true } } } });
   return new Set(rows.filter((p) => (p.stream ?? parseStreams(p.school.streamsJson).join()) !== "PHARMACY").map((p) => p.schoolId));
 }
 

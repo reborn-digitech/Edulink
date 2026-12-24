@@ -65,4 +65,12 @@ describe("RESEARCH-01: what an offer is for, on the phone", () => {
     expect(screen.getByText("Undergraduate, length in years: 3")).toBeTruthy();
     expect(screen.getByText("₹4.8 lakh a year")).toBeTruthy();
   });
+
+  it("a course of six months and one of twelve are two lines, each with its own length", async () => {
+    const level = (more: object) => ({ level: "CERTIFICATE", durationYears: 1, finalYear: 10, placed: 0, higherStudies: 0, medianSalaryRupees: null, internshipOffers: 0, unmarkedOffers: 0, ...more });
+    const table = { batchYear: 2026, finalYear: 20, placed: 0, higherStudies: 0, entrepreneurs: 0, placementIndex: 0, medianSalaryRupees: null, offers: 0, byCompany: [], byProgramme: [], byCategory: [], bands: [], bySector: [], offersPerStudent: null, byLevel: [level({ months: 6 }), level({})] };
+    await mountStaff(<PlacementTableScreen />, "TPO", { "GET /api/v1/placement/analytics": () => json({ tables: [table], seasons: [] }) }, { me: college });
+    expect(await screen.findByText("Certificate, length in months: 6")).toBeTruthy();
+    expect(screen.getByText("Certificate, length in years: 1")).toBeTruthy();
+  });
 });

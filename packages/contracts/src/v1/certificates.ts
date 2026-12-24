@@ -625,6 +625,8 @@ export const certificateVerifySchema = z.object({
    * or null for a school certificate. Optional so an older reader parses.
    */
   examKind: z.enum(["GRADE_CARD", "TRANSCRIPT", "DEGREE"]).nullable().optional(),
+  /** With examKind DEGREE: issued for a certificate, a diploma or a postgraduate diploma, and headed "Certificate". */
+  noDegree: z.literal(true).optional(),
 });
 
 /* -------------------------------------------------------------------------- */

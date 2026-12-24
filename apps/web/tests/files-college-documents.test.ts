@@ -76,9 +76,14 @@ beforeAll(async () => {
   await db.companyRecruiter.create({ data: { companyId: otherCompany.id, userId: ids.otherRecruiter! } });
   ids.drive = (await db.drive.create({ data: { schoolId: school.a!, companyId: company.id, kind: "ON_CAMPUS", title: "ZZ Drive", packageMinRupees: 1, packageMaxRupees: 2, status: "OFFERS", createdByUserId: ids.tpo! }, select: { id: true } })).id;
   await db.offer.create({ data: { schoolId: school.a!, driveId: ids.drive, studentMembershipId: member["student:STUDENT"]!, packageRupees: 500_000, letterFileId: file("offer"), byUserId: ids.tpo! } });
-  // An internship with a supervising faculty member, its report and the parent's declaration; one of a minor's.
-  await db.internship.create({ data: { schoolId: school.a!, studentMembershipId: member["student:STUDENT"]!, companyName: "ZZ Co", kind: "SUMMER", fromKey: "2026-05-01", toKey: "2026-06-30", hours: 240, windowSemester: 4, supervisorName: "ZZ Mentor", facultyMembershipId: member["faculty:FACULTY"]!, reportFileId: file("report"), parentDeclarationFileId: file("declaration") } });
+  // An internship with a supervising faculty member, its report, its certificate and the parent's declaration; one of a minor's.
+  await db.internship.create({ data: { schoolId: school.a!, studentMembershipId: member["student:STUDENT"]!, companyName: "ZZ Co", kind: "SUMMER", fromKey: "2026-05-01", toKey: "2026-06-30", hours: 240, windowSemester: 4, supervisorName: "ZZ Mentor", facultyMembershipId: member["faculty:FACULTY"]!, reportFileId: file("report"), parentDeclarationFileId: file("declaration"), certificateFileId: file("certificate") } });
   await db.internship.create({ data: { schoolId: school.a!, studentMembershipId: member["minorStudent:STUDENT"]!, companyName: "ZZ Co", kind: "SUMMER", fromKey: "2026-05-01", toKey: "2026-06-30", hours: 240, windowSemester: 2, supervisorName: "ZZ Mentor", reportFileId: file("minor-report") } });
+  // A paper on a step of an unfair-means case (25 Dec 2026).
+  const session = await db.examSession.create({ data: { schoolId: school.a!, name: "ZZ Session", termId: "zz" }, select: { id: true } });
+  const paper = await db.examSchedule.create({ data: { schoolId: school.a!, sessionId: session.id, courseId: "zz", courseCode: "ZZ1", courseName: "ZZ Course", at: new Date() }, select: { id: true } });
+  const unfair = await db.malpractice.create({ data: { schoolId: school.a!, sessionId: session.id, scheduleId: paper.id, studentMembershipId: member["student:STUDENT"]!, note: "ZZ", reportedByUserId: ids.admin! }, select: { id: true } });
+  await db.malpracticeStep.create({ data: { schoolId: school.a!, malpracticeId: unfair.id, kind: "SEIZED", onDay: "2026-12-01", fileId: file("seized"), byUserId: ids.admin! } });
   // The IQAC's files: evidence, a research paper and a grievance's attachment, each uploaded by somebody.
   for (const [name, purpose, by] of [["evidence", "EVIDENCE", "iqac"], ["research", "RESEARCH", "faculty"], ["grievance", "GRIEVANCE", "classmate"]] as const) {
     await db.iqacFile.create({ data: { schoolId: school.a!, fileId: file(name), title: `ZZ ${name}`, purpose, uploadedByUserId: ids[by]! } });
@@ -150,9 +155,17 @@ describe("an offer letter", () => {
   });
 });
 
+describe("a paper on a step of an unfair-means case", () => {
+  it("⚠ nobody through this door, neither who typed it, the principal, the student nor the operator: the case has its own", async () => {
+    for (const [key, role] of [["admin", "ADMIN"], ["principal", "PRINCIPAL"], ["student", "STUDENT"], ["guardian", "PARENT"], ["faculty", "FACULTY"], ["otherAdmin", "ADMIN"]]) expect(await allowed(file("seized"), as(key!, role!)), `${key}`).toBe(false);
+    expect(await allowed(file("seized"), as("operator", null, { superuser: true }))).toBe(false);
+    expect(await authorizeFileRead(file("seized"), null)).toEqual({ allowed: false, reason: "unauthenticated" });
+  });
+});
+
 describe("an internship's papers", () => {
-  it("the student, the supervising faculty member, and the college's TPO, HOD, office and principal; both papers alike", async () => {
-    for (const name of ["report", "declaration"]) {
+  it("the student, the supervising faculty member, and the college's TPO, HOD, office and principal; all three papers alike", async () => {
+    for (const name of ["report", "declaration", "certificate"]) {
       expect(await allowed(file(name), as("student", "STUDENT")), name).toBe(true);
       expect(await allowed(file(name), as("faculty", "FACULTY")), name).toBe(true);
       for (const [key, role] of [["tpo", "TPO"], ["hod", "HOD"], ["admin", "ADMIN"], ["principal", "PRINCIPAL"]]) expect(await allowed(file(name), as(key!, role!)), `${name} ${role}`).toBe(true);

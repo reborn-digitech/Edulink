@@ -32,6 +32,7 @@ import { academicsSettings } from "./academics";
 import { raiseOnceOn } from "./college-fees";
 import { coursesOf, eligibilityOf, registrationsOf, seatsOf, termCourses, termNames, termOf, termsOf, type CourseFacts } from "./exam-cell-academics";
 import { oldPapersOf } from "./exam-old-papers";
+import { resultDaysOf } from "./exam-result-days";
 import { carriedParts, sittingKey, type Carry } from "./marks-carry";
 import { examParts, partsCounted, typedParts } from "./marks-entry";
 import { readPartMarks } from "./marks-plan";
@@ -165,6 +166,8 @@ export async function examCellHome(ctx: ActiveContext): Promise<ExamCellHome> {
     db.examGrace.findMany({ where: { schoolId: cell.schoolId, status: "PROPOSED" }, orderBy: { createdAt: "asc" }, include: { session: { select: { name: true } }, student: { select: { user: { select: { name: true } } } } } }),
     db.examForm.groupBy({ by: ["sessionId", "status"], where: { schoolId: cell.schoolId }, _count: { _all: true } }),
   ]);
+  const [days, held] = await Promise.all([resultDaysOf(sessions, cell.timeZone, todayKey(cell.timeZone)), db.examWithheld.groupBy({ by: ["sessionId"], where: { schoolId: cell.schoolId, releasedAt: null }, _count: { _all: true } })]);
+  const heldIn = new Map(held.map((h) => [h.sessionId, h._count._all]));
   const termName = new Map(terms.map((t) => [t.id, t.name]));
   const courses = await coursesOf(cell.schoolId, graces.map((g) => g.courseId));
   const count = (sessionId: string, statuses?: string[]) => counts.filter((c) => c.sessionId === sessionId && (!statuses || statuses.includes(c.status))).reduce((a, c) => a + c._count._all, 0);
@@ -188,6 +191,8 @@ export async function examCellHome(ctx: ActiveContext): Promise<ExamCellHome> {
       submitted: count(s.id, ["SUBMITTED"]),
       approved: count(s.id, ["APPROVED"]),
       publishedAt: s.runs[0]?.publishedAt?.toISOString() ?? null,
+      ...(days.has(s.id) ? { resultDays: days.get(s.id)! } : {}),
+      ...(heldIn.has(s.id) ? { heldBack: heldIn.get(s.id)! } : {}),
     })),
     graceWaiting: graces.map((g) => ({ id: g.id, sessionName: g.session.name, courseCode: courses.get(g.courseId)?.code ?? "—", studentName: g.student.user.name, marks: g.graceMilli / 1000, reason: g.reason, rule: g.rule as "TO_PASS" | "TO_CLASS", ...gracePart(courses.get(g.courseId), g.partKey) })),
   };
@@ -447,7 +452,7 @@ export async function generateForms(ctx: ActiveContext, sessionId: string): Prom
  * student out of the next session they would sit — the first one created after the deciding session in which they
  * hold a form. The deciding session's name, or null when the student is not debarred from this one.
  */
-async function debarredFrom(schoolId: string, studentMembershipId: string, session: { id: string; createdAt: Date }): Promise<string | null> {
+export async function debarredFrom(schoolId: string, studentMembershipId: string, session: { id: string; createdAt: Date }): Promise<string | null> {
   const cases = await db.malpractice.findMany({ where: { schoolId, studentMembershipId, decision: "DEBAR_NEXT", sessionId: { not: session.id }, session: { createdAt: { lt: session.createdAt } } }, select: { session: { select: { name: true, createdAt: true } } } });
   for (const c of cases) {
     const between = await db.examForm.count({ where: { schoolId, studentMembershipId, sessionId: { not: session.id }, session: { createdAt: { gt: c.session.createdAt, lt: session.createdAt } } } });

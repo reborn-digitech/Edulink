@@ -83,9 +83,11 @@ describe("TA-074: NIRF's faculty-student ratio", () => {
 });
 
 describe("TA-076: a yearly AQAR reads the year's own figures", () => {
-  it("TA-076: the five-year non-salary sum typed for the cycle is not the AQAR's: 4.1.2 is the year's own 30 lakh of 120, 25 %", async () => {
+  it("TA-076: the five-year non-salary sum typed for the cycle is not the AQAR's: its 4.1.4 (4.1.2 of the older list) is the year's own 30 lakh, 25 % of 120", async () => {
     const built = await buildFiling(ids.school, "AQAR", Y, ids.cycle);
-    expect(built.figures["4.1.2"]).toBe(25);
+    // The form asks the amount in lakhs: that is the figure, and the share stands beside it.
+    expect(built.figures["4.1.4"]).toBe(30);
+    expect(built.body).toContain('"30 (25 %)"');
   }, 120_000);
 });
 

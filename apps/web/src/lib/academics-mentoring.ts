@@ -5,7 +5,7 @@ import { AccessError } from "./access-error";
 import { RuleRefusal } from "./rule-refusal";
 import { audit } from "./audit";
 import { notify } from "./notify";
-import { academicsCaller, academicsSettings, departmentOfMember, hodDepartment, nameOf, namesOf, type Caller } from "./academics";
+import { academicsCaller, academicsSettings, departmentsOfMember, hodDepartments, nameOf, namesOf, type Caller } from "./academics";
 import type { ActiveContext } from "./session";
 
 /**
@@ -53,12 +53,18 @@ export async function mentoringFor(c: Caller): Promise<Mentoring> {
   let where: Record<string, unknown> = { schoolId: c.schoolId };
   if (c.role === "FACULTY") where = { ...where, facultyMembershipId: c.membershipId };
   if (c.role === "HOD") {
-    const dept = await hodDepartment(c);
-    const inDept = dept ? (await db.departmentFaculty.findMany({ where: { departmentId: dept.id }, select: { membershipId: true } })).map((d) => d.membershipId) : [];
+    const depts = await hodDepartments(c);
+    const inDept = depts.length ? (await db.departmentFaculty.findMany({ where: { departmentId: { in: depts.map((d) => d.id) } }, select: { membershipId: true } })).map((d) => d.membershipId) : [];
     where = { ...where, facultyMembershipId: { in: [...inDept, c.membershipId] } };
   }
   const groups = await db.mentoringGroup.findMany({ where, select: GROUP_SELECT, orderBy: { createdAt: "desc" }, take: 100 });
   return { groups: await view(groups, true), canOrganise: c.role === "HOD" || c.role === "ADMIN" };
+}
+
+/** Whether a member of the teaching staff is of a department the caller heads. */
+async function inTheirDepartments(c: Caller, membershipId: string): Promise<boolean> {
+  const [headed, theirs] = await Promise.all([hodDepartments(c), departmentsOfMember(c.schoolId, membershipId)]);
+  return headed.some((d) => theirs.includes(d.id));
 }
 
 /** A group formed or changed: the HOD for their department's faculty, the office for anyone. The mentor is told. */
@@ -72,14 +78,13 @@ export async function saveMentoringGroup(ctx: ActiveContext, input: { id?: strin
   if (!term) throw new RuleRefusal("academics.refuseUnknownTerm", 422, undefined, "termId");
   if (!mentor) throw new RuleRefusal("academics.refuseNotFaculty", 422, undefined, "facultyMembershipId");
   if (c.role === "HOD") {
-    const dept = await hodDepartment(c);
-    if (!dept || (await departmentOfMember(c.schoolId, mentor.id)) !== dept.id) throw new AccessError("academics.refuseOtherDepartment");
-    // The group being rewritten must be the department's already (its mentor theirs, or the HOD
+    if (!(await inTheirDepartments(c, mentor.id))) throw new AccessError("academics.refuseOtherDepartment");
+    // The group being rewritten must be of a department of theirs already (its mentor theirs, or the HOD
     // themself), not only the mentor it is handed to: the notes go with the group (campaign S-8).
     if (input.id) {
       const existing = await db.mentoringGroup.findFirst({ where: { id: input.id, schoolId: c.schoolId }, select: { facultyMembershipId: true } });
       if (!existing) throw new AccessError("access.entryNotFound", "NOT_FOUND");
-      if (existing.facultyMembershipId !== c.membershipId && (await departmentOfMember(c.schoolId, existing.facultyMembershipId)) !== dept.id) throw new AccessError("academics.refuseOtherDepartment");
+      if (existing.facultyMembershipId !== c.membershipId && !(await inTheirDepartments(c, existing.facultyMembershipId))) throw new AccessError("academics.refuseOtherDepartment");
     }
   }
   const ids = [...new Set(input.studentMembershipIds)];
@@ -99,7 +104,7 @@ export async function saveMentoringGroup(ctx: ActiveContext, input: { id?: strin
     return groupId;
   });
   await audit({ schoolId: c.schoolId, actorUserId: c.userId, action: "academics.mentoring.group", targetType: "MentoringGroup", targetId: id, meta: { mentees: ids.length } });
-  await notify({ userId: mentor.userId, schoolId: c.schoolId, kind: "SYSTEM", titleKey: "academics.notifyMentorTitle", bodyKey: "academics.notifyMentorBody", bodyVars: { name: input.name, count: ids.length }, url: "/faculty/mentoring" });
+  await notify({ userId: mentor.userId, schoolId: c.schoolId, kind: "SYSTEM", titleKey: "academics.notifyMentorTitle", bodyKey: ids.length === 1 ? "academics.notifyMentorBodyOne" : "academics.notifyMentorBody", bodyVars: { name: input.name, count: ids.length }, url: "/faculty/mentoring" });
   return { id };
 }
 
@@ -108,12 +113,7 @@ export async function addMentoringNote(ctx: ActiveContext, input: { groupId: str
   const c = await academicsCaller(ctx, ["FACULTY", "HOD"]);
   const g = await db.mentoringGroup.findFirst({ where: { id: input.groupId, schoolId: c.schoolId }, select: { id: true, facultyMembershipId: true, members: { where: { studentMembershipId: input.studentMembershipId }, select: { id: true } } } });
   if (!g) throw new AccessError("access.entryNotFound", "NOT_FOUND");
-  let mine = g.facultyMembershipId === c.membershipId;
-  if (!mine && c.role === "HOD") {
-    const dept = await hodDepartment(c);
-    mine = Boolean(dept) && (await departmentOfMember(c.schoolId, g.facultyMembershipId)) === dept!.id;
-  }
-  if (!mine) throw new AccessError("academics.refuseNotYours");
+  if (g.facultyMembershipId !== c.membershipId && !(await inTheirDepartments(c, g.facultyMembershipId))) throw new AccessError("academics.refuseNotYours");
   if (!g.members.length) throw new RuleRefusal("academics.refuseNotMentee", 422, undefined, "studentMembershipId");
   const row = await db.mentoringNote.create({ data: { schoolId: c.schoolId, groupId: g.id, studentMembershipId: input.studentMembershipId, note: input.note, flag: input.flag, authorUserId: c.userId }, select: { id: true } });
   await audit({ schoolId: c.schoolId, actorUserId: c.userId, action: "academics.mentoring.note", targetType: "MentoringGroup", targetId: g.id, meta: { flag: input.flag } });

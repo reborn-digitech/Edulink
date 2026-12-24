@@ -3,8 +3,6 @@ import Link from "next/link";
 import { exitCreditsEntered, type AttainmentBasis, type CourseAttendance, type Condonation, type ExitPoint, type StreamCode, type TimetableCell } from "@edulink/contracts";
 import { tv } from "@/lib/stream-words";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { SelectField } from "@/components/ui/field";
 import { EmptyState } from "@/components/ui/states";
 import { PageHeader } from "@/components/ui/page-header";
 import { TabBar } from "@/components/ui/tabs";
@@ -30,7 +28,7 @@ export const ITEM_KEY: Record<string, TranslationKey> = { RESOURCE: "academics.i
 /** What an attainment level is made of (NBA-02), whole on the course page and short in the principal's list. */
 export const ATTAINMENT_BASIS_KEY: Record<AttainmentBasis, TranslationKey> = { UNSET: "academics.attainmentUNSET", INTERNAL: "academics.attainmentINTERNAL", WAITING: "academics.attainmentWAITING", BOTH: "academics.attainmentBOTH" };
 export const ATTAINMENT_MADE_KEY: Record<AttainmentBasis, TranslationKey> = { UNSET: "collegeHub.attainmentMadeUNSET", INTERNAL: "collegeHub.attainmentMadeINTERNAL", WAITING: "collegeHub.attainmentMadeWAITING", BOTH: "collegeHub.attainmentMadeBOTH" };
-export const LEVEL_KEY: Record<string, TranslationKey> = { UG: "academics.levelUG", PG: "academics.levelPG", DIPLOMA: "academics.levelDIPLOMA" };
+export const LEVEL_KEY: Record<string, TranslationKey> = { UG: "academics.levelUG", PG: "academics.levelPG", DIPLOMA: "academics.levelDIPLOMA", CERTIFICATE: "academics.levelCERTIFICATE", PG_DIPLOMA: "academics.levelPG_DIPLOMA", INTEGRATED: "academics.levelINTEGRATED", DOCTORATE: "academics.levelDOCTORATE" };
 export const ROOM_KEY: Record<string, TranslationKey> = { CLASSROOM: "academics.roomCLASSROOM", LAB: "academics.roomLAB", SEMINAR: "academics.roomSEMINAR", OTHER: "academics.roomOTHER" };
 /**
  * A lecture's or a room's kind in the college's own words (5 Oct 2026): an
@@ -46,7 +44,7 @@ export function lectureKindLabel(kind: string, t: Translate, streams: readonly S
 export function roomKindLabel(kind: string, t: Translate, streams: readonly StreamCode[] = []): string {
   return kind === "LAB" ? tv("lab", streams, t) : t(ROOM_KEY[kind] ?? "academics.roomOTHER");
 }
-export const AWARD_KEY: Record<string, TranslationKey> = { CERTIFICATE: "academics.awardCERTIFICATE", DIPLOMA: "academics.awardDIPLOMA", DEGREE: "academics.awardDEGREE", HONOURS_DEGREE: "academics.awardHONOURS_DEGREE", ADVANCED_DIPLOMA: "academics.awardADVANCED_DIPLOMA" };
+export const AWARD_KEY: Record<string, TranslationKey> = { CERTIFICATE: "academics.awardCERTIFICATE", DIPLOMA: "academics.awardDIPLOMA", DEGREE: "academics.awardDEGREE", HONOURS_DEGREE: "academics.awardHONOURS_DEGREE", ADVANCED_DIPLOMA: "academics.awardADVANCED_DIPLOMA", PG_DIPLOMA: "academics.awardPG_DIPLOMA" };
 /** A programme's exits in one line, each with its credits and the extra asked of a student who leaves there. */
 export function exitsSentence(exits: readonly ExitPoint[], t: Translate): string {
   const one = (e: ExitPoint) => {
@@ -79,23 +77,6 @@ export function OfficeTop({ t, current, params, description }: { t: Translate; c
       <TabBar wrap ariaLabel={t("academics.title")} current={current} tabs={OFFICE_TABS.map((tab) => ({ key: tab.key, href: tab.href, label: t(tab.labelKey) }))} />
       <ModuleFlash t={t} params={params} />
     </>
-  );
-}
-
-/** Beside a list of students that stops short of the college's: how many there are, and the choice of the programme to list. */
-export function SeatsCut({ t, seats, programmes, chosen }: { t: Translate; seats: { seats: unknown[]; seatsTotal?: number }; programmes: { id: string; code: string; name: string }[]; chosen: string }) {
-  if (!seats.seatsTotal && !chosen) return null;
-  return (
-    <div className="space-y-3" data-testid="seats-cut">
-      {seats.seatsTotal ? <p className="text-sm text-fg">{t("academics.seatsListed", { shown: seats.seats.length, total: seats.seatsTotal })}</p> : null}
-      <form method="get" className="flex flex-wrap items-end gap-3">
-        <SelectField label={t("academics.fieldProgramme")} name="programme" defaultValue={chosen}>
-          <option value="">{t("collegeOffice.placingAllProgrammes")}</option>
-          {programmes.map((p) => <option key={p.id} value={p.id}>{`${p.code} · ${p.name}`}</option>)}
-        </SelectField>
-        <Button type="submit" variant="secondary">{t("academics.show")}</Button>
-      </form>
-    </div>
   );
 }
 

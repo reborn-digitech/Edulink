@@ -14,7 +14,7 @@ import { useTheme } from "@/lib/theme";
 import { Notice } from "../staff/shared";
 import { AttendAgainCard } from "../academics/attend-again";
 import { ChildSwitcher, childQuery, formatInstant, param } from "../family/shared";
-import { BACKLOG_KEY, CLASS_KEY, CREDIT_KEY, DOC_KIND_KEY, FORM_STATUS_KEY, RESULT_KEY, REVAL_KIND_KEY, REVAL_OUTCOME_KEY, marks } from "./words";
+import { BACKLOG_KEY, CLASS_KEY, CREDIT_KEY, FORM_STATUS_KEY, HELD_REASON_KEY, RESULT_KEY, REVAL_KIND_KEY, REVAL_OUTCOME_KEY, docKey, marks, missedText } from "./words";
 import { CourseParts } from "./course-parts";
 import { formatDate } from "@/lib/dates";
 import { demandStatusLabel } from "../shared/fees";
@@ -80,7 +80,7 @@ export function CollegeExamsScreen() {
   }
   const d = mine.data;
   const money = (p: number) => formatPaise(p, locale, { always: true });
-  const nothing = d && d.forms.length === 0 && d.results.length === 0 && d.tickets.length === 0;
+  const nothing = d && d.forms.length === 0 && d.results.length === 0 && !d.heldBack && d.tickets.length === 0;
   return (
     <Screen title={parent ? t("examCell.parentTitle") : t("examCell.mineTitle")} description={d ? t("examCell.mineIntro", { name: d.name }) : undefined} refreshing={mine.isRefetching} onRefresh={() => void mine.refetch()}>
       {parent ? <ChildSwitcher pupils={children.data?.children ?? []} selectedId={childId} onSelect={setChildId} /> : null}
@@ -154,6 +154,13 @@ export function CollegeExamsScreen() {
           <Text>{t("examCell.standingLine", { cgpa: d.cgpa?.toFixed(2) ?? "—", credits: d.creditsEarned })}</Text>
         </Card>
       ) : null}
+      {d?.heldBack ? (
+        <Card title={t("examCell.mineHeldTitle")}>
+          {d.heldBack.map((h) => (
+            <Text key={h.sessionId}>{h.released ? t("examCell.mineHeldReleased", { session: h.sessionName }) : h.reason ? t("examCell.mineHeld", { session: h.sessionName, reason: t(HELD_REASON_KEY[h.reason]) }) : t("examCell.mineHeldNoReason", { session: h.sessionName })}</Text>
+          ))}
+        </Card>
+      ) : null}
       {d?.results.map((r) => (
         <Card key={r.sessionId} title={r.underCorrection.length ? `${r.sessionName} · ${t("examCell.underCorrection")}` : r.sessionName}>
           {r.underCorrection.length ? <Text tone="warn">{t("examCell.underCorrectionNote", { courses: r.result.courses.filter((c) => r.underCorrection.includes(c.courseId)).map((c) => c.code).join(", ") })}</Text> : null}
@@ -164,6 +171,7 @@ export function CollegeExamsScreen() {
             {r.result.oldPaperCredits === undefined ? t("examCell.creditsOf", { earned: r.result.creditsEarned, of: r.result.creditsAttempted }) : [t("examCell.creditsOwnOf", { earned: r.result.creditsEarned, of: r.result.creditsAttempted }), r.result.oldPaperCredits > 0 ? t("examCell.creditsOld", { credits: r.result.oldPaperCredits }) : null].filter(Boolean).join(" · ")}
           </Text>
           {r.result.barred?.length ? <Text>{t("examCell.barredInTerm", { courses: r.result.barred.map((c) => `${c.code} ${c.name}`).join(", ") })}</Text> : null}
+          {r.result.notEntered?.length ? <Text>{t("examCell.notEnteredInTerm", { courses: r.result.notEntered.map((c) => `${c.code} ${c.name}`).join(", ") })}</Text> : null}
           {r.result.courses.map((c) => (
             <View key={c.courseId} style={{ gap: th.space[1] }}>
               <Row title={`${c.code} ${c.name}`} caption={`${c.grade} (${c.points}) · ${c.cancelled ? "" : `${marks(c.totalMilli)} / ${marks(c.maxMilli)} · `}${t(RESULT_KEY[c.status]!)}${c.distinction ? ` · ${t("examCell.subjectDistinction")}` : ""}`} />
@@ -183,7 +191,7 @@ export function CollegeExamsScreen() {
       {d && d.documents.length > 0 ? (
         <Card title={t("examCell.documentsTitle")}>
           {d.documents.map((x) => (
-            <Row key={x.id} title={t(DOC_KIND_KEY[x.kind]!)} caption={x.serial} right={<Button variant="secondary" label={t("examCell.download")} accessibilityLabel={`${t(DOC_KIND_KEY[x.kind]!)} ${x.serial}`} busy={busy === x.id} onPress={() => void share(x.id, `/api/v1/exam-cell/documents/${x.id}/pdf`, `${x.serial.replace(/[^\w-]+/g, "-")}.pdf`)} />} />
+            <Row key={x.id} title={t(docKey(x))} caption={x.serial} right={<Button variant="secondary" label={t("examCell.download")} accessibilityLabel={`${t(docKey(x))} ${x.serial}`} busy={busy === x.id} onPress={() => void share(x.id, `/api/v1/exam-cell/documents/${x.id}/pdf`, `${x.serial.replace(/[^\w-]+/g, "-")}.pdf`)} />} />
           ))}
         </Card>
       ) : null}
@@ -197,7 +205,7 @@ export function CollegeExamsScreen() {
       {d && d.backlogs.length > 0 ? (
         <Card title={t("examCell.backlogsTitle")}>
           {d.backlogs.map((b) => (
-            <Row key={b.id} title={`${b.courseCode} ${b.courseName}`} caption={`${t(BACKLOG_KEY[b.status]!)}${b.status === "CLEARED" ? "" : ` · ${t(b.status === "LAPSED" ? "examCell.lastDayWas" : "examCell.lastDay", { date: formatDate(b.lastDay) })}`}${b.waitsForMarks ? ` · ${t("examCell.waitsForMarks")}` : ""}`} />
+            <Row key={b.id} title={`${b.courseCode} ${b.courseName}`} caption={`${t(BACKLOG_KEY[b.status]!)}${b.status === "CLEARED" ? "" : ` · ${t(b.status === "LAPSED" ? "examCell.lastDayWas" : "examCell.lastDay", { date: formatDate(b.lastDay) })}`}${b.waitsForMarks ? ` · ${t("examCell.waitsForMarks")}` : ""}${b.missed ? ` · ${missedText(t, b.missed)}` : ""}`} />
           ))}
         </Card>
       ) : null}

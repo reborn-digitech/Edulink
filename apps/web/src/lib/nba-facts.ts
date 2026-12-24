@@ -28,6 +28,7 @@ import { everyAdmission, judgedInTime, type Admission } from "./final-year-resul
 import { readJson } from "./json";
 import { nbaSeatYears, nbaYearsRead, type NbaByYear, type NbaPerformanceItem, type NbaProgramme, type NbaProgrammeFigures, type NbaProgrammeItem, type NbaYearFigures } from "./nba-rules";
 import { collegeZone, daySpan, isFullTime, onStaff, serviceIn, staffOf, yearSpan, type StaffPerson } from "./on-the-rolls";
+import { placedBy } from "./teachers-there";
 import { recordsThatDiffer, type RecordsDiffer } from "./joining-day";
 import { placementTable } from "./placement-analytics";
 import { batchStudents } from "./placement-record";
@@ -235,13 +236,10 @@ async function teachersByYear(schoolId: string, zone: string, today: string, yea
     // The principal too: the Board counts a post-holder who teaches in the department.
     staffOf(schoolId, ["FACULTY", "HOD", "PRINCIPAL"], zone),
     db.departmentFaculty.findMany({ where: { schoolId }, select: { membershipId: true, departmentId: true } }),
-    db.department.findMany({ where: { schoolId, hodMembershipId: { not: null } }, select: { id: true, hodMembershipId: true } }),
+    db.department.findMany({ where: { schoolId, hodMembershipId: { not: null } }, orderBy: { code: "asc" }, select: { id: true, hodMembershipId: true } }),
     db.courseOffering.findMany({ where: { schoolId, facultyMembershipId: { not: null }, term: { OR: years.map((y) => ({ academicYear: { startsWith: String(y) } })) } }, select: { facultyMembershipId: true, term: { select: { academicYear: true } }, course: { select: { semester: true, scheme: { select: { programmeId: true, programme: { select: { level: true } } } } } } } }),
   ]);
-  const linkOf = new Map(links.map((l) => [l.membershipId, l.departmentId]));
-  const headOf = new Map(headed.map((d) => [d.hodMembershipId!, d.id]));
-  // The department they head, else the one they belong to, as in the councils' returns.
-  const departmentOf = (p: StaffPerson) => p.ids.map((i) => headOf.get(i)).find(Boolean) ?? p.ids.map((i) => linkOf.get(i)).find(Boolean) ?? p.departmentId;
+  const departmentOf = placedBy(links, headed);
   const here = people.flatMap((p) => {
     const departmentId = departmentOf(p);
     return departmentId && of.departmentIds.includes(departmentId) ? [{ p, departmentId }] : [];
@@ -320,7 +318,7 @@ async function resultsByYearOfStudy(schoolId: string, programmeId: string, stude
 /* The programme's report                                                      */
 /* -------------------------------------------------------------------------- */
 
-/** One year's approved seats as the page shows them: `known` false leaves the year open, with the typed number beside it; `notBegun`, that the coordinator says the course began later, so that it had none. */
+/** One year's approved seats as the page shows them: `known` false leaves the year open, with the typed number beside it; `notBegun`, that the course began later, by the first session the coordinator named or the first year on the course, so that it had none. */
 export type NbaSeatsLine = { programmeId: string; year: number; seats: number; from: SeatsFrom; known: boolean; notBegun: boolean; missing: ApprovalBody[] };
 type ByYear = { year: number; students: number };
 
@@ -370,7 +368,7 @@ export async function nbaReportFacts(schoolId: string, programmeId: string, repo
   const today = asOf ?? todayKey(zone);
   const departmentIds = [...new Set([own.departmentId, ...setUp.alliedDepartmentIds])];
   const [counted, { admissions, movedOn }, seatsIn, kept] = await Promise.all([
-    db.programme.findMany({ where: { schoolId, departmentId: { in: departmentIds }, id: { in: [...new Set([programmeId, ...setUp.engineeringProgrammeIds])] }, level: { in: ["UG", "PG"] } }, orderBy: { code: "asc" }, select: { id: true, level: true, departmentId: true, durationYears: true, intake: true } }),
+    db.programme.findMany({ where: { schoolId, departmentId: { in: departmentIds }, id: { in: [...new Set([programmeId, ...setUp.engineeringProgrammeIds])] }, level: { in: ["UG", "PG"] } }, orderBy: { code: "asc" }, select: { id: true, level: true, departmentId: true, durationYears: true, intake: true, startYear: true } }),
     everyAdmission(schoolId),
     approvedSeats(schoolId),
     yearsKept(schoolId),
@@ -396,7 +394,7 @@ export async function nbaReportFacts(schoolId: string, programmeId: string, repo
     const k = PERFORMANCE_ITEMS.indexOf(f.item as NbaPerformanceItem);
     return k >= 0 ? kept.has(f.year) && (inBatch(f.year - k).length > 0 || results.has(`${f.year}|${k + 1}`)) : staff.years.some((y) => y.year === f.year && y.held);
   };
-  const begunBy = beganBefore(setUp);
+  const begunBy = beganBefore(setUp, counted);
   // A batch before the course's own first session had nobody, which is known: nothing is asked of it. A student on record speaks first.
   const notBegun = (f: NbaTypable): boolean => {
     const k = PERFORMANCE_ITEMS.indexOf(f.item as NbaPerformanceItem);
@@ -489,9 +487,10 @@ export async function nbaReportFacts(schoolId: string, programmeId: string, repo
   };
 }
 
-/** Whether a course had begun by a year, by the first sessions the coordinator named; one that is not named had. */
-const beganBefore = (setUp: Pick<NbaSetUp, "firstSessions">) => {
-  const first = new Map(setUp.firstSessions.map((f) => [f.programmeId, f.year]));
+/** Whether a course had begun by a year, by the first sessions the coordinator named and the first year the office typed on the course, the later of the two; one with neither had. */
+const beganBefore = (setUp: Pick<NbaSetUp, "firstSessions">, programmes: readonly { id: string; startYear: number | null }[]) => {
+  const first = new Map(programmes.flatMap((p) => (p.startYear === null ? [] : [[p.id, p.startYear] as const])));
+  for (const f of setUp.firstSessions) first.set(f.programmeId, Math.max(f.year, first.get(f.programmeId) ?? f.year));
   return (programmeId: string, year: number): boolean => year >= (first.get(programmeId) ?? year);
 };
 /** A letter speaks first, also for a year before the session named: the college is then asked about nothing it has on file. */
@@ -541,11 +540,11 @@ async function placedOf(schoolId: string, p: { id: string; durationYears: number
 /** What firstYearTeachers (nba-rules.ts) asks: the first-year seats of every undergraduate engineering programme, and the teachers the college types. */
 export async function nbaCollegeFacts(schoolId: string, report: { year: number; format: NbaFormat; engineeringProgrammeIds: readonly string[]; firstSessions: NbaSetUp["firstSessions"]; figures: readonly NbaFigure[] }): Promise<{ programmes: NbaProgramme[]; teachers: NbaByYear; seats: NbaSeatsLine[]; typable: NbaTypable[] }> {
   const [programmes, seatsIn] = await Promise.all([
-    db.programme.findMany({ where: { schoolId, id: { in: [...report.engineeringProgrammeIds] }, level: "UG" }, orderBy: { code: "asc" }, select: { id: true, intake: true } }),
+    db.programme.findMany({ where: { schoolId, id: { in: [...report.engineeringProgrammeIds] }, level: "UG" }, orderBy: { code: "asc" }, select: { id: true, intake: true, startYear: true } }),
     approvedSeats(schoolId),
   ]);
   const years = nbaYearsRead(report.format, report.year)["9.1"];
-  const begunBy = beganBefore(report);
+  const begunBy = beganBefore(report, programmes);
   const seats = programmes.flatMap((p) => years.map((y) => seatsLine(seatsIn, p, y, begunBy)));
   const typable = figuresAsked(report.format, report.year).filter((f) => f.item === "9.1");
   const typed = (year: number) => Object.fromEntries(typable.filter((f) => f.year === year).map((f) => [f.figure, report.figures.find((x) => isTyped(x, f))?.value ?? null]));

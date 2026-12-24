@@ -224,7 +224,7 @@ describe("what the college reads before it publishes", () => {
     const card = async () => {
       const { body } = await state();
       signOut();
-      return renderToStaticMarkup(createElement(ToastProvider, null, createElement(DisclosureCard, { t, locale: "en", disclosure: body!, applies: true, canEdit: true }))).replaceAll("&#x27;", "'").replaceAll("&quot;", '"');
+      return renderToStaticMarkup(createElement(ToastProvider, null, createElement(DisclosureCard, { t, locale: "en", zone: "Asia/Kolkata", disclosure: body!, applies: true, canEdit: true }))).replaceAll("&#x27;", "'").replaceAll("&quot;", '"');
     };
     expect(await card()).toContain(`href="/api/files/${l.fileId}"`);
     await publish();

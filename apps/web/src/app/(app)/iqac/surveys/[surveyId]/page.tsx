@@ -5,6 +5,8 @@ import { requireRole } from "@/lib/tenancy";
 import { isModuleOn } from "@/lib/modules";
 import { surveyResults } from "@/lib/iqac";
 import { getLocale, getT } from "@/lib/i18n/server";
+import { dateKeyInZone } from "@/lib/dates";
+import { schoolZone } from "@/lib/school-zone";
 import { PageHeader } from "@/components/ui/page-header";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -34,7 +36,7 @@ export default async function SurveyResultsPage({ params, searchParams }: { para
   const { surveyId } = await params;
   const { ok, error } = await searchParams;
   if (!(await isModuleOn(ctx.schoolId, "IQAC"))) return <ModuleOff page module="IQAC" t={t} college />;
-  const r = await surveyResults(ctx, surveyId);
+  const [r, zone] = await Promise.all([surveyResults(ctx, surveyId), schoolZone(ctx.schoolId)]);
   const desk = ctx.role === "IQAC" || ctx.role === "ADMIN";
   const back = `/iqac/surveys/${surveyId}`;
   return (
@@ -90,7 +92,7 @@ export default async function SurveyResultsPage({ params, searchParams }: { para
         </CardBody>
       </Card>
       <Card>
-        <CardHeader title={t("iqac.atrTitle")} description={r.atr?.publishedAt ? t("iqac.atrPublishedOn", { date: day(r.atr.publishedAt.slice(0, 10), locale) }) : undefined} />
+        <CardHeader title={t("iqac.atrTitle")} description={r.atr?.publishedAt ? t("iqac.atrPublishedOn", { date: day(dateKeyInZone(new Date(r.atr.publishedAt), zone), locale) }) : undefined} />
         <CardBody>
           {desk ? (
             <ActionForm action={atrAction} className="space-y-3">

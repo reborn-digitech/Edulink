@@ -6,8 +6,8 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { keyed } from "@/components/iqac/parts";
 
-/** The council returns with a page of their own: figures and worksheet. */
-const COUNCIL_PAGE: Partial<Record<CollegeFilingKind, string>> = { PCI_INSPECTION: "pci", BCI_RETURN: "bci", NCTE_RETURN: "ncte", NBA_SAR: "nba" };
+/** The returns with a page of their own: the councils' figures and worksheet, and the national survey's blocks. */
+const COUNCIL_PAGE: Partial<Record<CollegeFilingKind, string>> = { PCI_INSPECTION: "pci", BCI_RETURN: "bci", NCTE_RETURN: "ncte", NBA_SAR: "nba", AISHE: "survey" };
 
 /** A card per filing: those the college's streams bring first and open, the others greyed with the streams that would bring them. */
 export function FilingCards({ t, council }: { t: Translate; council: CouncilOverview }) {
@@ -29,6 +29,11 @@ export function FilingCards({ t, council }: { t: Translate; council: CouncilOver
               {item.applies && COUNCIL_PAGE[item.kind] ? (
                 <Button asChild size="sm" variant="secondary">
                   <Link href={`/iqac/documents/${COUNCIL_PAGE[item.kind]}`}>{t("councilFilings.openWorksheet")}</Link>
+                </Button>
+              ) : null}
+              {item.applies && item.kind === "AQAR" ? (
+                <Button asChild size="sm" variant="secondary">
+                  <Link href="/iqac/documents/yearly">{t("iqac.aqarOpenPage")}</Link>
                 </Button>
               ) : null}
               {/* NIRF's actionable insights (5 Oct 2026): what moves the estimate, on its own page. */}

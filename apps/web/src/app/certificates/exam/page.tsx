@@ -8,7 +8,7 @@ import { checkExamDocument } from "@/lib/exam-cell-after";
 import { CODE_LOOKUPS, consumeByCaller } from "@/lib/rate-limit";
 import { formatDate } from "@/lib/dates";
 import { getT } from "@/lib/i18n/server";
-import { DOC_KIND_KEY } from "@/components/exam-cell/parts";
+import { docKey } from "@/components/exam-cell/parts";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT("COLLEGE");
@@ -73,7 +73,7 @@ export default async function ExamCheckPage({ searchParams }: { searchParams: Pr
               <dl className="mt-4 space-y-1 text-sm">
                 <div>
                   <dt className="inline text-fg-muted">{t("examCell.checkKind")} </dt>
-                  <dd className="inline font-medium">{result.kind === "HALL_TICKET" ? t("examCell.ticketTitle") : t(DOC_KIND_KEY[result.kind ?? "GRADE_CARD"]!)}</dd>
+                  <dd className="inline font-medium">{result.kind === "HALL_TICKET" ? t("examCell.ticketTitle") : t(docKey({ kind: result.kind ?? "GRADE_CARD", noDegree: result.noDegree }))}</dd>
                 </div>
                 <div>
                   <dt className="inline text-fg-muted">{t("examCell.pdfSerial")} </dt>

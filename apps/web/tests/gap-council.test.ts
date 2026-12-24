@@ -77,7 +77,7 @@ async function books(college: string, category: string, subject: string, volumes
 }
 
 const section = (d: FilingDocument, heading: RegExp) => d.sections.find((s) => heading.test(s.heading));
-const page = (view: CouncilView) => renderToStaticMarkup(CouncilWorksheet({ t: translator("en"), locale: "en", view, back: "/x" }));
+const page = (view: CouncilView) => renderToStaticMarkup(CouncilWorksheet({ t: translator("en"), locale: "en", zone: "Asia/Kolkata", view, back: "/x" }));
 const settled = (r: PromiseSettledResult<unknown>) => (r.status === "fulfilled" ? "done" : ((r.reason as { key?: string }).key ?? String(r.reason)));
 
 beforeAll(async () => {

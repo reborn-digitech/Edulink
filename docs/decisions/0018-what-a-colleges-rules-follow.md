@@ -24,7 +24,7 @@ Status: decided by the owner on 22 and 23 December 2026, point by point, in the 
 
 **9. "Each college chooses"** (23 December 2026) whether a shortage in one subject keeps that subject or the whole form back (`shortageBars`, set on the academics page, read by `submitForm` in `apps/web/src/lib/exam-cell.ts`). A college that has not chosen keeps the whole form back, as before.
 
-**10. "Classes again"** (23 December 2026). A subject barred for attendance is attended again with the next batch and sat once the limit is reached (`barsStanding`, `apps/web/src/lib/attendance-bars.ts`; `offeringsAgain`, `apps/web/src/lib/academics-registration.ts`). It is not sat later without classes.
+**10. "Classes again"** (23 December 2026). A subject barred for attendance is attended again with the next batch and sat once the limit is reached (`barsStanding`, `apps/web/src/lib/attendance-bars.ts`; `offeringsAgain`, `apps/web/src/lib/academics-registration.ts`). It is not sat later without classes. The same holds where the college kept the whole form back: with the first result the subject whose attendance was short is opened as an old paper that waits for its classes, and the form's other papers as old papers that do not (`papersMissed`, `apps/web/src/lib/exam-missed-papers.ts`).
 
 ## Courses, placement and people
 

@@ -157,7 +157,9 @@ describe("RANK-12: every batch is in the ranking file and the disclosure, publis
     await db.schoolModule.deleteMany({ where: { schoolId: s, module: "PLACEMENT" } });
     const mba = await programme(s, "MBAN", { level: "PG", durationYears: 2, regulator: "AICTE", stream: "MANAGEMENT" });
     await seat(s, mba, await people(s, "STUDENT", 3), 2024);
-    expect((await disclosureDocument(s, 2025)).document.sections.find((x) => x.heading === "Placement and higher studies")!.table!.rows).toEqual([]);
+    // The paper says so in words, where it had a table's head with nothing under it.
+    const said = (await disclosureDocument(s, 2025)).document.sections.find((x) => x.heading === "Placement and higher studies")!;
+    expect([said.table, said.paragraphs]).toEqual([undefined, ["Not recorded in the platform"]]);
     expect((await buildFiling(s, "NIRF", 2025, null)).body).not.toContain("Batch 2026");
   }, 60_000);
 });

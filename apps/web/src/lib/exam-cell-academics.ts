@@ -121,13 +121,13 @@ export async function lockedInternals(schoolId: string, termId: string): Promise
 }
 
 /** A student's seat: the university's PRN, the division, the programme and the year they entered. */
-export async function seatsOf(schoolId: string, studentIds: readonly string[]): Promise<Map<string, { prn: string | null; divisionId: string | null; programmeId: string; programmeName: string; entryYear: number; semester: number }>> {
+export async function seatsOf(schoolId: string, studentIds: readonly string[]): Promise<Map<string, { prn: string | null; divisionId: string | null; programmeId: string; programmeName: string; level: string; entryYear: number; semester: number }>> {
   if (studentIds.length === 0) return new Map();
   const rows = await db.studentProgramme.findMany({
     where: { schoolId, studentMembershipId: { in: [...new Set(studentIds)] } },
-    select: { studentMembershipId: true, prn: true, divisionId: true, programmeId: true, entryYear: true, semester: true, programme: { select: { name: true } } },
+    select: { studentMembershipId: true, prn: true, divisionId: true, programmeId: true, entryYear: true, semester: true, programme: { select: { name: true, level: true } } },
   });
-  return new Map(rows.map((r) => [r.studentMembershipId, { prn: r.prn, divisionId: r.divisionId, programmeId: r.programmeId, programmeName: r.programme.name, entryYear: r.entryYear, semester: r.semester }]));
+  return new Map(rows.map((r) => [r.studentMembershipId, { prn: r.prn, divisionId: r.divisionId, programmeId: r.programmeId, programmeName: r.programme.name, level: r.programme.level, entryYear: r.entryYear, semester: r.semester }]));
 }
 
 export type Eligibility = { eligible: boolean; courses: { courseId: string; percent: number | null; threshold: number; condoned: boolean }[] };

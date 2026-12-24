@@ -23,10 +23,10 @@ export type AidYear = {
   evidence: { type: string; id: string; label: string }[];
 };
 
-/** `withoutDiploma`: at an autonomous college NAAC counts no diploma student (iqac-facts/people.ts), so none of them stands among those helped either. */
-export async function studentAid(schoolId: string, years: readonly number[], { withoutDiploma = false } = {}): Promise<AidYear[]> {
+/** `without`: the levels whose students NAAC does not count (naacLevelsOut), so that none of them stands among those helped either. */
+export async function studentAid(schoolId: string, years: readonly number[], { without = [] }: { without?: readonly string[] } = {}): Promise<AidYear[]> {
   if (!years.length) return [];
-  const among = withoutDiploma ? { NOT: { student: { academicSeat: { programme: { level: "DIPLOMA" } } } } } : {};
+  const among = without.length ? { NOT: { student: { academicSeat: { programme: { level: { in: [...without] } } } } } } : {};
   const label = new Map(years.map((y) => [yearKeyOf(new Date(Date.UTC(y, 5, 1))), y]));
   const [claims, concessions] = await Promise.all([
     db.scholarshipClaim.findMany({ where: { schoolId, ...among, academicYear: { in: [...label.keys()] }, status: { in: ["SANCTIONED", "DISBURSED"] } }, orderBy: { id: "asc" }, select: { id: true, studentMembershipId: true, academicYear: true, scheme: true, alumniGiftId: true } }),

@@ -112,6 +112,7 @@ import {
 import { yearsToType } from "./iqac-facts/campus";
 import { GREEN_KINDS } from "./iqac-facts/entered";
 import { figuresTooLarge, spentTooLarge } from "./iqac-facts/parts";
+import { ranIn } from "./programme-facts";
 import { seatYears } from "./iqac-facts/seats";
 import { academicYears, documentsBehind, gatherFacts, MAX_WINDOW_YEARS, naacFacts, rankingBasis, rankingOf, readEntered, type Entered, type EvidenceRow, type FactReason, type FactSource } from "./iqac-facts";
 import { agreementInForce, coursesByName, ofUnit, takeOffRegister } from "./iqac-facts/activities";
@@ -608,8 +609,10 @@ export async function saveEnteredInputs(ctx: ActiveContext, cycleId: string, inp
 
 /** What the records count of the cycle's courses and sanctioned seats: the wholes some typed figures are a part of. */
 async function wholesOf(schoolId: string, cycle: Pick<CycleRow, "windowFrom" | "windowTo">): Promise<{ courses: number; seats: number }> {
-  const begun = academicYears(cycle.windowFrom, cycle.windowTo).slice(0, MAX_WINDOW_YEARS).filter((y) => y <= academicYearAt(new Date()));
-  const [courses, years] = await Promise.all([db.course.count({ where: { schoolId } }), collegeZone(schoolId).then((zone) => seatYears(schoolId, begun, zone))]);
+  const window = academicYears(cycle.windowFrom, cycle.windowTo).slice(0, MAX_WINDOW_YEARS);
+  const begun = window.filter((y) => y <= academicYearAt(new Date()));
+  // The courses of the programmes that ran in the cycle's years, as the form beside it counts them (iqac-facts/courses.ts).
+  const [courses, years] = await Promise.all([db.course.count({ where: { schoolId, scheme: { programme: ranIn(window[0]!, window.at(-1)!) } } }), collegeZone(schoolId).then((zone) => seatYears(schoolId, begun, zone))]);
   return { courses, seats: years.reduce((a, y) => a + y.approved, 0) };
 }
 

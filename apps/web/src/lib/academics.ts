@@ -16,7 +16,10 @@ import {
   type StreamCode,
   ENTRY_KIND_YEAR,
   ENTRY_LIST_PAGE,
+  SEATS_PAGE,
   exitPointSchema,
+  exitsForPhones,
+  LEVEL_FOR_OLD_PHONES,
   GRADE_LETTERS,
   gradeRowSchema,
   outcomeSchema,
@@ -75,17 +78,19 @@ import { getT } from "./i18n/server";
 import { carryPlace } from "./inventory";
 import { notify } from "./notify";
 import { classCode } from "./codes";
+import { earlierTeacherOn, readTeachersBefore, taughtBy, taughtEver, teacherOfLecture } from "./lecture-teacher";
 import { closedDayKeys, closedOn, listHolidays } from "./holidays";
 import { readJson, writeJson } from "./json";
-import { dateKeyRange, isDateKey, isTeachingDay, parseTeachingDays, todayKey, weekdayOfKey } from "./dates";
+import { addDaysToKey, dateKeyInZone, dateKeyRange, isDateKey, isoToDisplayDate, isTeachingDay, parseTeachingDays, todayKey, weekdayOfKey } from "./dates";
 import { aicteFieldOf, creditsOf, DEFAULT_ATTAINMENT, hoursCouncilOf, loadState, slotKey, type TeacherLoad } from "./academics-rules";
 import { approvedSeats, keepApprovedSeats, typedSeats, type ApprovedSeats, type SeatsIn } from "./approval-seats";
 import { admissionsOf } from "./iqac-facts/seats";
 import { carryRegistrations } from "./academics-registration";
 import { reopenEnrolment } from "./programme-enrolment";
-import { countAgainst, teachersThere } from "./teachers-there";
+import { countAgainst, placedBy, teachersThere } from "./teachers-there";
 import { examRulesSaved, gradedBy, gradingTableOf, rulesOf } from "./exam-cell-rules";
 import { MARKS_PLAN_OPEN, readMarksPlan, readPartMarks } from "./marks-plan";
+import { checkProgrammeFacts, factColumns, factsOf } from "./programme-facts";
 import type { ActiveContext } from "./session";
 import type { Role } from "./constants";
 import type { Prisma } from "@prisma/client";
@@ -256,13 +261,7 @@ export function termView(t: { id: string; name: string; academicYear: string; st
 
 /* ------------------------------------------------------------ departments */
 
-/** The department an HOD heads (by their HOD membership), or null. */
-export async function hodDepartment(c: Caller) {
-  if (c.role !== "HOD") return null;
-  return db.department.findFirst({ where: { schoolId: c.schoolId, hodMembershipId: c.membershipId }, orderBy: { code: "asc" }, select: { id: true, code: true, name: true, condoneFloorPercent: true } });
-}
-
-/** Every department an HOD heads: one HOD may head two (TA-275), and acts in each. */
+/** Every department an HOD heads: one HOD may head two (TA-275), and reads and acts in each. */
 export async function hodDepartments(c: Pick<Caller, "role" | "schoolId" | "membershipId">) {
   if (c.role !== "HOD") return [];
   return db.department.findMany({ where: { schoolId: c.schoolId, hodMembershipId: c.membershipId }, orderBy: { code: "asc" }, select: { id: true, code: true, name: true, condoneFloorPercent: true } });
@@ -273,23 +272,23 @@ export async function headsDepartment(c: Pick<Caller, "role" | "schoolId" | "mem
   return (await hodDepartments(c)).some((d) => d.id === departmentId);
 }
 
-/** A teaching member's department: the one they head, else the one they belong to. */
-export async function departmentOfMember(schoolId: string, membershipId: string): Promise<string | null> {
-  const head = await db.department.findFirst({ where: { schoolId, hodMembershipId: membershipId }, select: { id: true } });
-  if (head) return head.id;
-  return (await db.departmentFaculty.findUnique({ where: { membershipId }, select: { departmentId: true } }))?.departmentId ?? null;
+/** A teaching member's departments: every one they head, else the one they belong to. */
+export async function departmentsOfMember(schoolId: string, membershipId: string): Promise<string[]> {
+  const headed = await db.department.findMany({ where: { schoolId, hodMembershipId: membershipId }, orderBy: { code: "asc" }, select: { id: true } });
+  if (headed.length) return headed.map((d) => d.id);
+  const link = await db.departmentFaculty.findUnique({ where: { membershipId }, select: { departmentId: true } });
+  return link ? [link.departmentId] : [];
 }
 
-/** The college's teaching staff: FACULTY and HOD memberships, with their departments. Whoever is linked to none is where their faculty record says, as in the councils' returns (teachers-there.ts). */
+/** The college's teaching staff: FACULTY and HOD memberships, each in the department where the ratio and the councils' returns count them (placedBy, teachers-there.ts). */
 export async function teachingStaff(schoolId: string) {
   const [members, links, heads] = await Promise.all([
     db.membership.findMany({ where: { schoolId, role: { in: ["FACULTY", "HOD"] }, status: "ACTIVE", leftAt: null }, select: { id: true, role: true, user: USER, facultyRecord: { select: { departmentId: true } } }, orderBy: { user: { name: "asc" } }, take: 1000 }),
     db.departmentFaculty.findMany({ where: { schoolId }, select: { membershipId: true, departmentId: true } }),
-    db.department.findMany({ where: { schoolId, hodMembershipId: { not: null } }, select: { id: true, hodMembershipId: true } }),
+    db.department.findMany({ where: { schoolId, hodMembershipId: { not: null } }, orderBy: { code: "asc" }, select: { id: true, hodMembershipId: true } }),
   ]);
-  const dept = new Map(links.map((l) => [l.membershipId, l.departmentId]));
-  for (const h of heads) if (h.hodMembershipId && !dept.has(h.hodMembershipId)) dept.set(h.hodMembershipId, h.id);
-  return members.map((m) => ({ membershipId: m.id, name: nameOf(m.user), role: m.role as "FACULTY" | "HOD", departmentId: dept.get(m.id) ?? m.facultyRecord?.departmentId ?? null }));
+  const departmentOf = placedBy(links, heads);
+  return members.map((m) => ({ membershipId: m.id, name: nameOf(m.user), role: m.role as "FACULTY" | "HOD", departmentId: departmentOf({ ids: [m.id], departmentId: m.facultyRecord?.departmentId ?? null }) }));
 }
 
 async function refuseTaken<T>(work: () => Promise<T>): Promise<T> {
@@ -366,6 +365,7 @@ export async function saveProgramme(ctx: ActiveContext, input: z.infer<typeof pr
   if (!input.regulator && input.stream && regulatorChoiceNeeded(input.stream)) {
     throw new RuleRefusal("streams.refuseChooseRegulator", 422, { councils: STREAM_PRESETS[input.stream].regulators.join(", ") }, "regulator");
   }
+  const thisYear = Number(todayKey(c.timeZone).slice(0, 4));
   if (!MARKS_PLAN_OPEN && input.maxYears) throw new RuleRefusal("academics.refuseMarksPlanShut", 422, undefined, "maxYears");
   const checkMostYears = (most: number | null | undefined) => {
     if (most && most < input.durationYears) throw new RuleRefusal("academics.refuseMaxYears", 422, { years: input.durationYears }, "maxYears");
@@ -385,12 +385,23 @@ export async function saveProgramme(ctx: ActiveContext, input: z.infer<typeof pr
     attendanceThreshold: input.attendanceThreshold ?? defaultAttendanceThreshold(regulator, { level: input.level, state: region }),
     exitPoints,
     ...(input.maxYears !== undefined ? { maxYears: input.maxYears } : {}),
+    ...factColumns(input),
   };
   const row = await refuseTaken(async () => {
     if (input.id) {
-      const found = await db.programme.findFirst({ where: { id: input.id, schoolId: c.schoolId }, select: { id: true, intake: true, maxYears: true } });
+      const found = await db.programme.findFirst({ where: { id: input.id, schoolId: c.schoolId }, select: { id: true, intake: true, maxYears: true, months: true, durationYears: true, startYear: true } });
       if (!found) throw new AccessError("access.entryNotFound", "NOT_FOUND");
       checkMostYears(input.maxYears === undefined ? found.maxYears : input.maxYears);
+      checkProgrammeFacts(input.months === undefined ? found.months : input.months, input.durationYears, input.startYear, thisYear);
+      // Asked only of a save that makes it shorter: a student past the last year already must not stop every other change.
+      if (input.durationYears < found.durationYears && (await db.studentProgramme.findFirst({ where: { programmeId: found.id, ...SEATED_NOW, yearOfStudy: { gt: input.durationYears } }, select: { id: true } }))) throw new RuleRefusal("academics.refuseYearsBelowStudents", 409, { years: input.durationYears }, "durationYears");
+      // Every return counts no seats before the first year, so it cannot stand after the first students came.
+      if (input.startYear && input.startYear !== found.startYear) {
+        const { everyAdmission } = await import("./final-year-results");
+        const came = (await everyAdmission(c.schoolId)).admissions.filter((a) => a.programmeId === found.id && a.status !== "CANCELLED").map((a) => a.entryYear);
+        const first = Math.min(...came);
+        if (came.length && first < input.startYear) throw new RuleRefusal("academics.refuseStartYearAfterStudents", 409, { year: String(first) }, "startYear");
+      }
       if (found.intake === data.intake) return db.programme.update({ where: { id: input.id }, data, select: { id: true } });
       // A changed intake is this year's: the years before keep the number they had (RANK-05).
       return db.$tenantTransaction(async (raw) => {
@@ -405,9 +416,10 @@ export async function saveProgramme(ctx: ActiveContext, input: z.infer<typeof pr
       });
     }
     checkMostYears(input.maxYears);
+    checkProgrammeFacts(input.months, input.durationYears, input.startYear, thisYear);
     return db.programme.create({ data: { schoolId: c.schoolId, ...data }, select: { id: true } });
   });
-  await audit({ schoolId: c.schoolId, actorUserId: c.userId, action: "academics.programme.save", targetType: "Programme", targetId: row.id, meta: { code: data.code, threshold: data.attendanceThreshold, regulator, stream: input.stream ?? null, ...(input.maxYears !== undefined ? { maxYears: input.maxYears } : {}) } });
+  await audit({ schoolId: c.schoolId, actorUserId: c.userId, action: "academics.programme.save", targetType: "Programme", targetId: row.id, meta: { code: data.code, level: data.level, threshold: data.attendanceThreshold, regulator, stream: input.stream ?? null, ...(input.maxYears !== undefined ? { maxYears: input.maxYears } : {}) } });
   return row;
 }
 
@@ -513,7 +525,7 @@ const gradedAs = (s: { passingRules: string; gradingTable: string }) => gradedBy
 
 export async function saveScheme(ctx: ActiveContext, input: z.infer<typeof schemeSaveSchema>): Promise<{ id: string }> {
   const c = await academicsCaller(ctx, ["ADMIN"]);
-  const p = await db.programme.findFirst({ where: { id: input.programmeId, schoolId: c.schoolId }, select: { id: true } });
+  const p = await db.programme.findFirst({ where: { id: input.programmeId, schoolId: c.schoolId, ...(input.id ? {} : { archivedAt: null }) }, select: { id: true } });
   if (!p) throw new RuleRefusal("academics.refuseUnknownProgramme", 422, undefined, "programmeId");
   const rules = input.passingRules;
   if (rules.minTermCredits > rules.maxTermCredits) throw new RuleRefusal("academics.refuseCreditRange", 422, undefined, "passingRules");
@@ -662,7 +674,7 @@ const planText = (plan: MarksPlan | null) => (plan ? writeJson(marksPlanSchema.p
 /** A course and, with `marksPlan`, its own table of marks: null goes back to the scheme's, left out it stays, and `copyTo` gives other courses of the scheme the same. */
 export async function saveCourse(ctx: ActiveContext, input: z.infer<typeof courseSaveSchema>): Promise<{ id: string }> {
   const c = await academicsCaller(ctx, ["ADMIN"]);
-  const known = await db.scheme.findFirst({ where: { id: input.schemeId, schoolId: c.schoolId }, select: { id: true } });
+  const known = await db.scheme.findFirst({ where: { id: input.schemeId, schoolId: c.schoolId, ...(input.id ? {} : { programme: { archivedAt: null } }) }, select: { id: true } });
   if (!known) throw new RuleRefusal("academics.refuseUnknownScheme", 422, undefined, "schemeId");
   const codes = input.outcomes.map((o) => o.code);
   if (new Set(codes).size !== codes.length) throw new RuleRefusal("academics.refuseDuplicateOutcome", 422, undefined, "outcomes");
@@ -681,7 +693,7 @@ export async function saveCourse(ctx: ActiveContext, input: z.infer<typeof cours
       await tx.$queryRaw`SELECT "id" FROM "Scheme" WHERE "id" = ${input.schemeId} AND "schoolId" = ${c.schoolId} FOR SHARE`;
       const ids = [...(input.id ? [input.id] : []), ...others];
       if (ids.length) await tx.$queryRaw`SELECT "id" FROM "Course" WHERE "id" = ANY(${ids}) AND "schoolId" = ${c.schoolId} ORDER BY "id" FOR UPDATE`;
-      const rows = new Map((await tx.course.findMany({ where: { id: { in: ids }, schoolId: c.schoolId }, select: { id: true, code: true, schemeId: true, creditsL: true, creditsT: true, creditsP: true, marksPlan: true } })).map((k) => [k.id, k]));
+      const rows = new Map((await tx.course.findMany({ where: { id: { in: ids }, schoolId: c.schoolId }, select: { id: true, code: true, schemeId: true, semester: true, creditsL: true, creditsT: true, creditsP: true, marksPlan: true } })).map((k) => [k.id, k]));
       const own = input.id ? rows.get(input.id) : null;
       if (own === undefined || others.some((id) => rows.get(id)?.schemeId !== input.schemeId)) throw new AccessError("access.entryNotFound", "NOT_FOUND");
       // A save that does not say it, an older phone's, keeps a course without credit as it is.
@@ -692,11 +704,16 @@ export async function saveCourse(ctx: ActiveContext, input: z.infer<typeof cours
       const moved = own !== null && own.schemeId !== input.schemeId;
       const changes = [...rows.values()].filter((k) => planText(readMarksPlan(k.marksPlan)) !== text || (plan !== null && moved && k === own));
       const creditTurned = own !== null && (creditsOf(own) === 0) !== nought;
+      // A grade average is worked out from the credits and a result stands in its semester: neither moves under a published one.
+      const figure = own === null ? null : own.semester !== input.semester ? "semester" : ((["creditsL", "creditsT", "creditsP"] as const).find((k) => own[k] !== input[k]) ?? null);
       // Another scheme has pass marks and grades of its own, so a published course stays under the one it was graded by.
-      const stays = own !== null && (moved || (MARKS_PLAN_OPEN && creditTurned));
+      const stays = own !== null && (moved || figure !== null);
       const standing = await standingOf(tx, c.schoolId, [...new Set([...changes, ...(stays ? [own] : [])].map((k) => k.id))]);
       for (const k of changes) refusePlanChange(k.code, readMarksPlan(k.marksPlan), plan, standing.get(k.id)!);
-      if (stays && standing.get(own.id)!.published) throw new RuleRefusal("academics.refusePlanPublished", 409, { code: own.code }, moved ? "schemeId" : "creditsL");
+      if (stays && standing.get(own.id)!.published) {
+        if (moved || (MARKS_PLAN_OPEN && creditTurned)) throw new RuleRefusal("academics.refusePlanPublished", 409, { code: own.code }, moved ? "schemeId" : "creditsL");
+        throw new RuleRefusal("academics.refuseCoursePublished", 409, { code: own.code }, figure!);
+      }
       if (plan && (changes.length > 0 || own === null)) {
         const scheme = await tx.scheme.findUniqueOrThrow({ where: { id: input.schemeId }, select: { passingRules: true, gradingTable: true } });
         if (belowGrades(plan, scheme)) throw new RuleRefusal("academics.refusePlanBelowGrades", 422, { code: data.code }, "marksPlan");
@@ -704,6 +721,8 @@ export async function saveCourse(ctx: ActiveContext, input: z.infer<typeof cours
 
       const table = input.marksPlan === undefined ? {} : { marksPlan: text };
       const row = own ? await tx.course.update({ where: { id: own.id }, data: { ...data, ...table }, select: { id: true } }) : await tx.course.create({ data: { schoolId: c.schoolId, ...data, ...table }, select: { id: true } });
+      // A line of the mapping for an outcome the course no longer has would count to nothing anybody can read.
+      if (own) await tx.courseOutcomeMap.deleteMany({ where: { courseId: own.id, coCode: { notIn: codes } } });
       const copied = changes.filter((k) => k !== own);
       if (copied.length) await tx.course.updateMany({ where: { schoolId: c.schoolId, id: { in: copied.map((k) => k.id) } }, data: { marksPlan: text } });
       const said = changes.length > 0 || (own === null && plan !== null);
@@ -780,7 +799,7 @@ export async function saveRoom(ctx: ActiveContext, input: z.infer<typeof roomSav
 /** A division: a Class of the college's and the Division naming its programme and year, in one transaction. */
 export async function createDivision(ctx: ActiveContext, input: z.infer<typeof divisionSaveSchema>): Promise<{ id: string; classId: string }> {
   const c = await academicsCaller(ctx, ["ADMIN"]);
-  const p = await db.programme.findFirst({ where: { id: input.programmeId, schoolId: c.schoolId }, select: { id: true, code: true, durationYears: true } });
+  const p = await db.programme.findFirst({ where: { id: input.programmeId, schoolId: c.schoolId, archivedAt: null }, select: { id: true, code: true, durationYears: true } });
   if (!p) throw new RuleRefusal("academics.refuseUnknownProgramme", 422, undefined, "programmeId");
   if (input.yearOfStudy > p.durationYears) throw new RuleRefusal("academics.refuseYearOfStudy", 422, undefined, "yearOfStudy");
   const academicYear = input.academicYear.replace("-", "–");
@@ -796,9 +815,9 @@ export async function createDivision(ctx: ActiveContext, input: z.infer<typeof d
 
 /* -------------------------------------------------------------- structure */
 
-/** The structure as the API gives it: a grade letter the UGC's table does not have goes in `grades` alone, since a phone built before such letters refuses the whole answer over one. */
+/** The structure as the API gives it: a grade letter the UGC's table does not have goes in `grades` alone, since a phone built before such letters refuses the whole answer over one; a level and an exit's award that such a phone does not know likewise. */
 export function structureForPhones(s: AcademicsStructure): AcademicsStructure {
-  return { ...s, schemes: s.schemes.map((x) => ({ ...x, gradingTable: x.gradingTable.filter((g) => (GRADE_LETTERS as readonly string[]).includes(g.grade)), grades: x.gradingTable })) };
+  return { ...s, programmes: s.programmes.map((p) => ({ ...p, level: LEVEL_FOR_OLD_PHONES[p.level], levelNow: p.level, ...exitsForPhones(p.exitPoints) })), schemes: s.schemes.map((x) => ({ ...x, gradingTable: x.gradingTable.filter((g) => (GRADE_LETTERS as readonly string[]).includes(g.grade)), grades: x.gradingTable })) };
 }
 
 const seatsShown = (s: ApprovedSeats) => ({ intake: s.seats, seatsFrom: s.from });
@@ -807,21 +826,23 @@ const seatsShown = (s: ApprovedSeats) => ({ intake: s.seats, seatsFrom: s.from }
 export async function academicsStructure(ctx: ActiveContext): Promise<AcademicsStructure> {
   const c = await academicsCaller(ctx, ["ADMIN", "PRINCIPAL", "HOD", "FACULTY"]);
   const today = todayKey(c.timeZone);
-  const [settings, departments, programmes, pos, schemes, courses, maps, terms, rooms, divisions, periods, staff, seats, seatsIn] = await Promise.all([
+  const running = { programme: { archivedAt: null } } as const;
+  const [settings, departments, programmes, pos, schemes, courses, maps, terms, rooms, divisions, periods, staff, seats, seatsIn, closed] = await Promise.all([
     academicsSettings(c.schoolId),
     db.department.findMany({ where: { schoolId: c.schoolId }, orderBy: { code: "asc" } }),
     db.programme.findMany({ where: { schoolId: c.schoolId, archivedAt: null }, orderBy: { code: "asc" } }),
     db.programmeOutcome.findMany({ where: { schoolId: c.schoolId }, orderBy: { code: "asc" } }),
-    db.scheme.findMany({ where: { schoolId: c.schoolId }, orderBy: [{ effectiveYear: "desc" }, { name: "asc" }] }),
-    db.course.findMany({ where: { schoolId: c.schoolId }, orderBy: [{ semester: "asc" }, { code: "asc" }] }),
+    db.scheme.findMany({ where: { schoolId: c.schoolId, ...running }, orderBy: [{ effectiveYear: "desc" }, { name: "asc" }] }),
+    db.course.findMany({ where: { schoolId: c.schoolId, scheme: running }, orderBy: [{ semester: "asc" }, { code: "asc" }] }),
     db.courseOutcomeMap.findMany({ where: { schoolId: c.schoolId } }),
     db.academicTerm.findMany({ where: { schoolId: c.schoolId }, orderBy: { startsOn: "desc" } }),
     db.room.findMany({ where: { schoolId: c.schoolId }, orderBy: { name: "asc" } }),
-    db.division.findMany({ where: { schoolId: c.schoolId }, select: { id: true, classId: true, programmeId: true, yearOfStudy: true, academicYear: true, class: { select: { name: true, _count: { select: { enrollments: { where: { status: "ACTIVE" } } } } } } } }),
+    db.division.findMany({ where: { schoolId: c.schoolId, ...running }, select: { id: true, classId: true, programmeId: true, yearOfStudy: true, academicYear: true, class: { select: { name: true, _count: { select: { enrollments: { where: { status: "ACTIVE" } } } } } } } }),
     db.timetablePeriod.findMany({ where: { schoolId: c.schoolId, archivedAt: null, kind: "LESSON" }, orderBy: [{ position: "asc" }, { startMinute: "asc" }] }),
     teachingStaff(c.schoolId),
     db.studentProgramme.groupBy({ by: ["programmeId"], where: { schoolId: c.schoolId, ...SEATED_NOW }, _count: { _all: true } }),
     approvedSeats(c.schoolId),
+    db.programme.findMany({ where: { schoolId: c.schoolId, archivedAt: { not: null } }, orderBy: { code: "asc" }, select: { id: true, code: true, name: true, archivedAt: true } }),
   ]);
   const session = academicYearOn(today);
   const hodNames = await namesOf(departments.map((d) => d.hodMembershipId));
@@ -840,8 +861,8 @@ export async function academicsStructure(ctx: ActiveContext): Promise<AcademicsS
       faculty: staff.filter((s) => s.departmentId === d.id).length,
       students: programmes.filter((p) => p.departmentId === d.id).reduce((n, p) => n + (seatsBy.get(p.id) ?? 0), 0),
     })),
-    // The seats that hold in the running session, which may be a letter's: never sent back to saveProgramme as the number typed.
-    programmes: programmes.map((p) => ({ id: p.id, departmentId: p.departmentId, code: p.code, name: p.name, level: p.level as "UG", durationYears: p.durationYears, ...seatsShown(seatsIn(p, session)), regulator: p.regulator as "UGC", attendanceThreshold: p.attendanceThreshold, exitPoints: readExitPoints(p.exitPoints), stream: (STREAMS as readonly string[]).includes(p.stream ?? "") ? (p.stream as StreamCode) : null, ...(MARKS_PLAN_OPEN ? { maxYears: p.maxYears } : {}) })),
+    // The seats that hold in the running session, or those a course first taught later begins with, which may be a letter's: never sent back to saveProgramme as the number typed.
+    programmes: programmes.map((p) => ({ id: p.id, departmentId: p.departmentId, code: p.code, name: p.name, level: p.level as "UG", durationYears: p.durationYears, ...factsOf(p), ...seatsShown(seatsIn(p, Math.max(session, p.startYear ?? session))), regulator: p.regulator as "UGC", attendanceThreshold: p.attendanceThreshold, exitPoints: readExitPoints(p.exitPoints), stream: (STREAMS as readonly string[]).includes(p.stream ?? "") ? (p.stream as StreamCode) : null, ...(MARKS_PLAN_OPEN ? { maxYears: p.maxYears } : {}) })),
     programmeOutcomes: pos.map((o) => ({ programmeId: o.programmeId, code: o.code, text: o.text })),
     schemes: schemes.map((s) => ({ id: s.id, programmeId: s.programmeId, name: s.name, effectiveYear: s.effectiveYear, gradingTable: readGradingTable(s.gradingTable), passingRules: readPassingRules(s.passingRules) })),
     courses: courses.map((k) => ({ id: k.id, schemeId: k.schemeId, code: k.code, name: k.name, semester: k.semester, creditsL: k.creditsL, creditsT: k.creditsT, creditsP: k.creditsP, credits: creditsOf(k), kind: k.kind as "CORE", outcomes: readOutcomes(k.outcomes), mapping: mapBy.get(k.id) ?? [], ...(MARKS_PLAN_OPEN ? { marksPlan: readMarksPlan(k.marksPlan), noCredit: creditsOf(k) === 0 } : {}) })),
@@ -850,6 +871,7 @@ export async function academicsStructure(ctx: ActiveContext): Promise<AcademicsS
     divisions: divisions.map((d) => ({ id: d.id, classId: d.classId, programmeId: d.programmeId, name: d.class.name, yearOfStudy: d.yearOfStudy, academicYear: d.academicYear, students: d.class._count.enrollments })).sort((a, b) => a.name.localeCompare(b.name)),
     periods: periods.map((p) => ({ id: p.id, name: p.name, startMinute: p.startMinute, endMinute: p.endMinute })),
     faculty: staff,
+    ...(closed.length ? { closedProgrammes: closed.map((p) => ({ id: p.id, code: p.code, name: p.name, closedOn: dateKeyInZone(p.archivedAt!, c.timeZone) })) } : {}),
     canEdit: c.role === "ADMIN",
   };
 }
@@ -862,42 +884,62 @@ const ENTRY_NOT_SAID = { entryKind: null, NOT: { student: { programmeEnrolments:
 /** So many students a list of seats holds: a larger college chooses a programme, and is told how many are left out. */
 export const SEATS_LISTED = 3000;
 
-/** Students and their seats; who has no seat yet, and of how many the way of entry is not said. The office writes; the head and an HOD read. */
+/** Every word of a search is in the name, the student's code or the university's number; a % or _ typed is itself. */
+const wordsOf = (q: string | undefined) => (q ?? "").split(/\s+/).filter(Boolean).map((w) => ({ contains: w.replace(/[\\%_]/g, (x) => `\\${x}`), mode: "insensitive" as const }));
+
+/**
+ * Students and their seats; who has no seat yet, and of how many the way of entry is not said. The office writes; the
+ * head and an HOD read. With `page`, SEATS_PAGE of those the search, the programme and the division leave.
+ */
 export async function listSeats(ctx: ActiveContext, query: z.infer<typeof seatsQuerySchema>): Promise<z.infer<typeof seatsSchema>> {
   const c = await academicsCaller(ctx, ["ADMIN", "PRINCIPAL", "HOD"]);
-  const dept = c.role === "HOD" ? await hodDepartment(c) : null;
-  const reach: Prisma.StudentProgrammeWhereInput = { schoolId: c.schoolId, ...(query.programmeId ? { programmeId: query.programmeId } : {}), ...(c.role === "HOD" ? { programme: { departmentId: dept?.id ?? "-" } } : {}) };
+  const depts = c.role === "HOD" ? (await hodDepartments(c)).map((d) => d.id) : null;
+  const reach: Prisma.StudentProgrammeWhereInput = { schoolId: c.schoolId, ...(query.programmeId ? { programmeId: query.programmeId } : {}), ...(depts ? { programme: { departmentId: { in: depts } } } : {}) };
   const toFill = query.entry === "NOT_SAID";
   const entryNotSaid = await db.studentProgramme.count({ where: { ...reach, ...ENTRY_NOT_SAID } });
   // The list gets shorter as it is filled in: a page past its end is read as the last one.
-  const page = Math.min(query.page ?? 1, Math.max(1, Math.ceil(entryNotSaid / ENTRY_LIST_PAGE)));
-  const here: Prisma.StudentProgrammeWhereInput = { ...reach, student: { status: "ACTIVE", leftAt: null } };
-  const noSeat: Prisma.MembershipWhereInput = { schoolId: c.schoolId, role: "STUDENT", status: "ACTIVE", leftAt: null, academicSeat: null };
+  const pageOf = (count: number, size: number) => Math.min(query.page ?? 1, Math.max(1, Math.ceil(count / size)));
+  const words = wordsOf(query.q);
+  const named = (w: (typeof words)[number]): Prisma.MembershipWhereInput[] => [{ studentCode: w }, { user: { name: w } }, { user: { preferredName: w } }];
+  const one = query.studentMembershipId;
+  const here: Prisma.StudentProgrammeWhereInput = { ...reach, student: { status: "ACTIVE", leftAt: null }, ...(one ? { studentMembershipId: one } : {}), ...(query.divisionId ? { divisionId: query.divisionId } : {}), ...(words.length ? { AND: words.map((w) => ({ OR: [{ prn: w }, ...named(w).map((student) => ({ student }))] })) } : {}) };
+  const noSeat: Prisma.MembershipWhereInput = { schoolId: c.schoolId, role: "STUDENT", status: "ACTIVE", leftAt: null, academicSeat: null, ...(one ? { id: one } : {}), ...(words.length ? { AND: words.map((w) => ({ OR: named(w) })) } : {}) };
+  // A division is read whole and cut in the order of its roll numbers, which stand on the class and not on the seat; a longer list is cut by name.
+  const paged = !toFill && query.page !== undefined;
+  const byName = paged && !query.divisionId;
+  const found = byName ? await db.studentProgramme.count({ where: here }) : 0;
+  const at = pageOf(found, SEATS_PAGE);
   const [seats, students] = await Promise.all([
     db.studentProgramme.findMany({
       // Whoever has left has no seat to change; the list to fill in keeps them, as their batch still counts them.
       where: toFill ? { ...reach, ...ENTRY_NOT_SAID } : here,
-      ...(toFill ? { orderBy: [{ programme: { code: "asc" } }, { entryYear: "desc" }, { student: { user: { name: "asc" } } }, { id: "asc" }], skip: (page - 1) * ENTRY_LIST_PAGE } : { orderBy: [{ programme: { code: "asc" } }, { student: { user: { name: "asc" } } }, { id: "asc" }] }),
+      ...(toFill ? { orderBy: [{ programme: { code: "asc" } }, { entryYear: "desc" }, { student: { user: { name: "asc" } } }, { id: "asc" }], skip: (pageOf(entryNotSaid, ENTRY_LIST_PAGE) - 1) * ENTRY_LIST_PAGE } : { orderBy: [{ programme: { code: "asc" } }, { student: { user: { name: "asc" } } }, { id: "asc" }] }),
       select: { studentMembershipId: true, programmeId: true, schemeId: true, entryYear: true, yearOfStudy: true, semester: true, divisionId: true, prn: true, status: true, entryKind: true, entryYearOfStudy: true, programme: { select: { code: true } }, student: { select: { studentCode: true, user: USER, enrollments: { where: { status: "ACTIVE", class: { division: { isNot: null } } }, select: { rollNumber: true, class: { select: { name: true, division: { select: { id: true } } } } } } } } },
-      take: toFill ? ENTRY_LIST_PAGE : SEATS_LISTED,
+      ...(byName ? { skip: (at - 1) * SEATS_PAGE, take: SEATS_PAGE } : { take: toFill ? ENTRY_LIST_PAGE : SEATS_LISTED }),
     }),
     c.role === "ADMIN" ? db.membership.findMany({ where: noSeat, select: { id: true, studentCode: true, user: USER }, take: SEATS_LISTED, orderBy: [{ user: { name: "asc" } }, { id: "asc" }] }) : Promise.resolve([]),
   ]);
   // Counted only where a list came back full.
   const [seatsTotal, unseatedTotal] = await Promise.all([
-    !toFill && seats.length === SEATS_LISTED ? db.studentProgramme.count({ where: here }) : null,
+    !toFill && !byName && seats.length === SEATS_LISTED ? db.studentProgramme.count({ where: here }) : null,
     students.length === SEATS_LISTED ? db.membership.count({ where: noSeat }) : null,
   ]);
   const rows = seats.map((s) => {
     const e = s.student.enrollments.find((x) => x.class.division?.id === s.divisionId) ?? null;
     return { studentMembershipId: s.studentMembershipId, name: nameOf(s.student.user), studentCode: s.student.studentCode, programmeId: s.programmeId, programmeCode: s.programme.code, schemeId: s.schemeId, entryYear: s.entryYear, yearOfStudy: s.yearOfStudy, semester: s.semester, divisionId: s.divisionId, divisionName: e?.class.name ?? null, rollNumber: e?.rollNumber ?? null, prn: s.prn, status: s.status as "ACTIVE", entryKind: s.entryKind, entryYearOfStudy: s.entryYearOfStudy };
   });
+  if (!toFill && !byName) rows.sort((a, b) => a.programmeCode.localeCompare(b.programmeCode) || (a.rollNumber ?? 9999) - (b.rollNumber ?? 9999) || a.name.localeCompare(b.name));
+  const inDivision = paged && !byName;
+  const page = byName ? at : pageOf(rows.length, SEATS_PAGE);
+  const listed = inDivision ? rows.slice((page - 1) * SEATS_PAGE, page * SEATS_PAGE) : rows;
+  const total = byName ? found : (seatsTotal ?? rows.length);
   return {
-    // The list to fill in keeps the order its pages were cut in.
-    seats: toFill ? rows : rows.sort((a, b) => a.programmeCode.localeCompare(b.programmeCode) || (a.rollNumber ?? 9999) - (b.rollNumber ?? 9999) || a.name.localeCompare(b.name)),
+    // The lists cut by name keep the order their pages were cut in.
+    seats: listed,
+    ...(paged ? { page } : {}),
     unseated: students.map((m) => ({ studentMembershipId: m.id, name: nameOf(m.user), studentCode: m.studentCode })),
     entryNotSaid,
-    ...(seatsTotal !== null && seatsTotal > seats.length ? { seatsTotal } : {}),
+    ...(total > listed.length && !toFill ? { seatsTotal: total } : {}),
     ...(unseatedTotal !== null && unseatedTotal > students.length ? { unseatedTotal } : {}),
   };
 }
@@ -961,7 +1003,7 @@ export async function saveSeat(ctx: ActiveContext, input: z.infer<typeof seatSav
   const c = await academicsCaller(ctx, ["ADMIN"]);
   const student = await db.membership.findFirst({ where: { id: input.studentMembershipId, schoolId: c.schoolId, role: "STUDENT", status: "ACTIVE" }, select: { id: true } });
   if (!student) throw new RuleRefusal("academics.refuseNotStudent", 422, undefined, "studentMembershipId");
-  const scheme = await db.scheme.findFirst({ where: { id: input.schemeId, schoolId: c.schoolId, programmeId: input.programmeId }, select: { id: true, programme: { select: { durationYears: true } } } });
+  const scheme = await db.scheme.findFirst({ where: { id: input.schemeId, schoolId: c.schoolId, programmeId: input.programmeId, programme: { archivedAt: null } }, select: { id: true, programme: { select: { durationYears: true } } } });
   if (!scheme) throw new RuleRefusal("academics.refuseUnknownScheme", 422, undefined, "schemeId");
   if (input.yearOfStudy > scheme.programme.durationYears || input.semester > scheme.programme.durationYears * 2) throw new RuleRefusal("academics.refuseYearOfStudy", 422, undefined, "yearOfStudy");
   const division = input.divisionId ? await db.division.findFirst({ where: { id: input.divisionId, schoolId: c.schoolId, programmeId: input.programmeId }, select: { id: true, classId: true } }) : null;
@@ -1067,7 +1109,7 @@ export async function offeringViews(rows: OfferingRow[]): Promise<Offering[]> {
 
 /** A college's running programmes as the councils' norms are looked up: one with no stream of its own is of the college's only one. `closedToo`: those closed since as well, for a year gone by. */
 export async function normProgrammes(schoolId: string, closedToo = false) {
-  const [streams, rows] = await Promise.all([streamsOf(schoolId), db.programme.findMany({ where: { schoolId, ...(closedToo ? {} : { archivedAt: null }) }, select: { id: true, code: true, name: true, archivedAt: true, departmentId: true, regulator: true, stream: true, level: true, durationYears: true, intake: true } })]);
+  const [streams, rows] = await Promise.all([streamsOf(schoolId), db.programme.findMany({ where: { schoolId, ...(closedToo ? {} : { archivedAt: null }) }, select: { id: true, code: true, name: true, archivedAt: true, departmentId: true, regulator: true, stream: true, level: true, durationYears: true, intake: true, startYear: true } })]);
   return rows.map((p) => ({ ...p, stream: p.stream ?? (streams.length === 1 ? streams[0]! : null) }));
 }
 
@@ -1124,10 +1166,10 @@ export async function aicteTeachers(schoolId: string, programmes: Awaited<Return
   const past = [year - 3, year - 2, year - 1];
   const [seatsIn, admissions] = await Promise.all([approvedSeats(schoolId), admissionsOf(schoolId, past, zone)]);
   for (const p of courses) {
-    // A typed nought is no number for this year, and for an earlier one says that the course did not run then.
+    // A typed nought is no number for this year, and for an earlier one says that the course did not run then. A course first taught later asks nobody yet.
     const now = seatsIn(p, year);
     if (now.seats === 0 && now.from === "typed") continue;
-    const seatsByYear = Array.from({ length: Math.max(1, p.durationYears) }, (_, i) => ({ year: year - i, seats: seatsIn(p, year - i).seats })).reverse();
+    const seatsByYear = Array.from({ length: Math.max(1, p.durationYears) }, (_, i) => ({ year: year - i, seats: seatsIn(p, year - i).seats })).filter((y) => y.seats > 0 || y.year >= (p.startYear ?? y.year)).reverse();
     const seats = seatsByYear.reduce((n, y) => n + y.seats, 0);
     const three = past.map((y) => ({ seats: seatsIn(p, y).seats, admitted: admissions.filter((a) => a.programmeId === p.id && a.year === y).length }));
     // A year with nobody on record is a year not entered, never one of no admissions.
@@ -1150,15 +1192,16 @@ export function departmentNeed(programmes: readonly { id: string }[], needs: Rea
 }
 
 /** Each teaching member's weekly hours in a term against what is asked of them, and by department the teachers there against those needed. */
-export async function loadAndRatios(schoolId: string, termId: string | null, settings: AcademicsSettings, departmentId?: string | null): Promise<Pick<z.infer<typeof offeringsSchema>, "load" | "ratios">> {
+export async function loadAndRatios(schoolId: string, termId: string | null, settings: AcademicsSettings, department?: string | readonly string[] | null): Promise<Pick<z.infer<typeof offeringsSchema>, "load" | "ratios">> {
+  const only = department ? [department].flat() : null;
   const [staff, departments, seated, programmes] = await Promise.all([
     teachingStaff(schoolId),
-    db.department.findMany({ where: { schoolId, ...(departmentId ? { id: departmentId } : {}) }, select: { id: true, name: true, programmes: { select: { id: true } } } }),
+    db.department.findMany({ where: { schoolId, ...(only ? { id: { in: only } } : {}) }, select: { id: true, name: true, programmes: { select: { id: true } } } }),
     db.studentProgramme.groupBy({ by: ["programmeId"], where: { schoolId, ...SEATED_NOW }, _count: { _all: true } }),
     normProgrammes(schoolId),
   ]);
-  const listed = staff.filter((s) => !departmentId || s.departmentId === departmentId);
-  const [loads, needs] = await Promise.all([teacherLoads(schoolId, termId, settings, listed), aicteTeachers(schoolId, programmes.filter((p) => !departmentId || p.departmentId === departmentId))]);
+  const listed = staff.filter((s) => !only || (s.departmentId !== null && only.includes(s.departmentId)));
+  const [loads, needs] = await Promise.all([teacherLoads(schoolId, termId, settings, listed), aicteTeachers(schoolId, programmes.filter((p) => !only || only.includes(p.departmentId)))]);
   const studentsIn = new Map(seated.map((s) => [s.programmeId, s._count._all]));
   const zone = needs.size ? await zoneOf(schoolId) : null;
   const there = zone ? await teachersThere(schoolId, academicYearOn(todayKey(zone)), zone) : null;
@@ -1198,12 +1241,69 @@ export async function listOfferings(ctx: ActiveContext, query: { termId?: string
   return { termId: term?.id ?? null, offerings: await offeringViews(rows), load: shown, ratios, settings };
 }
 
+/** What else has an hour of the week in a term, as a timetable reads it: the other offerings' slots there. */
+const slotsThere = (tx: Pick<Tx, "offeringSlot">, schoolId: string, termId: string, weekday: number, periodId: string, notOfferingId: string) =>
+  tx.offeringSlot.findMany({
+    where: { schoolId, weekday, periodId, offering: { termId }, NOT: { offeringId: notOfferingId } },
+    select: { roomId: true, offeringId: true, labBatchId: true, labBatch: { select: { members: { where: { untilKey: null }, select: { studentMembershipId: true } } } }, offering: { select: { divisionId: true, facultyMembershipId: true, roomId: true, course: { select: { code: true, kind: true } } } } },
+  });
+type SlotThere = Awaited<ReturnType<typeof slotsThere>>[number];
+/** Two different batches of one division at one hour (batch A in one lab, batch B in another) do not clash as a division. */
+const divisionsMeet = (divisionId: string | null, kind: string, labBatchId: string | null, o: SlotThere) =>
+  Boolean(divisionId) && o.offering.divisionId === divisionId && (kind === "CORE" || o.offering.course.kind === "CORE") && !(labBatchId !== null && o.labBatchId !== null && o.labBatchId !== labBatchId);
+
+/**
+ * An offering's hours stand on the timetable already when its teacher, room or division is changed, so each hour is asked
+ * again what the timetable asked when it was put there. Only what the save changes is asked.
+ */
+async function refuseMovedClash(tx: Tx, schoolId: string, offering: { id: string; termId: string; kind: string; facultyMembershipId: string | null; roomId: string | null; divisionId: string | null }, changed: { teacher: boolean; room: boolean; division: boolean }): Promise<void> {
+  if (!changed.teacher && !changed.room && !changed.division) return;
+  const slots = await tx.offeringSlot.findMany({ where: { offeringId: offering.id }, select: { weekday: true, periodId: true, roomId: true, labBatchId: true, labBatch: { select: { divisionId: true } } } });
+  // A lab batch is a division's own: its hour cannot go to another division with the course.
+  if (slots.some((s) => s.labBatch && s.labBatch.divisionId !== offering.divisionId)) throw new RuleRefusal("academics.refuseDivisionBatch", 409, undefined, "divisionId");
+  for (const s of slots) {
+    for (const o of await slotsThere(tx, schoolId, offering.termId, s.weekday, s.periodId, offering.id)) {
+      const vars = { course: o.offering.course.code };
+      if (changed.teacher && offering.facultyMembershipId && o.offering.facultyMembershipId === offering.facultyMembershipId) throw new RuleRefusal("academics.refuseTeacherBusy", 409, vars, "facultyMembershipId");
+      if (changed.room && !s.roomId && offering.roomId && (o.roomId ?? o.offering.roomId) === offering.roomId) throw new RuleRefusal("academics.refuseRoomBusy", 409, vars, "roomId");
+      if (changed.division && divisionsMeet(offering.divisionId, offering.kind, s.labBatchId, o)) throw new RuleRefusal("academics.refuseDivisionBusy", 409, vars, "divisionId");
+    }
+  }
+  const whole = slots.some((s) => !s.labBatchId && !s.roomId);
+  if (!whole || !offering.roomId || !(changed.room || changed.division)) return;
+  const [room, registered, seated] = await Promise.all([
+    tx.room.findUniqueOrThrow({ where: { id: offering.roomId }, select: { capacity: true } }),
+    tx.courseRegistration.count({ where: { offeringId: offering.id, status: "REGISTERED" } }),
+    offering.divisionId ? tx.enrollment.count({ where: { status: "ACTIVE", class: { division: { id: offering.divisionId } } } }) : 0,
+  ]);
+  const need = Math.max(registered, seated);
+  if (need > room.capacity) throw new RuleRefusal("academics.refuseRoomTooSmall", 409, { capacity: room.capacity, need }, "roomId");
+}
+
+/**
+ * A course passes to another teacher in mid-term (ACAD-04). Every lecture before the new one's first day is written with
+ * whoever taught it, one of that day already marked too, and the day before is kept beside the course, for a past day whose
+ * lectures are made late. Two changes from one day leave nobody a day in between, so nobody is written for it.
+ */
+async function handOver(tx: Tx, offering: { id: string; facultyMembershipId: string | null; teachersBeforeJson: string | null }, to: string | null, from: string, termStart: string): Promise<{ teachersBeforeJson?: string }> {
+  const before = readTeachersBefore(offering.teachersBeforeJson);
+  const last = before.at(-1);
+  if (last && from <= last.until) throw new RuleRefusal("academics.refuseFirstDayTaught", 409, { date: isoToDisplayDate(last.until) }, "teacherFrom");
+  // Nobody covers a lecture that is now their own.
+  if (to) await tx.lecture.updateMany({ where: { offeringId: offering.id, dateKey: { gte: from }, substituteMembershipId: to }, data: { substituteMembershipId: null } });
+  if (!offering.facultyMembershipId) return {};
+  await tx.lecture.updateMany({ where: { offeringId: offering.id, facultyMembershipId: null, OR: [{ dateKey: { lt: from } }, { dateKey: from, attendance: { some: {} } }] }, data: { facultyMembershipId: offering.facultyMembershipId } });
+  const until = addDaysToKey(from, -1);
+  if (until < termStart || until === last?.until) return {};
+  return { teachersBeforeJson: writeJson([...before, { membershipId: offering.facultyMembershipId, until }]) };
+}
+
 /** An offering made or changed: the office's, or an HOD's within their own department. */
 export async function saveOffering(ctx: ActiveContext, input: z.infer<typeof offeringSaveSchema>): Promise<Offering> {
   const c = await academicsCaller(ctx, ["ADMIN", "HOD"]);
   const [term, course] = await Promise.all([
-    db.academicTerm.findFirst({ where: { id: input.termId, schoolId: c.schoolId }, select: { id: true } }),
-    db.course.findFirst({ where: { id: input.courseId, schoolId: c.schoolId }, select: { id: true, scheme: { select: { programmeId: true, programme: { select: { departmentId: true } } } } } }),
+    db.academicTerm.findFirst({ where: { id: input.termId, schoolId: c.schoolId }, select: { id: true, startsOn: true } }),
+    db.course.findFirst({ where: { id: input.courseId, schoolId: c.schoolId, ...(input.id ? {} : { scheme: { programme: { archivedAt: null } } }) }, select: { id: true, kind: true, scheme: { select: { programmeId: true, programme: { select: { departmentId: true } } } } } }),
   ]);
   if (!term) throw new RuleRefusal("academics.refuseUnknownTerm", 422, undefined, "termId");
   if (!course) throw new RuleRefusal("academics.refuseUnknownCourse", 422, undefined, "courseId");
@@ -1212,30 +1312,55 @@ export async function saveOffering(ctx: ActiveContext, input: z.infer<typeof off
     const d = await db.division.findFirst({ where: { id: input.divisionId, schoolId: c.schoolId, programmeId: course.scheme.programmeId }, select: { id: true } });
     if (!d) throw new RuleRefusal("academics.refuseUnknownDivision", 422, undefined, "divisionId");
   }
-  if (input.facultyMembershipId) {
-    const f = await db.membership.findFirst({ where: { id: input.facultyMembershipId, schoolId: c.schoolId, role: { in: ["FACULTY", "HOD"] }, status: "ACTIVE" }, select: { id: true } });
-    if (!f) throw new RuleRefusal("academics.refuseNotFaculty", 422, undefined, "facultyMembershipId");
-  }
+  const today = todayKey(c.timeZone);
+  const from = input.teacherFrom ?? today;
+  if (!isDateKey(from) || from > today) throw new RuleRefusal("academics.refuseFirstDayLater", 422, undefined, "teacherFrom");
   if (input.roomId && !(await db.room.findFirst({ where: { id: input.roomId, schoolId: c.schoolId }, select: { id: true } }))) throw new RuleRefusal("academics.refuseUnknownRoom", 422, undefined, "roomId");
   const data = { termId: input.termId, courseId: input.courseId, divisionId: input.divisionId, facultyMembershipId: input.facultyMembershipId, lectureHours: input.lectureHours, tutorialHours: input.tutorialHours, practicalHours: input.practicalHours, roomId: input.roomId, capacity: input.capacity };
-  let before: { facultyMembershipId: string | null } | null = null;
+  const known = async (client: Pick<Tx, "membership">, membershipId: string) => {
+    const f = await client.membership.findFirst({ where: { id: membershipId, schoolId: c.schoolId, role: { in: ["FACULTY", "HOD"] }, status: "ACTIVE" }, select: { id: true } });
+    if (!f) throw new RuleRefusal("academics.refuseNotFaculty", 422, undefined, "facultyMembershipId");
+  };
+  type Taught = { facultyMembershipId: string | null; courseId: string; divisionId: string | null };
+  let before: Taught | null = null;
   const row = await refuseTaken(async () => {
     if (input.id) {
-      const existing = await db.courseOffering.findFirst({ where: { id: input.id, schoolId: c.schoolId }, select: { facultyMembershipId: true, course: { select: { scheme: { select: { programme: { select: { departmentId: true } } } } } } } });
+      const id = input.id;
+      const existing = await db.courseOffering.findFirst({ where: { id, schoolId: c.schoolId }, select: { course: { select: { scheme: { select: { programme: { select: { departmentId: true } } } } } } } });
       if (!existing) throw new AccessError("access.entryNotFound", "NOT_FOUND");
       // The offering being rewritten must be the HOD's department's too, not only the course it is
       // pointed at: otherwise another department's offering, its marks and lectures, change hands (campaign S-7).
       if (c.role === "HOD" && !(await headsDepartment(c, existing.course.scheme.programme.departmentId))) throw new AccessError("academics.refuseOtherDepartment");
-      before = { facultyMembershipId: existing.facultyMembershipId };
-      if (await db.internalLock.findUnique({ where: { offeringId: input.id }, select: { id: true } })) throw new RuleRefusal("academics.refuseLocked", 409);
-      return db.courseOffering.update({ where: { id: input.id }, data, select: { id: true } });
+      return db.$tenantTransaction(async (raw) => {
+        const tx = raw as Tx;
+        // The term first: two courses given to one teacher at one moment are saved one after the other, and the second sees the first.
+        await tx.$queryRaw`SELECT "id" FROM "AcademicTerm" WHERE "id" = ${input.termId} FOR NO KEY UPDATE`;
+        await tx.$queryRaw`SELECT "id" FROM "CourseOffering" WHERE "id" = ${id} FOR UPDATE`;
+        const now = await tx.courseOffering.findUniqueOrThrow({ where: { id }, select: { id: true, termId: true, courseId: true, divisionId: true, roomId: true, facultyMembershipId: true, teachersBeforeJson: true, _count: { select: { registrations: true, lectures: true } } } });
+        if (await tx.internalLock.findUnique({ where: { offeringId: id }, select: { id: true } })) throw new RuleRefusal("academics.refuseLocked", 409);
+        // Students registered for this course in this term, and its lectures are of them: another course is another offering.
+        if ((now.termId !== input.termId || now.courseId !== input.courseId) && now._count.registrations + now._count.lectures > 0) throw new RuleRefusal("academics.refuseOfferingMoved", 409, undefined, now.courseId !== input.courseId ? "courseId" : "termId");
+        const teacher = now.facultyMembershipId !== input.facultyMembershipId;
+        // Whoever has left stays named on what they taught; only somebody newly named is asked whether they teach here.
+        if (teacher && input.facultyMembershipId) await known(tx, input.facultyMembershipId);
+        // Another term has other hours taken, and another course may be one the whole division has: then all three are asked.
+        const moved = now.termId !== input.termId || now.courseId !== input.courseId;
+        await refuseMovedClash(tx, c.schoolId, { id, kind: course.kind, ...input }, { teacher: teacher || moved, room: now.roomId !== input.roomId || moved, division: now.divisionId !== input.divisionId || moved });
+        const history = teacher ? await handOver(tx, now, input.facultyMembershipId, from, term.startsOn) : {};
+        before = { facultyMembershipId: now.facultyMembershipId, courseId: now.courseId, divisionId: now.divisionId };
+        return tx.courseOffering.update({ where: { id }, data: { ...data, ...history }, select: { id: true } });
+      }, SAVE_WAITS);
     }
+    if (input.facultyMembershipId) await known(db, input.facultyMembershipId);
     // A shared offering (no division) is one per course and term: Postgres's unique index cannot see two NULLs as the same.
     if (!input.divisionId && (await db.courseOffering.findFirst({ where: { termId: input.termId, courseId: input.courseId, divisionId: null }, select: { id: true } }))) throw new RuleRefusal("academics.refuseCodeTaken", 409, undefined, "courseId");
     return db.courseOffering.create({ data: { schoolId: c.schoolId, ...data }, select: { id: true } });
   });
-  const changedFaculty = (before as { facultyMembershipId: string | null } | null)?.facultyMembershipId !== input.facultyMembershipId;
-  await audit({ schoolId: c.schoolId, actorUserId: c.userId, action: "academics.offering.save", targetType: "CourseOffering", targetId: row.id, meta: { courseId: input.courseId, facultyMembershipId: input.facultyMembershipId, hours: input.lectureHours + input.tutorialHours + input.practicalHours } });
+  const was = before as Taught | null;
+  const taughtBefore = was?.facultyMembershipId ?? null;
+  const changedFaculty = taughtBefore !== input.facultyMembershipId;
+  await audit({ schoolId: c.schoolId, actorUserId: c.userId, action: "academics.offering.save", targetType: "CourseOffering", targetId: row.id, meta: { courseId: input.courseId, facultyMembershipId: input.facultyMembershipId, hours: input.lectureHours + input.tutorialHours + input.practicalHours, ...(taughtBefore && changedFaculty ? { before: taughtBefore, from } : {}) } });
+  if (was && taughtBefore && changedFaculty) await tellNoLongerTeaching(c.schoolId, taughtBefore, was, "HANDED_OVER");
   if (input.facultyMembershipId && changedFaculty) {
     const f = await db.membership.findUnique({ where: { id: input.facultyMembershipId }, select: { userId: true } });
     const k = await db.course.findUnique({ where: { id: input.courseId }, select: { code: true, name: true } });
@@ -1243,6 +1368,29 @@ export async function saveOffering(ctx: ActiveContext, input: z.infer<typeof off
   }
   const view = await db.courseOffering.findUniqueOrThrow({ where: { id: row.id }, select: OFFERING_SELECT });
   return (await offeringViews([view]))[0]!;
+}
+
+/**
+ * Whoever taught a course and does so no longer is told, as they were when it was given to them. It is of one offering, so
+ * the division is named: the same teacher may keep the course in another.
+ */
+export async function tellNoLongerTeaching(schoolId: string, membershipId: string, of: { courseId: string; divisionId: string | null }, why: "HANDED_OVER" | "REMOVED"): Promise<void> {
+  const [f, k, d] = await Promise.all([
+    db.membership.findUnique({ where: { id: membershipId }, select: { userId: true, status: true } }),
+    db.course.findUnique({ where: { id: of.courseId }, select: { code: true, name: true } }),
+    of.divisionId ? db.division.findUnique({ where: { id: of.divisionId }, select: { class: { select: { name: true } } } }) : null,
+  ]);
+  if (!f || f.status !== "ACTIVE" || !k) return;
+  const vars = { course: `${k.code} ${k.name}` };
+  await notify({
+    userId: f.userId,
+    schoolId,
+    kind: "SYSTEM",
+    ...(d ? { titleKey: "academics.notifyNoLongerDivisionTitle" as const, titleVars: { ...vars, division: d.class.name } } : { titleKey: "academics.notifyNoLongerTitle" as const, titleVars: vars }),
+    // Only this division's offering is off the list: the course itself may still be on it, and be theirs, for another.
+    ...(why === "REMOVED" ? { bodyKey: "academics.notifyOfferingRemovedBody" as const, bodyVars: { course: d ? `${vars.course} (${d.class.name})` : vars.course } } : { bodyKey: "academics.notifyNoLongerBody" as const, bodyVars: vars }),
+    url: "/faculty",
+  });
 }
 
 /* -------------------------------------------------------------- timetable */
@@ -1354,16 +1502,11 @@ export async function saveTimetableSlot(ctx: ActiveContext, input: z.infer<typeo
   const batch = labBatchId ? await db.labBatch.findFirst({ where: { id: labBatchId, schoolId: c.schoolId }, select: { id: true, divisionId: true, members: { where: { untilKey: null }, select: { studentMembershipId: true } } } }) : null;
   if (labBatchId && (!batch || input.kind !== "LAB" || batch.divisionId !== offering.divisionId)) throw new RuleRefusal("streamRecords.refuseBatch", 422, undefined, "labBatchId");
 
-  const others = await db.offeringSlot.findMany({
-    where: { schoolId: c.schoolId, weekday: input.weekday, periodId: input.periodId, offering: { termId: offering.termId }, NOT: { offeringId: offering.id } },
-    select: { roomId: true, offeringId: true, labBatchId: true, labBatch: { select: { members: { where: { untilKey: null }, select: { studentMembershipId: true } } } }, offering: { select: { divisionId: true, facultyMembershipId: true, roomId: true, course: { select: { code: true, kind: true } } } } },
-  });
-  // Two different batches of one division at one hour (batch A in one lab, batch B in another) do not clash as a division.
-  const otherBatch = (o: (typeof others)[number]) => batch !== null && o.labBatchId !== null && o.labBatchId !== batch.id;
+  const others = await slotsThere(db as unknown as Tx, c.schoolId, offering.termId, input.weekday, input.periodId, offering.id);
   for (const o of others) {
     if (offering.facultyMembershipId && o.offering.facultyMembershipId === offering.facultyMembershipId) throw new RuleRefusal("academics.refuseFacultyClash", 409, { course: o.offering.course.code }, "periodId");
     if (roomId && (o.roomId ?? o.offering.roomId) === roomId) throw new RuleRefusal("academics.refuseRoomClash", 409, { course: o.offering.course.code }, "roomId");
-    if (offering.divisionId && o.offering.divisionId === offering.divisionId && (offering.course.kind === "CORE" || o.offering.course.kind === "CORE") && !otherBatch(o)) throw new RuleRefusal("academics.refuseDivisionClash", 409, { course: o.offering.course.code }, "periodId");
+    if (divisionsMeet(offering.divisionId, offering.course.kind, batch?.id ?? null, o)) throw new RuleRefusal("academics.refuseDivisionClash", 409, { course: o.offering.course.code }, "periodId");
   }
   const mine = await db.courseRegistration.findMany({ where: { offeringId: offering.id, status: "REGISTERED" }, select: { studentMembershipId: true } });
   if (others.length && mine.length && !batch && !others.some((o) => o.labBatchId)) {
@@ -1431,7 +1574,7 @@ export async function ensureLecturesForDay(schoolId: string, dateKey: string, of
   const weekday = weekdayOfKey(dateKey);
   const slots = await db.offeringSlot.findMany({
     where: { schoolId, weekday, offering: { termId: term.id, ...(offeringIds ? { id: { in: offeringIds } } : {}) } },
-    select: { id: true, offeringId: true, kind: true, roomId: true, periodId: true, labBatchId: true },
+    select: { id: true, offeringId: true, kind: true, roomId: true, periodId: true, labBatchId: true, offering: { select: { teachersBeforeJson: true } } },
   });
   if (!slots.length) return { closed: false };
   // A day already past keeps the lectures it was given (TA-057): an offering that has any lecture that day is not
@@ -1441,7 +1584,7 @@ export async function ensureLecturesForDay(schoolId: string, dateKey: string, of
   const held = dateKey < todayKey(tz) ? new Set((await db.lecture.findMany({ where: { schoolId, dateKey, kind: { notIn: [...SINGLE_CLASS_KINDS] }, offeringId: { in: [...new Set(slots.map((s) => s.offeringId))] } }, select: { offeringId: true }, distinct: ["offeringId"] })).map((l) => l.offeringId)) : new Set<string>();
   const periods = new Map((await db.timetablePeriod.findMany({ where: { id: { in: [...new Set(slots.map((s) => s.periodId))] } }, select: { id: true, startMinute: true, endMinute: true } })).map((p) => [p.id, p]));
   await db.lecture.createMany({
-    data: slots.filter((s) => periods.has(s.periodId) && !held.has(s.offeringId)).map((s) => ({ schoolId, offeringId: s.offeringId, slotId: s.id, dateKey, startMinute: periods.get(s.periodId)!.startMinute, endMinute: periods.get(s.periodId)!.endMinute, kind: s.kind, roomId: s.roomId, labBatchId: s.labBatchId })),
+    data: slots.filter((s) => periods.has(s.periodId) && !held.has(s.offeringId)).map((s) => ({ schoolId, offeringId: s.offeringId, slotId: s.id, dateKey, startMinute: periods.get(s.periodId)!.startMinute, endMinute: periods.get(s.periodId)!.endMinute, kind: s.kind, roomId: s.roomId, labBatchId: s.labBatchId, facultyMembershipId: earlierTeacherOn(s.offering.teachersBeforeJson, dateKey) })),
     skipDuplicates: true,
   });
   return { closed: false };
@@ -1460,14 +1603,14 @@ export async function lecturesDueBetween(schoolId: string, from: string, to: str
   const school = await db.school.findUnique({ where: { id: schoolId }, select: { kind: true, timezone: true, teachingDays: true } });
   if (!school || !isCollegeKind(school.kind) || !(await isModuleOn(schoolId, "ACADEMICS"))) return [];
   const terms = await db.academicTerm.findMany({ where: { schoolId, startsOn: { lte: to }, endsOn: { gte: from } }, select: { id: true, startsOn: true, endsOn: true }, orderBy: { startsOn: "desc" } });
-  const offering = { select: { termId: true, facultyMembershipId: true, divisionId: true, course: { select: { code: true, name: true } } } } as const;
+  const offering = { select: { termId: true, facultyMembershipId: true, teachersBeforeJson: true, divisionId: true, course: { select: { code: true, name: true } } } } as const;
   const [made, slots, holidays] = await Promise.all([
     db.lecture.findMany({
-      where: { schoolId, dateKey: { gte: from, lte: to }, ...(membershipId ? { OR: [{ offering: { facultyMembershipId: membershipId } }, { substituteMembershipId: membershipId }] } : {}) },
-      select: { offeringId: true, slotId: true, dateKey: true, startMinute: true, endMinute: true, kind: true, substituteMembershipId: true, cancelledAt: true, offering },
+      where: { schoolId, dateKey: { gte: from, lte: to }, ...(membershipId ? { OR: [{ offering: taughtEver(membershipId) }, { facultyMembershipId: membershipId }, { substituteMembershipId: membershipId }] } : {}) },
+      select: { offeringId: true, slotId: true, dateKey: true, startMinute: true, endMinute: true, kind: true, substituteMembershipId: true, facultyMembershipId: true, cancelledAt: true, offering },
     }),
     db.offeringSlot.findMany({
-      where: { schoolId, offering: { termId: { in: terms.map((x) => x.id) }, facultyMembershipId: membershipId ?? { not: null } } },
+      where: { schoolId, offering: { termId: { in: terms.map((x) => x.id) }, ...(membershipId ? taughtEver(membershipId) : { OR: [{ facultyMembershipId: { not: null } }, { teachersBeforeJson: { not: null } }] }) } },
       select: { id: true, offeringId: true, weekday: true, periodId: true, offering },
     }),
     listHolidays(schoolId, { fromKey: from, toKey: to }),
@@ -1484,7 +1627,7 @@ export async function lecturesDueBetween(schoolId: string, from: string, to: str
     out.push({ dateKey: at.dateKey, startMinute: at.startMinute, endMinute: at.endMinute, courseCode: o.course.code, courseName: o.course.name, divisionId: o.divisionId, takerMembershipId: taker });
   };
   const open = (d: string) => isTeachingDay(d, week) && !closed.has(d);
-  for (const l of made) if (!l.cancelledAt && open(l.dateKey)) add(l.offering, l, l.substituteMembershipId ?? l.offering.facultyMembershipId);
+  for (const l of made) if (!l.cancelledAt && open(l.dateKey)) add(l.offering, l, l.substituteMembershipId ?? teacherOfLecture(l));
   for (const dateKey of dateKeyRange(from, to)) {
     const term = open(dateKey) ? terms.find((x) => x.startsOn <= dateKey && x.endsOn >= dateKey) : undefined;
     if (!term) continue;
@@ -1494,7 +1637,7 @@ export async function lecturesDueBetween(schoolId: string, from: string, to: str
       if (!p || s.weekday !== weekday || s.offering.termId !== term.id || madeKeys.has(`${s.offeringId}|${dateKey}|${s.id}`)) continue;
       // A past day keeps the lectures it was given, as ensureLecturesForDay has it (TA-057).
       if (dateKey < today && heldDays.has(`${s.offeringId}|${dateKey}`)) continue;
-      add(s.offering, { dateKey, startMinute: p.startMinute, endMinute: p.endMinute }, s.offering.facultyMembershipId);
+      add(s.offering, { dateKey, startMinute: p.startMinute, endMinute: p.endMinute }, earlierTeacherOn(s.offering.teachersBeforeJson, dateKey) ?? s.offering.facultyMembershipId);
     }
   }
   return out.sort((a, b) => a.dateKey.localeCompare(b.dateKey) || a.startMinute - b.startMinute || a.courseCode.localeCompare(b.courseCode));
@@ -1530,32 +1673,32 @@ export async function lectureSubstitutions(ctx: ActiveContext, date?: string): P
   const c = await academicsCaller(ctx, ["ADMIN", "PRINCIPAL", "HOD"]);
   const dateKey = date && isDateKey(date) ? date : todayKey(c.timeZone);
   await ensureLecturesForDay(c.schoolId, dateKey);
-  const dept = c.role === "HOD" ? await hodDepartment(c) : null;
+  const depts = c.role === "HOD" ? (await hodDepartments(c)).map((d) => d.id) : null;
   // An HOD who heads no department has no board: no lecture to cover and nobody to name, as the other HOD reads
   // answer an empty list (listSeats, eligibilityList). Before, the missing department dropped the filter and such
   // an HOD read the whole college's away lectures (owner's item 14, 1 Nov 2026).
-  if (c.role === "HOD" && !dept) return { dateKey, lectures: [], candidates: [] };
+  if (depts?.length === 0) return { dateKey, lectures: [], candidates: [] };
   const [away, lectures, staff] = await Promise.all([
     awayOn(c.schoolId, dateKey),
-    db.lecture.findMany({ where: { schoolId: c.schoolId, dateKey, cancelledAt: null, ...(dept ? { offering: { course: { scheme: { programme: { departmentId: dept.id } } } } } : {}) }, select: { id: true, startMinute: true, endMinute: true, substituteMembershipId: true, offering: { select: { facultyMembershipId: true, divisionId: true, course: { select: { code: true, name: true } } } } }, orderBy: { startMinute: "asc" } }),
+    db.lecture.findMany({ where: { schoolId: c.schoolId, dateKey, cancelledAt: null, ...(depts ? { offering: { course: { scheme: { programme: { departmentId: { in: depts } } } } } } : {}) }, select: { id: true, startMinute: true, endMinute: true, substituteMembershipId: true, facultyMembershipId: true, offering: { select: { facultyMembershipId: true, divisionId: true, course: { select: { code: true, name: true } } } } }, orderBy: { startMinute: "asc" } }),
     teachingStaff(c.schoolId),
   ]);
-  const affected = lectures.filter((l) => l.offering.facultyMembershipId && away.has(l.offering.facultyMembershipId));
+  const affected = lectures.map((l) => ({ ...l, teacher: teacherOfLecture(l)! })).filter((l) => l.teacher && away.has(l.teacher));
   // The colleague named on the approved leave is shown beside each lecture, not assigned: the head of department
   // arranges the cover (the owner's rule of 5 Oct 2026). Who teaches at each hour is read over the whole college,
   // as setLectureSubstitute refuses a colleague busy in any department.
   const [suggestions, dayLectures] = await Promise.all([
     db.leaveRequest.findMany({ where: { schoolId: c.schoolId, status: "APPROVED", fromDateKey: { lte: dateKey }, toDateKey: { gte: dateKey }, nominatedCoverMembershipId: { not: null } }, select: { teacherMembershipId: true, nominatedCoverMembershipId: true } }),
-    db.lecture.findMany({ where: { schoolId: c.schoolId, dateKey, cancelledAt: null }, select: { id: true, startMinute: true, endMinute: true, substituteMembershipId: true, offering: { select: { facultyMembershipId: true } } } }),
+    db.lecture.findMany({ where: { schoolId: c.schoolId, dateKey, cancelledAt: null }, select: { id: true, startMinute: true, endMinute: true, substituteMembershipId: true, facultyMembershipId: true, offering: { select: { facultyMembershipId: true } } } }),
   ]);
   const suggested = new Map(suggestions.map((s) => [s.teacherMembershipId, s.nominatedCoverMembershipId]));
-  const teaches = (l: (typeof dayLectures)[number], id: string) => l.offering.facultyMembershipId === id || l.substituteMembershipId === id;
+  const teaches = (l: (typeof dayLectures)[number], id: string) => teacherOfLecture(l) === id || l.substituteMembershipId === id;
   const lecturesOf = new Map(staff.map((s) => [s.membershipId, dayLectures.filter((l) => teaches(l, s.membershipId))]));
-  const names = await namesOf([...affected.map((l) => l.offering.facultyMembershipId), ...affected.map((l) => l.substituteMembershipId), ...affected.map((l) => suggested.get(l.offering.facultyMembershipId!))]);
+  const names = await namesOf([...affected.map((l) => l.teacher), ...affected.map((l) => l.substituteMembershipId), ...affected.map((l) => suggested.get(l.teacher))]);
   const divisions = await divisionNames(affected.map((l) => l.offering.divisionId));
   return {
     dateKey,
-    lectures: affected.map((l) => ({ lectureId: l.id, courseCode: l.offering.course.code, courseName: l.offering.course.name, divisionName: l.offering.divisionId ? (divisions.get(l.offering.divisionId) ?? null) : null, startMinute: l.startMinute, endMinute: l.endMinute, facultyName: names.get(l.offering.facultyMembershipId!) ?? null, reason: away.get(l.offering.facultyMembershipId!)!, substituteMembershipId: l.substituteMembershipId, substituteName: l.substituteMembershipId ? (names.get(l.substituteMembershipId) ?? null) : null, suggestedMembershipId: suggested.get(l.offering.facultyMembershipId!) ?? null, suggestedName: names.get(suggested.get(l.offering.facultyMembershipId!) ?? "") ?? null, busyMembershipIds: staff.filter((s) => lecturesOf.get(s.membershipId)!.some((x) => x.id !== l.id && x.startMinute < l.endMinute && x.endMinute > l.startMinute)).map((s) => s.membershipId) })),
+    lectures: affected.map((l) => ({ lectureId: l.id, courseCode: l.offering.course.code, courseName: l.offering.course.name, divisionName: l.offering.divisionId ? (divisions.get(l.offering.divisionId) ?? null) : null, startMinute: l.startMinute, endMinute: l.endMinute, facultyName: names.get(l.teacher) ?? null, reason: away.get(l.teacher)!, substituteMembershipId: l.substituteMembershipId, substituteName: l.substituteMembershipId ? (names.get(l.substituteMembershipId) ?? null) : null, suggestedMembershipId: suggested.get(l.teacher) ?? null, suggestedName: names.get(suggested.get(l.teacher) ?? "") ?? null, busyMembershipIds: staff.filter((s) => lecturesOf.get(s.membershipId)!.some((x) => x.id !== l.id && x.startMinute < l.endMinute && x.endMinute > l.startMinute)).map((s) => s.membershipId) })),
     // Fewest lectures of their own that day first; the list was in name order and the sort keeps it for equals.
     candidates: staff.filter((s) => !away.has(s.membershipId)).map((s) => ({ membershipId: s.membershipId, name: s.name, departmentId: s.departmentId, lectures: lecturesOf.get(s.membershipId)!.length })).sort((a, b) => a.lectures - b.lectures),
   };
@@ -1564,14 +1707,14 @@ export async function lectureSubstitutions(ctx: ActiveContext, date?: string): P
 /** Name who stands in for one lecture, or clear it; the same name twice changes nothing. The substitute is told. */
 export async function setLectureSubstitute(ctx: ActiveContext, input: { lectureId: string; substituteMembershipId: string | null }): Promise<{ changed: boolean }> {
   const c = await academicsCaller(ctx, ["ADMIN", "HOD"]);
-  const lecture = await db.lecture.findFirst({ where: { id: input.lectureId, schoolId: c.schoolId }, select: { id: true, dateKey: true, startMinute: true, endMinute: true, substituteMembershipId: true, offering: { select: { facultyMembershipId: true, course: { select: { code: true, name: true, scheme: { select: { programme: { select: { departmentId: true } } } } } } } } } });
+  const lecture = await db.lecture.findFirst({ where: { id: input.lectureId, schoolId: c.schoolId }, select: { id: true, dateKey: true, startMinute: true, endMinute: true, substituteMembershipId: true, facultyMembershipId: true, offering: { select: { facultyMembershipId: true, course: { select: { code: true, name: true, scheme: { select: { programme: { select: { departmentId: true } } } } } } } } } });
   if (!lecture) throw new AccessError("access.entryNotFound", "NOT_FOUND");
   if (c.role === "HOD" && !(await headsDepartment(c, lecture.offering.course.scheme.programme.departmentId))) throw new AccessError("academics.refuseOtherDepartment");
   if (lecture.substituteMembershipId === input.substituteMembershipId) return { changed: false };
   if (input.substituteMembershipId) {
     const s = await db.membership.findFirst({ where: { id: input.substituteMembershipId, schoolId: c.schoolId, role: { in: ["FACULTY", "HOD"] }, status: "ACTIVE" }, select: { id: true, userId: true } });
-    if (!s || s.id === lecture.offering.facultyMembershipId) throw new RuleRefusal("academics.refuseNotFaculty", 422, undefined, "substituteMembershipId");
-    const busy = await db.lecture.findFirst({ where: { schoolId: c.schoolId, dateKey: lecture.dateKey, cancelledAt: null, startMinute: { lt: lecture.endMinute }, endMinute: { gt: lecture.startMinute }, OR: [{ offering: { facultyMembershipId: s.id } }, { substituteMembershipId: s.id }], NOT: { id: lecture.id } }, select: { id: true } });
+    if (!s || s.id === teacherOfLecture(lecture)) throw new RuleRefusal("academics.refuseNotFaculty", 422, undefined, "substituteMembershipId");
+    const busy = await db.lecture.findFirst({ where: { schoolId: c.schoolId, dateKey: lecture.dateKey, cancelledAt: null, startMinute: { lt: lecture.endMinute }, endMinute: { gt: lecture.startMinute }, OR: [taughtBy(s.id), { substituteMembershipId: s.id }], NOT: { id: lecture.id } }, select: { id: true } });
     if (busy) throw new RuleRefusal("academics.refuseSubstituteBusy", 409, undefined, "substituteMembershipId");
   }
   await db.lecture.update({ where: { id: lecture.id }, data: { substituteMembershipId: input.substituteMembershipId } });

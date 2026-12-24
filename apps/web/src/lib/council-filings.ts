@@ -1,12 +1,14 @@
 import "server-only";
 import {
   APPOINTED_SUBJECT_TEXT,
+  AQAR_PART_A_KIND,
   BCI_ITEM_TEXT,
   FACULTY_DESIGNATIONS,
   FACULTY_QUALIFICATIONS,
   FILING_BODY,
   FILING_TEXT as L,
   FILING_TITLE,
+  FIRST_DEGREE_LEVELS,
   COLLEGE_FILING_KINDS,
   NBA_FORMATS,
   NBA_SAR_CRITERIA,
@@ -36,8 +38,9 @@ import { runsFirstPublishedBetween } from "./exam-first-published";
 import { AccessError } from "./access-error";
 import { RuleRefusal } from "./rule-refusal";
 import { audit } from "./audit";
-import { approvedSeats } from "./approval-seats";
+import { approvedSeats, sessionWords } from "./approval-seats";
 import { academicYearAt } from "./iqac-facts/context";
+import { ranIn } from "./programme-facts";
 import { readJson } from "./json";
 import { collegesWithAicteProgramme, streamsOf } from "./streams";
 import { iqacActor, type Desk } from "./iqac";
@@ -45,6 +48,7 @@ import { attainmentForOffering } from "./academics-coursefile";
 import { BATCH_SEAT, batchEntryYear, batchStudents, divisionsOf } from "./placement-record";
 import { isInternshipOffer, offerKindOf } from "./placement-rules";
 import { collegeZone, isFullTime, lastDayStudied, onRolls, onStaff, rollOf, sessionsOf, staffOf, yearOfStudyIn, yearSpan, type Span, type StaffPerson } from "./on-the-rolls";
+import { placedBy } from "./teachers-there";
 import { dateKeyInZone, todayKey } from "./dates";
 import { HELD_TITLE } from "./library";
 import { lawInternshipSummary, practicalRecordSummary, teachingPracticeSummary } from "./stream-summaries";
@@ -64,7 +68,7 @@ import {
   type NbaFigures,
 } from "./council-rules";
 import { placesByRoom } from "./inventory";
-import { countedLines, offersNotCounted, profileRows, said, schoolProfile, windowOf, yearLabel, type FilingDocument, type FilingSection } from "./iqac-filings";
+import { countedLines, offersNotCounted, profileRows, said, saysWhenEmpty, schoolProfile, windowOf, yearLabel, type FilingDocument, type FilingSection } from "./iqac-filings";
 import type { ActiveContext } from "./session";
 import type { Role } from "./constants";
 import type { NbaKept } from "./nba-paper";
@@ -178,28 +182,32 @@ async function storedNba(schoolId: string, programmeId: string, year: number): P
 /* The gate                                                                    */
 /* -------------------------------------------------------------------------- */
 
-/** The filings the college's streams bring, and AICTE's disclosure wherever one of its courses is under AICTE, as the reminder of AICTE's approval reads it (ADMIT-05). */
-export async function filingsOf(schoolId: string): Promise<CollegeFilingKind[]> {
+/** The filings the college's streams bring, and AICTE's disclosure wherever one of its courses is under AICTE, as the reminder of AICTE's approval reads it (ADMIT-05). The disclosure of a year is of the courses that ran in it, so closing the last one leaves the years it ran in; with no `year`, it is the college's while any year may still be asked for. */
+export async function filingsOf(schoolId: string, year?: number): Promise<CollegeFilingKind[]> {
   const brought = applicableFilings(await streamsOf(schoolId));
-  if (brought.includes("AICTE_DISCLOSURE") || !(await collegesWithAicteProgramme([schoolId])).has(schoolId)) return brought;
+  if (brought.includes("AICTE_DISCLOSURE") || !(await collegesWithAicteProgramme([schoolId], year === undefined ? {} : ranIn(year))).has(schoolId)) return brought;
   return COLLEGE_FILING_KINDS.filter((k) => k === "AICTE_DISCLOSURE" || brought.includes(k));
 }
 
-/** 404 with a sentence unless the filing is this college's (filingsOf). */
-export async function assertFilingApplies(schoolId: string, kind: CollegeFilingKind): Promise<void> {
-  if (!(await filingsOf(schoolId)).includes(kind)) throw new AccessError("councilFilings.refuseNotApplicable", "NOT_FOUND");
+/** 404 with a sentence unless the filing is this college's (filingsOf); where it is, but not of the year asked for, a sentence that says so. */
+export async function assertFilingApplies(schoolId: string, kind: CollegeFilingKind, year?: number): Promise<void> {
+  if ((await filingsOf(schoolId, year)).includes(kind)) return;
+  if (year !== undefined && (await filingsOf(schoolId)).includes(kind)) throw new RuleRefusal("councilFilings.refuseNotThatYear", 422, { year: sessionWords(year) }, "year");
+  throw new AccessError("councilFilings.refuseNotApplicable", "NOT_FOUND");
 }
 
 /* -------------------------------------------------------------------------- */
 /* A stream's programmes, departments, teachers and students                   */
 /* -------------------------------------------------------------------------- */
 
+/** The programmes an NBA department report is about: degrees. */
+const REPORTED_LEVELS: readonly string[] = [...FIRST_DEGREE_LEVELS, "PG"];
 const PROGRAMME_SELECT = { id: true, code: true, name: true, level: true, durationYears: true, intake: true, departmentId: true, stream: true } as const;
 type ProgrammeRow = { id: string; code: string; name: string; level: string; durationYears: number; intake: number; departmentId: string; stream: string | null };
 
 export async function streamProgrammes(schoolId: string, stream: StreamCode, asOf?: Date, snap?: Snap): Promise<{ programmes: ProgrammeRow[]; wholeCollege: boolean }> {
   // With `asOf` (a past year's NBA SAR), a programme archived after that instant still counts: it was running then.
-  const live = asOf ? { OR: [{ archivedAt: null }, { archivedAt: { gt: asOf } }] } : { archivedAt: null };
+  const live = asOf ? ranIn(academicYearAt(asOf)) : { archivedAt: null };
   const [streams, rows, seatsIn] = await Promise.all([streamsOf(schoolId), db.programme.findMany({ where: { schoolId, ...live }, orderBy: { code: "asc" }, select: PROGRAMME_SELECT }), approvedSeats(schoolId)]);
   const year = academicYearAt(asOf ?? new Date());
   // The seats of the return's own year, as the filing read them (R-21): frozen where the snapshot holds them, recorded as read otherwise.
@@ -217,11 +225,13 @@ export async function streamProgrammes(schoolId: string, stream: StreamCode, asO
 /**
  * The engineering departments an NBA SAR may be made for. One that teaches diplomas alone is not among them (NBA-06): the
  * Board has a format of its own for diplomas, which is not held here. `which`: "DIPLOMA" those alone, "ALL" with them.
+ * One that has only a certificate, a postgraduate diploma or a doctorate is in neither, as the Board's report is of degrees.
  */
 export async function nbaDepartments(schoolId: string, asOf?: Date, which: "REPORT" | "DIPLOMA" | "ALL" = "REPORT"): Promise<{ id: string; code: string; name: string }[]> {
   const { programmes } = await streamProgrammes(schoolId, "ENGINEERING", asOf);
-  const reported = new Set(programmes.filter((p) => p.level !== "DIPLOMA").map((p) => p.departmentId));
-  const ids = [...new Set(programmes.map((p) => p.departmentId))].filter((d) => which === "ALL" || reported.has(d) === (which === "REPORT"));
+  const reported = new Set(programmes.filter((p) => REPORTED_LEVELS.includes(p.level)).map((p) => p.departmentId));
+  const diplomas = new Set(programmes.filter((p) => p.level === "DIPLOMA").map((p) => p.departmentId));
+  const ids = [...new Set(programmes.map((p) => p.departmentId))].filter((d) => which === "ALL" || (which === "REPORT" ? reported.has(d) : !reported.has(d) && diplomas.has(d)));
   if (!ids.length) return [];
   return db.department.findMany({ where: { schoolId, id: { in: ids } }, orderBy: { code: "asc" }, select: { id: true, code: true, name: true } });
 }
@@ -239,17 +249,16 @@ async function teachers(schoolId: string, departmentIds: readonly string[] | nul
     staffOf(schoolId, ["FACULTY", "HOD"], await collegeZone(schoolId)),
     db.staffRecord.findMany({ where: { schoolId, appointedSubject: { not: null } }, select: { membershipId: true, appointedSubject: true } }),
     db.departmentFaculty.findMany({ where: { schoolId }, select: { membershipId: true, departmentId: true } }),
-    db.department.findMany({ where: { schoolId }, select: { id: true, name: true, hodMembershipId: true } }),
+    db.department.findMany({ where: { schoolId }, orderBy: { code: "asc" }, select: { id: true, name: true, hodMembershipId: true } }),
   ]);
   const subjectOf = new Map(subjects.map((r) => [r.membershipId, r.appointedSubject]));
-  const link = new Map(links.map((l) => [l.membershipId, l.departmentId]));
-  const head = new Map(departments.filter((d) => d.hodMembershipId).map((d) => [d.hodMembershipId!, d.id]));
+  const departmentOf = placedBy(links, departments);
   const deptName = new Map(departments.map((d) => [d.id, d.name]));
   const first = <T>(ids: readonly string[], of: (id: string) => T | undefined) => ids.map(of).find((x) => x !== undefined);
   return people
     .filter((p) => onStaff(p, during))
     .map((p) => {
-      const departmentId = first(p.ids, (i) => head.get(i)) ?? first(p.ids, (i) => link.get(i)) ?? p.departmentId;
+      const departmentId = departmentOf(p);
       const live = { departmentId, departmentName: departmentId ? (deptName.get(departmentId) ?? "") : "", designation: p.designation, qualification: p.qualification, appointment: p.appointment, subject: first(p.ids, (i) => subjectOf.get(i)) ?? null };
       // The department, designation, qualification, appointment and subject as the filing read them (R-21).
       const held = { ...live, ...first(p.ids, (i) => snap?.frozen?.teachers[i]) };
@@ -386,7 +395,7 @@ async function councilDocumentWith(schoolId: string, kind: CollegeFilingKind, ye
 }
 
 function frame(p: Awaited<ReturnType<typeof schoolProfile>>, kind: CollegeFilingKind, year: number, sections: FilingSection[], subtitleExtra = "", said: string[] = []): FilingDocument {
-  return { title: FILING_TITLE[kind as keyof typeof FILING_TITLE], subtitle: `${p.name}${subtitleExtra ? ` · ${subtitleExtra}` : ""} · ${yearLabel(year)}`, school: p.name, footer: `${p.name} · ${L.generatedFrom}`, sections: [{ heading: L.institution, rows: [...profileRows(p), [L.year, yearLabel(year)]], ...(said.length ? { paragraphs: said } : {}) }, ...sections] };
+  return { title: FILING_TITLE[kind as keyof typeof FILING_TITLE], subtitle: `${p.name}${subtitleExtra ? ` · ${subtitleExtra}` : ""} · ${yearLabel(year)}`, school: p.name, footer: `${p.name} · ${L.generatedFrom}`, sections: [{ heading: L.institution, rows: [...profileRows(p), [L.year, yearLabel(year)]], ...(said.length ? { paragraphs: said } : {}) }, ...sections.map(saysWhenEmpty)] };
 }
 
 async function pciDocument(schoolId: string, year: number, snap: Snap): Promise<CouncilBuilt> {
@@ -464,7 +473,7 @@ async function libraryHoldings(schoolId: string) {
 /** Whether a college teaches law and nothing else: only then is its library the law library. */
 async function lawAlone(schoolId: string, year: number): Promise<boolean> {
   if ((await streamsOf(schoolId)).some((s) => s !== "LAW")) return false;
-  const others = await db.programme.count({ where: { schoolId, stream: { notIn: ["LAW"] }, OR: [{ archivedAt: null }, { archivedAt: { gt: yearEnd(year) } }] } });
+  const others = await db.programme.count({ where: { schoolId, stream: { notIn: ["LAW"] }, ...ranIn(year) } });
   return others === 0;
 }
 
@@ -654,8 +663,8 @@ export async function nbaFacts(schoolId: string, departmentId: string, year: num
   const eligible = await nbaDepartments(schoolId, asOf, withDiplomas ? "ALL" : "REPORT");
   if (!department || !eligible.some((d) => d.id === departmentId)) throw new RuleRefusal("councilFilings.refuseDepartment", 422, undefined, "departmentId");
   const { programmes: all } = await streamProgrammes(schoolId, "ENGINEERING", asOf, snap);
-  const programmes = all.filter((p) => p.departmentId === departmentId && (withDiplomas || p.level !== "DIPLOMA"));
-  const diplomas = all.filter((p) => p.departmentId === departmentId && !programmes.includes(p));
+  const programmes = all.filter((p) => p.departmentId === departmentId && (REPORTED_LEVELS.includes(p.level) || (withDiplomas && p.level === "DIPLOMA")));
+  const diplomas = all.filter((p) => p.departmentId === departmentId && p.level === "DIPLOMA" && !programmes.includes(p));
   const pids = programmes.map((p) => p.id);
   const seats = await db.studentProgramme.findMany({ where: { schoolId, programmeId: { in: pids }, entryYear: { lte: year } }, select: { studentMembershipId: true, programmeId: true, ...BATCH_SEAT, status: true, programme: { select: { durationYears: true } }, student: { select: { leftAt: true } } } });
   const divisions = await divisionsOf(schoolId, seats);
@@ -937,6 +946,7 @@ export async function withOpenReturn<T>(r: ReturnOfYear, write: (tx: typeof db) 
 
 /** Whether a return's answers were saved after its paper was made (`generatedAt`, read before the paper was built). */
 export async function olderThanAnswers(tx: typeof db, r: ReturnOfYear, generatedAt: Date): Promise<boolean> {
+  if (r.kind === "AQAR") return Boolean(await tx.filingWorksheet.findFirst({ where: { schoolId: r.schoolId, kind: AQAR_PART_A_KIND, year: r.year, updatedAt: { gt: generatedAt } }, select: { id: true } }));
   if (!(WORKSHEET_KINDS as readonly string[]).includes(r.kind)) return false;
   if (r.programmeId) return Boolean(await tx.nbaReport.findFirst({ where: { schoolId: r.schoolId, year: r.year, scopeKey: r.programmeId, updatedAt: { gt: generatedAt } }, select: { id: true } }));
   return Boolean(await tx.filingWorksheet.findFirst({ where: { schoolId: r.schoolId, kind: r.kind, year: r.year, departmentId: r.kind === "NBA_SAR" ? (r.departmentId ?? "") : "", updatedAt: { gt: generatedAt } }, select: { id: true } }));

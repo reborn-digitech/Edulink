@@ -10,7 +10,9 @@ import { ActionForm } from "@/components/ui/action-form";
 import { SelectField, TextField } from "@/components/ui/field";
 import { ModuleOff } from "@/components/module-off";
 import { ModuleFlash } from "@/components/module-flash";
-import { FLAG_KEY, SeatsCut } from "@/components/academics/parts";
+import { FLAG_KEY } from "@/components/academics/parts";
+import { MenteePicker } from "@/components/academics/mentee-picker";
+import { seatFilterOf, StudentFinder } from "@/components/academics/student-finder";
 import { requireRole } from "@/lib/tenancy";
 import { isModuleOn } from "@/lib/modules";
 import { mentoringView } from "@/lib/academics-mentoring";
@@ -32,16 +34,18 @@ export default async function MentoringPage({ searchParams }: { searchParams: Pr
   const m = await mentoringView(ctx);
   const { timezone } = await db.school.findUniqueOrThrow({ where: { id: ctx.schoolId ?? "" }, select: { timezone: true } });
   const params = await searchParams;
-  const programmeId = typeof params.programme === "string" && params.programme ? params.programme : undefined;
-  const [s, seats] = m.canOrganise ? await Promise.all([academicsStructure(ctx), listSeats(ctx, { programmeId })]) : [null, null];
+  const s = m.canOrganise ? await academicsStructure(ctx) : null;
+  const filter = seatFilterOf(params, s?.divisions ?? []);
+  const seats = s ? await listSeats(ctx, filter) : null;
+  const forms = s !== null && seats !== null && s.terms.length > 0;
   return (
     <div className="space-y-6">
       <PageHeader title={t("academics.mentoringTitle")} description={t("academics.mentoringIntro")} />
       <ModuleFlash t={t} params={params} />
-      {m.groups.length === 0 ? <EmptyState title={t("academics.mentoringNone")} description={t("academics.mentoringNoneBody")} /> : null}
+      {m.groups.length === 0 ? <EmptyState title={t("academics.mentoringNone")} description={t(forms ? "academics.mentoringFirstBelow" : m.canOrganise ? "academics.mentoringNoTerm" : "academics.mentoringNoneBody")} /> : null}
       {m.groups.map((g) => (
         <Card key={g.id}>
-          <CardHeader icon={<ChatsCircleIcon weight="duotone" className="size-5" />} title={g.name} description={t("academics.mentorLine", { name: g.facultyName, n: g.members.length })} />
+          <CardHeader icon={<ChatsCircleIcon weight="duotone" className="size-5" />} title={g.name} description={t(g.members.length === 1 ? "academics.mentorLineOne" : "academics.mentorLine", { name: g.facultyName, n: g.members.length })} />
           <CardBody className="space-y-4">
             <ul className="flex flex-wrap gap-2 text-sm">
               {g.members.map((x) => (
@@ -76,11 +80,11 @@ export default async function MentoringPage({ searchParams }: { searchParams: Pr
           </CardBody>
         </Card>
       ))}
-      {m.canOrganise && s && seats && s.terms.length ? (
+      {forms ? (
         <Card>
           <CardHeader icon={<UsersThreeIcon weight="duotone" className="size-5" />} title={t("academics.newGroupTitle")} description={t("academics.newGroupBody", { max: s.settings.menteesPerMentor })} />
           <CardBody className="space-y-4">
-            <SeatsCut t={t} seats={seats} programmes={s.programmes.filter((p) => s.departments.find((d) => d.id === p.departmentId)?.hodMembershipId === ctx.membershipId)} chosen={programmeId ?? ""} />
+            <StudentFinder t={t} path="/faculty/mentoring" filter={filter} seats={seats} programmes={s.programmes.filter((p) => s.departments.find((d) => d.id === p.departmentId)?.hodMembershipId === ctx.membershipId)} divisions={s.divisions} />
             <ActionForm action={mentoringGroupAction} className="space-y-3">
               <div className="grid gap-3 sm:grid-cols-3">
                 <TextField label={t("academics.fieldName")} name="name" required maxLength={80} />
@@ -91,15 +95,7 @@ export default async function MentoringPage({ searchParams }: { searchParams: Pr
                   {s.faculty.map((f) => <option key={f.membershipId} value={f.membershipId}>{f.name}</option>)}
                 </SelectField>
               </div>
-              <fieldset className="grid gap-1 sm:grid-cols-3">
-                <legend className="mb-1 text-sm font-medium text-fg">{t("academics.fieldMenteeList")}</legend>
-                {seats.seats.map((x) => (
-                  <label key={x.studentMembershipId} className="flex min-h-11 items-center gap-2 text-sm">
-                    <input type="checkbox" name="studentMembershipId" value={x.studentMembershipId} className="size-5 shrink-0 accent-[var(--accent)]" />
-                    {`${x.name} · ${x.programmeCode}`}
-                  </label>
-                ))}
-              </fieldset>
+              <MenteePicker rows={seats.seats.map((x) => ({ id: x.studentMembershipId, label: `${x.name} · ${x.programmeCode}` }))} max={s.settings.menteesPerMentor} />
               <Button type="submit">{t("academics.formGroup")}</Button>
             </ActionForm>
           </CardBody>

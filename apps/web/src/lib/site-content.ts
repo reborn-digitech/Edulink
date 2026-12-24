@@ -24,7 +24,7 @@ export type SiteEventItem = { title: string; startKey: string; endKey: string; k
 /** What the Academics page lists: a school's classes with the subjects its timetable teaches, a college's departments. */
 export type SiteAcademics = {
   classes: { name: string; subjects: string[] }[];
-  departments: { name: string; programmes: { name: string; level: string; years: number }[] }[];
+  departments: { name: string; programmes: { name: string; level: string; years: number; /** Where the years do not say the length. */ months?: number | null }[] }[];
 };
 /** The admissions cycle open now, when the ADMISSIONS module is on. */
 export type SiteAdmissionsCycle = { name: string; opensKey: string | null; closesKey: string | null; grades: string[] };

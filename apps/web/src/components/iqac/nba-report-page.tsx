@@ -3,7 +3,7 @@ import { NBA_COLLEGE_SCOPE, type CouncilOverview, type CouncilView, type NbaForm
 import { AccessError } from "@/lib/access-error";
 import { sessionWords } from "@/lib/approval-seats";
 import { councilOverview, headsOf } from "@/lib/council-filings";
-import { todayKey } from "@/lib/dates";
+import { dateKeyInZone, todayKey } from "@/lib/dates";
 import { db } from "@/lib/db";
 import type { Translate } from "@/lib/i18n/dictionary";
 import { nbaInsights } from "@/lib/iqac-insights";
@@ -111,7 +111,7 @@ export async function NbaReportPage({ ctx, t, locale, here, simulator, asked, of
         <EmptyState title={refusal ?? t("nbaReport.page.noCourse")} />
       ) : (
         <>
-          <ReportTotals t={t} locale={locale} view={view} role={ctx.role} returnedWith={returned?.principalNote || null} />
+          <ReportTotals t={t} locale={locale} zone={zone} view={view} role={ctx.role} returnedWith={returned?.principalNote || null} />
           {report.canSetUp ? <NbaSetUpForm t={t} view={view} departments={departments} /> : null}
           {insights?.format ? <NbaInsightsSection t={t} insights={insights} role={ctx.role} locale={locale} simulatorHref={`${simulator}${simulator.includes("?") ? "&" : "?"}year=${view.year}&programmeId=${report.scope}`} /> : null}
           <NbaCriteria t={t} view={view} collegeHref={address(NBA_COLLEGE_SCOPE, view.year)} />
@@ -128,7 +128,7 @@ export async function NbaReportPage({ ctx, t, locale, here, simulator, asked, of
             <ul className="divide-y divide-border">
               {former.papers.map((f) => (
                 <li key={f.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2">
-                  <span>{[f.departmentName, sessionWords(f.year), day(f.generatedAt.slice(0, 10), locale)].filter(Boolean).join(" · ")}</span>
+                  <span>{[f.departmentName, sessionWords(f.year), day(dateKeyInZone(new Date(f.generatedAt), zone), locale)].filter(Boolean).join(" · ")}</span>
                   <Badge tone="neutral">{keyed(t)(`iqac.filingStatus.${f.status}`)}</Badge>
                   {ctx.role === "HOD" ? null : <a href={`/api/v1/iqac/filings/${f.id}/file`} className="inline-flex min-h-11 items-center text-accent-strong underline underline-offset-2">{t("nbaReport.page.paperOpen")}</a>}
                 </li>
@@ -181,7 +181,7 @@ export function FormerNote({ t, here }: { t: Translate; here: string | null }) {
 }
 
 /** What the report comes to, what is open in it, what it lacks and the paper made of it. */
-function ReportTotals({ t, locale, view, role, returnedWith }: { t: Translate; locale: string; view: CouncilView; role: ActiveContext["role"]; /** The principal's note on a paper that was returned; the head types the figures it may be about. */ returnedWith: string | null }) {
+function ReportTotals({ t, locale, zone, view, role, returnedWith }: { t: Translate; locale: string; zone: string; view: CouncilView; role: ActiveContext["role"]; /** The principal's note on a paper that was returned; the head types the figures it may be about. */ returnedWith: string | null }) {
   const report = view.report!;
   const { totals, paper } = report;
   const sent = view.signedOff || Boolean(view.withPrincipal);
@@ -217,7 +217,7 @@ function ReportTotals({ t, locale, view, role, returnedWith }: { t: Translate; l
             <h3 className="font-semibold text-fg">{t("nbaReport.page.paperTitle")}</h3>
             {paper ? (
               <p>
-                {t("nbaReport.page.paperState", { date: day(paper.generatedAt.slice(0, 10), locale), state: keyed(t)(`iqac.filingStatus.${paper.status}`) })}{" "}
+                {t("nbaReport.page.paperState", { date: day(dateKeyInZone(new Date(paper.generatedAt), zone), locale), state: keyed(t)(`iqac.filingStatus.${paper.status}`) })}{" "}
                 <a href={`/api/v1/iqac/filings/${paper.id}/file`} className="inline-flex min-h-11 items-center text-accent-strong underline underline-offset-2">{t("nbaReport.page.paperOpen")}</a>
               </p>
             ) : (

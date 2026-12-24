@@ -3,11 +3,11 @@ import {
   AICTE_FEW_ADMISSIONS,
   AICTE_FEWER_TEACHERS,
   AICTE_FEWEST_COMPUTERS,
-  AICTE_STUDENTS_PER_COMPUTER,
   approvalStanding,
   aicteComputersNeeded,
   aicteFewAdmissions,
   aicteNormsCover,
+  aicteStudentsPerComputer,
   aicteTeacherNorm,
   COUNCIL_NORM_SOURCES,
   PROGRAMME_LEVELS,
@@ -245,7 +245,7 @@ async function computersOf(schoolId: string, session: number, mine: readonly Pro
   const courses = mine.flatMap((p) => {
     const field = computerField(p);
     const level = PROGRAMME_LEVELS.find((l) => l === p.level);
-    const studentsPerComputer = field && level ? AICTE_STUDENTS_PER_COMPUTER[`${field}_${level}`] : undefined;
+    const studentsPerComputer = field && level ? aicteStudentsPerComputer(field, level) : null;
     return field && level && studentsPerComputer ? [{ code: p.code, field, level, students: students.get(p.id) ?? 0, studentsPerComputer }] : [];
   });
   // The quality desk types it for a cycle: the latest one that had begun by the session and has a number.

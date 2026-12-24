@@ -6,7 +6,7 @@ import { RuleRefusal } from "./rule-refusal";
 import { audit } from "./audit";
 import { writeJson, type Attachment } from "./json";
 import { toMilli } from "./validation";
-import { academicsCaller, hodDepartment, TEACHING, type Caller } from "./academics";
+import { academicsCaller, headsDepartment, hodDepartments, TEACHING, type Caller } from "./academics";
 import { saveInternalMarks } from "./academics-assessment";
 import { getGradebook, publishAssignment, saveGrades, type GradeInput } from "./grading";
 import type { ActiveContext } from "./session";
@@ -54,8 +54,7 @@ async function teacherOf(c: Caller, offeringId: string): Promise<{ o: OfferingRo
   const o = await db.courseOffering.findFirst({ where: { id: offeringId, schoolId: c.schoolId }, select: OFFERING });
   if (!o) throw new AccessError("access.entryNotFound", "NOT_FOUND");
   const mine = o.facultyMembershipId === c.membershipId;
-  const heads = c.role === "HOD" && (await hodDepartment(c))?.id === o.course.scheme.programme.departmentId;
-  if (!mine && !heads) throw new AccessError("academics.refuseNotYours");
+  if (!mine && !(await headsDepartment(c, o.course.scheme.programme.departmentId))) throw new AccessError("academics.refuseNotYours");
   return { o, mine };
 }
 
@@ -77,14 +76,14 @@ async function openComponents(offeringId: string): Promise<{ locked: boolean; co
   return { locked: Boolean(lock), components: lock ? [] : components };
 }
 
-/** The offerings the caller teaches, and for an HOD the department's others, each with how much work it has and how much waits to be marked. */
+/** The offerings the caller teaches, and for an HOD their departments' others, each with how much work it has and how much waits to be marked. */
 export async function collegeWorkHome(ctx: ActiveContext): Promise<CollegeWorkHome> {
   const c = await academicsCaller(ctx, TEACHING);
-  const dept = await hodDepartment(c);
+  const depts = (await hodDepartments(c)).map((d) => d.id);
   const offerings = await db.courseOffering.findMany({
     where: {
       schoolId: c.schoolId,
-      OR: [{ facultyMembershipId: c.membershipId }, ...(dept ? [{ course: { scheme: { programme: { departmentId: dept.id } } } }] : [])],
+      OR: [{ facultyMembershipId: c.membershipId }, ...(depts.length ? [{ course: { scheme: { programme: { departmentId: { in: depts } } } } }] : [])],
     },
     select: {
       ...OFFERING,

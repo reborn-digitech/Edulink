@@ -109,6 +109,17 @@ describe("the filings on the phone", () => {
     expect(screen.queryByText("innerName")).toBeNull();
   });
 
+  it("opens the yearly report's page of the paper's own year on the web, and has no such button on another paper (24 Dec 2026)", async () => {
+    const web = jest.spyOn(Linking, "openURL").mockResolvedValue(true);
+    const papers = [filing("f1", { kind: "AQAR", year: 2025 }), filing("f2", { kind: "AISHE", year: 2025 })];
+    await mountStaff(<FilingsDeskScreen />, "IQAC", { "GET /api/v1/iqac/filings": () => json({ items: papers, canGenerate: true, canSignOff: false }) }, { me: atCollege("IQAC") });
+    const buttons = await screen.findAllByRole("button", { name: /^Yearly report, part by part/ });
+    expect(buttons).toHaveLength(1);
+    await fireEvent.press(buttons[0]!);
+    expect(web).toHaveBeenCalledWith(expect.stringMatching(/\/iqac\/documents\/yearly\?year=2025$/));
+    web.mockRestore();
+  });
+
   it("gives the IQAC the cards and no sign-off", async () => {
     await mountStaff(<FilingsDeskScreen />, "IQAC", { "GET /api/v1/iqac/filings": () => json({ items: [filing("f1")], canGenerate: true, canSignOff: false }) }, { me: atCollege("IQAC") });
     expect(await screen.findByText("With the principal")).toBeTruthy();

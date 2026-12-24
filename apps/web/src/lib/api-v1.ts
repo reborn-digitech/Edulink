@@ -6,6 +6,7 @@ import { AccessError } from "@/lib/tenancy";
 import { FeatureOffError, ModuleOffError, PlanRequiredError } from "@/lib/access-error";
 import { MODULE_META } from "@/lib/module-meta";
 import { enabledModules, enabledModulesForFamily, institutionKindOf } from "@/lib/modules";
+import { schoolZone } from "@/lib/school-zone";
 import { institutionKindsForFamily } from "@/lib/family-child";
 import { streamsOf } from "@/lib/streams";
 import { committeeSeatsOf } from "@/lib/committee-members";
@@ -292,6 +293,8 @@ export async function meBody(ctx: ActiveContext) {
     ...(ctx.role === "PARENT" ? { childrenAtCollegesOnly: familyKinds.length > 0 && familyKinds.every((kind) => isCollegeKind(kind)) } : {}),
     // Whether the operator has checked the active school (decision 0013), for the line the intake screen draws; null with none.
     schoolChecked: ctx.schoolId ? (await schoolMark(ctx.schoolId)).checked : null,
+    // Whose day an instant is of: the phone writes its dates by the school's own zone.
+    ...(ctx.schoolId ? { timeZone: await schoolZone(ctx.schoolId) } : {}),
     // The active college's streams and the active membership's duties (5 Oct 2026); empty at a school and for every role but FACULTY and HOD.
     streams: await streamsOf(ctx.schoolId),
     duties: await myDuties(ctx),

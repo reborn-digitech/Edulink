@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { CheckCircleIcon, WarningIcon } from "@phosphor-icons/react/ssr";
 import { formatPaise, type Locale } from "@edulink/i18n";
-import type { ExamAnalytics, TermResultView } from "@edulink/contracts";
+import type { ExamAnalytics, ExamSessionRow, MissedReason, TermResultView, WithheldReason } from "@edulink/contracts";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { PageHeader } from "@/components/ui/page-header";
@@ -42,9 +42,19 @@ export const REVAL_KIND_KEY: Record<string, TranslationKey> = { PHOTOCOPY: "exam
 export const REVAL_OUTCOME_KEY: Record<string, TranslationKey> = { PROVIDED: "examCell.outcomePROVIDED", UNCHANGED: "examCell.outcomeUNCHANGED", CHANGED: "examCell.outcomeCHANGED" };
 export const BACKLOG_STATUS_KEY: Record<string, TranslationKey> = { OPEN: "examCell.backlogOPEN", CLEARED: "examCell.backlogCLEARED", LAPSED: "examCell.backlogLAPSED" };
 export const CREDIT_STATUS_KEY: Record<string, TranslationKey> = { PENDING: "examCell.creditPENDING", SENT: "examCell.creditSENT", FAILED: "examCell.creditFAILED" };
-export const DOC_KIND_KEY: Record<string, TranslationKey> = { GRADE_CARD: "examCell.docGradeCard", TRANSCRIPT: "examCell.docTranscript", DEGREE: "examCell.docDegree" };
+const DOC_KIND_KEY: Record<string, TranslationKey> = { GRADE_CARD: "examCell.docGradeCard", TRANSCRIPT: "examCell.docTranscript", DEGREE: "examCell.docDegree" };
+/** What a paper is called; one for the whole programme that is no degree is headed as a certificate. */
+export const docKey = (d: { kind: string; noDegree?: true }): TranslationKey => (d.noDegree ? "examCell.docAward" : DOC_KIND_KEY[d.kind]!);
 export const PAPER_STATUS_KEY: Record<string, TranslationKey> = { ASSIGNED: "examCell.paperASSIGNED", SUBMITTED: "examCell.paperSUBMITTED", MODERATED: "examCell.paperMODERATED" };
 export const GRACE_STATUS_KEY: Record<string, TranslationKey> = { PROPOSED: "examCell.gracePROPOSED", APPROVED: "examCell.graceAPPROVED", REFUSED: "examCell.graceREFUSED" };
+
+export const HELD_REASON_KEY: Record<WithheldReason, TranslationKey> = { MARK_MISSING: "examCell.heldMARK_MISSING", INTERNAL_MISSING: "examCell.heldINTERNAL_MISSING", BOOK_LOST: "examCell.heldBOOK_LOST", UNFAIR_MEANS_OPEN: "examCell.heldUNFAIR_MEANS_OPEN", RECORD_CHECK: "examCell.heldRECORD_CHECK" };
+export const MISSED_REASON_KEY: Record<MissedReason, TranslationKey> = { NOT_SENT: "examCell.missedNOT_SENT", REFUSED: "examCell.missedREFUSED", SHORT: "examCell.missedSHORT", DEBARRED: "examCell.missedDEBARRED" };
+
+/** "Days since the last paper (12/05/2026): 31", or how many the result took. */
+export const daysLine = (t: Translate, d: NonNullable<ExamSessionRow["resultDays"]>) => t(d.outOn ? "examCell.daysTook" : "examCell.daysWaiting", { date: isoToDisplayDate(d.lastPaperOn), days: d.days });
+/** Why an old paper was opened with no attempt: the student was not entered for it. A guardian's answer has no reason. */
+export const missedText = (t: Translate, b: { missed?: { sessionName: string; reason?: MissedReason } }) => (b.missed ? (b.missed.reason ? t("examCell.missedLine", { session: b.missed.sessionName, reason: t(MISSED_REASON_KEY[b.missed.reason]) }) : t("examCell.missedLineOnly", { session: b.missed.sessionName })) : null);
 
 export const money = (paise: number, locale: string) => formatPaise(paise, locale as Locale);
 export const when = (iso: string | null, locale: string) => (iso ? formatInZone(new Date(iso), "Asia/Kolkata", { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" }, locale) : "—");
@@ -152,6 +162,7 @@ export function TermResultCard({ result, t, title, actions, note }: { result: Te
         </p>
       ) : null}
       {result.barred?.length ? <p className="mx-5 mb-3 text-sm text-fg">{t("examCell.barredInTerm", { courses: courseNames(result.barred) })}</p> : null}
+      {result.notEntered?.length ? <p className="mx-5 mb-3 text-sm text-fg">{t("examCell.notEnteredInTerm", { courses: courseNames(result.notEntered) })}</p> : null}
       <CardBody className="relative overflow-x-auto p-0" tabIndex={0} role="group">
         <table className="w-full text-sm">
           <thead className="bg-surface-muted text-left text-xs text-fg-muted">

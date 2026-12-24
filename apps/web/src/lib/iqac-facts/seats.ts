@@ -101,7 +101,7 @@ export async function seatYears(schoolId: string, years: readonly number[], zone
   const within = { gte: Math.min(...years), lte: Math.max(...years) };
   const [seatsIn, programmes, rounds, given] = await Promise.all([
     approvedSeats(schoolId),
-    db.programme.findMany({ where: { schoolId }, select: { id: true, intake: true, archivedAt: true } }),
+    db.programme.findMany({ where: { schoolId }, select: { id: true, intake: true, archivedAt: true, startYear: true } }),
     db.admissionRound.findMany({ where: { schoolId, intakeYear: within }, select: { intakeYear: true, programmeId: true, seatsJson: true, seatPlanJson: true } }),
     admissionsOf(schoolId, years, zone),
   ]);
@@ -110,8 +110,8 @@ export async function seatYears(schoolId: string, years: readonly number[], zone
     const here = given.filter((g) => g.year === year);
     const byProgramme = new Map<string, number>();
     for (const g of here) byProgramme.set(g.programmeId, (byProgramme.get(g.programmeId) ?? 0) + 1);
-    // A programme closed since then had its seats in the years it ran: those it was open to the end of, or admitted in.
-    const ran = programmes.filter((p) => !p.archivedAt || p.archivedAt > yearEnd(year) || here.some((g) => g.programmeId === p.id));
+    // A programme closed since then, or first taught later, had its seats in the years it ran: those it was open to the end of, or admitted in. A letter that gives a year seats before the first one speaks for it.
+    const ran = programmes.filter((p) => ((!p.archivedAt || p.archivedAt > yearEnd(year)) && ((p.startYear ?? year) <= year || seatsIn(p, year).from === "letter")) || here.some((g) => g.programmeId === p.id));
     const { seats: setAside, covers } = setAsideIn(rounds.filter((r) => r.intakeYear === year));
     const covered = here.filter((g) => !covers || covers.has(g.programmeId));
     const reserved = covered.filter((g) => isReservedSeat(g.seatKind)).length;

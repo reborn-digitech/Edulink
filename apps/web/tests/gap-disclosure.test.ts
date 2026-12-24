@@ -148,6 +148,26 @@ describe("EXTRA-Q14: the page of a college with other programmes is of its techn
     }
   }, 60_000);
 
+  it("one who belongs to arts and heads it, and looks after management beside it, is of arts alone, as in the ratio", async () => {
+    const [arts, management] = await Promise.all(["ZARTS", "ZMGMT"].map((code) => db.department.findFirstOrThrow({ where: { schoolId: id, code }, select: { id: true, hodMembershipId: true } }))) as [{ id: string; hodMembershipId: string | null }, { id: string; hodMembershipId: string | null }];
+    const [both] = await people(id, "HOD", 1, "Head of both", arts.id);
+    try {
+      await db.department.updateMany({ where: { id: { in: [arts.id, management.id] } }, data: { hodMembershipId: both! } });
+      const listed = names((await disclosureDocument(id, Y)).document);
+      expect(listed).not.toContain("ZZ Head of both 1");
+      // Linked to neither, they are of the first of the two by its code, and that is arts too.
+      await db.departmentFaculty.deleteMany({ where: { schoolId: id, membershipId: both! } });
+      expect(names((await disclosureDocument(id, Y)).document)).not.toContain("ZZ Head of both 1");
+      // Management alone left to them: theirs.
+      await db.department.update({ where: { id: arts.id }, data: { hodMembershipId: null } });
+      expect(names((await disclosureDocument(id, Y)).document)).toContain("ZZ Head of both 1");
+    } finally {
+      await db.department.update({ where: { id: arts.id }, data: { hodMembershipId: arts.hodMembershipId } });
+      await db.department.update({ where: { id: management.id }, data: { hodMembershipId: management.hodMembershipId } });
+      await db.membership.deleteMany({ where: { schoolId: id, id: both! } });
+    }
+  }, 60_000);
+
   it("counts the two teachers whom no department places, without their names, and says whose the tables are", () => {
     expect(sectionOf(doc, L.faculty).paragraphs).toEqual([`${L.teachersNoDepartment}: 2`]);
     expect(JSON.stringify(doc)).not.toContain("Nowhere lecturer");
@@ -203,6 +223,25 @@ describe("EXTRA-Q14: the page of a college with other programmes is of its techn
 });
 
 describe("EXTRA-Q14: whose programmes are the technical council's", () => {
+  it("a technical programme closed within the year keeps its department's teachers in that year's filing, beside its last students, and is not on the page of the day", async () => {
+    const { id } = await college("closed", ["ARTS", "ENGINEERING"]);
+    const [computing, arts] = [await department(id, "ZCOMP"), await department(id, "ZARTS")];
+    await programme(id, arts, "ZBA", { durationYears: 3, intake: 60, regulator: "UGC", stream: "ARTS" });
+    const closed = await programme(id, computing, "ZBE", { durationYears: 4, intake: 60, regulator: "AICTE", stream: "ENGINEERING", archivedAt: new Date(`${Y}-07-10T06:00:00Z`) });
+    await people(id, "FACULTY", 2, "Computing", computing);
+    await people(id, "FACULTY", 1, "Arts", arts);
+    const last = await people(id, "STUDENT", 3, "Last batch");
+    await seat(id, closed, last, Y - 4, 4);
+    await db.membership.updateMany({ where: { id: { in: last } }, data: { leftAt: new Date(`${Y}-07-01T06:00:00Z`) } });
+    const { document } = await disclosureDocument(id, Y, new Date(), "YEAR");
+    expect(names(document)).toEqual(["ZZ Computing 1", "ZZ Computing 2"]);
+    expect(sectionOf(document, L.programmes).table!.rows.map((r) => r[0])).toEqual(["ZBE"]);
+    const { document: page } = await disclosureDocument(id, Y);
+    // None running is said as such, and never as something the college has not recorded.
+    expect(sectionOf(page, L.programmes)).toEqual({ heading: L.programmes, paragraphs: [L.noneOpen] });
+    expect(sectionOf(page, L.faculty)).toEqual({ heading: L.faculty, paragraphs: [L.noneOpen, `${L.teachersNoDepartment}: 2`] });
+  });
+
   it("a college of technical programmes alone keeps every teacher, one of a department without a programme too, and no line is added", async () => {
     const { id } = await college("technical", ["ENGINEERING"]);
     const [mechanical, basic] = [await department(id, "ZMECH"), await department(id, "ZBSH")];
@@ -321,7 +360,7 @@ describe("MONEY-06: the finance section", () => {
   it("the card offers the tick unticked, also while the page shows the totals, and says so", async () => {
     const { getT } = await import("@/lib/i18n/server");
     const t = await getT();
-    const html = renderToStaticMarkup(createElement(ToastProvider, null, createElement(DisclosureCard, { t, locale: "en", disclosure: { publishedAt: new Date().toISOString(), url: "/x", finance: true }, applies: true, canEdit: true })));
+    const html = renderToStaticMarkup(createElement(ToastProvider, null, createElement(DisclosureCard, { t, locale: "en", zone: "Asia/Kolkata", disclosure: { publishedAt: new Date().toISOString(), url: "/x", finance: true }, applies: true, canEdit: true })));
     const box = html.match(/<input[^>]*name="finance"[^>]*>/)![0];
     expect(box).toContain('value="1"');
     expect(box).not.toContain("checked");

@@ -3,6 +3,7 @@ import { attendAgainSchema, RESULT_CLASSES, resultClassSchema } from "./college-
 import { seatKindSchema, seatShareSchema, socialCategorySchema } from "./college-office";
 import { registerAbsenceNoteSchema } from "./family-care";
 import { marksPlanSchema, partRateSchema } from "./marks-plan";
+import { programmeFactsShape } from "./programme-facts";
 import { streamSchema } from "./streams";
 
 /**
@@ -26,8 +27,13 @@ const iso = z.string().datetime();
 const dateKey = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "date");
 const code = z.string().trim().min(1).max(20).regex(/^[A-Za-z0-9][A-Za-z0-9\-/.]*$/, "code");
 
-export const PROGRAMME_LEVELS = ["UG", "PG", "DIPLOMA"] as const;
+export const PROGRAMME_LEVELS = ["UG", "PG", "DIPLOMA", "CERTIFICATE", "PG_DIPLOMA", "INTEGRATED", "DOCTORATE"] as const;
 export const programmeLevelSchema = z.enum(PROGRAMME_LEVELS);
+export type ProgrammeLevel = z.infer<typeof programmeLevelSchema>;
+/** A phone installed before December 2026 knows three levels and refuses a list that holds another: it is sent the nearest one, and the level itself goes in `levelNow`. */
+export const LEVEL_FOR_OLD_PHONES: Record<ProgrammeLevel, "UG" | "PG" | "DIPLOMA"> = { UG: "UG", PG: "PG", DIPLOMA: "DIPLOMA", CERTIFICATE: "DIPLOMA", PG_DIPLOMA: "PG", INTEGRATED: "UG", DOCTORATE: "PG" };
+/** A first degree, by itself or with a second one in the same course, as a five-year law course is. */
+export const FIRST_DEGREE_LEVELS: readonly string[] = ["UG", "INTEGRATED"] satisfies ProgrammeLevel[];
 /**
  * The regulator a programme answers to; its attendance rule follows (AICTE and UGC 75 %, PCI 80 %, BCI 70 %).
  * The streams (5 Oct 2026, ./streams.ts) added the Council of Architecture (COA), the National Medical
@@ -73,7 +79,7 @@ export function attendanceByKind(programme: { regulator: string; level: string }
  * Legal Education 2008, rule 12): 65 in the subject and 70 over all subjects together.
  */
 export function condoneRule(programme: { regulator: string; level: string }): { subject: number; overall: number } | null {
-  return programme.regulator === "BCI" && programme.level === "UG" ? { subject: 65, overall: 70 } : null;
+  return programme.regulator === "BCI" && FIRST_DEGREE_LEVELS.includes(programme.level) ? { subject: 65, overall: 70 } : null;
 }
 export const COURSE_KINDS = ["CORE", "ELECTIVE", "MINOR", "HONOURS", "OPEN"] as const;
 export const courseKindSchema = z.enum(COURSE_KINDS);
@@ -99,8 +105,9 @@ export const courseFileItemKindSchema = z.enum(COURSE_FILE_ITEM_KINDS);
 /**
  * The awards of NEP's multiple exits (UGC curriculum and credit framework): a certificate after a year, a diploma after two, the degree after three, honours after four.
  * ADVANCED_DIPLOMA is the B.Voc's second step (TA-496): diploma after year 1, advanced diploma after year 2, the degree after year 3.
+ * PG_DIPLOMA is for a master's student who leaves after the first year (UGC's framework for postgraduate programmes).
  */
-export const EXIT_AWARDS = ["CERTIFICATE", "DIPLOMA", "DEGREE", "HONOURS_DEGREE", "ADVANCED_DIPLOMA"] as const;
+export const EXIT_AWARDS = ["CERTIFICATE", "DIPLOMA", "DEGREE", "HONOURS_DEGREE", "ADVANCED_DIPLOMA", "PG_DIPLOMA"] as const;
 export const exitAwardSchema = z.enum(EXIT_AWARDS);
 /** The UGC's ten-point letter grades; a scheme's table maps each to its points and lowest percentage. */
 export const GRADE_LETTERS = ["O", "A+", "A", "B+", "B", "C", "P", "F", "AB"] as const;
@@ -120,6 +127,8 @@ export type EntryKind = z.infer<typeof entryKindSchema>;
 export const ENTRY_KIND_YEAR: Partial<Record<EntryKind, number>> = { FIRST_YEAR: 1, LATERAL: 2, SECOND_YEAR_VACANT: 2 };
 /** Seats on one page of the list of those whose way of entry is not said, and the most that one save answers. */
 export const ENTRY_LIST_PAGE = 100;
+/** So many seats a page of the list of students holds, where the caller asks for a page. */
+export const SEATS_PAGE = 50;
 /** Whether a course's seats are those of an approval letter or the number typed on the course. */
 export const SEATS_FROM = ["letter", "typed"] as const;
 export const seatsFromSchema = z.enum(SEATS_FROM);
@@ -130,6 +139,11 @@ export type SeatsFrom = z.infer<typeof seatsFromSchema>;
 /** `extraCredits`: what the scheme asks over and above `credits` of a student who leaves here (skill courses under the UGC's 2025 regulations, 11.1 and 11.2); 0 where it asks none. */
 export const exitPointSchema = z.object({ afterYear: z.number().int().min(1).max(5), award: exitAwardSchema, credits: z.number().int().min(1).max(400), extraCredits: z.number().int().min(0).max(100).optional() });
 export type ExitPoint = z.infer<typeof exitPointSchema>;
+/** The exits as an answer to a phone carries them: one installed before December 2026 does not know the postgraduate diploma, so where there is one the whole list goes in `exits` beside those it knows. */
+export const exitsForPhones = (exits: readonly ExitPoint[]): { exitPoints: ExitPoint[]; exits?: ExitPoint[] } => {
+  const known = exits.filter((e) => e.award !== "PG_DIPLOMA");
+  return { exitPoints: known, ...(known.length < exits.length ? { exits: [...exits] } : {}) };
+};
 /**
  * Whether an exit's credits are a figure somebody entered. Until 22 December 2026 the web form wrote 40 times the year by
  * itself, whatever the scheme asked: such a figure, with no extra credits beside it, is not shown until the office enters it.
@@ -214,7 +228,7 @@ export const academicsSettingsSchema = z.object({
 export type AcademicsSettings = z.infer<typeof academicsSettingsSchema>;
 
 export const departmentSchema = z.object({ id: cuid, code: z.string(), name: z.string(), hodMembershipId: cuid.nullable(), hodName: z.string().nullable(), condoneFloorPercent: z.number().int(), faculty: z.number().int(), students: z.number().int() });
-export const programmeSchema = z.object({ id: cuid, departmentId: cuid, code: z.string(), name: z.string(), level: programmeLevelSchema, durationYears: z.number().int(), intake: z.number().int(), regulator: regulatorSchema, attendanceThreshold: z.number().int(), exitPoints: z.array(exitPointSchema), /** The college stream the programme belongs to (5 Oct 2026); null until the registrar picks one. Optional so an older server's answer still parses. */ stream: streamSchema.nullable().default(null), /** The most years from the day of admission to the end; null: none set. */ maxYears: z.number().int().nullable().optional(), /** Where `intake` comes from, for the running session. */ seatsFrom: seatsFromSchema.optional() });
+export const programmeSchema = z.object({ id: cuid, departmentId: cuid, code: z.string(), name: z.string(), level: programmeLevelSchema, durationYears: z.number().int(), intake: z.number().int(), regulator: regulatorSchema, attendanceThreshold: z.number().int(), exitPoints: z.array(exitPointSchema), /** The college stream the programme belongs to (5 Oct 2026); null until the registrar picks one. Optional so an older server's answer still parses. */ stream: streamSchema.nullable().default(null), /** The most years from the day of admission to the end; null: none set. */ maxYears: z.number().int().nullable().optional(), /** Where `intake` comes from, for the running session. */ seatsFrom: seatsFromSchema.optional(), /** The level itself, where `level` is the nearest one an older phone knows. */ levelNow: programmeLevelSchema.optional(), /** Every exit, where `exitPoints` leaves one out for the same reason. */ exits: z.array(exitPointSchema).optional(), ...programmeFactsShape });
 export const schemeSchema = z.object({ id: cuid, programmeId: cuid, name: z.string(), effectiveYear: z.number().int(), gradingTable: z.array(gradeRowSchema), passingRules: passingRulesSchema, /** The whole table (22 Dec 2026): over the API, `gradingTable` holds only the rows with the UGC's letters, since a phone built before any letter was taken refuses the answer over another. */ grades: z.array(gradeRowSchema).optional() });
 export const courseSchema = z.object({ id: cuid, schemeId: cuid, code: z.string(), name: z.string(), semester: z.number().int(), creditsL: z.number().int(), creditsT: z.number().int(), creditsP: z.number().int(), credits: z.number().int(), kind: courseKindSchema, outcomes: z.array(outcomeSchema), mapping: z.array(z.object({ coCode: z.string(), poCode: z.string(), level: z.number().int().min(1).max(3) })), /** The course's own parts and pass marks; null: as the scheme. */ marksPlan: marksPlanSchema.nullable().optional(), /** It carries no credit: it must be passed and does not touch the average. */ noCredit: z.boolean().optional() });
 export const termSchema = z.object({ id: cuid, name: z.string(), academicYear: z.string(), startsOn: dateKey, endsOn: dateKey, registrationOpensOn: dateKey, registrationClosesOn: dateKey, registrationOpen: z.boolean() });
@@ -236,6 +250,8 @@ export const academicsStructureSchema = z.object({
   divisions: z.array(divisionSchema),
   periods: z.array(periodSchema),
   faculty: z.array(facultyRowSchema),
+  /** Programmes the college has closed, for the office to open again: they, their schemes, courses and divisions are in none of the lists above. */
+  closedProgrammes: z.array(z.object({ id: cuid, code: z.string(), name: z.string(), closedOn: dateKey })).optional(),
   canEdit: z.boolean(),
 });
 export type AcademicsStructure = z.infer<typeof academicsStructureSchema>;
@@ -263,6 +279,7 @@ export const programmeSaveSchema = z.object({
   exitPoints: z.array(exitPointSchema).max(6),
   /** The most years from the day of admission; null takes it away, left out it stays. */
   maxYears: z.number().int().min(1).max(20).nullable().optional(),
+  ...programmeFactsShape,
 });
 /** THE SEATS OF A YEAR (RANK-05): a FilingWorksheet row a year holds them, by programme (approval-seats.ts of the web app). Like TEACHERS_COUNTED it stays out of the councils' WORKSHEET_KINDS. */
 export const APPROVED_SEATS_KIND = "APPROVED_SEATS";
@@ -324,9 +341,13 @@ export const seatSaveSchema = z.object({
   entryYearOfStudy: z.number().int().min(1).max(6).nullable().optional(),
 });
 export const seatSchema = z.object({ studentMembershipId: cuid, name: z.string(), studentCode: z.string().nullable(), programmeId: cuid, programmeCode: z.string(), schemeId: cuid, entryYear: z.number().int(), yearOfStudy: z.number().int(), semester: z.number().int(), divisionId: cuid.nullable(), divisionName: z.string().nullable(), rollNumber: z.number().int().nullable(), prn: z.string().nullable(), status: seatStatusSchema, /** As the record and the enrolment have them; null while not on record. */ socialCategory: z.string().nullable().optional(), seatKind: z.string().nullable().optional(), seatShare: z.string().nullable().optional(), /** One of ENTRY_KINDS, as a plain string; null: not said. */ entryKind: z.string().nullable().optional(), entryYearOfStudy: z.number().int().nullable().optional() });
-export const seatsSchema = z.object({ seats: z.array(seatSchema), unseated: z.array(z.object({ studentMembershipId: cuid, name: z.string(), studentCode: z.string().nullable() })), /** Seats of the reader's reach whose way of entry is not said, a cancelled admission left out. */ entryNotSaid: z.number().int().optional(), /** How many there are in all, where a list above stops short of it. */ seatsTotal: z.number().int().optional(), unseatedTotal: z.number().int().optional() });
-/** `entry=NOT_SAID`: only the seats whose way of entry is not said, ENTRY_LIST_PAGE to a page. */
-export const seatsQuerySchema = z.object({ programmeId: cuid.optional(), entry: z.literal("NOT_SAID").optional(), page: z.coerce.number().int().min(1).max(10_000).optional() });
+export const seatsSchema = z.object({ seats: z.array(seatSchema), unseated: z.array(z.object({ studentMembershipId: cuid, name: z.string(), studentCode: z.string().nullable() })), /** Seats of the reader's reach whose way of entry is not said, a cancelled admission left out. */ entryNotSaid: z.number().int().optional(), /** How many there are in all, where a list above stops short of it. */ seatsTotal: z.number().int().optional(), unseatedTotal: z.number().int().optional(), /** The page answered, where one was asked for: past the end it is the last. */ page: z.number().int().optional() });
+/**
+ * `entry=NOT_SAID`: only the seats whose way of entry is not said, ENTRY_LIST_PAGE to a page. Otherwise `q` (every word of
+ * it in the name, the student's code or the PRN), `divisionId` and `studentMembershipId` narrow the list, and with `page`
+ * it comes SEATS_PAGE at a time.
+ */
+export const seatsQuerySchema = z.object({ programmeId: cuid.optional(), divisionId: cuid.optional(), studentMembershipId: cuid.optional(), q: z.string().trim().max(80).optional(), entry: z.literal("NOT_SAID").optional(), page: z.coerce.number().int().min(1).max(10_000).optional() });
 /** One way of entry for the students named. It fills in what is not said and changes no answer that is on record. */
 export const seatEntriesSaveSchema = z.object({ studentMembershipIds: z.array(cuid).min(1).max(ENTRY_LIST_PAGE), entryKind: entryKindSchema, entryYearOfStudy: z.number().int().min(1).max(6).nullable().optional() });
 export const seatEntriesSavedSchema = z.object({ /** Filled in now. */ saved: z.number().int(), /** Answered already, and left as they stood. */ kept: z.number().int() });
@@ -496,7 +517,18 @@ export const offeringSaveSchema = z.object({
   practicalHours: z.number().int().min(0).max(20),
   roomId: cuid.nullable(),
   capacity: z.number().int().min(1).max(2000).nullable(),
+  /** Where the teacher changes: the first day the new one teaches, today when left out, never later than today. The lectures before it stay with whoever taught them. */
+  teacherFrom: dateKey.optional(),
 });
+/** Who taught an offering before its teacher of today and the last day of each, the oldest first (CourseOffering.teachersBeforeJson). */
+export const teachersBeforeSchema = z.array(z.object({ membershipId: cuid, until: dateKey })).max(60);
+export type TeacherBefore = z.infer<typeof teachersBeforeSchema>[number];
+
+/** An entry of the college's structure made by mistake, taken off while nothing uses it. */
+export const ACADEMIC_ENTRY_KINDS = ["PROGRAMME", "SCHEME", "COURSE", "TERM", "ROOM", "DIVISION", "OFFERING"] as const;
+export type AcademicEntryKind = (typeof ACADEMIC_ENTRY_KINDS)[number];
+export const academicEntryRemoveSchema = z.object({ kind: z.enum(ACADEMIC_ENTRY_KINDS), id: cuid });
+export const programmeCloseSchema = z.object({ closed: z.boolean() });
 
 /* ------------------------------------------------------------- timetable */
 
@@ -539,6 +571,8 @@ export const registrationViewSchema = z.object({
   attendAgain: z.array(attendAgainSchema).optional(),
   offerings: z.array(registrationOfferingSchema),
   exitPoints: z.array(exitPointSchema),
+  /** Every exit, where `exitPoints` leaves one out that an older phone does not know. */
+  exits: z.array(exitPointSchema).optional(),
   creditsEarned: z.number().int(),
 });
 export type RegistrationView = z.infer<typeof registrationViewSchema>;
@@ -727,12 +761,26 @@ export const facultyHomeSchema = z.object({
   toModerate: z.array(z.object({ componentId: cuid, offeringId: cuid, courseCode: z.string(), name: z.string(), facultyName: z.string().nullable() })),
 });
 export type FacultyHome = z.infer<typeof facultyHomeSchema>;
+const deptResultsSchema = z.object({
+  termName: z.string(),
+  appeared: z.number().int(),
+  passed: z.number().int(),
+  passRatePercent: z.number(),
+  byCourse: z.array(z.object({ key: z.string(), label: z.string(), appeared: z.number().int(), passed: z.number().int(), passRatePercent: z.number(), parts: z.array(partRateSchema).optional() })),
+  toppers: z.array(z.object({ studentMembershipId: z.string(), name: z.string(), sgpa: z.number() })),
+  openBacklogs: z.number().int(),
+  /** Papers sat again in a repeat examination of the term, counted apart from the figures above; null when none was. Absent from an older server. */
+  repeat: z.object({ appeared: z.number().int(), passed: z.number().int() }).nullable().optional(),
+});
+
 export const hodHomeSchema = z.object({
+  /** The first of the departments they head; `departments` names them all, and every list and figure here is of all of them. */
   department: z.object({ id: cuid, code: z.string(), name: z.string() }).nullable(),
+  departments: z.array(z.object({ id: cuid, code: z.string(), name: z.string() })).optional(),
   term: termSchema.nullable(),
   load: offeringsSchema.shape.load,
   ratio: offeringsSchema.shape.ratios,
-  offerings: z.array(facultyOfferingSchema.extend({ facultyName: z.string().nullable() })),
+  offerings: z.array(facultyOfferingSchema.extend({ facultyName: z.string().nullable(), departmentId: cuid.optional() })),
   /** Students below the rule and not condoned, each counted once; `defaulterCourses` counts them course by course. */
   defaulters: z.number().int(),
   defaulterCourses: z.number().int().optional(),
@@ -749,20 +797,9 @@ export const hodHomeSchema = z.object({
    * The department's results for the latest term the exam cell published (the exams module's
    * `resultsForDepartment`, wired by the integration builder, 4 Oct 2026); null before any publication.
    */
-  results: z
-    .object({
-      termName: z.string(),
-      appeared: z.number().int(),
-      passed: z.number().int(),
-      passRatePercent: z.number(),
-      byCourse: z.array(z.object({ key: z.string(), label: z.string(), appeared: z.number().int(), passed: z.number().int(), passRatePercent: z.number(), parts: z.array(partRateSchema).optional() })),
-      toppers: z.array(z.object({ studentMembershipId: z.string(), name: z.string(), sgpa: z.number() })),
-      openBacklogs: z.number().int(),
-      /** Papers sat again in a repeat examination of the term, counted apart from the figures above; null when none was. Absent from an older server. */
-      repeat: z.object({ appeared: z.number().int(), passed: z.number().int() }).nullable().optional(),
-    })
-    .nullable()
-    .optional(),
+  results: deptResultsSchema.nullable().optional(),
+  /** Each department's results apart, where they head more than one (`results` is then the first that has any). */
+  resultsBy: z.array(z.object({ departmentId: cuid, name: z.string(), results: deptResultsSchema.nullable() })).optional(),
 });
 export type HodHome = z.infer<typeof hodHomeSchema>;
 export const studentAcademicsSchema = z.object({

@@ -169,7 +169,10 @@ describe("NAAC-08: what the college spent", () => {
     await typed({ ...BY_YEAR, NON_SALARY_EXPENDITURE_LAKHS: { value: 999 } });
     const aqar = await buildFiling(c.spend, "AQAR", Y, c.cycle);
     expect(section(aqar.body, "Expenditure by financial year")?.table?.rows).toEqual([["2025-26", "50", "6", "3"]]);
-    expect(aqar.figures["4.1.2"]).toBe(12);
+    // Infrastructure is 4.1.4 of the yearly form, 4.1.2 of the self-study.
+    // The yearly form asks the amount in lakhs, so that is its figure; the share stands beside it.
+    expect(aqar.figures["4.1.4"]).toBe(6);
+    expect(aqar.body).toContain('"6 (12 %)"');
     const ssr = await buildFiling(c.spend, "SSR", Y, c.cycle);
     const rows = section(ssr.body, "Expenditure by financial year")!.table!.rows;
     expect(rows).toHaveLength(6);

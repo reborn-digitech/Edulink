@@ -6,6 +6,7 @@ import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ActionForm } from "@/components/ui/action-form";
 import { CheckboxField } from "@/components/ui/field";
+import { dateKeyInZone } from "@/lib/dates";
 import { DisclosedCommittees, DisclosedLetters } from "@/components/iqac/disclosed";
 import { day } from "@/components/iqac/parts";
 import { disclosureAction } from "@/app/(app)/iqac/actions";
@@ -15,12 +16,12 @@ import { disclosureAction } from "@/app/(app)/iqac/actions";
  * published before they stopped bringing it keeps its card, with the take-down only (TA-265). Before the button stand the
  * letters and the names that a publishing would put in public.
  */
-export function DisclosureCard({ t, locale, disclosure, applies, canEdit }: { t: Translate; locale: string; disclosure: { publishedAt: string | null; url: string; finance?: boolean; goesOut?: DisclosureGoesOut }; applies: boolean; canEdit: boolean }) {
+export function DisclosureCard({ t, locale, zone, disclosure, applies, canEdit }: { t: Translate; locale: string; zone: string; disclosure: { publishedAt: string | null; url: string; finance?: boolean; goesOut?: DisclosureGoesOut }; applies: boolean; canEdit: boolean }) {
   return (
     <Card>
       <CardHeader icon={<GlobeIcon weight="duotone" className="size-5" />} title={t("iqac.disclosureTitle")} description={t("iqac.disclosureIntro")} />
       <CardBody className="flex flex-wrap items-center gap-3 text-sm">
-        <span>{disclosure.publishedAt ? t("iqac.disclosurePublished", { date: day(disclosure.publishedAt.slice(0, 10), locale), url: disclosure.url }) : t("iqac.disclosureOff")}</span>
+        <span>{disclosure.publishedAt ? t("iqac.disclosurePublished", { date: day(dateKeyInZone(new Date(disclosure.publishedAt), zone), locale), url: disclosure.url }) : t("iqac.disclosureOff")}</span>
         {disclosure.finance ? <span>{t("iqac.disclosureFinanceShown")}</span> : null}
         {disclosure.publishedAt ? (
           <Button asChild size="sm" variant="secondary">

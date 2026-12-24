@@ -52,7 +52,8 @@ const shown = (key: string) => {
 const STREAM_PAGES: Record<string, string[]> = {
   COLLEGE_ADMIN: ["/admin/stream-records/lab-batches", "/admin/stream-records/moot-courts", "/admin/stream-records/practicals", "/duties/lab", "/duties/nss", "/duties/ncc", "/duties/research", "/duties/exam-squad", "/duties/anti-ragging", "/iqac/documents/nba", "/iqac/documents/bci"],
   COLLEGE_PRINCIPAL: ["/admin/stream-records", "/admin/stream-records/lab-batches", "/duties/lab", "/iqac/documents"],
-  IQAC: ["/iqac/documents/pci", "/iqac/documents/ncte"],
+  // The yearly report to NAAC and the national survey, which their cards open (24 Dec 2026).
+  IQAC: ["/iqac/documents/pci", "/iqac/documents/ncte", "/iqac/documents/yearly", "/iqac/documents/survey"],
   HOD: ["/hod/nba"],
 };
 

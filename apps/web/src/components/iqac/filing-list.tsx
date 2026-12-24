@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { EmptyState } from "@/components/ui/states";
 import { ActionForm } from "@/components/ui/action-form";
+import { dateKeyInZone } from "@/lib/dates";
 import { day, keyed } from "@/components/iqac/parts";
 import { paperTotalWords } from "@/components/iqac/nba-total";
 import { FiledFacts, FiledForm, PointsLink } from "@/components/iqac/filed-facts";
@@ -15,7 +16,7 @@ import { submitFilingAction } from "@/app/(app)/iqac/actions";
 type CollegeFilings = Awaited<ReturnType<typeof listFilings>>;
 
 /** The filings made so far, or where to make the first. */
-export function FilingList({ t, locale, filings, council, points, today, back }: { t: Translate; locale: string; filings: CollegeFilings; council: CouncilOverview; points: Map<string, PointCount>; today: string; back: string }) {
+export function FilingList({ t, locale, filings, council, points, today, zone, back }: { t: Translate; locale: string; filings: CollegeFilings; council: CouncilOverview; points: Map<string, PointCount>; today: string; /** The college's time zone: a sheet made after midnight in India is of that day. */ zone: string; back: string }) {
   if (filings.items.length === 0) {
     return (
       <EmptyState
@@ -33,7 +34,7 @@ export function FilingList({ t, locale, filings, council, points, today, back }:
   const named = new Map([...council.nbaDepartments, ...(council.nbaDiplomaDepartments ?? []), ...(council.nbaProgrammes ?? [])].map((d) => [d.id, `${d.code} ${d.name}`]));
   // An engineering report is a programme's; one in the former format is its department's, and is named so once a present format is open here.
   const subject = (f: CollegeFilings["items"][number]) => (f.programmeId ? (named.get(f.programmeId) ?? "") : f.departmentId ? [named.get(f.departmentId) ?? "", ...(council.nbaProgrammes ? [t("nbaReport.former")] : [])].filter(Boolean).join(" · ") : null);
-  const card = (f: CollegeFilings["items"][number]) => <FilingCard key={f.id} t={t} locale={locale} filing={f} subject={subject(f)} canGenerate={filings.canGenerate} points={points.get(f.id)} today={today} back={back} />;
+  const card = (f: CollegeFilings["items"][number]) => <FilingCard key={f.id} t={t} locale={locale} filing={f} subject={subject(f)} canGenerate={filings.canGenerate} points={points.get(f.id)} today={today} zone={zone} back={back} />;
   const former = council.nbaProgrammes ? filings.items.filter((f) => f.kind === "NBA_SAR" && !f.programmeId) : [];
   return (
     <div className="space-y-3">
@@ -50,14 +51,14 @@ export function FilingList({ t, locale, filings, council, points, today, back }:
 }
 
 /** One filing: its fingerprint and headline figures, its file, and what may be done with it next. `subject`: what an NBA report is of, null for a filing of the whole college. */
-function FilingCard({ t, locale, filing: f, subject, canGenerate, points, today, back }: { t: Translate; locale: string; filing: CollegeFilings["items"][number]; subject: string | null; canGenerate: boolean; points: PointCount | undefined; today: string; back: string }) {
+function FilingCard({ t, locale, filing: f, subject, canGenerate, points, today, zone, back }: { t: Translate; locale: string; filing: CollegeFilings["items"][number]; subject: string | null; canGenerate: boolean; points: PointCount | undefined; today: string; zone: string; back: string }) {
   const tt = keyed(t);
   const total = f.programmeId ? paperTotalWords(t, f.figures) : null;
   return (
     <Card data-testid={`filing-${f.id}`}>
       <CardHeader
         title={[tt("iqac.filingKind." + f.kind), subject ? ` · ${subject}` : "", " · ", f.year, "-", (String((f.year + 1) % 100).padStart(2, "0"))].join("")}
-        description={[day(f.generatedAt.slice(0, 10), locale), " · ", f.format, " · ", t("iqac.hashLabel"), " ", f.hash.slice(0, 16)].join("")}
+        description={[day(dateKeyInZone(new Date(f.generatedAt), zone), locale), " · ", f.format, " · ", t("iqac.hashLabel"), " ", f.hash.slice(0, 16)].join("")}
         action={<Badge tone={f.status === "FILED" || f.status === "SIGNED_OFF" ? "ok" : f.status === "RETURNED" ? "warn" : "neutral"}>{tt("iqac.filingStatus." + f.status)}</Badge>}
       />
       <CardBody className="space-y-3 text-sm">
@@ -70,7 +71,7 @@ function FilingCard({ t, locale, filing: f, subject, canGenerate, points, today,
             .join(" · ")}
         </p>
         {f.principalNote ? <p>{t("iqac.principalNoteLabel", { note: f.principalNote })}</p> : null}
-        {f.signedOffAt ? <p>{t("iqac.signedOn", { date: day(f.signedOffAt.slice(0, 10), locale) })}</p> : null}
+        {f.signedOffAt ? <p>{t("iqac.signedOn", { date: day(dateKeyInZone(new Date(f.signedOffAt), zone), locale) })}</p> : null}
         {/* The council's questions are asked of what it holds; a draft with points already under it leads to them too. */}
         {f.status === "FILED" ? <FiledFacts t={t} locale={locale} filing={f} points={points} /> : points ? <PointsLink t={t} under={{ filingId: f.id }} count={points} /> : null}
         <div className="flex flex-wrap items-end gap-2">

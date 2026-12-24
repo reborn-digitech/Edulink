@@ -18,6 +18,8 @@ import { IqacFlash, NotAScore, day } from "@/components/iqac/parts";
 import { NaacInsightsSection } from "@/components/iqac/insights";
 import { yearsLine } from "@/components/iqac/predictor-cycle";
 import { naacInsights } from "@/lib/iqac-insights";
+import { dateKeyInZone } from "@/lib/dates";
+import { schoolZone } from "@/lib/school-zone";
 import { signoffAction } from "../../iqac/actions";
 import { ActionForm } from "@/components/ui/action-form";
 import { NbaToSign } from "@/components/iqac/nba-to-sign";
@@ -50,7 +52,7 @@ export default async function AccreditationPage({ searchParams }: { searchParams
       </div>
     );
   }
-  const [o, filings, points] = await Promise.all([iqacOverview(ctx), listFilings(ctx), pointsPerFiling(ctx.schoolId)]);
+  const [o, filings, points, zone] = await Promise.all([iqacOverview(ctx), listFilings(ctx), pointsPerFiling(ctx.schoolId), schoolZone(ctx.schoolId)]);
   const waiting = filings.items.filter((f) => f.status === "AWAITING_SIGNOFF");
   const filed = filings.items.filter((f) => f.status === "FILED");
   const subjects = await subjectsOfFilings(ctx.schoolId, [...waiting, ...filed.slice(0, FILED_SHOWN)], t);
@@ -87,12 +89,12 @@ export default async function AccreditationPage({ searchParams }: { searchParams
                 <input type="hidden" name="back" value={back} />
                 <input type="hidden" name="filingId" value={f.id} />
                 <p className="text-sm font-medium">
-                  {[t(`iqac.filingKind.${f.kind}` as TranslationKey), subjects.get(f.id), sessionOf(f.year), day(f.generatedAt.slice(0, 10), locale)].filter(Boolean).join(" · ")}{" "}
+                  {[t(`iqac.filingKind.${f.kind}` as TranslationKey), subjects.get(f.id), sessionOf(f.year), day(dateKeyInZone(new Date(f.generatedAt), zone), locale)].filter(Boolean).join(" · ")}{" "}
                   <a className="text-accent-strong underline" href={`/api/v1/iqac/filings/${f.id}/file`}>
                     {t("iqac.download")}
                   </a>
                 </p>
-                {f.programmeId ? <NbaToSign t={t} locale={locale} filing={f} /> : null}
+                {f.programmeId ? <NbaToSign t={t} locale={locale} zone={zone} filing={f} /> : null}
                 <TextAreaField name="note" label={t(f.kind === "AQAR" ? "iqac.signNoteField" : "iqac.signNoteFieldPaper")} />
                 <div className="flex flex-wrap gap-2">
                   <Button type="submit" name="decision" value="SIGN" size="sm">

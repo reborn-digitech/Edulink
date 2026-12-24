@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ClipboardTextIcon, GavelIcon, FileTextIcon, LockIcon, TargetIcon } from "@phosphor-icons/react/ssr";
-import { COURSE_FILE_ITEM_KINDS, INTERNAL_KINDS, SINGLE_CLASS_KINDS } from "@edulink/contracts";
+import { COURSE_FILE_ITEM_KINDS, INTERNAL_KINDS, SINGLE_CLASS_KINDS, type InternalSheet } from "@edulink/contracts";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
@@ -25,8 +25,9 @@ import { db } from "@/lib/db";
 import { getLocale, getT } from "@/lib/i18n/server";
 import { coverageLineText } from "@/lib/count-copy";
 import type { ActiveContext } from "@/lib/session";
-import { addItemAction, addSingleClassAction, lockAction, moderateAction, releaseAction, removeSingleClassAction, reviewAction, saveComponentAction, saveMarksAction, savePlanAction } from "../../actions";
+import { addItemAction, addSingleClassAction, lockAction, moderateAction, releaseAction, removeComponentAction, removeSingleClassAction, reviewAction, saveComponentAction, saveMarksAction, savePlanAction } from "../../actions";
 import { ActionForm } from "@/components/ui/action-form";
+import { ConfirmSubmit } from "@/components/ui/confirm-submit";
 import { TableScroll } from "@/components/ui/table-scroll";
 import { fieldClass } from "@/components/ui/field-class";
 
@@ -192,6 +193,40 @@ function FileTab({ t, file }: { t: T; file: Awaited<ReturnType<typeof courseFile
   );
 }
 
+/** A test's name, kind, marks and outcomes put right; one nobody has a mark in can be taken off. */
+function ComponentChange({ t, offeringId, component: k, parts }: { t: T; offeringId: string; component: InternalSheet["components"][number]; parts: InternalSheet["parts"] }) {
+  return (
+    <details className="w-full">
+      <summary className="cursor-pointer font-medium text-fg">{t("academics.changeTest")}</summary>
+      <div className="mt-2 space-y-3">
+        {k.moderated ? <p className="text-fg-muted">{t("academics.changeTestHint")}</p> : null}
+        <ActionForm action={saveComponentAction} className="grid gap-3 sm:grid-cols-6">
+          <input type="hidden" name="offeringId" value={offeringId} />
+          <input type="hidden" name="id" value={k.id} />
+          <TextField className="sm:col-span-2" label={t("academics.fieldName")} name="name" required maxLength={80} defaultValue={k.name} />
+          <SelectField label={t("academics.fieldKind")} name="kind" defaultValue={k.kind}>
+            {INTERNAL_KINDS.map((x) => <option key={x} value={x}>{t(INTERNAL_KIND_KEY[x]!)}</option>)}
+          </SelectField>
+          <TextField label={t("academics.fieldMaxMarks")} name="maxMarks" type="number" min={1} max={500} defaultValue={k.maxMarks} />
+          <TextField label={t("academics.fieldWeight")} name="weight" type="number" min={1} max={200} defaultValue={k.weight} />
+          <TextField label={t("academics.fieldCoCodes")} name="coCodes" defaultValue={k.coCodes.join(", ")} />
+          <PartSelect t={t} parts={parts} value={k.partKey ?? ""} className="sm:col-span-2" />
+          <div>
+            <Button type="submit" size="sm">{t("common.save")}</Button>
+          </div>
+        </ActionForm>
+        {k.enteredCount === 0 ? (
+          <ActionForm action={removeComponentAction}>
+            <input type="hidden" name="offeringId" value={offeringId} />
+            <input type="hidden" name="componentId" value={k.id} />
+            <ConfirmSubmit size="sm" variant="secondary" confirm={t("academics.removeConfirm", { name: k.name })}>{t("academics.removeEntry", { name: k.name })}</ConfirmSubmit>
+          </ActionForm>
+        ) : null}
+      </div>
+    </details>
+  );
+}
+
 async function MarksTab({ t, offeringId, ctx }: { t: T; offeringId: string; ctx: Ctx }) {
   const sheet = await internalSheet(ctx, offeringId);
   // With one part its figure is the total.
@@ -231,6 +266,7 @@ async function MarksTab({ t, offeringId, ctx }: { t: T; offeringId: string; ctx:
                     </form>
                   ) : null}
                 </span>
+                {sheet.canEnter && !k.released ? <ComponentChange t={t} offeringId={offeringId} component={k} parts={sheet.parts} /> : null}
               </li>
             ))}
           </ul>

@@ -48,6 +48,9 @@ import { remindCases } from "./cases/reminders";
 // approvals (24 Dec 2026): papers running out and points falling due, told each morning.
 import { remindApprovals } from "./approval-reminders";
 // end approvals
+// results on time (24 Dec 2026): a result not out 25, 30 and 45 days after the last paper.
+import { remindResultDays } from "./exam-result-days";
+// end results on time
 import { translator, type TranslationKey } from "@/lib/i18n/dictionary";
 
 /**
@@ -105,6 +108,9 @@ export type JobName = "notifications:tidy" | "digest:weekly" | "files:reclaim" |
   // case desk (24 Dec 2026)
   | "cases:remind"
   // end case desk
+  // results on time (24 Dec 2026)
+  | "exams:result-days"
+  // end results on time
   ;
 
 /**
@@ -643,6 +649,23 @@ export const JOBS: Record<JobName, JobSpec> = {
     run: async ({ now, scope }) => ({ summary: await remindCases(now, scope?.schoolIds ? { schoolIds: scope.schoolIds } : {}) }),
   },
   // end case desk
+  // results on time (24 Dec 2026)
+  "exams:result-days": {
+    name: "exams:result-days",
+    // 08:20 daily: at each college with the exam cell on, a session whose result is not out on the 25th, 30th or 45th
+    // day after its last paper is told to the controllers, and on the 45th to the principal, once for each stage
+    // (src/lib/exam-result-days.ts remindResultDays). A morning missed is made up by the next.
+    schedule: "20 8 * * *",
+    describeKey: "root.jobDescResultDays",
+    maxRunMs: HOUR,
+    expectEveryMs: 2 * DAY,
+    narrows: ["schoolIds"],
+    run: async ({ now, scope }) => {
+      const { colleges, sessions, people, perSchool } = await remindResultDays(now, scope?.schoolIds ? { schoolIds: scope.schoolIds } : {});
+      return { summary: { colleges, sessions, people }, perSchool };
+    },
+  },
+  // end results on time
 };
 
 export const JOB_NAMES = Object.keys(JOBS) as JobName[];

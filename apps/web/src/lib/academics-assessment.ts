@@ -6,7 +6,8 @@ import { RuleRefusal } from "./rule-refusal";
 import { audit } from "./audit";
 import { notify } from "./notify";
 import { readJson, writeJson } from "./json";
-import { academicsCaller, departmentOfMember, headsDepartment, nameOf, namesOf, passingRulesSaved, readCodes, readOutcomes, readPassingRules, registeredStudying, type Caller } from "./academics";
+import { academicsCaller, departmentsOfMember, headsDepartment, nameOf, namesOf, passingRulesSaved, readCodes, readOutcomes, readPassingRules, registeredStudying, type Caller } from "./academics";
+import { inUse } from "./academics-remove";
 import { internalTotalHundredths, parseMarks, sumWeights } from "./academics-rules";
 import { coursesOf } from "./exam-cell-academics";
 import { readMarksPlan } from "./marks-plan";
@@ -60,7 +61,7 @@ async function offeringOf(c: Caller, offeringId: string) {
   const departmentId = o.course.scheme.programme.departmentId;
   const isFaculty = o.facultyMembershipId === c.membershipId;
   const isHod = c.role === "HOD" && (await headsDepartment(c, departmentId));
-  const sameDepartment = c.role === "FACULTY" || c.role === "HOD" ? (await departmentOfMember(c.schoolId, c.membershipId)) === departmentId : false;
+  const sameDepartment = c.role === "FACULTY" || c.role === "HOD" ? (await departmentsOfMember(c.schoolId, c.membershipId)).includes(departmentId) : false;
   const rules = o.course.scheme.passingRules;
   // The course's own table, where the office gave it one, says the maximum; the scheme's stands for every other course.
   const own = o.course.marksPlan ? (await coursesOf(c.schoolId, [o.courseId])).get(o.courseId) : undefined;
@@ -354,6 +355,24 @@ async function lockOffering(tx: Tx, offeringId: string): Promise<void> {
   await tx.$queryRaw`SELECT 1 FROM "CourseOffering" WHERE "id" = ${offeringId} FOR UPDATE`;
 }
 
+/** An internal test put there by mistake, taken off by the faculty member or the HOD while nobody has a mark in it. */
+export async function removeComponent(ctx: ActiveContext, componentId: string): Promise<{ changed: boolean }> {
+  const c = await academicsCaller(ctx, ["FACULTY", "HOD"]);
+  const k = await db.internalComponent.findFirst({ where: { id: componentId, schoolId: c.schoolId }, select: { name: true, offeringId: true } });
+  if (!k) return { changed: false };
+  const { isFaculty, isHod } = await offeringOf(c, k.offeringId);
+  if (!isFaculty && !isHod) throw new AccessError("academics.refuseNotYours");
+  const changed = await db.$tenantTransaction(async (raw) => {
+    const tx = raw as Tx;
+    await lockOffering(tx, k.offeringId);
+    if (await tx.internalLock.findUnique({ where: { offeringId: k.offeringId }, select: { id: true } })) throw new RuleRefusal("academics.refuseLocked", 409);
+    if (await inUse(tx, "COMPONENT", componentId)) throw new RuleRefusal("academics.refuseUsedCOMPONENT", 409, { name: k.name });
+    return (await tx.internalComponent.deleteMany({ where: { id: componentId } })).count > 0;
+  });
+  if (changed) await audit({ schoolId: c.schoolId, actorUserId: c.userId, action: "academics.internal.componentRemove", targetType: "InternalComponent", targetId: componentId, meta: { offeringId: k.offeringId, name: k.name } });
+  return { changed };
+}
+
 /** A second member of the department countersigns a component: not its teacher, not anyone who entered its marks; every registered student must have an entry. */
 export async function moderateComponent(ctx: ActiveContext, componentId: string): Promise<{ changed: boolean }> {
   const c = await academicsCaller(ctx, ["FACULTY", "HOD"]);
@@ -509,10 +528,10 @@ export async function releasedMarksFor(studentMembershipId: string, termId: stri
 
 /** The components of the department's offerings this member may countersign (for their home). */
 export async function toModerateFor(c: Caller): Promise<{ componentId: string; offeringId: string; courseCode: string; name: string; facultyName: string | null }[]> {
-  const dept = await departmentOfMember(c.schoolId, c.membershipId);
-  if (!dept) return [];
+  const depts = await departmentsOfMember(c.schoolId, c.membershipId);
+  if (!depts.length) return [];
   const rows = await db.internalComponent.findMany({
-    where: { schoolId: c.schoolId, moderatedAt: null, offering: { lock: null, course: { scheme: { programme: { departmentId: dept } } }, NOT: { facultyMembershipId: c.membershipId } }, marks: { some: {}, none: { enteredByUserId: c.userId, moderatedAt: null } } },
+    where: { schoolId: c.schoolId, moderatedAt: null, offering: { lock: null, course: { scheme: { programme: { departmentId: { in: depts } } } }, NOT: { facultyMembershipId: c.membershipId } }, marks: { some: {}, none: { enteredByUserId: c.userId, moderatedAt: null } } },
     select: { id: true, name: true, offeringId: true, offering: { select: { facultyMembershipId: true, course: { select: { code: true } } } } },
     take: 50,
   });

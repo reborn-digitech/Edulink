@@ -69,8 +69,8 @@ export function PlacementTableScreen() {
           </Text>
           {x.byLevel.map((l) => (
             <Row
-              key={`${l.level}${l.durationYears}`}
-              title={l.level ? t("placement.levelYears", { level: t(`academics.level${l.level}` as TranslationKey), years: l.durationYears }) : t("placement.noProgramme")}
+              key={`${l.level}${l.months ?? l.durationYears * 12}`}
+              title={!l.level ? t("placement.noProgramme") : l.months ? t("placement.levelMonths", { level: t(`academics.level${l.level}` as TranslationKey), months: l.months }) : t("placement.levelYears", { level: t(`academics.level${l.level}` as TranslationKey), years: l.durationYears })}
               caption={t("placement.levelLine", { finalYear: l.finalYear, placed: l.placed, higher: l.higherStudies })}
               right={<Text>{l.medianSalaryRupees === null ? "—" : lpa(l.medianSalaryRupees, t)}</Text>}
             />

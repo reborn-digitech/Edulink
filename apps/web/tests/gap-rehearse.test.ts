@@ -164,7 +164,7 @@ describe("from set-up to signature, beside a paper in the former format (case 21
     expect(old.title).toBe(FILING_TITLE.NBA_SAR);
     // The desk's list tells the two of one year apart by name.
     const t = translator("en");
-    const drawn = FilingList({ t, locale: "en", filings: await listFilings(by.iqac), council: await councilOverview(by.iqac), points: new Map(), today: `${YEAR}-12-23`, back: "/iqac/documents" });
+    const drawn = FilingList({ t, locale: "en", zone: "Asia/Kolkata", filings: await listFilings(by.iqac), council: await councilOverview(by.iqac), points: new Map(), today: `${YEAR}-12-23`, back: "/iqac/documents" });
     const list = renderToStaticMarkup(React.createElement(I18nProvider, { locale: "en", href: dictionaryAsset("en").href } as Parameters<typeof I18nProvider>[0], React.createElement(ToastProvider, null, drawn)));
     const card = (id: string) => list.split('data-testid="filing-').find((x) => x.startsWith(id));
     expect(card(former.id)).toContain(t("nbaReport.former"));

@@ -64,7 +64,7 @@ export default async function DocumentsPage({ searchParams }: { searchParams: Pr
       <TeachersCounted ctx={ctx} t={t} locale={locale} back={back} asked={countedYear} />
       <RecordsDiffer t={t} lines={filings.recordsDiffer} />
       {filings.canGenerate ? <GenerateFilingCard t={t} locale={locale} council={council} cycles={cycles.items} year={year} back={back} /> : null}
-      <FilingList t={t} locale={locale} filings={filings} council={council} points={points} today={todayKey(zone)} back={back} />
+      <FilingList t={t} locale={locale} filings={filings} council={council} points={points} today={todayKey(zone)} zone={zone} back={back} />
     </div>
   );
 }

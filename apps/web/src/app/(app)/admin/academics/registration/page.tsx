@@ -9,7 +9,8 @@ import { DateField, SelectField, TextField } from "@/components/ui/field";
 import { PageHeader } from "@/components/ui/page-header";
 import { Pager } from "@/components/ui/pager";
 import { ModuleOff } from "@/components/module-off";
-import { OfficeTop, SeatsCut } from "@/components/academics/parts";
+import { OfficeTop } from "@/components/academics/parts";
+import { filterParams, seatFilterOf, StudentFinder } from "@/components/academics/student-finder";
 import { againText, AttendAgainCard } from "@/components/academics/attend-again";
 import { RegistrationForm } from "@/components/academics/registration-form";
 import { academicsSettings, academicsStructure, listSeats } from "@/lib/academics";
@@ -83,21 +84,31 @@ export default async function RegistrationAdminPage({ searchParams }: { searchPa
       </div>
     );
   }
-  const programmeId = one(params.programme) || undefined;
-  const [s, late, seats, settings] = await Promise.all([academicsStructure(ctx), listLateRegistrations(ctx), listSeats(ctx, { programmeId }), academicsSettings(ctx.schoolId)]);
+  const s = await academicsStructure(ctx);
+  const filter = seatFilterOf(params, s.divisions);
+  const [late, seats, settings, own] = await Promise.all([listLateRegistrations(ctx), listSeats(ctx, filter), academicsSettings(ctx.schoolId), canEdit && student ? listSeats(ctx, { studentMembershipId: student }) : null]);
+  // The student chosen is in the choice, also where the list found holds others.
+  const offered = [...(own?.seats ?? []).filter((x) => !seats.seats.some((r) => r.studentMembershipId === x.studentMembershipId)), ...seats.seats];
   const view = canEdit && student ? await registrationView(ctx, { studentMembershipId: student }) : null;
   return (
     <div className="space-y-6">
       <OfficeTop t={t} current="registration" params={params} />
-      {canEdit ? <SeatsCut t={t} seats={seats} programmes={s.programmes} chosen={programmeId ?? ""} /> : null}
+      {canEdit ? (
+        <Card>
+          <CardBody className="space-y-2 pt-5">
+            <StudentFinder t={t} path="/admin/academics/registration" filter={filter} seats={seats} programmes={s.programmes} divisions={s.divisions} />
+            <p className="text-sm text-fg-muted">{t("academics.findFirst")}</p>
+          </CardBody>
+        </Card>
+      ) : null}
       {canEdit ? (
         <Card>
           <CardHeader icon={<ListPlusIcon weight="duotone" className="size-5" />} title={t("academics.onBehalfTitle")} description={t("academics.onBehalfBody")} />
           <CardBody className="space-y-4">
             <form method="get" className="flex flex-wrap items-end gap-3">
-              {programmeId ? <input type="hidden" name="programme" value={programmeId} /> : null}
-              <SelectField label={t("academics.colStudent")} name="student" defaultValue={student ?? ""}>
-                {seats.seats.map((x) => <option key={x.studentMembershipId} value={x.studentMembershipId}>{`${x.name} · ${x.programmeCode}`}</option>)}
+              {Object.entries({ ...filterParams(filter), page: String(filter.page) }).map(([name, value]) => <input key={name} type="hidden" name={name} value={value} />)}
+              <SelectField key={offered.map((x) => x.studentMembershipId).join()} label={t("academics.colStudent")} name="student" defaultValue={student ?? ""}>
+                {offered.map((x) => <option key={x.studentMembershipId} value={x.studentMembershipId}>{`${x.name} · ${x.programmeCode}`}</option>)}
               </SelectField>
               <Button type="submit" variant="secondary">{t("academics.show")}</Button>
             </form>
@@ -141,10 +152,10 @@ export default async function RegistrationAdminPage({ searchParams }: { searchPa
               ))}
             </ul>
           )}
-          {canEdit && s.terms.length && seats.seats.length ? (
+          {canEdit && s.terms.length && offered.length ? (
             <form action={askLateAction} className="grid gap-3 sm:grid-cols-4">
-              <SelectField label={t("academics.colStudent")} name="studentMembershipId" required>
-                {seats.seats.map((x) => <option key={x.studentMembershipId} value={x.studentMembershipId}>{x.name}</option>)}
+              <SelectField label={t("academics.colStudent")} name="studentMembershipId" required defaultValue={student}>
+                {offered.map((x) => <option key={x.studentMembershipId} value={x.studentMembershipId}>{`${x.name} · ${x.programmeCode}`}</option>)}
               </SelectField>
               <SelectField label={t("academics.fieldTerm")} name="termId" required>
                 {s.terms.map((term) => <option key={term.id} value={term.id}>{term.name}</option>)}

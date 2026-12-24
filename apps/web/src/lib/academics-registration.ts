@@ -12,10 +12,11 @@ import { isModuleOn } from "./modules";
 import { academicsCaller, academicsSettings, currentTerm, divisionNames, nameOf, readExitPoints, readPassingRules, termView, type Caller } from "./academics";
 import { creditsOf, slotKey } from "./academics-rules";
 import { carryMarks } from "./academics-assessment";
-import { attendedAgain, barsStanding } from "./attendance-bars";
+import { attendedAgain, barsStanding, EVER_SHORT } from "./attendance-bars";
 import { backlogLapsed } from "./exam-cell-rules";
-import { attendAgainOf, myAttendAgain } from "./exam-old-papers";
+import { attendAgainOf, collegeDayOf, myAttendAgain } from "./exam-old-papers";
 import { paperLimits, sittingKey } from "./marks-carry";
+import { collegeZone } from "./on-the-rolls";
 import type { ActiveContext } from "./session";
 
 /**
@@ -140,8 +141,9 @@ async function offeringsAgain(schoolId: string, termId: string, studentMembershi
   const papers = [...open, ...registered.map((r) => ({ studentMembershipId, courseId: r.offering.courseId }))].filter((p) => !own.some((o) => o.courseId === p.courseId));
   const bars = await barsStanding(schoolId, papers, { beforeTerm: termId });
   if (bars.size === 0) return [];
-  const limit = (await paperLimits(schoolId, [studentMembershipId])).get(studentMembershipId);
-  const owed = open.filter((b) => bars.get(sittingKey(b))?.lifted === false && !backlogLapsed(b.firstFailedAt, today, limit)).map((b) => b.courseId);
+  const [limits, zone] = await Promise.all([paperLimits(schoolId, [studentMembershipId]), collegeZone(schoolId)]);
+  const limit = limits.get(studentMembershipId);
+  const owed = open.filter((b) => bars.get(sittingKey(b))?.lifted === false && !backlogLapsed(collegeDayOf(b.firstFailedAt, zone), today, limit)).map((b) => b.courseId);
   const kept = registered.map((r) => r.offering.courseId).filter((courseId) => bars.has(sittingKey({ studentMembershipId, courseId })));
   const courseIds = [...new Set([...owed, ...kept])];
   return courseIds.length ? offeringsBy({ schoolId, termId, courseId: { in: courseIds } }) : [];
@@ -151,7 +153,7 @@ async function offeringsAgain(schoolId: string, termId: string, studentMembershi
 export async function attendAgainShown(schoolId: string): Promise<boolean> {
   if (!(await isModuleOn(schoolId, "ACADEMICS"))) return false;
   if ((await academicsSettings(schoolId)).shortageBars === "SUBJECT") return true;
-  return (await db.examForm.findFirst({ where: { schoolId, coursesJson: { contains: "BARRED" } }, select: { id: true } })) !== null;
+  return (await db.membership.findFirst({ where: { schoolId, ...EVER_SHORT }, select: { id: true } })) !== null;
 }
 
 /** How many of the subjects to be attended again a page of the college's list shows. */

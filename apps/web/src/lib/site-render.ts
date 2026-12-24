@@ -374,6 +374,13 @@ function headerByStyle(style: SiteConfig["headerStyle"], template: Template): { 
 /* What a page may show                                                                            */
 /* ------------------------------------------------------------------------------------------------ */
 
+/** A programme in one line: the three short levels as they always stood, the others in words; a length of two years or more, in whole years, in years. */
+function programmeLine(p: NonNullable<SiteData["academics"]>["departments"][number]["programmes"][number], t: Translate): string {
+  const level = ["UG", "PG", "DIPLOMA"].includes(p.level) ? p.level : t(`academics.level${p.level}` as TranslationKey);
+  const months = p.months ?? p.years * 12;
+  return p.years === 1 || months % 12 ? t("siteWeb.programmeLineMonths", { name: p.name, level, months }) : t("siteWeb.programmeLine", { name: p.name, level, years: p.years });
+}
+
 type Ctx = { config: SiteConfig; data: SiteData; locale: SiteLanguage; t: Translate; opts: SiteRenderOptions; shownPages: Set<string> };
 
 function fileSrc(fileId: string, width: 320 | 640 | 1280, opts: SiteRenderOptions): string {
@@ -584,7 +591,7 @@ function pageBody(code: SitePage, ctx: Ctx): string {
         ? `<h3>${esc(t(data.college ? "siteWeb.academicsProgrammes" : "siteWeb.academicsClasses"))}</h3><ul class="classes">${a.classes.map((c) => `<li>${esc(c.name)}${config.academicsSubjects && c.subjects.length ? `<span>${esc(c.subjects.join(", "))}</span>` : ""}</li>`).join("")}</ul>`
         : "";
       const departments = a.departments.length
-        ? `<h3>${esc(t("siteWeb.academicsDepartments"))}</h3><ul class="classes">${a.departments.map((d) => `<li>${esc(d.name)}${d.programmes.length ? `<span>${esc(d.programmes.map((p) => t("siteWeb.programmeLine", { name: p.name, level: p.level, years: p.years })).join("; "))}</span>` : ""}</li>`).join("")}</ul>`
+        ? `<h3>${esc(t("siteWeb.academicsDepartments"))}</h3><ul class="classes">${a.departments.map((d) => `<li>${esc(d.name)}${d.programmes.length ? `<span>${esc(d.programmes.map((p) => programmeLine(p, t)).join("; "))}</span>` : ""}</li>`).join("")}</ul>`
         : "";
       return shell(`${facts.length ? `<dl class="facts">${facts.join("")}</dl>` : ""}${paragraphs(config.academicsText, 2000)}${departments}${classes}`);
     }

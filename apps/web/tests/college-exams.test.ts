@@ -419,6 +419,8 @@ describe("the exam cell (module EXAMS)", () => {
     const next = await body<{ id: string }>(await sessionsPost(json("/api/v1/exam-cell/sessions", { name: `ZZ Supplementary ${STAMP}`, kind: "SUPPLEMENTARY", termId: ids.term, feePerCoursePaise: 0, feePerBacklogPaise: 0, photocopyFeePaise: 0, revalFeePaise: 0, lateFeeSlabs: [] })));
     await statusPost(json("/x", { status: "FORMS" }), p("sessionId", next.id));
     const eightYears = new Date(Date.now() - 8 * 366 * 86_400_000);
+    // The first result opened the term's papers this student was not entered for (gap-result.test.ts); this case writes its own days.
+    expect((await db.backlog.deleteMany({ where: { studentMembershipId: ids.s3!, attempts: 0, missedJson: { not: null } } })).count).toBe(2);
     await db.backlog.create({ data: { schoolId: ids.aff!, studentMembershipId: ids.s3!, courseId: ids.c1!, firstFailedSessionId: ids.session!, firstFailedAt: eightYears } });
     await db.backlog.create({ data: { schoolId: ids.aff!, studentMembershipId: ids.s3!, courseId: ids.c2!, firstFailedSessionId: ids.session!, firstFailedAt: new Date(Date.now() - 366 * 86_400_000) } });
     await as("S3", ids.aff!, "STUDENT");

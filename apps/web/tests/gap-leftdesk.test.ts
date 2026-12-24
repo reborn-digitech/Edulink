@@ -168,8 +168,10 @@ describe("DSK-1: the seats of a college of more than three thousand", () => {
     const office = await as("bigOffice", "ADMIN", "big");
     expect((await listSeats(office, {})).unseated).toHaveLength(510);
     const page = draw(await StudentsPage({ searchParams: Promise.resolve({}) }));
-    expect(page).toContain('data-testid="seats-cut"');
-    expect(words(page)).toContain(t("academics.seatsListed", { shown: 3000, total: 3005 }));
+    // Fifty to a page since the list can be searched: every one of the 3,005 is on some page.
+    expect(page).toContain('data-testid="student-finder"');
+    expect(words(page)).toContain(t("academics.findCount", { total: 3005 }));
+    expect(words(page)).toContain(t("people.showingRange", { from: 1, to: 50, total: 3005 }));
   });
 });
 
@@ -409,7 +411,7 @@ describe("DSK-15: a point whose person's desk is switched off", () => {
 describe("the new sentences", () => {
   it("are said in three languages, each its own", () => {
     const vars = { shown: 3000, total: 3005, course: "PHYS", percent: 70, threshold: 75, child: "ZZ", label: "ZZ", amount: "₹1" };
-    for (const key of ["academics.seatsListed", "academics.unseatedListed", "academics.notifyDefaulterTheoryBody", "academics.notifyDefaulterGuardianPracticalBody", "collegeOffice.claimsListed", "fees.upiReferenceOnly", "ownerDecisions.refuseCancelAwaited"] as TranslationKey[]) {
+    for (const key of ["academics.unseatedListed", "academics.notifyDefaulterTheoryBody", "academics.notifyDefaulterGuardianPracticalBody", "collegeOffice.claimsListed", "fees.upiReferenceOnly", "ownerDecisions.refuseCancelAwaited"] as TranslationKey[]) {
       const said = LOCALES.map((l) => translator(l.code)(key, vars));
       expect(new Set(said).size, key).toBe(said.length);
       for (const s of said) expect(s, key).not.toMatch(/[{}]/);

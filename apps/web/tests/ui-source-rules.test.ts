@@ -274,7 +274,8 @@ describe("pattern attributes (A3-journeys-28)", () => {
   it("the academic year's pattern still takes 2026-27 and 2026–27 and nothing else", () => {
     const text = readFileSync(join(SRC, "app/(app)/admin/academics/terms/page.tsx"), "utf8");
     const patterns = [...text.matchAll(/name="academicYear"[^>]*\bpattern="([^"]*)"/g)].map((m) => m[1]!);
-    expect(patterns.length).toBe(2);
+    // A term's year, where it is corrected and where one is added, and a division's.
+    expect(patterns.length).toBe(3);
     for (const p of patterns) {
       const re = new RegExp(`^(?:${p})$`, "v");
       expect([re.test("2026-27"), re.test("2026–27"), re.test("2026/27"), re.test("26-27")]).toEqual([true, true, false, false]);

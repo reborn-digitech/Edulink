@@ -7,10 +7,12 @@ import type { TranslationKey } from "@edulink/i18n";
 import { Button, Card, Empty, Failed, Field, Loading, Row, Screen, Text } from "@/components";
 import { api } from "@/lib/api";
 import { unwrap } from "@/lib/query";
-import { useLocale, useT } from "@/lib/i18n";
+import { useT } from "@/lib/i18n";
 import { useTheme } from "@/lib/theme";
-import { Notice, formatDateKey } from "../staff/shared";
-import { Pill } from "../family/shared";
+import { formatDate } from "@/lib/dates";
+import { useZone } from "@/lib/institution";
+import { Notice } from "../staff/shared";
+import { openWeb, Pill } from "../family/shared";
 import { ModuleOffScreen, OfflineDecisionNote, useModuleOn } from "@/screens/shared/desk";
 import { filingKindLabel, filingTitle } from "./home";
 import { NbaReportsCard, paperTotal } from "./nba-reports";
@@ -65,8 +67,8 @@ export function FilingsDeskScreen() {
 
 function FilingCard({ filing, canSignOff, onDone }: { filing: Filing; canSignOff: boolean; onDone: (n: { tone: "ok" | "danger"; text: string }) => void }) {
   const t = useT();
+  const zone = useZone();
   const th = useTheme();
-  const { locale } = useLocale();
   const qc = useQueryClient();
   const [decision, setDecision] = useState<"SIGN" | "RETURN" | null>(null);
   const [note, setNote] = useState("");
@@ -90,13 +92,14 @@ function FilingCard({ filing, canSignOff, onDone }: { filing: Filing; canSignOff
   return (
     <Card title={filingTitle(filing, t)} action={<Pill label={t(`iqac.filingStatus.${filing.status}` as TranslationKey)} tone={STATUS_TONE[filing.status]} />}>
       <Text variant="sm" tone="muted">
-        {[filing.format, t("deskParity.filingGenerated", { date: formatDateKey(filing.generatedAt.slice(0, 10), locale) }), filing.signedOffAt ? t("iqac.signedOn", { date: formatDateKey(filing.signedOffAt.slice(0, 10), locale) }) : null, t("deskParity.filingHash", { hash: filing.hash.slice(0, 12) })].filter(Boolean).join(" · ")}
+        {[filing.format, t("deskParity.filingGenerated", { date: formatDate(filing.generatedAt, zone) }), filing.signedOffAt ? t("iqac.signedOn", { date: formatDate(filing.signedOffAt, zone) }) : null, t("deskParity.filingHash", { hash: filing.hash.slice(0, 12) })].filter(Boolean).join(" · ")}
       </Text>
       {filing.principalNote ? <Text variant="sm">{t("deskParity.filingPrincipalNote", { note: filing.principalNote })}</Text> : null}
       {total ? <Text>{total}</Text> : null}
       {figures.map(([key, value]) => (
         <Row key={key} title={filing.figureNames?.[key] ?? key} right={<Text>{String(value)}</Text>} />
       ))}
+      {filing.kind === "AQAR" ? <Button label={t("iqac.aqarOpenPage")} variant="secondary" accessibilityLabel={`${t("iqac.aqarOpenPage")}, ${named}. ${t("mobile.openOnWeb")}`} onPress={() => openWeb(`/iqac/documents/yearly?year=${filing.year}`)} /> : null}
       {error ? (
         <Text variant="sm" tone="danger" accessibilityLiveRegion="polite">
           {error}

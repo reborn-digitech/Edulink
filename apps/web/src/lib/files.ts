@@ -127,6 +127,8 @@ export async function authorizeFileRead(
   const ofCase = await caseFileFor(fileId, session);
   if (ofCase === "NO") return session ? DENY : { allowed: false, reason: "unauthenticated" };
   if (ofCase === "YES") return { allowed: true, kind: "case", public: false };
+  // An unfair-means case's paper (25 Dec 2026): opened at the case's own door alone, never here, whoever asks.
+  if (await newColumnLookup(() => db.malpracticeStep.findFirst({ where: { fileId }, select: { id: true } }))) return session ? DENY : { allowed: false, reason: "unauthenticated" };
 
   // ---- 1. school logo: effectively public (sign-in page, invitation emails)
   const logo = await db.school.findFirst({
@@ -342,8 +344,8 @@ export async function authorizeFileRead(
   // ---- 2f. placement (4 Oct 2026). An offer letter: the student it is for,
   // a guardian who may see their PLACEMENT (always, for a minor), the host
   // college's cell (the TPO, the office, the principal) and a recruiter bound
-  // to the drive's company while the drive is live. An internship's report or
-  // a parent's declaration: the student, such a guardian, the supervising
+  // to the drive's company while the drive is live. An internship's report, its
+  // certificate or a parent's declaration: the student, such a guardian, the supervising
   // faculty member, and the college's TPO, HOD, office and principal.
   const letter = await db.offer.findFirst({ where: { letterFileId: fileId }, select: { schoolId: true, studentMembershipId: true, student: { select: { userId: true } }, drive: { select: { companyId: true, status: true } } } });
   if (letter) {
@@ -356,7 +358,7 @@ export async function authorizeFileRead(
     if (await placementGuardian(user.id, letter.studentMembershipId)) return { allowed: true, kind: "placement", public: false };
     return DENY;
   }
-  const internship = await db.internship.findFirst({ where: { OR: [{ reportFileId: fileId }, { parentDeclarationFileId: fileId }] }, select: { schoolId: true, studentMembershipId: true, facultyMembershipId: true, student: { select: { userId: true } } } });
+  const internship = await db.internship.findFirst({ where: { OR: [{ reportFileId: fileId }, { parentDeclarationFileId: fileId }, { certificateFileId: fileId }] }, select: { schoolId: true, studentMembershipId: true, facultyMembershipId: true, student: { select: { userId: true } } } });
   if (internship) {
     if (internship.student.userId === user.id) return { allowed: true, kind: "placement", public: false };
     if (schoolId === internship.schoolId && (role === "TPO" || role === "HOD" || role === "ADMIN" || role === "PRINCIPAL")) return { allowed: true, kind: "placement", public: false };

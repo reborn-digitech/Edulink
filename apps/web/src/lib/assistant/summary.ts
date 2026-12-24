@@ -268,6 +268,8 @@ const TAKEN_OUT: readonly { door: RegExp; fields: readonly string[]; holding?: r
   { door: /^\/api\/v1\/exam-cell\/sessions\/\{sessionId\}$/, fields: ["waiverReason", "malpractice"] },
   // Why grace marks were asked for, and what was answered: a student's illness as often as a rule.
   { door: /^\/api\/v1\/exam-cell(?:\/sessions\/\{sessionId\})?$/, holding: ["rule"], fields: ["reason", "decisionNote"] },
+  // Why a result is held back, or a paper was never sat: an open case of unfair means, and a student debarred for one, are among the reasons. That it is so, and in which examination, is read.
+  { door: /^\/api\/v1\/exam-cell\/(?:mine|after|sessions\/\{sessionId\}\/(?:results|missed-papers))$/, holding: ["released", "sessionName", "threshold"], fields: ["reason"] },
   // Why a person's access was paused, or an expert's pay.
   { door: /^\/api\/v1\/admin\/(?:people|alumni)$/, fields: ["suspendedReason", "muteReason"] },
   { door: /^\/api\/v1\/expert\/payout$/, fields: ["note"] },

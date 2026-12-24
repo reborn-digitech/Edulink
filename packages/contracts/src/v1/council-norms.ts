@@ -103,7 +103,9 @@ export const AICTE_TEACHER_NORMS: Partial<Record<`${AicteField}_${Level}`, Aicte
   COMPUTER_APPLICATIONS_PG: { seatsPerTeacher: 20, ranks: RANKS_1_2_6, onePrincipal: true },
   MANAGEMENT_PG: { seatsPerTeacher: 20, ranks: RANKS_1_2_6, onePrincipal: true },
 };
-export const aicteTeacherNorm = (field: AicteField, level: Level): AicteTeacherNorm | null => AICTE_TEACHER_NORMS[`${field}_${level}`] ?? null;
+/** A PGDM is AICTE's postgraduate management course, whose rows it reads; the postgraduate diplomas of the other fields have none. */
+const rowOf = (field: AicteField, level: Level): `${AicteField}_${Level}` => (field === "MANAGEMENT" && level === "PG_DIPLOMA" ? "MANAGEMENT_PG" : `${field}_${level}`);
+export const aicteTeacherNorm = (field: AicteField, level: Level): AicteTeacherNorm | null => AICTE_TEACHER_NORMS[rowOf(field, level)] ?? null;
 
 /**
  * "In case the average admission during last 3 years is less than or equal to 50 %" of the average approved seats, a
@@ -189,6 +191,7 @@ export const AICTE_STUDENTS_PER_COMPUTER: Partial<Record<`${AicteField}_${Level}
   MANAGEMENT_UG: 10,
   MANAGEMENT_PG: 6,
 };
+export const aicteStudentsPerComputer = (field: AicteField, level: Level): number | null => AICTE_STUDENTS_PER_COMPUTER[rowOf(field, level)] ?? null;
 /** The least a college has, whatever its students; and the least in each department's own computer laboratory (note 10). */
 export const AICTE_FEWEST_COMPUTERS = { college: 20, departmentLaboratory: 20 } as const;
 
@@ -202,8 +205,8 @@ export function aicteComputersNeeded(courses: readonly { field: AicteField; leve
   let sixtieths = 0;
   let notCompared = 0;
   for (const c of courses) {
-    const ratio = AICTE_STUDENTS_PER_COMPUTER[`${c.field}_${c.level}`];
-    if (ratio === undefined) notCompared += 1;
+    const ratio = aicteStudentsPerComputer(c.field, c.level);
+    if (ratio === null) notCompared += 1;
     else sixtieths += (c.students * 60) / ratio;
   }
   const compared = courses.length - notCompared;

@@ -64,6 +64,7 @@ export const NEVER_DOORS: { path: RegExp; why: string }[] = [
   { path: /^\/api\/v1\/academics\/mentoring(?:\/|$)/, why: "a college mentor's notes about a student, a referral to counselling among them: never handed to the model (decision 0002)" },
   { path: /^\/api\/v1\/shared\/mentoring\/\{/, why: "what a student and an outside mentor wrote to each other: never handed to the model (decision 0002)" },
   { path: /^\/api\/v1\/duties\/(?:exam-squad|anti-ragging)(?:\/|$)/, why: "cases of unfair means in an examination, and when a ragging complaint came and how it stands: never handed to the model (decision 0002)" },
+  { path: /^\/api\/v1\/exam-cell\/sessions\/\{sessionId\}\/withheld$/, why: "whose result is held back and why, an open case of unfair means among the reasons, with the exam cell's own note: never handed to the model (decision 0002)" },
   // approvals-cases (24 Dec 2026): each named, before the doors are there.
   { path: /^\/api\/v1\/cases(?:\/|$)/, why: "a case of harassment, ragging or discipline: its people, words and papers, never handed to the model (decisions 0002, 0005)" },
   { path: /^\/api\/v1\/conduct(?:\/|$)/, why: "the code of conduct and who has signed it, kept beside the case desk: never handed to the model (decisions 0002, 0005)" },

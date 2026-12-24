@@ -95,6 +95,8 @@ export async function nbaFormatsFor(schoolId: string): Promise<NbaFormat[]> {
 /* -------------------------------------------------------------------------- */
 
 type Course = NbaReport["courses"][number];
+/** The Board accredits diploma, undergraduate and postgraduate programmes: a certificate and a doctorate have no report to wait for. */
+const boardAccredits = (level: string) => level !== "CERTIFICATE" && level !== "DOCTORATE";
 /** The engineering courses of a year, those since closed too, with their departments' names. */
 async function engineeringCourses(schoolId: string, year: number): Promise<Course[]> {
   const [{ programmes }, departments] = await Promise.all([streamProgrammes(schoolId, "ENGINEERING", new Date(`${yearSpan(year).to}T23:59:59.999Z`)), db.department.findMany({ where: { schoolId }, select: { id: true, name: true } })]);
@@ -112,7 +114,7 @@ export async function nbaProgrammeLines(schoolId: string): Promise<(Course & { n
     const format = (await readNbaReport(inCollege(schoolId), { year, scopeKey: p.id }))?.format ?? (await nbaSuggested(schoolId, p.id, year))?.format;
     return !format || choices.includes(format) ? null : t("nbaReport.refuseFormatWaits", { format: formatWords({ t }, format) });
   };
-  return Promise.all((await engineeringCourses(schoolId, year)).map(async (p) => ({ ...p, none: p.level === "UG" ? (choices.length === NBA_FORMATS.length ? null : await waits(p)) : t("nbaReport.refuseNoFormat") })));
+  return Promise.all((await engineeringCourses(schoolId, year)).filter((p) => boardAccredits(p.level)).map(async (p) => ({ ...p, none: p.level === "UG" ? (choices.length === NBA_FORMATS.length ? null : await waits(p)) : t("nbaReport.refuseNoFormat") })));
 }
 
 /** `from`: what the format is told by, and so what the page may say of it. The college's part goes by its year's reports once there are some. */
@@ -139,6 +141,7 @@ async function programmeFor(desk: Desk, asked: string, courses: readonly Course[
   if (desk.role === "HOD" && !(await headsOf(desk)).includes(row.departmentId)) throw new AccessError("nbaReport.refuseNotYourProgramme");
   const course = courses.find((c) => c.id === asked);
   if (!course) throw new RuleRefusal("nbaReport.refuseNotEngineering", 422, undefined, "programmeId");
+  if (!boardAccredits(course.level)) throw new RuleRefusal("nbaReport.refuseNotAccredited", 422, undefined, "programmeId");
   if (course.level !== "UG") throw new RuleRefusal("nbaReport.refuseNoFormat", 422, undefined, "programmeId");
   return course;
 }

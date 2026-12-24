@@ -202,11 +202,11 @@ const soundsPrivate = (e: { path: string; summary: string; response?: ZodTypeAny
  * NEVER_DOORS in src/lib/assistant/doors.ts; only if it holds none of these, add it here under the reason that is true.
  */
 const REVIEWED: Record<string, string[]> = {
-  "the word names something else (a kind of homework, book, post or fee plan; the question bank; the note on how to pay; a setting; a device)": [
+  "the word names something else (a kind of homework, book, post or fee plan; the question bank; the note on how to pay; a report's question whether there is a way to complain; a setting; a device)": [
     "/me", "/staff/assignments", "/family/student/assignments", "/family/overview", "/family/assignments", "/family/report-cards/{cardId}", "/shared/bulletin", "/shared/bulletin/global", "/community/schools/{schoolId}",
     "/teaching/assignments/{assignmentId}", "/teaching/classes/{classId}/report-cards", "/library/titles", "/library/titles/{titleId}", "/library/college-settings", "/accounts/fee-structures", "/accounts/overview",
     "/academics/offerings/{offeringId}/work", "/academics/work/{assignmentId}", "/fees/settings", "/fees/receipts/{receiptId}", "/fees/family", "/family/fees/mine", "/gigs/questions", "/messaging/overview", "/office/self-read-age", "/admin/attendance-devices",
-    "/iqac/evidence", "/duties/clinical", "/college/scholarships/schemes", "/expert/earnings",
+    "/iqac/evidence", "/iqac/yearly-report", "/duties/clinical", "/college/scholarships/schemes", "/expert/earnings",
   ],
   "who mentors whom, or how many, with no word of what was said": [
     "/staff/experts", "/shared/expert/profile", "/community/mentoring/options", "/alumni/home", "/alumni/directory", "/admin/alumni", "/alumni/college", "/admin/alumni/college", "/academics/structure", "/academics/offerings", "/academics/faculty-home",
@@ -246,10 +246,11 @@ describe("LEAK-01: every door of the catalog", () => {
 /* -------------------------------------------------------------------------- */
 
 /** An answer made from the door's own description, each text in it a mark; and where each mark stands. */
-function sampleOf(door: string): { raw: unknown; at: Map<string, string> } {
+function sampleOf(door: string): { raw: unknown; at: Map<string, string>; /** The codes a text may be, by where it stands. */ codes: Map<string, string[]> } {
   const at = new Map<string, string>();
+  const codes = new Map<string, string[]>();
   const build = (z: ZodTypeAny, path: string, depth: number): unknown => {
-    const d = z._def as { typeName: string; type: ZodTypeAny; valueType: ZodTypeAny; options: ZodTypeAny[] | Map<unknown, ZodTypeAny>; left: ZodTypeAny; right: ZodTypeAny; schema: ZodTypeAny; in: ZodTypeAny; innerType: ZodTypeAny; getter: () => ZodTypeAny };
+    const d = z._def as { typeName: string; type: ZodTypeAny; valueType: ZodTypeAny; options: ZodTypeAny[] | Map<unknown, ZodTypeAny>; left: ZodTypeAny; right: ZodTypeAny; schema: ZodTypeAny; in: ZodTypeAny; innerType: ZodTypeAny; getter: () => ZodTypeAny; values: string[] };
     if (depth > 9) return null;
     if (d.typeName === "ZodObject") return Object.fromEntries(Object.entries((z as unknown as { shape: Record<string, ZodTypeAny> }).shape).map(([k, v]) => [k, build(v, path ? `${path}.${k}` : k, depth + 1)]));
     if (d.typeName === "ZodArray") return [build(d.type, path, depth + 1)];
@@ -263,18 +264,19 @@ function sampleOf(door: string): { raw: unknown; at: Map<string, string> } {
     if (inner) return build(inner, path, depth + 1);
     if (d.typeName === "ZodNumber") return 7;
     if (d.typeName === "ZodBoolean") return true;
+    if (d.typeName === "ZodEnum") codes.set(path, d.values);
     at.set(`zz${at.size}zz`, path);
     return `zz${at.size - 1}zz`;
   };
   const e = ENDPOINTS.find((x) => x.method === "GET" && x.path === `/api/v1${door}`);
   expect(e?.response, `${door} is a door with a described answer`).toBeDefined();
-  return { raw: build(e!.response!, "", 0), at };
+  return { raw: build(e!.response!, "", 0), at, codes };
 }
 /** Where each text stands that the model is given of such an answer. */
 const readOf = (door: string) => {
-  const { raw, at } = sampleOf(door);
+  const { raw, at, codes } = sampleOf(door);
   const text = summariseDoor(raw, { door: `/api/v1${door}`, hints: none, question: "", firstNumber: 1, maxChars: 1_000_000 }).text;
-  return { all: [...at.values()], read: [...at].filter(([mark]) => text.includes(mark)).map(([, path]) => path), text };
+  return { all: [...at.values()], read: [...at].filter(([mark]) => text.includes(mark)).map(([, path]) => path), text, codes };
 };
 
 /** What the model never reads on a door it does read, and one thing it still reads there. */
@@ -298,6 +300,11 @@ const PRIVATE: Record<string, { never: string[]; still: string }> = {
   "/academics/mine": { never: ["condonations.ground", "condonations.note", "condonations.decisionNote"], still: "condonations.status" },
   "/exam-cell/sessions/{sessionId}": { never: ["forms.waiverReason", "malpractice.note", "malpractice.decision", "malpractice.decisionNote", "graces.reason", "graces.decisionNote"], still: "graces.status" },
   "/exam-cell": { never: ["graceWaiting.reason"], still: "graceWaiting.sessionName" },
+  // An open case of unfair means, and a student debarred for one, are among these codes.
+  "/exam-cell/sessions/{sessionId}/results": { never: ["heldBack.reason"], still: "run.status" },
+  "/exam-cell/sessions/{sessionId}/missed-papers": { never: ["opened.reason"], still: "opened.courseCode" },
+  "/exam-cell/after": { never: ["backlogs.missed.reason"], still: "backlogs.missed.sessionName" },
+  "/exam-cell/mine": { never: ["backlogs.missed.reason", "heldBack.reason"], still: "heldBack.sessionName" },
   "/admin/people": { never: ["members.suspendedReason"], still: "members.status" },
   "/admin/alumni": { never: ["alumni.muteReason"], still: "alumni.lastClass" },
   "/academics/late-registrations": { never: ["items.reason"], still: "items.status" },
@@ -351,6 +358,19 @@ describe("LEAK-03: the private facts the owner closed on 23 December 2026", () =
       }
     }
     expect(found).toEqual([]);
+  });
+
+  it("nor a code that says unfair means, a debarment, ragging, harassment, a punishment or an illness, whatever its field is called", () => {
+    // The squad is a duty of a member of staff, not what became of a student.
+    const SAYS = /UNFAIR|MALPRACT|DEBAR|RAGGING(?!_SQUAD)|HARASS|MISCONDUCT|PUNISH|BULLY|ABUSE|EXPEL|ILLNESS|^SICK$/;
+    const doors = ENDPOINTS.filter((e) => e.method === "GET" && e.response && !neverReadWhy(e)).map((e) => e.path.replace("/api/v1", ""));
+    const found = doors.flatMap((door) => {
+      const { read, codes } = readOf(door);
+      return read.filter((p) => codes.get(p)?.some((code) => SAYS.test(code))).map((p) => `${door} ${p}`);
+    });
+    expect(found).toEqual([]);
+    // The check itself sees such a code where it is read.
+    expect(sampleOf("/exam-cell/mine").codes.get("heldBack.reason")).toContain("UNFAIR_MEANS_OPEN");
   });
 
   it("\"who has asked for leave?\" tells the days and the state, not the illness; the head's page still tells it", async () => {

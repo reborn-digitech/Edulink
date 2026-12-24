@@ -191,7 +191,8 @@ describe("NAAC-10: the council's own lists of 2023", () => {
   it("a college that has opened no cycle yet is given the self-study on the list of 2023, and the yearly report on the older one", async () => {
     const ratio = async (kind: "SSR" | "AQAR") => rowsOf((await buildFiling(c.mixed.id, kind, YEAR, null)).body).find((r) => /teacher ratio/i.test(String(r[1])))!;
     expect(await ratio("SSR")).toMatchObject({ 0: "2.2.1", 3: 40 });
-    expect(await ratio("AQAR")).toMatchObject({ 0: "2.2.2", 3: 30 });
+    // The yearly form asks for the numbers and has no weights.
+    expect(await ratio("AQAR")).toMatchObject({ 0: "2.2.2", 2: "QnM" });
   }, 60_000);
 
   it("a metric without a score names the figure that is not on record, not one that is counted and is 0", async () => {
@@ -246,7 +247,7 @@ describe("NAAC-10: the council's own lists of 2023", () => {
     // Written once on the new list, it answers both of the older questions the manual joined.
     await write("2.3.1", 3, "ZZ both in one");
     const again = rowsOf((await buildFiling(at.id, "AQAR", YEAR - 1, cycle)).body);
-    expect(again.filter((r) => r[4] === "ZZ both in one").map((r) => r[0])).toEqual(["2.3.1", "2.3.2"]);
+    expect(again.filter((r) => String(r[4]).startsWith("ZZ both in one")).map((r) => r[0])).toEqual(["2.3.1", "2.3.2"]);
     await closeAll(at);
     expect((await move(at, cycle)).status).toBe(409);
   }, 120_000);
