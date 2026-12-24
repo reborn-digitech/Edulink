@@ -1,8 +1,8 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { BuildingsIcon, StarIcon } from "@phosphor-icons/react";
-import { FREE_MONTHS, PREMIUM_PRICE_CHIPS_PAISE, SUBSCRIPTION_PRICE_CHIPS_PAISE } from "@edulink/contracts";
+import { BuildingsIcon } from "@phosphor-icons/react";
+import { FREE_MONTHS, SUBSCRIPTION_PRICE_CHIPS_PAISE } from "@edulink/contracts";
 import { formatPaise, parsePercentBps, parseRupees } from "@edulink/i18n";
 import { Button } from "@/components/ui/button";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
@@ -14,22 +14,18 @@ import { useLocale, useT } from "@/lib/i18n";
 import { offerAction } from "../actions";
 import { Said } from "../sheet";
 
-/** Our offer as the form holds it: both parts, the free months and the onboarding ticks. */
-type OfferValues = { subscription: { pricePaise: number; discountBps: number }; premium: { pricePaise: number; discountBps: number }; freeMonths: number; studentsByDefault: boolean; teachersByDefault: boolean };
+/** Our offer as the form holds it: the subscription's price and discount, and the free months. */
+type OfferValues = { subscription: { pricePaise: number; discountBps: number }; freeMonths: number };
 
 const rupees = (paise: number) => String(Math.round(paise / 100));
 const percent = (bps: number) => (bps % 100 === 0 ? String(bps / 100) : (bps / 100).toFixed(2));
 
-/** The fields as the form shows an offer: whole rupees and a percent for each part, the free months, the two ticks. */
+/** The fields as the form shows an offer: whole rupees and a percent, and the free months. */
 function fieldsOf(values: OfferValues) {
   return {
     subPrice: rupees(values.subscription.pricePaise),
     subDiscount: percent(values.subscription.discountBps),
-    premPrice: rupees(values.premium.pricePaise),
-    premDiscount: percent(values.premium.discountBps),
     freeMonths: values.freeMonths,
-    studentsByDefault: values.studentsByDefault,
-    teachersByDefault: values.teachersByDefault,
   };
 }
 type Fields = ReturnType<typeof fieldsOf>;
@@ -40,17 +36,13 @@ function carried(form: Fields, filled: Fields, fresh: Fields): Fields {
   return {
     subPrice: pick("subPrice"),
     subDiscount: pick("subDiscount"),
-    premPrice: pick("premPrice"),
-    premDiscount: pick("premDiscount"),
     freeMonths: pick("freeMonths"),
-    studentsByDefault: pick("studentsByDefault"),
-    teachersByDefault: pick("teachersByDefault"),
   };
 }
 
 /**
- * THE PRICES TAB'S FORM (§2.2): our price and our discount for each part (whole rupees, ₹1 to ₹10,000; 0 to 100 %), the free
- * months for a new school, and the onboarding ticks. Review change asks the server what the change does (rule 9: who moves
+ * THE PRICES TAB'S FORM (§2.2): our price and our discount for the subscription (whole rupees, ₹1 to ₹10,000; 0 to 100 %), and
+ * the free months for a new school. Review change asks the server what the change does (rule 9: who moves
  * and to what, who does not, the year at last count, who is told, that nothing is charged) and shows its sentence; the save
  * carries a reason and our offer as read, so a change made meanwhile is refused by name. Put back fills the form with the
  * prices from before a recent change, to be reviewed and saved like any change.
@@ -61,14 +53,12 @@ export function PricesForm({
   starting,
   recent,
   lines,
-  asked,
 }: {
   offer: OfferValues;
   updatedAt: string | null;
   starting: boolean;
   recent: { key: string; date: string; reason: string; before: OfferValues }[];
-  lines: { students: string; teachers: string; colleges: string };
-  asked: { students: boolean; teachers: boolean };
+  lines: { colleges: string };
 }) {
   const t = useT();
   const locale = useLocale();
@@ -104,16 +94,11 @@ export function PricesForm({
   /** The body, or null with the figures' rule when a figure is not one (whole rupees; a percent with at most two decimals). */
   function body(preview: boolean) {
     const subPrice = parseRupees(form.subPrice);
-    const premPrice = parseRupees(form.premPrice);
     const subDiscount = parsePercentBps(form.subDiscount || "0");
-    const premDiscount = parsePercentBps(form.premDiscount || "0");
-    if (subPrice === null || premPrice === null || subDiscount === null || premDiscount === null) return null;
+    if (subPrice === null || subDiscount === null) return null;
     return {
       subscription: { pricePaise: subPrice, discountBps: subDiscount },
-      premium: { pricePaise: premPrice, discountBps: premDiscount },
       freeMonths: form.freeMonths,
-      studentsByDefault: form.studentsByDefault,
-      teachersByDefault: form.teachersByDefault,
       reason: reason.trim() || "-",
       expect: { updatedAt },
       preview,
@@ -197,32 +182,7 @@ export function PricesForm({
       </Card>
 
       <Card>
-        <CardHeader icon={<StarIcon weight="duotone" className="size-5" />} title={t("subs.numbered", { n: 2, name: t("subs.partPremium") })} description={t("subs.part2Sub")} />
-        <CardBody className="space-y-3">
-          <p className="text-xs text-fg-muted">{lines.students}</p>
-          <p className="text-xs text-fg-muted">{lines.teachers}</p>
-          <TextField label={t("subs.moreAStudentAYear")} inputMode="numeric" value={form.premPrice} onChange={(e) => edit({ premPrice: e.target.value })} data-testid="offer-premium-price" />
-          {chipRow(PREMIUM_PRICE_CHIPS_PAISE, form.premPrice, (v) => edit({ premPrice: v }))}
-          <TextField label={t("subs.discount")} inputMode="decimal" value={form.premDiscount} onChange={(e) => edit({ premDiscount: e.target.value })} data-testid="offer-premium-discount" />
-          <fieldset className="flex flex-wrap items-center gap-3 text-sm">
-            <legend className="mb-1 text-xs font-semibold text-fg-muted">{t("subs.onboardingTicks")}</legend>
-            <label className="flex min-h-11 items-center gap-2">
-              <input type="checkbox" className="size-5 accent-accent" checked={form.studentsByDefault} onChange={(e) => edit({ studentsByDefault: e.target.checked })} />
-              {t("subs.colStudents")}
-            </label>
-            <label className="flex min-h-11 items-center gap-2">
-              <input type="checkbox" className="size-5 accent-accent" checked={form.teachersByDefault} onChange={(e) => edit({ teachersByDefault: e.target.checked })} />
-              {t("subs.colTeachers")}
-            </label>
-          </fieldset>
-          {/* A box starts ticked only while its plan is asked for (C3 point 3; C5 point 9). */}
-          {!asked.students && <p className="text-xs text-fg-muted">{t("subs.ticksWaitStudents")}</p>}
-          {!asked.teachers && <p className="text-xs text-fg-muted">{t("subs.ticksWaitTeachers")}</p>}
-        </CardBody>
-      </Card>
-
-      <Card>
-        <CardHeader title={t("subs.numbered", { n: 3, name: t("subs.part3Title") })} description={t("subs.freeMonthsLabel")} />
+        <CardHeader title={t("subs.numbered", { n: 2, name: t("subs.part3Title") })} description={t("subs.freeMonthsLabel")} />
         <CardBody>
           <div className="flex flex-wrap gap-2">
             {FREE_MONTHS.map((m) => (

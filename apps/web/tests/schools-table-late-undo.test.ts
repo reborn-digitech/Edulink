@@ -1,5 +1,5 @@
 /**
- * The Schools tab (src/app/root/subscriptions/schools-table.tsx) holds a row's premium switch, and a bulk "on" over the
+ * The Schools tab (src/app/root/subscriptions/schools-table.tsx) holds a row's enrolment switch, and a bulk "on" over the
  * chosen schools, behind a toast with Undo, and the school's own controls wait while the write is held: its switches, and
  * the bar while it is chosen. An Undo pressed after the write had gone (its commit run in the moment before the toast is
  * drawn away) takes nothing back, since undo() answers false then (pending-writes.ts): the switch stays drawn as set and
@@ -14,8 +14,8 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 
-const { premiumSwitchAction, bulkAction, refresh, toast, dismiss } = vi.hoisted(() => ({ premiumSwitchAction: vi.fn(), bulkAction: vi.fn(), refresh: vi.fn(), toast: vi.fn(), dismiss: vi.fn() }));
-vi.mock("@/app/root/subscriptions/actions", () => ({ premiumSwitchAction, bulkAction, termsAction: vi.fn(), paymentAction: vi.fn(), offerAction: vi.fn(), plansOpenAction: vi.fn(), plansOpenSwitchAction: vi.fn(), plansOpenBulkAction: vi.fn() }));
+const { plansOpenSwitchAction, plansOpenBulkAction, refresh, toast, dismiss } = vi.hoisted(() => ({ plansOpenSwitchAction: vi.fn(), plansOpenBulkAction: vi.fn(), refresh: vi.fn(), toast: vi.fn(), dismiss: vi.fn() }));
+vi.mock("@/app/root/subscriptions/actions", () => ({ bulkAction: vi.fn(), termsAction: vi.fn(), paymentAction: vi.fn(), offerAction: vi.fn(), plansOpenAction: vi.fn(), plansOpenSwitchAction, plansOpenBulkAction }));
 vi.mock("@/lib/navigation", () => ({ useRouter: () => ({ refresh, push: vi.fn() }) }));
 vi.mock("@/components/ui/toast", () => ({ useToast: () => ({ toast, dismiss }) }));
 vi.mock("next/link", async () => {
@@ -63,7 +63,7 @@ afterEach(async () => {
     await React.act(async () => root.unmount());
     host.remove();
   }
-  for (const stand of [premiumSwitchAction, bulkAction, refresh, toast, dismiss]) stand.mockReset();
+  for (const stand of [plansOpenSwitchAction, plansOpenBulkAction, refresh, toast, dismiss]) stand.mockReset();
 });
 
 afterAll(() => {
@@ -71,21 +71,22 @@ afterAll(() => {
   vi.unstubAllGlobals();
 });
 
-/** ZZ Premium School as a row draws it: terms not set, premium off for students and teachers. */
+/** ZZ Premium School as a row draws it: terms not set, nobody may enroll there. */
 const ROW: Row = {
   id: "s1",
   name: "ZZ Premium School",
   college: false,
   termsSet: false,
   pays: null,
-  premium: "ZZ premium",
-  students: false,
-  teachers: false,
   renews: null,
   state: "Active",
   tone: "ok",
-  seen: { termsSetAt: null, premiumStudents: false, premiumTeachers: false, subscription: { mode: "OURS" }, premium: { mode: "OURS" } },
+  plans: { students: false, teachers: false },
 };
+/** What a row's preview was reckoned against and what it showed a person pays there, as the action answers them. */
+const OURS = { discountBps: null, monthPaise: null, yearPaise: null };
+const PLANS_EXPECT = { students: false, teachers: false, studentPrice: OURS, teacherPrice: OURS };
+const SHOWN = { student: { monthPaise: 9_900, yearPaise: 99_900 }, teacher: null };
 
 async function mount(): Promise<HTMLElement> {
   const host = dom.window.document.createElement("div");
@@ -96,7 +97,7 @@ async function mount(): Promise<HTMLElement> {
   return host;
 }
 
-const studentsSwitch = (host: HTMLElement) => host.querySelector<HTMLButtonElement>('[data-testid="premium-students-s1"]')!;
+const studentsSwitch = (host: HTMLElement) => host.querySelector<HTMLButtonElement>('[data-testid="plans-open-students-s1"]')!;
 const barButton = (host: HTMLElement, key: string) => [...host.querySelectorAll("button")].find((b) => (b.textContent ?? "").includes(key)) ?? null;
 
 async function click(target: HTMLElement): Promise<void> {
@@ -122,8 +123,8 @@ function heldToast(): { onCommit: () => void; onUndo: () => void } {
 describe("the Schools tab: an Undo pressed after the write had gone", () => {
   it("a row's switch: the Undo takes nothing back, so the switch stays drawn on and waits until the write's answer", { timeout: 30_000 }, async () => {
     const save = heldSave();
-    premiumSwitchAction.mockImplementation(async (_id: string, body: { preview: boolean }) =>
-      body.preview ? { ok: true, changed: true, sentence: "ZZ premium on for students", expect: { ...ROW.seen, note: null } } : save.promise,
+    plansOpenSwitchAction.mockImplementation(async (_id: string, body: { preview: boolean }) =>
+      body.preview ? { ok: true, changed: true, sentence: "ZZ students may enroll", plansExpect: PLANS_EXPECT, shown: SHOWN } : save.promise,
     );
     const host = await mount();
     await click(studentsSwitch(host));
@@ -133,7 +134,7 @@ describe("the Schools tab: an Undo pressed after the write had gone", () => {
     // The toast goes: the switch's write is sent; its answer is still on its way.
     const { onCommit, onUndo } = heldToast();
     await React.act(async () => onCommit());
-    await vi.waitFor(() => expect(premiumSwitchAction.mock.calls.filter((c) => !(c[1] as { preview: boolean }).preview)).toHaveLength(1));
+    await vi.waitFor(() => expect(plansOpenSwitchAction.mock.calls.filter((c) => !(c[1] as { preview: boolean }).preview)).toHaveLength(1));
     // The Undo, pressed in the moment before the toast is drawn away.
     await React.act(async () => onUndo());
     expect(studentsSwitch(host).disabled).toBe(true);
@@ -150,18 +151,18 @@ describe("the Schools tab: an Undo pressed after the write had gone", () => {
 
   it("a bulk \"on\": the Undo takes nothing back, so the bar and the chosen school's switch wait until the write's answer", { timeout: 30_000 }, async () => {
     const save = heldSave();
-    bulkAction.mockImplementation(async (body: { preview?: boolean }) => (body.preview ? { ok: true, changed: true, sentence: "ZZ premium on for students at one school" } : save.promise));
+    plansOpenBulkAction.mockImplementation(async (body: { preview?: boolean }) => (body.preview ? { ok: true, changed: true, sentence: "ZZ students may enroll at one school" } : save.promise));
     const host = await mount();
     await click(host.querySelector<HTMLInputElement>('input[type="checkbox"]')!);
-    await click(barButton(host, "subs.bulkStudentsOn")!);
+    await click(barButton(host, "subs.colPlansOpenStudents")!);
     await vi.waitFor(() => expect(heldToast()).toBeTruthy());
-    expect(barButton(host, "subs.bulkStudentsOn")!.disabled).toBe(true);
+    expect(barButton(host, "subs.colPlansOpenStudents")!.disabled).toBe(true);
     expect(studentsSwitch(host).disabled).toBe(true);
     const { onCommit, onUndo } = heldToast();
     await React.act(async () => onCommit());
-    await vi.waitFor(() => expect(bulkAction.mock.calls.filter((c) => !(c[0] as { preview?: boolean }).preview)).toHaveLength(1));
+    await vi.waitFor(() => expect(plansOpenBulkAction.mock.calls.filter((c) => !(c[0] as { preview?: boolean }).preview)).toHaveLength(1));
     await React.act(async () => onUndo());
-    for (const key of ["subs.bulkStudentsOn", "subs.bulkTeachersOn", "subs.bulkPremiumOff", "subs.bulkOurPrices"]) expect(barButton(host, key)!.disabled, key).toBe(true);
+    for (const key of ["subs.colPlansOpenStudents", "subs.colPlansOpenTeachers", "subs.bulkPlansOff", "subs.bulkOurPrices"]) expect(barButton(host, key)!.disabled, key).toBe(true);
     expect(studentsSwitch(host).disabled).toBe(true);
     expect(studentsSwitch(host).getAttribute("aria-checked")).toBe("true");
     // Its answer: saved. The schools are no longer chosen, and their switches are let go.
@@ -170,7 +171,7 @@ describe("the Schools tab: an Undo pressed after the write had gone", () => {
       await save.promise;
     });
     await vi.waitFor(() => expect(studentsSwitch(host).disabled).toBe(false));
-    expect(barButton(host, "subs.bulkStudentsOn")).toBeNull();
+    expect(barButton(host, "subs.colPlansOpenStudents")).toBeNull();
     expect(refresh).toHaveBeenCalled();
   });
 });

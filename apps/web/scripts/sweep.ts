@@ -1638,7 +1638,7 @@ async function paidSurfaces(riversideAdmin: Actor, riversideTeacher: Actor, devS
     results.push({ role: op.label, path: "/root/features", status: features.status, expected: 200, ok: features.status === 200 && features.body.includes('data-testid="platform-features"') && features.body.includes('data-testid="person-plans"'), note: "the operator switches the platform's features and sets the plans" });
     await check(op, "/root/sites", 200, "…reads every school website and domain");
     const schools = await hit(op, "/root/subscriptions");
-    results.push({ role: op.label, path: "/root/subscriptions", status: schools.status, expected: 200, ok: schools.status === 200 && schools.body.includes('data-testid="subscriptions-schools"'), note: "…reads every school's subscription and premium on the Schools tab" });
+    results.push({ role: op.label, path: "/root/subscriptions", status: schools.status, expected: 200, ok: schools.status === 200 && schools.body.includes('data-testid="subscriptions-schools"'), note: "…reads every school's subscription and who may enroll on the Schools tab" });
     // A school's page with its subscription card, its sheets and Record payment (the review of phase 5, D8): a ZZ fixture's.
     const zz = await db.school.findFirst({ where: { isTestFixture: true, removedAt: null, name: { startsWith: "ZZ" } }, orderBy: { name: "asc" }, select: { id: true } });
     if (zz) {
@@ -1648,7 +1648,7 @@ async function paidSurfaces(riversideAdmin: Actor, riversideTeacher: Actor, devS
     const prices = await hit(op, "/root/subscriptions/prices");
     results.push({ role: op.label, path: "/root/subscriptions/prices", status: prices.status, expected: 200, ok: prices.status === 200 && prices.body.includes('data-testid="prices-form"'), note: "…and our prices on the Prices tab" });
     const onboard = await hit(op, "/root/onboard");
-    results.push({ role: op.label, path: "/root/onboard", status: onboard.status, expected: 200, ok: onboard.status === 200 && onboard.body.includes('data-testid="onboard-terms"'), note: "…and onboarding, with the school's subscription and premium (phase 6)" });
+    results.push({ role: op.label, path: "/root/onboard", status: onboard.status, expected: 200, ok: onboard.status === 200 && onboard.body.includes('data-testid="onboard-terms"'), note: "…and onboarding, with the school's subscription and who may enroll (phase 6)" });
     const experts = await hit(op, "/root/experts");
     results.push({ role: op.label, path: "/root/experts", status: experts.status, expected: 200, ok: experts.status === 200 && experts.body.includes('id="expert-applications"'), note: "…and the expert applications above the curation queue" });
   } else {
@@ -1765,12 +1765,12 @@ async function paidSurfaces(riversideAdmin: Actor, riversideTeacher: Actor, devS
   }
 
   // plans-pay (17 Oct 2026): the plan page offers zz.teacher1 the Teacher plan's pass (or says why not) wherever the
-  // sale lists one, the plan not asked for or ZZ Northgate covering or enabled for its teachers (decision 0012,
-  // decision 3), and no Teacher offer elsewhere; the guardian who bought zz.pupil01's month (zz-passes.ts) reads it
+  // sale lists one, the plan not asked for or ZZ Northgate enabled for its teachers (decision 0012, decision 3; no
+  // school's premium covers anyone, decision 1), and no Teacher offer elsewhere; the guardian who bought zz.pupil01's month (zz-passes.ts) reads it
   // with its invoice; the invoice is a PDF to that guardian and "not found" to anybody else.
   if (zzTeacher) {
     const offers = await hit(zzTeacher, "/account/plan");
-    const teacherOffer = !gate.activePlans.has("TEACHER") || (gate.covered?.get(northgate.id)?.has("TEACHER") ?? false) || (gate.plansOpen?.get(northgate.id)?.has("TEACHER") ?? false);
+    const teacherOffer = !gate.activePlans.has("TEACHER") || (gate.plansOpen?.get(northgate.id)?.has("TEACHER") ?? false);
     results.push({ role: zzTeacher.label, path: "/account/plan (passes)", status: offers.status, expected: 200, ok: offers.status === 200 && offers.body.includes('data-testid="pass-offers"') && offers.body.includes('data-testid="pass-offer-TEACHER"') === teacherOffer, note: teacherOffer ? "the plan page offers the Teacher plan's pass, or says why it cannot be bought" : "the plan page offers no Teacher plan's pass where the sale lists none" });
   }
   const fixturePass = await db.passOrder.findUnique({ where: { gatewayOrderId: "order_zzfixturepupil01pass" }, select: { id: true } });

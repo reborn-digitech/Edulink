@@ -128,31 +128,25 @@ export type OperatorPersonPlanBody = z.infer<typeof operatorPersonPlanBodySchema
 /**
  * What moving a plan's "Asked for" switch does, for any plan (C4 point 4): `holders`, the people holding it now; `onSale`
  * and `price`, whether a person can buy it here and at what ("Nobody can buy this plan yet: payment is not set up." while not,
- * C3a).
+ * C3a); and, for the Student or the Teacher plan, `schools`: the live schools, test fixtures included, where the plan can
+ * lock someone (every kind for the Student plan; for the Teacher plan never a college, whose staff no plan locks). No
+ * school's premium covers anyone (decision 0012, decision 1), so the plan reaches every such school. Null for the Expert
+ * plan, whose holders belong to no school, and from an older server.
  */
-export const planMoveSchema = z.object({ holders: count, onSale: z.boolean(), price: z.object({ monthlyPaise: paise, yearlyPaise: paise }).nullable() });
+export const planMoveSchema = z.object({
+  holders: count,
+  onSale: z.boolean(),
+  price: z.object({ monthlyPaise: paise, yearlyPaise: paise }).nullable(),
+  schools: count.nullable().default(null),
+});
 export type PlanMove = z.infer<typeof planMoveSchema>;
 
-/**
- * What asking for the Student or Teacher plan, or ceasing to, does through premium (decision 0010 decisions 10 and 11; the
- * coordinating session's C2, C3's fourth point, C3a, C4 point 4 and C4a point 3). Counts are of live schools, test fixtures
- * included, since the lock, the cover and the notice reach them alike. `covered`: live cover for the plan's role (contracts
- * liveCover); `others`: live schools without it where the plan can lock someone (every kind for the Student plan; for the
- * Teacher plan never a college, whose staff no plan locks); `billed`: schools where premium starts (asking) or stops
- * (ceasing) being billed with a premium price above ₹0, the status not read; `noBillYet`: how many of those have no bill yet
- * (no count, no renewal, or a college with no tier); `toldSchools`: those less an ended school, and `told` their offices and
- * heads, both nought where the acting operator is a test fixture (C4b point 1). The Expert plan is no part of premium.
- */
-export const planAskEffectSchema = z.object({ covered: count, others: count, billed: count, noBillYet: count, toldSchools: count, told: count });
-export type PlanAskEffect = z.infer<typeof planAskEffectSchema>;
-
-/** A saved change: the plan as it now stands, whether anything changed, and, for a moved switch, what the move did (`premium.told`: the offices and heads told). */
+/** A saved change: the plan as it now stands, whether anything changed, and, for a moved switch, what the move did. */
 export const operatorPersonPlanSetSchema = z.object({
   preview: z.literal(false).default(false),
   plan: operatorPersonPlanSchema,
   changed: z.boolean(),
   move: planMoveSchema.nullable().default(null),
-  premium: planAskEffectSchema.nullable().default(null),
 });
 /** A preview: the plan as it stands, whether the change would change anything, and what a moved switch would do. Writes nothing. */
 export const operatorPersonPlanPreviewSchema = z.object({
@@ -160,7 +154,6 @@ export const operatorPersonPlanPreviewSchema = z.object({
   plan: operatorPersonPlanSchema,
   changed: z.boolean(),
   move: planMoveSchema.nullable(),
-  premium: planAskEffectSchema.nullable(),
 });
 /** The door's answer: a save or a preview. */
 export const operatorPersonPlanAnswerSchema = z.union([operatorPersonPlanPreviewSchema, operatorPersonPlanSetSchema]);

@@ -1,5 +1,5 @@
-import { describe, expect, it } from "vitest";
-import { localDatabaseVerdict, refuseUnlessLocalDatabase } from "../scripts/local-db-guard.mjs";
+import { describe, expect, it, vi } from "vitest";
+import { isLocalDatabaseName, localDatabaseVerdict, refuseUnlessLocalDatabase } from "../scripts/local-db-guard.mjs";
 
 /**
  * zz:fixtures, demo:schools and db:seed write known passwords or wipe every
@@ -35,6 +35,19 @@ describe("localDatabaseVerdict — is the database server on this machine?", () 
     expect(localDatabaseVerdict("192.168.16.2", { ci: true }).local).toBe(true);
     expect(localDatabaseVerdict("10.0.0.5", { ci: true }).local).toBe(false);
     expect(localDatabaseVerdict("172.32.0.2", { ci: true }).local).toBe(false);
+  });
+});
+
+describe("isLocalDatabaseName — a name this machine or CI holds, whatever address it answers on", () => {
+  it("is true of the names a laptop or CI holds and of those EDULINK_LOCAL_DATABASES or the caller adds; false of production's and of an empty or missing name", () => {
+    vi.stubEnv("EDULINK_LOCAL_DATABASES", "edulink_scratch, edulink_spare");
+    try {
+      for (const name of ["edulink_dev", "edulink_ci", "edulink_test", "edulink_scratch", "edulink_spare"]) expect(isLocalDatabaseName(name), name).toBe(true);
+      expect(isLocalDatabaseName("edulink_other", ["edulink_other"])).toBe(true);
+      for (const name of ["edulink", "edulink_other", "", null, undefined]) expect(isLocalDatabaseName(name), String(name)).toBe(false);
+    } finally {
+      vi.unstubAllEnvs();
+    }
   });
 });
 

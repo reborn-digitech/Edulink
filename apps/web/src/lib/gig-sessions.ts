@@ -144,7 +144,7 @@ async function kindsOn(who: WhoLike): Promise<Set<string>> {
 /**
  * AN EXPERT'S SIGN-UP IS IN THE PUPIL'S PLAN (the owner's word of 16 December 2026; decision 0008, amendment): a seat
  * in an expert's time is booked, by the pupil or by a guardian for them, only while the CHILD may use EXPERT_SESSIONS
- * (the platform switch, and the STUDENT plan where it is asked for, the child's school's premium covering it), as
+ * (the platform switch, and the STUDENT plan where it is asked for), as
  * `assertChildMayUse` judges the child; a teacher's time asks no plan of a pupil, an alumni mentor's none at all. What
  * is already held is not a sign-up: the family's seats are listed, joined, given up and rated by the platform switch
  * alone (`kindsSwitchedOn`), so a plan that ends takes no seat away.

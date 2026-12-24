@@ -719,12 +719,12 @@ describe.skipIf(!ENV.appUser)("the sale by school, as the application role", () 
     }
   });
 
-  it("a holder covered by their school's premium at a school not enabled still reads as included", async () => {
+  it("at a school not enabled for its students, a student whose school's premium is on is offered nothing, as anyone there", async () => {
     const student = await person("Adult", { birthdate: born(TWENTY) });
     await seat(student, "shut", "STUDENT");
     await owner.school.update({ where: { id: where("shut") }, data: { premiumStudents: true } });
     try {
-      expect(offersOf(await as(student, "shut", "STUDENT", (ctx) => sale.passOverview(ctx))), "the offers").toBe("STUDENT INCLUDED");
+      expect(offersOf(await as(student, "shut", "STUDENT", (ctx) => sale.passOverview(ctx))), "the offers").toBe("none");
     } finally {
       await owner.school.update({ where: { id: where("shut") }, data: { premiumStudents: false } });
     }
@@ -759,7 +759,7 @@ describe.skipIf(!ENV.appUser)("the sale by school, as the application role", () 
   it("the operator's confirmation of asking the Student or the Teacher plan says, in a sentence of each plan's own, that it is sold only at a school where its holders may enroll, at that school's price or else ours", async () => {
     const t = translator("en");
     const price = { monthlyPaise: 9_900, yearlyPaise: 99_900 };
-    const said = (plan: PlanCode) => askConfirmation(t, plan, true, { move: { holders: 0, onSale: true, price }, premium: null }, "en");
+    const said = (plan: PlanCode) => askConfirmation(t, plan, true, { move: { holders: 0, onSale: true, price, schools: null } }, "en");
     const own: Record<PlanCode, string> = { STUDENT: "It is sold only at a school where students may enroll: with that school's discount or at its own price where it has one, else for ₹99 a month or ₹999 a year. A pupil under eighteen asks a guardian to buy it, once the sale to pupils under eighteen is opened.", TEACHER: "It is sold only at a school where teachers may enroll: with that school's discount or at its own price where it has one, else for ₹99 a month or ₹999 a year.", EXPERT: "A person can buy it here for ₹99 a month or ₹999 a year." };
     const saleOf = (text: string, plan: PlanCode) => (text.includes(own[plan]) ? "its own" : text.includes(own.EXPERT) ? "as the Expert plan" : "none");
     expect(saleOf(await said("TEACHER"), "TEACHER"), "the Teacher plan's sale").toBe("its own");

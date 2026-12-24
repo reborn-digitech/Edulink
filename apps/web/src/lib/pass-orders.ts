@@ -42,7 +42,7 @@ import { planSaleDays } from "./plan-sale-days";
 import { featuresOn } from "./platform-features";
 import { companyDetails, invoiceNumberOf, invoiceSeriesOf, type CompanyDetails, type InvoiceParty } from "./gig-payments";
 import { createPassOrderAtGateway, GigGatewayError, paymentRefundedAtGateway, platformAccount, refundSeat, transport, verifySeatCheckout } from "./gig-gateway";
-import { activePlans, grantPassFromOrder, lockHolderPlan, moveUpAfterRefund, myPlans, PLAN_NAME_KEY, PLAN_TABLE, planForCard, planHeldUntilMany, planLastDay, passWindows, putBackPassEntitlements, revokePassEntitlements, windowsEndingBetween, schoolCover, schoolForSale, type SchoolForSale } from "./person-plans";
+import { activePlans, grantPassFromOrder, lockHolderPlan, moveUpAfterRefund, myPlans, PLAN_NAME_KEY, PLAN_TABLE, planForCard, planHeldUntilMany, planLastDay, passWindows, putBackPassEntitlements, revokePassEntitlements, windowsEndingBetween, schoolForSale, type SchoolForSale } from "./person-plans";
 import type { ActiveContext } from "./session";
 
 /**
@@ -230,7 +230,7 @@ async function isMinorNow(userId: string, now: Date): Promise<boolean> {
 }
 
 /**
- * `schoolId`: where the holder is judged (the cover, the switch and the price): the session's school for oneself, the
+ * `schoolId`: where the holder is judged (the switch and the price): the session's school for oneself, the
  * child's place's school for a guardian's child (decision 0012, points 15 and 17).
  */
 type Holder = { userId: string; name: string; studentMembershipId: string | null; self: boolean; minor: boolean; adultChild: boolean; schoolId: string | null };
@@ -267,11 +267,9 @@ async function holdersFor(ctx: ActiveContext, now: Date, at: SaleAt | null = nul
  * switched on for the holder (each of its features off for everyone, or off at the holder's school) is not on sale to
  * them (`gives`); a plan already held is not touched by it.
  */
-async function buyState(input: { plan: PlanCode; asked: boolean; covered: boolean; enabled: boolean; open: boolean; priced: boolean; gives: boolean; holder: Holder; minorSaleOpen: () => Promise<boolean> }): Promise<PassBuyState | null> {
+async function buyState(input: { plan: PlanCode; asked: boolean; enabled: boolean; open: boolean; priced: boolean; gives: boolean; holder: Holder; minorSaleOpen: () => Promise<boolean> }): Promise<PassBuyState | null> {
   const atSchool = input.plan !== "EXPERT";
   if (!input.asked) return "NOT_ASKED";
-  // A covered holder is offered no Pay (decision 0010 decision 12): their school's premium already opens the plan.
-  if (input.covered) return "INCLUDED";
   if (atSchool && !input.enabled) return null;
   if (input.holder.adultChild) return "ADULT_BUYS_OWN";
   if (!input.open || !input.priced || !input.gives) return "NOT_ON_SALE";
@@ -282,7 +280,7 @@ async function buyState(input: { plan: PlanCode; asked: boolean; covered: boolea
 
 /**
  * The offers that say what the plan gives there: a Student or Teacher plan's offer that a plan card can stand behind,
- * not NOT_ASKED or INCLUDED.
+ * not NOT_ASKED.
  */
 const SHOWS_FEATURES: ReadonlySet<PassBuyState> = new Set<PassBuyState>(["PAY", "ASK_GUARDIAN", "ADULT_BUYS_OWN", "NOT_ON_SALE"]);
 const showsFeatures = (plan: PlanCode, state: PassBuyState | null): boolean => plan !== "EXPERT" && state !== null && SHOWS_FEATURES.has(state);
@@ -352,7 +350,7 @@ async function saleReading() {
     // the Expert plan by the platform's switches alone.
     const school = plan === "EXPERT" ? EVERY_SCHOOL_SWITCH : sale;
     const gives = !asked.has(plan) || !school || (await givenAt(plan, school)).included.length > 0;
-    const state = await buyState({ plan, asked: asked.has(plan), covered: sale?.cover.has(plan) ?? false, enabled, open, priced: priced.prices.length > 0, gives, holder, minorSaleOpen });
+    const state = await buyState({ plan, asked: asked.has(plan), enabled, open, priced: priced.prices.length > 0, gives, holder, minorSaleOpen });
     return { ...priced, state, sale };
   };
   /**
@@ -428,8 +426,8 @@ export type PlansPageView = { overview: PassOverview; at: SaleAt | null; hideSch
 
 /**
  * THE PLANS PAGE (account/plan/page.tsx): the overview, judged at the school and role the link names where they count;
- * whether the Student and Teacher plans' cards are left out (the person's own plan asked for, their school neither
- * covering it nor enabled for it); their own plan's two prices at their school; and the offer the link marks: the
+ * whether the Student and Teacher plans' cards are left out (the person's own plan asked for, their school not enabled
+ * for it); their own plan's two prices at their school; and the offer the link marks: the
  * place a child= names, or, where the child has left that place, the same child's offer at the school where the child
  * studies now, where this account is linked to the child there.
  */
@@ -446,7 +444,7 @@ export async function plansPageView(ctx: ActiveContext, link: { child?: string; 
   if ((plan === "STUDENT" || plan === "TEACHER") && reading.asked.has(plan)) {
     const sale = schoolId ? await reading.schoolOf(schoolId) : null;
     const enabled = sale !== null && (plan === "STUDENT" ? sale.open.students : sale.open.teachers);
-    hideSchoolPlans = !enabled && !(sale?.cover.has(plan) ?? false);
+    hideSchoolPlans = !enabled;
     // Their own plan at the price at their school: the periods offered there alone.
     if (sale && enabled) own = { plan, prices: (await pricesAt(plan, sale, reading.rate, reading.oursOf)).prices };
   }
@@ -503,7 +501,6 @@ export async function childOfferElsewhere(ctx: ActiveContext, place: string): Pr
 
 const REFUSAL_OF: Record<Exclude<PassBuyState, "PAY">, TranslationKey> = {
   NOT_ASKED: "passes.refuseNotAsked",
-  INCLUDED: "passes.refuseIncluded",
   NOT_ON_SALE: "passes.refuseNotOnSale",
   ASK_GUARDIAN: "passes.refuseAskGuardian",
   ADULT_BUYS_OWN: "passes.refuseAdultBuysOwn",
@@ -1067,12 +1064,11 @@ export async function askGuardianForPass(ctx: ActiveContext, plan: PlanCode, now
   if (ctx.role !== "STUDENT" || !ctx.membershipId) throw new AccessError("access.wrongRoleForThisAction");
   if (plan !== "STUDENT") throw new AccessError("passes.refuseWrongPlan");
   // This ask goes through no buyState, so it is refused here as the checkout refuses it, in buyState's order: a plan
-  // not asked for; a pupil their school's premium covers, who has nothing to ask a guardian for (decision 0010 decision
-  // 12); a plan that cannot be bought there (a school not enabled for its students, a sale that is not open, no price);
-  // a pupil who is eighteen or over, who buys their own; and the sale for a child under eighteen while it is shut.
+  // not asked for; a plan that cannot be bought there (a school not enabled for its students, a sale that is not open,
+  // no price); a pupil who is eighteen or over, who buys their own; and the sale for a child under eighteen while it is
+  // shut. No school's premium covers a pupil (decision 0012, decision 1), so none is refused for that.
   if (!(await activePlans()).has("STUDENT")) throw new AccessError("passes.refuseNotAsked");
   const school = ctx.schoolId ? await schoolForSale(ctx.schoolId) : null;
-  if (school?.cover.has("STUDENT")) throw new AccessError("passes.refuseIncluded");
   const { open, company } = await saleOpen();
   if (!school?.open.students) throw new AccessError("passes.refuseNotOnSale");
   if (!open || (await pricesAt("STUDENT", school, passRate(company))).prices.length === 0) throw new AccessError("passes.refuseNotOnSale");
@@ -1110,25 +1106,11 @@ const ENDS_WEEK_KEY: Record<PlanCode, TranslationKey> = { STUDENT: "passes.notif
 const ENDS_DAY_KEY: Record<PlanCode, TranslationKey> = { STUDENT: "passes.notifEndsDayStudent", TEACHER: "passes.notifEndsDayTeacher", EXPERT: "passes.notifEndsDayExpert" };
 
 /**
- * Whether a holder needs this plan nowhere: every school where they hold a role that needs it (PLAN_TABLE) covers it with
- * its premium now, and there is at least one (decision 0010 decision 12; the brief's rule 12). Such a holder is not told
- * their plan ends; one covered at only some of their schools still needs it at the others, and is told.
- */
-async function coveredEverywhere(userId: string, plan: PlanCode): Promise<boolean> {
-  const roles = Object.entries(PLAN_TABLE).filter(([, row]) => row?.plan === plan).map(([role]) => role);
-  if (roles.length === 0) return false;
-  const schools = await db.membership.findMany({ where: { userId, role: { in: roles }, status: "ACTIVE", leftAt: null, school: { removedAt: null } }, select: { schoolId: true }, distinct: ["schoolId"] });
-  if (schools.length === 0) return false;
-  for (const s of schools) if (!(await schoolCover(s.schoolId)).has(plan)) return false;
-  return true;
-}
-
-/**
  * THE pass:expiring JOB (05:10 daily): each person whose plan — their latest running window of it, a pass or a grant
  * — ends seven days from today or tomorrow (India's calendar) is told in the app; there is no auto-renewal and no
  * mandate, so the notice is the only reminder. Told once a day at most per plan and notice (a second run the same day
- * finds the notice and skips it), and never a holder their school's premium covers wherever they need the plan
- * (coveredEverywhere; both counted as skipped). `scope.userIds` narrows it to a test's own people.
+ * finds the notice and skips it, counted as skipped); no school's premium covers a holder (decision 0012, decision 1),
+ * so none is passed over for that. `scope.userIds` narrows it to a test's own people.
  */
 export async function passExpiringNotices(now: Date = new Date(), scope: { userIds?: string[] } = {}): Promise<{ week: number; day: number; skipped: number }> {
   const today = indiaDay(now);
@@ -1143,10 +1125,6 @@ export async function passExpiringNotices(now: Date = new Date(), scope: { userI
     const left = lastDay - today;
     const titleKey = left === 7 ? ENDS_WEEK_KEY[w.plan] : left === 1 ? ENDS_DAY_KEY[w.plan] : null;
     if (!titleKey) continue;
-    if (await coveredEverywhere(w.userId, w.plan)) {
-      skipped += 1;
-      continue;
-    }
     const seen = await forUser(w.userId, () => db.notification.findFirst({ where: { userId: w.userId, titleKey, createdAt: { gte: todayStart } }, select: { id: true } }));
     if (seen) {
       skipped += 1;

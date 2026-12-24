@@ -1,9 +1,9 @@
 /**
  * The subscription console's pages, rendered (decision 0010; the brief's §2.1 to §2.3, phase 5): the Schools tab, the Prices
- * tab and a school's "Subscription and premium" card, each as the operator reads it, with the words the server gives them
- * (C2's lines, the cells, the reasons premium is not billed, the card's lines, the corrections' read-only payment). The pages
+ * tab and a school's "Subscription, and who may enroll" card, each as the operator reads it, with the words the server gives
+ * them (the cells, the card's lines, the corrections' read-only payment). The pages
  * run as they do in the app, against ZZ schools of this suite's own, signed in as a ZZ operator; the client parts render as
- * the server first sends them. No plan is asked for (person-plans.ts under VITEST), so C2's line stands.
+ * the server first sends them. No plan is asked for (person-plans.ts under VITEST).
  */
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import * as React from "react";
@@ -106,29 +106,32 @@ afterAll(async () => {
 });
 
 describe("the Schools tab (§2.1)", () => {
-  it("C2's line, our offer's card, each school's cells as the server words them, and the switches as switches", async () => {
+  it("our offer's card, each school's cells as the server words them, the enrolment switches as switches under who may enroll, and no premium switch, filter or line (decision 0012, decision 1)", async () => {
     const html = text(await shell(await SubscriptionsPage({ searchParams: Promise.resolve({ q: NAME }) })));
-    // C5 point 6: two lines at most above the list, the plans' line true while features are switched off.
-    expect(html).toContain(t("subs.plansNotAskedBoth"));
-    const lines = html.slice(html.indexOf('data-testid="premium-lines"'));
-    expect((lines.slice(0, lines.indexOf("</div>")).match(/<p /g) ?? []).length).toBeLessThanOrEqual(2);
-    // C5 point 7: the columns under the two parts' names, and the filters named where they can be seen.
+    // No premium line above the list, no premium filter, and no premium column or switch.
+    expect(html).not.toContain('data-testid="premium-lines"');
+    expect(html).not.toMatch(/not asked for, so premium/);
+    expect(html).not.toContain('aria-label="Premium"');
+    expect(html).not.toContain('data-testid="premium-students-');
+    expect(html).not.toContain("Premium for students at");
+    // C5 point 7: the columns under their groups' names, and the filters named where they can be seen.
     expect(html).toContain(t("subs.colGroupSubscription"));
-    expect(html).toContain(t("subs.colGroupPremium"));
+    expect(html).toContain(t("subs.colGroupPlansOpen"));
     expect(html).toContain(`>${t("subs.filterTerms")}<`);
     expect(html).toContain(t("subs.forAllSchools"));
-    // Banyan: its own 20 % off ours; premium on and not billed while the Student plan is not asked for (C3).
+    // Banyan: its own 20 % off ours, its premium columns on, which no column prices: no bill carries premium (decision 0012, point 27).
     expect(html).toMatch(/₹\d+ · own 20 % off ₹\d+/);
-    expect(html).toContain("Premium on, not billed: the Student plan is not asked for");
-    // Terms not set: the badge and Set terms, which opens the school's subscription sheet; the reason is the terms first (C3a).
+    expect(html).not.toContain("More a student a year");
+    expect(html).not.toMatch(/not billed/);
+    expect(html).not.toContain("?sheet=premium");
+    // Terms not set: the badge and Set terms, which opens the school's subscription sheet.
     expect(html).toContain(`href="/root/${school.NotSet}?sheet=subscription#subscription"`);
-    expect(html).toContain("Premium on, not billed: terms not set");
-    // A college with no tier: no price; its teachers hold no plan, so no switch.
+    // A college with no tier: no price; its teachers hold no plan, so no Teachers switch.
     expect(html).toContain(t("operatorCollege.noTierChosen"));
-    expect(html).toContain(`data-testid="premium-students-${school.College}"`);
-    expect(html).not.toContain(`data-testid="premium-teachers-${school.College}"`);
+    expect(html).toContain(`data-testid="plans-open-students-${school.College}"`);
+    expect(html).not.toContain(`data-testid="plans-open-teachers-${school.College}"`);
     expect(html).toContain('role="switch"');
-    expect(html).toContain(`aria-label="Premium for students at ${NAME} Banyan"`);
+    expect(html).toContain(`aria-label="Students may enroll at ${NAME} Banyan"`);
   });
 
   it("a filter narrows the rows: terms not set alone", async () => {
@@ -139,23 +142,31 @@ describe("the Schools tab (§2.1)", () => {
 });
 
 describe("the Prices tab (§2.2)", () => {
-  it("both parts, Review change, who is asked, the schools on their own terms (ours among them) and the recent changes", async () => {
+  it("the subscription and the free months for a new school, numbered 1 and 2, and no premium part or onboarding tick (decision 0012, points 27 and 29); Review change, who is asked, the schools on their own terms (ours among them) and the recent changes", async () => {
     const html = text(await shell(await PricesPage()));
     expect(html).toContain('data-testid="prices-form"');
+    expect(html).toContain(t("subs.numbered", { n: 1, name: t("subs.partSubscription") }));
+    expect(html).toContain(t("subs.numbered", { n: 2, name: t("subs.part3Title") }));
+    expect(html).not.toContain(t("subs.numbered", { n: 3, name: t("subs.part3Title") }));
+    for (const gone of ['data-testid="offer-premium-price"', 'data-testid="offer-premium-discount"', "Premium add-on", "Ticked at onboarding", 'type="checkbox"']) expect(html, gone).not.toContain(gone);
     expect(html).toContain(t("subs.reviewChange"));
     expect(html).toContain(t("subs.planNotAsked", { plan: t("plans.nameStudent") }));
     expect(html).toContain(t("subs.ownTermsTitle"));
     expect(html).toContain(`${NAME} Banyan`);
+    // The schools on their own terms, each by its subscription alone (decision 0012, point 27).
+    expect(html).not.toMatch(/Premium add-on: ₹/);
     expect(html).toContain(t("subs.recentTitle"));
   });
 });
 
 describe("a school's card (§2.3)", () => {
-  it("both parts and how each is priced, the year, the corrections with the payment read-only, Plan and limits; a sheet opened from the list", async () => {
+  it("the subscription and how it is priced, no premium line, the year, the corrections with the payment read-only, Plan and limits; a sheet opened from the list", async () => {
     const html = text(await shell(await SchoolPage({ params: Promise.resolve({ schoolId: school.Banyan! }), searchParams: Promise.resolve({ sheet: "payment" }) })));
     expect(html).toContain(t("subs.cardTitle"));
     expect(html).toMatch(/₹\d+ a student a year \+ GST \(its own 20 % off our ₹\d+\)/);
-    expect(html).toContain("Premium on, not billed: the Student plan is not asked for");
+    // Its premium on, and no line prices it or says why it is not billed: no bill carries premium (decision 0012, point 27).
+    expect(html).not.toMatch(/Premium add-on<\/span> ·/);
+    expect(html).not.toMatch(/not billed/);
     expect(html).toContain(t("subs.correctionsTitle"));
     expect(html).toContain(t("subs.notPaidYet"));
     expect(html).toContain(t("root.planTitle"));
@@ -163,13 +174,20 @@ describe("a school's card (§2.3)", () => {
     expect(html).toMatch(/About ₹[\d,]+ a year for 412 students/);
   });
 
-  it("C7b point 2 (E7): at a college with no tier chosen, its premium on and its plan asked for, the card draws the tier's reason in the price's place and no billed premium line", async () => {
+  it("the card draws the enrolment switches and no premium switch, sheet or button, and an address asking for ?sheet=premium opens no sheet (decision 0012, decision 1)", async () => {
+    const html = text(await shell(await SchoolPage({ params: Promise.resolve({ schoolId: school.Banyan! }), searchParams: Promise.resolve({ sheet: "premium" }) })));
+    expect(html).toContain('data-testid="card-plans-open-students"');
+    for (const id of ["card-premium-students", "card-premium-teachers", "change-premium", "premium-sheet", "subscription-sheet", "payment-sheet"]) expect(html, id).not.toContain(`data-testid="${id}"`);
+  });
+
+  it("C7b point 2 (E7), as decision 0012 (point 27) leaves it: at a college with no tier chosen, its premium on and its plan asked for, the card says no tier is chosen and draws no premium line", async () => {
     setActivePlansForTests(["STUDENT"]);
     await db.school.update({ where: { id: school.College! }, data: { premiumStudents: true } });
     try {
       const html = text(await shell(await SchoolPage({ params: Promise.resolve({ schoolId: school.College! }), searchParams: Promise.resolve({}) })));
-      expect(html).toMatch(/Premium add-on<\/span> · (<!-- -->)?Premium on, not billed: no tier chosen/);
-      expect(html).not.toMatch(/Premium add-on<\/span> · (<!-- -->)?₹/);
+      expect(html).toContain(t("operatorCollege.noTierChosen"));
+      expect(html).not.toMatch(/Premium add-on<\/span> ·/);
+      expect(html).not.toMatch(/not billed/);
     } finally {
       await db.school.update({ where: { id: school.College! }, data: { premiumStudents: false } });
       setActivePlansForTests([]);
@@ -207,14 +225,15 @@ describe("what the operator's check decides, on a school's card (decision 0013, 
 });
 
 describe("the dashboard (§2.6)", () => {
-  it("a school's premium badges, and the year billed as the Schools tab totals it", async () => {
+  it("no school's premium is badged, as no bill carries it (decision 0012, point 27), and the year billed as the Schools tab totals it", async () => {
     const html = text(await shell(await RootPage({ searchParams: Promise.resolve({ q: NAME, state: "test" }) })));
-    expect(html).toContain(t("subs.badgeStudents"));
+    // Banyan's premium is on for students: neither the list nor its row names it.
+    expect(html).not.toContain("Premium: students");
+    expect(html).not.toContain("Premium: teachers");
     expect(html).toContain(t("subs.tileBilled"));
     const ctx = (await getSession()) as ActiveContext;
     const d = await operatorDashboard(ctx, { q: NAME, state: "test" });
-    expect(d.rows.find((r) => r.id === school.Banyan)?.premium).toEqual({ students: true, teachers: false });
-    expect(d.rows.find((r) => r.id === school.College)?.premium).toEqual({ students: false, teachers: false });
+    for (const id of [school.Banyan, school.College]) expect(Object.keys(d.rows.find((r) => r.id === id)!)).not.toContain("premium");
     expect(d.tiles.billedYearPaise).toBe((await billedYear(ctx)).billedYearPaise);
     // The tile's figure is the Schools tab's year billed, drawn as such (the review, D5).
     const { totals } = await listSubscriptions(ctx, {});
@@ -225,7 +244,7 @@ describe("the dashboard (§2.6)", () => {
 
 describe("onboarding's terms (§2.5; phase 6)", () => {
   afterEach(() => setActivePlansForTests([]));
-  /** The checked boxes in the page: onboarding's form has no other box than the premium ticks once the trial box is gone. */
+  /** The checked boxes in the page: onboarding's form has no other box than the two ticks of who may enroll once the trial box is gone. */
   const checked = (html: string) => (html.match(/<input(?=[^>]*type="checkbox")(?=[^>]*\schecked="")[^>]*>/g) ?? []).length;
   /** Whether the box labelled so is ticked: its input stands just before its label's text in the same label element. */
   const ticked = (html: string, label: string) => {
@@ -235,7 +254,7 @@ describe("onboarding's terms (§2.5; phase 6)", () => {
     return /\schecked=""/.test(input);
   };
 
-  it("fieldset 2 is \"Subscription and premium\": the subscription's line from our offer, the premium ticks as C3 starts them, the optional plan, and no trial box", async () => {
+  it("fieldset 2 is \"Subscription, and who may enroll\": the subscription's line from our offer, the two ticks of who may enroll each starting unticked whatever plans are asked for, the optional plan, and no trial box", async () => {
     const offer = await readOffer();
     setActivePlansForTests([]);
     const html = text(await shell(await OnboardPage()));
@@ -244,26 +263,21 @@ describe("onboarding's terms (§2.5; phase 6)", () => {
     const months = offer.freeMonths === 0 ? t("root.obMonthsFreeNone") : offer.freeMonths === 1 ? t("root.obMonthsFreeOne") : t("root.obMonthsFree", { count: offer.freeMonths });
     const renews = formatDateKey(renewalFrom(todayKey("Asia/Kolkata"), offer.freeMonths), { day: "numeric", month: "short", year: "numeric" }, "en");
     expect(html).toContain(`${ours} a student a year + GST (ours) · ${months} · renews on ${renews}`);
-    expect(html).toContain(t("root.obPremiumStudents"));
-    expect(html).toContain(t("root.obPremiumTeachers"));
+    expect(html).toContain(t("root.obPlansOpenHelp"));
     expect(html).toContain(t("root.obPlanOptional"));
     expect(html).not.toContain("30-day trial");
-    // C7.5: with no box ticked, premium's line reads as what it would be if switched on, not as a charge.
-    expect(html).toMatch(/\+ ₹[\d,]+ more a student a year \+ GST if switched on \(ours\)/);
+    expect(html).not.toContain("more a student a year + GST if switched on");
     // The button names what it still waits for (the second review's C3, W-5 and the streams).
     expect(html).toContain("Still needed before onboarding: Name, Contact email, First administrator");
-    // C3: no plan asked for, so neither premium box starts ticked whatever our offer's defaults say.
+    // Each tick read on its own, so that one started ticked is seen for Teachers as for Students: unticked with no plan asked
+    // for, and unticked with both asked for (decision 0012, point 29).
+    const ticks = (page: string) => ({ students: ticked(page, t("subs.colPlansOpenStudents")), teachers: ticked(page, t("subs.colPlansOpenTeachers")) });
+    expect(ticks(html), "no plan asked for").toEqual({ students: false, teachers: false });
     expect(checked(html)).toBe(0);
-    // Both plans asked for: each box starts as our offer's default for it.
     setActivePlansForTests(["STUDENT", "TEACHER"]);
     const asked = text(await shell(await OnboardPage()));
-    expect(checked(asked)).toBe(Number(offer.studentsByDefault) + Number(offer.teachersByDefault));
-    // Each box as our offer's default for it, read box by box (the review of phase 6, 8), and only the Student plan asked for
-    // leaves Teachers unticked whatever its default.
-    expect({ students: ticked(asked, t("root.obPremiumStudents")), teachers: ticked(asked, t("root.obPremiumTeachers")) }).toEqual({ students: offer.studentsByDefault, teachers: offer.teachersByDefault });
-    setActivePlansForTests(["STUDENT"]);
-    const studentOnly = text(await shell(await OnboardPage()));
-    expect({ students: ticked(studentOnly, t("root.obPremiumStudents")), teachers: ticked(studentOnly, t("root.obPremiumTeachers")) }).toEqual({ students: offer.studentsByDefault, teachers: false });
+    expect(ticks(asked), "both plans asked for").toEqual({ students: false, teachers: false });
+    expect(checked(asked)).toBe(0);
     // No name typed yet: the summary says it waits for one, and no stand-in is worded.
     expect(html).toContain(t("root.obSummaryWaitsName"));
   });
@@ -285,13 +299,8 @@ describe("onboarding's partner", () => {
       offer: {
         subscriptionPricePaise: offer.subscriptionPricePaise,
         subscriptionDiscountBps: offer.subscriptionDiscountBps,
-        premiumPricePaise: offer.premiumPricePaise,
-        premiumDiscountBps: offer.premiumDiscountBps,
         freeMonths: offer.freeMonths,
-        studentsByDefault: offer.studentsByDefault,
-        teachersByDefault: offer.teachersByDefault,
       },
-      asked: [],
       servedAt: new Date().toISOString(),
     })));
   }

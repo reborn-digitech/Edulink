@@ -17,8 +17,8 @@ export async function GET() {
 
 /**
  * PUT /api/v1/operator/person-plans — one plan's prices or active switch; audited, a no-op when nothing changes. `preview`
- * writes nothing; moving the Student or Teacher plan's switch answers what it does through premium, and, saved, tells the
- * offices whose bill moved (plan-ask.ts; decision 0010).
+ * writes nothing; moving the Student or Teacher plan's switch answers at how many schools the plan can lock someone
+ * (plan-ask.ts). It tells no office (decision 0012).
  */
 export async function PUT(request: Request) {
   try {

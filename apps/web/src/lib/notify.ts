@@ -112,12 +112,18 @@ export type NotifyInput = NotifyTitle & {
 let messagingModule: Promise<typeof import("./messaging")> | null = null;
 const messaging = () => (messagingModule ??= import("./messaging"));
 
-export async function notify(input: NotifyInput): Promise<void> {
-  const user = await db.user.findUnique({
+/**
+ * A notice's in-app row, written through `client`: the person read, the title and body worded in their own language, and
+ * the row. notify writes it through db and then sends it; a caller inside a tenant transaction passes that transaction's
+ * client, as db is barred there, so that the row is committed or undone with the rest of its work (src/lib/premium-ended.ts).
+ * Answers null, writing nothing, for a person not there or whose account is disabled.
+ */
+export async function writeNotificationRow(client: Pick<typeof db, "user" | "notification">, input: NotifyInput) {
+  const user = await client.user.findUnique({
     where: { id: input.userId },
     select: { id: true, prefs: true, disabledAt: true, isMinor: true },
   });
-  if (!user || user.disabledAt) return;
+  if (!user || user.disabledAt) return null;
 
   const prefs = readJson<UserPrefs>(user.prefs, DEFAULT_PREFS);
 
@@ -132,7 +138,7 @@ export async function notify(input: NotifyInput): Promise<void> {
 
   // The in-app row is always written. Quiet hours silence the *interruption*,
   // never the record — a parent must still find the message in the morning.
-  const row = await db.notification.create({
+  const row = await client.notification.create({
     data: {
       userId: input.userId,
       schoolId: input.schoolId ?? null,
@@ -149,6 +155,13 @@ export async function notify(input: NotifyInput): Promise<void> {
       bodyVars: writeJson(input.bodyVars ?? {}),
     },
   });
+  return { row, user, prefs, title, body };
+}
+
+export async function notify(input: NotifyInput): Promise<void> {
+  const written = await writeNotificationRow(db, input);
+  if (!written) return;
+  const { row, user, prefs, title, body } = written;
 
   publish([channel.user(input.userId)], { type: "notification", userId: input.userId });
 

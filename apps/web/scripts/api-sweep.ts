@@ -119,7 +119,7 @@ const notFound = new NotFoundReport();
 
 /** Each actor's person, for the plans: whether they hold an entitlement (sweep-features.ts). Filled by `mint`. */
 const userOf: Partial<Record<Role, string>> = {};
-/** The school each role's session is bound to, where its premium may cover the person (decision 0010; sweep-features.ts Who). */
+/** The school each role's session is bound to, whose enrolment switches decide whether a lock is hidden there (decision 0012; sweep-features.ts Who). */
 const schoolOf: Partial<Record<Role, string | null>> = {};
 /** The switches, the active plans and the actors' entitlements, read after the actors are minted (main, crossProbe). */
 let gate: GateState = { on: new Set(), activePlans: new Set(), entitled: new Map() };

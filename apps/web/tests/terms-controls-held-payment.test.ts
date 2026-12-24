@@ -20,10 +20,10 @@ import { createRequire } from "node:module";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+import { termsBodySchema } from "@edulink/contracts";
 
-const { paymentAction, termsAction, refresh, toast, dismiss } = vi.hoisted(() => ({ paymentAction: vi.fn(), termsAction: vi.fn(), refresh: vi.fn(), toast: vi.fn(), dismiss: vi.fn() }));
-vi.mock("@/app/root/subscriptions/actions", () => ({ paymentAction, termsAction, premiumSwitchAction: vi.fn(), bulkAction: vi.fn(), offerAction: vi.fn(), plansOpenAction: vi.fn(), plansOpenSwitchAction: vi.fn(), plansOpenBulkAction: vi.fn() }));
-vi.mock("@/app/root/colleges/actions", () => ({ setSchoolModuleAction: vi.fn() }));
+const { paymentAction, termsAction, plansOpenAction, refresh, toast, dismiss } = vi.hoisted(() => ({ paymentAction: vi.fn(), termsAction: vi.fn(), plansOpenAction: vi.fn(), refresh: vi.fn(), toast: vi.fn(), dismiss: vi.fn() }));
+vi.mock("@/app/root/subscriptions/actions", () => ({ paymentAction, termsAction, bulkAction: vi.fn(), offerAction: vi.fn(), plansOpenAction, plansOpenSwitchAction: vi.fn(), plansOpenBulkAction: vi.fn() }));
 vi.mock("@/lib/navigation", () => ({ useRouter: () => ({ refresh, push: vi.fn() }) }));
 vi.mock("@/components/ui/toast", () => ({ useToast: () => ({ toast, dismiss }) }));
 
@@ -75,7 +75,7 @@ afterEach(async () => {
     await React.act(async () => root.unmount());
     host.remove();
   }
-  for (const stand of [paymentAction, termsAction, refresh, toast, dismiss]) stand.mockReset();
+  for (const stand of [paymentAction, termsAction, plansOpenAction, refresh, toast, dismiss]) stand.mockReset();
   doorFetch.mockClear();
   early.status = 200;
 });
@@ -85,24 +85,26 @@ afterAll(() => {
   vi.unstubAllGlobals();
 });
 
-/** ZZ Premium School as its card reads it: terms not set, both switches on, paid up with a renewal on 10 January 2027. */
+/** ZZ Premium School's card as these cases draw it: terms not set, both enrolment switches on, paid up with a renewal on 10 January 2027. */
 const SENT = { fromStatus: "ACTIVE", fromDueAt: "2027-01-10" } as const;
 /** The renewal a year on, as a payment that landed moves it. */
 const NEXT = "2028-01-10";
 const MOVED = { fromStatus: "ACTIVE", fromDueAt: NEXT } as const;
 const ALREADY: Refusal = { ok: false, error: "ZZ already recorded", stale: true };
-/** What a case's card opens on: the standing (SENT unless named), whether the page opens Record payment itself, and the Teachers switch. */
+/** A plan at our price: no setting of the school's own. */
+const OUR_PRICE = { discountBps: null, monthPaise: null, yearPaise: null };
+/** What a case's card opens on: the standing (SENT unless named), whether the page opens Record payment itself, and the Teachers enrolment switch. */
 type Opened = { payment?: Standing; initialSheet?: Props["initialSheet"]; teachers?: boolean };
 const props = (payment: Standing, opened: Opened = {}): Props => ({
   schoolId: "s1",
   school: "ZZ Premium School",
   college: false,
-  expect: { termsSetAt: null, premiumStudents: true, premiumTeachers: opened.teachers ?? true, subscription: { mode: "OURS" }, premium: { mode: "OURS" }, note: null },
-  ours: { subscriptionPaise: 10_000, subscriptionDiscountBps: 0, premiumPaise: 5_000, premiumDiscountBps: 0 },
-  premiumLines: [],
+  expect: { termsSetAt: null, subscription: { mode: "OURS" }, note: null },
+  ours: { subscriptionPaise: 10_000, subscriptionDiscountBps: 0 },
   payment: { ...payment, today: "2026-11-26", billPaise: 412_000 },
-  viduraOff: false,
   initialSheet: opened.initialSheet ?? null,
+  plansOpen: { students: true, teachers: opened.teachers ?? true, studentPrice: OUR_PRICE, teacherPrice: OUR_PRICE },
+  ourPlans: { STUDENT: { monthPaise: 9_900, yearPaise: 99_900 }, TEACHER: { monthPaise: 9_900, yearPaise: 99_900 } },
 });
 
 async function mount(opened: Opened = {}): Promise<{ host: HTMLElement; redraw: (payment: Standing) => Promise<void> }> {
@@ -119,7 +121,7 @@ const sheet = (host: HTMLElement) => host.querySelector<HTMLElement>('[data-test
 const recordPayment = (host: HTMLElement) => host.querySelector<HTMLButtonElement>('[data-testid="record-payment"]')!;
 const saveOf = (host: HTMLElement) => button(sheet(host)!, "subs.recordPayment")!;
 const cancelOf = (host: HTMLElement) => button(sheet(host)!, "common.cancel")!;
-const teachersSwitch = (host: HTMLElement) => host.querySelector<HTMLButtonElement>('[data-testid="card-premium-teachers"]')!;
+const teachersSwitch = (host: HTMLElement) => host.querySelector<HTMLButtonElement>('[data-testid="card-plans-open-teachers"]')!;
 const previews = () => paymentAction.mock.calls.map((c) => c[1] as Body).filter((b) => b.preview);
 const saves = () => paymentAction.mock.calls.map((c) => c[1] as Body).filter((b) => !b.preview);
 /** The payment sheet's alert: the server's sentence, and the line under it that says the sheet is pinned (null where none). */
@@ -499,7 +501,7 @@ describe("Record payment is pinned to the standing it was opened on", () => {
 
   it("a refusal on a switch's off sheet is never drawn with Record payment's line", { timeout: 60_000 }, async () => {
     const { server } = door("taken");
-    termsAction.mockImplementation(async (_id: string, body: { preview?: boolean }) => (body.preview ? { ok: true, changed: true, sentence: "ZZ premium off for teachers" } : { ok: false, error: "ZZ off refused" }));
+    plansOpenAction.mockImplementation(async (_id: string, body: { preview?: boolean }) => (body.preview ? { ok: true, changed: true, sentence: "ZZ teachers off" } : { ok: false, error: "ZZ off refused" }));
     const { host } = await mount();
     await click(recordPayment(host));
     await vi.waitFor(() => expect(saveOf(host).disabled).toBe(false), { timeout: 3_000 });
@@ -509,7 +511,7 @@ describe("Record payment is pinned to the standing it was opened on", () => {
     // The Teachers switch pressed off while Record payment is open, its preview answered in that window: the off sheet
     // opens, and its Confirm is refused.
     await click(teachersSwitch(host));
-    const offSheet = () => host.querySelector<HTMLElement>('[data-testid="card-premium-off-sheet"]');
+    const offSheet = () => host.querySelector<HTMLElement>('[data-testid="card-plans-open-off-sheet"]');
     await vi.waitFor(() => expect(offSheet()).not.toBeNull());
     await click(button(offSheet()!, "common.confirm")!);
     await vi.waitFor(() => expect(offSheet()!.querySelector('[role="alert"]')?.textContent).toBe("ZZ off refused"));
@@ -518,17 +520,17 @@ describe("Record payment is pinned to the standing it was opened on", () => {
 
   it("an Undo pressed after a switch's commit had gone takes nothing back: the switch stays drawn on and disabled until its answer", { timeout: 60_000 }, async () => {
     let release: () => void = () => {};
-    termsAction.mockImplementation(async (_id: string, body: { preview?: boolean }) =>
-      body.preview ? { ok: true, changed: true, sentence: "ZZ premium on for teachers" } : new Promise((resolve) => (release = () => resolve({ ok: true, changed: true, sentence: "ZZ saved" }))),
+    plansOpenAction.mockImplementation(async (_id: string, body: { preview?: boolean }) =>
+      body.preview ? { ok: true, changed: true, sentence: "ZZ teachers on" } : new Promise((resolve) => (release = () => resolve({ ok: true, changed: true, sentence: "ZZ saved" }))),
     );
     const { host } = await mount({ teachers: false });
     expect(teachersSwitch(host).getAttribute("aria-checked")).toBe("false");
     await click(teachersSwitch(host));
-    await vi.waitFor(() => expect(toast).toHaveBeenCalledWith(expect.objectContaining({ title: "ZZ premium on for teachers" })));
+    await vi.waitFor(() => expect(toast).toHaveBeenCalledWith(expect.objectContaining({ title: "ZZ teachers on" })));
     expect(teachersSwitch(host).getAttribute("aria-checked")).toBe("true");
     expect(teachersSwitch(host).disabled).toBe(true);
     await commitHeld();
-    await vi.waitFor(() => expect(termsAction.mock.calls.filter((c) => !(c[1] as { preview?: boolean }).preview)).toHaveLength(1));
+    await vi.waitFor(() => expect(plansOpenAction.mock.calls.filter((c) => !(c[1] as { preview?: boolean }).preview)).toHaveLength(1));
     const options = toast.mock.calls.map((c) => c[0] as { onUndo?: () => void }).filter((o) => o.onUndo).at(-1);
     await React.act(async () => options!.onUndo!());
     expect(teachersSwitch(host).getAttribute("aria-checked")).toBe("true");
@@ -540,8 +542,8 @@ describe("Record payment is pinned to the standing it was opened on", () => {
 
   it("while a switch's preview is out, Record payment waits, so its sheet and the switch's off sheet are never open together; it is enabled again once the preview has answered and the off sheet is closed", { timeout: 60_000 }, async () => {
     let answer: () => void = () => {};
-    termsAction.mockImplementation(async (_id: string, body: { preview?: boolean }) =>
-      body.preview ? new Promise((resolve) => (answer = () => resolve({ ok: true, changed: true, sentence: "ZZ premium off for teachers" }))) : { ok: true, changed: true, sentence: "ZZ saved" },
+    plansOpenAction.mockImplementation(async (_id: string, body: { preview?: boolean }) =>
+      body.preview ? new Promise((resolve) => (answer = () => resolve({ ok: true, changed: true, sentence: "ZZ teachers off" }))) : { ok: true, changed: true, sentence: "ZZ saved" },
     );
     const { host } = await mount();
     expect(recordPayment(host).disabled).toBe(false);
@@ -550,7 +552,7 @@ describe("Record payment is pinned to the standing it was opened on", () => {
     expect(recordPayment(host).disabled).toBe(true);
     // The preview answers: the off sheet opens; closed with Cancel, Record payment is free again.
     await React.act(async () => answer());
-    const offSheet = () => host.querySelector<HTMLElement>('[data-testid="card-premium-off-sheet"]');
+    const offSheet = () => host.querySelector<HTMLElement>('[data-testid="card-plans-open-off-sheet"]');
     await vi.waitFor(() => expect(offSheet()).not.toBeNull());
     await click(button(offSheet()!, "common.cancel")!);
     expect(offSheet()).toBeNull();
@@ -685,5 +687,27 @@ describe("a payment whose commit gets no clear answer", () => {
     await vi.waitFor(() => expect(subscriptionSheet()).not.toBeNull());
     expect(field(subscriptionSheet()!, "subs.reason").value).toBe("ZZ agreed at the meeting");
     expect(termsAction.mock.calls.filter((c) => !(c[1] as { preview?: boolean }).preview)).toHaveLength(1);
+  });
+});
+
+describe("a sheet's save held when the page goes", () => {
+  it("goes to the terms door as the operator's own PUT, with a body that door's contract takes, and no commit is asked (a guard)", { timeout: 60_000 }, async () => {
+    termsAction.mockImplementation(async (_id: string, body: { preview?: boolean }) => (body.preview ? { ok: true, changed: true, sentence: "ZZ the terms are set at our prices." } : new Promise(() => {})));
+    const { host } = await mount();
+    const subscriptionSheet = () => host.querySelector<HTMLElement>('[data-testid="subscription-sheet"]');
+    await click(host.querySelector<HTMLElement>('[data-testid="change-subscription"]')!);
+    await type(field(subscriptionSheet()!, "subs.reason"), "ZZ agreed at the meeting");
+    const save = () => button(subscriptionSheet()!, "common.save")!;
+    await vi.waitFor(() => expect(save().disabled).toBe(false), { timeout: 3_000 });
+    await click(save());
+    expect(subscriptionSheet()).toBeNull();
+    // Held, and the page goes before its Undo has run out.
+    await hidePage(200);
+    const [url, init] = doorFetch.mock.calls[0]!;
+    expect({ url, method: (init as RequestInit | undefined)?.method }).toEqual({ url: "/api/v1/operator/schools/s1/terms", method: "PUT" });
+    const sent = termsBodySchema.safeParse(JSON.parse(String(init!.body)));
+    expect(sent.success, JSON.stringify(sent.error?.issues ?? [])).toBe(true);
+    expect(sent.data).toMatchObject({ reason: "ZZ agreed at the meeting", expect: { termsSetAt: null, subscription: { mode: "OURS" }, note: null } });
+    expect(termsAction.mock.calls.filter((c) => !(c[1] as { preview?: boolean }).preview)).toHaveLength(0);
   });
 });

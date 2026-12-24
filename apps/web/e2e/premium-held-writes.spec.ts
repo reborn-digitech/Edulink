@@ -10,20 +10,21 @@ test.afterAll(async () => {
 });
 const all = sessions();
 
-type Terms = { termsSetAt: string | null; premiumStudents: boolean; premiumTeachers: boolean; subscription: unknown; premium: unknown; note: string | null };
-const asRead = (t: Terms) => ({ termsSetAt: t.termsSetAt, premiumStudents: t.premiumStudents, premiumTeachers: t.premiumTeachers, subscription: t.subscription, premium: t.premium, note: t.note });
+type PlansOpen = { students: boolean; teachers: boolean; studentPrice: { setting: unknown }; teacherPrice: { setting: unknown } | null };
+const OUR_PLAN_PRICE = { discountBps: null, monthPaise: null, yearPaise: null };
 const STAMP = Date.now();
 
-/** A school's terms door, read and switched through the operator's own requests. */
-function termsDoor(context: BrowserContext, schoolId: string) {
-  const door = `/api/v1/operator/schools/${schoolId}/terms`;
-  const read = async (): Promise<Terms> => (await (await context.request.get(door)).json()) as Terms;
-  /** The switches named, set as given, against the terms as read now; nothing sent where they already stand so. */
-  const set = async (premium: { students?: boolean; teachers?: boolean }) => {
+/** A school's enrolment door (decision 0012, decision 6), read and switched through the operator's own requests. */
+function plansDoor(context: BrowserContext, schoolId: string) {
+  const door = `/api/v1/operator/schools/${schoolId}/plans-open`;
+  const read = async (): Promise<PlansOpen> => (await (await context.request.get(door)).json()) as PlansOpen;
+  /** The switches named, set as given, against the enrolment as read now; nothing sent where they already stand so. */
+  const set = async (want: { students?: boolean; teachers?: boolean }) => {
     const now = await settled(read);
-    const moves = Object.fromEntries(Object.entries(premium).filter(([role, on]) => (role === "students" ? now.premiumStudents : now.premiumTeachers) !== on));
+    const moves = Object.fromEntries(Object.entries(want).filter(([role, on]) => now[role as "students" | "teachers"] !== on));
     if (Object.keys(moves).length === 0) return;
-    const res = await context.request.put(door, { data: { premium: moves, expect: asRead(now) } });
+    const expectRead = { students: now.students, teachers: now.teachers, studentPrice: now.studentPrice.setting, teacherPrice: now.teacherPrice?.setting ?? OUR_PLAN_PRICE };
+    const res = await context.request.put(door, { data: { ...moves, expect: expectRead } });
     expect(res.ok(), await res.text()).toBe(true);
   };
   return { read, set };
@@ -81,8 +82,8 @@ async function premiumSchool() {
  * 2026, which found the switch still off nine seconds after the page was left by the address bar). The console sends what is
  * held to the operator's own door as a keepalive request when the page is hidden or left, since a server action is an
  * ordinary request the browser drops with the page; vitest cannot see a page go (tests/pending-writes.test.ts holds the rest).
- * On ZZ Premium School only (zz:fixtures; both premium switches on): Teachers is put off through the door, pressed on in the
- * card, and the page left within the toast's ten seconds; the door then reads it on, which is how the fixture stands.
+ * On ZZ Premium School only (zz:fixtures; nobody may enroll there): Teachers may enroll, off as the fixture holds it, is
+ * pressed on in the card and the page left within the toast's ten seconds; the door then reads it on, and it is put back off.
  */
 test.describe("OPERATOR · a held write outlives the page", () => {
   test("the card's Teachers switch pressed on, then the page left within the toast: the switch is on", async ({ browser, baseURL }) => {
@@ -91,32 +92,26 @@ test.describe("OPERATOR · a held write outlives the page", () => {
     const school = await db.school.findUnique({ where: { slug: "zz-premium-school" }, select: { id: true, isTestFixture: true } });
     test.skip(!school?.isTestFixture, "no ZZ Premium School (run zz:fixtures)");
     const context = await contextFor(browser, actor!.cookie, { viewport: VIEWPORTS.tablet, theme: "light", locale: "en" }, baseURL!);
-    const door = `/api/v1/operator/schools/${school!.id}/terms`;
-    const read = async (): Promise<Terms> => (await (await context.request.get(door)).json()) as Terms;
-    const terms = termsDoor(context, school!.id);
+    const plans = plansDoor(context, school!.id);
     let page: Page | null = null;
     try {
-      const before = await read();
-      if (before.premiumTeachers) {
-        const off = await context.request.put(door, { data: { premium: { teachers: false }, expect: asRead(before) } });
-        expect(off.ok(), await off.text()).toBe(true);
-      }
+      await plans.set({ teachers: false });
 
       page = await context.newPage();
       await page.goto(`/root/${school!.id}`, { waitUntil: "networkidle" });
-      const teachers = page.getByTestId("card-premium-teachers");
+      const teachers = page.getByTestId("card-plans-open-teachers");
       await expect(teachers).toHaveAttribute("aria-checked", "false");
       await teachers.click();
       // The toast with its Undo: the switch is held, not yet written.
       await expect(page.getByTestId("toast").getByRole("button", { name: "Undo" })).toBeVisible();
       // Left the way a reload, the address bar or a closed tab leaves it, well within the toast's ten seconds.
       await page.goto("about:blank");
-      await expect.poll(async () => (await read()).premiumTeachers, { timeout: LANDS_WITHIN, intervals: [250, 500, 1_000] }).toBe(true);
+      await expect.poll(async () => (await plans.read()).teachers, { timeout: LANDS_WITHIN, intervals: [250, 500, 1_000] }).toBe(true);
     } finally {
-      // As the fixture holds it, both switches on, once anything still held has gone and landed.
+      // As the fixture holds it, nobody enrolling there, once anything still held has gone and landed.
       try {
-        await leaveAndWait(page, read);
-        await terms.set({ students: true, teachers: true });
+        await leaveAndWait(page, plans.read);
+        await plans.set({ students: false, teachers: false });
       } finally {
         await context.close();
       }
@@ -136,13 +131,13 @@ test.describe("OPERATOR · a held write sent as the console is left within the a
     test.skip("skip" in found, "skip" in found ? found.skip : "");
     const school = found.school!;
     const context = await contextFor(browser, actor!.cookie, { viewport: VIEWPORTS.tablet, theme: "light", locale: "en" }, baseURL!);
-    const terms = termsDoor(context, school.id);
+    const plans = plansDoor(context, school.id);
     let page: Page | null = null;
     try {
-      await terms.set({ teachers: false });
+      await plans.set({ teachers: false });
       page = await context.newPage();
       await page.goto(`/root/${school.id}`, { waitUntil: "networkidle" });
-      const teachers = page.getByTestId("card-premium-teachers");
+      const teachers = page.getByTestId("card-plans-open-teachers");
       await expect(teachers).toHaveAttribute("aria-checked", "false");
       const pressedAt = Date.now();
       await teachers.click();
@@ -156,12 +151,12 @@ test.describe("OPERATOR · a held write sent as the console is left within the a
       await expect(page.getByTestId("toast").filter({ hasText: sentence })).toHaveCount(0, { timeout: 1_000 });
       // Gone because the write was sent, not because its ten seconds ran out.
       expect(Date.now() - pressedAt).toBeLessThan(8_000);
-      await expect.poll(async () => (await terms.read()).premiumTeachers, { timeout: LANDS_WITHIN, intervals: [250, 500, 1_000] }).toBe(true);
+      await expect.poll(async () => (await plans.read()).teachers, { timeout: LANDS_WITHIN, intervals: [250, 500, 1_000] }).toBe(true);
     } finally {
-      // As the fixture holds it: both switches on, once anything still held has gone and landed.
+      // As the fixture holds it, nobody enrolling there, once anything still held has gone and landed.
       try {
-        await leaveAndWait(page, terms.read);
-        await terms.set({ students: true, teachers: true });
+        await leaveAndWait(page, plans.read);
+        await plans.set({ students: false, teachers: false });
       } finally {
         await context.close();
       }
@@ -262,13 +257,13 @@ test.describe("OPERATOR · a held write with no clear answer", () => {
     test.skip("skip" in found, "skip" in found ? found.skip : "");
     const school = found.school!;
     const context = await contextFor(browser, actor!.cookie, { viewport: VIEWPORTS.tablet, theme: "light", locale: "en", serviceWorkers: "block" }, baseURL!);
-    const terms = termsDoor(context, school.id);
+    const plans = plansDoor(context, school.id);
     let page: Page | null = null;
     try {
-      await terms.set({ teachers: false });
+      await plans.set({ teachers: false });
       page = await context.newPage();
       await page.goto(`/root/${school.id}`, { waitUntil: "networkidle" });
-      const teachers = page.getByTestId("card-premium-teachers");
+      const teachers = page.getByTestId("card-plans-open-teachers");
       await teachers.click();
       const held = page.getByTestId("toast").filter({ has: page.getByRole("button", { name: "Undo" }) });
       await expect(held).toBeVisible();
@@ -281,8 +276,8 @@ test.describe("OPERATOR · a held write with no clear answer", () => {
       await expect(teachers).toHaveAttribute("aria-checked", "false");
     } finally {
       try {
-        await leaveAndWait(page, terms.read);
-        await terms.set({ students: true, teachers: true });
+        await leaveAndWait(page, plans.read);
+        await plans.set({ students: false, teachers: false });
       } finally {
         await context.close();
       }
@@ -298,10 +293,10 @@ test.describe("OPERATOR · the controls wait while a write is held", () => {
     const found = await premiumSchool();
     test.skip("skip" in found, "skip" in found ? found.skip : "");
     const school = found.school!;
-    const columns = { termsSetAt: true, subscriptionPricePaise: true, subscriptionDiscountBps: true, premiumPricePaise: true, premiumDiscountBps: true, termsNote: true } as const;
+    const columns = { termsSetAt: true, subscriptionPricePaise: true, subscriptionDiscountBps: true, termsNote: true } as const;
     const asFound = await db.school.findUniqueOrThrow({ where: { id: school.id }, select: columns });
     const context = await contextFor(browser, actor!.cookie, { viewport: VIEWPORTS.tablet, theme: "light", locale: "en" }, baseURL!);
-    const terms = termsDoor(context, school.id);
+    const terms = { read: async () => (await (await context.request.get(`/api/v1/operator/schools/${school.id}/terms`)).json()) as { termsSetAt: string | null } };
     let page: Page | null = null;
     try {
       expect((await terms.read()).termsSetAt).toBeNull();
@@ -315,7 +310,7 @@ test.describe("OPERATOR · the controls wait while a write is held", () => {
       await save.click();
       const held = page.getByTestId("toast").filter({ has: page.getByRole("button", { name: "Undo" }) });
       await expect(held).toBeVisible();
-      await expect(page.getByTestId("card-premium-teachers")).toBeDisabled({ timeout: 2_000 });
+      await expect(page.getByTestId("card-plans-open-teachers")).toBeDisabled({ timeout: 2_000 });
       await held.getByRole("button", { name: "Undo" }).click();
       expect((await terms.read()).termsSetAt).toBeNull();
     } finally {
@@ -339,25 +334,25 @@ test.describe("OPERATOR · the controls wait while a write is held", () => {
     test.skip("skip" in found, "skip" in found ? found.skip : "");
     const school = found.school!;
     const context = await contextFor(browser, actor!.cookie, { viewport: VIEWPORTS.tablet, theme: "light", locale: "en" }, baseURL!);
-    const terms = termsDoor(context, school.id);
+    const plans = plansDoor(context, school.id);
     let page: Page | null = null;
     try {
-      await terms.set({ students: false });
+      await plans.set({ students: false });
       page = await context.newPage();
       await page.goto("/root/subscriptions", { waitUntil: "networkidle" });
-      const students = page.getByTestId(`premium-students-${school.id}`);
+      const students = page.getByTestId(`plans-open-students-${school.id}`);
       await expect(students).toHaveAttribute("aria-checked", "false");
       await students.click();
       const held = page.getByTestId("toast").filter({ has: page.getByRole("button", { name: "Undo" }) });
       await expect(held).toBeVisible();
       await page.getByRole("checkbox", { name: `Choose ${school.name}` }).check();
       const bar = page.getByTestId("subscriptions-bulk");
-      for (const name of ["Premium for students on", "Premium for teachers on", "Switch premium off…", "Put on our prices…"]) await expect(bar.getByRole("button", { name }), name).toBeDisabled({ timeout: 2_000 });
+      for (const name of ["Students may enroll", "Teachers may enroll", "Enrolling off…", "Put on our prices…"]) await expect(bar.getByRole("button", { name }), name).toBeDisabled({ timeout: 2_000 });
       await held.getByRole("button", { name: "Undo" }).click();
     } finally {
       try {
-        await leaveAndWait(page, terms.read);
-        await terms.set({ students: true, teachers: true });
+        await leaveAndWait(page, plans.read);
+        await plans.set({ students: false, teachers: false });
       } finally {
         await context.close();
       }
@@ -370,30 +365,30 @@ test.describe("OPERATOR · the controls wait while a write is held", () => {
     const found = await premiumSchool();
     test.skip("skip" in found, "skip" in found ? found.skip : "");
     const school = found.school!;
-    // The other row: ZZ Southbank School, premium off in the fixture; switched on through its door for the case, off through
-    // its own row's sheet during it, and put back as found.
-    const other = await db.school.findUnique({ where: { slug: "zz-southbank-school" }, select: { id: true, isTestFixture: true, premiumStudents: true, premiumTeachers: true } });
+    // The other row: ZZ Southbank School, nobody enrolling there in the fixture; its Students switched on through its door for
+    // the case, off through its own row's sheet during it, and put back as found.
+    const other = await db.school.findUnique({ where: { slug: "zz-southbank-school" }, select: { id: true, isTestFixture: true, studentPlanOpen: true, teacherPlanOpen: true } });
     test.skip(!other?.isTestFixture, "no ZZ Southbank School (run zz:fixtures)");
-    test.skip(Boolean(other?.premiumStudents || other?.premiumTeachers), "ZZ Southbank School has premium on, which the fixture does not hold (run zz:fixtures)");
+    test.skip(Boolean(other?.studentPlanOpen || other?.teacherPlanOpen), "ZZ Southbank School lets someone enroll, which the fixture does not hold (run zz:fixtures)");
     const context = await contextFor(browser, actor!.cookie, { viewport: VIEWPORTS.tablet, theme: "light", locale: "en" }, baseURL!);
-    const terms = termsDoor(context, school.id);
-    const otherTerms = termsDoor(context, other!.id);
+    const plans = plansDoor(context, school.id);
+    const otherPlans = plansDoor(context, other!.id);
     let page: Page | null = null;
     try {
-      await terms.set({ teachers: false });
-      await otherTerms.set({ students: true });
+      await plans.set({ teachers: false });
+      await otherPlans.set({ students: true });
       page = await context.newPage();
       await page.goto("/root/subscriptions", { waitUntil: "networkidle" });
-      const first = page.getByTestId(`premium-teachers-${school.id}`);
+      const first = page.getByTestId(`plans-open-teachers-${school.id}`);
       const pressedAt = Date.now();
       await first.click();
       const held = page.getByTestId("toast").filter({ has: page.getByRole("button", { name: "Undo" }) });
       await expect(held).toBeVisible();
       await expect(first).toHaveAttribute("aria-checked", "true");
       // The other row's Students off through its sheet: written at once, and the list drawn again from the server.
-      const second = page.getByTestId(`premium-students-${other!.id}`);
+      const second = page.getByTestId(`plans-open-students-${other!.id}`);
       await second.click();
-      const offSheet = page.getByTestId("premium-off-sheet");
+      const offSheet = page.getByTestId("plans-open-off-sheet");
       await offSheet.getByRole("button", { name: "Confirm" }).click();
       await expect(offSheet).toBeHidden();
       // The redraw has landed when the other row reads off: nothing held draws it.
@@ -405,12 +400,12 @@ test.describe("OPERATOR · the controls wait while a write is held", () => {
       await held.getByRole("button", { name: "Undo" }).click();
     } finally {
       try {
-        await leaveAndWait(page, terms.read);
+        await leaveAndWait(page, plans.read);
         // Each school put back as the fixture holds it, the second whether or not the first's restore went through.
         try {
-          await otherTerms.set({ students: false, teachers: false });
+          await otherPlans.set({ students: false, teachers: false });
         } finally {
-          await terms.set({ students: true, teachers: true });
+          await plans.set({ students: false, teachers: false });
         }
       } finally {
         await context.close();
@@ -419,12 +414,8 @@ test.describe("OPERATOR · the controls wait while a write is held", () => {
   });
 });
 
-type PlansOpen = { students: boolean; teachers: boolean; studentPrice: { setting: unknown }; teacherPrice: { setting: unknown } | null };
-const OUR_PLAN_PRICE = { discountBps: null, monthPaise: null, yearPaise: null };
-
 /**
- * Who may enroll at a school (decision 0012, decision 6): its switch turned on is held behind the toast's Undo, exactly as premium's
- * is. On ZZ Premium School (zz:fixtures: nobody may enroll there, both plans at our price): Students may enroll pressed on at
+ * Who may enroll at a school (decision 0012, decision 6): its switch turned on is held behind the toast's Undo. On ZZ Premium School (zz:fixtures: nobody may enroll there, both plans at our price): Students may enroll pressed on at
  * the card and undone writes nothing; pressed on again and let go with its toast, the enrolment door reads it on; put back
  * off through the door in a finally.
  */

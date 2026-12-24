@@ -10,8 +10,8 @@ import type { ActiveContext } from "@/lib/session";
 /**
  * AN EXPERT'S SIGN-UP IS IN THE PUPIL'S PLAN (the owner's word of 16 December 2026; decision 0008, amendment). While the
  * STUDENT plan is asked for, a seat in an expert's time is booked, by the pupil or by a guardian for them, only while
- * the child holds the plan or the child's school's premium covers it; the expert times open to book are listed only to
- * such a child. A teacher's time asks no plan of a pupil. A seat already held stays listed and joinable after the plan
+ * the child holds the plan, which no school's premium stands in for (decision 0012, decision 1); the expert times open
+ * to book are listed only to such a child. A teacher's time asks no plan of a pupil. A seat already held stays listed and joinable after the plan
  * ends. While the plan is not asked for, nothing changes. On ZZ schools of the suite's own, removed afterwards.
  */
 const db = new PrismaClient();
@@ -48,15 +48,14 @@ beforeAll(async () => {
   saved = await gigSettings();
   await db.gigSettings.update({ where: { id: "gigs" }, data: { pupilFreeOneToOnes: 5, pupilFreeWorkshops: 5, freeCancelHours: 12, workshopMaxSeats: 30, expertStartOneToOnes: 10, expertStartWorkshops: 4, expertMonthlyOneToOnes: 2, expertQuarterlyWorkshops: 1, teacherMonthlyGuidance: 4 } });
   // School A is enabled for its students (decision 0012) and school B is not: at a school not enabled, while the plan
-  // is asked for, a pupil without the plan whom the school's premium does not cover is answered as if the feature were
-  // not there, 404 FEATURE_OFF, and never meets the plan's 402 that the second case below asks; B's premium covers its
-  // pupils, and the cover is answered before that.
+  // is asked for, a pupil without the plan is answered as if the feature were not there, 404 FEATURE_OFF, and never
+  // meets the plan's 402 that the second case below asks. B's premium is on, and opens nothing (decision 1).
   for (const k of ["a", "b"] as const) {
     const s = await db.school.create({ data: { name: `ZZ Plan Sign-up School ${k.toUpperCase()} ${STAMP}`, slug: `zz-plansign-${k}-${STAMP}`, code: `ZZP${k}${String(STAMP).slice(-6)}`, contactEmail: `zz-plansign-${k}-${STAMP}@test.invalid`, isTestFixture: true, studentPlanOpen: k === "a" }, select: { id: true } });
     school[k] = s.id;
     await db.academicYear.create({ data: { schoolId: s.id, name: "2026–27", startDate: new Date("2026-06-01T00:00:00Z"), endDate: new Date("2027-04-30T00:00:00Z"), isCurrent: true } });
   }
-  // School B's premium covers its pupils (decision 0010); school A's does not.
+  // School B's premium is on, which opens nothing for its pupils (decision 0012, decision 1); school A's is off.
   await db.school.update({ where: { id: school.b }, data: { premiumStudents: true } });
   const person = async (key: string, role: string | null, schoolId: string | null, flags: Record<string, unknown> = {}) => {
     const user = await db.user.create({ data: { name: `ZZ ${key} ${STAMP}`, email: `zz-plansign-${key}-${STAMP}@test.invalid`, isTestFixture: true, ...flags }, select: { id: true } });
@@ -113,11 +112,12 @@ describe("an expert's sign-up in the pupil's plan (16 December 2026)", () => {
     expect(await bookSeat(p1(), { slotId: byTeacher, purpose: PURPOSE })).toMatchObject({ ok: true });
   });
 
-  it("a school whose premium covers its pupils lets them sign up without a plan of their own", async () => {
+  it("a school's premium opens nothing: at a school not enabled for its students, with its premium on, a pupil without the plan is offered no expert's time and is refused it as a feature not there", async () => {
     setActivePlansForTests(["STUDENT"]);
     const byExpert = await offer(expert());
-    expect(await openTo(q(), "q")).toContain(byExpert);
-    expect(await bookSeat(q(), { slotId: byExpert, purpose: PURPOSE })).toMatchObject({ ok: true });
+    expect(await openTo(q(), "q")).not.toContain(byExpert);
+    await expect(bookSeat(q(), { slotId: byExpert, purpose: PURPOSE })).rejects.toMatchObject({ name: "FeatureHiddenError", code: "NOT_FOUND", feature: "EXPERT_SESSIONS" });
+    expect(await db.gigBooking.count({ where: { slotId: byExpert } })).toBe(0);
   });
 
   it("with the plan a guardian books the seat; when the plan ends the seat stays listed and its link still opens", async () => {

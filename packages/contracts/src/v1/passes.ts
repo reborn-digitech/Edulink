@@ -30,8 +30,7 @@ export const PASS_REFUND_DAYS = 7;
  * Teacher plan whose holder counts as under eighteen, the sale for a child under eighteen is not open, or nothing the
  * plan gives is switched on for the holder).
  */
-/** INCLUDED (decision 0010 decision 12): the holder's school covers the plan with its premium, so nothing is offered to buy. */
-export const PASS_BUY_STATES = ["PAY", "ASK_GUARDIAN", "ADULT_BUYS_OWN", "NOT_ASKED", "NOT_ON_SALE", "INCLUDED"] as const;
+export const PASS_BUY_STATES = ["PAY", "ASK_GUARDIAN", "ADULT_BUYS_OWN", "NOT_ASKED", "NOT_ON_SALE"] as const;
 export const passBuyStateSchema = z.enum(PASS_BUY_STATES);
 export type PassBuyState = z.infer<typeof passBuyStateSchema>;
 
@@ -74,7 +73,7 @@ export const passOfferSchema = z.object({
   birthdateNotOnRecord: birthdateNotOnRecordSchema.optional(),
   /**
    * What the plan gives this holder at the holder's school, on a Student or Teacher plan's offer that a plan card can
-   * stand behind (not NOT_ASKED, not INCLUDED). Optional: the Expert plan's offer and an older server's carry none, and
+   * stand behind (not NOT_ASKED). Optional: the Expert plan's offer and an older server's carry none, and
    * the phone then draws the plan's own features.
    */
   features: passFeaturesSchema.optional(),

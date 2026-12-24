@@ -3,7 +3,7 @@ import { requireApiOperator } from "@/lib/tenancy";
 import { apiFailure, apiInvalid, ok } from "@/lib/api-v1";
 import { listSubscriptions } from "@/lib/school-terms";
 
-/** GET /api/v1/operator/subscriptions — every school not removed with its terms, premium and state, narrowed by q, premium, terms, renewal and recording; the year billed over the real schools. */
+/** GET /api/v1/operator/subscriptions — every school not removed with its terms and state, narrowed by q, terms, renewal and recording; the year billed over the real schools. */
 export async function GET(request: Request) {
   try {
     const ctx = await requireApiOperator();

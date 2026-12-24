@@ -79,7 +79,7 @@ export const operatorPartnerSchema = z.object({
       notStarted: z.boolean().default(false),
     }),
   ),
-  /** What the partner is owed this month: their percent of the month of each school that earns (decision 6; premium never shared). Recorded only; nothing is paid here. */
+  /** What the partner is owed this month: their percent of the month of each school that earns (decision 6). Recorded only; nothing is paid here. */
   owedThisMonthPaise: count,
   /**
    * The partner's ACTIVE schools with no price to take a share of (C4c point 2): terms not set, as today (no plan, a plan with no
@@ -231,15 +231,21 @@ export const operatorOnboardBodySchema = z.object({
   startsAt: day.optional(),
   dueAt: day.optional(),
   /**
-   * The school's terms at onboarding (decision 0010, 21 November 2026): its Shalaghar subscription (ours, an own
-   * discount or an own price), its premium switches and their terms, and the free months that set the renewal (or the
-   * typed dueAt, which wins). Any of them makes this the new path: terms set, renewal = start + free months, DUE when
-   * that is the start day or before today, TRIAL otherwise. All left out: today's rule, unchanged (a year, or a
-   * thirty-day trial), terms not set, premium off. A renewal more than a year on needs `acceptOverAYear`; one before
-   * today needs `acceptDueNow`.
+   * The school's terms at onboarding (decision 0010, 21 November 2026): its Shalaghar subscription (ours, an own discount
+   * or an own price) and the free months that set the renewal (or the typed dueAt, which wins). Either makes this the new
+   * path: terms set, renewal = start + free months, DUE when that is the start day or before today, TRIAL otherwise. Both
+   * left out: today's rule, unchanged (a year, or a thirty-day trial), terms not set. A renewal more than a year on needs
+   * `acceptOverAYear`; one before today needs `acceptDueNow`.
    */
   subscription: partTermsSchema.optional(),
-  premium: z.object({ students: z.boolean(), teachers: z.boolean(), terms: partTermsSchema.optional() }).strict().optional(),
+  /** Gone since decision 0012 (point 29): a body that still sends it is refused as invalid, never read as the enrolment ticks. */
+  premium: z.undefined(),
+  /**
+   * Who may enroll at the new school (decision 0012, point 29): its two enrolment switches, each off unless sent; a college
+   * has no Teachers switch, and a Teachers tick there is refused by name. They make nothing else: not the terms' newer path,
+   * nor a notice, nor an entry in the school's log (point 26).
+   */
+  plansOpen: z.object({ students: z.boolean().optional(), teachers: z.boolean().optional() }).strict().optional(),
   freeMonths: freeMonthsSchema.optional(),
   /**
    * A college's tier (§2.5; phase 6): its plan, found by the tier's code or made in the onboarding's own transaction when
@@ -296,8 +302,6 @@ export const operatorDashboardRowSchema = z.object({
   contact: operatorContactSchema,
   /** The newest audit row that names the school, or null. */
   lastActivityAt: iso.nullable(),
-  /** Its premium add-on's switches (decision 0010; the brief's §2.6); an older server says nothing, which reads as off. */
-  premium: z.object({ students: z.boolean(), teachers: z.boolean() }).default({ students: false, teachers: false }),
 });
 export type OperatorDashboardRow = z.infer<typeof operatorDashboardRowSchema>;
 

@@ -10,15 +10,14 @@ import { useToast } from "@/components/ui/toast";
 import { useRouter } from "@/lib/navigation";
 import { useLocale, useT, type TranslationKey } from "@/lib/i18n";
 import { paymentAction, plansOpenAction, termsAction } from "../subscriptions/actions";
-import { setSchoolModuleAction } from "../colleges/actions";
 import { Said, Sheet } from "../subscriptions/sheet";
 import { drawnOn, usePendingWrites, whenAnswered, type DoorAnswer, type HeldSwitch } from "../subscriptions/pending-writes";
-import { PremiumSwitch } from "../subscriptions/premium-switch";
+import { SwitchToggle } from "../subscriptions/switch-toggle";
 
 /** The terms as read, sent back with every save (compare-and-set; the review's B-3: the note too). */
-type Expect = { termsSetAt: string | null; premiumStudents: boolean; premiumTeachers: boolean; subscription: PartTermsBody; premium: PartTermsBody; note: string | null };
+type Expect = { termsSetAt: string | null; subscription: PartTermsBody; note: string | null };
 type Role = "students" | "teachers";
-type SheetName = "subscription" | "premium" | "payment" | null;
+type SheetName = "subscription" | "payment" | null;
 type Chips = { mode: PartTermsBody["mode"]; discount: string; price: string };
 /** The subscription's status and renewal as a payment is reckoned from them (the payment body's fromStatus and fromDueAt). */
 type Standing = { fromStatus: string | null; fromDueAt: string | null };
@@ -30,10 +29,8 @@ export type TermsControlsProps = {
   school: string;
   college: boolean;
   expect: Expect;
-  ours: { subscriptionPaise: number | null; subscriptionDiscountBps: number; premiumPaise: number; premiumDiscountBps: number };
-  premiumLines: string[];
+  ours: { subscriptionPaise: number | null; subscriptionDiscountBps: number };
   payment: { fromStatus: string | null; fromDueAt: string | null; today: string; billPaise: number | null };
-  viduraOff: boolean;
   initialSheet: SheetName;
   /**
    * Who may enroll here and each plan's setting, as read: the plans door's expect (decision 0012, decisions 2 and 6). The school's page
@@ -101,13 +98,12 @@ function planUnreadOf(f: PlanFields): TranslationKey | null {
 const fieldsOfPlans = (p: { studentPrice: PlanPrice; teacherPrice: PlanPrice }): Record<PlanCode, PlanFields> => ({ STUDENT: planFieldsOf(p.studentPrice), TEACHER: planFieldsOf(p.teacherPrice) });
 /** Whether two plans' fields show one setting: the same chip, and the same figures under it (none under ours). */
 const sameFields = (a: PlanFields, b: PlanFields) => a.mode === b.mode && (a.mode === "OURS" || (a.mode === "DISCOUNT" ? a.discount === b.discount : a.month === b.month && a.year === b.year));
-const premOf = (expect: Expect) => ({ ...chipFields(expect.premium), students: expect.premiumStudents, teachers: expect.premiumTeachers });
 
 /**
- * THE SCHOOL CARD'S CONTROLS (§2.3, §2.4; the coordinating session's C5). The premium switches (on: the server's sentence in a
- * toast with Undo, written when it goes; off: a sheet first, its sentence in the future); the two sheets "Shalaghar
- * subscription: {school}" and "Premium add-on: {school}" (exclusive chips, ours, an own discount or an own price; a note
- * only the operator sees and a reason the school can read); and Record payment (Paid on, reference, the amount before GST
+ * THE SCHOOL CARD'S CONTROLS (§2.3, §2.4; the coordinating session's C5; decision 0012). The enrolment switches (on: the
+ * server's sentence in a toast with Undo, written when it goes; off: a sheet first, its sentence in the future); the sheet
+ * "Shalaghar subscription: {school}" (exclusive chips, ours, an own discount or an own price; a note only the operator sees
+ * and a reason the school can read) and the plan prices sheet; and Record payment (Paid on, reference, the amount before GST
  * filled with the bill; where the renewal moves and from where; an amount unlike the bill needs the tick).
  *
  * A sheet shows the server's sentence for its values as they stand, asked for as the operator chooses, with no Review press
@@ -143,22 +139,14 @@ export function TermsControls(props: TermsControlsProps) {
   // Whether Record payment's last answer, its preview's or its save's refusal, was stale: the sheet then says, in a line of
   // its own, that it stays on the standing it was opened on. Set only at those two refusals. Cleared by opening a sheet and
   // by closing one; by a preview that passes, or is refused without being stale; at the start of the payment's save, by its
-  // lost answer, its early refusal and its commit's refusal that is not stale; and on the switch's off sheet, by its opening,
-  // its Confirm's refusal, its close and its Cancel. saveTerms never meets it set: its sheet's opening cleared it.
+  // lost answer, its early refusal and its commit's refusal that is not stale; and on an enrolment switch's off sheet, by its
+  // opening, its Confirm's refusal, its close and its Cancel. saveTerms never meets it set: its sheet's opening cleared it.
   const [stale, setStale] = useState(false);
-  const [off, setOff] = useState<{ role: Role; sentence: string } | null>(null);
   // Any write held on the screen (a switch's, a sheet's save, a payment), held or in flight: the switches, the sheets and
   // Record payment wait, so a second act cannot cross the first's commit.
   const [waiting, setWaiting] = useState(false);
-  // A switch shown moved while its write is held, and after its save until the card is drawn again (drawnOn; the review, C4).
-  const [moved, setMoved] = useState<({ role: Role } & HeldSwitch) | null>(null);
-  // The terms as last drawn, for an answer's handler, which runs in a closure from the press.
-  const drawn = useRef(props.expect);
-  useEffect(() => {
-    drawn.current = props.expect;
-  });
-  // WHO MAY ENROLL HERE (decision 0012, decision 6): a plan switch moved while its write is held, drawn as the premium switch is;
-  // its off sheet, with its reason as typed, sent with its Confirm, trimmed, where it is not blank, for the operator's
+  // WHO MAY ENROLL HERE (decision 0012, decision 6): a plan switch shown moved while its write is held, and after its save until
+  // the card is drawn again (drawnOn; the review, C4); its off sheet, with its reason as typed, sent with its Confirm, trimmed, where it is not blank, for the operator's
   // log alone; the plans as last drawn; and the plan prices sheet with its fields and the sentence worded for them.
   const showPlans = props.plansOpen !== undefined;
   const plansOpen = props.plansOpen ?? PLANS_UNREAD;
@@ -196,9 +184,8 @@ export function TermsControls(props: TermsControlsProps) {
     if (result.stale) router.refresh();
   };
 
-  // The subscription sheet's chip, the premium sheet's chip and switches, the note, the reason and the payment's fields.
+  // The subscription sheet's chip, the note, the reason and the payment's fields.
   const [sub, setSub] = useState<Chips>(() => subOf(props.expect));
-  const [prem, setPrem] = useState(() => premOf(props.expect));
   const [note, setNote] = useState(props.expect.note ?? "");
   const [reason, setReason] = useState("");
   const [pay, setPay] = useState(() => ({ paidOn: props.payment.today, ref: "", amount: rupees(props.payment.billPaise), full: false }));
@@ -212,7 +199,6 @@ export function TermsControls(props: TermsControlsProps) {
     setReason("");
     // Each opening starts from the terms as read: edits left in a sheet that was cancelled are not carried into the next.
     setSub(subOf(props.expect));
-    setPrem(premOf(props.expect));
     setNote(props.expect.note ?? "");
     setPay({ paidOn: props.payment.today, ref: "", amount: rupees(props.payment.billPaise), full: false });
     setPayFrom(name === "payment" ? standingOf(props.payment) : null);
@@ -235,16 +221,6 @@ export function TermsControls(props: TermsControlsProps) {
       // Only a chip the operator moved, or any chip where the terms are not set yet (a save of a part sets them, §2.4).
       if (!sameChip(chip, props.expect.subscription) || props.expect.termsSetAt === null) body.subscription = chip;
     }
-    if (sheet === "premium") {
-      const chip = chipOf(prem.mode, prem.discount, prem.price);
-      if (!chip) return null;
-      const premium: Record<string, unknown> = {};
-      // A chip the operator moved, or any chip where the terms are not set yet: any save of a sheet sets the terms (§2.4).
-      if (!sameChip(chip, props.expect.premium) || props.expect.termsSetAt === null) premium.terms = chip;
-      if (prem.students !== props.expect.premiumStudents) premium.students = prem.students;
-      if (!props.college && prem.teachers !== props.expect.premiumTeachers) premium.teachers = prem.teachers;
-      if (Object.keys(premium).length) body.premium = premium;
-    }
     const n = note.trim() || null;
     if (n !== (props.expect.note ?? null)) body.note = n;
     if (withReason && reason.trim()) body.reason = reason.trim();
@@ -261,7 +237,7 @@ export function TermsControls(props: TermsControlsProps) {
   // The server's sentence for the open sheet's values as they stand (C5 point 3): asked for a moment after a change, kept with
   // the values it was worded for, so Save is enabled only while the sentence shown is theirs. The payment's preview also
   // answers the bill it reckoned, against which the tick is judged (the review, C5).
-  const previewBody = sheet === "subscription" || sheet === "premium" ? termsBody(true, false) : sheet === "payment" ? payBody(true, false) : null;
+  const previewBody = sheet === "subscription" ? termsBody(true, false) : sheet === "payment" ? payBody(true, false) : null;
   const previewKey = previewBody ? `${sheet}:${JSON.stringify(previewBody)}` : null;
   const [said, setSaid] = useState<{ key: string; sentence: string; bill: number | null } | null>(null);
   useEffect(() => {
@@ -371,14 +347,13 @@ export function TermsControls(props: TermsControlsProps) {
     setError(null);
     const body = termsBody(false, true);
     if (!body) return setError(t("subs.invalid"));
-    const movesTerms = Boolean(body.subscription) || Boolean((body.premium as { terms?: unknown } | undefined)?.terms);
+    const movesTerms = Boolean(body.subscription);
     if (movesTerms && !reason.trim()) return setError(t("subs.reasonNeeded"));
-    const draft = { sheet, sub, prem, note, reason };
+    const draft = { sheet, sub, note, reason };
     close();
     setWaiting(true);
     const reopen = () => {
       setSub(draft.sub);
-      setPrem(draft.prem);
       setNote(draft.note);
       setReason(draft.reason);
       setSheet(draft.sheet);
@@ -513,93 +488,6 @@ export function TermsControls(props: TermsControlsProps) {
     });
   }
 
-  const isOn = (role: Role) => {
-    const holds = role === "students" ? props.expect.premiumStudents : props.expect.premiumTeachers;
-    return drawnOn(moved && moved.role === role ? moved : undefined, props.expect, holds);
-  };
-  /** The switch's write answered as saved: drawn as set until the first redraw after this answer (drawnOn). */
-  const markSaved = (role: Role) => setMoved((m) => (m && m.role === role ? { ...m, savedOn: drawn.current } : m));
-
-  function flip(role: Role) {
-    const on = !isOn(role);
-    const body = { premium: { [role]: on }, expect: props.expect };
-    startTransition(async () => {
-      const preview = await termsAction(props.schoolId, { ...body, preview: true });
-      if (!preview.ok) return refused(preview, failed);
-      if (!on) {
-        setError(null);
-        setStale(false);
-        setOff({ role, sentence: preview.sentence });
-        return;
-      }
-      setMoved({ role, on: true });
-      setWaiting(true);
-      let toastId = "";
-      const write = hold(
-        () =>
-          whenAnswered(
-            termsAction(props.schoolId, body),
-            (answer) => {
-              setWaiting(false);
-              if (!answer.ok) {
-                setMoved(null);
-                return refused(answer, failed);
-              }
-              markSaved(role);
-              router.refresh();
-            },
-            () => {
-              setWaiting(false);
-              setMoved(null);
-              notKnown();
-              router.refresh();
-            },
-          ),
-        () => ({ url: `/api/v1/operator/schools/${props.schoolId}/terms`, method: "PUT", body }),
-        {
-          onSending: () => dismiss(toastId),
-          onSent: (answer: DoorAnswer) => {
-            setWaiting(false);
-            if (answer === "taken") markSaved(role);
-            else {
-              setMoved(null);
-              if (answer === "refused") failed(t("subs.earlyNotSaved"));
-              else notKnown();
-            }
-            router.refresh();
-          },
-        },
-      );
-      toastId = toast({
-        tone: "ok",
-        title: preview.sentence,
-        // An Undo that came after the write had gone takes nothing back: the switch stays drawn and the controls wait.
-        onUndo: () => {
-          if (write.undo()) {
-            setMoved(null);
-            setWaiting(false);
-          }
-        },
-        onCommit: write.commit,
-      });
-    });
-  }
-
-  function confirmOff() {
-    if (!off) return;
-    startTransition(async () => {
-      const saved = await termsAction(props.schoolId, { premium: { [off.role]: false }, expect: props.expect });
-      if (!saved.ok) {
-        // The off sheet's refusal is never drawn with Record payment's line.
-        setStale(false);
-        return refused(saved);
-      }
-      setOff(null);
-      toast({ tone: "ok", title: saved.sentence });
-      router.refresh();
-    });
-  }
-
   const isPlanOn = (role: Role) => {
     const holds = role === "students" ? plansOpen.students : plansOpen.teachers;
     return drawnOn(movedPlan && movedPlan.role === role ? movedPlan : undefined, plansOpen, holds);
@@ -608,9 +496,9 @@ export function TermsControls(props: TermsControlsProps) {
   const markPlanSaved = (role: Role) => setMovedPlan((m) => (m && m.role === role ? { ...m, savedOn: drawnPlans.current } : m));
 
   /**
-   * A plan switch, asked and held as the premium switch is: on, its sentence in a toast with Undo, written when the
-   * toast goes; off, a sheet first, whose Confirm sends the body its preview was asked with and what that preview
-   * showed, and which closes on a refusal as changed meanwhile.
+   * A plan switch, asked and held: on, its sentence in a toast with Undo, written when the toast goes; off, a sheet first,
+   * whose Confirm sends the body its preview was asked with and what that preview showed, and which closes on a refusal as
+   * changed meanwhile.
    */
   function flipPlan(role: Role) {
     const on = !isPlanOn(role);
@@ -708,41 +596,13 @@ export function TermsControls(props: TermsControlsProps) {
   /** The off sheet's reason as typed, set on the sheet as it then stands. */
   const typeOffReason = (typed: string) => setOffPlan((o) => (o ? { ...o, reason: typed } : o));
 
-  function switchVidura() {
-    startTransition(async () => {
-      const result = await setSchoolModuleAction(props.schoolId, { module: "ASSISTANT", on: true });
-      if (!result.ok) {
-        failed(result.error ?? t("root.didNotWork"));
-        return;
-      }
-      toast({ tone: "ok", title: t("subs.viduraSwitched") });
-      router.refresh();
-    });
-  }
-
-  const switchFor = (role: Role) => {
-    if (role === "teachers" && props.college) return null;
-    return (
-      <span className="inline-flex items-center gap-1 text-sm text-fg">
-        {t(role === "students" ? "subs.colStudents" : "subs.colTeachers")}
-        <PremiumSwitch
-          on={isOn(role)}
-          label={t(role === "students" ? "subs.switchStudents" : "subs.switchTeachers", { school: props.school })}
-          disabled={pending || waiting}
-          onToggle={() => flip(role)}
-          testId={`card-premium-${role}`}
-        />
-      </span>
-    );
-  };
-
   /** A plan switch: no Teachers switch at a college, where teachers hold no plan. */
   const planSwitchFor = (role: Role) => {
     if (!showPlans || (role === "teachers" && props.college)) return null;
     return (
       <span className="inline-flex items-center gap-1 text-sm text-fg">
         {t(role === "students" ? "subs.colPlansOpenStudents" : "subs.colPlansOpenTeachers")}
-        <PremiumSwitch
+        <SwitchToggle
           on={isPlanOn(role)}
           label={t(role === "students" ? "subs.plansOpenSwitchStudents" : "subs.plansOpenSwitchTeachers", { school: props.school })}
           disabled={pending || waiting}
@@ -877,16 +737,11 @@ export function TermsControls(props: TermsControlsProps) {
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center gap-2">
-        {switchFor("students")}
-        {switchFor("teachers")}
         {planSwitchFor("students")}
         {planSwitchFor("teachers")}
         <Button type="button" size="sm" variant={props.expect.termsSetAt === null ? "secondary" : "ghost"} disabled={waiting} onClick={() => open("subscription")} data-testid="change-subscription">
           {/* §2.3: terms not set, Set terms. */}
           {props.expect.termsSetAt === null ? t("subs.setTermsCard") : `${t("subs.partSubscription")} · ${t("subs.change")}`}
-        </Button>
-        <Button type="button" size="sm" variant="ghost" disabled={waiting} onClick={() => open("premium")} data-testid="change-premium">
-          {t("subs.partPremium")} · {t("subs.change")}
         </Button>
         {showPlans && (
           <Button type="button" size="sm" variant="ghost" disabled={waiting} onClick={openPlanSheet} data-testid="change-plan-prices">
@@ -898,39 +753,9 @@ export function TermsControls(props: TermsControlsProps) {
           {t("subs.recordPayment")}
         </Button>
       </div>
-      {props.viduraOff && (
-        <p className="flex flex-wrap items-center gap-2 text-sm text-fg">
-          <span>{t("subs.viduraOff")}</span>
-          <Button type="button" size="sm" variant="secondary" loading={pending} onClick={switchVidura}>
-            {t("subs.viduraOn")}
-          </Button>
-        </p>
-      )}
 
       <Sheet open={sheet === "subscription"} title={t("subs.sheetSubscription", { school: props.school })} onClose={close} testId="subscription-sheet" footer={footer(saveTerms, t("common.save"))}>
         {partChips(sub, (patch) => setSub((s) => ({ ...s, ...patch })), props.ours.subscriptionPaise, props.ours.subscriptionDiscountBps, props.college)}
-        {fields}
-        <Said sentence={sentence} />
-        {alert}
-      </Sheet>
-
-      <Sheet open={sheet === "premium"} title={t("subs.sheetPremium", { school: props.school })} onClose={close} testId="premium-sheet" footer={footer(saveTerms, t("common.save"))}>
-        {props.premiumLines.map((line) => (
-          <p key={line} className="text-xs text-fg-muted">
-            {line}
-          </p>
-        ))}
-        <div className="flex flex-wrap gap-3 text-sm">
-          {(["students", "teachers"] as const)
-            .filter((role) => role === "students" || !props.college)
-            .map((role) => (
-              <label key={role} className="flex min-h-11 items-center gap-2">
-                <input type="checkbox" className="size-5 accent-accent" checked={prem[role]} onChange={(e) => setPrem((p) => ({ ...p, [role]: e.target.checked }))} />
-                {t(role === "students" ? "subs.colStudents" : "subs.colTeachers")}
-              </label>
-            ))}
-        </div>
-        {partChips(prem, (patch) => setPrem((p) => ({ ...p, ...patch })), props.ours.premiumPaise, props.ours.premiumDiscountBps, false)}
         {fields}
         <Said sentence={sentence} />
         {alert}
@@ -955,37 +780,6 @@ export function TermsControls(props: TermsControlsProps) {
         )}
         <Said sentence={sentence} />
         {paymentAlert}
-      </Sheet>
-
-      <Sheet
-        open={off !== null}
-        title={off ? t(off.role === "students" ? "subs.offTitleStudents" : "subs.offTitleTeachers", { school: props.school }) : ""}
-        onClose={() => {
-          setOff(null);
-          setError(null);
-          setStale(false);
-        }}
-        testId="card-premium-off-sheet"
-        footer={
-          <>
-            <Button
-              variant="ghost"
-              onClick={() => {
-                setOff(null);
-                setError(null);
-                setStale(false);
-              }}
-            >
-              {t("common.cancel")}
-            </Button>
-            <Button loading={pending} onClick={confirmOff}>
-              {t("common.confirm")}
-            </Button>
-          </>
-        }
-      >
-        <Said sentence={off?.sentence ?? null} />
-        {alert}
       </Sheet>
 
       <Sheet

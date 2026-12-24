@@ -1,21 +1,18 @@
 import { describe, expect, it } from "vitest";
 import {
   BULK_SCHOOLS_MAX,
-  COVER_STOPS_WHILE,
   END_KEEP_DAYS,
   FREE_MONTHS,
   OFFER_START,
   OPEN_GROUPS,
   OWN_DISCOUNT_CHIPS_BPS,
   PAUSE_WARNING_DAYS,
-  PREMIUM_PRICE_CHIPS_PAISE,
   PRICE_MAX_PAISE,
   PRICE_MIN_PAISE,
   SCHOOL_TERMS_STATES,
   STANDING_ACTIONS,
   SUBSCRIPTION_PRICE_CHIPS_PAISE,
   billFor,
-  liveCover,
   earliestPauseDay,
   freeMonthsImplied,
   mayPauseOn,
@@ -25,13 +22,10 @@ import {
   operatorDashboardSchema,
   operatorPartnerSchema,
   paidFromOnPayment,
-  onboardingTicks,
   partnerMonth,
   partTermsSchema,
   paymentBodySchema,
   paysPaise,
-  premiumBilling,
-  premiumTerms,
   renewalFrom,
   renewalOverAYear,
   renewalReached,
@@ -54,17 +48,15 @@ import * as contracts from "./index";
  */
 const OURS = { pricePaise: OFFER_START.subscriptionPricePaise, discountBps: OFFER_START.subscriptionDiscountBps };
 const OURS_20 = { pricePaise: 10_000, discountBps: 2_000 };
-const PREMIUM_OURS = { pricePaise: OFFER_START.premiumPricePaise, discountBps: OFFER_START.premiumDiscountBps };
 const school = (own: { pricePaise?: number | null; discountBps?: number | null } = {}, kind = "SCHOOL", planCode: string | null = null) => ({ kind, planCode, own });
 
 describe("the starting offer and the coded lists", () => {
-  it("OFFER_START is the owner's: ₹100, ₹50 more, no discounts, six months free, students ticked at onboarding", () => {
-    expect(OFFER_START).toEqual({ subscriptionPricePaise: 10_000, subscriptionDiscountBps: 0, premiumPricePaise: 5_000, premiumDiscountBps: 0, freeMonths: 6, studentsByDefault: true, teachersByDefault: false });
+  it("OFFER_START is the owner's: ₹100, no discount, six months free, and nothing of premium or the onboarding ticks (decision 0012, points 27 and 29)", () => {
+    expect(OFFER_START).toEqual({ subscriptionPricePaise: 10_000, subscriptionDiscountBps: 0, freeMonths: 6 });
   });
   it("the lists the forms offer, and the bounds: ₹1 to ₹10,000 in whole rupees, 0 to 100 %", () => {
     expect(FREE_MONTHS).toEqual([0, 1, 3, 6, 12]);
     expect(SUBSCRIPTION_PRICE_CHIPS_PAISE).toEqual([5_000, 10_000, 15_000, 20_000]);
-    expect(PREMIUM_PRICE_CHIPS_PAISE).toEqual([2_500, 5_000, 7_500, 10_000]);
     expect(OWN_DISCOUNT_CHIPS_BPS).toEqual([1_000, 2_000, 2_500, 5_000]);
     expect([PRICE_MIN_PAISE, PRICE_MAX_PAISE]).toEqual([100, 1_000_000]);
     expect([PAUSE_WARNING_DAYS, END_KEEP_DAYS, BULK_SCHOOLS_MAX]).toEqual([7, 90, 100]);
@@ -104,7 +96,6 @@ describe("the subscription at a school", () => {
   });
   it("never an own price and an own discount both", () => {
     expect(() => subscriptionTerms(school({ pricePaise: 12_000, discountBps: 1_000 }), OURS)).toThrow(RangeError);
-    expect(() => premiumTerms({ pricePaise: 6_000, discountBps: 1_000 }, PREMIUM_OURS)).toThrow(RangeError);
   });
 });
 
@@ -121,90 +112,84 @@ describe("the subscription at a college: its tier", () => {
   });
 });
 
-describe("the premium add-on, at every kind as a school's subscription", () => {
-  it("follows ours, own discount, own price", () => {
-    expect(premiumTerms({}, PREMIUM_OURS)).toEqual({ basePaise: 5_000, discountBps: 0, paysPaise: 5_000, source: "OURS", tierCode: null });
-    expect(premiumTerms({ discountBps: 5_000 }, PREMIUM_OURS)).toMatchObject({ paysPaise: 2_500, source: "OWN_DISCOUNT" });
-    expect(premiumTerms({ pricePaise: 7_500 }, { pricePaise: 5_000, discountBps: 2_000 })).toMatchObject({ discountBps: 0, paysPaise: 7_500, source: "OWN_PRICE" });
-  });
-});
-
-describe("the bill, on read at today's prices: the newest count of pupils × each part's figure", () => {
+describe("the bill, on read at today's prices: the newest count of pupils × the subscription's figure (decision 0012, point 27)", () => {
   const sub = subscriptionTerms(school({ discountBps: 2_000 }), OURS);
-  const premium = premiumTerms({}, PREMIUM_OURS);
-  it("412 × (₹80 + ₹50) = ₹53,560, a line a part", () => {
-    expect(billFor({ pupils: 412, termsSet: true, renewalDay: "2027-05-21", subscription: sub, premium, premiumOn: true })).toEqual({
-      pupils: 412,
-      lines: [
-        { part: "SUBSCRIPTION", perStudentPaise: 8_000, totalPaise: 3_296_000 },
-        { part: "PREMIUM", perStudentPaise: 5_000, totalPaise: 2_060_000 },
-      ],
-      totalPaise: 5_356_000,
-    });
+  it("412 × ₹80 = ₹32,960, the subscription's one line", () => {
+    expect(billFor({ pupils: 412, termsSet: true, renewalDay: "2027-05-21", subscription: sub })).toEqual({ pupils: 412, lines: [{ part: "SUBSCRIPTION", perStudentPaise: 8_000, totalPaise: 3_296_000 }], totalPaise: 3_296_000 });
   });
-  it("premium off (neither switch on) is no premium line; a part free by agreement is no line", () => {
-    expect(billFor({ pupils: 412, termsSet: true, renewalDay: "2027-05-21", subscription: sub, premium, premiumOn: false })?.totalPaise).toBe(3_296_000);
-    expect(billFor({ pupils: 412, termsSet: true, renewalDay: "2027-05-21", subscription: sub, premium: null, premiumOn: true })?.totalPaise).toBe(3_296_000);
-    const free = premiumTerms({ discountBps: 10_000 }, PREMIUM_OURS);
-    expect(billFor({ pupils: 412, termsSet: true, renewalDay: "2027-05-21", subscription: sub, premium: free, premiumOn: true })?.lines.map((l) => l.part)).toEqual(["SUBSCRIPTION"]);
-  });
-  it("no bill without terms, a renewal, a count, or a subscription figure (a college with no tier)", () => {
-    expect(billFor({ pupils: 412, termsSet: false, renewalDay: "2027-05-21", subscription: sub, premium, premiumOn: true })).toBeNull();
-    expect(billFor({ pupils: 412, termsSet: true, renewalDay: null, subscription: sub, premium, premiumOn: true })).toBeNull();
-    expect(billFor({ pupils: null, termsSet: true, renewalDay: "2027-05-21", subscription: sub, premium, premiumOn: true })).toBeNull();
-    expect(billFor({ pupils: 412, termsSet: true, renewalDay: "2027-05-21", subscription: null, premium, premiumOn: true })).toBeNull();
-  });
-});
-
-describe("premium billed only while its plan is asked for (the owner's \"Not billed until then\", 21 November 2026; C3 and C3a)", () => {
-  const sub = subscriptionTerms(school({ discountBps: 2_000 }), OURS);
-  const premium = premiumTerms({}, PREMIUM_OURS);
-  const asked = (...plans: string[]) => new Set(plans);
-  const set = (students: boolean, teachers: boolean) => ({ termsSet: true, students, teachers });
-  const bill = (on: { termsSet: boolean; students: boolean; teachers: boolean }, plans: Set<string>) =>
-    billFor({ pupils: 412, termsSet: on.termsSet, renewalDay: "2027-05-21", subscription: sub, premium, premiumOn: premiumBilling(on, plans).billed });
-  it("Students on and the Student plan not asked for: no premium line, and why; asked for: the line", () => {
-    expect(premiumBilling(set(true, false), asked())).toEqual({ billed: false, notBilled: "PLAN_NOT_ASKED", waitsFor: ["STUDENT"] });
-    expect(bill(set(true, false), asked())?.lines.map((l) => l.part)).toEqual(["SUBSCRIPTION"]);
-    expect(premiumBilling(set(true, false), asked("STUDENT"))).toEqual({ billed: true, notBilled: null, waitsFor: [] });
-    expect(bill(set(true, false), asked("STUDENT"))?.totalPaise).toBe(5_356_000);
-    // The Expert plan is no part of premium.
-    expect(premiumBilling(set(true, false), asked("EXPERT"))).toEqual({ billed: false, notBilled: "PLAN_NOT_ASKED", waitsFor: ["STUDENT"] });
-  });
-  it("Teachers premium only, with only the Student plan asked for: no line, and the Teacher plan named", () => {
-    expect(premiumBilling(set(false, true), asked("STUDENT"))).toEqual({ billed: false, notBilled: "PLAN_NOT_ASKED", waitsFor: ["TEACHER"] });
-    expect(bill(set(false, true), asked("STUDENT"))?.totalPaise).toBe(3_296_000);
-    expect(premiumBilling(set(false, true), asked("TEACHER"))).toEqual({ billed: true, notBilled: null, waitsFor: [] });
-  });
-  it("both switches with one plan asked for: the line, once; with none asked for, both plans named", () => {
-    for (const plan of ["STUDENT", "TEACHER"]) {
-      const lines = bill(set(true, true), asked(plan))!.lines;
-      expect(lines.filter((l) => l.part === "PREMIUM")).toHaveLength(1);
-      expect(lines.reduce((sum, l) => sum + l.totalPaise, 0)).toBe(5_356_000);
-    }
-    expect(premiumBilling(set(true, true), asked())).toEqual({ billed: false, notBilled: "PLAN_NOT_ASKED", waitsFor: ["STUDENT", "TEACHER"] });
-  });
-  it("terms not set: not billed, and that is the reason first, whatever is asked for (C3a); the plan not asked for is named too, so a sentence can name every thing that stands (C7a point 2b)", () => {
-    const notSet = { termsSet: false, students: true, teachers: false };
-    expect(premiumBilling(notSet, asked())).toEqual({ billed: false, notBilled: "TERMS_NOT_SET", waitsFor: ["STUDENT"] });
-    expect(premiumBilling(notSet, asked("STUDENT"))).toEqual({ billed: false, notBilled: "TERMS_NOT_SET", waitsFor: [] });
-    expect(bill(notSet, asked("STUDENT"))).toBeNull();
-  });
-  it("premium off is not billed and needs no reason, whatever is asked for; the partner's month never changes with any of this", () => {
-    expect(premiumBilling(set(false, false), asked("STUDENT", "TEACHER"))).toEqual({ billed: false, notBilled: null, waitsFor: [] });
-    expect(premiumBilling({ termsSet: false, students: false, teachers: false }, asked())).toEqual({ billed: false, notBilled: null, waitsFor: [] });
-    // A partner's base is the subscription's alone: subscriptionMonthPaise takes no premium, billed or not.
+  it("a school's bill has one part where its premium columns say on: what an older caller sends of premium is not read, and the bill's contract takes no premium line", () => {
+    const older = { pupils: 412, termsSet: true, renewalDay: "2027-05-21", subscription: sub, premium: { basePaise: 5_000, discountBps: 0, paysPaise: 5_000, source: "OURS", tierCode: null }, premiumOn: true } as unknown as Parameters<typeof billFor>[0];
+    expect(billFor(older)?.lines.map((l) => l.part), "the parts").toEqual(["SUBSCRIPTION"]);
+    expect(billFor(older)?.totalPaise, "the total").toBe(3_296_000);
+    const withPremium = { pupils: 412, lines: [{ part: "SUBSCRIPTION", perStudentPaise: 8_000, totalPaise: 3_296_000 }, { part: "PREMIUM", perStudentPaise: 5_000, totalPaise: 2_060_000 }], totalPaise: 5_356_000 };
+    expect(contracts.billSchema.safeParse(withPremium).success, "a premium line").toBe(false);
+    // A partner's base is the subscription's alone, as it was.
     expect(subscriptionMonthPaise(sub, 412)).toBe(Math.round((8_000 * 412) / 12));
   });
-  it("onboarding's premium boxes start ticked only where our default is on and that role's plan is asked for; a college's Teachers box never", () => {
-    expect(onboardingTicks(OFFER_START, asked(), "SCHOOL")).toEqual({ students: false, teachers: false });
-    expect(onboardingTicks(OFFER_START, asked("STUDENT"), "SCHOOL")).toEqual({ students: true, teachers: false });
-    expect(onboardingTicks(OFFER_START, asked("TEACHER"), null)).toEqual({ students: false, teachers: false });
-    const teachersToo = { studentsByDefault: false, teachersByDefault: true };
-    expect(onboardingTicks(teachersToo, asked("STUDENT", "TEACHER"), null)).toEqual({ students: false, teachers: true });
-    // A college has no teachers' premium: onboarding refuses it (root.termsTeachersAtCollege), so the box never starts ticked.
-    expect(onboardingTicks(teachersToo, asked("STUDENT", "TEACHER"), "COLLEGE")).toEqual({ students: false, teachers: false });
-    expect(onboardingTicks({ ...teachersToo, studentsByDefault: true }, asked("STUDENT", "TEACHER"), "AUTONOMOUS_COLLEGE")).toEqual({ students: true, teachers: false });
+  it("a subscription free by agreement is no line", () => {
+    const free = subscriptionTerms(school({ discountBps: 10_000 }), OURS);
+    expect(billFor({ pupils: 412, termsSet: true, renewalDay: "2027-05-21", subscription: free })).toEqual({ pupils: 412, lines: [], totalPaise: 0 });
+  });
+  it("no bill without terms, a renewal, a count, or a subscription figure (a college with no tier)", () => {
+    expect(billFor({ pupils: 412, termsSet: false, renewalDay: "2027-05-21", subscription: sub })).toBeNull();
+    expect(billFor({ pupils: 412, termsSet: true, renewalDay: null, subscription: sub })).toBeNull();
+    expect(billFor({ pupils: null, termsSet: true, renewalDay: "2027-05-21", subscription: sub })).toBeNull();
+    expect(billFor({ pupils: 412, termsSet: true, renewalDay: "2027-05-21", subscription: null })).toBeNull();
+  });
+});
+
+describe("the contracts keep no premium switch (decision 0012, decision 1)", () => {
+  it("no switch in a school's terms or their expect, the terms body, the bulk acts, our offer's groups or the Schools tab's filters, and no door's lines beside switches", () => {
+    for (const key of ["premiumStudents", "premiumTeachers", "premium"]) {
+      expect(Object.keys(contracts.schoolTermsSchema.shape), `terms: ${key}`).not.toContain(key);
+      expect(Object.keys(contracts.schoolTermsExpectSchema.shape), `expect: ${key}`).not.toContain(key);
+    }
+    const asRead = { termsSetAt: null, subscription: { mode: "OURS" }, note: null };
+    expect(contracts.termsBodySchema.safeParse({ note: "ZZ a note", expect: asRead }).success, "a note").toBe(true);
+    expect(contracts.termsBodySchema.safeParse({ premium: { students: true }, expect: asRead }).success, "a premium switch").toBe(false);
+    expect(contracts.termsBodySchema.safeParse({ note: "ZZ a note", expect: { ...asRead, premiumStudents: true, premiumTeachers: false, premium: { mode: "OURS" } } }).success, "an older expect").toBe(false);
+    expect([...contracts.BULK_ACTIONS]).toEqual(["OUR_PRICES"]);
+    expect(contracts.bulkBodySchema.safeParse({ schoolIds: ["s1"], action: "STUDENTS_ON" }).success, "a premium switch over many").toBe(false);
+    expect(Object.keys(contracts.offerGroupsSchema.shape)).not.toContain("premiumOn");
+    expect(Object.keys(contracts.subscriptionsQuerySchema.shape)).not.toContain("premium");
+    for (const name of ["schoolTermsAnswerSchema", "termsChangeAnswerSchema"]) expect(name in contracts, name).toBe(false);
+  });
+});
+
+describe("our offer keeps no premium and no onboarding ticks (decision 0012, points 27 and 29)", () => {
+  it("no premium or tick in our offer as read, its chips or a move's parts; an offer read as an older server answered it still parses, without them", () => {
+    for (const key of ["premium", "studentsByDefault", "teachersByDefault"]) expect(Object.keys(contracts.offerReadSchema.shape), key).not.toContain(key);
+    const older = { subscription: { pricePaise: 10_000, discountBps: 0 }, premium: { pricePaise: 5_000, discountBps: 0 }, freeMonths: 6, studentsByDefault: true, teachersByDefault: false, updatedAt: null, starting: true };
+    const read = contracts.offerReadSchema.safeParse(older);
+    expect(read.success, "an older offer").toBe(true);
+    expect(Object.keys(read.data ?? {}).sort()).toEqual(["freeMonths", "starting", "subscription", "updatedAt"]);
+    const move = { schoolId: "s1", name: "ZZ School", beforePaise: 10_000, afterPaise: 12_000, source: "OURS" };
+    expect(contracts.termsMoveSchema.safeParse({ ...move, part: "SUBSCRIPTION" }).success, "the subscription's move").toBe(true);
+    expect(contracts.termsMoveSchema.safeParse({ ...move, part: "PREMIUM" }).success, "a premium move").toBe(false);
+    expect("PREMIUM_PRICE_CHIPS_PAISE" in contracts, "premium's chips").toBe(false);
+  });
+});
+
+describe("the contracts keep no rule of premium's billing (decision 0012, point 27)", () => {
+  it("no premium figure, billing or reason in a school's terms, the office's card or our offer's change, and no rule that works them out", () => {
+    for (const key of ["premiumFigure", "premiumBilled", "premiumNotBilled", "premiumWaitsFor"]) expect(Object.keys(contracts.schoolTermsSchema.shape), key).not.toContain(key);
+    expect(Object.keys(contracts.officeSubscriptionSchema.shape), "the office's card").not.toContain("premium");
+    expect(Object.keys(contracts.offerChangeSchema.shape), "our offer's change").not.toContain("premiumNotBilled");
+    for (const name of ["premiumBilling", "premiumTerms", "PREMIUM_NOT_BILLED"]) expect(name in contracts, name).toBe(false);
+  });
+});
+
+describe("onboarding's body (decision 0012, point 29)", () => {
+  it("the onboarding body takes who may enroll as two ticks, or none, and refuses a premium as invalid (decision 0012, point 29)", () => {
+    const body = { name: "ZZ School", contactEmail: "office@zz.test", timezone: "Asia/Kolkata", adminEmail: "admin@zz.test" };
+    const read = (sent: Record<string, unknown>) => (contracts.operatorOnboardBodySchema.safeParse({ ...body, ...sent }).success ? "taken" : "refused");
+    expect(read({ plansOpen: { students: true, teachers: false } }), "the two ticks").toBe("taken");
+    expect(read({}), "no ticks").toBe("taken");
+    // Each tick off unless sent: a college sends Students alone, and an empty pair is no tick.
+    expect(read({ plansOpen: { students: true } }), "Students alone").toBe("taken");
+    expect(read({ plansOpen: {} }), "neither tick sent").toBe("taken");
+    expect(read({ premium: { students: true, teachers: false } }), "a premium").toBe("refused");
+    expect(read({ plansOpen: { students: true, teachers: false, premium: true } }), "a tick that is no tick").toBe("refused");
   });
 });
 
@@ -331,9 +316,12 @@ describe("the bodies the doors take", () => {
     expect(partTermsSchema.safeParse({ mode: "OWN_PRICE", pricePaise: 12_000, discountBps: 1_000 }).success).toBe(false);
     expect(partTermsSchema.safeParse({ mode: "OWN_DISCOUNT", discountBps: 10_001 }).success).toBe(false);
   });
-  it("our offer: both parts, the free months from the list, a reason, the offer as read", () => {
-    const body = { subscription: { pricePaise: 12_000, discountBps: 0 }, premium: { pricePaise: 5_000, discountBps: 0 }, freeMonths: 6, studentsByDefault: true, teachersByDefault: false, reason: "New year's prices", expect: { updatedAt: null } };
+  it("our offer: the subscription's price and discount, the free months from the list, a reason, the offer as read; a body that still sends premium or an onboarding tick is refused as invalid (decision 0012, points 27 and 29)", () => {
+    const body = { subscription: { pricePaise: 12_000, discountBps: 0 }, freeMonths: 6, reason: "New year's prices", expect: { updatedAt: null } };
     expect(offerBodySchema.safeParse(body).success).toBe(true);
+    expect(offerBodySchema.safeParse({ ...body, premium: { pricePaise: 5_000, discountBps: 0 } }).success, "premium").toBe(false);
+    expect(offerBodySchema.safeParse({ ...body, studentsByDefault: true }).success, "the Students tick").toBe(false);
+    expect(offerBodySchema.safeParse({ ...body, teachersByDefault: false }).success, "the Teachers tick").toBe(false);
     expect(offerBodySchema.safeParse({ ...body, preview: true }).success).toBe(true);
     expect(offerBodySchema.safeParse({ ...body, freeMonths: 2 }).success).toBe(false);
     expect(offerBodySchema.safeParse({ ...body, reason: " " }).success).toBe(false);
@@ -360,11 +348,13 @@ describe("the bodies the doors take", () => {
     expect(paymentBodySchema.safeParse({ ...body, paidOn: "2027-02-30" }).success).toBe(false);
     expect(paymentBodySchema.safeParse({ ...body, amountPaise: -1 }).success).toBe(false);
   });
-  it("the Schools tab's filters, each from its list", () => {
+  it("the Schools tab's filters, each from its list; an older client's premium filter is not read (decision 0012, decision 1)", () => {
     expect(subscriptionsQuerySchema.safeParse({}).success).toBe(true);
-    expect(subscriptionsQuerySchema.safeParse({ q: "banyan", premium: "on", terms: "own", renewal: "30", recording: "paused" }).success).toBe(true);
+    expect(subscriptionsQuerySchema.safeParse({ q: "banyan", terms: "own", renewal: "30", recording: "paused" }).success).toBe(true);
     expect(subscriptionsQuerySchema.safeParse({ terms: "notset" }).success).toBe(true);
-    expect(subscriptionsQuerySchema.safeParse({ premium: "maybe" }).success).toBe(false);
+    expect(subscriptionsQuerySchema.safeParse({ terms: "maybe" }).success).toBe(false);
+    const older = subscriptionsQuerySchema.safeParse({ premium: "on", terms: "own" });
+    expect(older.success && !("premium" in older.data), "an older client's premium filter").toBe(true);
   });
 });
 
@@ -604,8 +594,8 @@ describe("a partner's share covers only the year paid for (the owner's ruling of
 
 describe("the office's own card's answer (GET /api/v1/office/subscription)", () => {
   it("the office's answer parses with no plansOpen, as a server from before the field sends it, and with a null one: neither names who may enroll, and an answer that carries the three facts keeps them (a guard)", () => {
-    // A whole answer, less the field: terms not set, no figure, the premium add-on off, no dates, recording open.
-    const answer = { termsSet: false, subscriptionFigure: null, premium: { students: false, teachers: false, figure: null, billed: false, notBilled: null }, freeUntil: null, renewsOn: null, state: SCHOOL_TERMS_STATES[0], recording: { paused: false, since: null } };
+    // A whole answer, less the field: terms not set, no figure, no dates, recording open.
+    const answer = { termsSet: false, subscriptionFigure: null, freeUntil: null, renewsOn: null, state: SCHOOL_TERMS_STATES[0], recording: { paused: false, since: null } };
     const older = officeSubscriptionSchema.safeParse(answer);
     expect(older.success, "an answer with no plansOpen parses").toBe(true);
     expect(older.success ? (older.data.plansOpen ?? null) : "not parsed", "what it names").toBeNull();
@@ -615,24 +605,13 @@ describe("the office's own card's answer (GET /api/v1/office/subscription)", () 
   });
 });
 
-describe("live cover (decision 9, rule 4; phase 4)", () => {
-  const live = (over: Partial<Parameters<typeof liveCover>[0]> = {}) => liveCover({ kind: "SCHOOL", premiumStudents: true, premiumTeachers: true, status: "ACTIVE", removed: false, ...over });
-  it("each switch covers its role's plan, terms set or not, at any status but the two that stop it", () => {
-    expect(live()).toEqual(["STUDENT", "TEACHER"]);
-    expect(live({ premiumTeachers: false })).toEqual(["STUDENT"]);
-    expect(live({ premiumStudents: false })).toEqual(["TEACHER"]);
-    expect(live({ premiumStudents: false, premiumTeachers: false })).toEqual([]);
-    for (const status of ["TRIAL", "ACTIVE", "DUE", null]) expect(live({ status })).toEqual(["STUDENT", "TEACHER"]);
-  });
-  it("SUSPENDED and ENDED stop cover (carried over from version 1 by the author, in one place); so does a removed school", () => {
-    expect(COVER_STOPS_WHILE).toEqual(["SUSPENDED", "ENDED"]);
-    for (const status of COVER_STOPS_WHILE) expect(live({ status })).toEqual([]);
-    expect(live({ removed: true })).toEqual([]);
-  });
-  it("a college's teachers are never covered; its pupils are; a junior college is a school", () => {
-    expect(live({ kind: "COLLEGE" })).toEqual(["STUDENT"]);
-    expect(live({ kind: "AUTONOMOUS_COLLEGE" })).toEqual(["STUDENT"]);
-    expect(live({ kind: "JUNIOR_COLLEGE" })).toEqual(["STUDENT", "TEACHER"]);
+describe("no school's premium covers a plan (decision 0012, decision 1)", () => {
+  it("the passes' contract holds no INCLUDED: an offer said to be included by a school is refused, and the contracts keep no rule of a school's cover", () => {
+    expect(contracts.PASS_BUY_STATES, "the buy states").toEqual(["PAY", "ASK_GUARDIAN", "ADULT_BUYS_OWN", "NOT_ASKED", "NOT_ON_SALE"]);
+    expect(contracts.passBuyStateSchema.safeParse("INCLUDED").success ? "taken" : "refused", "INCLUDED").toBe("refused");
+    const offer = { plan: "STUDENT", holder: { userId: "czz0000000000000000pupil1", name: "ZZ Pupil", studentMembershipId: null, self: true }, holdsUntil: null, prices: [], buy: "INCLUDED" };
+    expect(contracts.passOfferSchema.safeParse(offer).success ? "taken" : "refused", "an offer that says INCLUDED").toBe("refused");
+    expect(["liveCover", "COVER_STOPS_WHILE"].filter((name) => name in contracts), "the cover's rule and its statuses").toEqual([]);
   });
 });
 

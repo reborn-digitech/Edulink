@@ -21,10 +21,9 @@ export async function GET(request: Request) {
           id: r.id,
           name: r.name,
           city: r.city,
-          // What the contract's row declares, the kind and premium's switches among it (the second review of phase 8, E1:
-          // copied field by field, both were left out, and the default filled in "off").
+          // What the contract's row declares, its kind among it (the second review of phase 8, E1: copied field by field, it
+          // was once left out, and the contract's default read the row as a school's).
           kind: r.kind,
-          premium: r.premium,
           removedAt: r.removedAt,
           verifiedAt: r.verifiedAt,
           pendingAdminInvites: r.pendingAdminInvites,

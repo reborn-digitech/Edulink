@@ -53,6 +53,30 @@ dies in the release step rather than serving.
 4. Rolling replace; the platform waits on `/api/health` (200 only when the
    database answers).
 5. Watch `/root/jobs` and the health probe for ten minutes.
+6. Once, at the release that first carries it (the second release of decision
+   0012), tell the office and head of each school whose premium add-on is on
+   that the add-on has ended. Run it from a checkout at the commit the server
+   runs, through the production terminal of go-live.md 2.1, as Phase 4 runs
+   its commands, `--dry` first:
+
+   ```bash
+   DATABASE_ADMIN_URL="$PROD_OWNER_URL" npm run premium:ended-notice -- --all --database edulink --dry
+   DATABASE_ADMIN_URL="$PROD_OWNER_URL" npm run premium:ended-notice -- --all --database edulink
+   ```
+
+   Each prints the database twice before it reads a school, first as its URL
+   names it and then as the server answers it: edulink both times. If either
+   says otherwise, stop. The first prints the schools it would tell, and
+   writes nothing. The second tells them, in the app alone (no push and no
+   text from a checkout), each school told and marked in one step, and prints
+   each school as it is done. It exits 0 when every school is told or was told
+   before, 2 when it refused and told nobody, 4 when a school was not told, as
+   its telling failed or nobody holds its office or head, and 3 when it
+   stopped early. After 4 or 3, run the second line again: at once after a
+   telling that failed or a run that stopped early, and once someone holds the
+   office or head of a school with nobody to tell. It tells only the schools
+   not yet marked. An exit of 1 is not the command's own: read the lines it
+   printed.
 
 Migrations are add-only for one release: a column or table goes in now, the
 code that stops reading the old one ships now, the drop ships next release.
@@ -134,8 +158,9 @@ real release and note the time it took beside the restore drill in
 
 `src/lib/jobs.ts` is the registry. On a VM with a checkout, `npm run
 cron:install` puts the block in the operator's crontab. In the container —
-which has no crontab, no tsx and no scripts directory — a second process
-group from the same image runs the schedule in-process:
+which has no crontab and no tsx, and of the scripts directory only the six `.mjs`
+scripts the release step and the jobs runner need (`apps/web/Dockerfile`) — a
+second process group from the same image runs the schedule in-process:
 `node scripts/jobs-runner.mjs`, which starts the server on loopback with
 `JOBS_RUNNER=1` and kicks `POST /api/internal/jobs` (a route that answers
 404 in any other process) to start `src/lib/job-scheduler.ts`. `fly.toml`

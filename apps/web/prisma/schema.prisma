@@ -357,13 +357,15 @@ model School {
   subscriptionPaidAt     DateTime?
   subscriptionPaidFromAt DateTime?
   subscriptionPaidRef    String?
-  /// THE SCHOOL'S TERMS (decision 0010 parts 1 to 3, 21 November 2026), written only by src/lib/school-terms.ts: the
-  /// school's own price OR its own discount for each part, never both (a CHECK per part); both null = it follows our
-  /// offer (SchoolOffer). The premium add-on's two switches cover everyone on the roll in that role for the plan's
-  /// features; nothing is written per person. `termsSetAt` null is "Terms not set" (the owner's "No change until I
-  /// set terms"): the school stays on what it had before, with no notice, bill or estimate. Prices are paise a student
-  /// a year in whole rupees before GST; discounts basis points. What a school pays is worked out on read
-  /// (packages/contracts v1/school-offer.ts), never stored.
+  /// THE SCHOOL'S TERMS (decision 0010 parts 1 to 3, 21 November 2026), written by src/lib/school-terms.ts and, when a
+  /// school is made, by onboarding (onboardSchool, src/lib/subscriptions.ts): the school's own price OR its own discount
+  /// for its Shalaghar subscription, never both (a CHECK holds each pair); both null = it follows our offer (SchoolOffer).
+  /// `termsSetAt` null is "Terms not set" (the owner's "No change until I set terms"): the school stays on what it had
+  /// before, with no notice, bill or estimate. Prices are paise a student a year in whole rupees before GST; discounts
+  /// basis points. What a school pays is worked out on read (packages/contracts v1/school-offer.ts), never stored. The
+  /// premium add-on's four columns below are no longer written (decision 0012, decision 1: no school pays for premium);
+  /// they keep what they held until their removal is approved; of them only the two switches are read, by the second
+  /// release's one notice that the add-on has ended (decision 0012, point 24; src/lib/premium-ended.ts).
   subscriptionPricePaise  Int?
   subscriptionDiscountBps Int?
   premiumStudents         Boolean   @default(false)
@@ -646,7 +648,7 @@ model School {
 /// and from the day its paid period starts (School.subscriptionPaidFromAt: the
 /// share covers only the year paid for, the owner's ruling of 26 November 2026;
 /// none on record, as before); for one whose terms are not set, of its plan's
-/// old monthly price while ACTIVE; premium is never shared. Nothing here moves
+/// old monthly price while ACTIVE. Nothing here moves
 /// money (decision 0003).
 model CommissionPartner {
   id            String   @id @default(cuid())
@@ -6365,18 +6367,19 @@ model TwoFactorChallenge {
 }
 
 /// OUR OFFER (decision 0010 parts 1 to 3, 21 November 2026): the one figure for all schools, a price a student a year
-/// for the school's Shalaghar subscription and for the premium add-on, each with a discount for all schools, the free
-/// months a new school is given, and what the onboarding form ticks. ONE ROW (id "offer", a CHECK holds it), absent
-/// until the operator first saves; until then the owner's starting values stand (OFFER_START: ₹100, ₹50 more, no
-/// discounts, six months free). OUTSIDE THE SCHOOL FENCE ON PURPOSE (NO_SCHOOL_POLICY): the platform's, the same for
-/// every school, read when a school's figure is worked out and written by the operator alone through
-/// src/lib/school-terms.ts, audited "operator.offer.update". RECORDED, never collected (decision 0003).
+/// for the school's Shalaghar subscription with a discount for all schools, and the free months a new school is given.
+/// ONE ROW (id "offer", a CHECK holds it), absent until the operator first saves; until then the owner's starting
+/// values stand (OFFER_START: ₹100, no discount, six months free). OUTSIDE THE SCHOOL FENCE ON PURPOSE
+/// (NO_SCHOOL_POLICY): the platform's, the same for every school, read when a school's figure is worked out and written
+/// by the operator alone through src/lib/school-terms.ts, audited "operator.offer.update". RECORDED, never collected
+/// (decision 0003). Its premium price, its premium discount and the two onboarding ticks are no longer written or read
+/// (decision 0012, points 27 and 29); they keep what they held until their removal is approved.
 model SchoolOffer {
   id                      String   @id @default("offer")
   subscriptionPricePaise  Int
   subscriptionDiscountBps Int      @default(0)
-  /// A default since premium by enrolment (decision 0012; OFFER_START's figure), so that the offer's first save, an insert,
-  /// still passes once a later release stops writing this column.
+  /// A default since premium by enrolment (decision 0012; the owner's starting figure, ₹50), so that the offer's first
+  /// save, an insert, passes now that nothing writes this column.
   premiumPricePaise       Int      @default(5000)
   premiumDiscountBps      Int      @default(0)
   freeMonths              Int      @default(6)

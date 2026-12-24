@@ -1,7 +1,7 @@
 /**
  * No suite writes the Student or Teacher plan's switch (the coordinating session's C4c point 1, and its review of 21 November
- * 2026, D1). Those two rows are the platform's: asking for either locks every student or teacher at a school without
- * premium who holds no plan, on the development database the owner tests by hand. A suite that moved one, or "put it back"
+ * 2026, D1). Those two rows are the platform's: asking for either locks every student or teacher who holds no plan, at
+ * every school, on the development database the owner tests by hand. A suite that moved one, or "put it back"
  * after another hand moved it during the run (the features sweep's --plans=on, or the owner's own switch), would leave the
  * plan asked for, or not, against that hand's act, with no audit row. The rows' own write is proven on the Expert plan.
  */

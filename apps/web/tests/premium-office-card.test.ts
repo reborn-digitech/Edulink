@@ -2,11 +2,10 @@
  * The office's card: the school's own read-only "Your Shalaghar subscription" (decision 0010 parts 1 to 3; the brief's §2.6
  * and phase 7; the coordinating session's C2b, C3, C3a, C4a points 1 and 9 and C4b point 2 of 21 November 2026).
  *
- * The office's door, GET /api/v1/office/subscription, answers a premium price only while premium is on and billed (C2b; the
- * review's C-1: it answered our price to a school with both switches off). The card reads that answer in the office's own
- * words: "not recorded yet" while the school's terms are not set; the subscription a student a year, or free by agreement,
- * or no tier chosen yet; premium not on, on and billed at its price, or "on. No charge for it yet."; free until or renews
- * on; and that Shalaghar sends an invoice and nothing is paid in the app. It stands in the school's settings for the office
+ * The office's door, GET /api/v1/office/subscription, answers no premium add-on, as no bill carries it (decision 0012, point
+ * 27). The card reads that answer in the office's own words: "not recorded yet" while the school's terms are not set; the
+ * subscription a student a year, or free by agreement, or no tier chosen yet; free until or renews on; and that Shalaghar
+ * sends an invoice and nothing is paid in the app. It stands in the school's settings for the office
  * and in its safety centre for the head (who cannot open settings), and a notice that the terms moved links each person to
  * the card where they can read it, its sentence naming no page.
  *
@@ -95,44 +94,43 @@ afterAll(async () => {
   await db.$disconnect();
 });
 
-async function card(key: string) {
+/** The office's door's answer as sent, before any contract reads it. */
+async function answered(key: string): Promise<Record<string, unknown>> {
   __resetCookies();
   await createSession(office[key]!.admin, { schoolId: school[key]!, role: "ADMIN" });
   const res = await officeGet();
   expect(res.status).toBe(200);
-  return officeSubscriptionSchema.parse(await res.json());
+  return (await res.json()) as Record<string, unknown>;
 }
+const card = async (key: string) => officeSubscriptionSchema.parse(await answered(key));
 
-describe("the office's door answers a premium price only while premium is on and billed (C2b; the review's C-1)", () => {
-  it("off: no price; on and billed: its price; on and its plan not asked for: none, and why; terms not set: none, and why", async () => {
-    setActivePlansForTests(["STUDENT"]);
-    expect((await card("Off")).premium).toMatchObject({ students: false, teachers: false, figure: null, billed: false, notBilled: null });
-    expect((await card("Billed")).premium).toMatchObject({ students: true, figure: { paysPaise: 5_000, source: "OWN_PRICE" }, billed: true, notBilled: null });
-    expect((await card("NotSet")).premium).toMatchObject({ students: true, figure: null, billed: false, notBilled: "TERMS_NOT_SET" });
-    setActivePlansForTests([]);
-    expect((await card("Waiting")).premium).toMatchObject({ students: true, figure: null, billed: false, notBilled: "PLAN_NOT_ASKED" });
+describe("the office's card has no premium line (decision 0012, point 27)", () => {
+  it("at a school whose premium is on, its plan asked for or not and its terms set or not, the door answers no premium add-on and the card names none", async () => {
+    for (const asked of [["STUDENT"], []] as const) {
+      setActivePlansForTests(asked);
+      for (const key of ["Off", "Billed", "Waiting", "NotSet"]) {
+        expect(Object.keys(await answered(key)), `${key}, asked ${asked.join() || "none"}`).not.toContain("premium");
+        expect(subscriptionCardLines(await card(key), t, money, day).join(" "), `${key}, asked ${asked.join() || "none"}`).not.toMatch(/premium/i);
+      }
+    }
   });
 });
 
 describe("the card's sentences (§2.6, C3, C3a, C4a point 9)", () => {
-  it("reads each standing in the office's words", async () => {
-    setActivePlansForTests(["STUDENT"]);
+  it("reads each standing in the office's words, the same whether or not a plan is asked for", async () => {
     const offer = await readOffer();
     const sub = money(paysPaise(offer.subscriptionPricePaise, offer.subscriptionDiscountBps));
-    const prem = money(5_000);
     const lines = async (key: string) => subscriptionCardLines(await card(key), t, money, day);
-    const off = await lines("Off");
-    expect(off).toEqual([t("settings.subscriptionPrice", { amount: sub }), t("settings.premiumOff"), expect.stringMatching(/^Renews on /), t("settings.subscriptionInvoiceNote")]);
-    expect((await lines("Billed"))[1]).toBe(t("settings.premiumBilledStudents", { amount: prem }));
-    // Terms not set: "not recorded yet" comes first, and no price at all.
-    const notSet = await lines("NotSet");
-    expect(notSet[0]).toBe(t("settings.subscriptionNotRecorded"));
-    expect(notSet[1]).toBe(t("settings.premiumOnNotRecorded"));
-    expect(notSet.join(" ")).not.toMatch(/₹/);
-    expect((await lines("Trial")).some((l) => l.startsWith("Free until "))).toBe(true);
-    expect((await lines("Free"))[0]).toBe(t("settings.subscriptionFree"));
-    setActivePlansForTests([]);
-    expect((await lines("Waiting"))[1]).toBe(t("settings.premiumOnNoCharge"));
+    for (const asked of [["STUDENT"], []] as const) {
+      setActivePlansForTests(asked);
+      for (const key of ["Off", "Billed", "Waiting"]) expect(await lines(key), key).toEqual([t("settings.subscriptionPrice", { amount: sub }), expect.stringMatching(/^Renews on /), t("settings.subscriptionInvoiceNote")]);
+      // Terms not set: "not recorded yet", and no price at all.
+      const notSet = await lines("NotSet");
+      expect(notSet).toEqual([t("settings.subscriptionNotRecorded"), t("settings.subscriptionInvoiceNote")]);
+      expect(notSet.join(" ")).not.toMatch(/₹/);
+      expect((await lines("Trial")).some((l) => l.startsWith("Free until "))).toBe(true);
+      expect((await lines("Free"))[0]).toBe(t("settings.subscriptionFree"));
+    }
   });
 });
 
@@ -149,7 +147,8 @@ describe("where the card stands, and the notice that leads to it (C4a point 1, C
     const ctx = (await getSession()) as ActiveContext;
     const before = await readSchoolTerms(ctx, school.Off!);
     if ("ok" in before) throw new Error(before.errorKey);
-    const saved = await setSchoolTerms(ctx, school.Off!, { premium: { students: true }, expect: { termsSetAt: before.termsSetAt, premiumStudents: before.premiumStudents, premiumTeachers: before.premiumTeachers, subscription: before.subscription, premium: before.premium, note: before.note } });
+    // A move of its terms tells its office and head: an own 10 % off ours, put back after.
+    const saved = await setSchoolTerms(ctx, school.Off!, { subscription: { mode: "OWN_DISCOUNT", discountBps: 1_000 }, expect: { termsSetAt: before.termsSetAt, subscription: before.subscription, note: before.note } });
     expect(saved).toMatchObject({ changed: true, told: 2 });
     const url = async (userId: string) => (await db.notification.findFirstOrThrow({ where: { userId, titleKey: "notifTitle.schoolTermsChanged" }, select: { url: true } })).url;
     expect(await url(office.Off!.admin)).toBe("/admin/settings#subscription");
@@ -157,6 +156,9 @@ describe("where the card stands, and the notice that leads to it (C4a point 1, C
     for (const [dict, word] of [[en, /settings/i], [hi, /सेटिंग/], [mr, /सेटिंग/]] as const) {
       expect(dict.notifBody.schoolTermsChanged).not.toMatch(word);
     }
+    const now = await readSchoolTerms(ctx, school.Off!);
+    if ("ok" in now) throw new Error(now.errorKey);
+    expect(await setSchoolTerms(ctx, school.Off!, { subscription: before.subscription, expect: { termsSetAt: now.termsSetAt, subscription: now.subscription, note: now.note } })).toMatchObject({ changed: true });
   });
 });
 
@@ -165,7 +167,6 @@ describe("the card's date line by the school's standing (the coordinating sessio
   const at = (state: OfficeSubscription["state"], status: "TRIAL" | "ACTIVE" | "DUE" | "SUSPENDED" | "ENDED" | null): OfficeSubscription => ({
     termsSet: true,
     subscriptionFigure: { basePaise: 10_000, discountBps: 0, paysPaise: 10_000, source: "OURS", tierCode: null },
-    premium: { students: false, teachers: false, figure: null, billed: false, notBilled: null },
     freeUntil: status === "TRIAL" ? "2026-11-10" : null,
     renewsOn: status === null ? null : "2026-11-10",
     state,

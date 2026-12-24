@@ -36,9 +36,9 @@ export default async function SchoolPage({ params, searchParams }: { params: Pro
   const session = await requireSuperuser();
   const { schoolId } = await params;
   const query = await searchParams;
-  // A sheet opened from the Schools tab's cells (/root/{id}?sheet=subscription|premium), or Record payment.
+  // A sheet opened by its address (/root/{id}?sheet=subscription, from the Schools tab's cells), or Record payment.
   const asked = query.sheet;
-  const sheet = asked === "subscription" || asked === "premium" || asked === "payment" ? asked : null;
+  const sheet = asked === "subscription" || asked === "payment" ? asked : null;
 
   const school = await getSchool(session, schoolId);
   // The list of pupils whose record holds a PEN that is not on their account (decision 0013), read only when the operator
@@ -152,10 +152,11 @@ export default async function SchoolPage({ params, searchParams }: { params: Pro
         </CardBody>
       </Card>
 
-      {/* Subscription and premium (decision 0010; §2.3): both parts, the switches, the year, Record payment; the old card's
-          status and dates, for corrections, collapsed inside it. */}
+      {/* Subscription, and who may enroll (decision 0010; §2.3; decision 0012): the subscription, the bill's one part (decision
+          0012, point 27), who may enroll and at what price, the year, Record payment; the old card's status and dates, for
+          corrections, collapsed inside it. */}
       {record && (
-        <TermsCard session={session} schoolId={school.id} oldPlan={plans.find((p) => p.id === school.planId) ?? null} modules={modules} sheet={sheet}>
+        <TermsCard session={session} schoolId={school.id} oldPlan={plans.find((p) => p.id === school.planId) ?? null} sheet={sheet}>
           <p className="mb-3 text-xs text-fg-muted">
             {[t("subs.correctionsExplainer"), record.commission ? t("root.commissionLine", { partner: record.commission.partnerName, percent: (record.commission.percentTenths / 10).toLocaleString() }) : t("root.commissionNone")].join(" ")}
           </p>

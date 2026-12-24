@@ -24,7 +24,7 @@ Keep `:3000` and `:8081` up between steps and check `/api/health` before and aft
 - [ ] The axe gate on the pages added since the last walk (`apps/web/e2e`, the viewport matrix at 390 px).
 - [ ] `npm run data:audit`: 0 FAIL (the report is `docs/data-audit/latest.md`).
 - [ ] `corepack pnpm audit` from the repository root: the count recorded here and in
-      `docs/audit-2026-10-05/08-remaining-risks.md` (R-17), the two policy ignores, the `package.json`
+      `docs/audit-2026-10-05/08-remaining-risks.md` (R-17), the three policy ignores, the `package.json`
       overrides and the two `patches/` (zod's size-cap backport, query-string's import of the ES-module
       decode-uri-component) kept; the reasons are in the comment above the audit step of
       `.github/workflows/battery.yml`.

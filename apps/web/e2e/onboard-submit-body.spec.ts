@@ -108,7 +108,7 @@ function lastSummary(posts: Post[]): Record<string, unknown> {
  */
 async function press(page: Page, form: OnboardFormName, today: string, posts: Post[]) {
   const submit = page.getByRole("button", { name: "Onboard a school" });
-  const students = page.getByLabel("Students", { exact: true });
+  const students = page.getByLabel("Students may enroll", { exact: true });
   const change = page.getByRole("button", { name: "Change: Shalaghar subscription" });
   if (form === "school-opened") {
     if (!(await students.isChecked())) await students.check();
@@ -141,15 +141,15 @@ async function press(page: Page, form: OnboardFormName, today: string, posts: Po
   }
   // (c): an own price and Teachers first, while the kind is still a school, so that the college's body shows them let go.
   await page.getByRole("button", { name: "₹150", exact: true }).click();
-  await page.getByLabel("Teachers", { exact: true }).check();
+  await page.getByLabel("Teachers may enroll", { exact: true }).check();
   await page.getByLabel("Kind of institution").selectOption("COLLEGE");
   await page.locator('input[data-stream="ARTS"]').check();
   await page.getByRole("button", { name: /^Affiliated college at ₹199$/ }).click();
   // The kind change alone lets the own price and Teachers go (the review of 07d594f3, R2): read before the discount sets the
   // subscription's mode anew.
   await settle(posts);
-  const atTier = lastSummary(posts) as { subscription: { mode: string }; premium: { teachers: boolean }; tier?: string };
-  expect({ mode: atTier.subscription.mode, teachers: atTier.premium.teachers, tier: atTier.tier }).toEqual({ mode: "OURS", teachers: false, tier: "college-affiliated" });
+  const atTier = lastSummary(posts) as { subscription: { mode: string }; plansOpen: { teachers: boolean }; tier?: string };
+  expect({ mode: atTier.subscription.mode, teachers: atTier.plansOpen.teachers, tier: atTier.tier }).toEqual({ mode: "OURS", teachers: false, tier: "college-affiliated" });
   await page.getByRole("button", { name: "Add a discount" }).click();
   await page.getByRole("button", { name: "10 %", exact: true }).click();
   await expect(submit).toBeDisabled();
@@ -161,7 +161,7 @@ async function press(page: Page, form: OnboardFormName, today: string, posts: Po
  * and invites nobody: from the moment before the click every POST the page makes is aborted, the school is ZZ-named with
  * every address @demo.relay.test, and the case ends by reading that no school of that name or web address exists. For each
  * of three forms the click's body parses with the onboard contract; its name, kind, zone, start, renewal or free months
- * (never both), subscription, premium and tier equal the last summary request the server answered; a tick is sent only
+ * (never both), subscription, who may enroll (plansOpen) and tier equal the last summary request the server answered; a tick is sent only
  * where that summary asked for it and the box was ticked; a school's plan is as chosen and a college sends none, no own
  * price and no teachers; the trial is off; and the body is the one tests/premium-onboard.test.ts saves (e2e/onboard-forms.ts),
  * whose save writes what the summary said. The button waits until the summary shown is for the terms as they stand and
@@ -247,7 +247,7 @@ test.describe("OPERATOR · onboarding sends the terms its summary said, and this
       if (form.name === "college-tier-discount") {
         expect(clicked.planId).toBeUndefined();
         expect((clicked.subscription as { mode: string }).mode).not.toBe("OWN_PRICE");
-        expect((clicked.premium as { teachers: boolean }).teachers).toBe(false);
+        expect((clicked.plansOpen as { teachers: boolean }).teachers).toBe(false);
       } else expect(clicked.planId).toBeNull();
 
       await context.close();

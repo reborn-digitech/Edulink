@@ -5,8 +5,9 @@
  * child's lock of the place the guardian names (childLockState, src/lib/platform-features.ts). A place that stands is
  * judged at its own school. A place the child has left is judged at the school where the child studies now (the
  * child's place of role STUDENT, not left, on the roll or paused; of two, the one joined last), under that school's
- * own binding; and a child who studies nowhere is judged at no school, so that no school's premium covers the child
- * and nothing is hidden.
+ * own binding; and a child who studies nowhere is judged at no school, so that nothing is hidden. No school's premium
+ * covers the child anywhere (decision 0012, decision 1): Covered's premium opens nothing, through a place left there or
+ * through one that stands there.
  *
  * THE CARD'S SENTENCE (decision 0012, point 22). Through a place the child has left, where the guardian's entry marks
  * no offer for the child (a guardian linked to no place where the child studies now, and a child who studies nowhere),
@@ -19,10 +20,10 @@
  * role.
  *
  * THE FIXTURE. Four ZZ schools: Enabled and Second (each enabled for its students), Not (enabled for nobody) and
- * Covered (enabled for nobody, its premium for students on). Nine pupils, each with a guardian of their own. Every
+ * Covered (enabled for nobody, its premium for students on). Ten pupils, each with a guardian of their own. Every
  * place carries a joinedAt that the fixture sets, and a pupil's place left was joined before every place of that
  * pupil's that stands. Each guardian's one link is to the place the pupil left, but for the guardians of `stands` and
- * `family`, who are linked to both places.
+ * `family`, who are linked to both places, and of `atCover`, linked to the place that stands.
  *   toShut     left Enabled    studies at Not, the place paused
  *   toOpen     left Not        studies at Enabled
  *   fromCover  left Covered    studies at Enabled
@@ -32,6 +33,7 @@
  *   stands     left nothing    studies at Not, joined first, and at Enabled
  *   holder     left Enabled    studies at Not, and holds the Student plan for the length of its case
  *   family     left Not        studies at Enabled
+ *   atCover    left nothing    studies at Covered
  * The plan asked for is named in each case (setActivePlansForTests); the features are all on (tests/setup.ts). One
  * competition of the marketplace, of this suite's own, is asked for `toShut` alone, whom the lock refuses there: no
  * case makes an entry.
@@ -210,6 +212,7 @@ beforeAll(async () => {
   await pupil("stands", null, [["Not", 400], ["Enabled", 90]], true);
   await pupil("holder", "Enabled", [["Not", 90]]);
   await pupil("family", "Not", [["Enabled", 90]], true);
+  await pupil("atCover", null, [["Covered", 90]], true);
   // A competition of the marketplace: no organiser school, published, its enrolment open.
   ids.competition = (await owner.competition.create({ data: { organizerSchoolId: null, organizerName: `${PREFIX} Trust`, title: `${PREFIX} Olympiad`, summary: "ZZ", status: "PUBLISHED", requiresParentConsent: false, enrolmentOpen: true }, select: { id: true } })).id;
   competitions.push(ids.competition);
@@ -291,6 +294,12 @@ describe.skipIf(!ENV.appUser)("a child's lock through a place the child has left
     setActivePlansForTests(["STUDENT"]);
     const met = await signedIn(ids.waitingGuardian!, () => practiceThrough(ids.waitingLeft!));
     expect([word(met.lock), met.practice.status], "a row not on the roll: the lock and the practice door").toEqual(["card", 402]);
+  });
+
+  it("a place that stands at a school enabled for nobody whose premium is on is hidden as at any such school: the premium opens nothing", async () => {
+    setActivePlansForTests(["STUDENT"]);
+    const met = await signedIn(ids.atCoverGuardian!, () => practiceThrough(ids.atCoverAtCovered!));
+    expect([met.lock, met.practice.status, met.practice.code], "the lock whole, the practice door and its code").toEqual([{ plan: "STUDENT", hidden: true }, 404, "FEATURE_OFF"]);
   });
 
   it("a place that stands is judged at its own school, whatever other place the child holds (a guard)", async () => {

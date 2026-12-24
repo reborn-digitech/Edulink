@@ -1,12 +1,11 @@
 import Link from "next/link";
-import { COLLEGE_TIERS, PLAN_FEATURES, PREMIUM_PLANS } from "@edulink/contracts";
+import { COLLEGE_TIERS, PREMIUM_PLANS } from "@edulink/contracts";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { requireSuperuser } from "@/lib/tenancy";
 import { getT } from "@/lib/i18n/server";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
 import { listSubscriptions, readOfferAnswer } from "@/lib/school-terms";
 import { activePlans, PLAN_NAME_KEY } from "@/lib/person-plans";
-import { FEATURE_META } from "@/lib/feature-meta";
 import { partCell } from "@/lib/terms-sentences";
 import { todayKey } from "@/lib/dates";
 import { consoleFmt } from "../fmt";
@@ -19,10 +18,10 @@ export async function generateMetadata() {
 }
 
 /**
- * THE PRICES TAB (/root/subscriptions/prices; decision 0010, the brief's §2.2, phase 5): our offer for all schools, both parts
- * a student a year before GST, the free months for a new school and the onboarding ticks, changed through Review change (the
- * server's sentence, rule 9) and a reason; beside it what the offer means (how the live schools stand against it), who is
- * asked for a plan, the schools on their own terms, and the recent changes with Put back.
+ * THE PRICES TAB (/root/subscriptions/prices; decision 0010, the brief's §2.2, phase 5): our offer for all schools, the
+ * subscription a student a year before GST and the free months for a new school, changed through Review change (the server's
+ * sentence, rule 9) and a reason; beside it what the offer means (how the live schools stand against it), who is asked for a
+ * plan, the schools on their own terms, and the recent changes with Put back.
  */
 export default async function PricesPage() {
   const t = await getT();
@@ -36,12 +35,10 @@ export default async function PricesPage() {
     g.ownPrice === 1 ? t("subs.groupOwnPriceOne") : t("subs.groupOwnPriceMany", { count: g.ownPrice }),
     g.colleges === 1 ? t("subs.groupCollegesOne") : t("subs.groupCollegesMany", { count: g.colleges }),
     g.notSet === 1 ? t("subs.groupNotSetOne") : t("subs.groupNotSetMany", { count: g.notSet }),
-    g.premiumOn === 1 ? t("subs.groupPremiumOne") : t("subs.groupPremiumMany", { count: g.premiumOn }),
   ];
-  const names = (codes: readonly string[]) => codes.map((c) => t(FEATURE_META[c as keyof typeof FEATURE_META].nameKey)).join(" · ");
-  const teachersAlso = PLAN_FEATURES.TEACHER.filter((c) => !PLAN_FEATURES.STUDENT.includes(c));
   const tier = (code: string) => f.money(COLLEGE_TIERS.find((x) => x.code === code)?.perStudentYearPaise ?? 0);
-  const own = list.rows.filter((r) => r.termsSet && (r.subscription.mode !== "OURS" || r.premium.mode !== "OURS"));
+  // On its own terms for its subscription, the bill's one part (decision 0012, point 27).
+  const own = list.rows.filter((r) => r.termsSet && r.subscription.mode !== "OURS");
   const offer = answer.offer;
 
   return (
@@ -49,17 +46,12 @@ export default async function PricesPage() {
       <SubscriptionsHeader current="prices" />
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_16rem]">
         <PricesForm
-          offer={{ subscription: offer.subscription, premium: offer.premium, freeMonths: offer.freeMonths, studentsByDefault: offer.studentsByDefault, teachersByDefault: offer.teachersByDefault }}
+          offer={{ subscription: offer.subscription, freeMonths: offer.freeMonths }}
           updatedAt={offer.updatedAt}
           starting={offer.starting}
-          asked={{ students: asked.has("STUDENT"), teachers: asked.has("TEACHER") }}
           // The day of a change on the operator's own clock, India's (the review of phase 5, A5 and B9).
-          recent={answer.recent.map((r) => ({ key: r.at, date: f.day(todayKey("Asia/Kolkata", new Date(r.at))), reason: r.reason, before: { subscription: r.before.subscription, premium: r.before.premium, freeMonths: r.before.freeMonths, studentsByDefault: r.before.studentsByDefault, teachersByDefault: r.before.teachersByDefault } }))}
-          lines={{
-            students: t("subs.premiumStudentsGet", { features: names(PLAN_FEATURES.STUDENT) }),
-            teachers: t("subs.premiumTeachersGet", { features: names(teachersAlso) }),
-            colleges: t("subs.collegesLine", { affiliated: tier("college-affiliated"), autonomous: tier("college-autonomous") }),
-          }}
+          recent={answer.recent.map((r) => ({ key: r.at, date: f.day(todayKey("Asia/Kolkata", new Date(r.at))), reason: r.reason, before: { subscription: r.before.subscription, freeMonths: r.before.freeMonths } }))}
+          lines={{ colleges: t("subs.collegesLine", { affiliated: tier("college-affiliated"), autonomous: tier("college-autonomous") }) }}
         />
         <div className="space-y-4">
           <Card>
@@ -95,12 +87,8 @@ export default async function PricesPage() {
                       <Link href={`/root/${r.schoolId}#subscription`} className="font-medium text-fg hover:underline">
                         {r.name}
                       </Link>
-                      {/* Both parts: a school may be on its own terms for premium alone (the reader). */}
                       <span className="block text-xs text-fg-muted">
                         {t("subs.partSubscription")}: {r.subscriptionFigure ? partCell(f, r.subscriptionFigure) : t("operatorCollege.noTierChosen")}
-                      </span>
-                      <span className="block text-xs text-fg-muted">
-                        {t("subs.partPremium")}: {partCell(f, r.premiumFigure)}
                       </span>
                     </li>
                   ))}

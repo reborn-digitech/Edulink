@@ -1,7 +1,7 @@
 /**
  * Who may enroll, on the Schools tab (src/app/root/subscriptions/schools-table.tsx; decision 0012, decision 6): a row's
- * two switches, beside premium's in its column group, and the bar's three acts over the chosen schools, are asked and
- * held as premium's are. A row's switch turned on is asked as a preview, then held behind the toast with Undo: an Undo
+ * two switches, under the column group of who may enroll, and the bar's three acts over the chosen schools, are asked
+ * and held. A row's switch turned on is asked as a preview, then held behind the toast with Undo: an Undo
  * writes nothing, the toast's going writes it, and the page hidden sends it to the enrolment door, each with what the
  * preview was reckoned against and what it showed a person pays there. One turned off asks first, and its Confirm sends
  * the same. The bar's "on" acts are held the same way, and its "off" asks first, for the role chosen in its sheet.
@@ -24,7 +24,7 @@ import { fileURLToPath } from "node:url";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 
 const { plansOpenSwitchAction, plansOpenBulkAction, refresh, toast, dismiss } = vi.hoisted(() => ({ plansOpenSwitchAction: vi.fn(), plansOpenBulkAction: vi.fn(), refresh: vi.fn(), toast: vi.fn(), dismiss: vi.fn() }));
-vi.mock("@/app/root/subscriptions/actions", () => ({ premiumSwitchAction: vi.fn(), bulkAction: vi.fn(), termsAction: vi.fn(), paymentAction: vi.fn(), offerAction: vi.fn(), plansOpenAction: vi.fn(), plansOpenSwitchAction, plansOpenBulkAction }));
+vi.mock("@/app/root/subscriptions/actions", () => ({ bulkAction: vi.fn(), termsAction: vi.fn(), paymentAction: vi.fn(), offerAction: vi.fn(), plansOpenAction: vi.fn(), plansOpenSwitchAction, plansOpenBulkAction }));
 vi.mock("@/lib/navigation", () => ({ useRouter: () => ({ refresh, push: vi.fn() }) }));
 vi.mock("@/components/ui/toast", () => ({ useToast: () => ({ toast, dismiss }) }));
 vi.mock("next/link", async () => {
@@ -86,20 +86,16 @@ afterAll(() => {
   vi.unstubAllGlobals();
 });
 
-/** ZZ Premium School as a row draws it: terms not set, premium off; teachers may enroll there, students may not. */
+/** ZZ Premium School as a row draws it: terms not set; teachers may enroll there, students may not. */
 const ROW: Row = {
   id: "s1",
   name: "ZZ Premium School",
   college: false,
   termsSet: false,
   pays: null,
-  premium: "ZZ premium",
-  students: false,
-  teachers: false,
   renews: null,
   state: "Active",
   tone: "ok",
-  seen: { termsSetAt: null, premiumStudents: false, premiumTeachers: false, subscription: { mode: "OURS" }, premium: { mode: "OURS" } },
   plans: { students: false, teachers: true },
 };
 const OURS = { discountBps: null, monthPaise: null, yearPaise: null };
@@ -259,7 +255,7 @@ describe("who may enroll, on the Schools tab (decision 0012, decision 6)", () =>
     answering();
     const host = await mount();
     await click(host.querySelector<HTMLInputElement>('input[type="checkbox"]')!);
-    const school = ["premium-students-s1", "premium-teachers-s1", "plans-open-teachers-s1"];
+    const school = ["plans-open-teachers-s1"];
     for (const id of [...school, ...BAR]) expect(byTestId(host, id)!.disabled, id).toBe(false);
     await click(planSwitch(host, "students")!);
     await vi.waitFor(() => expect(held()).toBeTruthy());

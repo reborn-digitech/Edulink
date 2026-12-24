@@ -37,8 +37,6 @@ export function PlanCard() {
   // The last day held: a window ends at an instant, midnight after its last day.
   const lastDay = (iso: string) => formatDate(new Date(new Date(iso).getTime() - 1), "Asia/Kolkata");
   const canBuy = d.offers.some((o) => o.buy === "PAY" || o.buy === "ASK_GUARDIAN");
-  // Covered by the school's premium (decision 0010 decision 12): said so, with nothing to buy.
-  const included = d.offers.some((o) => o.holder.self && o.buy === "INCLUDED");
   // The person's own offer not on sale: said where the button would stand, while there is nothing to buy.
   const notOnSale = d.offers.some((o) => o.holder.self && o.buy === "NOT_ON_SALE");
   // decision 0012 (decision 9): the person's own offer, where the server says what the plan gives at their school.
@@ -62,11 +60,6 @@ export function PlanCard() {
           </Text>
         ))
       )}
-      {included ? (
-        <Text variant="sm" tone="muted">
-          {t("passes.included")}
-        </Text>
-      ) : null}
       {own ? (
         <View testID="plan-card-own" style={{ gap: th.space[2] }}>
           <Text variant="sm" bold>

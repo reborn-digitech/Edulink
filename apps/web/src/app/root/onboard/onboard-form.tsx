@@ -21,9 +21,9 @@ type PartnerOption = { id: string; name: string; percentTenths: number };
 type CommissionMode = "none" | "existing" | "new";
 
 /**
- * The guided flow, one form: the school, its subscription and premium
+ * The guided flow, one form: the school, its subscription and who may enroll
  * (§2.5: our price or its own, the free months that set the renewal, the
- * premium ticks, a college's tier, the optional plan, and the server's
+ * two ticks of who may enroll, a college's tier, the optional plan, and the server's
  * summary of it all, terms-fieldset.tsx), who to call there, the partner
  * if there is one (the field starts on None, a partner on record or not:
  * the owner's answer of 22 November 2026, 18:28 IST, "Start on None"),
@@ -35,7 +35,7 @@ type CommissionMode = "none" | "existing" | "new";
  * still have made the school, so the next press first asks whether it is
  * there (C7.8, C7a point 1; `servedAt` is when the page was served).
  */
-export function OnboardForm({ plans, partners, offer, asked, servedAt }: { plans: PlanOption[]; partners: PartnerOption[]; offer: OnboardOffer; asked: string[]; servedAt: string }) {
+export function OnboardForm({ plans, partners, offer, servedAt }: { plans: PlanOption[]; partners: PartnerOption[]; offer: OnboardOffer; servedAt: string }) {
   const t = useT();
   const router = useRouter();
   const { toast } = useToast();
@@ -65,7 +65,7 @@ export function OnboardForm({ plans, partners, offer, asked, servedAt }: { plans
   const setP = (key: keyof typeof newPartner) => (value: string) => setNewPartner((f) => ({ ...f, [key]: value }));
 
   // The terms (§2.5): a plan chosen before the kind changed is let go there when its price does not suit the new kind (TA-488).
-  const terms = useOnboardTerms({ name: school.name, kind: school.kind, timezone: school.timezone, offer, asked, plans });
+  const terms = useOnboardTerms({ name: school.name, kind: school.kind, timezone: school.timezone, offer, plans });
 
   const percentTenths = Math.round(Number(newPartner.percent || "0") * 10);
   // What the button still waits for, each named by its field, so no block is silent (the second review's C3 and W-5, and a

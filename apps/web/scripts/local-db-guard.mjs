@@ -57,6 +57,16 @@ export function localDatabaseVerdict(serverAddr, { ci = false, database, knownLo
   return verdict;
 }
 
+/**
+ * Whether a database's own name is one this machine or CI holds (KNOWN_LOCAL_DATABASES and EDULINK_LOCAL_DATABASES),
+ * whatever address the server answered on: for a command that must refuse a local database however it is reached, as
+ * through a container's own address (scripts/premium-ended-verdict.ts). An empty or missing name is none of them.
+ */
+export function isLocalDatabaseName(name, knownLocal) {
+  if (name === null || name === undefined || name === "") return false;
+  return localNames(knownLocal).has(String(name));
+}
+
 function addressVerdict(serverAddr, { ci }) {
   if (serverAddr === null || serverAddr === undefined || serverAddr === "") {
     return { local: true, why: "the server answered on a unix socket, which only this machine can open" };

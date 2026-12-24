@@ -192,18 +192,19 @@ describe("as the operator", () => {
 });
 
 describe("the dashboard door's rows (the second review of phase 8, E1)", () => {
-  it("carry what the contract's row declares, the kind and the premium switches among it, where the route copied them field by field and left both out", async () => {
+  it("carry what the contract's row declares, the kind among it, where the route copied it field by field and left it out, and no premium switches (decision 0012, point 27)", async () => {
     await signInAs("OPERATOR");
     // A college's row: the contract's default (a school) cannot fill in a kind the route left out (the review of 06ce1ebf, E1).
     await db.school.update({ where: { id: schoolId }, data: { kind: "COLLEGE", premiumStudents: true } });
     try {
       const res = await dashboardGet(get(`${P}/operator/dashboard?q=${encodeURIComponent(SCHOOL_NAME)}&state=all`));
       expect(res.status).toBe(200);
-      // Read before the contract's parse, whose defaults (a school, premium off) would fill in what a row left out (the review
-      // of bace327b, S3).
-      const raw = (await res.json()) as { rows: { name: string; kind?: unknown; premium?: unknown }[] };
+      // Read before the contract's parse, whose default (a school) would fill in what a row left out (the review of bace327b,
+      // S3). Its premium is on for students, and the row says nothing of it.
+      const raw = (await res.json()) as { rows: ({ name: string; kind?: unknown } & Record<string, unknown>)[] };
       const row = raw.rows.find((r) => r.name === SCHOOL_NAME);
-      expect({ kind: row?.kind, premium: row?.premium }).toEqual({ kind: "COLLEGE", premium: { students: true, teachers: false } });
+      expect(row?.kind).toBe("COLLEGE");
+      expect(Object.keys(row ?? {})).not.toContain("premium");
       expect(operatorDashboardSchema.safeParse(raw).success).toBe(true);
     } finally {
       await db.school.update({ where: { id: schoolId }, data: { kind: "SCHOOL", premiumStudents: false } });
@@ -212,21 +213,21 @@ describe("the dashboard door's rows (the second review of phase 8, E1)", () => {
 });
 
 describe("the overview door's rows (C7 point 7a)", () => {
-  it("carry the premium switches, so that a school the phone's list shows by search, by state or as a test school is badged: ZZ Premium School, asked with the test schools listed, has both on", async () => {
+  it("carry no premium switches, as no bill carries premium (decision 0012, point 27): ZZ Premium School, asked with the test schools listed, is listed with none", async () => {
     await signInAs("OPERATOR");
     const res = await overviewGet(get(`${P}/operator/overview?state=test&q=${encodeURIComponent("ZZ Premium School")}`));
     expect(res.status).toBe(200);
-    // Read before the contract's parse, whose default (both off, for an older server) would hide a row that left them out.
-    const raw = (await res.json()) as { schools: { name: string; premium?: unknown; isTestFixture?: unknown }[] };
+    // Read before the contract's parse, which would drop a field the contract does not hold.
+    const raw = (await res.json()) as { schools: ({ name: string; isTestFixture?: unknown } & Record<string, unknown>)[] };
     const row = raw.schools.find((s) => s.name === "ZZ Premium School");
     expect(row, "ZZ Premium School is listed (npm run zz:fixtures builds it)").toBeTruthy();
-    expect(row!.premium).toEqual({ students: true, teachers: true });
+    expect(Object.keys(row!)).not.toContain("premium");
     expect(row!.isTestFixture).toBe(true);
-    // The default list leaves the test schools out; this suite's own school is there, with premium off.
+    // The default list leaves the test schools out; this suite's own school is there, with no premium either.
     const live = operatorOverviewSchema.parse(await (await overviewGet(get(`${P}/operator/overview?q=ZZ`))).json());
     expect(live.schools.some((s) => s.name === "ZZ Premium School")).toBe(false);
     const own = (await (await overviewGet(get(`${P}/operator/overview?q=${encodeURIComponent(SCHOOL_NAME)}`))).json()) as typeof raw;
-    expect(own.schools.map((s) => ({ name: s.name, premium: s.premium, isTestFixture: s.isTestFixture }))).toEqual([{ name: SCHOOL_NAME, premium: { students: false, teachers: false }, isTestFixture: false }]);
+    expect(own.schools.map((s) => ({ name: s.name, isTestFixture: s.isTestFixture, premium: "premium" in s }))).toEqual([{ name: SCHOOL_NAME, isTestFixture: false, premium: false }]);
   });
 });
 

@@ -9,15 +9,18 @@
  */
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { PrismaClient } from "@prisma/client";
-import { paysPaise } from "@edulink/contracts";
 import { formatPaise } from "@edulink/i18n";
 import { createSession, getSession } from "@/lib/session";
 import { __resetCookies, __setHeaders } from "../tests/stubs/next-headers";
 import { setActivePlansForTests } from "@/lib/person-plans";
 import { groupsOf, lastTermsChange, listSubscriptions, readOffer, readSchoolTerms, schoolDay, setOurPlanPricesForTests, totalsOf, updateOffer } from "@/lib/school-terms";
 import { formatDateKey, todayKey } from "@/lib/dates";
-import { translator } from "@/lib/i18n/dictionary";
-import { bulkAction, offerAction, paymentAction, plansOpenAction, plansOpenBulkAction, plansOpenSwitchAction, premiumSwitchAction, termsAction } from "@/app/root/subscriptions/actions";
+import { DICTIONARIES, translator, type TranslationKey } from "@/lib/i18n/dictionary";
+import { lookup } from "@/lib/i18n/core";
+import { actionKey } from "@/lib/safety-labels";
+import { operatorAuditPage } from "@/lib/api-reads/operator-school";
+import { operatorAuditQuerySchema } from "@edulink/contracts";
+import { bulkAction, offerAction, paymentAction, plansOpenAction, plansOpenBulkAction, plansOpenSwitchAction, termsAction } from "@/app/root/subscriptions/actions";
 
 // A suite has no request for Next to revalidate in; the house stub (as tests/api-v1-office.test.ts).
 vi.mock("next/cache", () => ({ revalidatePath: () => undefined, revalidateTag: () => undefined }));
@@ -74,7 +77,7 @@ async function expectOf(key: string) {
   const ctx = await getSession();
   const terms = await readSchoolTerms(ctx as never, school[key]!);
   if ("ok" in terms) throw new Error("no terms");
-  return { termsSetAt: terms.termsSetAt, premiumStudents: terms.premiumStudents, premiumTeachers: terms.premiumTeachers, subscription: terms.subscription, premium: terms.premium, note: terms.note };
+  return { termsSetAt: terms.termsSetAt, subscription: terms.subscription, note: terms.note };
 }
 
 beforeAll(async () => {
@@ -97,7 +100,7 @@ beforeAll(async () => {
   stranger = (await db.user.create({ data: { name: "ZZ Sub Actions Office", email: email("office"), isTestFixture: true }, select: { id: true } })).id;
   people.push(operator, stranger);
   partner = (await db.commissionPartner.create({ data: { name: `ZZ Sub Actions Partner ${STAMP}`, percentTenths: 100 }, select: { id: true } })).id;
-  // Own 20 % off ours, premium off, terms set, free until its renewal, 412 pupils: the brief's ZZ Banyan.
+  // Own 20 % off ours, terms set, free until its renewal, 412 pupils: the brief's ZZ Banyan.
   await makeSchool("Banyan", { termsSetAt: new Date(Date.now() - 5 * DAY), subscriptionDiscountBps: 2_000 }, 412);
   // Terms not set, a partner, paid up (Active): the terms sheet's partner line (C2b).
   await makeSchool("NotSet", { subscriptionStatus: "ACTIVE", commissionPartnerId: partner }, 120);
@@ -133,76 +136,35 @@ describe("only the operator", () => {
     const offer = await readOffer();
     await as(stranger);
     const refused = { ok: false, error: translator("en")("access.thisAreaBelongsToWhoeverRunsThe") };
-    const { note: _note, ...seen } = asRead;
-    void _note;
-    expect(await termsAction(school.Banyan!, { premium: { students: true }, expect: asRead, preview: true })).toEqual(refused);
-    expect(await premiumSwitchAction(school.Banyan!, { role: "students", on: true, seen, preview: true })).toEqual(refused);
+    expect(await termsAction(school.Banyan!, { note: "ZZ a note", expect: asRead, preview: true })).toEqual(refused);
     expect(await paymentAction(school.Pay!, { fromStatus: "ACTIVE", fromDueAt: dayOf(RENEWAL), paidOn: dayOf(new Date()), amountPaise: billPaise, preview: true })).toEqual(refused);
     expect(
-      await offerAction({ subscription: { pricePaise: offer.subscriptionPricePaise, discountBps: offer.subscriptionDiscountBps }, premium: { pricePaise: offer.premiumPricePaise, discountBps: offer.premiumDiscountBps }, freeMonths: offer.freeMonths, studentsByDefault: offer.studentsByDefault, teachersByDefault: offer.teachersByDefault, reason: "x", expect: { updatedAt: offer.updatedAt?.toISOString() ?? null }, preview: true }),
+      await offerAction({ subscription: { pricePaise: offer.subscriptionPricePaise, discountBps: offer.subscriptionDiscountBps }, freeMonths: offer.freeMonths, reason: "x", expect: { updatedAt: offer.updatedAt?.toISOString() ?? null }, preview: true }),
     ).toEqual(refused);
-    expect(await bulkAction({ schoolIds: [school.Pay!], action: "STUDENTS_ON" })).toEqual(refused);
-    expect(await db.school.findUniqueOrThrow({ where: { id: school.Pay! }, select: { premiumStudents: true, subscriptionDueAt: true } })).toEqual({ premiumStudents: false, subscriptionDueAt: RENEWAL });
+    expect(await bulkAction({ schoolIds: [school.NotSet!], action: "OUR_PRICES" })).toEqual(refused);
+    expect(await db.school.findUniqueOrThrow({ where: { id: school.Pay! }, select: { subscriptionDueAt: true } })).toEqual({ subscriptionDueAt: RENEWAL });
+    expect(await db.school.findUniqueOrThrow({ where: { id: school.NotSet! }, select: { termsSetAt: true } })).toEqual({ termsSetAt: null });
+    expect(await db.school.findUniqueOrThrow({ where: { id: school.Banyan! }, select: { termsNote: true } })).toEqual({ termsNote: null });
   });
 });
 
-describe("the Schools tab's switch (premiumSwitchAction; the review, D2)", () => {
-  it("compares and sets on the terms the row showed: a row gone stale is refused by name and marked stale, so the list draws itself again", async () => {
+describe("a school's terms (the sheets)", () => {
+  it("the sheet's preview words the save and writes nothing; its save writes, against the terms as read; the same save again is refused by name, and the card's last change and the school's day read it", async () => {
     await as(operator);
-    const { note: _note, ...seen } = await expectOf("Pay");
-    void _note;
-    const fresh = await premiumSwitchAction(school.Pay!, { role: "students", on: true, seen, preview: true });
-    expect(fresh).toMatchObject({ ok: true, changed: true });
-    // The row showed premium for students on; it is off.
-    expect(await premiumSwitchAction(school.Pay!, { role: "students", on: false, seen: { ...seen, premiumStudents: true }, preview: true })).toEqual({
-      ok: false,
-      error: "This school's terms were changed while this was open. Look at them again, then save.",
-      stale: true,
-    });
-    expect((await db.school.findUniqueOrThrow({ where: { id: school.Pay! }, select: { premiumStudents: true } })).premiumStudents).toBe(false);
-  });
-
-  it("a preview answers the terms it was reckoned against, the operator's note included, which a row does not show: a switch the page sends early to the terms door goes with them (C5 point 1; the walk of 22 November 2026)", async () => {
-    await as(operator);
-    const was = (await db.school.findUniqueOrThrow({ where: { id: school.Pay! }, select: { termsNote: true } })).termsNote;
-    await db.school.update({ where: { id: school.Pay! }, data: { termsNote: `ZZ note as read ${STAMP}` } });
-    try {
-      const asRead = await expectOf("Pay");
-      const { note: _note, ...seen } = asRead;
-      void _note;
-      const preview = await premiumSwitchAction(school.Pay!, { role: "students", on: true, seen, preview: true });
-      expect(preview).toMatchObject({ ok: true, changed: true, expect: { ...asRead, note: `ZZ note as read ${STAMP}` } });
-      expect((await db.school.findUniqueOrThrow({ where: { id: school.Pay! }, select: { premiumStudents: true } })).premiumStudents).toBe(false);
-    } finally {
-      await db.school.update({ where: { id: school.Pay! }, data: { termsNote: was } });
-    }
-  });
-});
-
-describe("a school's terms (the switch and the sheets)", () => {
-  it("the switch's preview words the brief's toast and writes nothing; its save writes, against the terms as read", async () => {
-    await as(operator);
-    setActivePlansForTests(["STUDENT"]);
-    const offer = await readOffer();
-    const premium = paysPaise(offer.premiumPricePaise, offer.premiumDiscountBps);
-    const sub = paysPaise(offer.subscriptionPricePaise, 2_000);
-    const body = { premium: { students: true }, expect: await expectOf("Banyan") };
-    const preview = await termsAction(school.Banyan!, { ...body, preview: true });
-    expect(preview).toEqual({
-      ok: true,
-      changed: true,
-      sentence: `ZZ Sub Actions Banyan ${STAMP} gets premium for students now. It is billed from its renewal on ${day(dayOf(RENEWAL))}: ${money(premium)} more a student a year + GST (about ${money(premium * 412)} at last count), on top of its ${money(sub)} subscription. 1 person at the school is told.`,
-    });
-    expect((await db.school.findUniqueOrThrow({ where: { id: school.Banyan! }, select: { premiumStudents: true } })).premiumStudents).toBe(false);
-    const saved = await termsAction(school.Banyan!, body);
-    expect(saved).toMatchObject({ ok: true, changed: true });
-    expect((await db.school.findUniqueOrThrow({ where: { id: school.Banyan! }, select: { premiumStudents: true } })).premiumStudents).toBe(true);
+    const discount = async () => (await db.school.findUniqueOrThrow({ where: { id: school.Banyan! }, select: { subscriptionDiscountBps: true } })).subscriptionDiscountBps;
+    const body = { subscription: { mode: "OWN_DISCOUNT" as const, discountBps: 2_500 }, reason: "ZZ agreed", expect: await expectOf("Banyan") };
+    expect(await termsAction(school.Banyan!, { ...body, preview: true })).toMatchObject({ ok: true, changed: true });
+    expect(await discount()).toBe(2_000);
+    expect(await termsAction(school.Banyan!, body)).toMatchObject({ ok: true, changed: true });
+    expect(await discount()).toBe(2_500);
     // The same save again, its expect now stale: refused by name.
     expect(await termsAction(school.Banyan!, body)).toEqual({ ok: false, error: "This school's terms were changed while this was open. Look at them again, then save.", stale: true });
     // The card's last change, from the operator's own log, on the school's own day (the review, D6 and A5).
     const ctx = (await getSession()) as never;
-    expect(await lastTermsChange(ctx, school.Banyan!)).toMatchObject({ what: "PREMIUM_STUDENTS_ON", byUserId: operator, day: todayKey("Asia/Kolkata") });
+    expect(await lastTermsChange(ctx, school.Banyan!)).toMatchObject({ what: "TERMS", byUserId: operator, day: todayKey("Asia/Kolkata") });
     expect(await schoolDay(ctx, school.Banyan!)).toBe(todayKey("Asia/Kolkata"));
+    // Put back as it was, for the cases after it.
+    expect(await termsAction(school.Banyan!, { subscription: { mode: "OWN_DISCOUNT", discountBps: 2_000 }, reason: "ZZ back", expect: await expectOf("Banyan") })).toMatchObject({ ok: true, changed: true });
   });
 
   it("the terms sheet, first setting the terms at a school with a partner, says what happens to the partner's month (C2b); a note alone is the operator's", async () => {
@@ -276,10 +238,7 @@ describe("our offer, previewed only", () => {
     const row = await db.schoolOffer.findUnique({ where: { id: "offer" }, select: { updatedAt: true } });
     const body = {
       subscription: { pricePaise: offer.subscriptionPricePaise, discountBps: offer.subscriptionDiscountBps },
-      premium: { pricePaise: offer.premiumPricePaise, discountBps: offer.premiumDiscountBps },
       freeMonths: offer.freeMonths === 3 ? 6 : 3,
-      studentsByDefault: offer.studentsByDefault,
-      teachersByDefault: offer.teachersByDefault,
       reason: "ZZ sub actions preview",
       expect: { updatedAt: offer.updatedAt?.toISOString() ?? null },
       preview: true,
@@ -296,25 +255,23 @@ describe("our offer, previewed only", () => {
 });
 
 describe("a bulk change", () => {
-  it("Put on our prices names each school's terms before and writes nothing on a preview; a switch over the chosen schools is saved", async () => {
+  it("Put on our prices names each school's terms before and writes nothing on a preview", async () => {
     await as(operator);
     const preview = await bulkAction({ schoolIds: [school.Banyan!, school.NotSet!], action: "OUR_PRICES", preview: true });
     expect(preview.ok).toBe(true);
     if (preview.ok) {
-      expect(preview.sentence).toContain("schools will follow our prices for both parts, their terms set:");
+      expect(preview.sentence).toContain("schools will follow our price, their terms set:");
       expect(preview.sentence).toContain(`ZZ Sub Actions Banyan ${STAMP}, from `);
       expect(preview.sentence).toContain("own 20 % off");
     }
     // The partner's month of the school whose terms this first sets (C4a point 9 (iii)).
     expect(preview.ok && preview.sentence).toContain(`At ZZ Sub Actions NotSet ${STAMP}: ZZ Sub Actions Partner ${STAMP}'s share is reckoned today on nothing from this school.`);
     expect((await db.school.findUniqueOrThrow({ where: { id: school.Banyan! }, select: { subscriptionDiscountBps: true } })).subscriptionDiscountBps).toBe(2_000);
-    expect(await bulkAction({ schoolIds: [school.Pay!], action: "TEACHERS_ON" })).toEqual({ ok: true, changed: true, sentence: `1 school has premium for teachers now: ZZ Sub Actions Pay ${STAMP}.` });
-    expect((await db.school.findUniqueOrThrow({ where: { id: school.Pay! }, select: { premiumTeachers: true } })).premiumTeachers).toBe(true);
   });
 });
 
 describe("our offer's preview and the Schools tab's counts (the review of phase 5, A1, A2, A9, B6; C5 point 5)", () => {
-  it("not moving counts a school held by its own price on the part that changes, never one that moves; a premium price moving unbilled is counted", async () => {
+  it("a change of the free months alone moves no school, counts none as not moving and tells nobody, whatever a school's premium; our subscription's price still holds a school on its own price; the Terms filter's \"Own\" reads the subscription alone (decision 0012, point 27)", async () => {
     await as(operator);
     setActivePlansForTests(["STUDENT"]);
     await makeSchool("OwnSub", { termsSetAt: new Date(Date.now() - 5 * DAY), subscriptionStatus: "ACTIVE", subscriptionPricePaise: 12_000, premiumStudents: true }, 40);
@@ -323,32 +280,32 @@ describe("our offer's preview and the Schools tab's counts (the review of phase 
     const offer = await readOffer();
     const body = {
       subscription: { pricePaise: offer.subscriptionPricePaise, discountBps: offer.subscriptionDiscountBps },
-      premium: { pricePaise: offer.premiumPricePaise + 1_000, discountBps: offer.premiumDiscountBps },
-      freeMonths: offer.freeMonths,
-      studentsByDefault: offer.studentsByDefault,
-      teachersByDefault: offer.teachersByDefault,
+      freeMonths: offer.freeMonths === 3 ? 6 : 3,
       reason: "ZZ sub actions counts",
       expect: { updatedAt: offer.updatedAt?.toISOString() ?? null },
       preview: true,
     };
     const ctx = (await getSession()) as never;
-    // OwnSub moves on premium (billed, its premium ours), though its subscription is its own price: it is not "not moving".
+    // The free months alone: OwnSub, its premium on with its plan asked for, and Follows, premium off, neither moves, nothing is "not moving", nobody is told.
     const one = await updateOffer(ctx, body, new Date(), { schoolIds: [school.OwnSub!, school.Follows!] });
     if ("ok" in one) throw new Error("refused");
-    expect(one.moves.map((m) => [m.schoolId, m.part])).toEqual([[school.OwnSub, "PREMIUM"]]);
-    expect(one.unchanged.ownPrice).toBe(0);
-    // Follows has premium off, so not billed, and its premium price is ours: it moves, unbilled.
-    expect(one.premiumNotBilled).toBe(1);
-    // OwnPrem is held by its own premium price on the part that changes.
+    expect({ moves: one.moves, ownPrice: one.unchanged.ownPrice, year: one.yearDeltaPaise, told: one.told }).toEqual({ moves: [], ownPrice: 0, year: 0, told: 0 });
+    // OwnPrem's own premium price holds it on nothing.
     const two = await updateOffer(ctx, body, new Date(), { schoolIds: [school.OwnPrem!] });
     if ("ok" in two) throw new Error("refused");
-    expect(two.unchanged.ownPrice).toBe(1);
-    // The Terms filter's "Own" reads both parts: OwnPrem, own on premium alone, is listed (B6).
-    expect((await listSubscriptions(ctx, { q: `ZZ Sub Actions OwnPrem ${STAMP}`, terms: "own" })).rows.map((r) => r.schoolId)).toEqual([school.OwnPrem]);
+    expect(two.unchanged.ownPrice).toBe(0);
+    // Our subscription's price moved instead: OwnSub, on its own price, is held there (A2), and Follows moves.
+    const step = offer.subscriptionPricePaise + 1_000 <= 1_000_000 ? 1_000 : -1_000;
+    const three = await updateOffer(ctx, { ...body, subscription: { pricePaise: offer.subscriptionPricePaise + step, discountBps: offer.subscriptionDiscountBps } }, new Date(), { schoolIds: [school.OwnSub!, school.Follows!] });
+    if ("ok" in three) throw new Error("refused");
+    expect({ moves: three.moves.map((m) => [m.schoolId, m.part]), ownPrice: three.unchanged.ownPrice }).toEqual({ moves: [[school.Follows, "SUBSCRIPTION"]], ownPrice: 1 });
+    // The Terms filter's "Own" reads the subscription alone: OwnPrem, own on premium alone, is not listed; OwnSub is (B6).
+    expect((await listSubscriptions(ctx, { q: `ZZ Sub Actions OwnPrem ${STAMP}`, terms: "own" })).rows).toEqual([]);
+    expect((await listSubscriptions(ctx, { q: `ZZ Sub Actions OwnSub ${STAMP}`, terms: "own" })).rows.map((r) => r.schoolId)).toEqual([school.OwnSub]);
   });
 
   it("every count of schools counts the rows shown, test schools included; money leaves them out and names them, and a count with no renewal is said as that", () => {
-    const view = (over: Record<string, unknown>) => ({ premiumStudents: false, premiumTeachers: false, termsSet: true, kind: "SCHOOL", subscription: { mode: "OURS" as const }, ...over });
+    const view = (over: Record<string, unknown>) => ({ termsSet: true, kind: "SCHOOL", subscription: { mode: "OURS" as const }, ...over });
     expect(groupsOf([view({ termsSet: false }), view({ termsSet: false }), view({})]).notSet).toBe(2);
     const running = { termsSet: true, status: "ACTIVE", subscriptionFigure: { paysPaise: 10_000 }, pupils: 40, renewsOn: "2027-05-21", bill: { totalPaise: 400_000 } };
     const totals = totalsOf([
@@ -506,5 +463,50 @@ describe("who may enroll (decision 0012, decision 6): the card's and the Schools
     expect(log.filter((row) => row.startsWith("off:")), "the offs").toEqual(["off:ZZ bar", "off:ZZ card"]);
     expect(log.length, "the rows").toBe(4);
     expect(await db.auditLog.count({ where: { schoolId: school.SheetReasons! } }), "the school's log after the card's and the bar's").toBe(0);
+  });
+});
+
+describe("the history of a school's premium switches still reads (decision 0012, point 26)", () => {
+  it("rows the premium switches once wrote, in the operator's log and the school's own, keep their label in en, hi and mr, and the card's last change names each in all three; an older terms row that moved premium alone still reads as its terms (a guard)", async () => {
+    await makeSchool("History", {}, null);
+    const id = school.History!;
+    const name = `ZZ Sub Actions History ${STAMP}`;
+    const ctx = (await as(operator)) as never;
+    // As the switches wrote them before decision 0012 (decision 1), a second apart, oldest first.
+    const start = Date.now() - 60_000;
+    let n = 0;
+    const written = (log: "operator" | "school", action: string, meta: Record<string, unknown>) =>
+      db.auditLog.create({ data: { schoolId: log === "school" ? id : null, actorUserId: operator, action, targetType: "School", targetId: id, meta: JSON.stringify(meta), createdAt: new Date(start + n++ * 1_000) } });
+    try {
+      const read: (string | null)[] = [];
+      for (const switched of [{ premiumStudents: true }, { premiumTeachers: false }, { premiumStudents: false, premiumTeachers: true }]) {
+        await written("operator", "superuser.school.premium", { schoolId: id, name, ...switched, reason: null });
+        read.push((await lastTermsChange(ctx, id))?.what ?? null);
+      }
+      // The school's own row, newer still, is no row of the operator's: the card's last change does not read it.
+      await written("school", "superuser.school.premium", { premiumTeachers: false });
+      read.push((await lastTermsChange(ctx, id))?.what ?? null);
+      // An older terms row that moved the school's premium terms alone.
+      await written("operator", "superuser.school.terms", { schoolId: id, name, premium: { before: { mode: "OURS" }, after: { mode: "OWN_DISCOUNT", discountBps: 1_000 } }, termsSet: false, noteChanged: false, reason: null });
+      read.push((await lastTermsChange(ctx, id))?.what ?? null);
+      expect(read, "the card's last change after each row").toEqual(["PREMIUM_STUDENTS_ON", "PREMIUM_TEACHERS_OFF", "PREMIUM", "PREMIUM", "TERMS"]);
+
+      // The label, in each language's own dictionary, and on the operator's log as its page reads it.
+      expect(actionKey("superuser.school.premium")).toBe("audit.superuserSchoolPremium");
+      for (const lang of ["en", "hi", "mr"] as const) expect(lookup(DICTIONARIES[lang], "audit.superuserSchoolPremium"), `${lang}: the label`).toEqual(expect.any(String));
+      const page = await operatorAuditPage(ctx, operatorAuditQuerySchema.parse({ action: "superuser.school.premium", q: name }));
+      expect(page.items.map((item) => item.actionKey), "the operator's log").toEqual(Array(3).fill("audit.superuserSchoolPremium"));
+
+      // The card's last change, worded in each language from that language's own words: no key and no placeholder left.
+      for (const lang of ["en", "hi", "mr"] as const) {
+        const t = translator(lang);
+        for (const what of ["PREMIUM_STUDENTS_ON", "PREMIUM_TEACHERS_OFF", "PREMIUM", "TERMS"]) {
+          expect(lookup(DICTIONARIES[lang], `subs.last${what}`), `${lang}: subs.last${what}`).toEqual(expect.any(String));
+          expect(t("subs.lastChange", { what: t(`subs.last${what}` as TranslationKey), who: t("subs.byYou"), date: "21 Nov 2026" }), `${lang}: ${what}`).not.toMatch(/subs\.|\{[a-z]+\}/i);
+        }
+      }
+    } finally {
+      await db.auditLog.deleteMany({ where: { OR: [{ schoolId: id }, { targetId: id }] } });
+    }
   });
 });

@@ -1,7 +1,6 @@
 /**
  * Who may enroll at a school, on its card (src/app/root/[schoolId]/terms-controls.tsx; decision 0012, decision 6): the
- * two switches "Students may enroll" and "Teachers may enroll" sit beside premium's and are asked and held as premium's
- * are. One turned on is asked as a preview, then held behind the toast with Undo, drawn on while held: an Undo writes
+ * two switches "Students may enroll" and "Teachers may enroll" are asked and held. One turned on is asked as a preview, then held behind the toast with Undo, drawn on while held: an Undo writes
  * nothing, and the toast's going writes it once, with the switch, the enrolment as the card read it and what the
  * preview showed a person pays there. One turned off asks first in a sheet of its own, with the server's sentence, and
  * writes only on Confirm, with the same; refused as changed meanwhile, the sheet closes. While a switch is held the
@@ -28,8 +27,7 @@ import { fileURLToPath } from "node:url";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 
 const { plansOpenAction, refresh, toast, dismiss } = vi.hoisted(() => ({ plansOpenAction: vi.fn(), refresh: vi.fn(), toast: vi.fn(), dismiss: vi.fn() }));
-vi.mock("@/app/root/subscriptions/actions", () => ({ paymentAction: vi.fn(), termsAction: vi.fn(), premiumSwitchAction: vi.fn(), bulkAction: vi.fn(), offerAction: vi.fn(), plansOpenAction, plansOpenSwitchAction: vi.fn(), plansOpenBulkAction: vi.fn() }));
-vi.mock("@/app/root/colleges/actions", () => ({ setSchoolModuleAction: vi.fn() }));
+vi.mock("@/app/root/subscriptions/actions", () => ({ paymentAction: vi.fn(), termsAction: vi.fn(), bulkAction: vi.fn(), offerAction: vi.fn(), plansOpenAction, plansOpenSwitchAction: vi.fn(), plansOpenBulkAction: vi.fn() }));
 vi.mock("@/lib/navigation", () => ({ useRouter: () => ({ refresh, push: vi.fn() }) }));
 vi.mock("@/components/ui/toast", () => ({ useToast: () => ({ toast, dismiss }) }));
 
@@ -98,11 +96,9 @@ const props = (opened: Opened = {}): Props => ({
   schoolId: "s1",
   school: "ZZ Premium School",
   college: opened.college ?? false,
-  expect: { termsSetAt: null, premiumStudents: true, premiumTeachers: true, subscription: { mode: "OURS" }, premium: { mode: "OURS" }, note: null },
-  ours: { subscriptionPaise: 10_000, subscriptionDiscountBps: 0, premiumPaise: 5_000, premiumDiscountBps: 0 },
-  premiumLines: [],
+  expect: { termsSetAt: null, subscription: { mode: "OURS" }, note: null },
+  ours: { subscriptionPaise: 10_000, subscriptionDiscountBps: 0 },
   payment: { fromStatus: "ACTIVE", fromDueAt: "2027-01-10", today: "2026-11-26", billPaise: 412_000 },
-  viduraOff: false,
   initialSheet: null,
   plansOpen: opened.college ? { ...PLANS, teachers: false } : PLANS,
   ourPlans: { STUDENT: { monthPaise: 9_900, yearPaise: 99_900 }, TEACHER: { monthPaise: 19_900, yearPaise: 199_900 } },
@@ -191,7 +187,7 @@ async function hidePage(): Promise<void> {
 }
 
 /** The card's own controls for this school, which wait while one of its writes is held. */
-const CONTROLS = ["card-premium-students", "card-premium-teachers", "card-plans-open-teachers", "change-subscription", "change-premium", "change-plan-prices", "record-payment"] as const;
+const CONTROLS = ["card-plans-open-teachers", "change-subscription", "change-plan-prices", "record-payment"] as const;
 
 describe("who may enroll, on the school's card (decision 0012, decision 6)", () => {
   it("a switch turned on is asked as a preview, then held behind the toast with Undo and drawn on; Undo writes nothing and draws it off", async () => {
@@ -261,7 +257,7 @@ describe("who may enroll, on the school's card (decision 0012, decision 6)", () 
     await vi.waitFor(() => expect(previews(), "the press after the refusal").toHaveLength(2));
   });
 
-  it("while a switch is held the card's other controls wait, premium's switches and the other enrolment switch among them, and its Undo lets them go", async () => {
+  it("while a switch is held the card's other controls wait, the other enrolment switch among them, and its Undo lets them go", async () => {
     answering();
     const host = await mount();
     for (const id of CONTROLS) expect(byTestId(host, id)!.disabled, id).toBe(false);

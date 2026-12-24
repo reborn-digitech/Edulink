@@ -34,13 +34,13 @@ export function onboardFormBody(form: OnboardFormName, input: { day: string; fre
   const common = { name: input.name, contactEmail: input.contactEmail, timezone: "Asia/Kolkata", adminEmail: input.adminEmail, trial: false, startsAt: input.day };
   switch (form) {
     case "school-opened":
-      return { ...common, kind: "SCHOOL", freeMonths: input.freeMonths, subscription: { mode: "OURS" }, premium: { students: true, teachers: false, terms: { mode: "OURS" } }, planId: null };
+      return { ...common, kind: "SCHOOL", freeMonths: input.freeMonths, subscription: { mode: "OURS" }, plansOpen: { students: true, teachers: false }, planId: null };
     case "school-own-price-long":
-      return { ...common, kind: "SCHOOL", dueAt: daysOn(input.day, 400), subscription: { mode: "OWN_PRICE", pricePaise: 15_000 }, premium: { students: false, teachers: false, terms: { mode: "OURS" } }, planId: null, acceptOverAYear: true };
+      return { ...common, kind: "SCHOOL", dueAt: daysOn(input.day, 400), subscription: { mode: "OWN_PRICE", pricePaise: 15_000 }, plansOpen: { students: false, teachers: false }, planId: null, acceptOverAYear: true };
     case "college-tier-discount":
-      return { ...common, kind: "COLLEGE", streams: ["ARTS"], tier: "college-affiliated", freeMonths: input.freeMonths, subscription: { mode: "OWN_DISCOUNT", discountBps: 1_000 }, premium: { students: false, teachers: false, terms: { mode: "OURS" } } };
+      return { ...common, kind: "COLLEGE", streams: ["ARTS"], tier: "college-affiliated", freeMonths: input.freeMonths, subscription: { mode: "OWN_DISCOUNT", discountBps: 1_000 }, plansOpen: { students: false, teachers: false } };
   }
 }
 
 /** The fields of a body the summary and the click must agree on (C7 point 2). */
-export const TERMS_FIELDS = ["name", "kind", "timezone", "startsAt", "dueAt", "freeMonths", "subscription", "premium", "tier"] as const;
+export const TERMS_FIELDS = ["name", "kind", "timezone", "startsAt", "dueAt", "freeMonths", "subscription", "plansOpen", "tier"] as const;

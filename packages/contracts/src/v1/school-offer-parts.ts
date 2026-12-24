@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 /**
- * school-offer-parts: the pieces of the school's subscription and premium terms that more than one contract uses (the
+ * school-offer-parts: the pieces of the school's subscription terms that more than one contract uses (the
  * offer's and the terms' bodies in school-offer.ts, and the onboarding body in operator-dashboard.ts). A leaf: it
  * imports nothing of the contracts, so operator-dashboard.ts may import it without a cycle (school-offer.ts imports
  * operator-dashboard.ts). Re-exported by school-offer.ts; see there for the terms as a whole.
@@ -14,7 +14,7 @@ import { z } from "zod";
 export const COLLEGE_TIER_LIST = ["college-affiliated", "college-autonomous"] as const;
 export const collegeTierCodeSchema = z.enum(COLLEGE_TIER_LIST);
 
-/** The free months a new school may be given, covering both parts. */
+/** The free months a new school may be given. */
 export const FREE_MONTHS = [0, 1, 3, 6, 12] as const;
 export type FreeMonths = (typeof FREE_MONTHS)[number];
 

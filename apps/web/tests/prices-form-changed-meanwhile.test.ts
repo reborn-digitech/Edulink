@@ -77,11 +77,11 @@ const SAVED_AT = "2026-12-03T04:30:00.000Z";
 const LATER_AT = "2026-12-04T04:30:00.000Z";
 
 /** Our prices as the form is first drawn. */
-const FIRST: Offer = { subscription: { pricePaise: 10_000, discountBps: 0 }, premium: { pricePaise: 5_000, discountBps: 0 }, freeMonths: 6, studentsByDefault: false, teachersByDefault: false };
+const FIRST: Offer = { subscription: { pricePaise: 10_000, discountBps: 0 }, freeMonths: 6 };
 /** Our prices as saved since. */
-const SAVED_SINCE: Offer = { subscription: { pricePaise: 11_000, discountBps: 500 }, premium: { pricePaise: 6_000, discountBps: 1_000 }, freeMonths: 3, studentsByDefault: true, teachersByDefault: false };
+const SAVED_SINCE: Offer = { subscription: { pricePaise: 11_000, discountBps: 500 }, freeMonths: 3 };
 /** Our prices before an earlier change, as Put back offers them. */
-const EARLIER: Offer = { subscription: { pricePaise: 10_000, discountBps: 0 }, premium: { pricePaise: 7_500, discountBps: 0 }, freeMonths: 12, studentsByDefault: false, teachersByDefault: false };
+const EARLIER: Offer = { subscription: { pricePaise: 10_000, discountBps: 1_000 }, freeMonths: 12 };
 const RECENT: Props["recent"] = [{ key: "2026-11-30T04:30:00.000Z", date: "30 Nov 2026", reason: "ZZ an earlier change", before: EARLIER }];
 /** Our prices as this form's own save left them: the subscription's price it typed, the rest as first drawn. */
 const OWN: Offer = { ...FIRST, subscription: { pricePaise: 12_000, discountBps: 0 } };
@@ -93,8 +93,7 @@ const props = (offer: Offer, updatedAt: string, recent: Props["recent"] = []): P
   updatedAt,
   starting: false,
   recent,
-  lines: { students: "ZZ students get", teachers: "ZZ teachers get", colleges: "ZZ colleges" },
-  asked: { students: true, teachers: true },
+  lines: { colleges: "ZZ colleges" },
 });
 
 const WOULD = { ok: true, changed: true, sentence: "ZZ what it would do" };
@@ -150,9 +149,9 @@ async function press(host: HTMLElement, target: string | HTMLElement): Promise<v
 
 /** Save's state, and whether a Review's sentence is drawn, in one string: "Save on, old sentence" and the like. */
 const saveState = (host: HTMLElement) => `${byTestId(host, "offer-save").disabled ? "Save off" : "Save on"}, ${(host.textContent ?? "").includes(WOULD.sentence) ? "old sentence" : "no sentence"}`;
-/** The four figures as the fields hold them, then the free months as the pressed chip of digits alone draws them. */
+/** The subscription's two figures as the fields hold them, then the free months as the pressed chip of digits alone draws them. */
 const shown = (host: HTMLElement) => {
-  const figures = ["offer-sub-price", "offer-sub-discount", "offer-premium-price", "offer-premium-discount"].map((id) => byTestId<HTMLInputElement>(host, id).value);
+  const figures = ["offer-sub-price", "offer-sub-discount"].map((id) => byTestId<HTMLInputElement>(host, id).value);
   const months = [...host.querySelectorAll('button[aria-pressed="true"]')].map((b) => b.textContent ?? "").filter((text) => /^\d+$/.test(text));
   return [...figures, ...months].join(" ");
 };
@@ -190,16 +189,16 @@ describe("the Prices tab's form when our prices were changed meanwhile", () => {
   it("a save refused because our prices were changed meanwhile: with the page drawn again, the fields left alone show our prices as they now stand, the one changed keeps what was typed, and the next Review asks with both", async () => {
     answering();
     const host = await mount(props(FIRST, FIRST_AT));
-    expect(shown(host), "as first drawn").toBe("100 0 50 0 6");
+    expect(shown(host), "as first drawn").toBe("100 0 6");
     await type(byTestId<HTMLInputElement>(host, "offer-sub-price"), "120");
     await press(host, "offer-review");
     expect(byTestId(host, "offer-save").disabled).toBe(false);
     await type(byTestId<HTMLInputElement>(host, "offer-reason"), "ZZ a reason");
     await press(host, "offer-save");
     await redraw(props(SAVED_SINCE, SINCE_AT));
-    expect(shown(host), "the fields").toBe("120 5 60 10 3");
+    expect(shown(host), "the fields").toBe("120 5 3");
     await press(host, "offer-review");
-    expect(previews().at(-1), "the next Review").toEqual({ subscription: { pricePaise: 12_000, discountBps: 500 }, premium: { pricePaise: 6_000, discountBps: 1_000 }, freeMonths: 3, studentsByDefault: true, teachersByDefault: false, reason: "ZZ a reason", expect: { updatedAt: SINCE_AT }, preview: true });
+    expect(previews().at(-1), "the next Review").toEqual({ subscription: { pricePaise: 12_000, discountBps: 500 }, freeMonths: 3, reason: "ZZ a reason", expect: { updatedAt: SINCE_AT }, preview: true });
     expect(byTestId(host, "offer-save").disabled, "Save after the next Review").toBe(false);
   });
 
@@ -222,13 +221,13 @@ describe("the Prices tab's form when our prices were changed meanwhile", () => {
     const host = await mount(props(FIRST, FIRST_AT, RECENT));
     await press(host, putBackButton(host));
     expect(noteState(host)).toBe("shown");
-    expect(shown(host)).toBe("100 0 75 0 12");
+    expect(shown(host)).toBe("100 10 12");
     await press(host, "offer-review");
     await type(byTestId<HTMLInputElement>(host, "offer-reason"), "ZZ a reason");
     await press(host, "offer-save");
     await redraw(props(SAVED_SINCE, SINCE_AT, RECENT));
     expect(noteState(host), "the note").toBe("gone");
-    expect(shown(host), "the fields put back").toBe("110 5 75 10 12");
+    expect(shown(host), "the fields put back").toBe("110 10 12");
   });
 
   it("this form's save, then a Review refused because our prices were changed meanwhile: with the page drawn each time, every field left alone since the save shows our prices as they now stand", async () => {
@@ -241,7 +240,7 @@ describe("the Prices tab's form when our prices were changed meanwhile", () => {
     await redraw(props(OWN, SAVED_AT));
     await press(host, "offer-review");
     await redraw(props(LATER, LATER_AT));
-    expect(shown(host), "after the second drawing").toBe("130 5 60 10 3");
+    expect(shown(host), "after the second drawing").toBe("130 5 3");
   });
 
   it("a Review's sentence, then the page drawn again with our prices as saved since: the sentence goes and Save waits for a new Review", async () => {
