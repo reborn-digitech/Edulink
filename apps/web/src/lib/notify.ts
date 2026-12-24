@@ -116,9 +116,11 @@ const messaging = () => (messagingModule ??= import("./messaging"));
  * A notice's in-app row, written through `client`: the person read, the title and body worded in their own language, and
  * the row. notify writes it through db and then sends it; a caller inside a tenant transaction passes that transaction's
  * client, as db is barred there, so that the row is committed or undone with the rest of its work (src/lib/premium-ended.ts).
- * Answers null, writing nothing, for a person not there or whose account is disabled.
+ * Such a caller names the school: whose words a notice about no school speaks in is asked of the person's own places,
+ * through db. Answers the school's kind and zone too, where they were read, for the send that follows; and null, writing
+ * nothing, for a person not there or whose account is disabled.
  */
-export async function writeNotificationRow(client: Pick<typeof db, "user" | "notification">, input: NotifyInput) {
+export async function writeNotificationRow(client: Pick<typeof db, "user" | "notification" | "school">, input: NotifyInput) {
   const user = await client.user.findUnique({
     where: { id: input.userId },
     select: { id: true, prefs: true, disabledAt: true, isMinor: true },
@@ -130,7 +132,7 @@ export async function writeNotificationRow(client: Pick<typeof db, "user" | "not
   const locale = normaliseLocale(prefs.locale);
   // A notice about a college speaks in a college's words, whoever sends it: a job and an operator have no place of their own.
   const differs = readsDifferentlyAtCollege(input.titleKey) || readsDifferentlyAtCollege(input.bodyKey);
-  const place = input.schoolId && (differs || prefs.channels?.push) ? await db.school.findUnique({ where: { id: input.schoolId }, select: { kind: true, timezone: true } }) : null;
+  const place = input.schoolId && (differs || prefs.channels?.push) ? await client.school.findUnique({ where: { id: input.schoolId }, select: { kind: true, timezone: true } }) : null;
   const t = translator(locale, input.schoolId ? place?.kind : differs ? await kindForPerson(input.userId) : null);
   // A date variable (noticeDate) is said in the recipient's language too; the row keeps the date itself (B-15).
   const title = input.titleKey ? t(input.titleKey, localiseVars(input.titleVars, locale)) : input.title;
@@ -155,13 +157,13 @@ export async function writeNotificationRow(client: Pick<typeof db, "user" | "not
       bodyVars: writeJson(input.bodyVars ?? {}),
     },
   });
-  return { row, user, prefs, title, body };
+  return { row, user, prefs, title, body, place };
 }
 
 export async function notify(input: NotifyInput): Promise<void> {
   const written = await writeNotificationRow(db, input);
   if (!written) return;
-  const { row, user, prefs, title, body } = written;
+  const { row, user, prefs, title, body, place } = written;
 
   publish([channel.user(input.userId)], { type: "notification", userId: input.userId });
 
