@@ -46,7 +46,12 @@ function decodeAction(raw: string | null): Record<string, unknown> {
   return revive(args[0]) as Record<string, unknown>;
 }
 
-type Post = { request: Request; answered: boolean; aborted: boolean; failed: boolean };
+/**
+ * A POST of the page: answered once the server's response is in, ended once the browser has closed it, aborted by `block()`.
+ * Answered is not "finished": a request whose answer the page has read can still end as aborted (net::ERR_ABORTED a
+ * millisecond after its 200), and a summary that was not counted for that left an older one in its place (29 December 2026).
+ */
+type Post = { request: Request; answered: boolean; ended: boolean; aborted: boolean };
 
 /**
  * Every POST the page makes, and from the moment `block()` is called every request that is not GET or HEAD aborted before it
@@ -66,16 +71,18 @@ async function watchPosts(context: BrowserContext, page: Page) {
     return route.fallback();
   });
   page.on("request", (request) => {
-    if (request.method() === "POST") posts.push({ request, answered: false, aborted: false, failed: false });
+    if (request.method() === "POST") posts.push({ request, answered: false, ended: false, aborted: false });
   });
-  page.on("requestfinished", (request) => {
-    const post = posts.find((p) => p.request === request);
+  page.on("response", (response) => {
+    const post = posts.find((p) => p.request === response.request());
     if (post) post.answered = true;
   });
-  page.on("requestfailed", (request) => {
+  const ended = (request: Request) => {
     const post = posts.find((p) => p.request === request);
-    if (post) post.failed = true;
-  });
+    if (post) post.ended = true;
+  };
+  page.on("requestfinished", ended);
+  page.on("requestfailed", ended);
   return {
     posts,
     block: () => {
@@ -88,11 +95,16 @@ async function watchPosts(context: BrowserContext, page: Page) {
  * Until no request the page has made is still out, read past the moment a change asks the summary (300 ms after it): the
  * coordinating session's review of 07d594f3, R1 (form (b) types the zone away and back, which asks the summary again for the
  * same terms while the old answer already frees the button, and that request must not be the one `block()` aborts) and L1
- * (what a press sends is read once it has all gone). A request ends answered, or failed (aborted after `block()`).
+ * (what a press sends is read once it has all gone).
+ *
+ * The 700 ms are the page's own timer (29 December 2026): it is set after the form's of 300 ms and so never runs before it,
+ * while 700 ms of this process can pass, with a slow page, before the form has asked at all, and no request out was read as
+ * none to come. Where the terms have just changed the button is awaited too: it frees only once the summary for the terms
+ * as they stand has answered (C7.1).
  */
-async function settle(posts: Post[]) {
-  const from = Date.now();
-  await expect.poll(() => Date.now() - from >= 700 && posts.every((p) => p.answered || p.failed), { timeout: 10_000, intervals: [100] }).toBe(true);
+async function settle(page: Page, posts: Post[]) {
+  await page.evaluate(() => new Promise((done) => setTimeout(done, 700)));
+  await expect.poll(() => posts.every((p) => p.ended), { timeout: 10_000, intervals: [100] }).toBe(true);
 }
 
 /** The body of the last summary request answered so far (before `block()` every POST of the page is a summary's). */
@@ -147,7 +159,8 @@ async function press(page: Page, form: OnboardFormName, today: string, posts: Po
   await page.getByRole("button", { name: /^Affiliated college at ₹199$/ }).click();
   // The kind change alone lets the own price and Teachers go (the review of 07d594f3, R2): read before the discount sets the
   // subscription's mode anew.
-  await settle(posts);
+  await expect(submit).toBeEnabled({ timeout: 10_000 });
+  await settle(page, posts);
   const atTier = lastSummary(posts) as { subscription: { mode: string }; plansOpen: { teachers: boolean }; tier?: string };
   expect({ mode: atTier.subscription.mode, teachers: atTier.plansOpen.teachers, tier: atTier.tier }).toEqual({ mode: "OURS", teachers: false, tier: "college-affiliated" });
   await page.getByRole("button", { name: "Add a discount" }).click();
@@ -187,14 +200,23 @@ test.describe("OPERATOR · onboarding sends the terms its summary said, and this
 
       // A required field's accessible name carries "(required)" (the coordinating session's run of this case against a real page,
       // 22 November 2026, where the bare labels found nothing).
-      await page.getByRole("textbox", { name: "Name (required)", exact: true }).fill(name);
+      const nameField = page.getByRole("textbox", { name: "Name (required)", exact: true });
+      // Typed again until the form has it: a name typed before the page's script has taken the field over is in the field and
+      // not in the form, and no summary is ever asked for it (29 December 2026, a page slowed 14 times).
+      await expect(async () => {
+        await nameField.fill("");
+        await nameField.fill(name);
+        await expect(page.getByText("The summary appears here once the name has two letters or more.")).toBeHidden({ timeout: 2_000 });
+      }).toPass({ timeout: 20_000 });
       await page.getByRole("textbox", { name: "Contact email (required)", exact: true }).fill(contactEmail);
       await page.getByRole("textbox", { name: "Email (required)", exact: true }).fill(adminEmail);
       await press(page, form.name, today, watch.posts);
-      // No summary request still out for the terms as they stand (R1), so the one the click is compared with is the last.
-      await settle(watch.posts);
+      // No summary request still out for the terms as they stand (R1), so the one the click is compared with is the last: read
+      // once more after the button frees, as the page can draw an answer before this process is told that its request ended.
+      await settle(page, watch.posts);
       await expect(page.getByTestId("onboard-summary")).toBeVisible();
-      await expect(submit).toBeEnabled();
+      await expect(submit).toBeEnabled({ timeout: 10_000 });
+      await settle(page, watch.posts);
 
       // The ticks as the summary's answer asked them, read from what it drew, and as they stand.
       const tickOver = page.getByLabel("More than a year, on purpose");
@@ -231,7 +253,7 @@ test.describe("OPERATOR · onboarding sends the terms its summary said, and this
       await expect(page.getByRole("alert").filter({ hasText: NOT_REACHED })).toBeVisible();
       await expect(submit).toBeEnabled();
       // Read once the press is over and all it sent has gone (L1): a save sent after the question failed would show here.
-      await settle(watch.posts);
+      await settle(page, watch.posts);
       expect(watch.posts.slice(pressed).filter((p) => actionOf(p) === saveAction), "no second request of the save's action").toHaveLength(0);
 
       const summarised = decodeAction(summary!.request.postData());
