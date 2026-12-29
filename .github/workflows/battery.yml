@@ -172,6 +172,9 @@ jobs:
           (
             export DATABASE_ADMIN_URL=postgresql://postgres@localhost:5432/edulink_ci_half
             export DATABASE_URL=postgresql://edulink_app:edulink-ci@localhost:5432/edulink_ci_half
+            # The guard against a tunnel (scripts/local-db-guard.mjs) takes only a database named to it, and this one is made
+            # above, on CI's own server: unnamed, it had every file of this half refused (run 52521663664).
+            export EDULINK_LOCAL_DATABASES=edulink_ci_half
             npx vitest run --shard=2/2
           ) > second-half.log 2>&1 &
           second=$!

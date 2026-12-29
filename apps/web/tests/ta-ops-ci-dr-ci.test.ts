@@ -19,6 +19,7 @@ import { chmodSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSyn
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { ciI18nFloor } from "../scripts/i18n-floor";
+import { localDatabaseVerdict } from "../scripts/local-db-guard.mjs";
 
 const web = resolve(__dirname, "..");
 const repo = resolve(web, "..", "..");
@@ -42,7 +43,7 @@ describe("TA-446: the jobs runner's no-page check can fail", () => {
 });
 
 describe("the unit suite in two halves side by side", () => {
-  it("each half has a database of its own, and the step fails when either half does", () => {
+  it("each half has a database of its own that the guard against a tunnel takes, and the step fails when either half does", () => {
     const step = stepRun(battery, "Unit and integration suite");
     const script = step.slice(step.indexOf("run: |\n") + "run: |\n".length).replace(/^ {10}/gm, "");
     const dir = mkdtempSync(join(tmpdir(), "zz-halves-"));
@@ -55,22 +56,28 @@ describe("the unit suite in two halves side by side", () => {
       };
       standIn("psql", "exit 0");
       standIn("npx", `case "$*" in
-        "vitest run --shard=1/2") echo "half 1 on \${DATABASE_URL##*/}"; exit "$HALF_1" ;;
-        "vitest run --shard=2/2") echo "half 2 on \${DATABASE_URL##*/}"; exit "$HALF_2" ;;
+        "vitest run --shard=1/2") echo "half 1 on \${DATABASE_URL##*/} and names <$EDULINK_LOCAL_DATABASES>"; exit "$HALF_1" ;;
+        "vitest run --shard=2/2") echo "half 2 on \${DATABASE_URL##*/} and names <$EDULINK_LOCAL_DATABASES>"; exit "$HALF_2" ;;
         *) echo "not a half: $*"; exit 9 ;;
       esac`);
       const run = (one: string, two: string) =>
         spawnSync("bash", ["-e", "-c", script], {
           cwd: dir,
           encoding: "utf8",
-          env: { ...process.env, PATH: `${join(dir, "bin")}:${process.env.PATH}`, DATABASE_URL: "postgresql://app@localhost/edulink_ci", HALF_1: one, HALF_2: two },
+          env: { ...process.env, PATH: `${join(dir, "bin")}:${process.env.PATH}`, DATABASE_URL: "postgresql://app@localhost/edulink_ci", EDULINK_LOCAL_DATABASES: "", HALF_1: one, HALF_2: two },
         });
       const passed = run("0", "0");
       expect(passed.status, passed.stdout + passed.stderr).toBe(0);
-      expect(passed.stdout).toMatch(/half 1 on edulink_ci\n[\s\S]*half 2 on edulink_ci_half\n/);
+      expect(passed.stdout).toMatch(/half 1 on edulink_ci and [\s\S]*half 2 on edulink_ci_half and /);
+      // The suites' set-up asks the guard before anything is written, and on GitHub its server answers on the container's address.
+      for (const [, database, names] of passed.stdout.matchAll(/^half \d on (\S+) and names <(.*)>$/gm)) {
+        vi.stubEnv("EDULINK_LOCAL_DATABASES", names!);
+        expect(localDatabaseVerdict("172.18.0.2", { ci: true, database }), database).toMatchObject({ local: true });
+      }
       expect(run("1", "0").status).not.toBe(0);
       expect(run("0", "1").status).not.toBe(0);
     } finally {
+      vi.unstubAllEnvs();
       rmSync(dir, { recursive: true, force: true });
     }
   });
