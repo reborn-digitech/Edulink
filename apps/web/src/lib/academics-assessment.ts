@@ -29,7 +29,8 @@ import type { ActiveContext } from "./session";
  *
  * A change to marks after the countersign takes the countersign away (the
  * colleague signed for other numbers); a released component's marks are
- * fixed.
+ * fixed. One student's mark that was typed wrong is put right after either by
+ * a correction that somebody else agrees to (internal-corrections.ts).
  *
  * A COURSE WITH ITS OWN TABLE OF MARKS (Course.marksPlan, 24 December 2026):
  * each component counts to one of the parts the college gives, the weights
@@ -55,7 +56,7 @@ const OFFERING = {
   course: { select: { code: true, name: true, outcomes: true, marksPlan: true, scheme: { select: { name: true, passingRules: true, programme: { select: { departmentId: true } } } } } },
 } as const;
 
-async function offeringOf(c: Caller, offeringId: string) {
+export async function offeringOf(c: Caller, offeringId: string) {
   const o = await db.courseOffering.findFirst({ where: { id: offeringId, schoolId: c.schoolId }, select: OFFERING });
   if (!o) throw new AccessError("access.entryNotFound", "NOT_FOUND");
   const departmentId = o.course.scheme.programme.departmentId;
@@ -85,7 +86,7 @@ const sumOf = (parts: Record<string, number>) => Object.values(parts).reduce((a,
 
 const isLocked = async (offeringId: string) => Boolean(await db.internalLock.findUnique({ where: { offeringId }, select: { id: true } }));
 
-async function registeredOn(offeringId: string) {
+export async function registeredOn(offeringId: string) {
   // The sheet's roster, the countersign's and the lock's (TA-003): not one who left before the term's last day.
   const term = await db.courseOffering.findUnique({ where: { id: offeringId }, select: { term: { select: { endsOn: true } } } });
   const regs = await db.courseRegistration.findMany({
@@ -351,7 +352,7 @@ export async function carryMarks(tx: Tx, schoolId: string, studentMembershipId: 
 }
 
 /** The offering's row, held to the end of the transaction: the one lock a save, a countersign, a release and the HOD's lock of its internal marks queue on (TA-238). */
-async function lockOffering(tx: Tx, offeringId: string): Promise<void> {
+export async function lockOffering(tx: Tx, offeringId: string): Promise<void> {
   await tx.$queryRaw`SELECT 1 FROM "CourseOffering" WHERE "id" = ${offeringId} FOR UPDATE`;
 }
 
@@ -443,6 +444,18 @@ function checkPartsFull(plan: MarksPlan, components: readonly { name: string; we
   }
 }
 
+/** The lock waits for a mark or AB of every student in every test, and says whose is missing: one student who joined late holds up the class. */
+function refuseMissing(components: readonly { name: string; marks: { studentMembershipId: string }[] }[], students: readonly { studentMembershipId: string; name: string }[]): void {
+  const missing = students.flatMap((s) => {
+    const tests = components.filter((k) => !k.marks.some((m) => m.studentMembershipId === s.studentMembershipId)).map((k) => k.name);
+    return tests.length ? [`${s.name} (${tests.join(", ")})`] : [];
+  });
+  if (!missing.length) return;
+  const names = missing.slice(0, 10).join("; ");
+  if (missing.length > 10) throw new RuleRefusal("academics.refuseLockMissingMore", 409, { names, more: missing.length - 10 });
+  throw new RuleRefusal("academics.refuseLockMissing", 409, { names });
+}
+
 /**
  * The HOD locks an offering's internal marks: the weights add to the
  * scheme's internal total, or fill each college part of the course's own
@@ -475,7 +488,7 @@ export async function lockInternal(ctx: ActiveContext, offeringId: string): Prom
     if (plan) checkPartsFull(plan, components);
     else if (!components.length || sumWeights(components) !== outOf) throw new RuleRefusal("academics.refuseWeightsNotTotal", 409, { max: outOf, total: sumWeights(components) });
     if (components.some((k) => !k.moderatedAt)) throw new RuleRefusal("academics.refuseNotModerated", 409);
-    if (components.some((k) => students.some((s) => !k.marks.some((m) => m.studentMembershipId === s.studentMembershipId)))) throw new RuleRefusal("academics.refuseIncomplete", 409);
+    refuseMissing(components, students);
     const frozen = lockTotals(components, students.map((s) => s.studentMembershipId), plan);
     await tx.internalLock.create({ data: { schoolId: c.schoolId, offeringId, termId: o.termId, outOf, totalsJson: writeJson(frozen), lockedByUserId: c.userId } });
     return { students: frozen.length, outOf };
@@ -513,7 +526,7 @@ export async function internalTotalsFor(offeringId: string): Promise<{ offeringI
 
 /** What a student sees: the components released to them, with their marks, and the part each counts to where the course's own table has several. */
 export async function releasedMarksFor(studentMembershipId: string, termId: string) {
-  const regs = await db.courseRegistration.findMany({ where: { studentMembershipId, termId, status: "REGISTERED" }, select: { offeringId: true, schoolId: true, offering: { select: { courseId: true, course: { select: { code: true, name: true, marksPlan: true } }, components: { where: { releasedAt: { not: null } }, orderBy: { position: "asc" }, select: { name: true, kind: true, maxMarks: true, weight: true, partKey: true, marks: { where: { studentMembershipId }, select: { marksTenths: true } } } } } } } });
+  const regs = await db.courseRegistration.findMany({ where: { studentMembershipId, termId, status: "REGISTERED" }, select: { offeringId: true, schoolId: true, offering: { select: { courseId: true, course: { select: { code: true, name: true, marksPlan: true } }, components: { where: { releasedAt: { not: null } }, orderBy: { position: "asc" }, select: { name: true, kind: true, maxMarks: true, weight: true, partKey: true, marks: { where: { studentMembershipId }, select: { marksTenths: true } }, corrections: { where: { studentMembershipId, status: "AGREED" }, orderBy: { decidedAt: "desc" }, take: 1, select: { fromTenths: true, decidedAt: true } } } } } } } });
   const own = regs.filter((r) => r.offering.course.marksPlan);
   const facts = own.length ? await coursesOf(own[0]!.schoolId, own.map((r) => r.offering.courseId)) : new Map<string, never>();
   const partOf = (courseId: string, partKey: string | null) => {
@@ -523,7 +536,7 @@ export async function releasedMarksFor(studentMembershipId: string, termId: stri
   };
   return regs
     .filter((r) => r.offering.components.length)
-    .map((r) => ({ offeringId: r.offeringId, courseCode: r.offering.course.code, courseName: r.offering.course.name, components: r.offering.components.map((k) => ({ name: k.name, kind: k.kind as "UNIT_TEST", maxMarks: k.maxMarks, weight: k.weight, marks: k.marks[0]?.marksTenths === null || k.marks[0] === undefined ? null : k.marks[0].marksTenths / 10, ...partOf(r.offering.courseId, k.partKey) })) }));
+    .map((r) => ({ offeringId: r.offeringId, courseCode: r.offering.course.code, courseName: r.offering.course.name, components: r.offering.components.map((k) => ({ name: k.name, kind: k.kind as "UNIT_TEST", maxMarks: k.maxMarks, weight: k.weight, marks: k.marks[0]?.marksTenths === null || k.marks[0] === undefined ? null : k.marks[0].marksTenths / 10, ...partOf(r.offering.courseId, k.partKey), ...(k.corrections[0]?.decidedAt ? { corrected: { from: k.corrections[0].fromTenths === null ? null : k.corrections[0].fromTenths / 10, at: k.corrections[0].decidedAt.toISOString() } } : {}) })) }));
 }
 
 /** The components of the department's offerings this member may countersign (for their home). */

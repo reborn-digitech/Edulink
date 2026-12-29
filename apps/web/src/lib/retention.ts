@@ -4,7 +4,7 @@ import { db } from "./db";
 import { audit } from "./audit";
 import { readRetentionConfig, type RetentionConfig } from "./env";
 import { deleteStoredFile } from "./storage";
-import { emptyOldCases, oldCases, type CasesOf } from "./cases/purge";
+import { emptyOldCases, emptyOldUnfairCases, oldCases, oldUnfairCases, type CasesOf } from "./cases/purge";
 import { NOT_A_STOP_REPLY, SKIPPED_WORDS, STOP_REPLY } from "./text-retention";
 
 /**
@@ -181,7 +181,7 @@ export async function retentionPreview(now: Date = new Date(), config: Retention
     w.tripBoardings ? db.tripBoarding.count({ where: w.tripBoardings }) : none,
     w.enquiries ? db.enquiry.count({ where: w.enquiries }) : none,
     w.expertApplications ? db.expertApplication.count({ where: w.expertApplications }) : none,
-    w.cases ? oldCases(now, config.caseYears, w.cases) : none,
+    w.cases ? Promise.all([oldCases(now, config.caseYears, w.cases), oldUnfairCases(now, config.caseYears, w.cases)]).then(([a, b]) => a + b) : none,
   ]);
   return { config, pending: { sessions, tokens, rateLimits, uploadTickets, outbox, jobRuns, auditRows, healthReads, tripPositions, assistantConversations, assistantUsage, textMessages, tripBoardings, enquiries, expertApplications, cases } };
 }
@@ -265,8 +265,10 @@ export async function sweepExpired(now: Date = new Date(), config: RetentionConf
   if (w.auditRows) summary.auditRows = (await db.auditLog.deleteMany({ where: w.auditRows })).count;
   // Last, as one that fails is said by the job and must keep nothing else. Its counts stand beside no college: a small one's would say too much.
   const cases = w.cases ? await emptyOldCases(now, config.caseYears, w.cases) : null;
-  if (cases) summary.cases = cases.cases;
-  await audit({ schoolId: null, actorUserId: null, action: "retention.sweep", meta: { ...summary, auditDays: config.auditDays, healthReadDays: config.healthReadDays, tripPositionDays: config.tripPositionDays, assistantDays: config.assistantDays, textMessageDays: config.textMessageDays, tripBoardingDays: config.tripBoardingDays, enquiryDays: config.enquiryDays, expertApplicationDays: config.expertApplicationDays, caseYears: config.caseYears, textWordsBlanked, ...(cases ? { ofCases: cases } : {}) } });
-  if (cases?.failed) throw new Error(`retention: ${cases.failed} of the cases past their years could not be emptied and stay whole; everything else was swept`);
+  const unfair = w.cases ? await emptyOldUnfairCases(now, config.caseYears, w.cases) : null;
+  if (cases && unfair) summary.cases = cases.cases + unfair.cases;
+  await audit({ schoolId: null, actorUserId: null, action: "retention.sweep", meta: { ...summary, auditDays: config.auditDays, healthReadDays: config.healthReadDays, tripPositionDays: config.tripPositionDays, assistantDays: config.assistantDays, textMessageDays: config.textMessageDays, tripBoardingDays: config.tripBoardingDays, enquiryDays: config.enquiryDays, expertApplicationDays: config.expertApplicationDays, caseYears: config.caseYears, textWordsBlanked, ...(cases ? { ofCases: cases } : {}), ...(unfair ? { ofUnfairMeans: unfair } : {}) } });
+  const failed = (cases?.failed ?? 0) + (unfair?.failed ?? 0);
+  if (failed) throw new Error(`retention: ${failed} of the cases past their years could not be emptied and stay whole; everything else was swept`);
   return { summary, perSchool };
 }

@@ -86,7 +86,30 @@ export function salaryBandOf(rupees: number): SalaryBand {
 export const INTERNSHIP_KINDS = ["INDUSTRY", "RESEARCH", "FAMILY_BUSINESS", "COURT", "FIRM", "LEGAL_AID", "SUMMER"] as const;
 export const internshipKindSchema = z.enum(INTERNSHIP_KINDS);
 export type InternshipKind = z.infer<typeof internshipKindSchema>;
-/** PROPOSED by the student → APPROVED by the cell or the HOD → SUBMITTED (report in) → EVALUATED (grade, visit, viva) → CREDITED; REFUSED at the first step. */
+/**
+ * What a student may propose and a page shows today: the kinds above and on-the-job training. A phone installed before
+ * December 2026 refuses a list that holds another kind: it is sent INDUSTRY, and the kind itself goes in `kindNow`.
+ */
+export const INTERNSHIP_KINDS_NOW = [...INTERNSHIP_KINDS, "ON_THE_JOB"] as const;
+export const internshipKindNowSchema = z.enum(INTERNSHIP_KINDS_NOW);
+/** Where the work is done, and how a supervising teacher made a visit. */
+export const INTERNSHIP_MODES = ["ON_SITE", "ONLINE", "MIXED"] as const;
+export const internshipModeSchema = z.enum(INTERNSHIP_MODES);
+export const INTERNSHIP_VISIT_MODES = ["ON_SITE", "ONLINE", "PHONE"] as const;
+export const internshipVisitModeSchema = z.enum(INTERNSHIP_VISIT_MODES);
+/** Whom to ask at the host. Another person's contact: internshipViews says who is shown it. */
+export const internshipHostSchema = z.object({ name: text(120).min(2), role: text(80).default(""), phone: text(20).regex(/^(\+?[0-9][0-9 ()-]{5,18})?$/, "phone").default(""), email: z.union([z.literal(""), text(200).email()]).default("") });
+export type InternshipHost = z.infer<typeof internshipHostSchema>;
+/** One thing the mark was given for. The mark of 100 is worked out from them all (markOfItems). */
+export const internshipItemMarkSchema = z.object({ item: text(80).min(2), marks: z.number().int().min(0).max(100), outOf: z.number().int().min(1).max(100) }).refine((i) => i.marks <= i.outOf, { path: ["marks"], message: "placement.refuseItemOver" });
+export type InternshipItemMark = z.infer<typeof internshipItemMarkSchema>;
+export const INTERNSHIP_ITEMS_MAX = 10;
+/** The items' marks as one mark of 100, to the nearest whole mark: 42 of 50 is 84. */
+export const markOfItems = (items: readonly { marks: number; outOf: number }[]): number | null => {
+  const outOf = items.reduce((a, i) => a + i.outOf, 0);
+  return outOf > 0 ? Math.round((100 * items.reduce((a, i) => a + i.marks, 0)) / outOf) : null;
+};
+/** PROPOSED by the student → APPROVED by the cell or the HOD → SUBMITTED (report in) → EVALUATED (grade, visit, viva) → CREDITED; REFUSED at the first step. One cancelled is stored as CANCELLED and sent as REFUSED with `cancelledOn`, as an installed phone knows these six alone. */
 export const INTERNSHIP_STATUSES = ["PROPOSED", "APPROVED", "SUBMITTED", "EVALUATED", "CREDITED", "REFUSED"] as const;
 export const internshipStatusSchema = z.enum(INTERNSHIP_STATUSES);
 export type InternshipStatus = z.infer<typeof internshipStatusSchema>;
@@ -619,6 +642,30 @@ export const internshipViewSchema = z.object({
   rule: internshipRuleKindSchema.default("AICTE"),
   creditsMax: z.number().int().default(AICTE_INTERNSHIP_BTECH.creditsMax),
   uncapped: z.boolean().optional(),
+  /** The kind itself where `kind` cannot say it (INTERNSHIP_KINDS_NOW). */
+  kindNow: internshipKindNowSchema.optional(),
+  /** Where and how it is done and what the host pays for a month, in paise (0: nothing; null: not said). A record: nothing is paid here. */
+  city: z.string().nullable().optional(),
+  mode: internshipModeSchema.nullable().optional(),
+  sector: placementSectorSchema.nullable().optional(),
+  stipendPaise: z.number().int().nullable().optional(),
+  /** The company of the cell's list this is at, where the cell has said which. */
+  companyId: z.string().nullable().optional(),
+  /** Absent for every reader but the student, the supervising teacher and the placement and quality desks. */
+  host: internshipHostSchema.optional(),
+  certificateFileId: z.string().nullable().optional(),
+  /** The days of attendance the supervising teacher confirmed. */
+  daysConfirmed: z.number().int().nullable().optional(),
+  /** Oldest first; the note is the staff's. */
+  visits: z.array(z.object({ on: dateKey, mode: internshipVisitModeSchema, note: z.string().optional() })).optional(),
+  itemMarks: z.array(z.object({ item: z.string(), marks: z.number().int(), outOf: z.number().int() })).optional(),
+  /** Cancelled that day; the reason is the student's and the staff's. */
+  cancelledOn: dateKey.optional(),
+  cancelledReason: z.string().optional(),
+  /** Whether the student withdrew it themselves: the desk does not put such a one back. */
+  cancelledByStudent: z.boolean().optional(),
+  /** When the row last changed; sent back with a correction, which is refused where it has changed since. */
+  updatedAt: iso.optional(),
 });
 export type InternshipView = z.infer<typeof internshipViewSchema>;
 /** GET /api/v1/placement/internships?page= — 500 to a page, what waits for a decision first. */
@@ -626,33 +673,60 @@ export const internshipListQuerySchema = z.object({ page: z.coerce.number().int(
 /** `total`, `page` and `pages`: how many there are in all and which 500 these are (absent from an older server). `rule` is the AICTE policy's figures; `ruleKinds` the rules the college's programmes and these internships follow, AICTE first (TA-469, TA-495). */
 export const internshipListSchema = z.object({ internships: z.array(internshipViewSchema), total: z.number().int().optional(), page: z.number().int().optional(), pages: z.number().int().optional(), creditsTotal: z.number().int().nullable(), rule: z.object({ creditsMin: z.number().int(), creditsMax: z.number().int(), hoursMin: z.number().int(), hoursMax: z.number().int(), windows: z.array(z.number().int()) }), ruleKinds: z.array(internshipRuleKindSchema).default(["AICTE"]), /** Some of these programmes or internships have no ceiling checked. */ uncapped: z.boolean().optional(), canDecide: z.boolean() });
 
-/** POST /api/v1/student/internships — the student proposes one. */
-export const internshipProposeSchema = z.object({
+/** Where and how it is done, all of it optional: left out keeps what is there, null clears it. */
+const internshipDetails = {
+  city: text(80).nullable().optional(),
+  mode: internshipModeSchema.nullable().optional(),
+  sector: placementSectorSchema.nullable().optional(),
+  stipendPaise: z.number().int().min(0).max(100_000_000).nullable().optional(),
+  host: internshipHostSchema.nullable().optional(),
+};
+const internshipProposal = {
   companyName: text(160).min(2),
-  kind: internshipKindSchema,
+  kind: internshipKindNowSchema,
   from: dateKey,
   to: dateKey,
   hours: z.number().int().min(1).max(2000),
   windowSemester: internshipWindowSchema,
   supervisorName: text(120).min(2),
-});
+};
+/** POST /api/v1/student/internships — the student proposes one. */
+export const internshipProposeSchema = z.object({ ...internshipProposal, ...internshipDetails });
 export type InternshipPropose = z.infer<typeof internshipProposeSchema>;
+/** POST /api/v1/student/internships/{id} (the student, while it is proposed) and /api/v1/placement/internships/{id} (the cell or the HOD): only what is sent changes. `companyId` is the cell's; `seen` the `updatedAt` the reader had. */
+export const internshipEditSchema = z.object({ ...internshipProposal, ...internshipDetails, companyId: z.string().max(40).nullable() }).partial().extend({ seen: iso.optional() });
+export type InternshipEdit = z.infer<typeof internshipEditSchema>;
+/** POST /api/v1/placement/internships/{id}/extend — the host gave more time. */
+export const internshipExtendSchema = z.object({ to: dateKey, hours: z.number().int().min(1).max(2000).optional() });
+/** POST …/{id}/cancel — with the reason; the cell or the HOD also puts one back that a desk cancelled by mistake. */
+export const internshipCancelSchema = z.object({ reason: text(500).default(""), undo: z.boolean().default(false) });
+/** POST /api/v1/placement/internships/{id}/teacher — another supervising teacher. */
+export const internshipTeacherSchema = z.object({ facultyMembershipId: z.string().min(1).max(40) });
 /** The most hours one day of the diary holds, all its entries together (the library refuses past it, A3-journeys-22). */
 export const INTERNSHIP_DIARY_DAY_HOURS = 16;
-/** POST /api/v1/student/internships/{id}/diary */
+/** POST /api/v1/student/internships/{id}/diary, and …/diary/remove, which takes off the entry that says just this. */
 export const internshipDiarySchema = z.object({ on: dateKey, hours: z.number().min(0.5).max(INTERNSHIP_DIARY_DAY_HOURS), text: text(2000).min(3) });
-/** POST /api/v1/student/internships/{id}/files — the report, or a parent's declaration for a family business, by upload ticket. */
-export const internshipFileSchema = z.object({ kind: z.enum(["REPORT", "DECLARATION"]), fileId: z.string().max(200) });
+/** POST /api/v1/student/internships/{id}/files — the report, the host's certificate, or a parent's declaration for a family business, by upload ticket. */
+export const internshipFileSchema = z.object({ kind: z.enum(["REPORT", "DECLARATION", "CERTIFICATE"]), fileId: z.string().max(200) });
 /** POST /api/v1/placement/internships/{id}/decide — the cell or the HOD approves (naming the supervising faculty) or refuses. */
 export const internshipDecideSchema = z.object({ approve: z.boolean(), facultyMembershipId: z.string().max(40).nullable().default(null), reason: text(500).default("") });
-/** POST /api/v1/placement/internships/{id}/evaluate — the grade, the visit, the viva; `credits` moves it to CREDITED. */
+/** POST /api/v1/placement/internships/{id}/evaluate — visits and the days confirmed from the approval on; the grade, the marks by item or the viva once the report is in; `credits` moves it to CREDITED. */
 export const internshipEvaluateSchema = z.object({
   industryGrade: industryGradeSchema.nullable().optional(),
   facultyVisitOn: dateKey.nullable().optional(),
   vivaMarks: z.number().int().min(0).max(100).nullable().optional(),
   /** One internship's credits: the library holds the running total to the student's rule (20 for engineering and a diploma under AICTE, none for another programme under it, the programme's total credits under its scheme, TA-469). */
   credits: z.number().int().min(1).max(400).nullable().optional(),
+  /** One more visit, or one entered by mistake taken off (its place in the list, its day and how it was made, so that two people take off one). */
+  visit: z.object({ on: dateKey, mode: internshipVisitModeSchema, note: text(1000).default("") }).optional(),
+  removeVisit: z.object({ at: z.number().int().min(0).max(200), on: dateKey, mode: internshipVisitModeSchema.optional() }).optional(),
+  daysConfirmed: z.number().int().min(0).max(2000).nullable().optional(),
+  /** The whole list; empty takes it off and leaves the mark to be typed. */
+  itemMarks: z.array(internshipItemMarkSchema).max(INTERNSHIP_ITEMS_MAX).optional(),
+  /** What stood on the page that sends this: a value sent as it was read is not written, and one that somebody has changed since is refused. */
+  was: z.object({ industryGrade: z.string().nullable(), vivaMarks: z.number().int().nullable(), daysConfirmed: z.number().int().nullable(), itemMarks: z.array(z.object({ item: z.string(), marks: z.number().int(), outOf: z.number().int() })).max(INTERNSHIP_ITEMS_MAX) }).partial().optional(),
 });
+export type InternshipEvaluate = z.infer<typeof internshipEvaluateSchema>;
 
 export const projectViewSchema = z.object({
   id: z.string(),

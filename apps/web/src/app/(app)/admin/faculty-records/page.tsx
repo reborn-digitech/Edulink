@@ -16,6 +16,7 @@ import { EmptyState } from "@/components/ui/states";
 import { ModuleOff } from "@/components/module-off";
 import { IqacFlash, keyed, masterWords } from "@/components/iqac/parts";
 import { saveFacultyRecordAction } from "../../iqac/actions";
+import { ResearcherIdsForm } from "@/components/iqac/researcher-ids";
 import { RecordsDiffer } from "@/components/iqac/records-differ";
 import { ActionForm } from "@/components/ui/action-form";
 import { designationText } from "@/lib/said";
@@ -121,6 +122,7 @@ export default async function FacultyRecordsPage({ searchParams }: { searchParam
                   </Button>
                 </div>
               </ActionForm>
+              {p.designation ? <div className="mt-4"><ResearcherIdsForm t={t} back={back} ids={p.researcherIds} membershipId={p.membershipId} /></div> : null}
             </CardBody>
           ) : null}
         </Card>

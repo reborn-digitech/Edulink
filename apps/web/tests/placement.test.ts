@@ -64,6 +64,7 @@ import { GET as recruiterCollegesGet } from "@/app/api/v1/recruiter/colleges/rou
 import { POST as invitePost } from "@/app/api/v1/placement/drives/[driveId]/invite/route";
 import { POST as verifyPost } from "@/app/api/v1/placement/companies/[companyId]/verify/route";
 import { POST as diaryPost } from "@/app/api/v1/student/internships/[internshipId]/diary/route";
+import { isoToDisplayDate } from "@/lib/dates";
 import { addDiaryEntry } from "@/lib/placement-internships";
 // A grant is one guardian's since TA-555 (14 November 2026): "the student grants X" is to each family guardian linked to them.
 import { grantToGuardians } from "./consent-grants";
@@ -721,7 +722,7 @@ describe("the audit of 5 October 2026", () => {
     expect((await diaryPost(json("/x", { on: day(-2), hours: 10, text: "ZZ A long day." }), params({ internshipId: made.id }))).status).toBe(200);
     const second = await diaryPost(json("/x", { on: day(-2), hours: 10, text: "ZZ The same day again." }), params({ internshipId: made.id }));
     expect(second.status).toBe(422);
-    expect((await body(second)).error).toBe(`A day in the diary holds at most 16 hours; ${day(-2)} has 10 already.`);
+    expect((await body(second)).error).toBe(`A day in the diary holds at most 16 hours; ${isoToDisplayDate(day(-2))} has 10 already.`);
     // The report, the grade and the viva are in; the credits wait for the last day.
     await db.uploadTicket.create({ data: { userId: ids.s1User!, fileId: `zz-pl-report-running-${STAMP}.pdf`, mime: "application/pdf", size: 10 } });
     expect((await filesPost(json("/x", { kind: "REPORT", fileId: `zz-pl-report-running-${STAMP}.pdf` }), params({ internshipId: made.id }))).status).toBe(200);
@@ -729,7 +730,7 @@ describe("the audit of 5 October 2026", () => {
     expect((await evaluatePost(json("/x", { industryGrade: "A", vivaMarks: 40 }), params({ internshipId: made.id }))).status).toBe(200);
     const early = await evaluatePost(json("/x", { credits: 2 }), params({ internshipId: made.id }));
     expect(early.status).toBe(409);
-    expect((await body(early)).error).toBe(`Credits are given once the internship has ended on ${day(30)}.`);
+    expect((await body(early)).error).toBe(`Credits are given once the internship has ended on ${isoToDisplayDate(day(30))}.`);
     expect((await db.internship.findUniqueOrThrow({ where: { id: made.id }, select: { status: true, credits: true } }))).toEqual({ status: "EVALUATED", credits: null });
     // Its last day is the first day it may be credited.
     await db.internship.update({ where: { id: made.id }, data: { toKey: day(0) } });

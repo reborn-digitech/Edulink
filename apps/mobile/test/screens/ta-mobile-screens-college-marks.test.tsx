@@ -254,7 +254,7 @@ const internship = (over: Record<string, unknown> = {}) => ({ id: "i3", studentM
 const rule = { creditsMin: 14, creditsMax: 20, hoursMin: 600, hoursMax: 700, windows: [2, 4, 6] };
 
 describe("evaluating an internship", () => {
-  it("TA-153: a teacher entering only the visit sends only the visit, and the TPO's grade and viva recorded meanwhile are kept", async () => {
+  it("TA-153: a teacher entering only the viva sends only the viva, and the TPO's grade recorded meanwhile is kept", async () => {
     let gets = 0;
     const { calls } = await mountStaff(
       <SupervisionScreen />,
@@ -263,7 +263,7 @@ describe("evaluating an internship", () => {
         // Drawn with nothing recorded; by the refresh the TPO has recorded grade A and viva 78 on the web.
         "GET /api/v1/placement/internships": () => json({ internships: [gets++ === 0 ? internship() : internship({ status: "EVALUATED", industryGrade: "A", vivaMarks: 78 })], creditsTotal: null, rule, canDecide: false }),
         "GET /api/v1/placement/projects": () => json({ projects: [], canCreate: false }),
-        "POST /api/v1/placement/internships/i3/evaluate": () => json(internship({ status: "EVALUATED", industryGrade: "A", vivaMarks: 78, facultyVisitAt: "2026-08-10T00:00:00.000Z" })),
+        "POST /api/v1/placement/internships/i3/evaluate": () => json(internship({ status: "EVALUATED", industryGrade: "A", vivaMarks: 81 })),
       },
       { me: atCollege("FACULTY") },
     );
@@ -273,10 +273,12 @@ describe("evaluating an internship", () => {
     await fireEvent.press(screen.getByRole("button", { name: "Evaluate: ZZ Riya" }));
     // The form shows what the server holds now.
     expect(screen.getByLabelText("Viva marks").props.value).toBe("78");
-    await fireEvent.changeText(screen.getByLabelText("Faculty visit on"), "2026-08-10");
+    // A visit has its own form (RESEARCH-11): a day changed here became a second visit.
+    expect(screen.queryByLabelText("Faculty visit on")).toBeNull();
+    await fireEvent.changeText(screen.getByLabelText("Viva marks"), "81");
     await fireEvent.press(screen.getByRole("button", { name: "Save" }));
     await waitFor(() => expect(calls().some((c) => c.line === "POST /api/v1/placement/internships/i3/evaluate")).toBe(true));
-    // Before the fix: { industryGrade: null, facultyVisitOn: "2026-08-10", vivaMarks: null }, which the door reads as "clear".
-    expect(calls().find((c) => c.line === "POST /api/v1/placement/internships/i3/evaluate")?.body).toEqual({ facultyVisitOn: "2026-08-10" });
+    // Before the fix the untouched grade went as null, which the door reads as "clear".
+    expect(calls().find((c) => c.line === "POST /api/v1/placement/internships/i3/evaluate")?.body).toEqual({ vivaMarks: 81, was: { industryGrade: "A", vivaMarks: 78 } });
   });
 });

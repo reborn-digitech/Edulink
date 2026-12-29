@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { PlusIcon } from "@phosphor-icons/react/ssr";
+import { internshipKindsFor } from "@edulink/contracts";
 import { requireRole } from "@/lib/tenancy";
-import { getT } from "@/lib/i18n/server";
+import { getLocale, getT } from "@/lib/i18n/server";
+import { streamsOf } from "@/lib/streams";
 import { institutionKindOf, isModuleOn } from "@/lib/modules";
 import { isCollegeKind } from "@/lib/institution";
 import { rollOf } from "@/lib/placement";
@@ -24,10 +26,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /** The HOD's students' work (the placement module, 4 Oct 2026): projects with their guides and reviews, set up here; the internships to approve, follow and credit. */
-export default async function HodProjectsPage({ searchParams }: { searchParams: Promise<{ ok?: string; error?: string; page?: string }> }) {
+export default async function HodProjectsPage({ searchParams }: { searchParams: Promise<{ ok?: string; error?: string; page?: string; open?: string }> }) {
   const ctx = await requireRole("HOD");
   const t = await getT();
-  const { ok, error, page } = await searchParams;
+  const { ok, error, page, open } = await searchParams;
   const [on, kind] = await Promise.all([isModuleOn(ctx.schoolId, "PLACEMENT"), institutionKindOf(ctx.schoolId)]);
   if (!on) {
     return (
@@ -37,7 +39,7 @@ export default async function HodProjectsPage({ searchParams }: { searchParams: 
       </div>
     );
   }
-  const [projects, internships, guides, students] = await Promise.all([listProjects(ctx), listInternships(ctx, Number(page) || 1), supervisors(ctx.schoolId), rollOf(ctx.schoolId)]);
+  const [projects, internships, guides, students, streams, locale] = await Promise.all([listProjects(ctx), listInternships(ctx, Number(page) || 1), supervisors(ctx.schoolId), rollOf(ctx.schoolId), streamsOf(ctx.schoolId), getLocale()]);
   const back = "/hod/projects";
   return (
     <div className="space-y-5">
@@ -66,7 +68,7 @@ export default async function HodProjectsPage({ searchParams }: { searchParams: 
         </CardBody>
       </Card>
       <ProjectList projects={projects.projects} t={t} back={back} myMembershipId={ctx.membershipId} />
-      <InternshipStaffList internships={internships.internships} t={t} back={back} canDecide={internships.canDecide} supervisors={guides} rule={internships.rule} ruleKinds={internships.ruleKinds} uncapped={internships.uncapped} paging={internships} />
+      <InternshipStaffList internships={internships.internships} t={t} back={back} canDecide={internships.canDecide} supervisors={guides} rule={internships.rule} ruleKinds={internships.ruleKinds} uncapped={internships.uncapped} paging={internships} locale={locale} kinds={internshipKindsFor(streams)} open={open} />
     </div>
   );
 }

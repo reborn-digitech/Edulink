@@ -8,6 +8,7 @@ import { unwrap } from "@/lib/query";
 import { useLocale, useT } from "@/lib/i18n";
 import { useSession } from "@/lib/session";
 import { useTheme } from "@/lib/theme";
+import { CorrectionsCard } from "../academics/corrections";
 import { CollegeRoleHome } from "../college/role-home";
 import { openWeb } from "../family/shared";
 import { SESSION_STATUS_KEY } from "./words";
@@ -50,6 +51,7 @@ export function ExamCellHome() {
           ))}
         </Card>
       ) : null}
+      {d && session.status === "signed-in" && (session.me.modules ?? []).includes("ACADEMICS") ? <CorrectionsCard /> : null}
       {d ? (
         <Card title={t("examCell.sessionsTitle")}>
           {d.sessions.length === 0 ? <Empty icon="clipboard" title={t("examCell.noSessions")} body={t("examCell.noSessionsBody")} action={web} /> : null}

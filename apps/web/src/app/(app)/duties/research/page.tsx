@@ -9,7 +9,8 @@ import { ModuleOff } from "@/components/module-off";
 import { NUM, TD, TH } from "@/components/module-flash";
 import { dutyPageContext } from "@/components/stream-records/duty-page";
 import { researchDesk } from "@/lib/duty-desks";
-import { getT } from "@/lib/i18n/server";
+import { getLocale, getT } from "@/lib/i18n/server";
+import { day } from "@/components/iqac/parts";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
@@ -26,7 +27,7 @@ export async function generateMetadata(): Promise<Metadata> {
  */
 export default async function ResearchDeskPage() {
   const { ctx, moduleOn } = await dutyPageContext("RESEARCH_DEAN", "IQAC");
-  const t = await getT();
+  const [t, locale] = await Promise.all([getT(), getLocale()]);
   if (!moduleOn) return <ModuleOff page module="IQAC" t={t} college />;
   const d = await researchDesk(ctx);
   // The API-score columns are the office's and the head's (A3-S-11): the duty's holder reads the counts only.
@@ -42,6 +43,7 @@ export default async function ResearchDeskPage() {
       </div>
       {d.totals.seedGrants ? <p className="text-sm text-fg-muted">{t("duties.research.seedGrantsLine", { n: d.totals.seedGrants })}</p> : null}
       {d.totals.fromYear !== null && d.totals.toYear !== null ? <p className="text-sm text-fg-muted">{t("duties.research.totalsNote", { years: d.totals.fromYear === d.totals.toYear ? String(d.totals.fromYear) : `${d.totals.fromYear}–${d.totals.toYear}` })}</p> : null}
+      {d.items.some((i) => i.retractedOn) ? <p className="text-sm text-fg-muted">{t("papers.retractedBelow")}</p> : null}
       <Card>
         <CardHeader icon={<MedalIcon weight="duotone" className="size-5" />} title={t("duties.research.facultyTitle")} description={t(showApi ? "duties.research.facultyBody" : "duties.research.facultyBodyDuty")} />
         <CardBody>
@@ -56,6 +58,8 @@ export default async function ResearchDeskPage() {
                     <th className={`${TH} text-right`}>{t("duties.research.colPublications")}</th>
                     <th className={`${TH} text-right`}>{t("duties.research.colBooks")}</th>
                     <th className={`${TH} text-right`}>{t("duties.research.colProjects")}</th>
+                    <th className={`${TH} text-right`}>{t("papers.colPatents")}</th>
+                    <th className={`${TH} text-right`}>{t("papers.colGuided")}</th>
                     <th className={`${TH} text-right`}>{t("duties.research.colLakhs")}</th>
                     {showApi ? (
                       <>
@@ -74,6 +78,8 @@ export default async function ResearchDeskPage() {
                       <td className={NUM}>{f.publications}</td>
                       <td className={NUM}>{f.books}</td>
                       <td className={NUM}>{f.projects}</td>
+                      <td className={NUM}>{f.patents}</td>
+                      <td className={NUM}>{f.guided}</td>
                       <td className={NUM}>{f.amountLakhs}</td>
                       {showApi ? (
                         <>
@@ -89,6 +95,7 @@ export default async function ResearchDeskPage() {
               </table>
             </TableScroll>
           )}
+          {d.perFaculty.length ? <p className="mt-3 text-sm text-fg-muted">{t("papers.sharedNote")}</p> : null}
         </CardBody>
       </Card>
       <Card>
@@ -116,7 +123,7 @@ export default async function ResearchDeskPage() {
               {d.items.map((i) => (
                 <li key={i.id} className="py-2">
                   <span className="font-medium text-fg">{i.title}</span>
-                  <span className="text-fg-muted"> · {[t(`iqac.researchKind.${i.kind as ResearchKind}`), String(i.year), i.facultyName, i.amountLakhs !== null ? t("duties.research.lakhsN", { lakhs: i.amountLakhs }) : null].filter(Boolean).join(" · ")}</span>
+                  <span className="text-fg-muted"> · {[t(`iqac.researchKind.${(i.detailKind ?? i.kind) as ResearchKind}`), String(i.year), i.facultyName, i.amountLakhs !== null ? t("duties.research.lakhsN", { lakhs: i.amountLakhs }) : null, i.retractedOn ? t("papers.retractedOn", { date: day(i.retractedOn, locale) }) : null].filter(Boolean).join(" · ")}</span>
                 </li>
               ))}
             </ul>

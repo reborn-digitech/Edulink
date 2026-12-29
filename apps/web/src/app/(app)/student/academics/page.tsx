@@ -15,7 +15,9 @@ import { requireRole } from "@/lib/tenancy";
 import { institutionKindOf, isModuleOn } from "@/lib/modules";
 import { isCollegeKind } from "@/lib/institution";
 import { listAbsenceNotes } from "@/lib/absence-notes";
+import { zoneOf } from "@/lib/academics";
 import { studentAcademics } from "@/lib/academics-homes";
+import { formatInZone } from "@/lib/dates";
 import { getLocale, getT } from "@/lib/i18n/server";
 import { AbsenceNotesCard } from "../../parent/attendance/absence-notes";
 import { askCondonationAction } from "./actions";
@@ -36,7 +38,7 @@ export default async function StudentAcademicsPage({ searchParams }: { searchPar
   const [t, locale, streams] = await Promise.all([getT(), getLocale(), streamsOf(ctx.schoolId)]);
   const [on, kind] = await Promise.all([isModuleOn(ctx.schoolId, "ACADEMICS"), institutionKindOf(ctx.schoolId)]);
   if (!on) return <ModuleOff page module="ACADEMICS" t={t} college={isCollegeKind(kind)} />;
-  const [a, awayNotes] = await Promise.all([studentAcademics(ctx), listAbsenceNotes(ctx, ctx.membershipId ?? "")]);
+  const [a, awayNotes, timezone] = await Promise.all([studentAcademics(ctx), listAbsenceNotes(ctx, ctx.membershipId ?? ""), zoneOf(ctx.schoolId ?? "")]);
   const term = a.registration.term;
   const short = a.attendance.filter((x) => !x.eligible);
   return (
@@ -123,7 +125,10 @@ export default async function StudentAcademicsPage({ searchParams }: { searchPar
                       {m.components.map((k) => (
                         <tr key={k.name}>
                           <td className={TD}>{[k.name, t(INTERNAL_KIND_KEY[k.kind]!), k.part ? t("academics.countsTowards", { part: k.part }) : null].filter(Boolean).join(" · ")}</td>
-                          <td className={NUM}>{k.marks === null ? t("academics.absentShort") : `${k.marks} / ${k.maxMarks}`}</td>
+                          <td className={NUM}>
+                            {k.marks === null ? t("academics.absentShort") : `${k.marks} / ${k.maxMarks}`}
+                            {k.corrected ? <span className="block text-xs text-fg-muted">{t("academics.correctionBefore", { date: formatInZone(new Date(k.corrected.at), timezone, { day: "numeric", month: "short", year: "numeric" }, locale), from: k.corrected.from ?? t("academics.correctionNone") })}</span> : null}
+                          </td>
                         </tr>
                       ))}
                     </tbody>

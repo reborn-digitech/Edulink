@@ -72,17 +72,23 @@ Open the session's "Forms" tab. One button offers the next step: "Open the form 
 
 Open the session's "Sittings" tab. "Date sheet" says "Each paper with its halls. Seating is on alternate seats; two papers at one hour may share a hall."
 
-1. Choose the "Course", the "When" (date and time) and the "Minutes", and press "Add paper". Adding a course already on the sheet moves it.
+1. Choose the "Course", the "When" (date and time) and the "Minutes", and press "Add paper". Adding a course already on the sheet moves it. Moved to an hour at which another paper sits on some of the same chairs, it loses its seats and the message says so: seat it again. Once a hall of the paper is marked or closed, its day, time and length stay.
 2. Each paper shows its time, length and "{count} sitting". Under it, add a hall with its "Hall" name and "Seats" (at least two) and press "Add hall".
 3. Press "Seat this paper" to seat it on alternate seats, or "Seat every paper" under "Hall tickets and seating" for all at once. A paper that does not fit says "{count} did not fit: add a hall."
-4. "Seating" opens the paper's plan hall by hall: "Seat {n}" with the student and hall-ticket number, and "{count} without a seat: add a hall" if any.
-5. "Attendance sheet" on a hall is the hall's sheet for its paper as a PDF, with seat, name, answer-book number and a signature column.
+4. "Seating" opens the paper's plan hall by hall: "Seat {n}" with the student and seat number, and "{count} without a seat: add a hall" if any.
+5. "Attendance sheet" on a hall is the hall's sheet for its paper as a PDF, with seat, name, answer-book number and a signature column. Once the hall is marked in the app, it prints what was marked.
+
+Two papers whose times overlap may share a hall: one takes the odd seats, the other the even ones, even when they do not start together. Once anybody of a paper is marked present or absent, its seats are not made again. A student still without a seat is given one under "{count} without a seat" on the paper's "Seating" page, with "Give a seat".
 
 The papers are also what the exam flying squad sees on its desk.
 
 ## How do I issue hall tickets?
 
-Open the session's "Sittings" tab. "Hall tickets and seating" says "{count} approved forms have no hall ticket yet." Press "Issue hall tickets": every approved form without a ticket gets one, numbered, with the photo and a QR to the public check, and the message says "{count} hall tickets issued." The student (and a minor's guardian) opens the PDF from their own exams page; the form on the Forms tab shows the ticket number. Seat first or after; the ticket carries the seats that are built.
+Open the session's "Sittings" tab. "Hall tickets and seating" says "{count} approved forms have no hall ticket yet." Press "Issue hall tickets": every approved form without a ticket gets one, numbered, with a box to stick a photograph in and a QR to the public check, and the message says "{count} hall tickets issued." The student (and a minor's guardian) opens the PDF from their own exams page; the form on the Forms tab shows the ticket number. Seat first or after; the ticket carries the seats that are built.
+
+## How do I put the university's seat numbers on the hall tickets?
+
+At an affiliated college, issue the hall tickets, then open the session's "Sittings" tab, "The university's seat numbers". Paste one line for each student, the PRN, a comma and the seat number, and press "Save the seat numbers". The message counts what was saved and says of each line it could not use why: a PRN that no approved form has, a student without a hall ticket, a number given twice or already another student's. The number is then the "Seat number" on the hall ticket, with the college's own number beside it; the student is told to take a new print. It goes out in the file of forms, in a last column "SEAT_NO", and in the file of results, and it finds the student in the university's result file. To change two students' numbers round, paste both lines together; a PRN with nothing after the comma takes the number off. A closed session takes no more.
 
 ## How do I assign and swap invigilation?
 
@@ -94,18 +100,33 @@ Open the session's "Sittings" tab. Under "Invigilation":
 
 The member of staff sees the duty on their "Exam duties" page. Remuneration for invigilation is recorded separately below.
 
+## How is attendance marked in the hall, and who corrects it?
+
+Whoever watches a hall marks it from their "Exam duties" page; you can mark any hall. Open the paper's "Seating" from the "Sittings" tab and press "Attendance and answer books" under the hall. It opens from the day of the paper, once the sittings have begun.
+
+1. Choose "Present" or "Absent" for each student and type the number printed on the "Answer book", and any "Supplements" with a comma between two. A number that another seat already has is shown there; it is not refused.
+2. Press "Save" as often as you like. "Save, and mark the rest present" marks everybody still open.
+3. Press "Save and close the hall" once everybody is marked, then print the "Packing slip": the present with their book numbers and the absent, by seat number and without names. The seat number is the one on the hall ticket: the university's where you pasted it, else the college's own.
+4. After closing only you can correct a seat, until the results are published. "Open the hall again", with a reason, gives it back to its invigilators, who are told.
+5. On the paper's "Seating" page, "Blank answer books of this paper" keeps how many were "Received", "Used", "Spoilt" and "Left". Where they do not add up the page says so.
+
+The "Marks" tab shows beside each student what the hall says: "Absent in the hall", or the number of the answer book. It refuses no mark and types none. Students of other colleges who sit at your centre, and the centre's bill, are not kept here.
+
 ## How do I record a case of unfair means and the committee's decision?
 
-Open the session's "Sittings" tab, "Unfair means".
+Open the session's "Sittings" tab, "Unfair means". Choose the "Paper", the "Student" (any student sitting the session) and "What was found", write "What happened" and press "Record a case". The case gets a number and opens on a page of its own, which you and the principal alone read. A case the flying squad reported is there already, in the squad's words. Where the student had an open case on that paper, what the squad wrote is a "Note of the exam cell" on it, in the member's name.
 
-1. Choose the "Paper" and the "Student" (any student sitting the session), write "What happened" and press "Record a case".
-2. When the committee has met, choose the "Committee's decision" ("No action", "Warning", "Paper cancelled", "Whole session cancelled" or "Debarred from the next session"), write the committee's "Note" and press "Record".
+1. Under "Enter a step" enter each thing that is done, with its day: "Taken from the student", "Notice to the student", "The student's reply" when it comes on paper, the "Hearing" with who sits at it, and a "Note of the exam cell". You can add a "Paper or photograph" to each. The student is told of a notice and of a hearing, and from then on reads the report and the steps, but not your notes, who sits at the hearing or its paper. Do not name another student in them.
+2. Under "Decide the case" choose the "Committee's decision" ("No action", "Warning", "Paper cancelled", "Whole session cancelled" or "Debarred from the next session"), give the day and the words, and press "Record". Whoever reported the case cannot decide it: another controller or the principal does. Where the college has nobody else, the page says so and the office is told: ask it to give a second person the post of exam controller. The page says what the record lacks, such as a notice or a hearing.
+3. When the student appeals, or you enter an "Appeal" that came on paper, the same place says "Decide the appeal".
 
-The decision is recorded once and cannot be changed. The flying squad's desk lists each case as "Waiting for the committee" or "Decided", without the note.
+A wrong step is struck out with its reason and stays readable; when it is a hearing, the student is told that it is taken back. A decision is never struck out: "Put a new decision in its place" enters another, and the earlier one stays on the record. If the results were published before a decision that changes them, compute them again and publish the corrected run.
+
+The page counts the days since the report. Five years after the last decision the report, the steps and the papers are deleted; the number, what was found and the decision stay. If a court, the police or a council asks for the case, say so under "How long this case is kept".
 
 ## How do I record remuneration?
 
-Open the session's "Sittings" tab, "Remuneration": "A record of what is owed; the college pays it outside the app." Choose the "Member of staff", "For" ("Paper setter", "Moderator", "Invigilator" or "Assessor"), "How many" and the "Rate (₹)", and press "Save". The line reads "{count} × {rate} = {amount} · duties on record: {duties}", the last figure being the duties the session holds for that person, so a count that differs from it is yours to explain. The member of staff sees the same line on their "Exam duties" page under "Remuneration", with the same words: "A record of what is owed; the college pays it outside the app." No money moves and nothing reaches payroll; it is a record for the college's own accounts.
+Open the session's "Sittings" tab, "Remuneration": "A record of what is owed; the college pays it outside the app." Choose the "Member of staff", "For" ("Paper setter", "Moderator", "Invigilator" or "Assessor"), "How many" and the "Rate (₹)", and press "Save". The line reads "{count} × {rate} = {amount} · duties on record: {duties}", the last figure being the duties the session holds for that person, so a count that differs from it is yours to explain. Somebody who has left the college is given no new duty, and stays in this list, marked "(no longer at the college)", if they worked at the session or left after it was made, so that they can still be paid. The member of staff sees the same line on their "Exam duties" page under "Remuneration", with the same words: "A record of what is owed; the college pays it outside the app." No money moves and nothing reaches payroll; it is a record for the college's own accounts.
 
 ## How do I enter marks, or import the university's result file?
 
@@ -113,7 +134,7 @@ Open the session's "Marks" tab. "Marks by course" shows each course of the appro
 
 1. Each row shows the student, the "Internal" marks (from the HOD's lock; "(university's)" when they came from the file instead), "Entry one", "Entry two" and the standing "External" mark with its version, or "Waiting" or "Entries differ".
 2. Type each mark in "Your entry" ("marks or AB") and press "Save my entry". A mark outside the paper's range is refused with the student's name, at that student's box, and the rest of what you typed stays. A mark stands only when two people's entries agree; the office may make the second entry. The message says "Saved: {matched} agree, {mismatched} differ, {pending} wait for a second entry."
-3. Or paste the university's file under "The university's result file": "Paste the CSV with a header row naming PRN, SEAT_NO, COURSE_CODE, INTERNAL and EXTERNAL; AB is absent. Rows that match nobody are listed." Press "Import". The message counts "{created} written, {updated} rewritten, {unchanged} unchanged, {unmatched} not written."
+3. Or paste the university's file under "The university's result file": "Paste the CSV with a header row naming PRN, SEAT_NO, COURSE_CODE, INTERNAL and EXTERNAL; AB is absent. Rows that match nobody are listed. With the columns TOTAL and GRADE, the university's own total and grade are kept and compared on the Results tab; they change no mark." Press "Import". The message counts "{created} written, {updated} rewritten, {unchanged} unchanged, {unmatched} not written." A total that is no plain number, as "70/100", is not kept: the message names those lines, and their marks are read all the same.
 
 Entries are taken while the session is in sittings or assessment and before publication. The file is reconciled student by student by PRN or seat number; a row whose student was entered twice by hand is refused with "These marks were entered twice by hand; correct them there."
 
@@ -145,7 +166,11 @@ Open the session's "Results" tab. "Result runs" says "Each run is kept. Publishi
 4. Press "Publish". The students are told; the session becomes "Published"; backlogs open for each failed course and the term's credits wait for the Academic Bank.
 5. "Results for the university" cuts the run as a CSV on the export page.
 
-After publication a new run needs "Why a new run", and a run that changes a published result is the principal's to publish: beside it the page says "This run corrects a published result: the principal publishes it." The placement cell reads the published CGPA; the IQAC's predictor counts the passes.
+A run cannot be published while a student in it has an unfair-means case that nobody has decided, also one opened after the run was computed: decide it, or hold that result back and compute again. After publication a new run needs "Why a new run", and a run that changes a published result is the principal's to publish: beside it the page says "This run corrects a published result: the principal publishes it." The placement cell reads the published CGPA; the IQAC's predictor counts the passes.
+
+### How do I check the results against the university's own total and grade?
+
+If the result file had the columns TOTAL and GRADE, the session's "Results" tab has a card, "The university's total and grade". It compares them with the run you are reading and says "Different: {count}, of {compared} compared with run {number}."; the list below shows the university's total and grade beside this run's, fifty to a page. Nothing is changed by it. Look into each difference; if a mark is wrong here, correct the mark and compute again. A result that is not in the run, as one held back, is only counted. A file imported again replaces the total and grade it gives anew.
 
 ### How do I publish when one student's mark or case is still open?
 
@@ -172,7 +197,11 @@ A session whose courses all go by their schemes is published as described above.
 
 Open the session's "Marks" tab with the course chosen; after publication the card "Correct a published mark" appears: "A new version with your reason; then compute a new run." Choose the "Student", type the new "External" mark, write the "Reason" and press "Correct". The message says "Corrected as a new version; compute a new run." Then compute the run on the Results tab, and the principal publishes it. A revaluation that changes marks does the same; the Results tab warns "Revaluations that changed marks and wait for a corrected run: {count}."
 
-In a course that has its own table of marks and several examination parts, choose the "Examination part" too: that part alone changes and the others stay as they are. A mark carried from an earlier session is corrected in the session it was won in, and marks the college gives are not corrected here. Grace approved to pass the course goes along with a corrected mark, and comes off when the course now passes without it or no longer passes with it.
+In a course that has its own table of marks and several examination parts, choose the "Examination part" too: that part alone changes and the others stay as they are. A mark carried from an earlier session is corrected in the session it was won in, and marks the college gives are corrected by the course's teacher and head on their "Internal marks" tab, not here. Grace approved to pass the course goes along with a corrected mark, and comes off when the course now passes without it or no longer passes with it.
+
+### What do I do when an internal mark is corrected after the result?
+
+"Corrections of internal marks" on `/exam-cell` lists the requests that wait for the controller of examinations: those for a mark whose result is out, those the head of department asked for, and those of a department that has no head. One that you asked for yourself waits for another controller or, where the college has none, for the principal, who answers it on the same page. Press "Agree", or type a note and press "Refuse". The published result does not move by itself: the correction stays on the card with the session it belongs to until you press "Open the results", compute a corrected run with its reason, and the principal publishes it. Where the university's own file gave a different internal figure, that figure stands and the card asks for nothing. Importing the university's file again does not bring the old total back: where its internal mark is the college's own from before the correction, the corrected one stays, and the message names those lines.
 
 ## How do I conduct the college's own papers (autonomous)?
 
@@ -233,9 +262,15 @@ Open `/exam-cell/after`. "Academic Bank of Credits" lists each student's term cr
 
 Open `/exam-cell/analytics` ("Results analytics"): "Pass rates from published results only: the students who sat the paper, at their first attempt." The line of a run on the session's results page gives the same pass rate, of those who sat. Choose a term from the row of terms. "First year" reads "{appeared} appeared · {wentOn} went on · mean SGPA of those who went on {mean} · index {api} · passed without a backlog {rate}%", for the academic year of the term you chose; a figure not known yet is left out. NBA's academic performance index is the mean SGPA of the students who went on to the second year, times the share of those who appeared; a student who passed, or who keeps terms with ATKT, has gone on. Of ten who appeared, six passed and two kept terms: eight went on, and a mean of 7.5 gives 7.5 × 0.8 = 6.0. Who went on is known once every programme's results of the year's last semester are published; until then the card says so. The mean and the index are shown when five or more went on. The accreditation report works its first-year figure out in the same way, for one programme; here it is the whole college. The students of a certificate of one semester have no second year to go on to and are left out; the card says so. A student absent from a paper has not appeared for it, and an old paper sat again is not counted. "By course", "By faculty" and "By division" list "{passed} of {appeared} passed" with the rate; "Over sessions" gives each published session's rate. Until somebody has sat a paper of a published result each reads "No published results yet."
 
+### How do I read the results by programme, gender and category, or draw a rank list?
+
+The tables above "By course" count students, not papers: how many sat this term's main examination, and how many passed every paper of the term's own. A student kept from a paper, or whose form was not sent, did not pass all; an old paper on the same form changes nothing. "Final year by programme" is for the academic year of the term and is counted as the accreditation reports count it. A group of fewer than five students reads "Not shown", and so does the next group where the small one's result could be worked out from it. "By gender" and "By social category" are shown to the exam cell, the IQAC coordinator and the principal, not to the office.
+
+Press a programme to see its grades and its rank list, semester by semester: the students who passed every paper of their form, best average first, by SGPA or, where the scheme classes by percentage, by marks. Equal averages share a place. The page says how many sat and are not in the list. A result held back is in no figure and in no list; it comes in when the corrected run is published, and places can change. "Save the analysis" gives the term's tables as a CSV file, without the list over sessions, the first-year figures and the one programme's grades; "Save the rank list" gives the rank list as another. The IQAC coordinator reads no rank list.
+
 ## How do I read the flying squad's desk?
 
-Open `/duties/exam-squad` ("Exam flying squad"). You read what the squad's members log: "Papers" from two days ago to sixty days ahead with their halls and visit counts, "The squad's visits" newest first, each "All in order" or "Something found" with its note, and "Cases of unfair means" as you entered them. A visit that found something tells the exam controllers. Only a faculty member or HOD holding the squad duty logs a visit; the office gives that duty. "No paper is being sat" offers "Exam cell" to schedule the papers.
+Open `/duties/exam-squad` ("Exam flying squad"). You read what the squad's members log: "Papers" from two days ago to sixty days ahead with their halls and visit counts, "The squad's visits" newest first, each "All in order" or "Something found" with its note, and "Cases of unfair means" with how each stands and a link to its page. A visit that found something tells the exam controllers, and opens a case for each student the squad names. Where a student named has an open case already, the visit says "What was written stands on a case that was open already" with its number, and you read the words there. Where it names nobody, choose the "Student it was found on" beside the visit and press "Open a case"; for a student with an open case that enters the words on it. If you strike the squad's words off a case because it was the wrong student's, the choice stands beside the visit again. Only a faculty member or HOD holding the squad duty logs a visit; the office gives that duty. "No paper is being sat" offers "Exam cell" to schedule the papers.
 
 ## How do I answer a point the office has named me on?
 

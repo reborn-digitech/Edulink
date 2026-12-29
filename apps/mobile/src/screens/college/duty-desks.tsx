@@ -3,6 +3,7 @@ import { Pressable, View } from "react-native";
 import { useRouter } from "expo-router";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import {
+  academicYearOf,
   academicYearWindow,
   corpsDeskSchema,
   examSquadDeskSchema,
@@ -11,6 +12,7 @@ import {
   practicalSavedSchema,
   practicalSheetSchema,
   researchDeskSchema,
+  RESEARCH_DETAIL_KINDS,
   RESEARCH_KINDS,
   savedForExperiment,
   streamRecordsCountSchema,
@@ -31,10 +33,11 @@ import { api } from "@/lib/api";
 import { unwrap } from "@/lib/query";
 import { useLocale, useT } from "@/lib/i18n";
 import { usePrivateScreen } from "@/lib/private-screen";
-import { useSession } from "@/lib/session";
+import { useRole, useSession } from "@/lib/session";
 import { useTheme } from "@/lib/theme";
 import { Chips, MultiChips } from "../staff/shared";
-import { formatDateKey } from "../family/shared";
+import { Confirm, formatDateKey, openWeb } from "../family/shared";
+import { closedWords, useActivityDays, useActivityLines, YearChips, yearWords } from "../iqac/activity-row";
 import { todayKey } from "../teacher/support";
 import { formatDate, formatDateTime } from "@/lib/dates";
 
@@ -526,38 +529,43 @@ const CORPS_META: Record<CorpsCode, { duty: DutyCode; title: TranslationKey; int
   NCC: { duty: "NCC_OFFICER", title: "duties.corps.nccTitle", intro: "duties.corps.nccIntro", icon: "flag" },
 };
 
-/** The NSS or NCC officer's desk: GET /api/v1/duties/nss or /ncc. The enrolled with this year's hours, the activities; the officer records an activity with its hours, camp and who took part. */
+/** The NSS or NCC officer's desk: GET /api/v1/duties/nss or /ncc. The enrolled with this year's hours, the activities; the officer records an activity with its hours, camp and who took part, and puts one right. An earlier year is chosen above the figures. */
 export function CorpsScreen({ corps }: { corps: CorpsCode }) {
   const t = useT();
+  const [year, setYear] = useState<number | undefined>(undefined);
   const { locale } = useLocale();
   const meta = CORPS_META[corps];
   const guard = useDeskGuard(meta.duty, "IQAC", ["ADMIN", "PRINCIPAL"]);
+  const asked = year === undefined ? "" : `?year=${year}`;
   const desk = useQuery({
-    queryKey: ["duties", "corps", corps],
+    queryKey: ["duties", "corps", corps, year ?? null],
     enabled: guard.holds && guard.on,
-    queryFn: async () => corpsDeskSchema.parse(unwrap(corps === "NSS" ? await api().get("/api/v1/duties/nss") : await api().get("/api/v1/duties/ncc"))),
+    queryFn: async () => corpsDeskSchema.parse(unwrap(corps === "NSS" ? await api().get(`/api/v1/duties/nss${asked}`) : await api().get(`/api/v1/duties/ncc${asked}`))),
   });
   const title = t(meta.title);
   const refused = refusal(guard, title, t);
   if (refused) return refused;
   const d = desk.data;
+  const now = d?.current !== false;
+  const words = d ? yearWords(d.year) : "";
   return (
     <Screen title={title} description={d ? t(meta.intro, { hours: d.hoursPerYear }) : undefined} refreshing={desk.isRefetching} onRefresh={() => void desk.refetch()}>
       {desk.isPending ? <Loading /> : null}
       {desk.isError ? <Failed message={desk.error.message} onRetry={() => void desk.refetch()} /> : null}
       {d ? (
         <>
+          <YearChips years={d.years ?? []} year={d.year} onChange={setYear} />
           <StatRow>
-            <Stat label={t("duties.corps.statEnrolled")} value={d.enrolled.length} />
-            <Stat label={t("duties.corps.statActivities")} value={d.summary.activities} />
-            <Stat label={t("duties.corps.statHours")} value={d.summary.hours} />
+            <Stat label={t(now ? "duties.corps.statEnrolled" : "duties.corps.statEnrolledPast")} value={d.enrolled.length} />
+            <Stat label={t(now ? "duties.corps.statActivities" : "duties.corps.statActivitiesPast")} value={d.summary.activities} />
+            <Stat label={t(now ? "duties.corps.statHours" : "duties.corps.statHoursPast")} value={d.summary.hours} />
             <Stat label={t("duties.corps.statCamps")} value={d.summary.camps} />
           </StatRow>
           <Card title={t("duties.corps.enrolledTitle")}>
             <Text variant="sm" tone="muted">
-              {t("duties.corps.enrolledBody", { hours: d.hoursPerYear })}
+              {now ? t("duties.corps.enrolledBody", { hours: d.hoursPerYear }) : t("duties.corps.enrolledBodyPast", { hours: d.hoursPerYear, year: words })}
             </Text>
-            {d.enrolled.length === 0 ? <Text tone="muted">{t("duties.corps.noneEnrolledPhone")}</Text> : null}
+            {d.enrolled.length === 0 ? <Text tone="muted">{now ? t("duties.corps.noneEnrolledPhone") : t("duties.corps.noneEnrolledPast", { year: words })}</Text> : null}
             {d.enrolled.map((e) => (
               <Row key={e.studentMembershipId} icon="user" title={e.name} caption={[e.unit || null, formatDateKey(e.enrolledOn, locale), `${t("duties.corps.colHours")}: ${e.hours}`, e.hours >= d.hoursPerYear ? t("duties.corps.metHours") : null].filter(Boolean).join(" · ")} />
             ))}
@@ -571,59 +579,124 @@ export function CorpsScreen({ corps }: { corps: CorpsCode }) {
           ) : null}
           <Card title={t("duties.corps.activitiesTitle")}>
             <Text variant="sm" tone="muted">
-              {t("duties.corps.activitiesBody")}
+              {now ? t("duties.corps.activitiesBody") : t("duties.corps.activitiesBodyPast", { year: words })}
             </Text>
-            {d.activities.length === 0 ? <Text tone="muted">{t("duties.corps.noActivities")}</Text> : null}
+            {d.activities.length === 0 ? <Text tone="muted">{now ? t("duties.corps.noActivities") : t("duties.corps.noActivitiesPast", { year: words })}</Text> : null}
             {d.activities.map((a) => (
-              <Row key={a.id} icon={meta.icon} title={a.title} caption={[t("duties.corps.activityLine", { day: formatDateKey(a.at, locale), hours: a.hours, count: a.participants }), a.camp ? t("duties.corps.camp") : null, a.nationalDay ? t("duties.corps.nationalDay") : null].filter(Boolean).join(" · ")} />
+              <CorpsActivity key={`${a.id}:${a.version ?? ""}`} corps={corps} a={a} desk={d} onSaved={() => desk.refetch()} />
             ))}
           </Card>
-          {d.canEdit && d.enrolled.length > 0 ? <ActivityForm corps={corps} enrolled={d.enrolled} left={(d.left ?? []).filter((e) => e.leftOn >= academicYearWindow(d.year).from)} onSaved={() => desk.refetch()} /> : null}
+          {d.canEdit && d.enrolled.length > 0 ? <ActivityForm key={d.year} corps={corps} desk={d} onSaved={() => desk.refetch()} /> : null}
         </>
       ) : null}
     </Screen>
   );
 }
 
-function ActivityForm({ corps, enrolled, left, onSaved }: { corps: CorpsCode; enrolled: CorpsDesk["enrolled"]; /** Who left this year: offered for an activity they went to before it, and not ticked. */ left: NonNullable<CorpsDesk["left"]>; onSaved: () => unknown }) {
+type CorpsActivityRow = CorpsDesk["activities"][number];
+
+/** One activity of the unit: pressed, it says the rest, and the officer corrects it or takes it off after one ask. */
+function CorpsActivity({ corps, a, desk, onSaved }: { corps: CorpsCode; a: CorpsActivityRow; desk: CorpsDesk; onSaved: () => unknown }) {
+  const t = useT();
+  const th = useTheme();
+  const [open, setOpen] = useState<"" | "MORE" | "EDIT" | "REMOVE">("");
+  const days = useActivityDays();
+  const lines = useActivityLines()(a);
+  const editable = desk.canEdit && a.hours > 0 && !a.closedBy && Boolean(a.version);
+  const closed = desk.canEdit ? closedWords(t, a) : null;
+  const remove = useWrite(
+    async () => streamRecordsIdSchema.parse(unwrap(corps === "NSS" ? await api().post(`/api/v1/duties/nss/activities/${a.id}/remove`, {}) : await api().post(`/api/v1/duties/ncc/activities/${a.id}/remove`, {}))),
+    () => t("duties.corps.activityRemoved"),
+    onSaved,
+  );
+  const caption = [t("duties.corps.activityLine", { day: days(a), hours: a.hours, count: a.participants }), a.camp ? t("duties.corps.camp") : null, a.nationalDay ? t("duties.corps.nationalDay") : null].filter(Boolean).join(" · ");
+  if (!lines.length && !editable && !closed) return <Row icon={CORPS_META[corps].icon} title={a.title} caption={caption} />;
+  return (
+    <View>
+      <Row icon={CORPS_META[corps].icon} title={a.title} caption={caption} onPress={() => setOpen((o) => (o === "" ? "MORE" : ""))} />
+      {open === "" ? null : (
+        <View style={{ gap: th.space[2], paddingBottom: th.space[3] }}>
+          {lines.map((l) => (
+            <Text key={l} variant="sm">
+              {l}
+            </Text>
+          ))}
+          {closed ? (
+            <Text variant="sm" tone="muted">
+              {closed}
+            </Text>
+          ) : null}
+          {editable && open === "MORE" ? (
+            <>
+              <Button label={t("iqac.activityDetail.change")} accessibilityLabel={t("iqac.activityDetail.changeTitle", { title: a.title })} variant="secondary" onPress={() => setOpen("EDIT")} />
+              <Button label={t("iqac.removeResearch")} accessibilityLabel={`${t("iqac.removeResearch")}: ${a.title}`} variant="ghost" onPress={() => setOpen("REMOVE")} />
+            </>
+          ) : null}
+          {open === "REMOVE" ? <Confirm question={t("duties.corps.removeActivityAsk", { title: a.title, day: days(a) })} confirmLabel={t("iqac.removeResearch")} busy={remove.isPending} onConfirm={() => remove.mutate(undefined)} onCancel={() => setOpen("MORE")} /> : null}
+          {editable && open === "EDIT" ? <ActivityForm corps={corps} desk={desk} a={a} onSaved={onSaved} onClose={() => setOpen("MORE")} /> : null}
+        </View>
+      )}
+    </View>
+  );
+}
+
+const countOf = (text: string): number | null => (text.trim() === "" ? null : Number(text.trim()));
+
+/** A new activity of the unit, or `a` put right. What only the web's form asks (sponsor, budget, themes, goals) is sent back as it was. */
+function ActivityForm({ corps, desk, a, onSaved, onClose }: { corps: CorpsCode; desk: CorpsDesk; a?: CorpsActivityRow; onSaved: () => unknown; onClose?: () => void }) {
   const t = useT();
   const { locale } = useLocale();
-  const [title, setTitle] = useState("");
-  const [day, setDay] = useState(todayKey());
-  const [hours, setHours] = useState("4");
-  const [camp, setCamp] = useState(false);
-  const [nationalDay, setNationalDay] = useState(false);
-  const [turned, setTurned] = useState<string[]>([]);
-  const participants = [...enrolled.map((e) => e.studentMembershipId).filter((id) => !turned.includes(id)), ...left.map((e) => e.studentMembershipId).filter((id) => turned.includes(id))];
-  const h = Number(hours.trim().replace(",", "."));
-  const hoursBad = !/^\d+([.,]\d+)?$/.test(hours.trim()) || h < 0.5 || h > 240;
-  const ready = title.trim().length >= 2 && /^\d{4}-\d{2}-\d{2}$/.test(day) && !hoursBad;
+  // Who left this year is offered for an activity they went to before it, and not ticked.
+  const left = (desk.left ?? []).filter((e) => e.leftOn >= academicYearWindow(desk.year).from);
+  const people = [...desk.enrolled.map((e) => ({ value: e.studentMembershipId, label: e.name })), ...left.map((e) => ({ value: e.studentMembershipId, label: `${e.name} · ${t("duties.corps.leftOn", { day: formatDateKey(e.leftOn, locale) })}` }))];
+  const fresh = { title: a?.title ?? "", day: a?.at ?? (desk.current === false ? "" : todayKey()), endsOn: a?.endsOn ?? "", hours: a ? String(a.hours) : "4", camp: a?.camp ?? false, nationalDay: a?.nationalDay ?? false, place: a?.detail?.place ?? "", partner: a?.detail?.partner ?? "", men: String(a?.detail?.men ?? ""), women: String(a?.detail?.women ?? ""), outcome: a?.detail?.outcome ?? "", participants: a ? (a.participantIds ?? []) : desk.enrolled.map((e) => e.studentMembershipId) };
+  const [f, setF] = useState(fresh);
+  const set = (more: Partial<typeof fresh>) => setF((o) => ({ ...o, ...more }));
+  const h = Number(f.hours.trim().replace(",", "."));
+  const hoursBad = !/^\d+([.,]\d+)?$/.test(f.hours.trim()) || h < 0.5 || h > 240;
+  const dayGood = (d: string) => /^\d{4}-\d{2}-\d{2}$/.test(d);
+  const ready = f.title.trim().length >= 2 && dayGood(f.day) && (f.endsOn.trim() === "" || dayGood(f.endsOn.trim())) && [f.men, f.women].every((n) => /^\d*$/.test(n.trim())) && !hoursBad;
   const save = useWrite(
     async () => {
-      const body = { title: title.trim(), at: day, hours: h, camp, participantMembershipIds: participants, ...(nationalDay ? { nationalDay } : {}) };
-      return streamRecordsIdSchema.parse(unwrap(corps === "NSS" ? await api().post("/api/v1/duties/nss/activities", body) : await api().post("/api/v1/duties/ncc/activities", body)));
+      const detail = { ...a?.detail, place: f.place.trim(), partner: f.partner.trim(), men: countOf(f.men), women: countOf(f.women), outcome: f.outcome.trim() };
+      const said = Object.values(detail).some((v) => v !== null && v !== "");
+      const body = { title: f.title.trim(), at: f.day, hours: h, camp: f.camp, participantMembershipIds: f.participants, ...(f.nationalDay ? { nationalDay: true } : {}), ...(a ? { endsOn: f.endsOn.trim() || null, detail, version: a.version } : { ...(f.endsOn.trim() ? { endsOn: f.endsOn.trim() } : {}), ...(said ? { detail } : {}) }) };
+      // Each address is written whole: the check of the app's calls against the API document reads them from this text.
+      const sent = a
+        ? corps === "NSS" ? await api().post(`/api/v1/duties/nss/activities/${a.id}`, body) : await api().post(`/api/v1/duties/ncc/activities/${a.id}`, body)
+        : corps === "NSS" ? await api().post("/api/v1/duties/nss/activities", body) : await api().post("/api/v1/duties/ncc/activities", body);
+      return streamRecordsIdSchema.parse(unwrap(sent));
     },
-    () => t("duties.corps.activitySaved"),
+    () => {
+      const said = t(a ? "iqac.activityDetail.changed" : "duties.corps.activitySaved");
+      // Of another year than the one shown, it is not in the list that the reader looks at next.
+      const year = academicYearOf(f.day);
+      return year === desk.year ? said : `${said} ${t("duties.corps.activitySavedIn", { year: yearWords(year) })}`;
+    },
     () => {
       // The whole form starts afresh: a national day left switched on would mark the next activity one too.
-      setTitle("");
-      setDay(todayKey());
-      setHours("4");
-      setCamp(false);
-      setNationalDay(false);
-      setTurned([]);
+      if (!a) setF(fresh);
       return onSaved();
     },
   );
+  const date = { placeholder: "YYYY-MM-DD", autoCapitalize: "none", keyboardType: "numbers-and-punctuation", maxLength: 10 } as const;
+  const label = t(a ? "iqac.activityDetail.save" : "duties.corps.addActivity");
   return (
-    <Card title={t("duties.corps.addActivity")}>
-      <Field label={t("duties.corps.fieldTitle")} value={title} onChangeText={setTitle} maxLength={160} />
-      <Field label={t("duties.corps.fieldDay")} value={day} onChangeText={setDay} placeholder="YYYY-MM-DD" autoCapitalize="none" keyboardType="numbers-and-punctuation" />
-      <Field label={t("duties.corps.fieldHours")} value={hours} onChangeText={setHours} keyboardType="decimal-pad" maxLength={5} error={hoursBad ? t("duties.corps.refuseHours") : null} />
-      <SwitchRow label={t("duties.corps.fieldCamp")} value={camp} onChange={setCamp} />
-      <SwitchRow label={t("duties.corps.fieldNationalDay")} value={nationalDay} onChange={setNationalDay} />
-      <MultiChips label={t("duties.corps.fieldParticipants")} values={participants} options={[...enrolled.map((e) => ({ value: e.studentMembershipId, label: e.name })), ...left.map((e) => ({ value: e.studentMembershipId, label: `${e.name} · ${t("duties.corps.leftOn", { day: formatDateKey(e.leftOn, locale) })}` }))]} onToggle={(id) => setTurned((o) => toggle(o, id))} />
-      <Button label={t("duties.corps.addActivity")} busy={save.isPending} disabled={!ready} onPress={() => save.mutate(undefined)} />
+    <Card title={a ? t("iqac.activityDetail.changeTitle", { title: a.title }) : t("duties.corps.addActivity")}>
+      <Field label={t("duties.corps.fieldTitle")} value={f.title} onChangeText={(title) => set({ title })} maxLength={160} />
+      <Field label={t("duties.corps.fieldDay")} value={f.day} onChangeText={(day) => set({ day })} {...date} />
+      <Field label={t("iqac.activityDetail.endsOnField")} value={f.endsOn} onChangeText={(endsOn) => set({ endsOn })} {...date} />
+      <Field label={t("duties.corps.fieldHours")} value={f.hours} onChangeText={(hours) => set({ hours })} keyboardType="decimal-pad" maxLength={5} error={hoursBad ? t("duties.corps.refuseHours") : null} />
+      <SwitchRow label={t("duties.corps.fieldCamp")} value={f.camp} onChange={(camp) => set({ camp })} />
+      <SwitchRow label={t("duties.corps.fieldNationalDay")} value={f.nationalDay} onChange={(nationalDay) => set({ nationalDay })} />
+      <MultiChips label={t("duties.corps.fieldParticipants")} values={f.participants} options={people} onToggle={(id) => set({ participants: toggle(f.participants, id) })} />
+      <Field label={t("iqac.activityDetail.placeField")} value={f.place} onChangeText={(place) => set({ place })} maxLength={200} />
+      <Field label={t("iqac.activityDetail.partnerField")} hint={t("iqac.activityDetail.partnerHint")} value={f.partner} onChangeText={(partner) => set({ partner })} maxLength={200} />
+      <Field label={t("iqac.activityDetail.menField")} hint={t("iqac.activityDetail.headsHintUnit")} value={f.men} onChangeText={(men) => set({ men })} keyboardType="number-pad" maxLength={6} />
+      <Field label={t("iqac.activityDetail.womenField")} value={f.women} onChangeText={(women) => set({ women })} keyboardType="number-pad" maxLength={6} />
+      <Field label={t("iqac.activityDetail.outcomeField")} hint={t("iqac.activityDetail.outcomeHint")} value={f.outcome} onChangeText={(outcome) => set({ outcome })} multiline maxLength={2000} />
+      <Button label={label} busy={save.isPending} disabled={!ready} onPress={() => save.mutate(undefined)} />
+      {onClose ? <Button label={t("iqac.activityDetail.close")} variant="secondary" disabled={save.isPending} onPress={onClose} /> : null}
     </Card>
   );
 }
@@ -633,6 +706,7 @@ function ActivityForm({ corps, enrolled, left, onSaved }: { corps: CorpsCode; en
 /** The research dean's read: GET /api/v1/duties/research. The figures, each teacher's research and API-score inputs, the register by year. */
 export function ResearchDeskScreen() {
   const t = useT();
+  const { locale } = useLocale();
   const guard = useDeskGuard("RESEARCH_DEAN", "IQAC", ["ADMIN", "PRINCIPAL"]);
   const desk = useQuery({ queryKey: ["duties", "research"], enabled: guard.holds && guard.on, queryFn: async () => researchDeskSchema.parse(unwrap(await api().get("/api/v1/duties/research"))) });
   const title = t("duties.research.title");
@@ -642,7 +716,7 @@ export function ResearchDeskScreen() {
   // The whole register's figures; an older server sends none, and its years are then added up here, never today's teachers.
   const sum = (of: (y: NonNullable<typeof d>["byYear"][number]) => number) => Math.round((d?.byYear ?? []).reduce((a, y) => a + of(y), 0) * 100) / 100;
   const totals = d ? (d.totals ?? { items: d.items.length, publications: sum((y) => y.publications), projects: sum((y) => y.projects), amountLakhs: sum((y) => y.amountLakhs), fromYear: null, toYear: null, seedGrants: undefined }) : null;
-  const kind = (k: string) => ((RESEARCH_KINDS as readonly string[]).includes(k) ? t(`iqac.researchKind.${k}` as TranslationKey) : k);
+  const kind = (k: string) => (([...RESEARCH_KINDS, ...RESEARCH_DETAIL_KINDS] as readonly string[]).includes(k) ? t(`iqac.researchKind.${k}` as TranslationKey) : k);
   return (
     <Screen title={title} description={t(d?.perFaculty.some((f) => f.apiScoreInputs !== null) ? "duties.research.intro" : "duties.research.introDuty")} refreshing={desk.isRefetching} onRefresh={() => void desk.refetch()}>
       {desk.isPending ? <Loading /> : null}
@@ -665,11 +739,21 @@ export function ResearchDeskScreen() {
               {t("duties.research.totalsNote", { years: totals.fromYear === totals.toYear ? String(totals.fromYear) : `${totals.fromYear}–${totals.toYear}` })}
             </Text>
           ) : null}
+          {d.items.some((i) => i.retractedOn) ? (
+            <Text variant="sm" tone="muted">
+              {t("papers.retractedBelow")}
+            </Text>
+          ) : null}
           <Card title={t("duties.research.facultyTitle")}>
             <Text variant="sm" tone="muted">
               {t(d.perFaculty.some((f) => f.apiScoreInputs !== null) ? "duties.research.facultyBody" : "duties.research.facultyBodyDuty")}
             </Text>
             {d.perFaculty.length === 0 ? <Text tone="muted">{t("duties.research.noFaculty")}</Text> : null}
+            {d.perFaculty.some((f) => f.patents !== undefined) ? (
+              <Text variant="sm" tone="muted">
+                {t("papers.sharedNote")}
+              </Text>
+            ) : null}
             {d.perFaculty.map((f) => (
               <Row
                 key={f.membershipId}
@@ -679,6 +763,9 @@ export function ResearchDeskScreen() {
                   `${t("duties.research.colPublications")} ${f.publications}`,
                   `${t("duties.research.colBooks")} ${f.books}`,
                   `${t("duties.research.colProjects")} ${f.projects}`,
+                  // An older server counts neither.
+                  ...(f.patents === undefined ? [] : [`${t("papers.colPatents")} ${f.patents}`]),
+                  ...(f.guided === undefined ? [] : [`${t("papers.colGuided")} ${f.guided}`]),
                   t("duties.research.lakhsN", { lakhs: f.amountLakhs }),
                   // The API score is the office's and the head's (A3-S-11): null to the duty's holder.
                   ...(f.apiScoreInputs
@@ -699,7 +786,7 @@ export function ResearchDeskScreen() {
             ))}
             {d.items.length === 0 ? <Text tone="muted">{t("duties.research.noItemsBody")}</Text> : null}
             {d.items.map((i) => (
-              <Row key={i.id} title={i.title} caption={[kind(i.kind), String(i.year), i.facultyName, i.amountLakhs !== null ? t("duties.research.lakhsN", { lakhs: i.amountLakhs }) : null].filter(Boolean).join(" · ")} />
+              <Row key={i.id} title={i.title} caption={[kind(i.detailKind ?? i.kind), String(i.year), i.facultyName, i.amountLakhs !== null ? t("duties.research.lakhsN", { lakhs: i.amountLakhs }) : null, i.retractedOn ? t("papers.retractedOn", { date: formatDateKey(i.retractedOn, locale) }) : null].filter(Boolean).join(" · ")} />
             ))}
           </Card>
         </>
@@ -717,12 +804,15 @@ export function ExamSquadScreen() {
   const t = useT();
   const { locale } = useLocale();
   const guard = useDeskGuard("EXAM_SQUAD", "EXAMS", ["ADMIN", "PRINCIPAL", "EXAM_CONTROLLER"]);
+  const role = useRole();
   const desk = useQuery({ queryKey: ["duties", "exam-squad"], enabled: guard.holds && guard.on, queryFn: async () => examSquadDeskSchema.parse(unwrap(await api().get("/api/v1/duties/exam-squad"))) });
   const title = t("duties.examSquad.title");
   const refused = refusal(guard, title, t);
   if (refused) return refused;
   const d = desk.data;
-  const halls = d ? d.papers.flatMap((p) => (p.halls.length ? p.halls.map((h) => ({ value: `${p.scheduleId}|${h.id}`, label: `${p.courseCode} · ${h.name} · ${when(p.at, locale)}` })) : [{ value: `${p.scheduleId}|`, label: `${p.courseCode} · ${when(p.at, locale)}` }])) : [];
+  const halls = d ? d.papers.flatMap((p) => (p.halls.length ? p.halls.map((h) => ({ value: `${p.scheduleId}|${h.id}`, label: `${p.courseCode} · ${h.name} · ${when(p.at, locale)}`, seats: h.seats ?? [] })) : [{ value: `${p.scheduleId}|`, label: `${p.courseCode} · ${when(p.at, locale)}`, seats: [] }])) : [];
+  // The case itself, with its words, is the controller's and the principal's, on the web.
+  const opens = role === "EXAM_CONTROLLER" || role === "PRINCIPAL";
   return (
     <Screen title={title} description={t("duties.examSquad.intro")} refreshing={desk.isRefetching} onRefresh={() => void desk.refetch()}>
       {desk.isPending ? <Loading /> : null}
@@ -748,7 +838,7 @@ export function ExamSquadScreen() {
           <Card title={t("duties.examSquad.visitsTitle")}>
             {d.visits.length === 0 ? <Text tone="muted">{t("duties.examSquad.noVisits")}</Text> : null}
             {d.visits.map((v) => (
-              <Row key={v.id} icon="eye" title={t("duties.examSquad.visitLine", { course: v.courseCode, hall: v.hallName ?? "—", when: when(v.at, locale), by: v.byName })} caption={[v.flagged ? t("duties.examSquad.flagged") : t("duties.examSquad.clear"), v.members || null, v.note || null].filter(Boolean).join(" · ")} />
+              <Row key={v.id} icon="eye" title={t("duties.examSquad.visitLine", { course: v.courseCode, hall: v.hallName ?? "—", when: when(v.at, locale), by: v.byName })} caption={[v.flagged ? t("duties.examSquad.flagged") : t("duties.examSquad.clear"), v.members || null, v.note || null, v.cases ? t("duties.examSquad.casesOpened", { count: v.cases }) : null, v.onCase ? (v.onCase.numbers.length ? t("duties.examSquad.visitOnCaseNumber", { numbers: v.onCase.numbers.join(", ") }) : t("duties.examSquad.visitOnCase")) : null].filter(Boolean).join(" · ")} />
             ))}
           </Card>
           <Card title={t("duties.examSquad.casesTitle")}>
@@ -757,7 +847,7 @@ export function ExamSquadScreen() {
             </Text>
             {d.cases.length === 0 ? <Text tone="muted">{t("duties.examSquad.noCases")}</Text> : null}
             {d.cases.map((c) => (
-              <Row key={c.id} icon="warning" title={t("duties.examSquad.caseLine", { course: c.courseCode, session: c.sessionName, day: formatDate(c.reportedOn), student: c.studentName })} caption={c.decided ? t("duties.examSquad.decided") : t("duties.examSquad.pending")} />
+              <Row key={c.id} icon="warning" title={t("duties.examSquad.caseLine", { course: c.courseCode, session: c.sessionName, day: formatDate(c.reportedOn), student: c.studentName })} caption={[c.number, c.decided ? t("duties.examSquad.decided") : t("duties.examSquad.pending")].filter(Boolean).join(" · ")} onPress={opens ? () => openWeb(`/exam-cell/unfair-means/${c.id}`) : undefined} />
             ))}
           </Card>
         </>
@@ -766,31 +856,36 @@ export function ExamSquadScreen() {
   );
 }
 
-function VisitForm({ halls, onSaved }: { halls: { value: string; label: string }[]; onSaved: () => unknown }) {
+function VisitForm({ halls, onSaved }: { halls: { value: string; label: string; seats: { membershipId: string; seatNo: number; name: string }[] }[]; onSaved: () => unknown }) {
   const t = useT();
   const [hall, setHall] = useState(halls[0]!.value);
   const [members, setMembers] = useState("");
   const [note, setNote] = useState("");
   const [flagged, setFlagged] = useState(false);
+  // Who it was found on, of the chosen hall's seats: a case is opened for each.
+  const [named, setNamed] = useState<string[]>([]);
+  const seats = halls.find((h) => h.value === hall)?.seats ?? [];
   const needNote = flagged && note.trim().length === 0;
   const save = useWrite(
     async () => {
       const [scheduleId, roomId] = hall.split("|");
-      return streamRecordsIdSchema.parse(unwrap(await api().post("/api/v1/duties/exam-squad/visits", { scheduleId, examRoomId: roomId ? roomId : null, members: members.trim(), flagged, note: note.trim() })));
+      return streamRecordsIdSchema.parse(unwrap(await api().post("/api/v1/duties/exam-squad/visits", { scheduleId, examRoomId: roomId ? roomId : null, members: members.trim(), flagged, note: note.trim(), ...(flagged && named.length ? { studentMembershipIds: named } : {}) })));
     },
     () => t("duties.examSquad.visitSaved"),
     () => {
       setNote("");
       setFlagged(false);
+      setNamed([]);
       return onSaved();
     },
   );
   return (
     <Card title={t("duties.examSquad.logVisit")}>
-      <Chips label={t("duties.examSquad.fieldHall")} value={hall} options={halls} onChange={setHall} />
+      <Chips label={t("duties.examSquad.fieldHall")} value={hall} options={halls} onChange={(v) => { setHall(v); setNamed([]); }} />
       <Field label={t("duties.examSquad.fieldMembers")} value={members} onChangeText={setMembers} maxLength={300} />
       <Field label={t("duties.examSquad.fieldNote")} value={note} onChangeText={setNote} maxLength={1000} multiline error={needNote ? t("duties.examSquad.refuseNeedNote") : null} />
       <SwitchRow label={t("duties.examSquad.fieldFlagged")} value={flagged} onChange={setFlagged} />
+      {flagged ? <MultiChips label={t("duties.examSquad.fieldFoundOn")} note={<Text variant="xs" tone="muted">{t(seats.length ? "duties.examSquad.fieldFoundOnHint" : "duties.examSquad.noSeats")}</Text>} values={named} options={seats.map((s) => ({ value: s.membershipId, label: t("duties.examSquad.seatOf", { seat: s.seatNo, name: s.name }) }))} onToggle={(v) => setNamed((now) => (now.includes(v) ? now.filter((x) => x !== v) : [...now, v]))} /> : null}
       <Button label={t("duties.examSquad.logVisit")} busy={save.isPending} disabled={needNote} onPress={() => save.mutate(undefined)} />
     </Card>
   );

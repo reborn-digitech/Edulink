@@ -165,12 +165,15 @@ describe("NAAC-13: an agreement counts when it was in force and something was do
     expect(items.find((i) => i.title === "ZZ With an end")).toMatchObject({ endsOn: "2027-01-31", activities: 0 });
   });
 
-  it("an agreement taken off the register leaves its activity there, and is no longer counted", async () => {
+  it("an agreement an activity names is not taken off the register until the activity names it no more (24 December 2026)", async () => {
     const s = await college("Removed");
     const ctx = await as(await person(s, "Remover", "IQAC"));
     const id = await agreement(s, "ZZ Taken off", 2022);
-    await activity(s, "COLLABORATION", "ZZ Its work", "2022-09-01", { agreementId: id });
+    const { id: work } = await activity(s, "COLLABORATION", "ZZ Its work", "2022-09-01", { agreementId: id });
     expect((await factsOf(s)).facts.mous).toBe(1);
+    expect(await saving(removeResearchItem(ctx, id))).toBe("iqac.activityDetail.refuseAgreementUsedOne");
+    expect((await listActivities(ctx)).items).toMatchObject([{ title: "ZZ Its work", agreementId: id }]);
+    await db.activity.update({ where: { id: work }, data: { agreementId: null } });
     await removeResearchItem(ctx, id);
     expect((await factsOf(s)).facts.mous).toBe(0);
     expect((await listActivities(ctx)).items).toMatchObject([{ title: "ZZ Its work", agreementId: null }]);
@@ -180,9 +183,12 @@ describe("NAAC-13: an agreement counts when it was in force and something was do
     await as(iqac);
     const html = draw(await RegistersPage({ searchParams: Promise.resolve({}) }));
     const said = words(html);
-    expect(html).toContain('name="endsOn"');
     expect(html).toContain('name="agreementId"');
-    expect(said).toContain("An agreement with a body of the same trust does not count for NAAC: leave it out.");
+    // The form asks what belongs to the kind chosen: the last day is asked of an agreement alone.
+    const mou = await db.researchItem.findFirstOrThrow({ where: { schoolId, kind: "MOU" }, select: { id: true } });
+    const form = draw(await RegistersPage({ searchParams: Promise.resolve({ edit: mou.id }) }));
+    expect(form).toContain('name="endsOn"');
+    expect(words(form)).toContain("An agreement with a body of the same trust does not count for NAAC: leave it out.");
     // The four of 2022, and the one with an end saved above.
     expect(said).toContain("5 agreements have no activity on the register, so NAAC's figure leaves them out.");
     expect(said).toContain("in force until 31 Jan 2027");
@@ -314,8 +320,10 @@ describe("NAAC-17: activities are counted as the manual counts them", () => {
     const ctx = await as(hod);
     const html = draw(await TeacherResearch({ role: "HOD", back: "/hod/research" }));
     expect(html).toContain('name="staff"');
-    expect(words(html)).toContain("ZZ Activity Physicist");
-    expect(words(html)).not.toContain("ZZ Activity Historian");
+    // The activity's own list of staff: the research form beside it names any teacher of the college, as a paper may be written with one of another department.
+    const staff = html.slice(html.indexOf('name="staff"')).split("</select>")[0]!;
+    expect(words(staff)).toContain("ZZ Activity Physicist");
+    expect(words(staff)).not.toContain("ZZ Activity Historian");
     const fdp = (id: string) => saving(addActivity(ctx, { kind: "FDP", title: "ZZ Outcome-based education", at: "2024-11-05", participants: 0, participantMembershipIds: [id], theme: null, departmentId: null, fileId: null }));
     expect(await fdp(theirs.membershipId)).toBe("iqac.refuseDepartmentStaff");
     expect(await fdp(mine.membershipId)).toBe("saved");

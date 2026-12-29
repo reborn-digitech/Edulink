@@ -8,7 +8,7 @@ import { moduleFailure } from "@/lib/rule-refusal";
 
 type Params = { params: Promise<{ ticketId: string }> };
 
-/** GET /api/v1/exam-cell/hall-tickets/{ticketId}/pdf — A hall ticket as a PDF (application/pdf) with the photo and a QR to the public check. */
+/** GET /api/v1/exam-cell/hall-tickets/{ticketId}/pdf — A hall ticket as a PDF (application/pdf) with a box to stick a photograph in and a QR to the public check. */
 export async function GET(request: Request, { params }: Params) {
   try {
     const ctx = await requireApiRoles("STUDENT", "PARENT", "EXAM_CONTROLLER", "ADMIN", "PRINCIPAL");

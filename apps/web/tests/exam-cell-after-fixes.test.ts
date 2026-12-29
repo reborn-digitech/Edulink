@@ -150,6 +150,14 @@ describe("a corrected run after a revaluation changes the marks (A3-journeys-11)
     expect((await rowFor("EXAM_CONTROLLER")).row.correction).toBe("PUBLISH_DUE");
     expect(await correctionsDue(await as("Controller", "EXAM_CONTROLLER"), id.session!)).toEqual({ runDue: 0, publishDue: 1 });
     expect((await rowFor("STUDENT")).row.correction).toBe("PUBLISH_DUE");
+    // A mark written after that run was computed: it cannot be published, so a run is due again, as the publication itself says.
+    const { computedAt } = await db.resultRun.findUniqueOrThrow({ where: { id: run2.id }, select: { computedAt: true } });
+    await db.examMark.updateMany({ where: { sessionId: id.session!, studentMembershipId: id.Student! }, data: { updatedAt: new Date(computedAt.getTime() + 1000) } });
+    expect((await rowFor("EXAM_CONTROLLER")).row.correction).toBe("RUN_DUE");
+    expect((await rowFor("STUDENT")).row.correction).toBe("RUN_DUE");
+    expect(await correctionsDue(await as("Controller", "EXAM_CONTROLLER"), id.session!)).toEqual({ runDue: 1, publishDue: 0 });
+    await db.examMark.updateMany({ where: { sessionId: id.session!, studentMembershipId: id.Student! }, data: { updatedAt: computedAt } });
+    expect((await rowFor("EXAM_CONTROLLER")).row.correction).toBe("PUBLISH_DUE");
     await db.resultRun.update({ where: { id: id.run1! }, data: { status: "SUPERSEDED" } });
     await db.resultRun.update({ where: { id: run2.id }, data: { status: "PUBLISHED", publishedAt: new Date(), publishedByUserId: users.Principal! } });
     expect((await rowFor("EXAM_CONTROLLER")).row.correction).toBeNull();

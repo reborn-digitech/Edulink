@@ -9,7 +9,8 @@ import { correctableRows, marksSheet } from "@/lib/exam-cell-marks";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { CellOff, Hidden, Labelled, SessionFrame, day, marks } from "@/components/exam-cell/parts";
+import { HallNote } from "@/components/exam-cell/hall-sheet";
+import { CellOff, EDGE_ANSWER, Hidden, Labelled, SessionFrame, day, marks } from "@/components/exam-cell/parts";
 import { PartSheet } from "@/components/exam-cell/part-sheet";
 import { CorrectionCard, GraceCard } from "@/components/exam-cell/corrections";
 import { enterMarksAction, importMarksAction, moderationNoteAction } from "../../../actions";
@@ -62,7 +63,7 @@ export default async function MarksPage({ params, searchParams }: { params: Prom
         <Card>
           <CardHeader title={[sheet.code, sheet.name].join(" ")} description={t("examCell.sheetHint", { external: marks(sheet.externalMaxMilli), internal: marks(sheet.internalMaxMilli) })} />
           <CardBody className="relative overflow-x-auto p-0" tabIndex={0} role="group">
-            <ActionForm action={enterMarksAction}>
+            <ActionForm action={enterMarksAction} className={EDGE_ANSWER}>
               <Hidden fields={{ sessionId: s.id, courseId: sheet.courseId, back }} />
               <table className="w-full text-sm">
                 <thead className="bg-surface-muted text-left text-xs text-fg-muted">
@@ -80,6 +81,7 @@ export default async function MarksPage({ params, searchParams }: { params: Prom
                     <tr key={r.studentMembershipId}>
                       <td className="px-4 py-2">
                         {r.name} <span className="text-fg-muted">{r.ticket ?? r.code ?? ""}</span>
+                        <HallNote t={t} row={r} />
                       </td>
                       <td className="px-3 py-2 tabular-nums">
                         {marks(r.internalMilli)}
@@ -123,14 +125,15 @@ export default async function MarksPage({ params, searchParams }: { params: Prom
         </Card>
       ) : null}
 
-      {w ? (
+      {/* The university's file is an affiliated college's: importMarks refuses it at an autonomous one. */}
+      {w && !s.autonomous ? (
         <Card>
           <CardHeader title={t("examCell.importTitle")} description={t("examCell.importHint")} />
           <CardBody>
             <ActionForm action={importMarksAction} className="space-y-3">
               <Hidden fields={{ sessionId: s.id, back }} />
               {s.marks.some((m) => m.parts !== undefined) ? <p className="text-sm text-fg-muted">{t("examCell.importHintParts")}</p> : null}
-              <textarea name="text" required rows={6} placeholder="PRN,SEAT_NO,COURSE_CODE,INTERNAL,EXTERNAL" aria-label={t("examCell.importTitle")} className={fieldClass("font-mono text-xs")} />
+              <textarea name="text" required rows={6} placeholder="PRN,SEAT_NO,COURSE_CODE,INTERNAL,EXTERNAL,TOTAL,GRADE" aria-label={t("examCell.importTitle")} className={fieldClass("font-mono text-xs")} />
               <Button type="submit" variant="secondary">
                 {t("examCell.import")}
               </Button>

@@ -82,6 +82,7 @@ const DESK_LINKS: { href: string; key: TranslationKey }[] = [
   { href: "/iqac/grievances", key: "iqac.navGrievances" },
   // The peer-team visit file (R-2, 5 Oct 2026).
   { href: "/iqac/visits", key: "peerVisit.nav" },
+  { href: "/iqac/history", key: "accreditationHistory.nav" },
 ];
 
 /** The desk's pages, one row of links under the header. */

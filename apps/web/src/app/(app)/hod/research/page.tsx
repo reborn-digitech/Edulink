@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { activityYearQuerySchema } from "@edulink/contracts";
 import { getT } from "@/lib/i18n/server";
 import { TeacherResearch } from "@/components/iqac/teacher-research";
 
@@ -8,7 +9,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /** The department's research, activities and course feedback (module IQAC, 4 Oct 2026), under the HOD's home. */
-export default async function Page({ searchParams }: { searchParams: Promise<{ ok?: string; error?: string }> }) {
-  const { ok, error } = await searchParams;
-  return <TeacherResearch role="HOD" back="/hod/research" ok={ok} error={error} />;
+export default async function Page({ searchParams }: { searchParams: Promise<{ ok?: string; error?: string; edit?: string; year?: string; activity?: string }> }) {
+  const { ok, error, edit, year, activity } = await searchParams;
+  return <TeacherResearch role="HOD" back="/hod/research" ok={ok} error={error} edit={edit} year={activityYearQuerySchema.safeParse({ year: year || undefined }).data?.year} activity={activity} />;
 }

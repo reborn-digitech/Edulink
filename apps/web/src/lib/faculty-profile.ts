@@ -7,6 +7,7 @@ import { AccessError } from "./access-error";
 import { audit } from "./audit";
 import { assertModuleOn } from "./modules";
 import { joiningDay } from "./joining-day";
+import { kindSent, onEntry } from "./research-items";
 import type { ActiveContext } from "./session";
 // website-three (17 Oct 2026)
 import { deleteStoredFile, storeFile, UploadError } from "./storage";
@@ -59,7 +60,7 @@ export async function snapshotOf(schoolId: string, membershipId: string, now: Da
     record.departmentId
       ? db.department.findFirst({ where: { id: record.departmentId, schoolId }, select: { name: true } })
       : db.departmentFaculty.findFirst({ where: { membershipId, schoolId }, select: { department: { select: { name: true } } } }).then((row) => row?.department ?? null),
-    db.researchItem.findMany({ where: { schoolId, facultyMembershipId: membershipId }, orderBy: [{ year: "desc" }, { title: "asc" }], take: 30, select: { kind: true, title: true, year: true, indexing: true } }),
+    db.researchItem.findMany({ where: { schoolId, retractedOn: null, OR: onEntry([membershipId]) }, orderBy: [{ year: "desc" }, { title: "asc" }], take: 30, select: { kind: true, title: true, year: true, indexing: true } }),
   ]);
   const joinedOn = joiningDay(record.joinedOn, record.membership.staffRecord?.joinedOn);
   const joined = joinedOn ? new Date(`${joinedOn}T00:00:00Z`) : null;
@@ -72,7 +73,7 @@ export async function snapshotOf(schoolId: string, membershipId: string, now: Da
     qualification: record.highestQualification,
     netSetQualified: record.netSetQualified,
     experienceYears: Math.round((record.experienceBeforeYears + here) * 10) / 10,
-    research: research.map((r) => ({ kind: r.kind, title: r.title, year: r.year, indexing: r.indexing })),
+    research: research.map((r) => ({ ...kindSent(r.kind), title: r.title, year: r.year, indexing: r.indexing })),
   };
 }
 

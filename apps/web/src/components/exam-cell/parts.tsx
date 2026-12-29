@@ -41,7 +41,12 @@ export const REMUNERATION_KEY: Record<string, TranslationKey> = { SETTER: "examC
 export const REVAL_KIND_KEY: Record<string, TranslationKey> = { PHOTOCOPY: "examCell.revalPHOTOCOPY", REVAL: "examCell.revalREVAL" };
 export const REVAL_OUTCOME_KEY: Record<string, TranslationKey> = { PROVIDED: "examCell.outcomePROVIDED", UNCHANGED: "examCell.outcomeUNCHANGED", CHANGED: "examCell.outcomeCHANGED" };
 export const BACKLOG_STATUS_KEY: Record<string, TranslationKey> = { OPEN: "examCell.backlogOPEN", CLEARED: "examCell.backlogCLEARED", LAPSED: "examCell.backlogLAPSED" };
-export const CREDIT_STATUS_KEY: Record<string, TranslationKey> = { PENDING: "examCell.creditPENDING", SENT: "examCell.creditSENT", FAILED: "examCell.creditFAILED" };
+/** A form that fills its card from edge to edge: its answer keeps the margin that the buttons above it have. */
+export const EDGE_ANSWER = "[&>p]:mx-5 [&>p]:mb-5";
+const CREDIT_STATUS_KEY: Record<string, TranslationKey> = { PENDING: "examCell.creditPENDING", SENT: "examCell.creditSENT", FAILED: "examCell.creditFAILED" };
+/** Where a term's credits stand with the credit bank; those that could not go for want of an APAAR number say so. */
+export const noApaar = (c: { status: string; apaarId: string | null }) => c.status === "FAILED" && !c.apaarId;
+export const creditState = (t: Translate, c: { status: string; apaarId: string | null }) => [t(CREDIT_STATUS_KEY[c.status]!), ...(noApaar(c) ? [t("examCell.creditNoApaar")] : [])].join(": ");
 const DOC_KIND_KEY: Record<string, TranslationKey> = { GRADE_CARD: "examCell.docGradeCard", TRANSCRIPT: "examCell.docTranscript", DEGREE: "examCell.docDegree" };
 /** What a paper is called; one for the whole programme that is no degree is headed as a certificate. */
 export const docKey = (d: { kind: string; noDegree?: true }): TranslationKey => (d.noDegree ? "examCell.docAward" : DOC_KIND_KEY[d.kind]!);

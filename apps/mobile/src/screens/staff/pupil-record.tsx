@@ -10,6 +10,7 @@ import { unwrap } from "@/lib/query";
 import { useT } from "@/lib/i18n";
 import { useTheme } from "@/lib/theme";
 import { PenChangeSection, PupilRecordForm, RecordChangeCard } from "../shared/pupil-record";
+import { CollegeNumbersSection } from "../shared/college-numbers";
 import { must, Refusal } from "./shared";
 
 /**
@@ -76,6 +77,8 @@ export function OfficePupilRecord() {
           }
         />
       ) : null}
+      {/* At a college: the national numbers, the registration with the university and a second programme (24 December 2026). */}
+      {d?.collegeNumbers ? <CollegeNumbersSection key={`numbers-${d.studentMembershipId}`} studentMembershipId={d.studentMembershipId} numbers={d.collegeNumbers} recordKey={key} /> : null}
       {/* The PEN correction: the admin's door to proposing one, or the pending one the head decides here. */}
       {d ? <PenChangeSection key={`pen-${d.penChange?.id ?? "none"}`} view={d} recordKey={key} /> : null}
     </Screen>

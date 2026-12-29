@@ -17,6 +17,7 @@ import { EmptyState } from "@/components/ui/states";
 import { PageHeader } from "@/components/ui/page-header";
 import { PersonLink } from "@/components/person-link";
 import { getT } from "@/lib/i18n/server";
+import { isModuleOn } from "@/lib/modules";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
 import { AskFamiliesButton } from "./ask-button";
 import { fieldClass } from "@/components/ui/field-class";
@@ -52,6 +53,7 @@ export default async function PupilRecordsPage({ searchParams }: { searchParams:
       lookupError = t("pupilRecord.penFormat");
     }
   }
+  const college = await isModuleOn(ctx.schoolId, "ACADEMICS");
   const missingOnly = missing === "1";
   // ?missing=filing: the pupils the UDISE+ sheet cannot be filled for — a
   // different set from the certificate's, cut here from the same rows.
@@ -82,6 +84,13 @@ export default async function PupilRecordsPage({ searchParams }: { searchParams:
         actions={filingOnly ? <AskFamiliesButton membershipIds={filingIds} label={t("pupilRecord.askFamilies")} disabled={filingIds.length === 0} /> : <AskFamiliesButton label={t("pupilRecord.askFamilies")} disabled={view.incomplete === 0} />}
       />
 
+      {/* A college's own two lists (24 December 2026): the national numbers, and the registration with the university. */}
+      {college ? (
+        <p className="flex flex-wrap gap-4 text-sm font-medium" data-testid="college-lists">
+          <Link href="/admin/records/numbers" className="text-accent-strong hover:underline">{t("collegeOffice.numbersTitle")}</Link>
+          <Link href="/admin/records/university" className="text-accent-strong hover:underline">{t("collegeOffice.uniTitle")}</Link>
+        </p>
+      ) : null}
       {/* Cards printed before 5 October 2026 carry the claim code (R-52): the year's cards are reprinted. */}
       <p className="rounded-[var(--radius-md)] border border-warn/30 bg-warn-soft px-3 py-2 text-sm text-fg" data-testid="id-card-reprint-notice">
         {t("riskDecisions.idCardsReprint")}

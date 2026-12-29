@@ -80,4 +80,13 @@ describe("QA-34: a sign-off and a return at the same moment", () => {
   it("the IQAC is told one decision per filing", async () => {
     expect(await db.notification.count({ where: { userId: id.iqac, titleKey: { in: ["iqac.notifySignedTitle", "iqac.notifyReturnedTitle"] } } })).toBe(2);
   });
+
+  it("a paper signed without a note sends nobody to look for one", async () => {
+    const sign = async (year: number, note: string) => {
+      await signOffFiling(principal(), await awaiting(year), { decision: "SIGN", note });
+      return (await db.notification.findMany({ where: { userId: id.iqac, titleKey: "iqac.notifySignedTitle" }, orderBy: { createdAt: "asc" }, select: { body: true } })).at(-1)!.body;
+    };
+    expect(await sign(2024, "")).toMatch(/, 2024-25\.$/);
+    expect(await sign(2023, "ZZ well done")).toMatch(/, 2023-24\. Open the filings to read the note\.$/);
+  });
 });

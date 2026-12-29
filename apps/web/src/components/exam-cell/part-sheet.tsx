@@ -6,6 +6,7 @@ import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { fieldClass } from "@/components/ui/field-class";
 import { enterMarksAction } from "@/app/(app)/exam-cell/actions";
 import type { Translate } from "@/lib/i18n/dictionary";
+import { HallNote } from "./hall-sheet";
 import { Hidden, marks } from "./parts";
 
 /**
@@ -49,6 +50,7 @@ export function PartSheet({ t, sessionId, sheet, parts, back }: { t: Translate; 
                   <td className="px-4 py-2">
                     <input type="hidden" name="studentMembershipId" value={r.studentMembershipId} />
                     {r.name} <span className="text-fg-muted">{r.ticket ?? r.code ?? ""}</span>
+                    <HallNote t={t} row={r} />
                   </td>
                   <td className="px-3 py-2 tabular-nums">
                     {marks(r.internalMilli)}

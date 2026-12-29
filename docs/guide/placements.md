@@ -88,12 +88,24 @@ Open `/placement/internships` ("Internships"): "Proposed by students, approved w
 
 What waits for you comes first: the proposals, then the reports handed in. A long list is served 500 to a page, with "Next page" and "Previous page" under it.
 
-1. Each internship shows the student and company, its kind ("Industry", "Research", "Family business"; at a law college also court, law firm and legal aid), dates, hours, "after semester {n}", the supervisor, the "Report", the "Parent's declaration" for a family business, and "Days in the diary: {count}".
+1. Each internship shows the student and company, its kind ("Industry", "Research", "Family business", "On-the-job training"; at a law college also court, law firm and legal aid), dates, hours, "after semester {n}", the supervisor, the "Report", the "Parent's declaration" for a family business, and "Days in the diary: {count}".
 2. On a "Proposed" one, choose the "Supervising faculty" and press "Approve", or write the "Reason" and press "Refuse".
-3. Once it reads "Report in", record the "Industry grade", "Faculty visit on" and "Viva marks"; the supervisor or the HOD may record these too.
+3. Once it reads "Report in", record the "Industry grade" and "Viva marks"; the supervisor or the HOD may record these too, and where one of you changed a value after the other opened the page, the older page does not write over it. The visits and the days of attendance are written from the approval on: press "Record or correct" on the internship, then "Visits and attendance".
 4. Last, type the "Credits" and press "Save". It then reads "Credited" and "{credits} credits recorded for the exam cell."
 
 Credits are refused until the report, the grade, the viva and any declaration are in ("Credits come last: the report, the industry grade and the viva first."), and never past the maximum of the student's rule (20 for an engineering programme or a diploma under AICTE, the programme's total credits under another regulator; none is checked for another programme under AICTE). The department's HOD may decide and credit as you do.
+
+## How do I correct, extend or cancel an internship?
+
+Open `/placement/internships` and press "Record or correct" on the internship; the department's HOD does the same from `/hod/projects`.
+
+1. "Correct this internship" mends the company, the kind, the dates, the hours and the rest, and tells the student. Dates that would leave out a day already in the diary, or a visit made before the first day, are refused: the student takes a wrong day off the diary, and "Take off" removes a wrong visit. Once the credits are given, only the place, the stipend and the contact may still be written.
+2. "Company on the cell's list" says which of your companies it is. Only the placement cell sets it.
+3. "Extend the dates" gives an approved internship a later last day, and the diary then takes the days up to it.
+4. "Change the supervising teacher" hands it to another teacher until the credits are given. Both teachers and the student are told.
+5. "Cancel this internship" asks for a reason. The internship stays on the page as "Cancelled" and is counted in no report. "Put it back" undoes a cancellation made by mistake.
+
+The contact at the company is shown to the student, the supervising teacher and the placement and quality desks alone. The stipend is only noted here, never paid.
 
 ## How do I set a pre-placement talk and mark who came?
 

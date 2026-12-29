@@ -8,6 +8,7 @@ import { formatInZone } from "./dates";
 import { readStoredFile } from "./storage";
 import type { attendanceSheetData, CourseByParts, documentForPdf, hallTicketForPdf } from "./exam-cell-after";
 import { milliText, passMarkMilli } from "./exam-cell-rules";
+import { supplementsOf } from "./exam-hall";
 import { courseNames, partLines } from "@/components/exam-cell/course-parts";
 
 /**
@@ -15,8 +16,8 @@ import { courseNames, partLines } from "@/components/exam-cell/course-parts";
  * certificate's manner: Mukta from the bundled files so Devanagari draws,
  * every sentence from the dictionary in the reader's language, nothing
  * worked out here. Drawn on every read from the rows, never stored: a hall
- * ticket (with the photo the student uploaded, if any, and a QR to the
- * public check), a hall's attendance sheet, and a grade card, transcript or
+ * ticket (with a box to stick a photograph in, as the college holds none, and
+ * a QR to the public check), a hall's attendance sheet, its packing slip, and a grade card, transcript or
  * degree certificate with the signature and seal the paper was issued with.
  */
 const FONT_DIR = path.join(process.cwd(), "src", "lib", "pdf-fonts");
@@ -45,7 +46,8 @@ const styles = StyleSheet.create({
   row: { flexDirection: "row", borderBottomWidth: 0.5, borderBottomColor: LINE, paddingVertical: 4, paddingHorizontal: 4 },
   cell: { flex: 2 },
   wide: { flex: 5 },
-  num: { flex: 1.5, textAlign: "right" },
+  // A figure ends at its column's right edge: the space keeps it apart from what begins the next column.
+  num: { flex: 1.5, textAlign: "right", paddingRight: 8 },
   section: { fontSize: 11, fontWeight: 700, marginTop: 10, marginBottom: 4 },
   summary: { marginTop: 6, flexDirection: "row", justifyContent: "space-between", fontWeight: 700 },
   signatures: { flexDirection: "row", justifyContent: "space-between", alignItems: "flex-end", marginTop: 28 },
@@ -94,7 +96,9 @@ export async function renderHallTicketPdf(doc: Awaited<ReturnType<typeof hallTic
         <Text style={styles.title}>{t("examCell.ticketTitle")} · {ticket.session.name}</Text>
         <View style={{ flexDirection: "row", gap: 12, marginBottom: 10 }}>
           <View style={[styles.facts, { flex: 1, marginBottom: 0 }]}>
-            <Fact label={t("examCell.pdfTicketNumber")} value={ticket.number} />
+            <Fact label={t("examCell.pdfTicketNumber")} value={ticket.universitySeatNo ?? ticket.number} />
+            {/* The public check answers with the college's own number, so it stays on the paper beside the university's. */}
+            {ticket.universitySeatNo ? <Fact label={t("examCell.pdfOwnNumber")} value={ticket.number} /> : null}
             <Fact label={t("examCell.pdfName")} value={ticket.student.user.name} />
             <Fact label={t("examCell.pdfRoll")} value={ticket.student.studentCode} />
             <Fact label={t("examCell.pdfPrn")} value={doc.prn} />
@@ -138,6 +142,9 @@ export async function renderHallTicketPdf(doc: Awaited<ReturnType<typeof hallTic
   return renderToBuffer(page);
 }
 
+/** The number under "Seat number", on every paper of the hall as on the ticket: the university's where it gave one, else the college's own. */
+const seatNumber = (s: { form: { ticket: { number: string; universitySeatNo: string | null } | null } }) => s.form.ticket?.universitySeatNo ?? s.form.ticket?.number ?? null;
+
 export async function renderAttendanceSheetPdf(sheet: Awaited<ReturnType<typeof attendanceSheetData>>, t: Translate): Promise<Buffer> {
   ensureFonts();
   const { room, school } = sheet;
@@ -162,17 +169,71 @@ export async function renderAttendanceSheetPdf(sheet: Awaited<ReturnType<typeof 
         {room.seats.map((s) => (
           <View key={s.id} style={[styles.row, { minHeight: 22 }]} wrap={false}>
             <Text style={styles.num}>{s.seatNo}</Text>
-            <Text style={styles.cell}>{s.form.ticket?.number ?? "—"}</Text>
+            <Text style={styles.cell}>{seatNumber(s) ?? "—"}</Text>
             <Text style={styles.wide}>{s.student.user.name}</Text>
-            <Text style={styles.cell}> </Text>
-            <Text style={styles.cell}> </Text>
+            <Text style={styles.cell}>{bookText(s) || " "}</Text>
+            <Text style={styles.cell}>{s.present === false ? t("examCell.hallAbsent") : " "}</Text>
           </View>
         ))}
         <View style={styles.summary}>
           <Text>{t("examCell.pdfSeated", { count: room.seats.length })}</Text>
-          <Text>{t("examCell.pdfPresentAbsent")}</Text>
+          <Text>{room.seats.length > 0 && room.seats.every((s) => s.present !== null) ? t("examCell.pdfPresentAbsentCount", sat(room.seats)) : t("examCell.pdfPresentAbsent")}</Text>
         </View>
         <View style={styles.signatures}>
+          <Text style={styles.signatureLine}>{t("examCell.pdfInvigilatorSign")}</Text>
+          <Text style={styles.signatureLine}>{t("examCell.pdfControllerSign")}</Text>
+        </View>
+      </Page>
+    </Document>
+  );
+  return renderToBuffer(page);
+}
+
+/** An answer book's number with its supplements after it: "123456 + S41, S42". */
+const bookText = (s: { answerBook: string | null; supplementsJson: string | null }) => [s.answerBook, supplementsOf(s.supplementsJson).join(", ")].filter(Boolean).join(" + ");
+const sat = (seats: readonly { present: boolean | null }[]) => ({ present: seats.filter((s) => s.present === true).length, absent: seats.filter((s) => s.present === false).length });
+
+/**
+ * A closed hall's packing slip, which goes on the packet: each answer book in the order of the seats, who was absent, and
+ * how many books and supplements are inside. By seat number alone, without names: the packet goes on to be assessed.
+ */
+export async function renderPackingSlipPdf(sheet: Awaited<ReturnType<typeof attendanceSheetData>>, t: Translate): Promise<Buffer> {
+  ensureFonts();
+  const { room, school } = sheet;
+  const present = room.seats.filter((s) => s.present === true);
+  const absent = room.seats.filter((s) => s.present === false);
+  const page = (
+    <Document title={t("examCell.slipTitle")}>
+      <Page size="A4" style={styles.page}>
+        <Text style={styles.college}>{school.name}</Text>
+        <Text style={styles.title}>{t("examCell.slipTitle")} · {room.session.name}</Text>
+        <View style={styles.facts}>
+          <Fact label={t("examCell.pdfCourse")} value={`${room.schedule.courseCode} ${room.schedule.courseName}`} />
+          <Fact label={t("examCell.pdfWhen")} value={when(room.schedule.at, school.timezone)} />
+          <Fact label={t("examCell.pdfHall")} value={room.name} />
+          <Fact label={t("examCell.pdfInvigilators")} value={room.invigilation.map((i) => i.staff.user.name).join(", ")} />
+          <Fact label={t("examCell.slipClosed")} value={when(room.closedAt, school.timezone)} />
+          <Fact label={t("examCell.slipPresent")} value={t("examCell.pdfPresentAbsentCount", sat(room.seats))} />
+          <Fact label={t("examCell.slipBooks")} value={String(present.filter((s) => s.answerBook).length)} />
+          <Fact label={t("examCell.slipSupplements")} value={String(present.reduce((a, s) => a + supplementsOf(s.supplementsJson).length, 0))} />
+        </View>
+        <View style={styles.head} fixed>
+          <Text style={styles.num}>{t("examCell.pdfSeat")}</Text>
+          <Text style={styles.cell}>{t("examCell.pdfTicketNumber")}</Text>
+          <Text style={styles.cell}>{t("examCell.pdfAnswerBook")}</Text>
+          <Text style={styles.wide}>{t("examCell.supplements")}</Text>
+        </View>
+        {present.map((s) => (
+          <View key={s.id} style={styles.row} wrap={false}>
+            <Text style={styles.num}>{s.seatNo}</Text>
+            <Text style={styles.cell}>{seatNumber(s) ?? "—"}</Text>
+            <Text style={styles.cell}>{s.answerBook ?? t("examCell.slipNoNumber")}</Text>
+            <Text style={styles.wide}>{supplementsOf(s.supplementsJson).join(", ") || "—"}</Text>
+          </View>
+        ))}
+        <Text style={styles.section}>{t("examCell.slipAbsent", { count: absent.length })}</Text>
+        <Text>{absent.map((s) => seatNumber(s) ?? t("examCell.seatNo", { seat: s.seatNo })).join(", ") || "—"}</Text>
+        <View style={styles.signatures} wrap={false}>
           <Text style={styles.signatureLine}>{t("examCell.pdfInvigilatorSign")}</Text>
           <Text style={styles.signatureLine}>{t("examCell.pdfControllerSign")}</Text>
         </View>

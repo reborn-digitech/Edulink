@@ -11,6 +11,7 @@ import { useLocale, useT } from "@/lib/i18n";
 import { useTheme } from "@/lib/theme";
 import { formatDateKey } from "../family/shared";
 import { Chips, Notice } from "../staff/shared";
+import { CorrectionsCard } from "./corrections";
 import { ATTAINMENT_BASIS_KEY, coverageText, INTERNAL_KIND_KEY, ITEM_KEY } from "./words";
 
 type Tab = "file" | "marks";
@@ -20,7 +21,8 @@ type Tab = "file" | "marks";
  * /faculty/offerings/[id]: the course file (the plan by week with what has
  * been taught, resources and papers, outcome attainment) and the internal
  * marks — a component's marks entered student by student, a colleague's
- * countersign, and for the HOD release and lock. The plan itself, the
+ * countersign, and for the HOD release and lock; and one wrong mark put
+ * right after that (corrections.tsx). The plan itself, the
  * components and a pasted sheet are the web's.
  */
 export function OfferingScreen({ offeringId, initialTab = "file" }: { offeringId: string; initialTab?: Tab }) {
@@ -185,6 +187,7 @@ function MarksView({ offeringId }: { offeringId: string }) {
           <Button label={t("academics.saveMarks")} busy={save.isPending} disabled={typedCount === 0 || anyInvalid} onPress={() => save.mutate({ id: chosen, max: chosenMax })} />
         </Card>
       ) : null}
+      <CorrectionsCard offeringId={offeringId} />
     </View>
   );
 }

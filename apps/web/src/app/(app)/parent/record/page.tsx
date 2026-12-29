@@ -17,7 +17,8 @@ import { ChildSwitcher } from "../child-switcher";
 // R-70 (10 Oct 2026): the child's previous schools' papers, under the guardian clause.
 import { PreviousSchoolsPanel } from "@/components/previous-schools-panel";
 import { previousSchoolsFor } from "@/lib/previous-schools";
-import { getT } from "@/lib/i18n/server";
+import { CollegeNumbersCard } from "@/components/college-numbers";
+import { getLocale, getT } from "@/lib/i18n/server";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -89,6 +90,8 @@ export default async function ParentRecordPage({ searchParams }: { searchParams:
           <PupilRecordForm key={`${selectedId}-${view.record?.updatedAt ?? "new"}-${view.change?.id ?? "none"}`} view={view} required={[...REQUIRED_RECORD_FIELDS]} optional={[...OPTIONAL_RECORD_FIELDS]} filing={[...FILING_FORM_FIELDS]} />
         </CardBody>
       </Card>
+      {/* At a college: the national numbers, the registration with the university and a second programme, read only. */}
+      {view.collegeNumbers ? <CollegeNumbersCard numbers={view.collegeNumbers} t={t} locale={await getLocale()} /> : null}
       {/* A correction to the child's PEN the office has proposed: the guardian's word is one of the two it needs. */}
       <PupilRecordPenChange key={`pen-${selectedId}-${view.penChange?.id ?? "none"}`} view={view} role="PARENT" />
       {/* R-70 (10 Oct 2026): the schools the child has left, their leaving certificates and published report cards. */}

@@ -23,7 +23,7 @@ import { formatDate } from "@/lib/dates";
  * opens the phone's screen of that page where links.ts knows one that does it,
  * and the web, saying so, only where there is none.
  */
-const APPROVAL_KEY: Record<PrincipalCollegeGlance["approvals"][number]["key"], TranslationKey> = {
+const APPROVAL_KEY: Record<PrincipalCollegeGlance["approvals"][number]["key"] | "correction", TranslationKey> = {
   leave: "collegeHub.approvalLeave",
   condonation: "collegeHub.approvalCondonation",
   concession: "collegeHub.approvalConcession",
@@ -33,6 +33,7 @@ const APPROVAL_KEY: Record<PrincipalCollegeGlance["approvals"][number]["key"], T
   payroll: "collegeHub.approvalPayroll",
   refundException: "collegeDesks.approvalRefund",
   expulsion: "collegeDesks.approvalExpulsion",
+  correction: "collegeHub.approvalCorrection",
 };
 
 /** The phone's exam cell shows a grace proposal and cannot decide it, and its payroll shows no payslip of a shared run: the web does both. */
@@ -75,7 +76,7 @@ export function CollegeGlance({ d }: { d: PrincipalCollegeGlance }) {
   const th = useTheme();
   const router = useRouter();
   const { locale } = useLocale();
-  const waiting = d.approvals.filter((a) => a.count > 0);
+  const waiting = [...d.approvals, { key: "correction" as const, count: d.correctionsWaiting ?? 0, href: "/exam-cell" }].filter((a) => a.count > 0);
   const money = (paise: number) => formatPaise(paise, locale);
   return (
     <>

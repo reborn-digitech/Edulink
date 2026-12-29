@@ -6,7 +6,9 @@ import {
   examDocumentIssueSchema,
   gradeCardsClassSchema,
   examDocumentRevokeSchema,
+  examBooksSaveSchema,
   examFormDecideSchema,
+  examHallSaveSchema,
   examMarkCorrectSchema,
   examMarksImportSchema,
   examMissedPaperBackSchema,
@@ -14,6 +16,8 @@ import {
   examResultDelaySchema,
   examRoomSaveSchema,
   examScheduleSaveSchema,
+  examSeatNumbersSchema,
+  examSeatOneSchema,
   examSessionSaveSchema,
   examWithholdSchema,
   graceDecideSchema,
@@ -24,6 +28,8 @@ import {
   latePaperBackSchema,
   malpracticeDecideSchema,
   malpracticeReportSchema,
+  myUnfairWriteSchema,
+  unfairWriteSchema,
   moderationNoteSchema,
   myBacklogAddSchema,
   myRevaluationAskSchema,
@@ -32,6 +38,7 @@ import {
   remunerationSaveSchema,
   revaluationDecideSchema,
 } from "@edulink/contracts";
+import { redirect } from "next/navigation";
 import { parseRupees } from "@edulink/i18n";
 import { requireApiUser } from "@/lib/tenancy";
 import { getT } from "@/lib/i18n/server";
@@ -40,12 +47,16 @@ import { RuleRefusal } from "@/lib/rule-refusal";
 import type { FieldMap, FormState } from "@/lib/form-state";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
 import type { ActiveContext } from "@/lib/session";
-import { assignInvigilator, buildSeating, createSession, decideForm, decideMalpractice, generateForms, issueHallTickets, markDutyDone, reportMalpractice, saveRemuneration, saveRoom, saveSchedule, setSessionStatus, submitForm, swapInvigilator, updateSession } from "@/lib/exam-cell";
+import { assignInvigilator, buildSeating, createSession, decideForm, generateForms, issueHallTickets, markDutyDone, saveRemuneration, saveRoom, saveSchedule, setSessionStatus, submitForm, swapInvigilator, updateSession } from "@/lib/exam-cell";
 import { addModerationNote, correctMark, decideGrace, enterMarks, importMarks, importReport, proposeGrace, publishRun, refuseUnconfirmed, runResults } from "@/lib/exam-cell-marks";
 import { addBacklog, addLatePaper, askRevaluation, assignPaper, buildConvocation, buildPrintingLists, decideRevaluation, gradeCardsForPdf, issueDocument, issueGradeCards, moderatePaper, pushCredits, returnAllocation, revokeDocument, saveAllocation, saveControllerSignature, submitPaper, takeLatePaperBack } from "@/lib/exam-cell-after";
 import { dropTakenBack, openMissedPapers, takeMissedBack } from "@/lib/exam-missed-papers";
 import { saveResultDelay } from "@/lib/exam-result-days";
+import { saveSeatNumbers, seatNumbersReport } from "@/lib/exam-seat-numbers";
 import { holdResult, releaseResult } from "@/lib/exam-withheld";
+import { saveBooks, saveHall, seatOne } from "@/lib/exam-hall";
+import { casePage, decideMalpractice, reportMalpractice, writeMyUnfair, writeUnfair } from "@/lib/exam-unfair";
+import { withPaper } from "@/lib/form-paper";
 
 /**
  * The exam cell's forms (module EXAMS, 4 Oct 2026): every one posts here with
@@ -85,7 +96,7 @@ const instant = (formData: FormData, name: string) => {
   return Number.isNaN(d.getTime()) ? "bad" : d.toISOString();
 };
 
-type Done = TranslationKey | { key: TranslationKey; vars: Record<string, string | number> } | { text: string } | null;
+type Done = TranslationKey | { key: TranslationKey; vars: Record<string, string | number> } | { text: string; stays?: boolean } | null;
 /** A form the action could not read: the box it is about when the action knows it, the schema's error as the cause when it came from one (lib/form-state.ts reads both). */
 class FormError extends Error {
   override name = "FormError";
@@ -234,8 +245,8 @@ export async function saveScheduleAction(previous: FormState, formData: FormData
   return run(previous, formData, async (ctx) => {
     const at = instant(formData, "at");
     if (!at || at === "bad") throw new FormError();
-    await saveSchedule(ctx, str(formData, "sessionId"), parsed(examScheduleSaveSchema.safeParse({ courseId: str(formData, "courseId"), at, durationMin: num(formData, "durationMin") || 180 })));
-    return "examCell.scheduleSaved";
+    const r = await saveSchedule(ctx, str(formData, "sessionId"), parsed(examScheduleSaveSchema.safeParse({ courseId: str(formData, "courseId"), at, durationMin: num(formData, "durationMin") || 180 })));
+    return r.count ? "examCell.scheduleSavedUnseated" : "examCell.scheduleSaved";
   });
 }
 
@@ -250,6 +261,50 @@ export async function buildSeatingAction(previous: FormState, formData: FormData
   return run(previous, formData, async (ctx) => {
     const r = await buildSeating(ctx, str(formData, "sessionId"), str(formData, "scheduleId") || undefined);
     return r.count ? { key: "examCell.seatingLeft", vars: { count: r.count } } : "examCell.seatingBuilt";
+  });
+}
+
+/**
+ * A hall's attendance: only the seats whose boxes differ from what the page showed (`was_`) are sent, so a seat another
+ * invigilator marked meanwhile is left alone. A number typed with nothing chosen beside it says the student is present.
+ */
+export async function saveHallAction(previous: FormState, formData: FormData): Promise<FormState> {
+  return run(previous, formData, async (ctx) => {
+    const act = str(formData, "act");
+    const marks = formData.getAll("seat").flatMap((raw) => {
+      const seatId = String(raw);
+      const was = JSON.parse(str(formData, `was_${seatId}`) || "{}") as { mark?: string; book?: string; more?: string; seen?: string | null };
+      const [book, more] = [str(formData, `book_${seatId}`), str(formData, `more_${seatId}`)];
+      const chosen = str(formData, `mark_${seatId}`);
+      const mark = chosen === "" && book ? "P" : chosen;
+      if (mark === (was.mark ?? "") && book === (was.book ?? "") && more === (was.more ?? "")) return [];
+      return [{ seatId, present: mark === "" ? null : mark === "P", answerBook: book || null, supplements: more.split(/[,،\n]/).map((x) => x.trim()).filter(Boolean), seen: was.seen ?? null }];
+    });
+    const input = parsed(examHallSaveSchema.safeParse({ act: act === "CLOSE" ? "CLOSE" : "SAVE", restPresent: act === "REST", marks }));
+    const r = await saveHall(ctx, str(formData, "examRoomId"), input);
+    return act === "CLOSE" ? "examCell.hallClosedDone" : { key: "examCell.hallSaved", vars: { count: r.count ?? 0 } };
+  });
+}
+
+export async function reopenHallAction(previous: FormState, formData: FormData): Promise<FormState> {
+  return run(previous, formData, async (ctx) => {
+    await saveHall(ctx, str(formData, "examRoomId"), parsed(examHallSaveSchema.safeParse({ act: "REOPEN", reason: str(formData, "reason") })));
+    return "examCell.hallReopened";
+  });
+}
+
+export async function seatOneAction(previous: FormState, formData: FormData): Promise<FormState> {
+  return run(previous, formData, async (ctx) => {
+    await seatOne(ctx, str(formData, "scheduleId"), parsed(examSeatOneSchema.safeParse({ examRoomId: str(formData, "examRoomId"), studentMembershipId: str(formData, "studentMembershipId") })));
+    return "examCell.seatOneDone";
+  });
+}
+
+export async function saveBooksAction(previous: FormState, formData: FormData): Promise<FormState> {
+  return run(previous, formData, async (ctx) => {
+    const input = parsed(examBooksSaveSchema.safeParse({ received: num(formData, "received"), used: num(formData, "used"), spoilt: num(formData, "spoilt"), left: num(formData, "left") }));
+    await saveBooks(ctx, str(formData, "scheduleId"), input, str(formData, "seen") || null);
+    return "examCell.booksSaved";
   });
 }
 
@@ -281,17 +336,67 @@ export async function dutyDoneAction(previous: FormState, formData: FormData): P
   });
 }
 
+/** A case recorded opens on its own page, where the next step is entered. */
 export async function reportMalpracticeAction(previous: FormState, formData: FormData): Promise<FormState> {
   return run(previous, formData, async (ctx) => {
-    await reportMalpractice(ctx, str(formData, "sessionId"), parsed(malpracticeReportSchema.safeParse({ scheduleId: str(formData, "scheduleId"), studentMembershipId: str(formData, "studentMembershipId"), note: str(formData, "note") })));
-    return "examCell.malpracticeReported";
+    const made = await reportMalpractice(
+      ctx,
+      str(formData, "sessionId"),
+      parsed(malpracticeReportSchema.safeParse({ scheduleId: str(formData, "scheduleId"), studentMembershipId: str(formData, "studentMembershipId"), note: str(formData, "note"), offenceCode: str(formData, "offenceCode") || undefined, squadVisitId: str(formData, "squadVisitId") || undefined })),
+    );
+    return redirect(casePage(made.id!));
   });
 }
 
 export async function decideMalpracticeAction(previous: FormState, formData: FormData): Promise<FormState> {
   return run(previous, formData, async (ctx) => {
-    await decideMalpractice(ctx, str(formData, "malpracticeId"), parsed(malpracticeDecideSchema.safeParse({ decision: str(formData, "decision"), note: str(formData, "note") })));
+    await withPaper(ctx, formData, (fileId) =>
+      decideMalpractice(ctx, str(formData, "malpracticeId"), parsed(malpracticeDecideSchema.safeParse({ decision: str(formData, "decision"), note: str(formData, "note"), onDay: str(formData, "onDay") || undefined, fileId, again: str(formData, "again") === "yes" || undefined, onAppeal: str(formData, "onAppeal") === "yes" || undefined }))),
+    );
     return "examCell.malpracticeDecided";
+  });
+}
+
+/** A step of a case. Who sits at a hearing is typed one person to a line, the role after the first comma. */
+export async function unfairStepAction(previous: FormState, formData: FormData): Promise<FormState> {
+  return run(previous, formData, async (ctx) => {
+    const members = str(formData, "members")
+      .split("\n")
+      .map((line) => line.trim())
+      .filter(Boolean)
+      .map((line) => (line.includes(",") ? { name: line.slice(0, line.indexOf(",")), role: line.slice(line.indexOf(",") + 1) } : { name: line, role: "" }));
+    await withPaper(ctx, formData, (fileId) => writeUnfair(ctx, str(formData, "malpracticeId"), parsed(unfairWriteSchema.safeParse({ act: "STEP", kind: str(formData, "kind"), onDay: str(formData, "onDay"), text: str(formData, "text"), members, fileId }))));
+    return "examCell.unfairStepSaved";
+  });
+}
+
+export async function unfairStrikeAction(previous: FormState, formData: FormData): Promise<FormState> {
+  return run(previous, formData, async (ctx) => {
+    await writeUnfair(ctx, str(formData, "malpracticeId"), parsed(unfairWriteSchema.safeParse({ act: "STRIKE", stepId: str(formData, "stepId"), reason: str(formData, "reason") })));
+    return "examCell.unfairStruck";
+  });
+}
+
+export async function unfairReportAction(previous: FormState, formData: FormData): Promise<FormState> {
+  return run(previous, formData, async (ctx) => {
+    await writeUnfair(ctx, str(formData, "malpracticeId"), parsed(unfairWriteSchema.safeParse({ act: "REPORT", offenceCode: str(formData, "offenceCode") || undefined, note: formData.has("note") ? str(formData, "note") : undefined })));
+    return "examCell.unfairReportSaved";
+  });
+}
+
+export async function unfairHoldAction(previous: FormState, formData: FormData): Promise<FormState> {
+  return run(previous, formData, async (ctx) => {
+    await writeUnfair(ctx, str(formData, "malpracticeId"), parsed(unfairWriteSchema.safeParse({ act: "HOLD", hold: str(formData, "hold") || null })));
+    return "examCell.unfairHoldSaved";
+  });
+}
+
+/** The student's reply to a notice, or their appeal. */
+export async function myUnfairAction(previous: FormState, formData: FormData): Promise<FormState> {
+  return run(previous, formData, async (ctx) => {
+    const act = str(formData, "act");
+    await withPaper(ctx, formData, (fileId) => writeMyUnfair(ctx, parsed(myUnfairWriteSchema.safeParse({ malpracticeId: str(formData, "malpracticeId"), act, text: str(formData, "text"), fileId }))));
+    return act === "APPEAL" ? "examCell.unfairAppealSent" : "examCell.unfairReplySent";
   });
 }
 
@@ -333,7 +438,15 @@ export async function importMarksAction(previous: FormState, formData: FormData)
     const input = parsed(examMarksImportSchema.safeParse({ text: str(formData, "text") }));
     const r = await importMarks(ctx, str(formData, "sessionId"), input.text);
     // The counts and each row not written with its reason (A3-journeys-17).
-    return { text: importReport(await getT(), r) };
+    return { text: importReport(await getT(), r), stays: r.unmatched.length + (r.totalsUnread?.length ?? 0) + (r.internalsKept?.length ?? 0) > 0 };
+  });
+}
+
+export async function seatNumbersAction(previous: FormState, formData: FormData): Promise<FormState> {
+  return run(previous, formData, async (ctx) => {
+    const input = parsed(examSeatNumbersSchema.safeParse({ text: str(formData, "text") }));
+    const r = await saveSeatNumbers(ctx, str(formData, "sessionId"), input.text);
+    return { text: seatNumbersReport(await getT(), r), stays: r.refused.length > 0 };
   });
 }
 

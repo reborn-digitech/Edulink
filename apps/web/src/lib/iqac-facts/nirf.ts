@@ -71,6 +71,7 @@ export function rankingBasis(t: Translate, r: Ranking): RankingBasis {
       ...(r.levelsOut.length ? [t("insights.nirfLevelsOut", { levels: r.levelsOut.map((l) => t(`academics.level${l}` as TranslationKey)).join(", ") })] : []),
       ...line("nirfNoLetter", r.noLetter),
       ...line("nirfFinishNotKnown", sum((b) => b.notKnown)),
+      ...line("nirfHeldBack", sum((b) => b.heldBack)),
       ...line("nirfNoMasters", r.notCounted.noMasters),
       ...line("nirfNoQualification", r.notCounted.noQualification),
       ...line("nirfOneSemester", r.notCounted.oneSemester),

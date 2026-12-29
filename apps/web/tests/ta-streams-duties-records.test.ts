@@ -29,6 +29,7 @@ import { addLessonObservation, savePracticePosting, savePracticeSchool } from "@
 import { homeFigures } from "@/lib/stream-home";
 import { saveMootCourtAction } from "@/app/(app)/admin/stream-records/actions";
 import { enrolCorpsAction } from "@/app/(app)/duties/actions";
+import { FORM_IDLE } from "@/lib/form-state";
 
 vi.mock("next/cache", () => ({ revalidatePath: () => undefined, revalidateTag: () => undefined }));
 vi.mock("next/navigation", () => ({
@@ -39,18 +40,6 @@ vi.mock("next/navigation", () => ({
     throw new Error("NEXT_NOT_FOUND");
   },
 }));
-
-/** The address a runAction form action redirects to. */
-async function redirected(run: Promise<unknown>): Promise<string> {
-  try {
-    await run;
-  } catch (error) {
-    const url = (error as { url?: string }).url;
-    if (url) return url;
-    throw error;
-  }
-  throw new Error("the action did not redirect");
-}
 
 const db = new PrismaClient();
 const STAMP = Date.now();
@@ -235,7 +224,7 @@ describe("the councils' figures", () => {
     form.set("unit", "ZZ SD Unit");
     form.set("enrolledOn", D(-15));
     await as("officer", "FACULTY", ids.A!);
-    expect(await redirected(enrolCorpsAction(form))).toContain("done=duties.corps.enrolled");
+    expect(await enrolCorpsAction(FORM_IDLE, form)).toMatchObject({ ok: true });
     expect(await db.corpsEnrolment.findFirstOrThrow({ where: { schoolId: ids.A, corps: "NSS", studentMembershipId: ids.s1M }, select: { enrolledOn: true, leftOn: true } })).toEqual({ enrolledOn: D(-15), leftOn: null });
   });
 

@@ -97,6 +97,20 @@ describe("handing the file to the share sheet", () => {
     expect(await clearSharedFiles()).toBe(0);
   });
 
+  it("a paper that is not kept on the phone is gone once the sheet has closed, and also when it would not open", async () => {
+    Platform.OS = "ios";
+    const cache = (globalThis as { __cacheFiles?: Map<string, unknown> }).__cacheFiles!;
+    cache.clear();
+    const there: boolean[] = [];
+    (Sharing.shareAsync as jest.Mock).mockImplementation(async (uri: string) => void there.push(cache.has(uri)));
+    await expect(shareBytes({ bytes: PDF, mime: "application/pdf" }, "slip.pdf", "Could not share it", { keepNoCopy: true })).resolves.toBeNull();
+    (Sharing.shareAsync as jest.Mock).mockRejectedValue(new Error("no sheet"));
+    await expect(shareBytes({ bytes: PDF, mime: "application/pdf" }, "slip.pdf", "Could not share it", { keepNoCopy: true })).resolves.toBe("Could not share it");
+    // It was there for as long as the sheet was up.
+    expect(there).toEqual([true]);
+    expect([...cache.keys()]).toEqual([]);
+  });
+
   it("a sheet that will not open is the fallback, and a file that is not a PDF carries no UTI", async () => {
     Platform.OS = "android";
     (Sharing.shareAsync as jest.Mock).mockRejectedValue(new Error("no sheet"));

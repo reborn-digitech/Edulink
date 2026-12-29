@@ -25,6 +25,7 @@ import {
   SCHOLARSHIP_SCHEMES,
   NEWER_LIST,
   OLDER_LIST,
+  academicYearOf,
   type ActivityMark,
   type NaacFramework,
   type NaacListCode,
@@ -44,6 +45,7 @@ import {
 } from "@edulink/contracts";
 import type { z } from "zod";
 import type {
+  activityChangeSchema,
   activitySaveSchema,
   committeeChangeSchema,
   committeeMeetingChangeSchema,
@@ -53,11 +55,16 @@ import type {
   grievanceActionSchema,
   grievanceDeskSchema,
   grievanceFileSchema,
+  researchItemCheckSchema,
   researchItemSaveSchema,
+  researchItemUpdateSchema,
   surveySaveSchema,
   iqacScoreSchema,
   iqacYearlyAnswerSchema,
   iqacInputsSaveSchema,
+  iqacCycleCreateSchema,
+  iqacCycleDatesSchema,
+  iqacCycleReopenSchema,
   actionTakenSaveSchema,
 } from "@edulink/contracts";
 import { db } from "./db";
@@ -67,7 +74,7 @@ import { RuleRefusal } from "./rule-refusal";
 import { assertCollege, assertModuleOn, isModuleOn } from "./modules";
 import { audit } from "./audit";
 import { notify } from "./notify";
-import { addDaysToKey, parseTeachingDays, todayKey, zonedStartOfDay } from "./dates";
+import { addDaysToKey, dateKeyInZone, isoToDisplayDate, parseTeachingDays, todayKey, zonedStartOfDay } from "./dates";
 import { appealMyComplaint, casesOfOldComplaints, COMPLAINT_ROLES, fileComplaint, isComplaintKind } from "./cases/party";
 import { deskComplaints, openComplaints, ownTimes } from "./cases/totals";
 import { notNamedIn } from "./cases/access";
@@ -115,13 +122,15 @@ import { figuresTooLarge, spentTooLarge } from "./iqac-facts/parts";
 import { ranIn } from "./programme-facts";
 import { seatYears } from "./iqac-facts/seats";
 import { academicYears, documentsBehind, gatherFacts, MAX_WINDOW_YEARS, naacFacts, rankingBasis, rankingOf, readEntered, type Entered, type EvidenceRow, type FactReason, type FactSource } from "./iqac-facts";
-import { agreementInForce, coursesByName, ofUnit, takeOffRegister } from "./iqac-facts/activities";
+import { agreementInForce, coursesByName, longEnough, ofUnit, takeOffRegister } from "./iqac-facts/activities";
+import { assertLastDay, closingOf, correct, detailAfter, detailToStore, headCount, menAndWomen, namedOn, readDetail, RECORD_AND_HOUR, versionOf, whileOpen, type Recorded } from "./activity-record";
 import { academicYearAt } from "./iqac-facts/context";
 import { gainAhead, nirfScore } from "./accreditation-insights";
 import { ownManualOf, ownManualSentence } from "./naac-own-manual";
 import { committeeSeatsOf, confirm, iccWarnings, isCaseCommittee, leave, listedMembers, minutesOf, pick, saveNames, sittingMembers, staffToPick, type CaseCommittee } from "./committee-members";
 import { MEMBER_CONFIRM_OPEN } from "./committee-confirm";
 import { takeOwnUpload } from "./fresh-file";
+import { assertNotHeld, checkRetraction, checkTeachers, citationTotals, cleanDetail, detailOf, entryWithDoi, isBookOrPaper, kindSent, lockRegister, onEntry, patentYears, publicationsByTeacher, researcherIdsOf, teachersOn, type ResearchTx } from "./research-items";
 import { CONFIDENTIAL_COMMITTEES, confidentialMinutes, NOT_EVIDENCE } from "./iqac-confidential";
 
 /**
@@ -201,17 +210,21 @@ export async function uploadEvidence(ctx: ActiveContext, input: { fileId: string
   return listEvidence(ctx);
 }
 
-export async function listEvidence(ctx: ActiveContext) {
+const EVIDENCE_PAGE = 200;
+export async function listEvidence(ctx: ActiveContext, page = 1) {
   const desk = await iqacActor(ctx, DESK_READ);
   // Nor a letter or a reply of the approvals register (24 Dec 2026).
   // Never a grievance's attachment: its title is the kind (RAGGING, HARASSMENT) and its uploader the
   // student who filed it, which the grievance desk keeps from the IQAC (campaign S-9).
   // Nor the minutes of an ICC or anti-ragging committee's meeting, which are never cited as evidence (TA-304).
   const withheld = await confidentialMinutes(desk.schoolId);
-  const rows = await db.iqacFile.findMany({ where: { schoolId: desk.schoolId, purpose: { notIn: NOT_EVIDENCE }, ...(withheld.size ? { fileId: { notIn: [...withheld] } } : {}) }, orderBy: { createdAt: "desc" }, take: 200, select: { fileId: true, title: true, createdAt: true, uploadedByUserId: true } });
+  const where = { schoolId: desk.schoolId, purpose: { notIn: NOT_EVIDENCE }, ...(withheld.size ? { fileId: { notIn: [...withheld] } } : {}) };
+  const before = (page - 1) * EVIDENCE_PAGE;
+  const all = await db.iqacFile.count({ where });
+  const rows = await db.iqacFile.findMany({ where, orderBy: [{ createdAt: "desc" }, { id: "desc" }], skip: before, take: EVIDENCE_PAGE, select: { fileId: true, title: true, createdAt: true, uploadedByUserId: true } });
   const users = await db.user.findMany({ where: { id: { in: [...new Set(rows.map((r) => r.uploadedByUserId))] } }, select: { id: true, name: true } });
   const name = new Map(users.map((u) => [u.id, u.name]));
-  return { items: rows.map((r) => ({ fileId: r.fileId, title: r.title, uploadedAt: r.createdAt.toISOString(), by: name.get(r.uploadedByUserId) ?? "" })) };
+  return { items: rows.map((r) => ({ fileId: r.fileId, title: r.title, uploadedAt: r.createdAt.toISOString(), by: name.get(r.uploadedByUserId) ?? "" })), notShown: Math.max(0, all - before - rows.length) };
 }
 
 /** The stored files behind these ids that a score, a figure or an activity may name: never one that is no evidence. */
@@ -315,21 +328,29 @@ async function cycleOf(desk: Desk, cycleId: string): Promise<CycleRow> {
   return c;
 }
 
+/** The cycle in use first ("OPEN" sorts after "CLOSED"), also where an older one was reopened: the pages read the first. */
 export async function listCycles(ctx: ActiveContext) {
   const desk = await iqacActor(ctx, DESK_READ);
-  const rows = await db.accreditationCycle.findMany({ where: { schoolId: desk.schoolId }, orderBy: { createdAt: "desc" }, select: CYCLE_SELECT });
+  const rows = await db.accreditationCycle.findMany({ where: { schoolId: desk.schoolId }, orderBy: [{ status: "desc" }, { createdAt: "desc" }], select: CYCLE_SELECT });
   const own = await ownManualSentence(desk.schoolId);
   const items = await Promise.all(rows.map(async (c) => cycleView(c, scoredOn(frameworkOf(c.framework), await latestScores(c.id, frameworkOf(c.framework))), own)));
   return { items, canEdit: DESK_WRITE.includes(desk.role) };
 }
 
-/** Open a cycle over a window of one to five academic years; one open cycle at a time. */
-export async function openCycle(ctx: ActiveContext, input: { windowFrom: string; windowTo: string }) {
-  const desk = await iqacActor(ctx, DESK_WRITE);
+/** A window ends after it starts and covers at most five years. */
+function assertWindow(input: { windowFrom: string; windowTo: string }): void {
   if (input.windowTo <= input.windowFrom) throw new RuleRefusal("iqac.refuseWindow", 422, undefined, "windowTo");
   const days = (Date.parse(input.windowTo) - Date.parse(input.windowFrom)) / 86_400_000;
   // A day that does not exist gives NaN, which is never above the cap (TA-071): refused as the cap is.
   if (!Number.isFinite(days) || days > 5 * 366 + 2) throw new RuleRefusal("iqac.refuseWindow", 422, undefined, "windowTo");
+}
+/** One change at a time to which of a college's cycles is open and to its window. */
+export const lockCycles = (tx: Tx, schoolId: string) => tx.$queryRaw`SELECT 1 FROM PG_ADVISORY_XACT_LOCK(HASHTEXT(${`iqac-cycle:${schoolId}`}))`;
+
+/** Open a cycle over a window of one to five academic years; one open cycle at a time. With `fromCycleId` it starts with what was written in that earlier cycle. */
+export async function openCycle(ctx: ActiveContext, input: z.infer<typeof iqacCycleCreateSchema>) {
+  const desk = await iqacActor(ctx, DESK_WRITE);
+  assertWindow(input);
   const school = await db.school.findUniqueOrThrow({ where: { id: desk.schoolId }, select: { kind: true } });
   // A new cycle opens on the council's list of 2023; the yearly report keeps the older one (iqac-filings.ts).
   const older = frameworkForKind(school.kind);
@@ -338,13 +359,77 @@ export async function openCycle(ctx: ActiveContext, input: { windowFrom: string;
   // presses at once cannot both find none open and both create one (the scenario cap's pattern, iqac-insights.ts).
   const cycle = await db.$tenantTransaction(async (raw) => {
     const tx = raw as typeof db;
-    await tx.$queryRaw`SELECT 1 FROM PG_ADVISORY_XACT_LOCK(HASHTEXT(${`iqac-cycle:${desk.schoolId}`}))`;
+    await lockCycles(tx, desk.schoolId);
     const open = await tx.accreditationCycle.findFirst({ where: { schoolId: desk.schoolId, status: "OPEN" }, select: { id: true } });
     if (open) throw new RuleRefusal("iqac.refuseOpenCycle", 409);
-    return tx.accreditationCycle.create({ data: { schoolId: desk.schoolId, framework, institutionType: school.kind, windowFrom: input.windowFrom, windowTo: input.windowTo, createdByUserId: desk.userId }, select: { id: true } });
+    const made = await tx.accreditationCycle.create({ data: { schoolId: desk.schoolId, framework, institutionType: school.kind, windowFrom: input.windowFrom, windowTo: input.windowTo, createdByUserId: desk.userId }, select: { id: true } });
+    return { ...made, ...(input.fromCycleId ? { carried: await carryAnswers(tx, desk.schoolId, input.fromCycleId, { id: made.id, framework }) } : {}) };
   });
-  await audit({ schoolId: desk.schoolId, actorUserId: desk.userId, action: "iqac.cycle.open", targetType: "AccreditationCycle", targetId: cycle.id, meta: { ...input } });
+  await audit({ schoolId: desk.schoolId, actorUserId: desk.userId, action: "iqac.cycle.open", targetType: "AccreditationCycle", targetId: cycle.id, meta: { ...input, ...(cycle.carried ? { carried: cycle.carried } : {}) } });
   await recompute(desk, cycle.id);
+  return listCycles(ctx);
+}
+
+/**
+ * What the coordinator wrote in an earlier cycle, into the one being opened: the newest answer of each described metric
+ * with its score and evidence, and the typed figures. What was written for the yearly report alone stays: it is that
+ * year's. A number means another question on another list, so an answer goes only to the metric that asks the same; the
+ * older list's own rows go as they are, for the yearly report.
+ */
+async function carryAnswers(tx: Tx, schoolId: string, fromId: string, to: { id: string; framework: string }): Promise<string[]> {
+  const last = await tx.accreditationCycle.findFirst({ where: { id: fromId, schoolId }, select: { framework: true, enteredJson: true } });
+  if (!last) throw new AccessError("iqac.refuseNoCycle", "NOT_FOUND");
+  const [was, now] = [frameworkOf(last.framework), frameworkOf(to.framework)];
+  const newest = async (where: Prisma.MetricScoreWhereInput) => new Map((await tx.metricScore.findMany({ where: { schoolId, cycleId: fromId, kind: "QL", ...where }, orderBy: { computedAt: "asc" } })).map((r) => [r.metricCode, r]));
+  const written = await newest(rowsOn(was));
+  const asked = (m: NaacMetric) => (was.code === now.code ? m.code : NEWER_LIST[was.code] === now.code ? m.was : was.metrics.find((x) => x.kind === "QL" && x.text === m.text)?.code);
+  const at = new Date();
+  const carried = now.metrics.filter((m) => m.kind === "QL").flatMap((m) => {
+    const row = written.get(asked(m) ?? "");
+    return row ? [{ ...row, metricCode: m.code, runId: runOn(now, `ql_${at.getTime().toString(36)}`), computedAt: at }] : [];
+  });
+  const older = now.edition && OLDER_LIST[was.code] === OLDER_LIST[now.code] ? [...(await newest(rowsOn(frameworkOf(OLDER_LIST[was.code])))).values()] : [];
+  const rows = [...carried, ...older];
+  if (rows.length) await tx.metricScore.createMany({ data: rows.map((r) => ({ ...r, id: undefined, cycleId: to.id })) });
+  await tx.accreditationCycle.update({ where: { id: to.id }, data: { enteredJson: last.enteredJson } });
+  return carried.map((r) => r.metricCode);
+}
+
+/** New dates for an open cycle; the figures are counted again over them. Refused once a self-study report is with the principal, signed off or filed: it prints them. The IIQA counts five years of its own and prints none of them. */
+export async function changeCycleDates(ctx: ActiveContext, cycleId: string, input: z.infer<typeof iqacCycleDatesSchema>) {
+  const desk = await iqacActor(ctx, DESK_WRITE);
+  assertWindow(input);
+  await cycleOf(desk, cycleId);
+  const { windowFrom, windowTo } = input;
+  const changed = await db.$tenantTransaction(async (raw) => {
+    const tx = raw as typeof db;
+    await lockCycles(tx, desk.schoolId);
+    const cycle = await tx.accreditationCycle.findFirstOrThrow({ where: { id: cycleId, schoolId: desk.schoolId }, select: { status: true, windowFrom: true, windowTo: true } });
+    if (cycle.status !== "OPEN") throw new RuleRefusal("iqac.refuseClosedCycle", 409);
+    if (cycle.windowFrom === windowFrom && cycle.windowTo === windowTo) return false;
+    if (await tx.collegeFiling.count({ where: { schoolId: desk.schoolId, cycleId, kind: "SSR", status: { in: ["AWAITING_SIGNOFF", "SIGNED_OFF", "FILED"] } } })) throw new RuleRefusal("iqac.refuseDatesHeld", 409);
+    // Closed meanwhile, it stays as it was closed.
+    if ((await tx.accreditationCycle.updateMany({ where: { id: cycleId, status: "OPEN" }, data: { windowFrom, windowTo } })).count === 0) throw new RuleRefusal("iqac.refuseClosedCycle", 409);
+    await audit({ schoolId: desk.schoolId, actorUserId: desk.userId, action: "iqac.cycle.dates", targetType: "AccreditationCycle", targetId: cycleId, meta: { from: [cycle.windowFrom, cycle.windowTo], to: [windowFrom, windowTo] } }, tx);
+    return true;
+  });
+  if (changed) await recompute(desk, cycleId);
+  return listCycles(ctx);
+}
+
+/** A closed cycle open again, with everything in it: by whoever may close one, never beside another open one. The reason is for the log. */
+export async function reopenCycle(ctx: ActiveContext, cycleId: string, input: z.infer<typeof iqacCycleReopenSchema>) {
+  const desk = await iqacActor(ctx, DESK_WRITE);
+  await cycleOf(desk, cycleId);
+  await db.$tenantTransaction(async (raw) => {
+    const tx = raw as typeof db;
+    await lockCycles(tx, desk.schoolId);
+    const open = await tx.accreditationCycle.findFirst({ where: { schoolId: desk.schoolId, status: "OPEN" }, select: { id: true } });
+    if (open?.id === cycleId) return;
+    if (open) throw new RuleRefusal("iqac.refuseReopen", 409);
+    await tx.accreditationCycle.update({ where: { id: cycleId }, data: { status: "OPEN" } });
+    await audit({ schoolId: desk.schoolId, actorUserId: desk.userId, action: "iqac.cycle.reopen", targetType: "AccreditationCycle", targetId: cycleId, meta: { reason: input.reason } }, tx);
+  });
   return listCycles(ctx);
 }
 
@@ -721,8 +806,11 @@ function reasonText(t: Translate, reason: FactReason | null, fact: string): stri
   if (reason.startsWith("results:")) return t("iqac.reasonNoResult", { n: Number(reason.slice("results:".length)) });
   if (reason.startsWith("agreements:")) return counted(t, "iqac.reasonAgreements", Number(reason.slice("agreements:".length)));
   if (reason.startsWith("courses:")) return counted(t, "iqac.reasonCourses", Number(reason.slice("courses:".length)));
+  if (reason.startsWith("trainings:")) return t("iqac.activityDetail.reasonTrainings", { n: Number(reason.slice("trainings:".length)) });
+  if (reason.startsWith("attended:")) return t("iqac.activityDetail.reasonAttended", { n: Number(reason.slice("attended:".length)) });
   if (reason.startsWith("letters:")) return counted(t, "iqac.reasonNoLetter", Number(reason.slice("letters:".length)));
   if (reason.startsWith("unmarked:")) return t("iqac.reasonUnmarkedOffers", { n: Number(reason.slice("unmarked:".length)) });
+  if (reason.startsWith("held:")) return t("iqac.reasonHeldBack", { n: Number(reason.slice("held:".length)) });
   if (reason.startsWith("studying:")) return t(fact === "competitiveQualified" ? "iqac.reasonYearsNotOver" : "iqac.reasonStudying", { years: reason.slice("studying:".length).split(",").map((y) => (fact === "competitiveQualified" ? `${Number(y) - 1}-${y.slice(2)}` : y)).join(", ") });
   if (reason.startsWith("passed:")) return t("iqac.reasonPassedOver", { titles: reason.slice("passed:".length) });
   if (reason.startsWith("steps:")) {
@@ -830,12 +918,12 @@ function typedBesides(entered: Entered, shut: ReadonlySet<string>): Pick<IqacPre
   return { ...(years.length ? { enteredByYear: years } : {}), ...(ticks.length ? { options: ticks } : {}) };
 }
 
-/** Close a cycle (after the visit): read-only from then on. */
+/** Close a cycle (after the visit): read-only until it is opened again (reopenCycle). */
 export async function closeCycle(ctx: ActiveContext, cycleId: string) {
   const desk = await iqacActor(ctx, DESK_WRITE);
-  const cycle = await cycleOf(desk, cycleId);
-  if (cycle.status !== "CLOSED") {
-    await db.accreditationCycle.update({ where: { id: cycleId }, data: { status: "CLOSED" } });
+  await cycleOf(desk, cycleId);
+  // Two presses at once: one closes and is logged.
+  if ((await db.accreditationCycle.updateMany({ where: { id: cycleId, schoolId: desk.schoolId, status: { not: "CLOSED" } }, data: { status: "CLOSED" } })).count) {
     await audit({ schoolId: desk.schoolId, actorUserId: desk.userId, action: "iqac.cycle.close", targetType: "AccreditationCycle", targetId: cycleId, meta: {} });
   }
   return listCycles(ctx);
@@ -866,65 +954,253 @@ export async function researchRegister(ctx: ActiveContext) {
   const actor = await iqacActor(ctx, [...DESK_READ, ...TEACHERS]);
   let where: Record<string, unknown> = { schoolId: actor.schoolId };
   let scope: "MINE" | "DEPARTMENT" | "COLLEGE" = "COLLEGE";
+  let staff: string[] = [];
   if (actor.role === "FACULTY") {
-    where = { schoolId: actor.schoolId, facultyMembershipId: actor.membershipId };
+    where = { schoolId: actor.schoolId, OR: onEntry([actor.membershipId]) };
     scope = "MINE";
   } else if (actor.role === "HOD") {
     const d = await departmentOf(actor.schoolId, actor.membershipId);
-    where = { schoolId: actor.schoolId, OR: [{ facultyMembershipId: { in: d.facultyIds } }, ...(d.departmentIds.length ? [{ departmentId: { in: d.departmentIds } }] : [])] };
+    staff = d.facultyIds;
+    where = { schoolId: actor.schoolId, OR: [...onEntry(d.facultyIds), ...(d.departmentIds.length ? [{ departmentId: { in: d.departmentIds } }] : [])] };
     scope = "DEPARTMENT";
   }
   // Every item, no limit: the average below is made from these rows, and a limit would shrink it as the register grows.
-  const items = await db.researchItem.findMany({ where, orderBy: [{ year: "desc" }, { createdAt: "desc" }], select: { id: true, kind: true, title: true, indexing: true, year: true, amountLakhs: true, facultyMembershipId: true, departmentId: true, fileId: true, endsOn: true, _count: { select: { activities: true } }, faculty: { select: { user: { select: { name: true } } } } } });
-  const teacherIds = new Set(items.map((i) => i.facultyMembershipId).filter(Boolean));
-  const teachers = scope === "COLLEGE" ? await db.membership.count({ where: { schoolId: actor.schoolId, role: { in: [...TEACHERS] }, status: "ACTIVE", leftAt: null } }) : Math.max(1, teacherIds.size);
-  const pubs = items.filter((i) => i.kind === "PUBLICATION").length;
-  const books = items.filter((i) => i.kind === "BOOK" || i.kind === "CONFERENCE").length;
+  const items = await db.researchItem.findMany({ where, orderBy: [{ year: "desc" }, { createdAt: "desc" }], select: { id: true, kind: true, title: true, indexing: true, year: true, amountLakhs: true, facultyMembershipId: true, facultyIdsJson: true, detailJson: true, checkedAt: true, retractedOn: true, updatedAt: true, departmentId: true, fileId: true, endsOn: true, _count: { select: { activities: true } } } });
+  const named = new Map(items.map((i) => [i.id, teachersOn(i)]));
+  const [people, zone] = await Promise.all([db.membership.findMany({ where: { schoolId: actor.schoolId, id: { in: [...new Set([...named.values()].flat())] } }, select: { id: true, user: { select: { name: true } } } }), zoneOf(actor.schoolId)]);
+  const nameOf = new Map(people.map((p) => [p.id, p.user.name]));
+  // The department's own teachers with an entry, and whoever stands first on one filed under it: a colleague of another department on a paper is not one more teacher of this one.
+  const teacherIds = new Set(items.flatMap((i) => named.get(i.id)!.filter((id) => id === i.facultyMembershipId || staff.includes(id))));
+  const teachers = scope === "COLLEGE" ? await db.membership.count({ where: { schoolId: actor.schoolId, role: { in: [...TEACHERS] }, status: "ACTIVE", leftAt: null } }) : scope === "MINE" ? 1 : Math.max(1, teacherIds.size);
+  // A retracted paper stays on the list and leaves every count.
+  const counted = items.filter((i) => i.retractedOn === null);
+  const pubs = counted.filter((i) => i.kind === "PUBLICATION").length;
+  const books = counted.filter(isBookOrPaper).length;
+  const desk = DESK_WRITE.includes(actor.role);
   // The years the averages cover, so that the page can say it: every year on the register (the items come newest year
   // first), so that the dean's desk names the same ones.
   return {
-    items: items.map((i) => ({ id: i.id, kind: i.kind as never, title: i.title, indexing: i.indexing as never, year: i.year, amountLakhs: i.amountLakhs, facultyMembershipId: i.facultyMembershipId, facultyName: i.faculty?.user.name ?? null, departmentId: i.departmentId, fileId: i.fileId, mine: i.facultyMembershipId === actor.membershipId, ...(i.kind === "MOU" ? { endsOn: i.endsOn, activities: i._count.activities } : {}) })),
+    items: items.map((i) => {
+      const own = i.facultyMembershipId === actor.membershipId;
+      const faculty = named.get(i.id)!.flatMap((id) => (nameOf.has(id) ? [{ id, name: nameOf.get(id)! }] : []));
+      return {
+        id: i.id, ...kindSent(i.kind), title: i.title, indexing: i.indexing as never, year: i.year, amountLakhs: i.amountLakhs, facultyMembershipId: i.facultyMembershipId, facultyName: (i.facultyMembershipId && nameOf.get(i.facultyMembershipId)) || null, departmentId: i.departmentId, fileId: i.fileId, mine: own, ...(i.kind === "MOU" ? { endsOn: i.endsOn, activities: i._count.activities } : {}),
+        ...(i.detailJson ? { detail: detailOf(i.detailJson) } : {}), faculty, checkedOn: i.checkedAt ? dateKeyInZone(i.checkedAt, zone) : null, retractedOn: i.retractedOn, canEdit: actor.role !== "PRINCIPAL", canRemove: desk || own, updatedAt: i.updatedAt.toISOString(),
+      };
+    }),
     perTeacher: { teachers, publications: teachers ? round2(pubs / teachers) : 0, books: teachers ? round2(books / teachers) : 0, fromYear: items.at(-1)?.year ?? null, toYear: items[0]?.year ?? null },
     scope,
     agreementsNotCounted: items.filter((i) => i.kind === "MOU" && i._count.activities === 0).length,
+    canCheck: desk,
+    notChecked: items.filter((i) => i.checkedAt === null).length,
+    retracted: items.length - counted.length,
+    patentYears: patentYears(items),
+    citations: citationTotals(items),
   };
 }
 
-/** A faculty member's own item (always theirs), or the desk's for any teacher of the college. */
+/**
+ * THE DEPARTMENT IS CHECKED, not stored as sent (owner's item 14, 1 Nov 2026): ResearchItem.departmentId has no
+ * foreign key, and the HOD's register reads every item filed under their department, so an unchecked id let a
+ * teacher place their item in any department's register. The desk names any department of this college; a
+ * teacher one they belong to or head. Anything else is 422 on departmentId.
+ */
+async function checkResearchDepartment(actor: Desk, departmentId: string | null): Promise<void> {
+  if (!departmentId) return;
+  const department = await db.department.findFirst({ where: { id: departmentId, schoolId: actor.schoolId }, select: { id: true } });
+  const own = department && TEACHERS.includes(actor.role) ? (await departmentsOfTeacher(actor.schoolId, actor.membershipId)).includes(department.id) : Boolean(department);
+  if (!own) throw new RuleRefusal("iqac.refuseDepartment", 422, undefined, "departmentId");
+}
+
+/** What holds for an entry however it is written. */
+function checkResearchFacts(i: { kind: string; indexing: string; year: number; endsOn: string | null }): void {
+  if (i.kind === "PUBLICATION" && i.indexing === "NONE") throw new RuleRefusal("iqac.refuseIndexing", 422, undefined, "indexing");
+  if (i.endsOn && i.kind !== "MOU") throw new RuleRefusal("iqac.refuseEndsOn", 422, undefined, "endsOn");
+  if (i.endsOn && i.endsOn < `${i.year}-01-01`) throw new RuleRefusal("iqac.refuseEndsBefore", 422, undefined, "endsOn");
+}
+
+/** Tells teachers, other than whoever did it, what was done to an entry they are on. */
+async function tellTeachers(actor: Desk, membershipIds: readonly string[], titleKey: "papers.notifyNamed" | "papers.notifyRetracted" | "papers.notifyJoined" | "papers.notifyTakenOff", title: string): Promise<void> {
+  const people = membershipIds.length ? await db.membership.findMany({ where: { id: { in: [...membershipIds] }, schoolId: actor.schoolId, status: "ACTIVE", leftAt: null }, select: { userId: true, role: true, facultyRecord: { select: { publicProfileAt: true } } } }) : [];
+  // A teacher's public page is a copy of the day it was published (faculty-profile.ts), and none but the teacher publishes it anew.
+  const vars = { title: title.slice(0, 120) };
+  const words = (p: (typeof people)[number]) => (titleKey === "papers.notifyRetracted" ? { titleKey, bodyKey: p.facultyRecord?.publicProfileAt ? ("papers.notifyRetractedPage" as const) : ("papers.notifyRetractedBody" as const), bodyVars: vars } : { titleKey, titleVars: vars });
+  await Promise.all(people.filter((p) => p.userId !== actor.userId).map((p) => notify({ userId: p.userId, schoolId: actor.schoolId, kind: "SYSTEM", ...words(p), url: p.role === "HOD" ? "/hod/research" : "/faculty/research" }).catch(() => undefined)));
+}
+
+/** Every teacher on an entry opens its document (files.ts), so a teacher attaches only what they uploaded themselves, or keeps the one that is there. */
+async function researchFile(actor: Desk, fileId: string | null, title: string, held: string | null = null): Promise<string | null> {
+  if (fileId && fileId !== held && TEACHERS.includes(actor.role)) {
+    const known = await db.iqacFile.findFirst({ where: { fileId, schoolId: actor.schoolId }, select: { uploadedByUserId: true } });
+    if (known && known.uploadedByUserId !== actor.userId) throw new RuleRefusal("iqac.refuseFile", 422, undefined, "fileId");
+  }
+  return spendFile(actor, fileId, "RESEARCH", title);
+}
+
+/** The same entry sent again within this time is a second press of the button. */
+const SAME_PRESS_MS = 60_000;
+
+/** A teacher's own item (always theirs, with the colleagues they name), or the desk's for any teacher of the college. */
 export async function addResearchItem(ctx: ActiveContext, input: z.infer<typeof researchItemSaveSchema>) {
   const actor = await iqacActor(ctx, [...DESK_WRITE, ...TEACHERS]);
-  let facultyMembershipId = input.facultyMembershipId;
-  if (TEACHERS.includes(actor.role)) facultyMembershipId = actor.membershipId;
-  else if (facultyMembershipId) {
-    const t = await db.membership.findFirst({ where: { id: facultyMembershipId, schoolId: actor.schoolId, role: { in: [...TEACHERS] } }, select: { id: true } });
-    if (!t) throw new RuleRefusal("iqac.refuseNotTeacher", 422, undefined, "facultyMembershipId");
+  const kind = input.detailKind ?? input.kind;
+  const facts = { kind, title: input.title, indexing: kind === "PUBLICATION" ? input.indexing : "NONE", year: input.year, amountLakhs: input.amountLakhs, endsOn: input.endsOn ?? null };
+  const first = TEACHERS.includes(actor.role) ? actor.membershipId : input.facultyMembershipId;
+  const named = await checkTeachers(db, actor.schoolId, [...(first ? [first] : []), ...(input.facultyIds ?? [])], facts);
+  checkResearchFacts({ ...facts, indexing: input.indexing });
+  await checkResearchDepartment(actor, input.departmentId);
+  const detailJson = cleanDetail(kind, input.detail ?? {}, { today: todayKey(await zoneOf(actor.schoolId)), amountLakhs: input.amountLakhs });
+  checkRetraction(kind, null, detailJson, "");
+  const fileId = await researchFile(actor, input.fileId, input.title);
+  const told = await db.$tenantTransaction(async (raw) => {
+    const tx = raw as ResearchTx;
+    await lockRegister(tx, actor.schoolId);
+    const there = await entryWithDoi(tx, actor.schoolId, detailJson);
+    if (there) {
+      const were = teachersOn(there);
+      const now = [...were, ...named.filter((id) => !were.includes(id))];
+      if (!input.joinDoi) throw new RuleRefusal("papers.refuseDoiThere", 409, { title: there.title }, "detail.doi");
+      if (!named.length) throw new RuleRefusal("papers.refuseJoinNobody", 422, undefined, "facultyMembershipId");
+      if (now.length === were.length) return null;
+      await checkTeachers(tx, actor.schoolId, now, there, were);
+      await assertNotHeld(tx, actor.schoolId, there, there);
+      await tx.researchItem.update({ where: { id: there.id }, data: { ...teachersKept(now), fileId: there.fileId ?? fileId, checkedAt: null, checkedByUserId: null } });
+      await audit({ schoolId: actor.schoolId, actorUserId: actor.userId, action: "iqac.research.update", targetType: "ResearchItem", targetId: there.id, meta: { joined: now.length - were.length } }, tx);
+      return { title: there.title, joined: were, named: now.filter((id) => !were.includes(id)) };
+    }
+    const again = await tx.researchItem.findFirst({ where: { schoolId: actor.schoolId, ...facts, ...teachersKept(named), departmentId: input.departmentId, detailJson, createdByUserId: actor.userId, createdAt: { gte: new Date(Date.now() - SAME_PRESS_MS) } }, select: { id: true, fileId: true } });
+    if (again) {
+      if (fileId && !again.fileId) await tx.researchItem.update({ where: { id: again.id }, data: { fileId } });
+      return null;
+    }
+    const row = await tx.researchItem.create({ data: { schoolId: actor.schoolId, ...facts, ...teachersKept(named), departmentId: input.departmentId, fileId, detailJson, createdByUserId: actor.userId, createdAt: new Date() }, select: { id: true } });
+    await audit({ schoolId: actor.schoolId, actorUserId: actor.userId, action: "iqac.research.add", targetType: "ResearchItem", targetId: row.id, meta: { kind, year: input.year } }, tx);
+    return { title: input.title, joined: [], named };
+  });
+  if (told) {
+    await tellTeachers(actor, told.named, "papers.notifyNamed", told.title);
+    await tellTeachers(actor, told.joined, "papers.notifyJoined", told.title);
   }
-  if (input.kind === "PUBLICATION" && input.indexing === "NONE") throw new RuleRefusal("iqac.refuseIndexing", 422, undefined, "indexing");
-  if (input.endsOn && input.kind !== "MOU") throw new RuleRefusal("iqac.refuseEndsOn", 422, undefined, "endsOn");
-  if (input.endsOn && input.endsOn < `${input.year}-01-01`) throw new RuleRefusal("iqac.refuseEndsBefore", 422, undefined, "endsOn");
-  /*
-   * THE DEPARTMENT IS CHECKED, not stored as sent (owner's item 14, 1 Nov 2026): ResearchItem.departmentId has no
-   * foreign key, and the HOD's register reads every item filed under their department, so an unchecked id let a
-   * teacher place their item in any department's register. The desk names any department of this college; a
-   * teacher one they belong to or head. Anything else is 422 on departmentId.
-   */
-  if (input.departmentId) {
-    const department = await db.department.findFirst({ where: { id: input.departmentId, schoolId: actor.schoolId }, select: { id: true } });
-    const own = department && TEACHERS.includes(actor.role) ? (await departmentsOfTeacher(actor.schoolId, actor.membershipId)).includes(department.id) : Boolean(department);
-    if (!own) throw new RuleRefusal("iqac.refuseDepartment", 422, undefined, "departmentId");
+  return researchRegister(ctx);
+}
+
+/** The first teacher in the column every count began with, and all of them beside it where there is more than one. */
+const teachersKept = (ids: readonly string[]) => ({ facultyMembershipId: ids[0] ?? null, facultyIdsJson: ids.length > 1 ? JSON.stringify(ids) : null });
+
+const RESEARCH_ROW = { id: true, kind: true, title: true, indexing: true, year: true, amountLakhs: true, facultyMembershipId: true, facultyIdsJson: true, departmentId: true, fileId: true, endsOn: true, detailJson: true, retractedOn: true, createdAt: true, updatedAt: true } as const;
+
+/** An entry the caller may correct: the desk any of the college's, a teacher one they are on, a head the department's too. Anybody else's is not found. */
+async function researchToCorrect(tx: ResearchTx, actor: Desk, itemId: string, d: Awaited<ReturnType<typeof departmentOf>> | null) {
+  const item = await tx.researchItem.findFirst({ where: { id: itemId, schoolId: actor.schoolId }, select: RESEARCH_ROW });
+  const on = item ? teachersOn(item) : [];
+  const heads = Boolean(d && item && (on.some((id) => d.facultyIds.includes(id)) || (item.departmentId && d.departmentIds.includes(item.departmentId))));
+  if (!item || !(DESK_WRITE.includes(actor.role) || on.includes(actor.membershipId) || heads)) throw new AccessError("iqac.refuseNoItem", "NOT_FOUND");
+  // Whoever has the whole say over its teachers: the first one, and the head of the department the entry belongs to. A colleague on it, or that colleague's head, has it over their own.
+  const own = Boolean(item && (on[0] === actor.membershipId || (d && ((on[0] && d.facultyIds.includes(on[0])) || (item.departmentId && d.departmentIds.includes(item.departmentId))))));
+  return { item, on, heads, own };
+}
+
+/**
+ * Correct an entry. What a return has counted is closed while the principal has that return, once it is signed until it is
+ * made again, and once it is filed (closed-records.ts); what came after it (a journal's name, a new count of citations, a
+ * retraction) is still written, as these are asked or happen later.
+ */
+export async function updateResearchItem(ctx: ActiveContext, itemId: string, input: z.infer<typeof researchItemUpdateSchema>) {
+  const actor = await iqacActor(ctx, [...DESK_WRITE, ...TEACHERS]);
+  const department = actor.role === "HOD" ? await departmentOf(actor.schoolId, actor.membershipId) : null;
+  const { item: before } = await researchToCorrect(db, actor, itemId, department);
+  if (input.departmentId && input.departmentId !== before.departmentId) await checkResearchDepartment(actor, input.departmentId);
+  const today = todayKey(await zoneOf(actor.schoolId));
+  const newFile = input.fileId ? await researchFile(actor, input.fileId, input.title ?? before.title, before.fileId) : input.fileId;
+  const told = await db.$tenantTransaction(async (raw) => {
+    const tx = raw as ResearchTx;
+    await lockRegister(tx, actor.schoolId);
+    const { item, on, heads, own } = await researchToCorrect(tx, actor, itemId, department);
+    if (input.seen && input.seen !== item.updatedAt.toISOString()) throw new RuleRefusal("papers.refuseChanged", 409);
+    const kind = input.kind === undefined && !input.detailKind ? item.kind : (input.detailKind ?? input.kind)!;
+    const pick = <T>(sent: T | undefined, held: T): T => (sent === undefined ? held : sent);
+    const indexing = pick<string>(input.indexing, item.indexing);
+    const facts = { kind, title: pick(input.title, item.title), indexing: kind === "PUBLICATION" ? indexing : "NONE", year: pick(input.year, item.year), amountLakhs: pick(input.amountLakhs, item.amountLakhs), endsOn: pick(input.endsOn, item.endsOn) };
+    checkResearchFacts({ ...facts, indexing });
+    const named = await checkTeachers(tx, actor.schoolId, input.facultyIds ?? on, facts, on);
+    if (item.kind === "MOU" && kind !== "MOU" && (await tx.activity.count({ where: { schoolId: actor.schoolId, agreementId: item.id } })) > 0) throw new RuleRefusal("papers.refuseAgreementUsed", 409, undefined, "kind");
+    if (input.facultyIds && TEACHERS.includes(actor.role)) {
+      const off = on.filter((id) => !named.includes(id));
+      // An entry of the department's that names nobody may stay so.
+      if ((!named.length && on.length) || (!heads && on[0] === actor.membershipId && named[0] !== actor.membershipId)) throw new RuleRefusal("papers.refuseOwnName", 422, undefined, "facultyIds");
+      if (!own && (named[0] !== on[0] || off.some((id) => id !== actor.membershipId && !department?.facultyIds.includes(id)))) throw new RuleRefusal("papers.refuseOthersName", 422, undefined, "facultyIds");
+    }
+    const retractedOn = pick(input.retractedOn, item.retractedOn);
+    const held = detailOf(item.detailJson);
+    if (!retractedOn) delete held.retractedReason;
+    const detailJson = cleanDetail(kind, input.detail ?? held, { today, amountLakhs: facts.amountLakhs });
+    checkRetraction(kind, retractedOn, detailJson, today);
+    const was = { kind: item.kind, title: item.title, indexing: item.indexing, year: item.year, amountLakhs: item.amountLakhs, endsOn: item.endsOn };
+    const countedDiffers = (Object.keys(was) as (keyof typeof was)[]).filter((k) => was[k] !== facts[k]);
+    const teachersDiffer = named.join() !== on.join();
+    const departmentId = pick(input.departmentId, item.departmentId);
+    if (countedDiffers.length || teachersDiffer) {
+      const daysDiffer = item.kind === "MOU" && (item.year !== facts.year || item.endsOn !== facts.endsOn);
+      const under = daysDiffer ? await tx.activity.findMany({ where: { schoolId: actor.schoolId, agreementId: item.id }, orderBy: [{ at: "asc" }, { createdAt: "asc" }], select: { title: true, at: true, createdAt: true } }) : [];
+      await assertNotHeld(tx, actor.schoolId, item, facts, { under, lastDayAlone: item.kind === "MOU" && countedDiffers.join() === "endsOn" && !teachersDiffer });
+      // As no activity is entered under an agreement that is not in force on its day, none is left behind by it either.
+      const outside = under.find((a) => agreementInForce(item, a.at) && !agreementInForce(facts, a.at));
+      if (outside) throw new RuleRefusal("papers.refuseAgreementDays", 409, { title: outside.title, date: isoToDisplayDate(outside.at) }, facts.endsOn && outside.at > facts.endsOn ? "endsOn" : "year");
+    }
+    if (retractedOn !== item.retractedOn || isBookOrPaper(item) !== isBookOrPaper({ ...facts, detailJson }) || (facts.kind === "PROJECT" && departmentId !== item.departmentId)) await assertNotHeld(tx, actor.schoolId, item, facts, { sentOnly: true });
+    const there = await entryWithDoi(tx, actor.schoolId, detailJson, item.id);
+    if (there) throw new RuleRefusal("papers.refuseDoiOther", 409, { title: there.title }, "detail.doi");
+    const fileId = pick(newFile, item.fileId);
+    const changed = [...countedDiffers, ...(teachersDiffer ? ["teachers"] : []), ...(detailJson !== item.detailJson ? ["details"] : []), ...(retractedOn !== item.retractedOn ? ["retractedOn"] : []), ...(departmentId !== item.departmentId ? ["department"] : []), ...(fileId !== item.fileId ? ["file"] : [])];
+    if (!changed.length) return null;
+    // Checked as it stood: whatever is written now has not been.
+    await tx.researchItem.update({ where: { id: item.id }, data: { ...facts, ...(teachersDiffer ? teachersKept(named) : {}), detailJson, retractedOn, departmentId, fileId, checkedAt: null, checkedByUserId: null } });
+    await audit({ schoolId: actor.schoolId, actorUserId: actor.userId, action: "iqac.research.update", targetType: "ResearchItem", targetId: item.id, meta: { fields: changed } }, tx);
+    return { title: facts.title, named: named.filter((id) => !on.includes(id)), off: on.filter((id) => !named.includes(id)), retracted: retractedOn && !item.retractedOn ? on.filter((id) => named.includes(id)) : [] };
+  });
+  if (told) {
+    await tellTeachers(actor, told.named, "papers.notifyNamed", told.title);
+    await tellTeachers(actor, told.off, "papers.notifyTakenOff", told.title);
+    await tellTeachers(actor, told.retracted, "papers.notifyRetracted", told.title);
   }
-  const fileId = await spendFile(actor, input.fileId, "RESEARCH", input.title);
-  const row = await db.researchItem.create({ data: { schoolId: actor.schoolId, kind: input.kind, title: input.title, indexing: input.kind === "PUBLICATION" ? input.indexing : "NONE", year: input.year, amountLakhs: input.amountLakhs, facultyMembershipId, departmentId: input.departmentId, fileId, endsOn: input.endsOn ?? null, createdByUserId: actor.userId }, select: { id: true } });
-  await audit({ schoolId: actor.schoolId, actorUserId: actor.userId, action: "iqac.research.add", targetType: "ResearchItem", targetId: row.id, meta: { kind: input.kind, year: input.year } });
+  return researchRegister(ctx);
+}
+
+/** The quality desk has seen the paper and what is written of it agrees; or takes that back. Only of the entry as it was read. */
+export async function checkResearchItem(ctx: ActiveContext, itemId: string, input: z.infer<typeof researchItemCheckSchema>) {
+  const actor = await iqacActor(ctx, DESK_WRITE);
+  await db.$tenantTransaction(async (raw) => {
+    const tx = raw as ResearchTx;
+    await lockRegister(tx, actor.schoolId);
+    const item = await tx.researchItem.findFirst({ where: { id: itemId, schoolId: actor.schoolId }, select: { id: true, checkedAt: true, updatedAt: true } });
+    if (!item) throw new AccessError("iqac.refuseNoItem", "NOT_FOUND");
+    if ((item.checkedAt !== null) === input.checked) return;
+    if (input.seen && input.seen !== item.updatedAt.toISOString()) throw new RuleRefusal("papers.refuseChanged", 409);
+    await tx.researchItem.update({ where: { id: item.id }, data: input.checked ? { checkedAt: new Date(), checkedByUserId: actor.userId } : { checkedAt: null, checkedByUserId: null } });
+    await audit({ schoolId: actor.schoolId, actorUserId: actor.userId, action: "iqac.research.check", targetType: "ResearchItem", targetId: item.id, meta: { checked: input.checked } }, tx);
+  });
   return researchRegister(ctx);
 }
 
 export async function removeResearchItem(ctx: ActiveContext, itemId: string) {
   const actor = await iqacActor(ctx, [...DESK_WRITE, ...TEACHERS]);
-  const item = await db.researchItem.findFirst({ where: { id: itemId, schoolId: actor.schoolId }, select: { id: true, facultyMembershipId: true } });
-  if (!item || (TEACHERS.includes(actor.role) && item.facultyMembershipId !== actor.membershipId)) throw new AccessError("iqac.refuseNoItem", "NOT_FOUND");
-  await db.researchItem.delete({ where: { id: item.id } });
-  await audit({ schoolId: actor.schoolId, actorUserId: actor.userId, action: "iqac.research.remove", targetType: "ResearchItem", targetId: item.id, meta: {} });
+  const gone = await db.$tenantTransaction(async (raw) => {
+    const tx = raw as ResearchTx;
+    await lockRegister(tx, actor.schoolId);
+    const item = await tx.researchItem.findFirst({ where: { id: itemId, schoolId: actor.schoolId }, select: { id: true, kind: true, title: true, year: true, endsOn: true, createdAt: true, facultyMembershipId: true, facultyIdsJson: true } });
+    if (!item || (TEACHERS.includes(actor.role) && item.facultyMembershipId !== actor.membershipId)) throw new AccessError("iqac.refuseNoItem", "NOT_FOUND");
+    await assertNotHeld(tx, actor.schoolId, item, null);
+    // An agreement taken off would leave the activities done under it naming none, and nobody told.
+    const deleted = await tx.researchItem.deleteMany({ where: { id: item.id, activities: { none: {} } } });
+    if (deleted.count === 0) {
+      const under = await tx.activity.count({ where: { schoolId: actor.schoolId, agreementId: item.id } });
+      if (under === 0) throw new AccessError("iqac.refuseNoItem", "NOT_FOUND");
+      throw new RuleRefusal(under === 1 ? "iqac.activityDetail.refuseAgreementUsedOne" : "iqac.activityDetail.refuseAgreementUsed", 409, { n: under });
+    }
+    await audit({ schoolId: actor.schoolId, actorUserId: actor.userId, action: "iqac.research.remove", targetType: "ResearchItem", targetId: item.id, meta: {} }, tx);
+    return item;
+  });
+  await tellTeachers(actor, teachersOn(gone), "papers.notifyTakenOff", gone.title);
   return researchRegister(ctx);
 }
 
@@ -939,55 +1215,139 @@ const themeAndMark = (stored: string | null) => {
   return { theme: (mark || awareness ? null : stored) as never, mark, awareness };
 };
 
-export async function listActivities(ctx: ActiveContext) {
-  const actor = await iqacActor(ctx, [...DESK_READ, "HOD"]);
-  const canEdit = [...DESK_WRITE, "HOD"].includes(actor.role);
-  let where: Record<string, unknown> = { schoolId: actor.schoolId };
-  let staff: { id: string; name: string }[] | undefined;
-  if (actor.role === "HOD") {
-    const d = await departmentOf(actor.schoolId, actor.membershipId);
-    where = { schoolId: actor.schoolId, OR: [{ departmentId: { in: d.departmentIds } }, { createdByUserId: actor.userId }] };
-    staff = (await db.membership.findMany({ where: { id: { in: d.facultyIds }, schoolId: actor.schoolId, status: "ACTIVE", leftAt: null }, orderBy: { user: { name: "asc" } }, select: { id: true, user: { select: { name: true } } } })).map((m) => ({ id: m.id, name: m.user.name }));
-  }
-  const agreements = canEdit ? await db.researchItem.findMany({ where: { schoolId: actor.schoolId, kind: "MOU" }, orderBy: [{ title: "asc" }, { year: "asc" }], select: { id: true, title: true, year: true, endsOn: true } }) : undefined;
-  const rows = await db.activity.findMany({ where, orderBy: { at: "desc" }, take: 500, select: { id: true, kind: true, title: true, at: true, participants: true, participantIdsJson: true, theme: true, departmentId: true, fileId: true, hours: true, agreementId: true } });
-  return { items: rows.map((a) => ({ id: a.id, kind: a.kind as never, title: a.title, at: a.at, participants: a.participants, staffParticipants: readJsonArray<string>(a.participantIdsJson).length, ...themeAndMark(a.theme), departmentId: a.departmentId, fileId: a.fileId, agreementId: a.agreementId, hours: a.hours })), canEdit, agreements, staff, coursesNotCounted: coursesByName(rows.filter((a) => a.kind === "VALUE_ADDED_COURSE")).leftOut.length };
+/** How many activities are listed at once; the rest are counted, and reached by their year. */
+const ACTIVITIES_LISTED = 500;
+
+/** Which activities a person reads: the desk all, a head of department the department's and their own. */
+async function activitiesOf(actor: Desk): Promise<{ where: { schoolId: string; OR?: Record<string, unknown>[] }; facultyIds: string[]; departmentIds: string[] }> {
+  if (actor.role !== "HOD") return { where: { schoolId: actor.schoolId }, facultyIds: [], departmentIds: [] };
+  const d = await departmentOf(actor.schoolId, actor.membershipId);
+  return { where: { schoolId: actor.schoolId, OR: [{ departmentId: { in: d.departmentIds } }, { createdByUserId: actor.userId }] }, ...d };
 }
 
-export async function addActivity(ctx: ActiveContext, input: z.infer<typeof activitySaveSchema>) {
-  const actor = await iqacActor(ctx, [...DESK_WRITE, "HOD"]);
+/** The register, newest first: the whole of it, or the academic year asked for. What the councils leave out is counted over the whole of it either way, as a course may run again in another year. */
+export async function listActivities(ctx: ActiveContext, year?: number) {
+  const actor = await iqacActor(ctx, [...DESK_READ, "HOD"]);
+  const canEdit = [...DESK_WRITE, "HOD"].includes(actor.role);
+  const { where, facultyIds } = await activitiesOf(actor);
+  const staff = actor.role === "HOD" ? (await db.membership.findMany({ where: { id: { in: facultyIds }, schoolId: actor.schoolId, status: "ACTIVE", leftAt: null }, orderBy: { user: { name: "asc" } }, select: { id: true, user: { select: { name: true } } } })).map((m) => ({ id: m.id, name: m.user.name })) : undefined;
+  const agreements = canEdit ? await db.researchItem.findMany({ where: { schoolId: actor.schoolId, kind: "MOU" }, orderBy: [{ title: "asc" }, { year: "asc" }], select: { id: true, title: true, year: true, endsOn: true } }) : undefined;
+  const all = await db.activity.findMany({ where, orderBy: [{ at: "desc" }, { createdAt: "desc" }, { id: "desc" }], select: { id: true, kind: true, title: true, at: true, endsOn: true, participants: true, theme: true, hours: true } });
+  const asked = year === undefined ? all : all.filter((a) => academicYearOf(a.at) === year);
+  const rows = await db.activity.findMany({ where: { schoolId: actor.schoolId, id: { in: asked.slice(0, ACTIVITIES_LISTED).map((a) => a.id) } }, orderBy: [{ at: "desc" }, { createdAt: "desc" }, { id: "desc" }], select: RECORD_AND_HOUR });
+  // The students of an NSS or NCC unit are read on the unit's own page, with their hours.
+  const people = await db.membership.findMany({ where: { schoolId: actor.schoolId, id: { in: [...new Set(rows.filter((a) => !ofUnit(a)).flatMap(namedOn))] } }, select: { id: true, user: { select: { name: true } } } });
+  const nameOf = new Map(people.map((p) => [p.id, p.user.name]));
+  const closed = await closingOf(actor.schoolId);
+  return {
+    items: rows.map((a) => {
+      const { detail, parts } = readDetail(a.detailJson);
+      return { id: a.id, kind: a.kind as never, title: a.title, at: a.at, participants: a.participants, staffParticipants: namedOn(a).length, ...themeAndMark(a.theme), departmentId: a.departmentId, fileId: a.fileId, agreementId: a.agreementId, hours: a.hours, endsOn: a.endsOn, detail, version: versionOf(a), ...closed(a), ...(ofUnit(a) ? {} : { people: namedOn(a).flatMap((id) => (nameOf.has(id) ? [{ membershipId: id, name: nameOf.get(id)!, part: parts[id] ?? null }] : [])) }) };
+    }),
+    canEdit,
+    agreements,
+    staff,
+    coursesNotCounted: coursesByName(all.filter((a) => a.kind === "VALUE_ADDED_COURSE")).leftOut.length,
+    trainingsNotCounted: all.filter((a) => a.kind === "FDP" && !longEnough(a)).length,
+    years: [...new Set(all.map((a) => academicYearOf(a.at)))].sort((a, b) => b - a),
+    notShown: asked.length - rows.length,
+  };
+}
+
+type UnderAgreement = { agreementId?: string | null; at: string };
+/** Whether the activity names an agreement that has not been asked about for this day. */
+const namesAnew = (a: UnderAgreement, was: Pick<Recorded, "agreementId" | "at"> | null): boolean => Boolean(a.agreementId) && !(was && was.agreementId === a.agreementId && was.at === a.at);
+async function assertAgreement(client: typeof db, schoolId: string, a: UnderAgreement): Promise<void> {
+  const agreement = await client.researchItem.findFirst({ where: { id: a.agreementId!, schoolId, kind: "MOU" }, select: { year: true, endsOn: true } });
+  if (!agreement) throw new RuleRefusal("iqac.refuseAgreement", 422, undefined, "agreementId");
+  if (!agreementInForce(agreement, a.at)) throw new RuleRefusal("iqac.refuseAgreementDay", 422, undefined, "agreementId");
+}
+/** Asked again under the register's lock, which a change of the agreement's days takes too: neither passes the other. */
+const underAgreement = (schoolId: string, a: UnderAgreement, was: Pick<Recorded, "agreementId" | "at"> | null) => async (tx: typeof db) => {
+  if (!namesAnew(a, was)) return;
+  await lockRegister(tx as ResearchTx, schoolId);
+  await assertAgreement(tx, schoolId, a);
+};
+
+/** What an activity may say, whether it is new or corrected; `was` is the one that stands, whose people, agreement and department are not asked about again where they stay. Returns the columns that both writes fill alike. */
+async function checkedActivity(actor: Desk, input: Omit<z.infer<typeof activitySaveSchema>, "fileId" | "departmentId"> & { departmentId?: string | null }, was: Recorded | null) {
   if (input.kind === "CAPACITY_BUILDING" && !input.theme) throw new RuleRefusal("iqac.refuseTheme", 422, undefined, "theme");
   if (input.kind === "CAPACITY_BUILDING" && input.mark) throw new RuleRefusal("iqac.refuseMark", 422, undefined, "mark");
   if (input.awareness && (input.kind === "CAPACITY_BUILDING" || input.mark)) throw new RuleRefusal("casePapers.refuseAwareness", 422, undefined, "awareness");
   if (input.kind === "VALUE_ADDED_COURSE" && !input.hours) throw new RuleRefusal("iqac.refuseNoHours", 422, undefined, "hours");
   if (input.kind !== "VALUE_ADDED_COURSE" && input.hours) throw new RuleRefusal("iqac.refuseHours", 422, undefined, "hours");
-  if (input.agreementId) {
-    const agreement = await db.researchItem.findFirst({ where: { id: input.agreementId, schoolId: actor.schoolId, kind: "MOU" }, select: { year: true, endsOn: true } });
-    if (!agreement) throw new RuleRefusal("iqac.refuseAgreement", 422, undefined, "agreementId");
-    if (!agreementInForce(agreement, input.at)) throw new RuleRefusal("iqac.refuseAgreementDay", 422, undefined, "agreementId");
-  }
-  const staff = input.participantMembershipIds.length ? await db.membership.findMany({ where: { id: { in: input.participantMembershipIds }, schoolId: actor.schoolId }, select: { id: true } }) : [];
-  if (staff.length !== new Set(input.participantMembershipIds).size) throw new RuleRefusal("iqac.refuseParticipants", 422, undefined, "participantMembershipIds");
-  let departmentId = input.departmentId;
+  assertLastDay(input.at, input.endsOn === undefined ? was?.endsOn : input.endsOn);
+  if (namesAnew(input, was)) await assertAgreement(db, actor.schoolId, input);
+  const ids = [...new Set(input.participantMembershipIds)];
+  const found = ids.length ? await db.membership.findMany({ where: { id: { in: ids }, schoolId: actor.schoolId }, select: { id: true } }) : [];
+  if (found.length !== ids.length) throw new RuleRefusal("iqac.refuseParticipants", 422, undefined, "participantMembershipIds");
+  let departmentId = input.departmentId ?? null;
   if (actor.role === "HOD") {
     const d = await departmentOf(actor.schoolId, actor.membershipId);
-    if (staff.some((s) => !d.facultyIds.includes(s.id))) throw new RuleRefusal("iqac.refuseDepartmentStaff", 422, undefined, "participantMembershipIds");
-    departmentId = departmentId && d.departmentIds.includes(departmentId) ? departmentId : (d.departmentIds[0] ?? null);
-  }
+    const already = new Set(was ? namedOn(was) : []);
+    if (ids.some((id) => !d.facultyIds.includes(id) && !already.has(id))) throw new RuleRefusal("iqac.refuseDepartmentStaff", 422, undefined, "participantMembershipIds");
+    if (!(departmentId && d.departmentIds.includes(departmentId))) departmentId = was ? was.departmentId : (d.departmentIds[0] ?? null);
+  } else if (departmentId && departmentId !== was?.departmentId && !(await db.department.findFirst({ where: { id: departmentId, schoolId: actor.schoolId }, select: { id: true } }))) throw new RuleRefusal("iqac.refuseDepartment", 422, undefined, "departmentId");
+  const before = readDetail(was?.detailJson ?? null).detail;
+  const detail = input.detail ?? before;
+  // A head count that is sent as it stood was typed by nobody where it was the people named, or the men and the women
+  // together: it follows them, so that one taken off is not counted still.
+  const follows = was && input.participants === was.participants ? (was.participants === namedOn(was).length ? 0 : was.participants === menAndWomen(before) && menAndWomen(detail) > 0 ? menAndWomen(detail) : null) : null;
+  return {
+    ids,
+    data: {
+      kind: input.kind,
+      title: input.title,
+      at: input.at,
+      participants: headCount(follows ?? input.participants, ids.length, detail),
+      participantIdsJson: JSON.stringify(ids),
+      theme: input.kind === "CAPACITY_BUILDING" ? input.theme : (input.mark ?? input.awareness ?? null),
+      hours: input.hours ?? null,
+      agreementId: input.agreementId ?? null,
+      departmentId,
+    },
+  };
+}
+
+export async function addActivity(ctx: ActiveContext, input: z.infer<typeof activitySaveSchema>) {
+  const actor = await iqacActor(ctx, [...DESK_WRITE, "HOD"]);
+  const { ids, data } = await checkedActivity(actor, input, null);
   const fileId = await spendFile(actor, input.fileId, "ACTIVITY", input.title);
-  const row = await db.activity.create({ data: { schoolId: actor.schoolId, kind: input.kind, title: input.title, at: input.at, participants: Math.max(input.participants, staff.length), participantIdsJson: JSON.stringify(staff.map((s) => s.id)), theme: input.kind === "CAPACITY_BUILDING" ? input.theme : (input.mark ?? input.awareness ?? null), hours: input.hours ?? null, agreementId: input.agreementId ?? null, departmentId, fileId, createdByUserId: actor.userId }, select: { id: true } });
-  await audit({ schoolId: actor.schoolId, actorUserId: actor.userId, action: "iqac.activity.add", targetType: "Activity", targetId: row.id, meta: { kind: input.kind, at: input.at } });
+  await db.$tenantTransaction(async (raw) => {
+    const tx = raw as typeof db;
+    await underAgreement(actor.schoolId, input, null)(tx);
+    const row = await tx.activity.create({ data: { schoolId: actor.schoolId, ...data, endsOn: input.endsOn ?? null, detailJson: detailToStore(input.detail ?? {}, ids), fileId, createdByUserId: actor.userId }, select: { id: true } });
+    await audit({ schoolId: actor.schoolId, actorUserId: actor.userId, action: "iqac.activity.add", targetType: "Activity", targetId: row.id, meta: { kind: input.kind, at: input.at } }, tx);
+  });
   return listActivities(ctx);
 }
 
-/** Take off an activity entered wrongly: the desk any, a head of department the department's and their own, as they add them. One of the NSS or NCC unit is removed on the unit's page, as its students' hours go with it. */
-export async function removeActivity(ctx: ActiveContext, activityId: string) {
-  const actor = await iqacActor(ctx, [...DESK_WRITE, "HOD"]);
-  const own = actor.role === "HOD" ? { OR: [{ departmentId: { in: (await departmentOf(actor.schoolId, actor.membershipId)).departmentIds } }, { createdByUserId: actor.userId }] } : {};
-  const a = await db.activity.findFirst({ where: { id: activityId, schoolId: actor.schoolId, ...own }, select: { id: true, kind: true, at: true, participants: true, hours: true } });
+/** The activity a person may put right: the desk any, a head of department the department's and their own, as they add them; never one that holds the hours of the NSS or NCC unit's students, which is the unit's page's. */
+async function activityToMend(actor: Desk, activityId: string): Promise<Recorded & { createdAt: Date }> {
+  const a = await db.activity.findFirst({ where: { ...(await activitiesOf(actor)).where, id: activityId }, select: RECORD_AND_HOUR });
   if (!a) throw new AccessError("iqac.refuseNoItem", "NOT_FOUND");
   if (ofUnit(a)) throw new RuleRefusal("iqac.refuseUnitActivity", 409);
-  await takeOffRegister(actor, a, "iqac.activity.remove");
+  return a;
+}
+
+/** Correct an activity while the years it was and will be in are open (activity-record.ts). */
+export async function updateActivity(ctx: ActiveContext, activityId: string, input: z.infer<typeof activityChangeSchema>) {
+  const actor = await iqacActor(ctx, [...DESK_WRITE, "HOD"]);
+  const was = await activityToMend(actor, activityId);
+  const { ids, data } = await checkedActivity(actor, { ...input, departmentId: input.departmentId === undefined ? was.departmentId : input.departmentId }, was);
+  const fileId = input.fileId === undefined ? undefined : await spendFile(actor, input.fileId, "ACTIVITY", input.title);
+  await whileOpen(actor.schoolId, was.createdAt, [was.at, input.at], async (tx) => {
+    const fields = await correct(tx, actor.schoolId, was, input.version, { ...data, ...(input.endsOn === undefined ? {} : { endsOn: input.endsOn }), ...(fileId === undefined ? {} : { fileId }), detailJson: detailAfter(input.detail, was.detailJson, ids) });
+    if (fields.length) await audit({ schoolId: actor.schoolId, actorUserId: actor.userId, action: "iqac.activity.change", targetType: "Activity", targetId: was.id, meta: { kind: data.kind, at: data.at, fields } }, tx);
+  }, underAgreement(actor.schoolId, input, was));
+  return listActivities(ctx);
+}
+
+/** Take off an activity entered wrongly, by whoever may correct it and for as long. One of the NSS or NCC unit is removed on the unit's page, as its students' hours go with it. */
+export async function removeActivity(ctx: ActiveContext, activityId: string) {
+  const actor = await iqacActor(ctx, [...DESK_WRITE, "HOD"]);
+  const a = await activityToMend(actor, activityId);
+  await whileOpen(actor.schoolId, a.createdAt, [a.at], (tx) => takeOffRegister(actor, a, "iqac.activity.remove", tx));
   return listActivities(ctx);
 }
 
@@ -1832,17 +2192,16 @@ const PART_TIME_AS = "VISITING";
 
 export async function facultyRecords(ctx: ActiveContext) {
   const actor = await iqacActor(ctx, DESK_READ);
-  const [people, records, fdp, pubs, students] = await Promise.all([
+  const [people, records, fdp, pubCount, students] = await Promise.all([
     db.membership.findMany({ where: { schoolId: actor.schoolId, role: { in: [...TEACHERS, "PRINCIPAL"] }, status: "ACTIVE", leftAt: null }, orderBy: { user: { name: "asc" } }, select: { id: true, role: true, joinedAt: true, user: { select: { name: true } }, staffRecord: { select: { designation: true, qualification: true, joinedOn: true, appointmentType: true } } } }),
     db.facultyRecord.findMany({ where: { schoolId: actor.schoolId } }),
     db.activity.findMany({ where: { schoolId: actor.schoolId, kind: "FDP" }, select: { participantIdsJson: true } }),
-    db.researchItem.groupBy({ by: ["facultyMembershipId"], where: { schoolId: actor.schoolId, kind: "PUBLICATION" }, _count: { _all: true } }),
+    publicationsByTeacher(actor.schoolId),
     db.membership.count({ where: { schoolId: actor.schoolId, role: "STUDENT", status: "ACTIVE", leftAt: null } }),
   ]);
   const rec = new Map(records.map((r) => [r.membershipId, r]));
   const fdpCount = new Map<string, number>();
   for (const a of fdp) for (const id of readJsonArray<string>(a.participantIdsJson)) fdpCount.set(id, (fdpCount.get(id) ?? 0) + 1);
-  const pubCount = new Map(pubs.map((p) => [p.facultyMembershipId, p._count._all]));
   const now = Date.now();
   const items = people.map((p) => {
     const r = rec.get(p.id);
@@ -1873,6 +2232,7 @@ export async function facultyRecords(ctx: ActiveContext) {
       complete: !!r && !!joinedOn && !!r.panLast4,
       masterInEngineering: r?.masterInEngineering ?? null,
       loadRelief: r?.loadRelief ?? null,
+      researcherIds: researcherIdsOf(r?.researcherIdsJson),
     };
   });
   // The same people as the predictor's: neither visiting nor part-time, one who holds two places once, and nobody the
@@ -1924,12 +2284,12 @@ async function facultyRecordsUnchecked(schoolId: string) {
     db.membership.findMany({ where: { schoolId, role: { in: [...TEACHERS] }, status: "ACTIVE", leftAt: null }, select: { id: true, role: true, joinedAt: true, user: { select: { name: true } } } }),
     db.facultyRecord.findMany({ where: { schoolId } }),
     db.activity.findMany({ where: { schoolId, kind: "FDP" }, select: { participantIdsJson: true } }),
-    db.researchItem.groupBy({ by: ["facultyMembershipId"], where: { schoolId, kind: "PUBLICATION" }, _count: { _all: true } }),
+    publicationsByTeacher(schoolId),
   ]);
   const rec = new Map(records.map((r) => [r.membershipId, r]));
   return people.map((p) => {
     const r = rec.get(p.id);
-    return { membershipId: p.id, name: p.user.name, role: p.role, designation: r?.designation ?? null, highestQualification: r?.highestQualification ?? null, netSetQualified: r?.netSetQualified ?? false, apiScore: r ? apiScoreOf(r.apiScoreJson) : 0, fdps: fdp.filter((a) => readJsonArray<string>(a.participantIdsJson).includes(p.id)).length, publications: pubs.find((x) => x.facultyMembershipId === p.id)?._count._all ?? 0, masterInEngineering: r?.masterInEngineering ?? null, loadRelief: r?.loadRelief ?? null };
+    return { membershipId: p.id, name: p.user.name, role: p.role, designation: r?.designation ?? null, highestQualification: r?.highestQualification ?? null, netSetQualified: r?.netSetQualified ?? false, apiScore: r ? apiScoreOf(r.apiScoreJson) : 0, fdps: fdp.filter((a) => readJsonArray<string>(a.participantIdsJson).includes(p.id)).length, publications: pubs.get(p.id) ?? 0, masterInEngineering: r?.masterInEngineering ?? null, loadRelief: r?.loadRelief ?? null, researcherIds: researcherIdsOf(r?.researcherIdsJson) };
   });
 }
 
@@ -1982,7 +2342,7 @@ export async function iqacOverview(ctx: ActiveContext): Promise<IqacOverview> {
   const today = todayKey(zone);
   const cycle = await db.accreditationCycle.findFirst({ where: { schoolId: desk.schoolId, status: { in: ["OPEN", "SUBMITTED"] } }, orderBy: { createdAt: "desc" }, select: CYCLE_SELECT });
   const [research, activities, committees, openSurveys, complaints, filings, disclosure] = await Promise.all([
-    db.researchItem.count({ where: { schoolId: desk.schoolId } }),
+    db.researchItem.count({ where: { schoolId: desk.schoolId, retractedOn: null } }),
     db.activity.count({ where: { schoolId: desk.schoolId } }),
     db.committee.count({ where: { schoolId: desk.schoolId } }),
     db.survey.count({ where: { schoolId: desk.schoolId, closedAt: null, opensOn: { lte: today }, closesOn: { gte: today } } }),

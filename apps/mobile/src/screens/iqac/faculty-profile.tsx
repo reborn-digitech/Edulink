@@ -17,7 +17,7 @@ function coded(t: (key: TranslationKey) => string, prefix: "iqac.designation" | 
 }
 const DESIGNATIONS = ["PRINCIPAL", "PROFESSOR", "ASSOCIATE_PROFESSOR", "ASSISTANT_PROFESSOR", "LECTURER", "VISITING_FACULTY"];
 const QUALIFICATIONS = ["PHD", "MPHIL", "PG", "UG", "OTHER"];
-const RESEARCH = ["PUBLICATION", "PATENT", "PROJECT", "CONSULTANCY", "BOOK", "CONFERENCE", "PHD_GUIDED", "AWARD", "MOU", "SEED_MONEY"];
+const RESEARCH = ["PUBLICATION", "PATENT", "PROJECT", "CONSULTANCY", "BOOK", "CONFERENCE", "PHD_GUIDED", "AWARD", "MOU", "SEED_MONEY", "TEACHING_CASE", "FELLOWSHIP", "PROTOTYPE"];
 const INDEXING = ["UGC_CARE", "SCOPUS", "WEB_OF_SCIENCE", "PEER_REVIEWED", "NONE"];
 
 /**
@@ -74,7 +74,7 @@ export function FacultyProfileScreen() {
             </Text>
           ) : null}
           {p.research.slice(0, 20).map((r, i) => (
-            <Row key={`${r.title}-${i}`} title={r.title} caption={[coded(t, "iqac.researchKind", r.kind, RESEARCH), String(r.year), r.indexing !== "NONE" ? coded(t, "iqac.indexing", r.indexing, INDEXING) : null].filter(Boolean).join(" · ")} />
+            <Row key={`${r.title}-${i}`} title={r.title} caption={[coded(t, "iqac.researchKind", r.detailKind ?? r.kind, RESEARCH), String(r.year), r.indexing !== "NONE" ? coded(t, "iqac.indexing", r.indexing, INDEXING) : null].filter(Boolean).join(" · ")} />
           ))}
           {d.url ? (
             <Text variant="xs" tone="muted" selectable>

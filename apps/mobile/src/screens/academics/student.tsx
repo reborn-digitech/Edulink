@@ -5,7 +5,8 @@ import { condonationSchema, studentAcademicsSchema, CONDONATION_GROUNDS, type Co
 import { Button, Card, Empty, Failed, Field, Loading, Row, Screen, Text } from "@/components";
 import { api } from "@/lib/api";
 import { unwrap } from "@/lib/query";
-import { useT } from "@/lib/i18n";
+import { useLocale, useT } from "@/lib/i18n";
+import { formatInstant } from "../family/shared";
 import { Chips, Notice } from "../staff/shared";
 import { useSessionIfAny } from "@/lib/session";
 import { CONDONATION_KEY, GROUND_KEY, INTERNAL_KIND_KEY, clock, lectureKindLabel, attendanceCaption } from "./words";
@@ -35,6 +36,7 @@ export function AttendanceRows({ rows }: { rows: CourseAttendance[] }) {
  */
 export function StudentAcademicsScreen() {
   const t = useT();
+  const { locale } = useLocale();
   const router = useRouter();
   const qc = useQueryClient();
   // The college's own word for a lecture or a lab (TA-472): /api/v1/me's streams.
@@ -93,7 +95,7 @@ export function StudentAcademicsScreen() {
             {a.marks.map((m) => (
               <Card key={m.offeringId} title={`${m.courseCode} · ${m.courseName}`}>
                 {m.components.map((k) => (
-                  <Row key={k.name} title={k.name} caption={[t(INTERNAL_KIND_KEY[k.kind]!), k.part ? t("academics.countsTowards", { part: k.part }) : null, k.marks === null ? t("academics.absentShort") : `${k.marks} / ${k.maxMarks}`].filter(Boolean).join(" · ")} />
+                  <Row key={k.name} title={k.name} caption={[t(INTERNAL_KIND_KEY[k.kind]!), k.part ? t("academics.countsTowards", { part: k.part }) : null, k.marks === null ? t("academics.absentShort") : `${k.marks} / ${k.maxMarks}`, k.corrected ? t("academics.correctionBefore", { date: formatInstant(k.corrected.at, locale, { day: "numeric", month: "short", year: "numeric" }), from: k.corrected.from ?? t("academics.correctionNone") }) : null].filter(Boolean).join(" · ")} />
                 ))}
               </Card>
             ))}

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { requireRole } from "@/lib/tenancy";
-import { getT } from "@/lib/i18n/server";
+import { getLocale, getT } from "@/lib/i18n/server";
 import { institutionKindOf, isModuleOn } from "@/lib/modules";
 import { isCollegeKind } from "@/lib/institution";
 import { listInternships, internshipRule } from "@/lib/placement-internships";
@@ -30,14 +30,14 @@ export default async function SupervisionPage({ searchParams }: { searchParams: 
       </div>
     );
   }
-  const [internships, projects] = await Promise.all([listInternships(ctx, Number(page) || 1, true), listProjects(ctx)]);
+  const [internships, projects, locale] = await Promise.all([listInternships(ctx, Number(page) || 1, true), listProjects(ctx), getLocale()]);
   return (
     <div className="space-y-5">
       <PageHeader title={t("placement.supervisionTitle")} description={t("placement.supervisionIntro")} />
       <Flash ok={ok} error={error} />
       {/* canDecide is the library's (TPO and HOD): an HOD who supervises sets the credits here too. A supervisor is named by the
           approval, so a faculty member's own list never holds a proposal and the approve/refuse forms (which need the supervisors list) never draw. */}
-      <InternshipStaffList internships={internships.internships} t={t} back="/faculty/supervision" canDecide={internships.canDecide} supervisors={[]} rule={internshipRule} ruleKinds={internships.ruleKinds} uncapped={internships.uncapped} paging={internships} />
+      <InternshipStaffList internships={internships.internships} t={t} back="/faculty/supervision" canDecide={internships.canDecide} supervisors={[]} rule={internshipRule} ruleKinds={internships.ruleKinds} uncapped={internships.uncapped} paging={internships} locale={locale} follows />
       <ProjectList projects={projects.projects.filter((p) => p.guideMembershipId === ctx.membershipId)} t={t} back="/faculty/supervision" myMembershipId={ctx.membershipId} />
     </div>
   );

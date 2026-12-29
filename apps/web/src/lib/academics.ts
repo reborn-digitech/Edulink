@@ -303,7 +303,7 @@ async function refuseTaken<T>(work: () => Promise<T>): Promise<T> {
 export async function saveDepartment(ctx: ActiveContext, input: z.infer<typeof departmentSaveSchema>): Promise<{ id: string }> {
   const c = await academicsCaller(ctx, ["ADMIN"]);
   if (input.hodMembershipId) {
-    const m = await db.membership.findFirst({ where: { id: input.hodMembershipId, schoolId: c.schoolId, role: { in: ["FACULTY", "HOD"] }, status: "ACTIVE" }, select: { id: true, role: true } });
+    const m = await db.membership.findFirst({ where: { id: input.hodMembershipId, schoolId: c.schoolId, role: { in: ["FACULTY", "HOD"] }, status: "ACTIVE", leftAt: null }, select: { id: true, role: true } });
     if (!m) throw new RuleRefusal("academics.refuseNotFaculty", 422, undefined, "hodMembershipId");
     // A head acts through the HOD role alone (condonations, release, lock): a FACULTY head could do none of it (TA-275).
     if (m.role !== "HOD") throw new RuleRefusal("academics.refuseHeadNotHod", 422, undefined, "hodMembershipId");
@@ -1008,15 +1008,6 @@ export async function saveSeat(ctx: ActiveContext, input: z.infer<typeof seatSav
   if (input.yearOfStudy > scheme.programme.durationYears || input.semester > scheme.programme.durationYears * 2) throw new RuleRefusal("academics.refuseYearOfStudy", 422, undefined, "yearOfStudy");
   const division = input.divisionId ? await db.division.findFirst({ where: { id: input.divisionId, schoolId: c.schoolId, programmeId: input.programmeId }, select: { id: true, classId: true } }) : null;
   if (input.divisionId && !division) throw new RuleRefusal("academics.refuseUnknownDivision", 422, undefined, "divisionId");
-  if (input.prn) {
-    // Compared case-folded, as the university's result file is matched (TA-531): zzv2026001 is ZZV2026001's PRN.
-    const prnLike = { equals: input.prn, mode: "insensitive" as const };
-    const [taken, takenOnRecord] = await Promise.all([
-      db.studentProgramme.findFirst({ where: { schoolId: c.schoolId, prn: prnLike, NOT: { studentMembershipId: input.studentMembershipId } }, select: { id: true } }),
-      db.pupilRecord.findFirst({ where: { schoolId: c.schoolId, prn: prnLike, NOT: { studentMembershipId: input.studentMembershipId } }, select: { id: true } }),
-    ]);
-    if (taken || takenOnRecord) throw new RuleRefusal("academics.refusePrnTaken", 409, undefined, "prn");
-  }
   if (division && input.rollNumber !== null) {
     const clash = await db.enrollment.findFirst({ where: { classId: division.classId, rollNumber: input.rollNumber, status: "ACTIVE", NOT: { studentMembershipId: input.studentMembershipId } }, select: { id: true } });
     if (clash) throw new RuleRefusal("academics.refuseRollTaken", 409, { roll: input.rollNumber }, "rollNumber");
@@ -1029,9 +1020,20 @@ export async function saveSeat(ctx: ActiveContext, input: z.infer<typeof seatSav
   const recordPrn = input.prn ? null : ((await db.pupilRecord.findFirst({ where: { schoolId: c.schoolId, studentMembershipId: input.studentMembershipId }, select: { prn: true } }))?.prn ?? null);
   const data = { programmeId: input.programmeId, schemeId: input.schemeId, entryYear: input.entryYear, yearOfStudy: input.yearOfStudy, semester: input.semester, divisionId: input.divisionId, prn: input.prn || recordPrn || (before?.prn ?? null), status: "ACTIVE", ...entry };
   let reopened = false;
+  const [{ lockNumbers }, { registrationMoves }] = await Promise.all([import("./student-numbers"), import("./university-registration")]);
   const moved = await db.$tenantTransaction(async (raw) => {
     const tx = raw as Tx;
+    // Under the lock that everyone takes who writes a number or a registration with the university: of two students given one number at one moment, the second is refused.
+    await lockNumbers(tx, c.schoolId);
+    if (input.prn) {
+      // Compared case-folded, as the university's result file is matched (TA-531): zzv2026001 is ZZV2026001's PRN.
+      const another = { schoolId: c.schoolId, prn: { equals: input.prn, mode: "insensitive" as const }, NOT: { studentMembershipId: input.studentMembershipId } };
+      const taken = (await tx.studentProgramme.findFirst({ where: another, select: { id: true } })) ?? (await tx.pupilRecord.findFirst({ where: another, select: { id: true } }));
+      if (taken) throw new RuleRefusal("academics.refusePrnTaken", 409, undefined, "prn");
+    }
     reopened = await reopenEnrolment(tx, { schoolId: c.schoolId, studentMembershipId: input.studentMembershipId, programmeId: input.programmeId });
+    const seated = await tx.studentProgramme.findUnique({ where: { studentMembershipId: input.studentMembershipId }, select: { programme: { select: { id: true, code: true } } } });
+    if (seated && seated.programme.id !== input.programmeId) await registrationMoves(tx, c, input.studentMembershipId, seated.programme, input.programmeId);
     await tx.studentProgramme.upsert({ where: { studentMembershipId: input.studentMembershipId }, create: { schoolId: c.schoolId, studentMembershipId: input.studentMembershipId, ...data }, update: data });
     // ONE PRN (the integration builder, 4 Oct 2026): the office's record (PupilRecord.prn, written at admission) is
     // the truth; the seat's prn is its copy, written in the same transaction, and data:audit's college-prn check
@@ -1318,7 +1320,7 @@ export async function saveOffering(ctx: ActiveContext, input: z.infer<typeof off
   if (input.roomId && !(await db.room.findFirst({ where: { id: input.roomId, schoolId: c.schoolId }, select: { id: true } }))) throw new RuleRefusal("academics.refuseUnknownRoom", 422, undefined, "roomId");
   const data = { termId: input.termId, courseId: input.courseId, divisionId: input.divisionId, facultyMembershipId: input.facultyMembershipId, lectureHours: input.lectureHours, tutorialHours: input.tutorialHours, practicalHours: input.practicalHours, roomId: input.roomId, capacity: input.capacity };
   const known = async (client: Pick<Tx, "membership">, membershipId: string) => {
-    const f = await client.membership.findFirst({ where: { id: membershipId, schoolId: c.schoolId, role: { in: ["FACULTY", "HOD"] }, status: "ACTIVE" }, select: { id: true } });
+    const f = await client.membership.findFirst({ where: { id: membershipId, schoolId: c.schoolId, role: { in: ["FACULTY", "HOD"] }, status: "ACTIVE", leftAt: null }, select: { id: true } });
     if (!f) throw new RuleRefusal("academics.refuseNotFaculty", 422, undefined, "facultyMembershipId");
   };
   type Taught = { facultyMembershipId: string | null; courseId: string; divisionId: string | null };
@@ -1712,7 +1714,7 @@ export async function setLectureSubstitute(ctx: ActiveContext, input: { lectureI
   if (c.role === "HOD" && !(await headsDepartment(c, lecture.offering.course.scheme.programme.departmentId))) throw new AccessError("academics.refuseOtherDepartment");
   if (lecture.substituteMembershipId === input.substituteMembershipId) return { changed: false };
   if (input.substituteMembershipId) {
-    const s = await db.membership.findFirst({ where: { id: input.substituteMembershipId, schoolId: c.schoolId, role: { in: ["FACULTY", "HOD"] }, status: "ACTIVE" }, select: { id: true, userId: true } });
+    const s = await db.membership.findFirst({ where: { id: input.substituteMembershipId, schoolId: c.schoolId, role: { in: ["FACULTY", "HOD"] }, status: "ACTIVE", leftAt: null }, select: { id: true, userId: true } });
     if (!s || s.id === teacherOfLecture(lecture)) throw new RuleRefusal("academics.refuseNotFaculty", 422, undefined, "substituteMembershipId");
     const busy = await db.lecture.findFirst({ where: { schoolId: c.schoolId, dateKey: lecture.dateKey, cancelledAt: null, startMinute: { lt: lecture.endMinute }, endMinute: { gt: lecture.startMinute }, OR: [taughtBy(s.id), { substituteMembershipId: s.id }], NOT: { id: lecture.id } }, select: { id: true } });
     if (busy) throw new RuleRefusal("academics.refuseSubstituteBusy", 409, undefined, "substituteMembershipId");

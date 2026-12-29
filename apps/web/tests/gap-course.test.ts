@@ -13,7 +13,7 @@ import { prerenderToNodeStream } from "react-dom/static";
 import { PrismaClient } from "@prisma/client";
 import { academicsStructureSchema, condoneRule, hodHomeSchema, programmeSaveSchema, registrationViewSchema, seatsSchema } from "@edulink/contracts";
 import { createSession, getSession, type ActiveContext } from "@/lib/session";
-import { academicsStructure, createDivision, ensureLecturesForDay, lecturesDueBetween, lectureSubstitutions, listSeats, normProgrammes, saveCourse, saveOffering, saveProgramme, saveSeat, saveTimetableSlot, setLectureSubstitute } from "@/lib/academics";
+import { academicsStructure, createDivision, ensureLecturesForDay, lecturesDueBetween, lectureSubstitutions, listSeats, normProgrammes, saveCourse, saveDepartment, saveOffering, saveProgramme, saveSeat, saveTimetableSlot, setLectureSubstitute } from "@/lib/academics";
 import { attendanceReport, eligibilityList, hasLawDegree, lectureSheet, markLecture, myLectures } from "@/lib/academics-attendance";
 import { removeComponent, saveComponent } from "@/lib/academics-assessment";
 import { closeProgramme, columnsNaming, removeUnused } from "@/lib/academics-remove";
@@ -210,6 +210,30 @@ describe("a head of two departments", () => {
     const one = words(await draw(await HodPage(asked())));
     expect(one).toContain(t("academics.hodHomeTitle", { department: "ZZ MAT department" }));
     expect(one).not.toContain("ZZ MAT one · ZZ MAT department");
+  });
+});
+
+describe("somebody who has left the college", () => {
+  it("is named to no course, lecture, department or group, and stays on what they taught until another is named", async () => {
+    const leftAt = new Date("2026-08-31T18:30:00Z");
+    for (const [who, role] of [["former", "FACULTY"], ["formerHead", "HOD"]] as const) await person(who, role, undefined, { leftAt });
+    const lecture = await db.lecture.create({ data: { schoolId: id.college!, offeringId: id.CHEOffering!, dateKey: TODAY, startMinute: 1080, endMinute: 1140 }, select: { id: true } });
+    const office = await as("office", "ADMIN");
+    const refused = { key: "academics.refuseNotFaculty" };
+    await expect(saveOffering(office, await offeringOf("CHE", { facultyMembershipId: m.former }))).rejects.toMatchObject(refused);
+    await expect(setLectureSubstitute(office, { lectureId: lecture.id, substituteMembershipId: m.former! })).rejects.toMatchObject(refused);
+    await expect(saveDepartment(office, { id: id.CHEDept, code: "CHE", name: "ZZ CHE department", hodMembershipId: m.formerHead!, condoneFloorPercent: 65 })).rejects.toMatchObject(refused);
+    await expect(saveMentoringGroup(office, { termId: id.term!, facultyMembershipId: m.former!, name: "ZZ left", studentMembershipIds: [m.asha!] })).rejects.toMatchObject(refused);
+    // Whoever holds a course and leaves keeps their name on it: the room or the seats of it can still be put right.
+    await db.membership.update({ where: { id: m.cheTeacher! }, data: { leftAt } });
+    try {
+      await saveOffering(office, await offeringOf("CHE", { capacity: 44 }));
+      expect(await offeringOf("CHE")).toMatchObject({ facultyMembershipId: m.cheTeacher, capacity: 44 });
+    } finally {
+      await db.membership.update({ where: { id: m.cheTeacher! }, data: { leftAt: null } });
+      await saveOffering(office, await offeringOf("CHE", { capacity: null }));
+      await db.lecture.delete({ where: { id: lecture.id } });
+    }
   });
 });
 

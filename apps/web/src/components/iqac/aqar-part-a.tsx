@@ -161,7 +161,10 @@ export function AqarQuestionCards({ t, view }: Props) {
     <>
       <Card data-testid="aqar-profile">
         <CardHeader title={t("iqac.aqarProfileTitle")} description={t("iqac.aqarProfileIntro")} />
-        <CardBody><Lines rows={view.profile} /></CardBody>
+        <CardBody className="space-y-3">
+          <Lines rows={view.profile} />
+          {view.noCycle ? <p className="text-sm text-fg-muted">{t("iqac.aqarProfileNoCycle")}</p> : null}
+        </CardBody>
       </Card>
       <Card data-testid="aqar-questions">
         <CardHeader title={t("iqac.aqarQuestionsTitle")} description={t("iqac.aqarQuestionsIntro", { ...AQAR_ANSWER_WORDS })} />

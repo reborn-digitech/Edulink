@@ -24,6 +24,9 @@ export const principalCollegeSchema = z.object({
   incidentsOpen: z.number().int().nullable(),
   predictor: z.object({ cgpa: z.number().nullable(), grade: z.string().nullable(), nextGrade: z.string().nullable(), distance: z.number().nullable() }).nullable(),
   lectures: z.array(z.object({ departmentId: z.string(), name: z.string(), lectures: z.number().int(), marked: z.number().int(), presentPercent: z.number().nullable() })),
+  /** A phone reads this list strictly: a key it does not know loses it the whole card, so what is new is sent in a field of its own. */
   approvals: z.array(principalCollegeApprovalSchema),
+  /** Corrections of internal marks that wait for the principal, answered on /exam-cell. */
+  correctionsWaiting: z.number().int().optional(),
 });
 export type PrincipalCollegeGlance = z.infer<typeof principalCollegeSchema>;

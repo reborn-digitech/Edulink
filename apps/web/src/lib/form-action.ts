@@ -20,8 +20,8 @@ export type FormDone =
   | { key: TranslationKey; vars?: Record<string, string | number>; reveal?: string; note?: { key: TranslationKey; vars?: Record<string, string | number> } }
   /** Nothing was written, and the note says why: no word that it was saved. */
   | { note: { key: TranslationKey; vars?: Record<string, string | number> } }
-  /** A sentence the library already wrote in the reader's language (the exam cell's import summary). */
-  | { text: string }
+  /** What the library already wrote in the reader's language (the exam cell's import summary); it `stays` on the page where it names a line to put right, as a message is gone in seconds. */
+  | { text: string; stays?: boolean }
   /** Done with nothing to say: the page is refreshed and the form starts clean. */
   | null;
 
@@ -51,7 +51,7 @@ export async function answerForm(
   const n = (previous.n ?? 0) + 1;
   if (done === null) return { ok: true, n };
   if (typeof done === "string") return { ok: true, message: t(done), n };
-  if ("text" in done) return { ok: true, message: done.text, n };
+  if ("text" in done) return { ok: true, ...(done.stays ? { note: done.text } : { message: done.text }), n };
   if (!("key" in done)) return { ok: true, note: t(done.note.key, done.note.vars), n };
   return { ok: true, message: t(done.key, done.vars), reveal: done.reveal, ...(done.note ? { note: t(done.note.key, done.note.vars) } : {}), n };
 }

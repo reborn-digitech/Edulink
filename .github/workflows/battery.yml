@@ -162,7 +162,24 @@ jobs:
         # own .env, and needs that file to exist to prove it. The example is
         # placeholders; the real settings are already in the environment,
         # which dotenv never overrides.
-        run: cp .env.example .env && npx vitest run
+        # Two halves side by side since 29 December 2026, the second on a copy of the seeded database. One after
+        # another the suite had grown from 23 minutes (run 52478312946) to 48 on a good runner (52475469972) and 78
+        # on a slow one (52478409584), whose job ended nine minutes inside its cap. A half still runs its files one
+        # after another, as they share its database. The second half's lines are printed after the first's.
+        run: |
+          cp .env.example .env
+          psql -d postgres -v ON_ERROR_STOP=1 -c "CREATE DATABASE edulink_ci_half TEMPLATE edulink_ci"
+          (
+            export DATABASE_ADMIN_URL=postgresql://postgres@localhost:5432/edulink_ci_half
+            export DATABASE_URL=postgresql://edulink_app:edulink-ci@localhost:5432/edulink_ci_half
+            npx vitest run --shard=2/2
+          ) > second-half.log 2>&1 &
+          second=$!
+          one=0; npx vitest run --shard=1/2 || one=$?
+          two=0; wait "$second" || two=$?
+          cat second-half.log; rm second-half.log
+          echo "first half: exit $one; second half: exit $two"
+          [ "$one" -eq 0 ] && [ "$two" -eq 0 ]
       - name: Row-level security isolation
         working-directory: apps/web
         run: npm run rls:verify

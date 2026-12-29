@@ -10,6 +10,7 @@ import {
   NAAC_CRITERIA,
   YEARLY_GREEN_ITEMS,
   wordsIn,
+  type AccreditationView,
   type AqarLinkItem,
   type aqarSaveSchema,
   type AqarPartA,
@@ -18,6 +19,7 @@ import {
 } from "@edulink/contracts";
 import { readExitPoints } from "./academics";
 import { AccessError } from "./access-error";
+import { accreditationsOf } from "./accreditation-history";
 import { answerKey, AQAR_FORMS, isShare, type AqarCount, type AqarFormCode, type AqarRow } from "./aqar-form";
 import { audit } from "./audit";
 import { todayKey } from "./dates";
@@ -108,7 +110,7 @@ export type GreenRow = { code: string; text: string; kind: "QnM" | "QlM"; value:
 
 /** What iqac-filings.ts has gathered for the year. `written`: the cycle's answers by the older list's numbers. `green`: the rows of 7.1 read by their ticks. */
 export type AqarSource = {
-  schoolId: string; year: number; w: { from: string; to: string }; zone: string; list: NaacListCode;
+  schoolId: string; year: number; w: { from: string; to: string }; zone: string; list: NaacListCode; /** A cycle's years hold this one: its typed figures are the year's. */ held: boolean;
   p: { kind: string; naacGrade: string | null; naacValidUntil: Date | null };
   facts: Facts; written: ReadonlyMap<string, string>; green: { figures: Record<string, number>; rows: (say: SayWord) => GreenRow[] };
   yearWord: string; dayWords: (key: string) => string;
@@ -120,6 +122,9 @@ type Line = { label: string; value: string };
 export async function aqarParts(s: AqarSource): Promise<{ before: FilingSection[]; criteria: FilingSection[]; figures: Record<string, number>; form: AqarFormCode; view: (t: Translate) => Omit<AqarView, "year" | "canEdit" | "locked"> }> {
   const [form, stored, cell, aishe, counts, policy, rooms] = await Promise.all([formOf(s.schoolId, s.list, s.p.kind, s.year), storedOf(s.schoolId, s.year), qualityCell(s), aisheLine(s), countsOf(s), policyCounts(s), db.room.groupBy({ by: ["kind"], where: { schoolId: s.schoolId }, _count: { _all: true } })]);
   const { partA } = stored;
+  // One given after the year is another report's.
+  const entered = (await accreditationsOf(s.schoolId, s.w.to)).filter((x) => x.body === "NAAC");
+  const cycles = entered.filter((x) => x.fromOn === null || x.fromOn <= s.w.to).reverse();
   const profile = extendedProfile(s, form, rooms.reduce((a, r) => a + (r.kind === "CLASSROOM" || r.kind === "SEMINAR" ? r._count._all : 0), 0) || null);
   const { questions, figures, printed } = answered(s, form, stored.answers, counts, onPaper);
   const members = cell.members.map((m) => ({ name: m.name, as: seatWords(inEnglish, m) }));
@@ -135,13 +140,13 @@ export async function aqarParts(s: AqarSource): Promise<{ before: FilingSection[
     table: { head: [FILING_TEXT.number, FILING_TEXT.metric, FILING_TEXT.type, L.numbers, L.share], rows: questions.filter((q) => q.criterion === c.code).map((q) => [q.code, q.text, q.kind, q.numbers, cellOf(q)]), widths: [0.9, 4, 0.8, 3, 3.3] },
   }));
   return {
-    before: [...partASections(s, form, partA, { ...cell, members }, aishe), policySection(partA, policy.map((l) => lineIn(onPaper, l)), policyWords), { heading: L.extended, rows: profile.map((l): [string, string] => { const { label, value } = lineIn(onPaper, l); return [label, value]; }), paragraphs: [L.roomsNote] }],
+    before: [...partASections(s, form, partA, { ...cell, members }, aishe, cycles, entered.length > 0), policySection(partA, policy.map((l) => lineIn(onPaper, l)), policyWords), { heading: L.extended, rows: profile.map((l): [string, string] => { const { label, value } = lineIn(onPaper, l); return [label, value]; }), paragraphs: [L.roomsNote] }],
     criteria,
     figures: { ...figures, iqacMeetings: cell.meetings.length, yearlyForm: FORM_MARK[form] },
     form,
     view: (t) => {
       const say = onPage(t);
-      return { partA, policyWords, members: cell.members.map((m) => ({ name: m.name, as: seatWords(t, m) })), meetings: cell.meetings, policyCounts: policy.map((l) => lineIn(say, l)), profile: profile.map((l) => lineIn(say, l)), questions: answered(s, form, stored.answers, counts, say).questions };
+      return { ...(s.held ? {} : { noCycle: true }), partA, policyWords, members: cell.members.map((m) => ({ name: m.name, as: seatWords(t, m) })), meetings: cell.meetings, policyCounts: policy.map((l) => lineIn(say, l)), profile: profile.map((l) => lineIn(say, l)), questions: answered(s, form, stored.answers, counts, say).questions };
     },
   };
 }
@@ -183,7 +188,7 @@ async function aisheLine({ schoolId, year, yearWord, dayWords }: AqarSource): Pr
   return filed.filedOn ? L.aisheFiledOn.replace("{year}", yearWord).replace("{day}", dayWords(filed.filedOn)) : L.aisheFiled.replace("{year}", yearWord);
 }
 
-function partASections({ p, dayWords }: AqarSource, form: AqarFormCode, a: AqarPartA, cell: { members: { name: string; as: string }[]; meetings: string[] }, aishe: string): FilingSection[] {
+function partASections({ p, dayWords }: AqarSource, form: AqarFormCode, a: AqarPartA, cell: { members: { name: string; as: string }[]; meetings: string[] }, aishe: string, cycles: AccreditationView[], later: boolean): FilingSection[] {
   const link = (item: keyof NonNullable<AqarPartA["links"]>) => a.links?.[item] ?? none;
   const valid = p.naacValidUntil?.toISOString().slice(0, 10);
   const listed = (heading: string, table: FilingSection["table"], empty: boolean, paragraphs?: string[]): FilingSection => (empty ? { heading, paragraphs: [none] } : { heading, table, ...(paragraphs ? { paragraphs } : {}) });
@@ -194,7 +199,8 @@ function partASections({ p, dayWords }: AqarSource, form: AqarFormCode, a: AqarP
         [L.website, link("3")],
         [L.lastReport, link("3-AQAR")],
         [L.calendar, link("4")],
-        [L.accreditation, p.naacGrade ? [p.naacGrade, valid && dayWords(valid)].filter(Boolean).join(", ") : none],
+        // Cycle by cycle in a table of its own, where the college has entered its cycles; the profile's grade is the one in force now, so it stands for this year only where none is entered.
+        ...(cycles.length ? [] : [[L.accreditation, later ? L.accreditationLater : p.naacGrade ? [p.naacGrade, valid && dayWords(valid)].filter(Boolean).join(", ") : none] as [string, string]]),
         [L.established, a.establishedOn ? dayWords(a.establishedOn) : none],
         [L.compositionLink, link("8")],
         [L.meetings, String(cell.meetings.length)],
@@ -205,6 +211,9 @@ function partASections({ p, dayWords }: AqarSource, form: AqarFormCode, a: AqarP
         [L.aishe, aishe],
       ],
     },
+    ...(cycles.length
+      ? [{ heading: L.accreditationCycles, table: { head: [L.cycle, L.grade, L.points, L.validFrom, L.validUntil], rows: cycles.map((x) => [x.reassessment ? `${x.cycleNumber} (${L.reassessment})` : String(x.cycleNumber), x.grade ?? none, x.points === null ? none : x.points.toFixed(2), x.fromOn ? dayWords(x.fromOn) : none, x.toOn ? dayWords(x.toOn) : none]) } }]
+      : []),
     listed(form === "AUTONOMOUS" ? L.fundsStatus : L.funds, { head: [L.scheme, L.agency, L.awardYear, L.amount], rows: (a.funds ?? []).map((f) => [f.scheme, f.agency, f.year, amount(f.amountPaise)]), wide: 0 }, !a.funds?.length),
     listed(L.composition, { head: [FILING_TEXT.facultyName, L.seat], rows: cell.members.map((m) => [m.name, m.as]), wide: 0 }, !cell.members.length, [L.compositionNote]),
     { heading: L.contributions, paragraphs: a.contributions?.length ? a.contributions.map((x, i) => `${i + 1}. ${x}`) : [none] },

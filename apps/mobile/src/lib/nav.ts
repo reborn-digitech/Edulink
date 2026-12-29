@@ -761,6 +761,8 @@ export const HIDDEN_SCREENS = [
   // The exam cell (4 Oct 2026): a student's (or a guardian's child's) exams, a faculty member's duties.
   "college-exams",
   "exam-duties",
+  // One hall of a duty: who sat, and with which answer book (24 Dec 2026).
+  "exam-hall",
   // The IQAC module (4 Oct 2026): the surveys open to me and the grievance line.
   "voice",
   // Accreditation insights (5 Oct 2026): the ranked steps to the next band and the simulator's saved scenarios.

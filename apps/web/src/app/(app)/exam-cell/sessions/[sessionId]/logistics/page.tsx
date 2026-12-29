@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { MALPRACTICE_DECISIONS, REMUNERATION_KINDS } from "@edulink/contracts";
+import Link from "next/link";
+import { REMUNERATION_KINDS } from "@edulink/contracts";
 import { requireRole } from "@/lib/tenancy";
 import { institutionKindOf, isModuleOn } from "@/lib/modules";
 import { isCollegeKind } from "@/lib/institution";
@@ -9,8 +10,11 @@ import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { DateTimeField } from "@/components/ui/date-time-field";
+import { SelectField, TextAreaField } from "@/components/ui/field";
+import { OffenceField, offenceText } from "@/components/exam-cell/unfair";
 import { CellOff, DUTY_STATUS_KEY, Hidden, Labelled, MALPRACTICE_KEY, REMUNERATION_KEY, SessionFrame, money, when } from "@/components/exam-cell/parts";
-import { assignInvigilatorAction, buildSeatingAction, decideMalpracticeAction, dutyDoneAction, issueTicketsAction, reportMalpracticeAction, saveRemunerationAction, saveRoomAction, saveScheduleAction, swapInvigilatorAction } from "../../../actions";
+import { assignInvigilatorAction, buildSeatingAction, dutyDoneAction, issueTicketsAction, reportMalpracticeAction, saveRemunerationAction, saveRoomAction, saveScheduleAction, swapInvigilatorAction } from "../../../actions";
+import { SeatNumbersCard } from "@/components/exam-cell/seat-numbers";
 import { fieldClass } from "@/components/ui/field-class";
 import { ActionForm } from "@/components/ui/action-form";
 
@@ -21,8 +25,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /**
  * The sittings: the date sheet, halls, seating on alternate seats, hall
- * tickets, invigilation with swaps, each hall's attendance sheet, unfair
- * means with the committee's decision, and remuneration.
+ * tickets, invigilation with swaps, each hall's attendance sheet, the cases
+ * of unfair means (each on a page of its own), and remuneration.
  */
 export default async function LogisticsPage({ params, searchParams }: { params: Promise<{ sessionId: string }>; searchParams: Promise<{ ok?: string; error?: string }> }) {
   const ctx = await requireRole("EXAM_CONTROLLER", "ADMIN", "PRINCIPAL");
@@ -34,11 +38,13 @@ export default async function LogisticsPage({ params, searchParams }: { params: 
   const back = `/exam-cell/sessions/${s.id}/logistics`;
   const w = s.canWrite;
   const sitting = s.forms.filter((f) => f.status === "APPROVED");
-  const staffOptions = s.staff.map((m) => (
-    <option key={m.membershipId} value={m.membershipId}>
-      {m.name}
-    </option>
-  ));
+  const options = (of: typeof s.staff) =>
+    of.map((m) => (
+      <option key={m.membershipId} value={m.membershipId}>
+        {m.left ? t("examCell.staffLeft", { name: m.name }) : m.name}
+      </option>
+    ));
+  const staffOptions = options(s.staff.filter((m) => !m.left));
   return (
     <SessionFrame t={t} session={s} current="logistics" autonomous={s.autonomous} ok={ok} error={error}>
       <Card>
@@ -82,31 +88,34 @@ export default async function LogisticsPage({ params, searchParams }: { params: 
                   </li>
                 ))}
               </ul>
-              {w ? (
-                <div className="flex flex-wrap gap-3">
-                  <ActionForm action={saveRoomAction} className="flex flex-wrap items-end gap-2">
-                    <Hidden fields={{ sessionId: s.id, scheduleId: x.id, back }} />
-                    <Labelled label={t("examCell.hallName")}>
-                      <input name="name" required maxLength={60} className={fieldClass()} />
-                    </Labelled>
-                    <Labelled label={t("examCell.capacity")}>
-                      <input name="capacity" type="number" min={2} max={500} required className={fieldClass()} />
-                    </Labelled>
-                    <Button type="submit" size="sm" variant="secondary">
-                      {t("examCell.addHall")}
-                    </Button>
-                  </ActionForm>
-                  <ActionForm action={buildSeatingAction}>
-                    <Hidden fields={{ sessionId: s.id, scheduleId: x.id, back }} />
-                    <Button type="submit" size="sm" variant="secondary">
-                      {t("examCell.buildSeating")}
-                    </Button>
-                  </ActionForm>
-                  <a className="self-center text-sm font-medium text-accent-strong hover:underline" href={`/exam-cell/sessions/${s.id}/seating/${x.id}`}>
-                    {t("examCell.viewSeating")}
-                  </a>
-                </div>
-              ) : null}
+              <div className="flex flex-wrap gap-3">
+                {w ? (
+                  <>
+                    <ActionForm action={saveRoomAction} className="flex flex-wrap items-end gap-2">
+                      <Hidden fields={{ sessionId: s.id, scheduleId: x.id, back }} />
+                      <Labelled label={t("examCell.hallName")}>
+                        <input name="name" required maxLength={60} className={fieldClass()} />
+                      </Labelled>
+                      <Labelled label={t("examCell.capacity")}>
+                        <input name="capacity" type="number" min={2} max={500} required className={fieldClass()} />
+                      </Labelled>
+                      <Button type="submit" size="sm" variant="secondary">
+                        {t("examCell.addHall")}
+                      </Button>
+                    </ActionForm>
+                    <ActionForm action={buildSeatingAction}>
+                      <Hidden fields={{ sessionId: s.id, scheduleId: x.id, back }} />
+                      <Button type="submit" size="sm" variant="secondary">
+                        {t("examCell.buildSeating")}
+                      </Button>
+                    </ActionForm>
+                  </>
+                ) : null}
+                {/* Whoever reads this page may read the seating, and from it each hall's attendance and answer books. */}
+                <a className="self-center text-sm font-medium text-accent-strong hover:underline" href={`/exam-cell/sessions/${s.id}/seating/${x.id}`}>
+                  {t("examCell.viewSeating")}
+                </a>
+              </div>
             </div>
           ))}
           {w ? (
@@ -157,6 +166,8 @@ export default async function LogisticsPage({ params, searchParams }: { params: 
           </CardBody>
         </Card>
       ) : null}
+
+      <SeatNumbersCard t={t} session={s} back={back} />
 
       {w ? (
         <Card>
@@ -222,64 +233,41 @@ export default async function LogisticsPage({ params, searchParams }: { params: 
         <CardBody className="space-y-3">
           {s.malpractice.length === 0 ? <p className="text-sm text-fg-muted">{t("examCell.noMalpractice")}</p> : null}
           {s.malpractice.map((m) => (
-            <div key={m.id} className="space-y-2 rounded-[var(--radius-md)] border border-border p-3 text-sm">
-              <p className="font-medium text-fg">
-                {m.studentName} · {m.courseCode}
-              </p>
-              <p className="text-fg-muted">{m.note}</p>
-              {m.decision ? (
-                <p>
-                  <Badge tone="warn">{t(MALPRACTICE_KEY[m.decision]!)}</Badge> {m.decisionNote}
-                </p>
-              ) : w ? (
-                <ActionForm action={decideMalpracticeAction} className="flex flex-wrap items-end gap-2">
-                  <Hidden fields={{ malpracticeId: m.id, back }} />
-                  <Labelled label={t("examCell.decision")}>
-                    <select name="decision" className={fieldClass()}>
-                      {MALPRACTICE_DECISIONS.map((d) => (
-                        <option key={d} value={d}>
-                          {t(MALPRACTICE_KEY[d]!)}
-                        </option>
-                      ))}
-                    </select>
-                  </Labelled>
-                  <Labelled label={t("examCell.committeeNote")}>
-                    <input name="note" required minLength={3} maxLength={1000} className={fieldClass()} />
-                  </Labelled>
-                  <Button type="submit" size="sm">
-                    {t("examCell.record")}
-                  </Button>
-                </ActionForm>
-              ) : null}
+            <div key={m.id} className="flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-[var(--radius-md)] border border-border p-3 text-sm">
+              <p className="min-w-0 break-words font-medium text-fg">{[m.number, m.studentName, m.courseCode, offenceText(t, m.offenceCode)].filter(Boolean).join(" · ")}</p>
+              {m.decision ? <Badge tone="warn">{t(MALPRACTICE_KEY[m.decision]!)}</Badge> : <Badge tone="neutral">{t("examCell.unfairWaiting")}</Badge>}
+              {m.days !== undefined ? <span className="text-fg-muted">{t(m.decision ? "examCell.unfairDaysTook" : "examCell.unfairDaysOpen", { days: m.days })}</span> : null}
+              {ctx.role === "ADMIN" ? null : (
+                <Link href={`/exam-cell/unfair-means/${m.id}`} className="inline-flex min-h-11 items-center font-medium text-accent underline">
+                  {m.number ? t("examCell.unfairOpen", { number: m.number }) : t("examCell.unfairOpenNoNumber")}
+                </Link>
+              )}
             </div>
           ))}
           {w && s.schedule.length > 0 ? (
-            <ActionForm action={reportMalpracticeAction} className="flex flex-wrap items-end gap-2">
+            <ActionForm action={reportMalpracticeAction} className="grid gap-4 sm:grid-cols-2">
               <Hidden fields={{ sessionId: s.id, back }} />
-              <Labelled label={t("examCell.paper")}>
-                <select name="scheduleId" className={fieldClass()}>
-                  {s.schedule.map((x) => (
-                    <option key={x.id} value={x.id}>
-                      {x.code}
-                    </option>
-                  ))}
-                </select>
-              </Labelled>
-              <Labelled label={t("examCell.student")}>
-                <select name="studentMembershipId" className={fieldClass()}>
-                  {sitting.map((f) => (
-                    <option key={f.studentMembershipId} value={f.studentMembershipId}>
-                      {f.name}
-                    </option>
-                  ))}
-                </select>
-              </Labelled>
-              <Labelled label={t("examCell.whatHappened")}>
-                <input name="note" required minLength={5} maxLength={1000} className={fieldClass()} />
-              </Labelled>
-              <Button type="submit" size="sm" variant="secondary">
-                {t("examCell.reportCase")}
-              </Button>
+              <SelectField label={t("examCell.paper")} name="scheduleId">
+                {s.schedule.map((x) => (
+                  <option key={x.id} value={x.id}>
+                    {x.code}
+                  </option>
+                ))}
+              </SelectField>
+              <SelectField label={t("examCell.student")} name="studentMembershipId">
+                {sitting.map((f) => (
+                  <option key={f.studentMembershipId} value={f.studentMembershipId}>
+                    {f.name}
+                  </option>
+                ))}
+              </SelectField>
+              <OffenceField t={t} />
+              <TextAreaField className="sm:col-span-2" label={t("examCell.whatHappened")} hint={t("examCell.unfairReportHint")} name="note" minLength={5} maxLength={1000} rows={3} required />
+              <div className="sm:col-span-2">
+                <Button type="submit" size="sm" variant="secondary">
+                  {t("examCell.reportCase")}
+                </Button>
+              </div>
             </ActionForm>
           ) : null}
         </CardBody>
@@ -298,7 +286,7 @@ export default async function LogisticsPage({ params, searchParams }: { params: 
               <Hidden fields={{ sessionId: s.id, back }} />
               <Labelled label={t("examCell.staff")}>
                 <select name="staffMembershipId" className={fieldClass()}>
-                  {staffOptions}
+                  {options(s.staff)}
                 </select>
               </Labelled>
               <Labelled label={t("examCell.payKind")}>

@@ -16,7 +16,7 @@ import { readPeople } from "./people";
 
 export type FactSource = "ROWS" | "ENTERED" | "MISSING";
 /** `steps:` names the options counted and, after the bar, those not shown yet; `passed:` the surveys too small to be used. */
-export type FactReason = "entered" | "zero" | `module:${string}` | `results:${number}` | `years:${string}` | `agreements:${number}` | `courses:${number}` | `unmarked:${number}` | `steps:${string}` | `passed:${string}` | `seats:${number}/${number}` | `letters:${number}` | `studying:${string}`;
+export type FactReason = "entered" | "zero" | `module:${string}` | `results:${number}` | `years:${string}` | `agreements:${number}` | `courses:${number}` | `trainings:${number}` | `attended:${number}` | `unmarked:${number}` | `held:${number}` | `steps:${string}` | `passed:${string}` | `seats:${number}/${number}` | `letters:${number}` | `studying:${string}`;
 export const stepsReason = (counted: readonly string[], notShown: readonly string[]): FactReason => `steps:${counted.join(",")}|${notShown.join(",")}`;
 export type EvidenceRow = { type: string; id: string; label: string };
 export type YearPeople = { year: number; students: number; teachers: number; doctorates: number; staff: number };

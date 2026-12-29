@@ -72,18 +72,27 @@ export async function gatherFacts(schoolId: string, windowFrom: string, windowTo
 /**
  * The figures as one NAAC manual counts them. The manual for affiliated colleges divides the students placed or gone
  * on to higher study by the final-year students who PASSED (metric 5.2.1); the autonomous colleges' manual is read
- * over every final-year student, as before. NIRF reads the gathered figures themselves.
+ * over every final-year student, as before. The older lists' self-study asks for the sports and cultural events the college
+ * organised; the lists of 2023 and the yearly report (`yearly`) for those its students took part in. NIRF reads the gathered figures themselves.
  */
-export function naacFacts(framework: NaacListCode, gathered: GatheredFacts): GatheredFacts {
+export function naacFacts(framework: NaacListCode, gathered: GatheredFacts, yearly = false): GatheredFacts {
   const facts = { ...gathered.facts };
-  const { placedPassed, ...reasons } = gathered.reasons;
+  const evidence = { ...gathered.evidence };
+  const { placedPassed, sportsCulturalHeld, ...reasons } = gathered.reasons;
   if (OLDER_LIST[framework] === "AFFILIATED_UG" && facts.outgoingPassed !== undefined) {
     facts.placed = facts.placedPassed ?? null;
     facts.higherStudies = facts.higherPassed ?? null;
     delete reasons.placed;
     if (placedPassed) reasons.placed = placedPassed;
   } else delete facts.outgoingPassed;
+  if (!yearly && OLDER_LIST[framework] === framework && facts.sportsCulturalHeld !== undefined) {
+    facts.sportsCulturalEvents = facts.sportsCulturalHeld;
+    evidence.sportsCulturalEvents = evidence.sportsCulturalHeld ?? [];
+    if (sportsCulturalHeld) reasons.sportsCulturalEvents = sportsCulturalHeld;
+  }
+  delete facts.sportsCulturalHeld;
+  delete evidence.sportsCulturalHeld;
   delete facts.placedPassed;
   delete facts.higherPassed;
-  return { ...gathered, facts, reasons };
+  return { ...gathered, facts, reasons, evidence };
 }

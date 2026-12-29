@@ -18,7 +18,8 @@ const text = (max: number) => z.string().trim().max(max);
 export const PEER_FRAMEWORKS = ["NAAC", "NBA"] as const;
 export const peerFrameworkSchema = z.enum(PEER_FRAMEWORKS);
 export type PeerFramework = z.infer<typeof peerFrameworkSchema>;
-export const VISIT_STATUSES = ["PLANNED", "DONE"] as const;
+/** CANCELLED: called off, or a file made by mistake. The file, its lines and its points stay. No phone reads a visit. */
+export const VISIT_STATUSES = ["PLANNED", "DONE", "CANCELLED"] as const;
 export const visitStatusSchema = z.enum(VISIT_STATUSES);
 export type VisitStatus = z.infer<typeof visitStatusSchema>;
 export const EVIDENCE_LINK_KINDS = ["FILING", "FILE", "METRIC", "WORKSHEET", "LINK", "NOTE"] as const;
@@ -60,6 +61,10 @@ export const visitUpdateSchema = z.object({
   toDate: dateKey.optional(),
   team: z.array(z.object({ name: text(120).min(2), role: text(80).default("") })).max(20).optional(),
   status: visitStatusSchema.optional(),
+  /** Why the visit was called off: asked with CANCELLED. */
+  cancelledReason: text(300).optional(),
+  /** The status the caller read: refused where it has changed since. */
+  statusWas: visitStatusSchema.optional(),
   /** After the visit: the day of the team's report, the report itself and what came of it. */
   reportOn: realDateKey.nullable().optional(),
   reportFileId: z.string().trim().max(200).nullable().optional(),
@@ -130,6 +135,7 @@ export const visitSummarySchema = z.object({
   reportOn: z.string().nullable().optional(),
   reportFileId: z.string().nullable().optional(),
   outcome: z.string().nullable().optional(),
+  cancelledReason: z.string().nullable().optional(),
 });
 export type VisitSummary = z.infer<typeof visitSummarySchema>;
 

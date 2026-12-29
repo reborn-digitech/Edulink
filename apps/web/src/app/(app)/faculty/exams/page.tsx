@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { requireRole } from "@/lib/tenancy";
 import { institutionKindOf, isModuleOn } from "@/lib/modules";
 import { isCollegeKind } from "@/lib/institution";
@@ -39,7 +40,10 @@ export default async function FacultyExamsPage({ searchParams }: { searchParams:
           <CardBody className="space-y-1 text-sm">
             {d.invigilation.map((i) => (
               <p key={i.id}>
-                {when(i.at, locale)} · {i.courseCode} · {i.roomName} · {i.sessionName} <Badge tone="outline">{t(DUTY_STATUS_KEY[i.status]!)}</Badge>
+                {when(i.at, locale)} · {i.courseCode} · {i.roomName} · {i.sessionName} <Badge tone="outline">{t(DUTY_STATUS_KEY[i.status]!)}</Badge>{" "}
+                <Link className="font-medium text-accent-strong hover:underline" href={`/faculty/exams/halls/${i.examRoomId}`} aria-label={[t(i.hallClosed ? "examCell.hallOpen" : "examCell.hallMark"), i.courseCode, i.roomName].join(" · ")}>
+                  {t(i.hallClosed ? "examCell.hallOpen" : "examCell.hallMark")}
+                </Link>
               </p>
             ))}
           </CardBody>

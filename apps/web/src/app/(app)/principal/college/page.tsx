@@ -41,7 +41,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 const DAY = { day: "2-digit", month: "2-digit", year: "numeric" } as const;
 
-const APPROVAL_KEY: Record<ApprovalLine["key"], TranslationKey> = {
+const APPROVAL_KEY: Record<ApprovalLine["key"] | "correction", TranslationKey> = {
   leave: "collegeHub.approvalLeave",
   condonation: "collegeHub.approvalCondonation",
   concession: "collegeHub.approvalConcession",
@@ -51,6 +51,7 @@ const APPROVAL_KEY: Record<ApprovalLine["key"], TranslationKey> = {
   payroll: "collegeHub.approvalPayroll",
   refundException: "collegeDesks.approvalRefund",
   expulsion: "collegeDesks.approvalExpulsion",
+  correction: "collegeHub.approvalCorrection",
 };
 
 /**
@@ -67,7 +68,7 @@ export default async function PrincipalCollegePage() {
   const [t, locale] = await Promise.all([getT(), getLocale()]);
   const c = await principalCollege(ctx);
   const money = (p: number) => formatPaise(p, locale);
-  const waiting = c.approvals.filter((a) => a.count > 0);
+  const waiting = [...c.approvals, { key: "correction" as const, count: c.correctionsWaiting, href: "/exam-cell" }].filter((a) => a.count > 0);
   const g = c.glance;
 
   return (

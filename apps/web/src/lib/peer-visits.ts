@@ -94,7 +94,7 @@ async function namesOf(schoolId: string, visits: { departmentId: string | null; 
   return new Map([...departments, ...programmes].map((r) => [r.id, r.name]));
 }
 
-function summaryOf(d: Desk, v: { id: string; framework: string; title: string; year: number; fromDate: string; toDate: string; status: string; departmentId: string | null; programmeId: string | null; cycleId: string | null; outcome: string | null; items: { kind: string }[] }, names: Map<string, string>): VisitSummary {
+function summaryOf(d: Desk, v: { id: string; framework: string; title: string; year: number; fromDate: string; toDate: string; status: string; departmentId: string | null; programmeId: string | null; cycleId: string | null; outcome: string | null; cancelledReason: string | null; items: { kind: string }[] }, names: Map<string, string>): VisitSummary {
   return {
     id: v.id,
     framework: v.framework as PeerFramework,
@@ -112,6 +112,7 @@ function summaryOf(d: Desk, v: { id: string; framework: string; title: string; y
     evidenceCount: v.items.filter((i) => i.kind === "EVIDENCE").length,
     canEdit: canEdit(d, v),
     outcome: v.outcome,
+    cancelledReason: v.status === "CANCELLED" ? v.cancelledReason : null,
   };
 }
 
@@ -121,7 +122,7 @@ export async function listVisits(ctx: ActiveContext): Promise<VisitList> {
   const rows = await db.peerTeamVisit.findMany({ where: { schoolId: d.schoolId, ...(d.role === "HOD" ? { framework: "NBA", departmentId: { in: d.headOf } } : {}) }, include: { items: { select: { kind: true } } }, orderBy: { fromDate: "desc" } });
   const names = await namesOf(d.schoolId, rows);
   const nba = await nbaDepartments(d.schoolId, undefined, "ALL");
-  const cycles = d.role === "HOD" ? [] : await db.accreditationCycle.findMany({ where: { schoolId: d.schoolId }, orderBy: { createdAt: "desc" }, select: { id: true, framework: true, windowFrom: true, windowTo: true } });
+  const cycles = d.role === "HOD" ? [] : await db.accreditationCycle.findMany({ where: { schoolId: d.schoolId }, orderBy: [{ status: "desc" }, { createdAt: "desc" }], select: { id: true, framework: true, windowFrom: true, windowTo: true } });
   return {
     visits: rows.map((r) => summaryOf(d, r, names)),
     canCreateNaac: d.role === "IQAC",
@@ -182,20 +183,30 @@ async function editable(ctx: ActiveContext, visitId: string): Promise<{ d: Desk;
 
 /**
  * The title, the dates (no schedule line left outside them), the team, the status; once the visit has begun, the team's
- * report, its day and what came of the visit. Audited, by the names of the fields alone: the outcome is not for the log.
+ * report, its day and what came of the visit. A visit called off is CANCELLED with its reason and changes no more until
+ * it is put back; one with a report or an outcome took place. Audited, by the names of the fields alone: neither the
+ * outcome nor the reason is for the log.
  */
 export async function updateVisit(ctx: ActiveContext, visitId: string, input: VisitUpdate): Promise<VisitDetail> {
   const { d, v } = await editable(ctx, visitId);
-  const from = input.fromDate ?? v.fromDate;
-  const to = input.toDate ?? v.toDate;
-  assertDates(from, to);
-  if (v.items.some((i) => i.kind === "SCHEDULE" && i.dayKey && (i.dayKey < from || i.dayKey > to))) throw new RuleRefusal("peerVisit.refuseScheduleOutside", 409, undefined, "fromDate");
   const today = todayKey(await schoolZone(d.schoolId));
   const dropped = await db.$tenantTransaction(async (raw) => {
     const tx = raw as typeof db;
-    await tx.$queryRaw`SELECT id FROM "PeerTeamVisit" WHERE id = ${v.id} AND "schoolId" = ${d.schoolId} FOR UPDATE`;
-    const was = await tx.peerTeamVisit.findFirstOrThrow({ where: { id: v.id, schoolId: d.schoolId }, select: { fromDate: true, reportOn: true, reportFileId: true, outcome: true } });
-    const after = await afterVisit(tx, d, was, input, input.fromDate ?? was.fromDate, today);
+    const was = await lockVisit(tx, d, v.id);
+    // The same press twice finds its own answer there; anybody else's is not written over.
+    const same = input.status === was.status && (input.status !== "CANCELLED" || input.cancelledReason === was.cancelledReason);
+    if (input.statusWas !== undefined && input.statusWas !== was.status && !same) throw new RuleRefusal("peerVisit.refuseChanged", 409);
+    const besides = Object.keys(input).some((k) => !["status", "statusWas", "cancelledReason"].includes(k));
+    if (was.status === "CANCELLED" && input.status !== "PLANNED" && (input.status !== "CANCELLED" || besides)) throw new RuleRefusal("peerVisit.refuseCancelled", 409);
+    if (input.status === "CANCELLED") {
+      if ((input.cancelledReason ?? "").length < 3) throw new RuleRefusal("peerVisit.refuseCancelReason", 422, undefined, "cancelledReason");
+      if (was.reportOn || was.reportFileId || was.outcome || input.reportOn || input.reportFileId || input.outcome) throw new RuleRefusal("peerVisit.refuseCancelHeld", 409);
+    }
+    const from = input.fromDate ?? was.fromDate;
+    const to = input.toDate ?? was.toDate;
+    assertDates(from, to);
+    if (await tx.peerVisitItem.count({ where: { schoolId: d.schoolId, visitId: v.id, kind: "SCHEDULE", OR: [{ dayKey: { lt: from } }, { dayKey: { gt: to } }] } })) throw new RuleRefusal("peerVisit.refuseScheduleOutside", 409, undefined, "fromDate");
+    const after = await afterVisit(tx, d, was, input, from, today);
     await tx.peerTeamVisit.update({
       where: { id: v.id },
       data: {
@@ -203,15 +214,31 @@ export async function updateVisit(ctx: ActiveContext, visitId: string, input: Vi
         ...(input.fromDate !== undefined ? { fromDate: input.fromDate } : {}),
         ...(input.toDate !== undefined ? { toDate: input.toDate } : {}),
         ...(input.team !== undefined ? { teamJson: writeJson(input.team) } : {}),
-        ...(input.status !== undefined ? { status: input.status } : {}),
+        ...(input.status !== undefined ? { status: input.status, cancelledReason: input.status === "CANCELLED" ? input.cancelledReason! : null } : {}),
         ...after.data,
       },
     });
-    await audit({ schoolId: d.schoolId, actorUserId: d.userId, action: "iqac.visit.update", targetType: "PeerTeamVisit", targetId: v.id, meta: { fields: Object.keys(input) } }, tx);
+    await audit({ schoolId: d.schoolId, actorUserId: d.userId, action: "iqac.visit.update", targetType: "PeerTeamVisit", targetId: v.id, meta: { fields: Object.keys(input).filter((k) => k !== "statusWas"), ...(input.status !== undefined ? { status: input.status } : {}) } }, tx);
     return after.dropped;
   });
   if (dropped) await deleteStoredFile(dropped).catch(() => {});
   return visitDetail(ctx, v.id);
+}
+
+/** The visit held until the write that asks ends, so that its days, its status and its lines are read together. */
+async function lockVisit(tx: typeof db, d: Desk, visitId: string) {
+  await tx.$queryRaw`SELECT id FROM "PeerTeamVisit" WHERE id = ${visitId} AND "schoolId" = ${d.schoolId} FOR UPDATE`;
+  return tx.peerTeamVisit.findFirstOrThrow({ where: { id: visitId, schoolId: d.schoolId }, select: { status: true, cancelledReason: true, fromDate: true, toDate: true, reportOn: true, reportFileId: true, outcome: true } });
+}
+/** A line written to or taken off a visit that still stands: never one called off meanwhile, nor a slot on a day the visit has just left. */
+async function onStandingVisit<T>(d: Desk, visitId: string, work: (tx: typeof db) => Promise<T>, dayKey?: string): Promise<T> {
+  return db.$tenantTransaction(async (raw) => {
+    const tx = raw as typeof db;
+    const v = await lockVisit(tx, d, visitId);
+    if (v.status === "CANCELLED") throw new RuleRefusal("peerVisit.refuseCancelled", 409);
+    if (dayKey && (dayKey < v.fromDate || dayKey > v.toDate)) throw new RuleRefusal("peerVisit.refuseDayOutside", 422, undefined, "dayKey");
+    return work(tx);
+  });
 }
 
 /** The report, its day and the outcome as this change leaves them: none before the visit has begun, and no report of a day before it or still to come. */
@@ -244,9 +271,8 @@ export async function addVisitItem(ctx: ActiveContext, visitId: string, input: V
   if (v.items.length >= VISIT_ITEMS_MAX) throw new RuleRefusal("peerVisit.refuseTooMany", 409, { max: VISIT_ITEMS_MAX });
   const position = v.items.filter((i) => i.kind === input.kind).length;
   if (input.kind === "SCHEDULE") {
-    if (input.dayKey < v.fromDate || input.dayKey > v.toDate) throw new RuleRefusal("peerVisit.refuseDayOutside", 422, undefined, "dayKey");
     if (input.endMinute <= input.startMinute) throw new RuleRefusal("peerVisit.refuseTimes", 422, undefined, "endMinute");
-    const item = await db.peerVisitItem.create({ data: { schoolId: d.schoolId, visitId: v.id, kind: "SCHEDULE", dayKey: input.dayKey, startMinute: input.startMinute, endMinute: input.endMinute, activity: input.activity, venue: input.venue, ownerName: input.ownerName, position, createdByUserId: d.userId }, select: { id: true } });
+    const item = await onStandingVisit(d, v.id, (tx) => tx.peerVisitItem.create({ data: { schoolId: d.schoolId, visitId: v.id, kind: "SCHEDULE", dayKey: input.dayKey, startMinute: input.startMinute, endMinute: input.endMinute, activity: input.activity, venue: input.venue, ownerName: input.ownerName, position, createdByUserId: d.userId }, select: { id: true } }), input.dayKey);
     await audit({ schoolId: d.schoolId, actorUserId: d.userId, action: "iqac.visit.item", targetType: "PeerVisitItem", targetId: item.id, meta: { visitId: v.id, kind: "SCHEDULE" } });
     return visitDetail(ctx, v.id);
   }
@@ -278,7 +304,7 @@ export async function addVisitItem(ctx: ActiveContext, visitId: string, input: V
     if (input.linkKind === "WORKSHEET" && v.framework !== "NBA") throw new RuleRefusal("peerVisit.refuseWorksheet", 422, undefined, "linkKind");
     linkId = null;
   }
-  const item = await db.peerVisitItem.create({ data: { schoolId: d.schoolId, visitId: v.id, kind: "EVIDENCE", criterion: input.criterion, title: input.title, linkKind: input.linkKind, linkId, url, note: input.note, position, createdByUserId: d.userId }, select: { id: true } });
+  const item = await onStandingVisit(d, v.id, (tx) => tx.peerVisitItem.create({ data: { schoolId: d.schoolId, visitId: v.id, kind: "EVIDENCE", criterion: input.criterion, title: input.title, linkKind: input.linkKind, linkId, url, note: input.note, position, createdByUserId: d.userId }, select: { id: true } }));
   await audit({ schoolId: d.schoolId, actorUserId: d.userId, action: "iqac.visit.item", targetType: "PeerVisitItem", targetId: item.id, meta: { visitId: v.id, kind: "EVIDENCE", linkKind: input.linkKind } });
   return visitDetail(ctx, v.id);
 }
@@ -288,7 +314,7 @@ export async function removeVisitItem(ctx: ActiveContext, visitId: string, itemI
   const { d, v } = await editable(ctx, visitId);
   const item = v.items.find((i) => i.id === itemId);
   if (!item) throw new AccessError("access.entryNotFound", "NOT_FOUND");
-  await db.peerVisitItem.delete({ where: { id: item.id } });
+  await onStandingVisit(d, v.id, (tx) => tx.peerVisitItem.delete({ where: { id: item.id } }));
   await audit({ schoolId: d.schoolId, actorUserId: d.userId, action: "iqac.visit.itemRemove", targetType: "PeerVisitItem", targetId: item.id, meta: { visitId: v.id, kind: item.kind } });
   return visitDetail(ctx, v.id);
 }

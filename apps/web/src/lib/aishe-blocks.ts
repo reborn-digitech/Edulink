@@ -152,7 +152,8 @@ async function results(c: Ctx): Promise<SurveyBlock> {
   const of = c.year - 1;
   const [r] = await resultsOfYears(c.schoolId, [of]);
   const students = r!.finalists.map((f) => ({ ...c.of(f.student), passed: f.passed, programmeId: f.programmeId }));
-  if (!students.length) return { code: "RESULTS", lines: [line(L.surveyAppeared, yearLabel(of), L.notRecorded)], missing: [{ key: "aisheSurvey.missResults", vars: { year: yearLabel(of) } }] };
+  const held = r!.heldBack ? [line(L.note, yearLabel(of), `${L.resultsHeldBack}: ${r!.heldBack}`)] : [];
+  if (!students.length) return { code: "RESULTS", lines: [line(L.surveyAppeared, yearLabel(of), L.notRecorded), ...held], missing: [{ key: "aisheSurvey.missResults", vars: { year: yearLabel(of) } }] };
   const programmes = await db.programme.findMany({ where: { schoolId: c.schoolId }, orderBy: { code: "asc" }, select: { id: true, code: true } });
   const sat = programmes.filter((p) => students.some((s) => s.programmeId === p.id));
   const today = todayKey(c.zone);
@@ -163,7 +164,7 @@ async function results(c: Ctx): Promise<SurveyBlock> {
   const unknown = students.filter((s) => s.category === null || s.gender === null).length;
   return {
     code: "RESULTS",
-    lines: [...sat.flatMap((p) => both(students.filter((s) => s.programmeId === p.id), `${p.code}, `)), ...both(students, `${L.allProgrammes}, `), line(L.note, "", L.surveyEwsNote)],
+    lines: [...sat.flatMap((p) => both(students.filter((s) => s.programmeId === p.id), `${p.code}, `)), ...both(students, `${L.allProgrammes}, `), ...held, line(L.note, "", L.surveyEwsNote)],
     missing: [...(without.length ? [{ key: "aisheSurvey.missResultsOf", vars: { year: yearLabel(of), programmes: without.join(", ") } } as const] : []), ...(unknown ? [{ key: "aisheSurvey.missResultFacts", vars: { count: unknown } } as const] : [])],
   };
 }

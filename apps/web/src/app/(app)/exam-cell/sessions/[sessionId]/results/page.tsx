@@ -9,7 +9,9 @@ import { publishNeedsPrincipal, resultsView } from "@/lib/exam-cell-marks";
 import { correctionsDue } from "@/lib/exam-cell-after";
 import { missedView } from "@/lib/exam-missed-papers";
 import { sessionResultDays } from "@/lib/exam-result-days";
+import { universityDifferences } from "@/lib/exam-university-marks";
 import { withheldView } from "@/lib/exam-withheld";
+import { DifferencesCard } from "@/components/exam-cell/result-groups";
 import { MissedPapersCard, ResultDaysCard, WithheldCard } from "@/components/exam-cell/results-desk";
 import { FiguresToConfirm } from "@/components/exam-cell/course-parts";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
@@ -31,16 +33,18 @@ export async function generateMetadata(): Promise<Metadata> {
  * one before is superseded and kept), and cut the file for the university.
  * After publication a run needs a reason: a change is a new run.
  */
-export default async function ResultsPage({ params, searchParams }: { params: Promise<{ sessionId: string }>; searchParams: Promise<{ run?: string; missed?: string; ok?: string; error?: string }> }) {
+export default async function ResultsPage({ params, searchParams }: { params: Promise<{ sessionId: string }>; searchParams: Promise<{ run?: string; missed?: string; differences?: string; ok?: string; error?: string }> }) {
   const ctx = await requireRole("EXAM_CONTROLLER", "ADMIN", "PRINCIPAL");
   const [t, locale, on, kind] = await Promise.all([getT(), getLocale(), isModuleOn(ctx.schoolId, "EXAMS"), institutionKindOf(ctx.schoolId)]);
   if (!on) return <CellOff t={t} college={isCollegeKind(kind)} />;
   const { sessionId } = await params;
-  const { run, missed: missedPage, ok, error } = await searchParams;
+  const { run, missed: missedPage, differences, ok, error } = await searchParams;
   const s = await sessionView(ctx, sessionId);
   // While the forms are taken nobody is entered yet, so nothing is missed.
   const [results, due, principalPublishes, held, missed, days] = await Promise.all([resultsView(ctx, s.id, s.runs.some((r) => r.id === run) ? run : undefined), correctionsDue(ctx, s.id), publishNeedsPrincipal(ctx, s.id), withheldView(ctx, s.id), s.kind === "REGULAR" && s.status !== "DRAFT" && s.status !== "FORMS" ? missedView(ctx, s.id, { page: Number(missedPage) >= 1 ? Math.floor(Number(missedPage)) : 1 }) : null, sessionResultDays(ctx, s.id)]);
   const back = `/exam-cell/sessions/${s.id}/results`;
+  // Of the run being read, or how many figures of the file wait for the first run.
+  const differing = await universityDifferences(ctx, s.id, { runId: results.run?.id, page: Number(differences) >= 1 ? Math.floor(Number(differences)) : 1 });
   // The draft this reader may publish.
   const draft = s.runs.find((r) => r.status === "DRAFT" && (principalPublishes ? ctx.role === "PRINCIPAL" : s.canWrite));
   // The figures the first publication fixes stand beside its button, whichever run is being read.
@@ -129,6 +133,7 @@ export default async function ResultsPage({ params, searchParams }: { params: Pr
           </CardBody>
         </Card>
       ) : null}
+      <DifferencesCard t={t} found={differing} href={(n) => `${back}?${results.run ? `run=${results.run.id}&` : ""}differences=${n}#differences`} />
       {days ? <ResultDaysCard t={t} sessionId={s.id} days={days} canWrite={s.canWrite} back={back} /> : null}
       <WithheldCard t={t} locale={locale} session={s} held={held} back={back} />
       {missed ? <MissedPapersCard t={t} sessionId={s.id} missed={missed} back={back} /> : null}

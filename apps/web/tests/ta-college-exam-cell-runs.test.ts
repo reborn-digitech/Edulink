@@ -19,7 +19,8 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { DEFAULT_PASSING_RULES } from "@edulink/contracts";
 import { correctableRows, correctMark, decideGrace, marksSheet, proposeGrace, publishNeedsPrincipal, publishRun, runResults } from "@/lib/exam-cell-marks";
 import { askRevaluation, decideRevaluation } from "@/lib/exam-cell-after";
-import { decideForm, decideMalpractice, submitForm } from "@/lib/exam-cell";
+import { decideForm, submitForm } from "@/lib/exam-cell";
+import { decideMalpractice } from "@/lib/exam-unfair";
 import { readPassingRules, saveScheme } from "@/lib/academics";
 import { rulesOf } from "@/lib/exam-cell-rules";
 import { db, makeCollege, refusalOf, type College } from "./ta-college-exam-cell-fixture";
@@ -185,7 +186,7 @@ describe("TA-303: unfair means hold the result and debar the next session", () =
     const refused = await refusalOf(runResults(c.ctx("ctrl"), session));
     expect(refused).toMatchObject({ key: "examCell.refuseMalpracticeUndecided", status: 409, vars: { count: 1 } });
     expect(await db.resultRun.count({ where: { sessionId: session } })).toBe(0);
-    await decideMalpractice(c.ctx("ctrl"), m.id, { decision: "WARNING", note: "ZZ warned" });
+    await decideMalpractice(c.ctx("principal"), m.id, { decision: "WARNING", note: "ZZ warned" });
     expect((await runResults(c.ctx("ctrl"), session)).ok).toBe(true);
   });
 

@@ -72,7 +72,7 @@ export async function saveMentoringGroup(ctx: ActiveContext, input: { id?: strin
   const c = await academicsCaller(ctx, ["HOD", "ADMIN"]);
   const [term, mentor, settings] = await Promise.all([
     db.academicTerm.findFirst({ where: { id: input.termId, schoolId: c.schoolId }, select: { id: true } }),
-    db.membership.findFirst({ where: { id: input.facultyMembershipId, schoolId: c.schoolId, role: { in: ["FACULTY", "HOD"] }, status: "ACTIVE" }, select: { id: true, userId: true } }),
+    db.membership.findFirst({ where: { id: input.facultyMembershipId, schoolId: c.schoolId, role: { in: ["FACULTY", "HOD"] }, status: "ACTIVE", leftAt: null }, select: { id: true, userId: true } }),
     academicsSettings(c.schoolId),
   ]);
   if (!term) throw new RuleRefusal("academics.refuseUnknownTerm", 422, undefined, "termId");

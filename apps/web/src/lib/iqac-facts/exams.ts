@@ -20,13 +20,16 @@ async function resultDays(year: YearResults, zone: string): Promise<number | nul
  * complained of a mark. An affiliated college gives the pass percentage of every year begun, an autonomous one of the
  * latest year with a final-year result (NAAC 2.6.3 and 2.6.2). A figure with nothing behind it is not recorded, never 0.
  */
-export const exams = factGroup("exams", ["appeared", "passed", "examAppeared", "resultDaysAvg", "evalGrievances"], async (c, { set }) => {
+export const exams = factGroup("exams", ["appeared", "passed", "examAppeared", "resultDaysAvg", "evalGrievances"], async (c, { set, because }) => {
   const years = await resultsOfYears(c.schoolId, c.begun);
   const withFinals = years.filter((y) => y.appeared > 0);
   const finals = c.autonomous ? withFinals.slice(-1) : withFinals;
   const none = { module: years.some((y) => y.sessionIds.length) ? "FINAL_YEAR" : "EXAMS" };
   set("appeared", finals.reduce((a, y) => a + y.appeared, 0) || null, none);
   set("passed", finals.length ? finals.reduce((a, y) => a + y.passed, 0) : null, { ...none, evidence: finals.flatMap((y) => y.runs).map((r) => ({ type: "ResultRun", id: r.id, label: "#" + r.number })) });
+  // Final-year students whose result the college holds back are in neither figure, and the papers say how many.
+  const held = (c.autonomous && finals.length ? finals : years).reduce((a, y) => a + y.heldBack, 0);
+  if (held) for (const key of ["appeared", "passed"] as const) because(key, `held:${held}`);
   set("examAppeared", years.reduce((a, y) => a + y.examined, 0) || null, { module: "EXAMS" });
   const days = (await Promise.all(years.map((y) => resultDays(y, c.zone)))).filter((d): d is number => d !== null);
   set("resultDaysAvg", days.length ? Math.round((days.reduce((a, b) => a + b, 0) / days.length) * 10) / 10 : null, { module: "EXAMS" });

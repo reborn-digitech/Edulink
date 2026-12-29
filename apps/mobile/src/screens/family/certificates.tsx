@@ -121,6 +121,8 @@ export function FamilyCertificates() {
         )
       ) : null}
       <ChildSwitcher pupils={pupils} selectedId={selectedChild} onSelect={setChildId} />
+      {/* The record the papers are drawn from: the home's card leads to it only while something is missing. */}
+      {role === "STUDENT" || selectedChild ? <Button label={t("pupilRecord.title")} variant="secondary" onPress={() => router.push({ pathname: "/(app)/record", params: selectedChild ? { child: selectedChild } : {} } as never)} /> : null}
       {requests.isError ? <Failed message={requests.error.message} onRetry={() => void requests.refetch()} /> : null}
       {requests.data ? (
         <Card title={t("certificateRequests.askTitle")}>

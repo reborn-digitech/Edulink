@@ -16,7 +16,7 @@ import { submitFilingAction } from "@/app/(app)/iqac/actions";
 type CollegeFilings = Awaited<ReturnType<typeof listFilings>>;
 
 /** The filings made so far, or where to make the first. */
-export function FilingList({ t, locale, filings, council, points, today, zone, back }: { t: Translate; locale: string; filings: CollegeFilings; council: CouncilOverview; points: Map<string, PointCount>; today: string; /** The college's time zone: a sheet made after midnight in India is of that day. */ zone: string; back: string }) {
+export function FilingList({ t, locale, filings, council, points, today, zone, back, signs = false }: { /** The reader is the principal, who signs off or returns a report on the accreditation file. */ signs?: boolean; t: Translate; locale: string; filings: CollegeFilings; council: CouncilOverview; points: Map<string, PointCount>; today: string; /** The college's time zone: a sheet made after midnight in India is of that day. */ zone: string; back: string }) {
   if (filings.items.length === 0) {
     return (
       <EmptyState
@@ -34,7 +34,7 @@ export function FilingList({ t, locale, filings, council, points, today, zone, b
   const named = new Map([...council.nbaDepartments, ...(council.nbaDiplomaDepartments ?? []), ...(council.nbaProgrammes ?? [])].map((d) => [d.id, `${d.code} ${d.name}`]));
   // An engineering report is a programme's; one in the former format is its department's, and is named so once a present format is open here.
   const subject = (f: CollegeFilings["items"][number]) => (f.programmeId ? (named.get(f.programmeId) ?? "") : f.departmentId ? [named.get(f.departmentId) ?? "", ...(council.nbaProgrammes ? [t("nbaReport.former")] : [])].filter(Boolean).join(" · ") : null);
-  const card = (f: CollegeFilings["items"][number]) => <FilingCard key={f.id} t={t} locale={locale} filing={f} subject={subject(f)} canGenerate={filings.canGenerate} points={points.get(f.id)} today={today} zone={zone} back={back} />;
+  const card = (f: CollegeFilings["items"][number]) => <FilingCard key={f.id} t={t} locale={locale} filing={f} subject={subject(f)} canGenerate={filings.canGenerate} signs={signs} points={points.get(f.id)} today={today} zone={zone} back={back} />;
   const former = council.nbaProgrammes ? filings.items.filter((f) => f.kind === "NBA_SAR" && !f.programmeId) : [];
   return (
     <div className="space-y-3">
@@ -51,7 +51,7 @@ export function FilingList({ t, locale, filings, council, points, today, zone, b
 }
 
 /** One filing: its fingerprint and headline figures, its file, and what may be done with it next. `subject`: what an NBA report is of, null for a filing of the whole college. */
-function FilingCard({ t, locale, filing: f, subject, canGenerate, points, today, zone, back }: { t: Translate; locale: string; filing: CollegeFilings["items"][number]; subject: string | null; canGenerate: boolean; points: PointCount | undefined; today: string; zone: string; back: string }) {
+function FilingCard({ t, locale, filing: f, subject, canGenerate, signs, points, today, zone, back }: { t: Translate; locale: string; filing: CollegeFilings["items"][number]; subject: string | null; canGenerate: boolean; signs: boolean; points: PointCount | undefined; today: string; zone: string; back: string }) {
   const tt = keyed(t);
   const total = f.programmeId ? paperTotalWords(t, f.figures) : null;
   return (
@@ -92,10 +92,13 @@ function FilingCard({ t, locale, filing: f, subject, canGenerate, points, today,
               </Button>
             </ActionForm>
           ) : null}
-          {canGenerate && f.status !== "FILED" && (!SIGNED_FILINGS.includes(f.kind) || f.status === "SIGNED_OFF") ? (
-            <FiledForm t={t} filing={f} today={today} back={back} />
+          {signs && f.status === "AWAITING_SIGNOFF" ? (
+            <Button asChild size="sm">
+              <Link href="/principal/accreditation">{t("iqac.signOrReturn")}</Link>
+            </Button>
           ) : null}
         </div>
+        {canGenerate && f.status !== "FILED" && (!SIGNED_FILINGS.includes(f.kind) || f.status === "SIGNED_OFF") ? <FiledForm t={t} filing={f} today={today} back={back} /> : null}
         {canGenerate && f.status === "FILED" ? (
           <details>
             <summary className="flex min-h-11 cursor-pointer items-center text-accent-strong">{t("iqac.filedChange")}</summary>

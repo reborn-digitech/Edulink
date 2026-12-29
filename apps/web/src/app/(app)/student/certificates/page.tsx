@@ -8,6 +8,7 @@ import { PageHeader } from "@/components/ui/page-header";
 import { FamilyCertificateList } from "@/components/certificates/family-list";
 import { CertificateRequestForm } from "@/components/certificates/request-form";
 import { CertificateRequestList } from "@/components/certificates/request-list";
+import { RecordLink } from "@/components/certificates/record-link";
 import { getT } from "@/lib/i18n/server";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -23,7 +24,8 @@ export default async function StudentCertificatesPage() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-5">
-      <PageHeader title={t("certificates.myTitle")} description={t("certificates.myIntro")} back={{ href: "/student", label: t("nav.today") }} />
+      {/* The record the papers are drawn from; no other page leads to it once it is complete. */}
+      <PageHeader title={t("certificates.myTitle")} description={t("certificates.myIntro")} back={{ href: "/student", label: t("nav.today") }} actions={<RecordLink t={t} href="/student/record" />} />
       <Card>
         <CardHeader icon={<CertificateIcon weight="duotone" className="size-5" />} title={t("certificates.title")} />
         <CardBody>

@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { realDateKey } from "./calendar-keys";
-import { socialCategorySchema } from "./college-office";
+import { collegeNumbersSchema, socialCategorySchema } from "./college-office";
 
 /**
  * Certificates the office designs and issues — transfer certificate, Nirgam
@@ -472,6 +472,8 @@ export const pupilRecordViewSchema = z.object({
    * college's address. Left out at a school, whose list is PUPIL_CATEGORIES, and by an older server.
    */
   collegeCategories: z.array(z.string()).nullable().optional(),
+  /** At a college: the national numbers, the university's registration and a second programme elsewhere. Not sent to a teacher, for a school's pupil, or by an older server. */
+  collegeNumbers: collegeNumbersSchema.optional(),
   /** The pending correction to the PEN, if any, and what this reader may do about it. */
   penChange: penChangeRequestSchema.nullable(),
 });

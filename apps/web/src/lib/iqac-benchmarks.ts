@@ -27,9 +27,9 @@ import type { Role } from "./constants";
 
 const READERS: readonly Role[] = ["IQAC", "ADMIN", "PRINCIPAL", "HOD"];
 
-/** The metric list the college is read by: its latest cycle's, or the one its next cycle will open on. */
+/** The metric list the college is read by: that of the cycle in use ("OPEN" sorts after "CLOSED"), else its latest one's, or the one its next cycle will open on. */
 async function listOf(schoolId: string): Promise<NaacListCode> {
-  const school = await db.school.findUniqueOrThrow({ where: { id: schoolId }, select: { kind: true, accreditationCycles: { orderBy: { createdAt: "desc" }, take: 1, select: { framework: true } } } });
+  const school = await db.school.findUniqueOrThrow({ where: { id: schoolId }, select: { kind: true, accreditationCycles: { orderBy: [{ status: "desc" }, { createdAt: "desc" }], take: 1, select: { framework: true } } } });
   const older = frameworkForKind(school.kind);
   return school.accreditationCycles[0] ? frameworkOf(school.accreditationCycles[0].framework).code : (NEWER_LIST[older] ?? older);
 }

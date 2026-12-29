@@ -194,7 +194,7 @@ export default async function LabDeskPage({ searchParams }: { searchParams: Prom
             <p className="text-sm text-fg-muted">{t("duties.lab.noBreakages")}</p>
           ) : null}
           {canBreak ? (
-            <form action={labBreakageAction} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <ActionForm action={labBreakageAction} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               <SelectField name="roomId" label={t("duties.lab.fieldLab")} required>
                 {d.labs.map((lab) => (
                   <option key={lab.roomId} value={lab.roomId}>{lab.name}</option>
@@ -211,7 +211,7 @@ export default async function LabDeskPage({ searchParams }: { searchParams: Prom
               <div className="sm:col-span-2 lg:col-span-4">
                 <Button type="submit" variant="secondary">{t("duties.lab.writeOff")}</Button>
               </div>
-            </form>
+            </ActionForm>
           ) : null}
         </CardBody>
       </Card>

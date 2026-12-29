@@ -1,12 +1,13 @@
 import { momentFormatter } from "@/lib/school-zone";
-import { isoToDisplayDate } from "@/lib/dates";
+import { isoToDisplayDate, todayKey } from "@/lib/dates";
+import { zoneOf } from "@/lib/academics";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BriefcaseIcon, ChalkboardTeacherIcon, DownloadSimpleIcon, IdentificationCardIcon, LightningIcon, NotebookIcon, SealCheckIcon } from "@phosphor-icons/react/ssr";
 import { LAW_INTERNSHIP_WINDOWS, internshipKindsFor } from "@edulink/contracts";
 import { streamsOf } from "@/lib/streams";
 import { requireRole } from "@/lib/tenancy";
-import { getT } from "@/lib/i18n/server";
+import { getLocale, getT } from "@/lib/i18n/server";
 import { institutionKindOf, isModuleOn } from "@/lib/modules";
 import { isCollegeKind } from "@/lib/institution";
 import { studentPlacement } from "@/lib/placement-student";
@@ -19,7 +20,8 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { DateField, SelectField, TextAreaField, TextField } from "@/components/ui/field";
 import { ModuleOff } from "@/components/module-off";
-import { Flash, INTERNSHIP_KIND_KEY, INTERNSHIP_STATUS_KEY, LINK, OUTCOME_KEY, ROUND_KIND_KEY, applicationBadge, offerLine, packageRange, reasons, statusBadge } from "@/components/placement/parts";
+import { Flash, INTERNSHIP_KIND_KEY, LINK, OUTCOME_KEY, ROUND_KIND_KEY, applicationBadge, internshipKindKey, internshipStatusKey, offerLine, packageRange, reasons, statusBadge } from "@/components/placement/parts";
+import { CancelInternship, CorrectInternship, InternshipDetailFields, InternshipFacts, OwnDiary } from "@/components/placement/internship-parts";
 import { answerOfferAction, applyAction, diaryAction, internshipFileAction, proposeInternshipAction, saveProfileAction, withdrawAction } from "@/app/(app)/placement/actions";
 import { ActionForm } from "@/components/ui/action-form";
 import { mayUse, mayUseAny } from "@/lib/platform-features";
@@ -47,6 +49,7 @@ export default async function StudentPlacementPage({ searchParams }: { searchPar
   const moment = await momentFormatter(ctx.schoolId);
   const streams = await streamsOf(ctx.schoolId);
   const t = await getT();
+  const locale = await getLocale();
   const { ok, error } = await searchParams;
   const [on, kind] = await Promise.all([isModuleOn(ctx.schoolId, "PLACEMENT"), institutionKindOf(ctx.schoolId)]);
   if (!on) {
@@ -60,6 +63,7 @@ export default async function StudentPlacementPage({ searchParams }: { searchPar
   const [p, talks] = await Promise.all([studentPlacement(ctx), studentTalks(ctx)]);
   const r = p.record;
   // The windows the student's own programme allows (TA-469, TA-495, RESEARCH-09): any semester of it; a law college's even semesters too.
+  const today = todayKey(await zoneOf(ctx.schoolId));
   const windows = [...new Set([...p.internshipRule.windows, ...(streams.includes("LAW") ? LAW_INTERNSHIP_WINDOWS : [])])].sort((a, b) => a - b);
   return (
     <div className="space-y-5">
@@ -195,26 +199,32 @@ export default async function StudentPlacementPage({ searchParams }: { searchPar
           {p.internships.map((i) => (
             <div key={i.id} className="space-y-2 rounded-[var(--radius-md)] border border-border p-3">
               <div className="flex flex-wrap justify-between gap-2">
-                <span className="font-medium">{i.companyName} · {t(INTERNSHIP_KIND_KEY[i.kind]!)}</span>
-                <Badge tone={i.status === "CREDITED" ? "ok" : "accent"}>{t(INTERNSHIP_STATUS_KEY[i.status]!)}</Badge>
+                <span className="font-medium">{i.companyName} · {t(internshipKindKey(i))}</span>
+                <Badge tone={i.status === "CREDITED" ? "ok" : "accent"}>{t(internshipStatusKey(i))}</Badge>
               </div>
-              <div className="text-xs text-fg-muted">{isoToDisplayDate(i.from)} – {isoToDisplayDate(i.to)} · {t("placement.hoursN", { hours: i.hours })}{i.credits !== null ? ` · ${t("placement.creditsIs", { credits: i.credits })}` : ""}</div>
+              <div className="text-xs text-fg-muted">{isoToDisplayDate(i.from)} – {isoToDisplayDate(i.to)} · {t("placement.hoursN", { hours: i.hours })}{i.credits !== null ? ` · ${t("placement.creditsIs", { credits: i.credits })}` : ""}{i.facultyName ? ` · ${t("placement.supervisedBy", { name: i.facultyName })}` : ""}</div>
+              <InternshipFacts i={i} t={t} locale={locale} />
+              {/* Until it is decided it is the student's to correct or take back; after that the cell's or the head's. */}
+              {i.status === "PROPOSED" ? <CorrectInternship i={i} t={t} back={BACK} kinds={internshipKindsFor(streams)} windows={windows} contact /> : null}
+              {i.status === "PROPOSED" ? <CancelInternship i={i} t={t} back={BACK} withdraw /> : null}
+              <OwnDiary i={i} t={t} back={BACK} />
               {["APPROVED", "SUBMITTED"].includes(i.status) ? (
-                <ActionForm action={diaryAction} className="grid gap-2 sm:grid-cols-[10rem_6rem_1fr_auto] sm:items-end">
+                <ActionForm action={diaryAction} className="grid gap-2 md:grid-cols-[13rem_9rem_1fr_auto] md:items-start">
                   <input type="hidden" name="back" value={BACK} />
                   <input type="hidden" name="internshipId" value={i.id} />
-                  <DateField label={t("placement.fieldDay")} name="on" min={i.from} max={i.to} required />
+                  <DateField label={t("placement.fieldDay")} name="on" min={i.from} max={i.to < today ? i.to : today} required />
                   <TextField label={t("placement.fieldHours")} name="hours" type="number" step="0.5" min="0.5" max="16" required />
                   <TextField label={t("placement.fieldDiary")} name="text" required maxLength={2000} />
-                  <Button type="submit" size="sm" variant="secondary">{t("placement.addDiary")}</Button>
+                  <Button type="submit" size="sm" variant="secondary" className="md:mt-7">{t("placement.addDiary")}</Button>
                 </ActionForm>
               ) : null}
-              {["APPROVED", "SUBMITTED"].includes(i.status) || (i.needsDeclaration && !i.declarationFileId) ? (
+              {["APPROVED", "SUBMITTED"].includes(i.status) || (!i.cancelledOn && i.needsDeclaration && !i.declarationFileId) || i.status === "EVALUATED" || (i.status === "CREDITED" && !i.certificateFileId) ? (
                 <ActionForm action={internshipFileAction} className="flex flex-wrap items-end gap-2">
                   <input type="hidden" name="back" value={BACK} />
                   <input type="hidden" name="internshipId" value={i.id} />
-                  <SelectField label={t("placement.fieldFileKind")} name="kind" defaultValue="REPORT">
-                    <option value="REPORT">{t("placement.report")}</option>
+                  <SelectField label={t("placement.fieldFileKind")} name="kind">
+                    {["APPROVED", "SUBMITTED"].includes(i.status) ? <option value="REPORT">{t("placement.report")}</option> : null}
+                    {["APPROVED", "SUBMITTED", "EVALUATED", "CREDITED"].includes(i.status) ? <option value="CERTIFICATE">{t("placement.certificate")}</option> : null}
                     {i.needsDeclaration ? <option value="DECLARATION">{t("placement.declaration")}</option> : null}
                   </SelectField>
                   <TextField label={t("placement.fieldFile")} name="file" type="file" accept="application/pdf,image/*" required />
@@ -237,6 +247,7 @@ export default async function StudentPlacementPage({ searchParams }: { searchPar
             <DateField label={t("placement.fieldTo")} name="to" required />
             <TextField label={t("placement.fieldHoursTotal")} name="hours" type="number" min="1" max="2000" required />
             <TextField label={t("placement.fieldIndustrySupervisor")} name="supervisorName" required maxLength={120} />
+            <InternshipDetailFields t={t} contact />
             <Button type="submit" className="sm:col-span-3 sm:justify-self-start">{t("placement.proposeInternship")}</Button>
           </ActionForm>
         </CardBody>

@@ -1,7 +1,7 @@
 import "server-only";
 import { dateKeyInZone } from "./dates";
 import { db } from "./db";
-import { formCourses } from "./exam-cell";
+import { formCourses, papersToSit } from "./exam-cell";
 import { publishedRows } from "./exam-cell-marks";
 import { runsFirstPublishedBetween } from "./exam-first-published";
 import { missedIn } from "./exam-missed-papers";
@@ -24,6 +24,8 @@ export type YearResults = {
   /** The final-year students who sat, each once, and those of them who passed every paper. Nobody appeared: no such result is on record. */
   appeared: number;
   passed: number;
+  /** The final-year students in neither number, since the college holds their result back; they come in with the corrected run. */
+  heldBack: number;
   /** Those students, for a return that asks for them by programme, category and sex. */
   finalists: { student: string; passed: boolean; programmeId: string }[];
   /** The runs those were read from. */
@@ -38,7 +40,7 @@ export type YearResults = {
 
 /** The results of these academic years, one entry for each year asked. `programmeIds` narrows the final-year students alone. */
 export async function resultsOfYears(schoolId: string, years: readonly number[], programmeIds?: readonly string[]): Promise<YearResults[]> {
-  const out = new Map(years.map((year): [number, YearResults] => [year, { year, appeared: 0, passed: 0, finalists: [], runs: [], examined: 0, sessionIds: [], yearEnd: [] }]));
+  const out = new Map(years.map((year): [number, YearResults] => [year, { year, appeared: 0, passed: 0, heldBack: 0, finalists: [], runs: [], examined: 0, sessionIds: [], yearEnd: [] }]));
   // From the first result ever: the term, not the day of publication, says which year a result is of.
   const latest = new Map((await runsFirstPublishedBetween(schoolId, new Date(0), new Date())).map((r) => [r.id, r]));
   const sessions = latest.size ? await db.examSession.findMany({ where: { schoolId, id: { in: [...latest.values()].map((r) => r.sessionId) } }, select: { termId: true } }) : [];
@@ -85,13 +87,48 @@ export async function resultsOfYears(schoolId: string, years: readonly number[],
     const read = new Set([...sitting].map((k) => k.slice(0, k.indexOf("|"))));
     year.runs.push(...present.filter((r) => read.has(r.id)).map((r) => ({ id: r.id, number: latest.get(r.id)!.number })));
   }
+  const held = latest.size ? await heldFinalists(schoolId) : [];
   for (const year of out.values()) {
+    const counted = finals.get(year.year);
+    year.heldBack = new Set(held.filter((h) => h.year === year.year && (!programmeIds || programmeIds.includes(h.programmeId)) && !counted?.has(h.student)).map((h) => h.student)).size;
     year.finalists = [...(finals.get(year.year) ?? [])].map(([student, passed]) => ({ student, passed, programmeId: programmeOf.get(`${year.year}|${student}`)! }));
     year.appeared = year.finalists.length;
     year.passed = year.finalists.filter((s) => s.passed).length;
     year.examined = sat.get(year.year)?.size ?? 0;
   }
   return [...out.values()];
+}
+
+/**
+ * The final-year students whose result stands out of a published one, held back when it was worked out: entered in a
+ * regular session for a paper of the last semester of their own programme, and not marked absent from every such paper.
+ * One released since is among them until the corrected run is published, as the figures are without them till then.
+ */
+export async function heldFinalists(schoolId: string): Promise<{ student: string; programmeId: string; year: number }[]> {
+  const held = await db.examWithheld.findMany({ where: { schoolId }, select: { sessionId: true, studentMembershipId: true, createdAt: true, releasedAt: true } });
+  const runs = held.length ? await db.resultRun.findMany({ where: { schoolId, status: "PUBLISHED", sessionId: { in: [...new Set(held.map((h) => h.sessionId))] }, session: { kind: { not: "SUPPLEMENTARY" } } }, select: { sessionId: true, computedAt: true, session: { select: { termId: true } } } }) : [];
+  const runOf = new Map(runs.map((r) => [r.sessionId, r]));
+  const out = held.filter((h) => {
+    const run = runOf.get(h.sessionId);
+    return run && h.createdAt <= run.computedAt && (!h.releasedAt || h.releasedAt > run.computedAt);
+  });
+  if (!out.length) return [];
+  const [who, sessionIds] = [[...new Set(out.map((h) => h.studentMembershipId))], [...new Set(out.map((h) => h.sessionId))]];
+  const [forms, terms, marks] = await Promise.all([
+    db.examForm.findMany({ where: { schoolId, sessionId: { in: sessionIds }, studentMembershipId: { in: who } }, select: { sessionId: true, studentMembershipId: true, coursesJson: true } }),
+    db.academicTerm.findMany({ where: { schoolId, id: { in: runs.map((r) => r.session.termId) } }, select: { id: true, academicYear: true } }),
+    db.examMark.findMany({ where: { schoolId, sessionId: { in: sessionIds }, studentMembershipId: { in: who } }, orderBy: { version: "asc" }, select: { sessionId: true, studentMembershipId: true, courseId: true, absent: true } }),
+  ]);
+  const yearOf = new Map(terms.map((t) => [t.id, Number(t.academicYear.slice(0, 4))]));
+  const absent = new Map(marks.map((m) => [`${m.sessionId}|${m.studentMembershipId}|${m.courseId}`, m.absent]));
+  const papers = new Map(forms.map((f) => [`${f.sessionId}|${f.studentMembershipId}`, papersToSit(f.coursesJson).filter((c) => c.kind === "REGULAR").map((c) => c.courseId)]));
+  const [last, own] = await Promise.all([lastPapers(schoolId, [...papers.values()].flat()), ownProgrammes(schoolId, who)]);
+  return out.flatMap((h) => {
+    const key = `${h.sessionId}|${h.studentMembershipId}`;
+    const paper = (papers.get(key) ?? []).find((id) => last.get(id)?.isLast && own.has(`${h.studentMembershipId}|${last.get(id)!.programmeId}`) && !absent.get(`${key}|${id}`));
+    const year = yearOf.get(runOf.get(h.sessionId)!.session.termId);
+    return paper && year !== undefined ? [{ student: h.studentMembershipId, programmeId: last.get(paper)!.programmeId, year }] : [];
+  });
 }
 
 /** Whether another regular session of the term with even-semester papers is being held or marked: the year's last result is then not out. */
@@ -143,6 +180,8 @@ export type FinishedBatch = {
   finished: number;
   /** Of those not finished: nothing on record says how their course ended. */
   notKnown: number;
+  /** Of those not finished: the result of their last semester is held back by the college. */
+  heldBack: number;
   /** Programmes of the batch with no final result and no graduate on record. Their students are in none of the counts above. */
   noFinals: { code: string; students: number }[];
 };
@@ -159,9 +198,9 @@ export type FinishedBatch = {
  */
 export async function finishedInTime(schoolId: string, batchYears: readonly number[], zone: string): Promise<FinishedBatch[]> {
   const { admissions: every } = await everyAdmission(schoolId);
-  const judged = await judgedInTime(schoolId, every, every.filter((a) => batchYears.includes(a.batchYear) && a.status !== "CANCELLED"), zone);
+  const [judged, held] = await Promise.all([judgedInTime(schoolId, every, every.filter((a) => batchYears.includes(a.batchYear) && a.status !== "CANCELLED"), zone), heldFinalists(schoolId)]);
   return batchYears.map((batchYear) => {
-    const out: FinishedBatch = { batchYear, admitted: 0, finished: 0, notKnown: 0, noFinals: [] };
+    const out: FinishedBatch = { batchYear, admitted: 0, finished: 0, notKnown: 0, heldBack: 0, noFinals: [] };
     const mine = judged.filter((j) => j.batchYear === batchYear);
     for (const programmeId of new Set(mine.map((j) => j.programmeId))) {
       const batch = mine.filter((j) => j.programmeId === programmeId);
@@ -172,6 +211,7 @@ export async function finishedInTime(schoolId: string, batchYears: readonly numb
       out.admitted += batch.length;
       out.finished += batch.filter((j) => j.finished).length;
       out.notKnown += batch.filter((j) => !j.known).length;
+      out.heldBack += batch.filter((j) => !j.finished && held.some((h) => h.student === j.student && h.programmeId === j.programmeId && h.year < batchYear)).length;
     }
     out.noFinals.sort((a, b) => a.code.localeCompare(b.code, "en"));
     return out;

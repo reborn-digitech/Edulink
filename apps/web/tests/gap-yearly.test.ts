@@ -472,6 +472,16 @@ describe("the words of the page and of the paper", () => {
   });
 });
 
+describe("a year that no accreditation cycle holds", () => {
+  it("has the reason for its missing figures under the profile, until a cycle holds it", async () => {
+    await college("bare");
+    const says = translator("en")("iqac.aqarProfileNoCycle");
+    expect(await page("bare.IQAC")).toContain(says);
+    await db.accreditationCycle.create({ data: { schoolId: schools.bare!, framework: "AFFILIATED_UG", institutionType: "AFFILIATED_UG", windowFrom: "2021-06-01", windowTo: "2026-05-31", status: "CLOSED" } });
+    expect(await page("bare.IQAC")).not.toContain(says);
+  });
+});
+
 describe("what two readers saw on the page and on the paper", () => {
   const NAMES = { en: "Curricular Aspects", hi: "पाठ्यक्रम संबंधी पहलू", mr: "अभ्यासक्रमविषयक पैलू" };
   const question41 = async (school: string, code = "4.1.4") => ({ cell: question(await paper(school), code)![4], page: (await yearlyReport(people[`${school}.IQAC`]!)).questions.find((q) => q.code === code)! });

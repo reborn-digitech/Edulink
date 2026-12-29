@@ -8,12 +8,12 @@ import { BirthdateNotOnRecordLine } from "@/components/birthdate-not-on-record";
 import { api } from "@/lib/api";
 import { unwrap } from "@/lib/query";
 import { bytesApi, shareBytes } from "@/lib/download";
-import { useT } from "@/lib/i18n";
+import { useLocale, useT } from "@/lib/i18n";
 import { useSession } from "@/lib/session";
 import { useTheme } from "@/lib/theme";
 import { Confirm } from "../family/shared";
-import { Notice } from "../staff/shared";
-import { INTERNSHIP_STATUS_KEY, OUTCOME_KEY, applicationLabel, offerLine, packageRange, reasons } from "./words";
+import { Notice, formatDateKey } from "../staff/shared";
+import { OUTCOME_KEY, applicationLabel, internshipFacts, internshipStatusKey, offerLine, packageRange, reasons } from "./words";
 import { formatDateRange, formatDateTime } from "@/lib/dates";
 import { featuresOf } from "@/lib/nav";
 
@@ -27,6 +27,7 @@ import { featuresOf } from "@/lib/nav";
  */
 export function StudentPlacementScreen() {
   const t = useT();
+  const { locale } = useLocale();
   const th = useTheme();
   const router = useRouter();
   const session = useSession();
@@ -171,7 +172,7 @@ export function StudentPlacementScreen() {
               {[t(p.internshipRule.kind === "AICTE" ? "placement.myInternshipsIntro" : "placement.myInternshipsIntroScheme", { credits: p.internshipCredits }), ...(p.internshipRule.uncapped ? [t("placement.myInternshipsNoCeiling")] : [])].join(" ")}
             </Text>
             {p.internships.map((i) => (
-              <Row key={i.id} title={i.companyName} caption={`${formatDateRange(i.from, i.to)} · ${t(INTERNSHIP_STATUS_KEY[i.status]!)}${i.credits !== null ? ` · ${t("placement.creditsIs", { credits: i.credits })}` : ""}`} />
+              <Row key={i.id} title={i.companyName} caption={[formatDateRange(i.from, i.to), t(internshipStatusKey(i)), i.credits !== null ? t("placement.creditsIs", { credits: i.credits }) : null, i.facultyName ? t("placement.supervisedBy", { name: i.facultyName }) : null, ...internshipFacts(i, t, locale, (key) => formatDateKey(key, locale))].filter(Boolean).join(" · ")} />
             ))}
           </Card>
 

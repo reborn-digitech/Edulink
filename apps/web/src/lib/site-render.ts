@@ -439,8 +439,14 @@ function numbersInner({ config, data, locale, t }: Ctx): string {
 }
 
 function facultyInner({ data, t, opts }: Ctx): string {
+  // A post is kept by its code; one the dictionary does not know is printed as it stands.
+  const post = (code: string) => {
+    const key = `iqac.designation.${code}`;
+    const word = t(key as TranslationKey);
+    return word === key ? code : word;
+  };
   // website-three (17 Oct 2026): the member's own photo above the name when they set one (its words are their name).
-  const items = data.faculty.map((f) => `<li>${f.photo ? img(f.photo, 320, opts) : ""}${esc(f.name)}<span>${esc([f.designation, f.department].filter(Boolean).join(", "))}</span></li>`).join("");
+  const items = data.faculty.map((f) => `<li>${f.photo ? img(f.photo, 320, opts) : ""}${esc(f.name)}<span>${esc([f.designation ? post(f.designation) : "", f.department].filter(Boolean).join(", "))}</span></li>`).join("");
   const all = data.facultyPublished ? `<p><a href="${esc(`${data.appUrl}/public/faculty/${data.slug}`)}">${esc(t("site.facultyAll"))}</a></p>` : "";
   return `<ul class="people">${items}</ul>${all}`;
 }

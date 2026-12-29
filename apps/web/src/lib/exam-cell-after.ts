@@ -24,7 +24,8 @@ import { internshipCredits } from "./placement-internships";
 import { EXAM_CODE_SHAPE, examDocumentByCode, noDegreeOn } from "./exam-document-check";
 import type { ActiveContext } from "./session";
 import { assertAutonomous, barredCourses, cellOf, chargeLess, chargesOf, chargesView, formCourses, paperMarksOf, papersToSit, sessionOf, standingCharges, statusAtLeast, type FormCourse } from "./exam-cell";
-import { examPart, graceCarry, namedCourses, newVersion, oldPaperCreditsTenths, ownSchemesOf, resultsByMarks, sgpaCourses, termResultView, type ResultByMarks } from "./exam-cell-marks";
+import { assertHallReader, MARKED_SEAT } from "./exam-hall";
+import { draftsOvertaken, examPart, graceCarry, namedCourses, newVersion, oldPaperCreditsTenths, ownSchemesOf, resultsByMarks, sgpaCourses, termResultView, type ResultByMarks } from "./exam-cell-marks";
 import { sessionsFirstPublished } from "./exam-first-published";
 import { coursesOf, seatsOf, studentIdsOf, termNames, type CourseFacts } from "./exam-cell-academics";
 import { myAttendAgain, oldPapersOf, type OldPaper } from "./exam-old-papers";
@@ -56,19 +57,21 @@ const SETTER_ROLES = ["FACULTY", "HOD"] as const;
 
 /**
  * Where a CHANGED revaluation stands on its way to the result (A3-journeys-11): the new mark reaches
- * the result only through a run, so RUN_DUE until a run of its session is computed after the decision,
- * PUBLISH_DUE until one is published after it, and null once one is (or for any other outcome).
+ * the result only through a run, so RUN_DUE until a run of its session is computed after the decision, and again
+ * once a later mark has overtaken that draft; PUBLISH_DUE until one is published after it, and null once one is (or for any other outcome).
  * Derived on read from the session's runs; nothing is stored.
  */
 async function correctionOf(rows: readonly { sessionId: string; outcome: string | null; decidedAt: Date | null }[]): Promise<(r: { sessionId: string; outcome: string | null; decidedAt: Date | null }) => "RUN_DUE" | "PUBLISH_DUE" | null> {
   const changed = rows.filter((r) => r.outcome === "CHANGED" && r.decidedAt);
-  const runs = changed.length ? await db.resultRun.findMany({ where: { sessionId: { in: [...new Set(changed.map((r) => r.sessionId))] } }, select: { sessionId: true, computedAt: true, publishedAt: true } }) : [];
+  const runs = changed.length ? await db.resultRun.findMany({ where: { sessionId: { in: [...new Set(changed.map((r) => r.sessionId))] } }, select: { id: true, schoolId: true, sessionId: true, status: true, computedAt: true, publishedAt: true } }) : [];
+  const drafts = runs.filter((x) => x.status === "DRAFT");
+  const overtaken = await draftsOvertaken(db, drafts);
   return (r) => {
     if (r.outcome !== "CHANGED" || !r.decidedAt) return null;
     const after = (d: Date | null) => d !== null && d.getTime() > r.decidedAt!.getTime();
     const mine = runs.filter((x) => x.sessionId === r.sessionId);
     if (mine.some((x) => after(x.publishedAt))) return null;
-    return mine.some((x) => after(x.computedAt)) ? "PUBLISH_DUE" : "RUN_DUE";
+    return drafts.some((x) => x.sessionId === r.sessionId && after(x.computedAt) && !overtaken.has(x.sessionId)) ? "PUBLISH_DUE" : "RUN_DUE";
   };
 }
 
@@ -477,7 +480,7 @@ export async function myExams(ctx: ActiveContext, childId?: string): Promise<MyE
         oldPapers: old.map((b) => ({ courseId: b.courseId, onForm: cs.some((c) => c.courseId === b.courseId), lastDay: b.at.lastDay, mayLapse: b.at.mayLapse })),
       };
     }),
-    tickets: tickets.map((x) => ({ id: x.id, number: x.number, sessionName: x.session.name })),
+    tickets: tickets.map((x) => ({ id: x.id, number: x.number, sessionName: x.session.name, ...(x.universitySeatNo ? { universitySeatNo: x.universitySeatNo } : {}) })),
     seating: seats.map((x) => ({ courseCode: x.schedule.courseCode, courseName: x.schedule.courseName, at: x.schedule.at.toISOString(), roomName: x.room.name, seatNo: x.seatNo })),
     results: results.reverse(),
     cgpa: sgpaNumber(standing.cgpa),
@@ -781,8 +784,9 @@ export async function ordersToTakeBack(ctx: ActiveContext, sessionId: string): P
   const ordered = forms.flatMap((f) => formCourses(f.coursesJson).filter((c) => c.order).map((c) => ({ studentMembershipId: f.studentMembershipId, courseId: c.courseId })));
   if (ordered.length === 0) return new Set();
   const of = { sessionId: s.id, studentMembershipId: { in: ordered.map((o) => o.studentMembershipId) } };
-  const [marks, cases] = await Promise.all([db.examMark.findMany({ where: of, select: { studentMembershipId: true, courseId: true } }), db.malpractice.findMany({ where: of, select: { studentMembershipId: true, schedule: { select: { courseId: true } } } })]);
-  const stands = new Set([...marks, ...cases.map((m) => ({ studentMembershipId: m.studentMembershipId, courseId: m.schedule.courseId }))].map(sittingKey));
+  const where = { studentMembershipId: of.studentMembershipId, schedule: { sessionId: s.id }, ...MARKED_SEAT };
+  const [marks, cases, sat] = await Promise.all([db.examMark.findMany({ where: of, select: { studentMembershipId: true, courseId: true } }), db.malpractice.findMany({ where: of, select: { studentMembershipId: true, schedule: { select: { courseId: true } } } }), db.seating.findMany({ where, select: { studentMembershipId: true, schedule: { select: { courseId: true } } } })]);
+  const stands = new Set([...marks, ...[...cases, ...sat].map((m) => ({ studentMembershipId: m.studentMembershipId, courseId: m.schedule.courseId }))].map(sittingKey));
   return new Set(ordered.map(sittingKey).filter((k) => !stands.has(k)));
 }
 
@@ -791,8 +795,8 @@ const sentBackWords = (vars: { course: string; number: string; day: string }): s
 
 /**
  * AN ORDER PUT ON THE WRONG FORM IS TAKEN BACK (23 December 2026): the paper comes off, with its share of a fee nobody has
- * paid and its seat, and the paper stays owed as it was. Not once anything stands on it: a mark, an absence or an
- * unfair-means case of this examination, or a fee paid or reduced for it. A form that had gone back to be sent with the
+ * paid and its seat, and the paper stays owed as it was. Not once anything stands on it: a mark, an absence, the hall's
+ * own marking of the seat or an unfair-means case of this examination, or a fee paid or reduced for it. A form that had gone back to be sent with the
  * paper is told to be sent without it, and one left with no paper and no charge goes with it. A paper that is off already is answered as it stands.
  */
 export async function takeLatePaperBack(ctx: ActiveContext, sessionId: string, input: { studentMembershipId: string; courseId: string }): Promise<ExamActionResult> {
@@ -817,6 +821,7 @@ export async function takeLatePaperBack(ctx: ActiveContext, sessionId: string, i
     if (!had) return null;
     const of = { sessionId: s.id, studentMembershipId: now.studentMembershipId };
     if ((await tx.examMark.count({ where: { ...of, courseId: had.courseId } })) + (await tx.malpractice.count({ where: { ...of, schedule: { courseId: had.courseId } } })) > 0) throw new RuleRefusal("examCell.refuseLateBackMarked", 409, { course });
+    if ((await tx.seating.count({ where: { formId: now.id, schedule: { courseId: had.courseId }, ...MARKED_SEAT } })) > 0) throw new RuleRefusal("examCell.refuseLateBackSat", 409, { course });
     const left = courses.filter((c) => c !== had);
     const sat = papersToSit(left);
     const waived = standingCharges((await chargesOf(tx, cell.schoolId, [now])).get(now.id)).filter((d) => d.status === "WAIVED").reduce((a, d) => a + d.grossPaise, 0);
@@ -1092,7 +1097,7 @@ export async function documentForPdf(ctx: ActiveContext, documentId: string) {
   return { row, data, issuerName: issuer?.name ?? "—" };
 }
 
-/** A hall ticket's facts for its PDF: the student, the photo (an uploaded picture), the papers with hall and seat. */
+/** A hall ticket's facts for its PDF: the student, the papers with hall and seat. */
 export async function hallTicketForPdf(ctx: ActiveContext, ticketId: string) {
   const ticket = await db.hallTicket.findUnique({ where: { id: ticketId }, include: { session: { select: { name: true } }, form: { select: { coursesJson: true } }, student: { select: { studentCode: true, status: true, leftAt: true, user: { select: { name: true, avatarKey: true } } } } } });
   if (!ticket) throw new AccessError("access.thatContentNoLongerExists", "NOT_FOUND");
@@ -1120,10 +1125,10 @@ export async function hallTicketForPdf(ctx: ActiveContext, ticketId: string) {
   return { ticket, school, papers, prn: ids.get(ticket.studentMembershipId)?.prn ?? null, programme: programme.get(ticket.studentMembershipId)?.programmeName ?? null, photoFileId: avatar };
 }
 
-/** A hall's attendance sheet for one paper: the seats in order with names and ticket numbers, and a column to sign. */
+/** A hall's attendance sheet for one paper: the seats in order with names and seat numbers, what the hall has marked of them, and a column to sign. For the cell's readers and whoever watches the hall. */
 export async function attendanceSheetData(ctx: ActiveContext, examRoomId: string) {
-  const cell = await cellOf(ctx, "read");
-  const room = await db.examRoom.findFirst({ where: { id: examRoomId, schoolId: cell.schoolId }, include: { session: { select: { name: true } }, schedule: { select: { courseCode: true, courseName: true, at: true, durationMin: true } }, seats: { orderBy: { seatNo: "asc" }, include: { student: { select: { studentCode: true, user: { select: { name: true } } } }, form: { select: { ticket: { select: { number: true } } } } } }, invigilation: { include: { staff: { select: { user: { select: { name: true } } } } } } } });
+  const cell = await assertHallReader(ctx, examRoomId);
+  const room = await db.examRoom.findFirst({ where: { id: examRoomId, schoolId: cell.schoolId }, include: { session: { select: { name: true } }, schedule: { select: { courseCode: true, courseName: true, at: true, durationMin: true } }, seats: { orderBy: { seatNo: "asc" }, include: { student: { select: { studentCode: true, user: { select: { name: true } } } }, form: { select: { ticket: { select: { number: true, universitySeatNo: true } } } } } }, invigilation: { include: { staff: { select: { user: { select: { name: true } } } } } } } });
   if (!room) throw new AccessError("access.thatContentNoLongerExists", "NOT_FOUND");
   const school = await db.school.findUniqueOrThrow({ where: { id: cell.schoolId }, select: { name: true, timezone: true } });
   return { room, school };
@@ -1233,7 +1238,7 @@ export async function conductView(ctx: ActiveContext, sessionId: string): Promis
 }
 
 async function facultyAt(schoolId: string, membershipId: string) {
-  const m = await db.membership.findFirst({ where: { id: membershipId, schoolId, status: "ACTIVE", role: { in: [...SETTER_ROLES] } }, select: { id: true, userId: true } });
+  const m = await db.membership.findFirst({ where: { id: membershipId, schoolId, status: "ACTIVE", leftAt: null, role: { in: [...SETTER_ROLES] } }, select: { id: true, userId: true } });
   if (!m) throw new RuleRefusal("examCell.refuseStaff", 422, undefined, "setterMembershipId");
   return m;
 }
@@ -1369,13 +1374,13 @@ export async function myDuties(ctx: ActiveContext): Promise<ExamDuties> {
   await assertModuleOn(ctx.schoolId, "EXAMS");
   const me = ctx.membershipId;
   const [inv, papers, bundles, pay] = await Promise.all([
-    db.invigilation.findMany({ where: { schoolId: ctx.schoolId, staffMembershipId: me }, include: { session: { select: { name: true } }, room: { select: { name: true, schedule: { select: { courseCode: true, at: true } } } } }, orderBy: { room: { schedule: { at: "asc" } } } }),
+    db.invigilation.findMany({ where: { schoolId: ctx.schoolId, staffMembershipId: me }, include: { session: { select: { name: true } }, room: { select: { id: true, name: true, closedAt: true, schedule: { select: { courseCode: true, at: true } } } } }, orderBy: { room: { schedule: { at: "asc" } } } }),
     db.questionPaper.findMany({ where: { schoolId: ctx.schoolId, setterMembershipId: me }, include: { session: { select: { name: true } }, schedule: { select: { courseCode: true, at: true } } } }),
     db.assessmentAllocation.findMany({ where: { schoolId: ctx.schoolId, assessorMembershipId: me }, include: { session: { select: { name: true } }, schedule: { select: { courseCode: true } } } }),
     db.remuneration.findMany({ where: { schoolId: ctx.schoolId, staffMembershipId: me }, include: { session: { select: { name: true } } } }),
   ]);
   return {
-    invigilation: inv.map((i) => ({ id: i.id, sessionName: i.session.name, courseCode: i.room.schedule.courseCode, at: i.room.schedule.at.toISOString(), roomName: i.room.name, status: i.status as "ASSIGNED" | "SWAPPED" | "DONE" })),
+    invigilation: inv.map((i) => ({ id: i.id, sessionName: i.session.name, courseCode: i.room.schedule.courseCode, at: i.room.schedule.at.toISOString(), roomName: i.room.name, status: i.status as "ASSIGNED" | "SWAPPED" | "DONE", examRoomId: i.room.id, hallClosed: i.room.closedAt !== null })),
     papers: papers.map((p) => ({ id: p.id, sessionName: p.session.name, courseCode: p.schedule.courseCode, at: p.schedule.at.toISOString(), status: p.status as "ASSIGNED" | "SUBMITTED" | "MODERATED" })),
     bundles: bundles.map((b) => ({ id: b.id, sessionName: b.session.name, courseCode: b.schedule.courseCode, bundle: b.bundle, count: b.count, status: b.status as "ALLOTTED" | "RETURNED" })),
     remuneration: pay.map((r) => ({ sessionName: r.session.name, kind: r.kind as "SETTER" | "MODERATOR" | "INVIGILATOR" | "ASSESSOR", count: r.count, amountPaise: r.count * r.ratePaise })),

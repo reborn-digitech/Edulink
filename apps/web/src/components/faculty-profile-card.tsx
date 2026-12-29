@@ -31,7 +31,7 @@ export function FacultyProfileCard({ p, t, footer, photoFileId }: { p: FacultyPr
           <ul className="mt-1 list-disc space-y-0.5 pl-5 text-sm text-fg">
             {p.research.map((r, i) => (
               <li key={i}>
-                {r.title} <span className="text-fg-muted">({[said("iqac.researchKind", r.kind), r.indexing !== "NONE" ? said("iqac.indexing", r.indexing) : null, r.year].filter(Boolean).join(", ")})</span>
+                {r.title} <span className="text-fg-muted">({[said("iqac.researchKind", r.detailKind ?? r.kind), r.indexing !== "NONE" ? said("iqac.indexing", r.indexing) : null, r.year].filter(Boolean).join(", ")})</span>
               </li>
             ))}
           </ul>

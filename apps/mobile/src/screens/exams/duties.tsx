@@ -11,7 +11,7 @@ import { DUTY_KEY, PAPER_KEY, PAY_KEY } from "./words";
 
 /**
  * A faculty member's exam duties on the phone (module EXAMS, 4 Oct 2026) —
- * the web's /faculty/exams: halls to watch, papers to set (sent sealed from
+ * the web's /faculty/exams: halls to watch, each opening its attendance (hall.tsx), papers to set (sent sealed from
  * the web, where the PDF is chosen), bundles to assess, remuneration.
  */
 export function ExamDutiesScreen() {
@@ -29,7 +29,7 @@ export function ExamDutiesScreen() {
       {d && d.invigilation.length > 0 ? (
         <Card title={t("examCell.invigilationTitle")}>
           {d.invigilation.map((i) => (
-            <Row key={i.id} title={`${i.courseCode} · ${i.roomName}`} caption={`${formatInstant(i.at, locale)} · ${i.sessionName} · ${t(DUTY_KEY[i.status]!)}`} />
+            <Row key={i.id} title={`${i.courseCode} · ${i.roomName}`} caption={`${formatInstant(i.at, locale)} · ${i.sessionName} · ${t(DUTY_KEY[i.status]!)}`} right={i.examRoomId ? <Button variant="secondary" label={t(i.hallClosed ? "examCell.hallOpen" : "examCell.hallMark")} accessibilityLabel={[t(i.hallClosed ? "examCell.hallOpen" : "examCell.hallMark"), i.courseCode, i.roomName].join(" · ")} onPress={() => router.push({ pathname: "/(app)/exam-hall", params: { examRoomId: i.examRoomId } } as never)} /> : undefined} />
           ))}
         </Card>
       ) : null}

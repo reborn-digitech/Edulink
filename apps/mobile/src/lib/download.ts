@@ -73,7 +73,7 @@ export async function clearSharedFiles(): Promise<number> {
 /** The folders the document picker and the camera copy what they hand over into, in the cache (expo's own names). */
 const PICKER_FOLDERS = ["DocumentPicker", "ImagePicker"];
 
-/** One of those copies, gone as soon as it was sent: a paper of a case (lib/pick-file.ts, `keepNoCopy`). */
+/** One file of the cache, gone at once: a picked paper of a case as soon as it was sent (lib/pick-file.ts, `keepNoCopy`), a shared one that is not kept here (shareBytes). */
 export function forgetPickedFile(uri: string): void {
   if (Platform.OS === "web") return;
   try {
@@ -106,16 +106,24 @@ export async function clearPickedFiles(): Promise<number> {
   return removed;
 }
 
-/** Hand fetched bytes over. Resolves to null once the sheet is open (or the file saved on the web), else the sentence to show. */
-export async function shareBytes(got: { bytes: Uint8Array; mime: string }, fileName: string, fallbackError: string): Promise<string | null> {
+/**
+ * Hand fetched bytes over. Resolves to null once the sheet has closed (or the file is saved on the web), else the sentence
+ * to show. `keepNoCopy`: the file is gone from the phone as soon as the sheet has closed, for a paper that is not kept
+ * here (decision 0002, row 42); any other waits for sign-out (clearSharedFiles).
+ */
+export async function shareBytes(got: { bytes: Uint8Array; mime: string }, fileName: string, fallbackError: string, how: { keepNoCopy?: boolean } = {}): Promise<string | null> {
   try {
     if (Platform.OS === "web") {
       saveOnWeb(got.bytes, got.mime, fileName);
       return null;
     }
     const file = new File(Paths.cache, SHARED_PREFIX + safeName(fileName));
-    file.write(got.bytes);
-    await Sharing.shareAsync(file.uri, { mimeType: got.mime, UTI: got.mime === "application/pdf" ? "com.adobe.pdf" : undefined, dialogTitle: fileName });
+    try {
+      file.write(got.bytes);
+      await Sharing.shareAsync(file.uri, { mimeType: got.mime, UTI: got.mime === "application/pdf" ? "com.adobe.pdf" : undefined, dialogTitle: fileName });
+    } finally {
+      if (how.keepNoCopy) forgetPickedFile(file.uri);
+    }
     return null;
   } catch {
     return fallbackError;

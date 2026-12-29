@@ -259,6 +259,24 @@ describe("adding points", () => {
     expect(await refusal(db.$tenantTransaction((tx) => points.createPoint(tx as never, { schoolId: ids.college!, userId: people.ADMIN!.user }, { approvalId: ids.letter!, visitId: ids.visit! } as never, { kind: "INSPECTION", text: "ZZ two", receivedOn: "2027-01-05", dueOn: null, ownerMembershipId: null })))).toBe("approvalPoints.refuseParent");
   });
 
+  it("a visit called off is not offered and takes no point; what was asked of it before is still asked again", async () => {
+    const off = (await owner.peerTeamVisit.create({ data: { schoolId: ids.college!, framework: "NBA", year: 2026, title: "ZZ called off", fromDate: "2027-04-12", toDate: "2027-04-14", createdByUserId: people.ADMIN!.user }, select: { id: true } })).id;
+    const offered = async (also?: object) => (await points.pointParents(await as("ADMIN"), also)).visits.map((v) => v.value);
+    expect(await offered()).toContain(`visitId:${off}`);
+    const asked = await one("ZZ the lift's licence", { approvalId: null, visitId: off, ownerMembershipId: people.LIBRARIAN!.membership });
+    await owner.peerTeamVisit.update({ where: { id: off }, data: { status: "CANCELLED", cancelledReason: "ZZ put off" } });
+    expect(await offered()).not.toContain(`visitId:${off}`);
+    expect(await offered({ visitId: off })).not.toContain(`visitId:${off}`);
+    // The point says that its visit is off, wherever it is read.
+    expect((await points.listPoints(await as("ADMIN"), pointsQuerySchema.parse({ visitId: off }))).items.map((p) => p.parent.label)).toEqual(["ZZ called off · Called off"]);
+    expect(await offered({ visitId: ids.visit })).toContain(`visitId:${ids.visit}`);
+    expect(await refusal(add(["ZZ another"], { approvalId: null, visitId: off }))).toBe("approvalPoints.refuseParent");
+    await points.replyToPoint(await as("LIBRARIAN"), asked, { reply: "ZZ renewed" });
+    await points.markPointSent(await as("ADMIN"), asked, { sentOn: "2027-01-18" });
+    const next = { text: "ZZ until which day", receivedOn: "2027-02-02", dueOn: "2027-02-17" };
+    expect(await points.closePoint(await as("ADMIN"), asked, { result: "ASKED_AGAIN", closedOn: "2027-02-02", next })).toMatchObject({ attempt: 2, parent: { of: "VISIT", id: off } });
+  });
+
   it("norms and inspections: createPoint in their own transaction, pointsOf the nearest last day first", async () => {
     await as("ADMIN");
     const make = (text: string, dueOn: string | null) => db.$tenantTransaction((tx) => points.createPoint(tx as never, { schoolId: ids.college!, userId: people.ADMIN!.user }, { visitId: ids.visit! }, { kind: "INSPECTION", text, receivedOn: "2027-02-04", dueOn, ownerMembershipId: null }));

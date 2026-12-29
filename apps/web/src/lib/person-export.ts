@@ -13,6 +13,7 @@ import { getThread, listThreads } from "./remarks";
 import { getConversation, listConversations } from "./conversations";
 import { healthCardFor } from "./health";
 import { familyIncidents } from "./incidents";
+import { childInternships, myInternships } from "./placement-internships";
 import { collegePlace, pupilRecordFor } from "./pupil-records";
 import { familySessions } from "./gig-sessions";
 import { fileToken } from "./marks-export";
@@ -22,6 +23,7 @@ import { familyCertificates } from "./certificates";
 import { familyRequests } from "./certificate-requests";
 import { casesExport } from "./cases/export";
 import { myExams } from "./exam-cell-after";
+import { myUnfairMeans } from "./exam-unfair";
 
 /**
  * A person's own data as one document — the DPDP Act's section 11, the
@@ -167,6 +169,16 @@ export async function personExport(ctx: Reader, studentMembershipId?: string | n
       return { heldBack, backlogs };
     });
     if ("backlogs" in exams && exams.heldBack.length + exams.backlogs.length > 0) put("examsToCome", exams);
+    // Their own cases of unfair means, as their page tells them; a guardian's copy says nothing of it.
+    if (ctx.role === "STUDENT") {
+      const unfair = await section(() => myUnfairMeans(ctx));
+      if ("items" in unfair && unfair.items.length > 0) put("unfairMeans", unfair);
+    }
+  }
+  // ---- a college student's internships, as their placement page shows them; the contact at the host is somebody else's own data and stays out.
+  if (enrolments) {
+    const internships = await section(async () => (ctx.role === "PARENT" ? await childInternships(id) : (await myInternships(id)).internships).map((i) => ({ ...i, host: undefined })));
+    if ("unavailable" in internships || internships.length > 0) put("internships", internships);
   }
   // ---- their own complaint or order at a college's case desk (24 Dec 2026): no section at all while there is none.
   const cases = await casesExport({ schoolId: subject.schoolId, studentMembershipId: id, role: ctx.role });

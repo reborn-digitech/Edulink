@@ -9,7 +9,7 @@ import { PageHeader } from "@/components/ui/page-header";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { BACKLOG_STATUS_KEY, CREDIT_STATUS_KEY, CellOff, Flash, Hidden, Labelled, REVAL_KIND_KEY, REVAL_OUTCOME_KEY, day, docKey, lastDayText, marks, missedText, money } from "@/components/exam-cell/parts";
+import { BACKLOG_STATUS_KEY, CellOff, Flash, Hidden, Labelled, REVAL_KIND_KEY, REVAL_OUTCOME_KEY, creditState, day, docKey, lastDayText, marks, missedText, money, noApaar } from "@/components/exam-cell/parts";
 import { PrintClassCards } from "@/components/exam-cell/print-class-cards";
 import { classCardsReadyAction, convocationAction, decideRevaluationAction, issueDocumentAction, issueGradeCardsAction, pushCreditsAction, revokeDocumentAction } from "../actions";
 import { fieldClass } from "@/components/ui/field-class";
@@ -252,9 +252,10 @@ export default async function AfterPage({ searchParams }: { searchParams: Promis
         <CardHeader title={t("examCell.creditsTitle")} description={a.abcConnected ? t("examCell.abcStub") : t("examCell.abcOff")} />
         <CardBody className="space-y-2">
           {(a.creditsTotal ?? 0) > a.credits.length ? <p className="text-sm text-fg-muted">{t("examCell.creditsShown", { shown: a.credits.length, total: a.creditsTotal! })}</p> : null}
+          {a.credits.some(noApaar) ? <p className="text-sm text-fg-muted">{t("examCell.creditNoApaarWho")}</p> : null}
           {a.credits.map((c) => (
             <p key={c.id} className="text-sm">
-              {c.studentName} · {c.termName} · {t(c.credits === 1 ? "examCell.creditsNOne" : "examCell.creditsN", { count: c.credits })} · <Badge tone={c.status === "SENT" ? "ok" : c.status === "FAILED" ? "danger" : "neutral"}>{t(CREDIT_STATUS_KEY[c.status]!)}</Badge> {c.abcRef ?? ""}
+              {c.studentName} · {c.termName} · {t(c.credits === 1 ? "examCell.creditsNOne" : "examCell.creditsN", { count: c.credits })} · <Badge tone={c.status === "SENT" ? "ok" : c.status === "FAILED" ? "danger" : "neutral"}>{creditState(t, c)}</Badge> {c.abcRef ?? ""}
             </p>
           ))}
           {w && a.abcConnected ? (

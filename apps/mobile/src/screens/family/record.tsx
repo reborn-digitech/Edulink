@@ -11,6 +11,7 @@ import { useT } from "@/lib/i18n";
 import { useRole } from "@/lib/session";
 import { must, Refusal } from "../staff/shared";
 import { fieldList, PenChangeSection, PupilRecordForm, RecordChangesSection } from "../shared/pupil-record";
+import { CollegeNumbersSection } from "../shared/college-numbers";
 import { ChildLeftBanner, ChildSwitcher, childQuery, param } from "./shared";
 
 /**
@@ -109,6 +110,8 @@ export function FamilyRecord() {
           onAsk={(body) => ask.mutate(body)}
         />
       ) : null}
+      {/* At a college: the national numbers, the registration with the university and a second programme (24 December 2026). */}
+      {d?.collegeNumbers ? <CollegeNumbersSection key={`numbers-${d.studentMembershipId}`} studentMembershipId={d.studentMembershipId} numbers={d.collegeNumbers} recordKey={key} /> : null}
       {/* A correction to the PEN the office has proposed: the guardian's word is one of the two it needs; the pupil reads where it stands. */}
       {d ? <PenChangeSection key={`pen-${d.studentMembershipId}-${d.penChange?.id ?? "none"}`} view={d} recordKey={key} /> : null}
     </Screen>

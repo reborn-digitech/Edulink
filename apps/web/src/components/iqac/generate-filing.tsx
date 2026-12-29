@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { CheckboxField, SelectField, TextField } from "@/components/ui/field";
 import { ActionForm } from "@/components/ui/action-form";
 import { day, keyed } from "@/components/iqac/parts";
+import { NaacNotice } from "@/components/iqac/naac-notice";
 import { generateFilingAction } from "@/app/(app)/iqac/actions";
 
 /** Generate a filing: only the kinds that apply, and a course, or a department in the former format, for the NBA report. `year` is the academic year now running. */
@@ -16,7 +17,8 @@ export function GenerateFilingCard({ t, locale, council, cycles, year, back }: {
   return (
     <Card id="generate">
       <CardHeader title={t("iqac.generateTitle")} />
-      <CardBody>
+      <CardBody className="space-y-4">
+        {council.items.some((i) => i.applies && (i.kind === "IIQA" || i.kind === "SSR")) ? <NaacNotice t={t} locale={locale} /> : null}
         <ActionForm action={generateFilingAction} className="grid items-start gap-3 sm:grid-cols-2">
           <input type="hidden" name="back" value={back} />
           <SelectField name="kind" label={t("iqac.kindField")} defaultValue="AQAR">

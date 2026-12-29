@@ -39,9 +39,11 @@ export const CONFIDENTIAL_COMPLAINTS: ReadonlySet<string> = new Set(["HARASSMENT
  * ragging complaint names who complained, or who dealt with it at which minute. A row about a complaint that is no
  * longer stored is shown only where the row of its filing says that it was of another kind. The one line of a case
  * (newCase in lib/cases/state.ts) is never shown: its minute beside the case's own would say what the reference does not.
+ * The rows of a case of unfair means say who reported it, each step and who asked for it to be kept: the principal, who
+ * reads the case, reads them, and the office, which reads only that there is one (decision 0002, row 43), does not.
  */
-export async function confidentialComplaintRows(schoolId: string, rows: { id: string; targetType: string | null; targetId: string | null }[]): Promise<Set<string>> {
-  const ofCases = rows.filter((r) => r.targetType === "CaseFile").map((r) => r.id);
+export async function confidentialComplaintRows(schoolId: string, rows: { id: string; targetType: string | null; targetId: string | null }[], role: string | null): Promise<Set<string>> {
+  const ofCases = rows.filter((r) => r.targetType === "CaseFile" || (r.targetType === "Malpractice" && role !== "PRINCIPAL")).map((r) => r.id);
   const about = rows.filter((r) => r.targetType === "Grievance");
   if (about.length === 0) return new Set(ofCases);
   const targets = [...new Set(about.map((r) => r.targetId).filter((x): x is string => !!x))];

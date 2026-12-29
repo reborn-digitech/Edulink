@@ -89,6 +89,7 @@ describe("a college student's exams on the phone", () => {
     expect(screen.getByText("CGPA 8.00 · 8 credits earned")).toBeTruthy();
     expect(screen.getByText("SGPA 8.00 · Pass · First class with distinction")).toBeTruthy();
     expect(screen.getByText("Open · may be sat until 20/05/2033")).toBeTruthy();
+    expect(screen.getByText("8 credits · Waiting to be sent")).toBeTruthy();
     await fireEvent.press(screen.getByRole("button", { name: "Submit my form" }));
     expect(await screen.findByText("Form submitted.")).toBeTruthy();
     await fireEvent.press(screen.getByRole("button", { name: "Add backlog PHY203" }));
@@ -120,6 +121,13 @@ describe("a college student's exams on the phone", () => {
     expect(screen.getByRole("button", { name: "Revaluation: PHY201" })).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Revaluation: PHY202" })).toBeNull();
     expect(screen.getByRole("button", { name: "Photocopy: PHY202" })).toBeTruthy();
+  });
+
+  it("says why a term's credits did not go to the credit bank", async () => {
+    const failed = (id: number, apaarId: string | null) => ({ ...mine().credits[0]!, id: ID(id), termName: `ZZ Term ${id}`, status: "FAILED", apaarId });
+    await mountStaff(<CollegeExamsScreen />, "STUDENT", { "GET /api/v1/exam-cell/mine": () => json(mine({ credits: [failed(71, null), failed(72, "123412341234")] })) }, { me: atCollege("STUDENT", ["ACADEMICS", "EXAMS"]) });
+    expect(await screen.findByText("8 credits · Not sent: No APAAR number")).toBeTruthy();
+    expect(screen.getByText("8 credits · Not sent")).toBeTruthy();
   });
 
   it("names a subject barred for attendance and the credits of old papers, gives a cleared paper no last day, and offers no form without a paper to be sent (MRK-1 to MRK-4)", async () => {
@@ -265,6 +273,13 @@ describe("a college student's exams on the phone", () => {
     expect(await screen.findByText("Fee ₹300.00 · Waived")).toBeTruthy();
     expect(screen.getByText("Fee ₹300.00 · Due")).toBeTruthy();
     expect(screen.getByText("Fee ₹300.00 · Paid")).toBeTruthy();
+  });
+
+  it("shows the university's seat number beside the hall ticket, once the exam cell has pasted it", async () => {
+    await mountStaff(<CollegeExamsScreen />, "STUDENT", { "GET /api/v1/exam-cell/mine": () => json(mine({ tickets: [{ id: ID(30), number: "HT0001", sessionName: "ZZ Winter 2026", universitySeatNo: "A101" }, { id: ID(31), number: "HT0002", sessionName: "ZZ Summer 2026" }] })) }, { me: atCollege("STUDENT", ["EXAMS"]) });
+    expect(await screen.findByText("ZZ Winter 2026 · University seat number A101")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Hall ticket HT0002" })).toBeTruthy();
+    expect(screen.queryAllByText(/University seat number/)).toHaveLength(1);
   });
 
   it("says when a PDF is refused", async () => {

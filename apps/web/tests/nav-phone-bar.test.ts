@@ -87,7 +87,11 @@ const WEB_ONLY: Partial<Record<keyof typeof TABS, Record<string, string>>> = {
     "/duties/clinical": "opened from the duty card on the phone's home (DUTY_SCREENS), for the duty's holder",
     "/duties/studio": "opened from the duty card on the phone's home (DUTY_SCREENS), for the duty's holder",
   },
-  IQAC: { "/iqac/visits": "the peer-team visit file is assembled and printed for a visit: web only" },
+  IQAC: {
+    "/iqac/visits": "the peer-team visit file is assembled and printed for a visit: web only",
+    "/iqac/history": "the grades of every cycle with their certificates are entered once a cycle, from the letters, at a desk: web only",
+    "/exam-cell/analytics": "the analysis of results is wide tables and their files: web only, for the exam cell too",
+  },
   ACCOUNTS: {
     "/admin/fees/tally": "the Tally export is a file for the accountant's computer",
     "/admin/college-admissions/refunds": "an admission refund is recorded against the bank's own statement: web only for now",

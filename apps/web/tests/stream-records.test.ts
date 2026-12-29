@@ -478,9 +478,9 @@ describe("the desks' doors", () => {
     }
     // Every stream-records and duty door is in the catalog with a response schema.
     // The clinical and studio desks (10 Oct 2026) count their doors in their own suites (tests/clinical.test.ts), so S2's 27 stand,
-    // and two more since 22 December 2026: a teaching-practice posting cancelled (STREAMS-01) and a moot removed; and two since 23 December 2026: an activity of the NSS and of the NCC unit removed.
+    // and two more since 22 December 2026: a teaching-practice posting cancelled (STREAMS-01) and a moot removed; and two since 23 December 2026: an activity of the NSS and of the NCC unit removed; and two since 24 December 2026: one corrected.
     const mine = ENDPOINTS.filter((e) => e.path.startsWith("/api/v1/stream-records/") || (e.path.startsWith("/api/v1/duties/") && !e.path.includes("anti-ragging") && !e.path.startsWith("/api/v1/duties/clinical") && !e.path.startsWith("/api/v1/duties/studio")));
-    expect(mine.length).toBe(31);
+    expect(mine.length).toBe(33);
     const on = await enabledModules(ids.A);
     expect(modulePagePermitted("FACULTY", "/duties/lab", on, ["LAB_INCHARGE"])).toBe(true);
     expect(modulePagePermitted("FACULTY", "/duties/lab", on, [])).toBe(false);
@@ -492,11 +492,11 @@ describe("the desks' doors", () => {
     await as("plain", "FACULTY", ids.A!, "GET /api/v1/duties/lab");
     expect((await labGet()).status).toBe(403);
     await as("hod", "HOD", ids.A!, "GET /api/v1/duties/nss");
-    expect((await nssGet()).status).toBe(403);
+    expect((await nssGet(new Request("http://localhost/api"))).status).toBe(403);
     await as("principal", "PRINCIPAL", ids.A!, "GET /api/v1/duties/nss");
-    expect((await nssGet()).status).toBe(200);
+    expect((await nssGet(new Request("http://localhost/api"))).status).toBe(200);
     await as("s1", "STUDENT", ids.A!, "GET /api/v1/duties/nss");
-    expect((await nssGet()).status).toBe(403);
+    expect((await nssGet(new Request("http://localhost/api"))).status).toBe(403);
   });
 
   it("are summed up for the office, and every write is labelled in the safety log", async () => {

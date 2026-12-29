@@ -1,5 +1,6 @@
 import { fireEvent, screen, userEvent, waitFor } from "@testing-library/react-native";
 import type { RoleCode } from "@edulink/contracts";
+import { ToastProvider } from "@/components";
 import { CorpsScreen, ExamSquadScreen, LabDeskScreen, PracticalsScreen, ResearchDeskScreen, TeachingPracticeScreen } from "@/screens/college/duty-desks";
 import { DUTY_SCREENS, DutyCard } from "@/screens/college/duties";
 import { todayKey } from "@/screens/teacher/support";
@@ -273,6 +274,59 @@ describe("the NSS and NCC units", () => {
     await waitFor(() => expect(calls().find((c) => c.line === "POST /api/v1/duties/nss/activities")?.body).toMatchObject({ title: "ZZ Republic Day", nationalDay: true }));
   });
 
+  it("an activity is corrected and removed, and an earlier year opened (NAAC-25, NAAC-27, 24 December 2026)", async () => {
+    const act = { id: id("act1"), title: "ZZ Tree planting", at: "2026-08-15", hours: 40, camp: false, participants: 2, participantIds: [id("stu1"), id("stu2")], endsOn: null, detail: { sponsor: "ZZ Bank", place: "ZZ Hill" }, version: "v1", closedBy: null };
+    const shut = { ...act, id: id("act2"), title: "ZZ Old camp", at: "2026-01-10", version: "v2", closedBy: "YEARLY_REPORT", closedAs: "SIGNED" };
+    const desk = corpsDesk("NSS", { activities: [act], years: [2026, 2025], current: true });
+    const { calls } = await mountStaff(<CorpsScreen corps="NSS" />, "FACULTY", {
+      "GET /api/v1/duties/nss": ({ url }) => json(url.searchParams.get("year") === "2025" ? corpsDesk("NSS", { year: 2025, activities: [shut], years: [2026, 2025], current: false }) : desk),
+      [`POST /api/v1/duties/nss/activities/${act.id}`]: () => json({ id: act.id }),
+      [`POST /api/v1/duties/nss/activities/${act.id}/remove`]: () => json({ id: act.id }),
+    }, { me: meAs("FACULTY", { duties: ["NSS_OFFICER"] }) });
+    await fireEvent.press(await screen.findByRole("button", { name: /ZZ Tree planting/ }));
+    expect(screen.getByText("Sponsor: ZZ Bank")).toBeTruthy();
+    await fireEvent.press(screen.getByRole("button", { name: "Correct “ZZ Tree planting”" }));
+    expect(screen.getAllByText("Together no more than the students ticked. With nobody ticked, the two are added up.").length).toBeGreaterThan(0);
+    await fireEvent.changeText(screen.getAllByLabelText("Hours each")[0]!, "4");
+    await fireEvent.changeText(screen.getAllByLabelText("Last day")[0]!, "2026-08-16");
+    await fireEvent.press(screen.getByRole("button", { name: "Save the correction" }));
+    await waitFor(() => expect(calls().find((c) => c.line === `POST /api/v1/duties/nss/activities/${act.id}`)?.body).toEqual({ title: "ZZ Tree planting", at: "2026-08-15", hours: 4, camp: false, participantMembershipIds: [id("stu1"), id("stu2")], endsOn: "2026-08-16", detail: { sponsor: "ZZ Bank", place: "ZZ Hill", partner: "", men: null, women: null, outcome: "" }, version: "v1" }));
+    await fireEvent.press(screen.getByRole("button", { name: "Close the form" }));
+    await fireEvent.press(screen.getByRole("button", { name: "Remove: ZZ Tree planting" }));
+    expect(calls().some((c) => c.line.endsWith("/remove"))).toBe(false);
+    await fireEvent.press(screen.getByRole("button", { name: "Remove" }));
+    await waitFor(() => expect(calls().some((c) => c.line === `POST /api/v1/duties/nss/activities/${act.id}/remove`)).toBe(true));
+    await fireEvent.press(screen.getByRole("radio", { name: "2025-26" }));
+    await fireEvent.press(await screen.findByRole("button", { name: /ZZ Old camp/ }));
+    expect(screen.getByText(/^Closed: the yearly report.* It is signed now: this can be corrected once the report is made again\.$/)).toBeTruthy();
+    expect(screen.queryByRole("button", { name: /^Correct/ })).toBeNull();
+    expect(screen.getByText("In the unit at the year's end")).toBeTruthy();
+  });
+
+  it("an activity of another year than the one shown is said to be under that year, a new one and a corrected one", async () => {
+    const act = { id: id("act1"), title: "ZZ Tree planting", at: "2026-08-15", hours: 4, camp: false, participants: 2, participantIds: [id("stu1")], endsOn: null, version: "v1", closedBy: null };
+    await mountStaff(<ToastProvider><CorpsScreen corps="NSS" /></ToastProvider>, "FACULTY", {
+      "GET /api/v1/duties/nss": () => json(corpsDesk("NSS", { activities: [act] })),
+      "POST /api/v1/duties/nss/activities": () => json({ id: id("act2") }),
+      [`POST /api/v1/duties/nss/activities/${act.id}`]: () => json({ id: act.id }),
+    }, { me: meAs("FACULTY", { duties: ["NSS_OFFICER"] }) });
+    const where = "This activity is under 2025-26, the year of its day, and not in the list shown here.";
+    await fireEvent.changeText(await screen.findByLabelText("Activity"), "ZZ Blood camp");
+    // The year of records begins in June.
+    await fireEvent.changeText(screen.getByLabelText("Held on"), "2026-06-01");
+    await fireEvent.press(screen.getByRole("button", { name: "Record the activity" }));
+    expect(await screen.findByText("The activity is recorded.")).toBeTruthy();
+    await fireEvent.changeText(screen.getByLabelText("Activity"), "ZZ Blood camp");
+    await fireEvent.changeText(screen.getByLabelText("Held on"), "2026-05-31");
+    await fireEvent.press(screen.getByRole("button", { name: "Record the activity" }));
+    expect(await screen.findByText(`The activity is recorded. ${where}`)).toBeTruthy();
+    await fireEvent.press(screen.getByRole("button", { name: /ZZ Tree planting/ }));
+    await fireEvent.press(screen.getByRole("button", { name: "Correct “ZZ Tree planting”" }));
+    await fireEvent.changeText(screen.getAllByLabelText("Held on")[0]!, "2026-05-31");
+    await fireEvent.press(screen.getByRole("button", { name: "Save the correction" }));
+    expect(await screen.findByText(new RegExp(`${where.replaceAll(".", "\\.")}$`))).toBeTruthy();
+  });
+
   it("holds back hours that are not a number, and reads the NCC unit from its own door", async () => {
     const { calls } = await mountStaff(<CorpsScreen corps="NCC" />, "HOD", { "GET /api/v1/duties/ncc": () => json(corpsDesk("NCC")), "POST /api/v1/duties/ncc/activities": () => json({ id: id("act2") }) }, { me: meAs("HOD", { duties: ["NCC_OFFICER"] }) });
     expect(screen.getByText("NCC unit")).toBeTruthy();
@@ -311,6 +365,17 @@ describe("the research dean's desk", () => {
     expect(screen.getByText("Publication · 2026 · ZZ Neha")).toBeTruthy();
     expect(screen.getByText("Funded project · 2025 · 4.5 lakh")).toBeTruthy();
     expect(screen.getByText("2026: publications 1, projects 0, 0 lakh")).toBeTruthy();
+    expect(screen.queryByText(/Retracted papers/)).toBeNull();
+  });
+
+  it("tells the exact kind, patents, scholars guided and a retracted paper (24 Dec 2026)", async () => {
+    const now = { ...research, items: [{ ...research.items[0]!, kind: "AWARD", detailKind: "FELLOWSHIP" }, { ...research.items[0]!, id: id("res3"), retractedOn: "2026-12-01" }], perFaculty: research.perFaculty.map((f) => ({ ...f, patents: 2, guided: 3 })) };
+    await mountStaff(<ResearchDeskScreen />, "FACULTY", { "GET /api/v1/duties/research": () => json(now) }, { me: meAs("FACULTY", { duties: ["RESEARCH_DEAN"] }) });
+    expect(await screen.findByText("Fellowship · 2026 · ZZ Neha")).toBeTruthy();
+    expect(screen.getByText(/^Publication · 2026 · ZZ Neha · retracted on .*2026, in no count$/)).toBeTruthy();
+    expect(screen.getByText("Retracted papers stand in the list below and are in no count.")).toBeTruthy();
+    expect(screen.getByText(/Patents 2/)).toBeTruthy();
+    expect(screen.getByText(/Ph\.D\. guided 3/)).toBeTruthy();
   });
 
   it("CAM-17: tells the dean of no API scores, which are the office's and the principal's to read", async () => {

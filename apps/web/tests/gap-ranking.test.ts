@@ -209,8 +209,8 @@ describe("RANK-08: one batch, student by student", () => {
     await results(s, 2024, "summer 2025 repeat", [[repeated!, last, "PASS"], [late!, last, "FAIL"]], "2025-08-01");
     await results(s, 2025, "winter 2025 repeat", [[late!, last, "PASS"]]);
     expect(await finishedInTime(s, [2025, 2027], "Asia/Kolkata")).toEqual([
-      { batchYear: 2025, admitted: 6, finished: 4, notKnown: 0, noFinals: [] },
-      { batchYear: 2027, admitted: 0, finished: 0, notKnown: 0, noFinals: [{ code: "MSC", students: 1 }] },
+      { batchYear: 2025, admitted: 6, finished: 4, notKnown: 0, heldBack: 0, noFinals: [] },
+      { batchYear: 2027, admitted: 0, finished: 0, notKnown: 0, heldBack: 0, noFinals: [{ code: "MSC", students: 1 }] },
     ]);
   }, 60_000);
 

@@ -1,14 +1,16 @@
-import { activitiesSchema, activitySaveSchema } from "@edulink/contracts";
+import { activitiesSchema, activitySaveSchema, activityYearQuerySchema } from "@edulink/contracts";
 import { requireApiRoles } from "@/lib/api-roles";
 import { addActivity, listActivities } from "@/lib/iqac";
 import { apiInvalid, ok, readJson } from "@/lib/api-v1";
 import { moduleFailure } from "@/lib/rule-refusal";
 
-/** GET /api/v1/iqac/activities — The activity register (an HOD's: the department's). */
-export async function GET() {
+/** GET /api/v1/iqac/activities — The activity register (an HOD's: the department's), or one academic year of it. */
+export async function GET(request: Request) {
   try {
     const ctx = await requireApiRoles("IQAC", "ADMIN", "PRINCIPAL", "HOD");
-    return ok(activitiesSchema.parse(await listActivities(ctx)));
+    const parsed = activityYearQuerySchema.safeParse(Object.fromEntries(new URL(request.url).searchParams));
+    if (!parsed.success) return apiInvalid(parsed);
+    return ok(activitiesSchema.parse(await listActivities(ctx, parsed.data.year)));
   } catch (error) {
     return moduleFailure(error, "api/v1/iqac/activities");
   }

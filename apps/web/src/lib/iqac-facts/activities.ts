@@ -5,16 +5,22 @@ import { audit } from "../audit";
 import { readJsonArray } from "../json";
 import { yearSpan } from "../on-the-rolls";
 import { trainingsHeld } from "../soft-skills-count";
+import { daysOf, readDetail } from "../activity-record";
 import { academicYearAt, factGroup, keyIn, stillStudying } from "./context";
 
 /**
  * THE ACTIVITY REGISTER: courses, extension work, collaborations, guidance, awards, events and training. The rows are
  * read once for the context, as the projects (projects.ts) and the audits (governance.ts) are counted from them too.
  */
-export type ActivityRow = { id: string; kind: string; title: string; at: string; participants: number; participantIdsJson: string; theme: string | null; hours: number | null; agreementId: string | null };
+export type ActivityRow = { id: string; kind: string; title: string; at: string; participants: number; participantIdsJson: string; theme: string | null; hours: number | null; agreementId: string | null; endsOn: string | null; /** Attended elsewhere: no programme of the college's own. */ elsewhere: boolean };
 
-export const readActivities = (schoolId: string, windowFrom: string, windowTo: string): Promise<ActivityRow[]> =>
-  db.activity.findMany({ where: { schoolId, at: { gte: windowFrom, lte: windowTo } }, select: { id: true, kind: true, title: true, at: true, participants: true, participantIdsJson: true, theme: true, hours: true, agreementId: true } });
+/** Whether the register says that the college attended the activity and did not conduct it. One that says nothing is the college's, as before the register asked. */
+export const attendedElsewhere = (detailJson: string | null): boolean => readDetail(detailJson).detail.held === "ATTENDED";
+
+export const readActivities = async (schoolId: string, windowFrom: string, windowTo: string): Promise<ActivityRow[]> => {
+  const rows = await db.activity.findMany({ where: { schoolId, at: { gte: windowFrom, lte: windowTo } }, select: { id: true, kind: true, title: true, at: true, participants: true, participantIdsJson: true, theme: true, hours: true, agreementId: true, endsOn: true, detailJson: true } });
+  return rows.map(({ detailJson, ...a }) => ({ ...a, elsewhere: attendedElsewhere(detailJson) }));
+};
 
 /** The activities of these kinds, in the register's order. */
 export const ofKinds = (rows: readonly ActivityRow[], ...kinds: string[]) => rows.filter((a) => kinds.includes(a.kind));
@@ -23,6 +29,10 @@ export const activityEvidence = (xs: readonly { id: string; title: string; at: s
 /** NAAC 1.2.1 counts a certificate or value-added course of 30 hours or more. */
 export const COURSE_LEAST_HOURS = 30;
 
+/** NAAC 6.3.3 counts who took part in a faculty development programme of five days or more. One whose last day nobody has said is counted, as it was before the register asked. */
+export const TRAINING_LEAST_DAYS = 5;
+export const longEnough = (a: { at: string; endsOn: string | null }) => (daysOf(a) ?? TRAINING_LEAST_DAYS) >= TRAINING_LEAST_DAYS;
+
 /** Whether an agreement was in force on a day: from the year it was signed in to its last day, or on, where no end is said. */
 export const agreementInForce = (a: { year: number; endsOn: string | null }, day: string) => day >= `${a.year}-01-01` && (a.endsOn === null || day <= a.endsOn);
 
@@ -30,10 +40,10 @@ export const agreementInForce = (a: { year: number; endsOn: string | null }, day
 export const ofUnit = (a: { kind: string; hours: number | null }) => (a.kind === "NSS" || a.kind === "NCC") && a.hours !== null;
 
 /** Take an activity off the register, for whoever the caller found may. Of two who press at once the second is told that it is gone; the log keeps what was counted. */
-export async function takeOffRegister(by: { schoolId: string; userId: string }, a: { id: string; kind: string; at: string; participants: number; hours: number | null }, action: "iqac.activity.remove" | "duties.corps.remove"): Promise<void> {
-  const gone = await db.activity.deleteMany({ where: { id: a.id, schoolId: by.schoolId } });
+export async function takeOffRegister(by: { schoolId: string; userId: string }, a: { id: string; kind: string; at: string; participants: number; hours: number | null }, action: "iqac.activity.remove" | "duties.corps.remove", tx: typeof db = db): Promise<void> {
+  const gone = await tx.activity.deleteMany({ where: { id: a.id, schoolId: by.schoolId, at: a.at } });
   if (gone.count === 0) throw new AccessError("iqac.refuseNoItem", "NOT_FOUND");
-  await audit({ schoolId: by.schoolId, actorUserId: by.userId, action, targetType: "Activity", targetId: a.id, meta: { kind: a.kind, at: a.at, participants: a.participants, ...(a.hours === null ? {} : { hours: a.hours }) } });
+  await audit({ schoolId: by.schoolId, actorUserId: by.userId, action, targetType: "Activity", targetId: a.id, meta: { kind: a.kind, at: a.at, participants: a.participants, ...(a.hours === null ? {} : { hours: a.hours }) } }, tx);
 }
 
 export const named = (title: string) => title.normalize("NFC").trim().replace(/\s+/g, " ").toLowerCase();
@@ -53,6 +63,12 @@ const eventsOf = <R extends EventRow>(rows: readonly R[]) => groupedBy(rows, (r)
 /** The students of these activities, an event counted once however many lines record it. */
 export const headsOf = (xs: readonly EventRow[]) => eventsOf(xs).reduce((a, e) => a + e.participants, 0);
 
+/** The lines of what the college conducted, for the figures NAAC asks that of, and how many events are left out as attended elsewhere. Who took part, and what was won or done together, is counted wherever it was. */
+const conducted = (rows: readonly ActivityRow[]) => {
+  const own = rows.filter((r) => !r.elsewhere);
+  return { own, leftOut: eventsOf(rows).length - eventsOf(own).length };
+};
+
 /** The courses by name, a course that ran every year being one. A run with no hours said takes those of another run of it; one said to be shorter does not count its students. */
 export function coursesByName<R extends EventRow>(rows: readonly R[]): { counted: R[][]; leftOut: R[][] } {
   const courses = groupedBy(rows, (r) => named(r.title));
@@ -62,46 +78,65 @@ export function coursesByName<R extends EventRow>(rows: readonly R[]): { counted
 
 export const activities = factGroup(
   "activities",
-  ["valueAddedCourses", "valueAddedParticipants", "extensionProgrammes", "extensionParticipants", "extensionAwards", "collaborations", "iprWorkshops", "careerGuidanceParticipants", "competitiveQualified", "studentAwards", "sportsCulturalEvents", "capacityThemes", "staffInFdp", "teachersInFdp", "workshops", "eventKinds"],
+  ["valueAddedCourses", "valueAddedParticipants", "extensionProgrammes", "extensionParticipants", "extensionAwards", "collaborations", "iprWorkshops", "careerGuidanceParticipants", "competitiveQualified", "studentAwards", "sportsCulturalEvents", "sportsCulturalHeld", "capacityThemes", "staffInFdp", "teachersInFdp", "workshops", "eventKinds"],
   async (c, { set, because }) => {
     const acts = (...kinds: string[]) => ofKinds(c.activities, ...kinds);
+    /** Says how many are left out as attended elsewhere, beside each figure that leaves them out. */
+    const attended = (n: number, ...keys: ("extensionProgrammes" | "extensionParticipants" | "iprWorkshops" | "careerGuidanceParticipants" | "workshops" | "eventKinds" | "sportsCulturalHeld" | "capacityThemes")[]) => {
+      if (n) for (const k of keys) because(k, `attended:${n}`);
+    };
     const courses = coursesByName(acts("VALUE_ADDED_COURSE"));
     const runs = courses.counted.flat().filter((r) => (r.hours ?? COURSE_LEAST_HOURS) >= COURSE_LEAST_HOURS);
     set("valueAddedCourses", courses.counted.length, { evidence: activityEvidence(runs) });
     set("valueAddedParticipants", headsOf(runs), { evidence: activityEvidence(runs) });
     if (courses.leftOut.length) for (const k of ["valueAddedCourses", "valueAddedParticipants"] as const) because(k, `courses:${courses.leftOut.length}`);
     // A national day kept is not extension work (NAAC 3.4.3).
-    const extension = eventsOf(acts("EXTENSION", "NSS", "NCC")).filter((e) => !e.nationalDay);
-    const extensionRows = extension.flatMap((e) => e.lines);
-    set("extensionProgrammes", extension.length, { evidence: activityEvidence(extensionRows) });
+    const extension = conducted(eventsOf(acts("EXTENSION", "NSS", "NCC")).filter((e) => !e.nationalDay).flatMap((e) => e.lines));
+    const extensionRows = extension.own;
+    set("extensionProgrammes", eventsOf(extensionRows).length, { evidence: activityEvidence(extensionRows) });
     set("extensionParticipants", headsOf(extensionRows), { evidence: activityEvidence(extensionRows) });
+    attended(extension.leftOut, "extensionProgrammes", "extensionParticipants");
     // An award, and those who qualified in an examination, are a line each: two students may win by one name on one day.
     set("extensionAwards", acts("EXTENSION_AWARD").length, { evidence: activityEvidence(acts("EXTENSION_AWARD")) });
     set("collaborations", eventsOf(acts("COLLABORATION", "INDUSTRIAL_VISIT")).length, { evidence: activityEvidence(acts("COLLABORATION", "INDUSTRIAL_VISIT")) });
-    set("iprWorkshops", eventsOf(acts("IPR_WORKSHOP")).length, { evidence: activityEvidence(acts("IPR_WORKSHOP")) });
-    set("careerGuidanceParticipants", headsOf(acts("CAREER_GUIDANCE")), { evidence: activityEvidence(acts("CAREER_GUIDANCE")) });
+    const ipr = conducted(acts("IPR_WORKSHOP"));
+    set("iprWorkshops", eventsOf(ipr.own).length, { evidence: activityEvidence(ipr.own) });
+    attended(ipr.leftOut, "iprWorkshops");
+    const guidance = conducted(acts("CAREER_GUIDANCE"));
+    set("careerGuidanceParticipants", headsOf(guidance.own), { evidence: activityEvidence(guidance.own) });
+    attended(guidance.leftOut, "careerGuidanceParticipants");
     // Divided by the outgoing students, so of the same years as those (placement.ts): the years that are over.
     const qualified = acts("COMPETITIVE_EXAM").filter((a) => c.over.includes(academicYearAt(new Date(`${a.at}T00:00:00Z`))));
     set("competitiveQualified", c.over.length ? qualified.reduce((a, x) => a + x.participants, 0) : null, { evidence: activityEvidence(qualified) });
     const studying = stillStudying(c);
     if (studying) because("competitiveQualified", studying);
     set("studentAwards", acts("STUDENT_AWARD").length, { evidence: activityEvidence(acts("STUDENT_AWARD")) });
-    set("sportsCulturalEvents", eventsOf(acts("SPORTS", "CULTURAL")).length, { evidence: activityEvidence(acts("SPORTS", "CULTURAL")) });
-    // The lists of 2023 count every workshop, seminar and conference, and the kinds of event held.
-    const workshops = acts("WORKSHOP", "IPR_WORKSHOP");
-    set("workshops", eventsOf(workshops).length, { evidence: activityEvidence(workshops) });
     const events = acts("SPORTS", "CULTURAL");
-    set("eventKinds", new Set(events.map((a) => a.kind)).size, { evidence: activityEvidence(events) });
+    set("sportsCulturalEvents", eventsOf(events).length, { evidence: activityEvidence(events) });
+    // The older lists' self-study asks for the events the college organised (iqac-facts.ts naacFacts).
+    const held = conducted(events);
+    set("sportsCulturalHeld", eventsOf(held.own).length, { evidence: activityEvidence(held.own) });
+    attended(held.leftOut, "sportsCulturalHeld", "eventKinds");
+    // The lists of 2023 count every workshop, seminar and conference, and the kinds of event held.
+    const workshops = conducted(acts("WORKSHOP", "IPR_WORKSHOP"));
+    set("workshops", eventsOf(workshops.own).length, { evidence: activityEvidence(workshops.own) });
+    attended(workshops.leftOut, "workshops");
+    set("eventKinds", new Set(held.own.map((a) => a.kind)).size, { evidence: activityEvidence(held.own) });
     const trainings = await trainingsHeld(c.schoolId, c.windowFrom, c.windowTo, c.zone);
-    const themes = new Set(acts("CAPACITY_BUILDING").map((a) => a.theme).filter(Boolean));
+    const skills = conducted(acts("CAPACITY_BUILDING"));
+    const themes = new Set(skills.own.map((a) => a.theme).filter(Boolean));
     if (trainings.length) themes.add("SOFT_SKILLS");
-    set("capacityThemes", themes.size, { evidence: [...activityEvidence(acts("CAPACITY_BUILDING")), ...trainings.map((x) => ({ ...activityEvidence([x])[0]!, type: "SoftSkillsTraining" }))] });
+    set("capacityThemes", themes.size, { evidence: [...activityEvidence(skills.own), ...trainings.map((x) => ({ ...activityEvidence([x])[0]!, type: "SoftSkillsTraining" }))] });
+    attended(skills.leftOut, "capacityThemes");
+    const longTrainings = acts("FDP").filter(longEnough);
     const trainedIn = (y: number, people = c.staffBy) => {
       const span = yearSpan(y);
-      const ids = new Set(acts("FDP").filter((a) => keyIn(a.at, span.from, span.to)).flatMap((a) => readJsonArray<string>(a.participantIdsJson)));
+      const ids = new Set(longTrainings.filter((a) => keyIn(a.at, span.from, span.to)).flatMap((a) => readJsonArray<string>(a.participantIdsJson)));
       return people.get(y)!.filter((p) => p.ids.some((i) => ids.has(i))).length;
     };
-    set("staffInFdp", c.average((y) => trainedIn(y)), { evidence: activityEvidence(acts("FDP")) });
-    set("teachersInFdp", c.average((y) => trainedIn(y, c.fullTimeBy)), { evidence: activityEvidence(acts("FDP")) });
+    set("staffInFdp", c.average((y) => trainedIn(y)), { evidence: activityEvidence(longTrainings) });
+    set("teachersInFdp", c.average((y) => trainedIn(y, c.fullTimeBy)), { evidence: activityEvidence(longTrainings) });
+    const short = acts("FDP").length - longTrainings.length;
+    if (short) for (const k of ["staffInFdp", "teachersInFdp"] as const) because(k, `trainings:${short}`);
   },
 );

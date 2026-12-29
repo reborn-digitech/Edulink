@@ -1,0 +1,17 @@
+import { researchItemUpdateSchema, researchRegisterSchema } from "@edulink/contracts";
+import { requireApiRoles } from "@/lib/api-roles";
+import { updateResearchItem } from "@/lib/iqac";
+import { apiInvalid, ok, readJson } from "@/lib/api-v1";
+import { moduleFailure } from "@/lib/rule-refusal";
+
+/** POST /api/v1/iqac/research/{itemId} — Correct a research item: a teacher one they are on, a head the department's, the desk any. */
+export async function POST(request: Request, { params }: { params: Promise<{ itemId: string }> }) {
+  try {
+    const ctx = await requireApiRoles("IQAC", "ADMIN", "FACULTY", "HOD");
+    const parsed = researchItemUpdateSchema.safeParse(await readJson(request));
+    if (!parsed.success) return apiInvalid(parsed);
+    return ok(researchRegisterSchema.parse(await updateResearchItem(ctx, (await params).itemId, parsed.data)));
+  } catch (error) {
+    return moduleFailure(error, "api/v1/iqac/research/[itemId]");
+  }
+}

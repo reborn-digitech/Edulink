@@ -187,6 +187,12 @@ describe("the college at a glance on the head's home (G-4, campaign 2026-10-04)"
     institutionKind: "COLLEGE",
   });
 
+  it("at a college: a correction of an internal mark, sent beside the approvals, is a line among them", async () => {
+    await mountStaff(<PrincipalHome />, "PRINCIPAL", { "GET /api/v1/staff/principal/overview": () => json(OVERVIEW), "GET /api/v1/principal/college": () => json({ ...GLANCE, correctionsWaiting: 2 }) }, { me: college("PRINCIPAL") });
+    expect(await screen.findByText("Waiting for your word")).toBeTruthy();
+    expect(screen.getByRole("button", { name: /internal marks.*2|2.*internal marks/i })).toBeTruthy();
+  });
+
   it("at a college: what waits for the head first, each opened on the web, then the numbers", async () => {
     const { Linking } = jest.requireActual<typeof import("react-native")>("react-native");
     const open = jest.spyOn(Linking, "openURL").mockResolvedValue(true);

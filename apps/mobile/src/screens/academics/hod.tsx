@@ -12,6 +12,7 @@ import { CollegeRoleHome } from "@/screens/college/role-home";
 import { DutyCard } from "@/screens/college/duties";
 import { Confirm } from "../family/shared";
 import { Notice } from "../staff/shared";
+import { CorrectionsCard } from "./corrections";
 import { GROUND_KEY, loadText, teachersText, weeksTaughtText } from "./words";
 
 /**
@@ -62,6 +63,7 @@ export function HodHomeScreen() {
             {h.defaulterCourses ? <Text variant="sm" tone="muted">{t("academics.defaulterCourses", { n: h.defaulterCourses })}</Text> : null}
             <Stat label={t("academics.statCondonations")} value={String(h.condonationsWaiting)} />
           </Card>
+          <CorrectionsCard />
           <Card title={t("academics.deptOfferingsTitle")}>
             {h.offerings.length ? null : <Text variant="sm" tone="muted">{t("academics.offeringsNone")}</Text>}
             {h.offerings.map((o) => (

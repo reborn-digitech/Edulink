@@ -14,8 +14,9 @@ import { useTheme } from "@/lib/theme";
 import { Notice } from "../staff/shared";
 import { AttendAgainCard } from "../academics/attend-again";
 import { ChildSwitcher, childQuery, formatInstant, param } from "../family/shared";
-import { BACKLOG_KEY, CLASS_KEY, CREDIT_KEY, FORM_STATUS_KEY, HELD_REASON_KEY, RESULT_KEY, REVAL_KIND_KEY, REVAL_OUTCOME_KEY, docKey, marks, missedText } from "./words";
+import { BACKLOG_KEY, CLASS_KEY, FORM_STATUS_KEY, HELD_REASON_KEY, RESULT_KEY, REVAL_KIND_KEY, REVAL_OUTCOME_KEY, creditState, docKey, marks, missedText } from "./words";
 import { CourseParts } from "./course-parts";
+import { MyUnfairCards } from "./my-unfair";
 import { formatDate } from "@/lib/dates";
 import { demandStatusLabel } from "../shared/fees";
 
@@ -85,6 +86,7 @@ export function CollegeExamsScreen() {
     <Screen title={parent ? t("examCell.parentTitle") : t("examCell.mineTitle")} description={d ? t("examCell.mineIntro", { name: d.name }) : undefined} refreshing={mine.isRefetching} onRefresh={() => void mine.refetch()}>
       {parent ? <ChildSwitcher pupils={children.data?.children ?? []} selectedId={childId} onSelect={setChildId} /> : null}
       {notice ? <Notice text={notice.text} tone={notice.tone} /> : null}
+      {role === "STUDENT" ? <MyUnfairCards /> : null}
       {mine.isPending ? <Loading /> : null}
       {mine.isError ? <Failed message={mine.error.message} onRetry={() => void mine.refetch()} /> : null}
       {nothing ? <Empty icon="clipboard" title={t("examCell.mineNothing")} body={t("examCell.mineNothingBody")} action={more} /> : null}
@@ -142,7 +144,7 @@ export function CollegeExamsScreen() {
       {d && (d.tickets.length > 0 || d.seating.length > 0) ? (
         <Card title={t("examCell.ticketsAndSeats")}>
           {d.tickets.map((x) => (
-            <Row key={x.id} title={t("examCell.hallTicketNo", { number: x.number })} caption={x.sessionName} right={<Button variant="secondary" label={t("examCell.download")} accessibilityLabel={t("examCell.hallTicketNo", { number: x.number })} busy={busy === x.id} onPress={() => void share(x.id, `/api/v1/exam-cell/hall-tickets/${x.id}/pdf`, `hall-ticket-${x.number}.pdf`)} />} />
+            <Row key={x.id} title={t("examCell.hallTicketNo", { number: x.number })} caption={x.universitySeatNo ? `${x.sessionName} · ${t("examCell.universitySeat", { number: x.universitySeatNo })}` : x.sessionName} right={<Button variant="secondary" label={t("examCell.download")} accessibilityLabel={t("examCell.hallTicketNo", { number: x.number })} busy={busy === x.id} onPress={() => void share(x.id, `/api/v1/exam-cell/hall-tickets/${x.id}/pdf`, `hall-ticket-${x.number}.pdf`)} />} />
           ))}
           {d.seating.map((s) => (
             <Row key={`${s.courseCode}-${s.at}`} title={`${s.courseCode} ${s.courseName}`} caption={`${formatInstant(s.at, locale)} · ${s.roomName} · ${t("examCell.seatNo", { seat: s.seatNo })}`} />
@@ -212,7 +214,7 @@ export function CollegeExamsScreen() {
       {d && d.credits.length > 0 ? (
         <Card title={t("examCell.creditStatement")}>
           {d.credits.map((c) => (
-            <Row key={c.id} title={c.termName} caption={`${t(c.credits === 1 ? "examCell.creditsNOne" : "examCell.creditsN", { count: c.credits })} · ${t(CREDIT_KEY[c.status]!)}`} />
+            <Row key={c.id} title={c.termName} caption={`${t(c.credits === 1 ? "examCell.creditsNOne" : "examCell.creditsN", { count: c.credits })} · ${creditState(t, c)}`} />
           ))}
         </Card>
       ) : null}

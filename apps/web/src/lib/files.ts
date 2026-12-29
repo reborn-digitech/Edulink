@@ -12,6 +12,8 @@ import { parentMaySee } from "./student-consent";
 import { teachesClass } from "./tenancy";
 import { forSchool } from "./tenant-context";
 import { confidentialMinutes } from "./iqac-confidential";
+import { hodStudents } from "./placement-internships";
+import { onEntry } from "./research-items";
 import { filesShownToHead } from "./visit-files";
 import { approvalFileFor } from "./approval-points";
 import { caseFileFor } from "./cases/access";
@@ -346,7 +348,8 @@ export async function authorizeFileRead(
   // college's cell (the TPO, the office, the principal) and a recruiter bound
   // to the drive's company while the drive is live. An internship's report, its
   // certificate or a parent's declaration: the student, such a guardian, the supervising
-  // faculty member, and the college's TPO, HOD, office and principal.
+  // faculty member, the college's TPO, office and principal, and a HOD who finds the
+  // internship on their own list (hodStudents).
   const letter = await db.offer.findFirst({ where: { letterFileId: fileId }, select: { schoolId: true, studentMembershipId: true, student: { select: { userId: true } }, drive: { select: { companyId: true, status: true } } } });
   if (letter) {
     if (letter.student.userId === user.id) return { allowed: true, kind: "placement", public: false };
@@ -361,7 +364,11 @@ export async function authorizeFileRead(
   const internship = await db.internship.findFirst({ where: { OR: [{ reportFileId: fileId }, { parentDeclarationFileId: fileId }, { certificateFileId: fileId }] }, select: { schoolId: true, studentMembershipId: true, facultyMembershipId: true, student: { select: { userId: true } } } });
   if (internship) {
     if (internship.student.userId === user.id) return { allowed: true, kind: "placement", public: false };
-    if (schoolId === internship.schoolId && (role === "TPO" || role === "HOD" || role === "ADMIN" || role === "PRINCIPAL")) return { allowed: true, kind: "placement", public: false };
+    if (schoolId === internship.schoolId && (role === "TPO" || role === "ADMIN" || role === "PRINCIPAL")) return { allowed: true, kind: "placement", public: false };
+    if (schoolId === internship.schoolId && role === "HOD" && membershipId) {
+      const own = await hodStudents({ schoolId, membershipId, role });
+      if (!own || own.has(internship.studentMembershipId)) return { allowed: true, kind: "placement", public: false };
+    }
     if (schoolId === internship.schoolId && role === "FACULTY" && membershipId && internship.facultyMembershipId === membershipId) return { allowed: true, kind: "placement", public: false };
     if (await placementGuardian(user.id, internship.studentMembershipId)) return { allowed: true, kind: "placement", public: false };
     return DENY;
@@ -383,6 +390,8 @@ export async function authorizeFileRead(
     if (iqacFile.uploadedByUserId === user.id) return { allowed: true, kind: "iqac", public: false };
     // A research paper or an activity's report is the department's record too: its HOD reads it.
     if (role === "HOD" && schoolId === iqacFile.schoolId && (iqacFile.purpose === "RESEARCH" || iqacFile.purpose === "ACTIVITY")) return { allowed: true, kind: "iqac", public: false };
+    // Every teacher the register names on an entry reads its paper, whoever uploaded it.
+    if (role === "FACULTY" && membershipId && schoolId === iqacFile.schoolId && iqacFile.purpose === "RESEARCH" && (await db.researchItem.count({ where: { schoolId, fileId, OR: onEntry([membershipId]) } })) > 0) return { allowed: true, kind: "iqac", public: false };
     // And a file that the coordinator named on a visit of the head's own department, for as long as the line stands (visit-files.ts).
     if (role === "HOD" && membershipId && schoolId === iqacFile.schoolId && (await filesShownToHead({ schoolId, membershipId, userId: user.id }, [iqacFile.id])).has(iqacFile.id)) return { allowed: true, kind: "iqac", public: false };
     // A grievance's attachment is the office's and the head's alone, as its words are.

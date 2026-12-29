@@ -31,10 +31,14 @@ export const governance = factGroup("governance", ["auditOptions", "qaOptions", 
     }),
   ]);
   // Audits on environment and energy alone: the manual lists neither the gender audit (7.1.1) nor the academic one (6.5).
-  const audits = ofKinds(c.activities, "AUDIT_GREEN", "AUDIT_ENERGY");
+  // An audit attended elsewhere is not one the college undertook.
+  const undertaken = c.activities.filter((a) => !a.elsewhere);
+  const audits = ofKinds(undertaken, "AUDIT_GREEN", "AUDIT_ENERGY");
   set("auditOptions", new Set(audits.map((a) => a.kind)).size, { evidence: activityEvidence(audits) });
+  const elsewhere = ofKinds(c.activities, "AUDIT_GREEN", "AUDIT_ENERGY").length - audits.length;
+  if (elsewhere) because("auditOptions", `attended:${elsewhere}`);
 
-  const academic = ofKinds(c.activities, "AUDIT_ACADEMIC");
+  const academic = ofKinds(undertaken, "AUDIT_ACADEMIC");
   const quality = {
     IQAC_MEETINGS: meetings.length >= Math.max(1, c.begun.length) * 2,
     ACADEMIC_AUDIT: academic.length > 0 && ticked(c.entered, "QUALITY", "AUDIT_FOLLOWED_UP"),

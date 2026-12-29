@@ -27,6 +27,7 @@ import { placementSummary } from "./placement-analytics";
 import { alumniCollegeAdmin } from "./placement-alumni";
 import { payrollSummary } from "./payroll";
 import { headApprovalCounts } from "./head-approvals";
+import { correctionsForPrincipal } from "./internal-corrections";
 
 /**
  * THE PRINCIPAL'S COLLEGE (the integration builder, 4 October 2026).
@@ -125,6 +126,7 @@ export async function principalCollege(ctx: ActiveContext) {
   const scholarships = claims && year ? { year: year.name, ...claims } : null;
 
   const heads = await headApprovalCounts(schoolId);
+  const corrections = await section("internal corrections", () => correctionsForPrincipal(schoolId));
   const approvals: ApprovalLine[] = [
     { key: "leave", count: leave?.length ?? 0, href: "/principal/leave" },
     { key: "condonation", count: condonations?.items.length ?? 0, href: "/admin/academics/condonations" },
@@ -174,6 +176,8 @@ export async function principalCollege(ctx: ActiveContext) {
       nirf: iqac?.nirf ?? null,
     },
     approvals,
+    // Beside the list and not in it: an installed phone would draw nothing of a list with a key it does not know.
+    correctionsWaiting: corrections ?? 0,
     results: resultTermId
       ? {
           termName: resultTerm?.name ?? "—",

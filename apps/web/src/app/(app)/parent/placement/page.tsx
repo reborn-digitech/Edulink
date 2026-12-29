@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { BriefcaseIcon } from "@phosphor-icons/react/ssr";
 import { requireParent } from "@/lib/tenancy";
 import { listContexts } from "@/lib/session";
+import { isoToDisplayDate } from "@/lib/dates";
 import { getT } from "@/lib/i18n/server";
 import { AccessError } from "@/lib/access-error";
 import { familyPlacement } from "@/lib/placement-student";
@@ -10,7 +11,7 @@ import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { EmptyState } from "@/components/ui/states";
 import { Button } from "@/components/ui/button";
-import { Flash, INTERNSHIP_STATUS_KEY, offerLine } from "@/components/placement/parts";
+import { Flash, internshipStatusKey, offerLine } from "@/components/placement/parts";
 import { guardianConsentAction } from "@/app/(app)/placement/actions";
 import { ChildSwitcher } from "../child-switcher";
 import { ActionForm } from "@/components/ui/action-form";
@@ -75,8 +76,8 @@ export default async function ParentPlacementPage({ searchParams }: { searchPara
               {view.internships.length === 0 ? <p className="text-fg-muted">{t("placement.noInternships")}</p> : null}
               {view.internships.map((i) => (
                 <div key={i.id} className="flex flex-wrap justify-between gap-2">
-                  <span>{i.companyName} · {i.from} – {i.to}</span>
-                  <Badge>{t(INTERNSHIP_STATUS_KEY[i.status]!)}</Badge>
+                  <span>{i.companyName} · {isoToDisplayDate(i.from)} – {isoToDisplayDate(i.to)}</span>
+                  <Badge>{t(internshipStatusKey(i))}</Badge>
                 </div>
               ))}
             </CardBody>

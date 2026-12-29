@@ -53,7 +53,7 @@ export function MarksCard({ session, onDone, onError }: { session: ExamSessionVi
             {(page) =>
               page.map((r) => (
                 <View key={r.studentMembershipId} style={{ gap: th.space[2], paddingVertical: th.space[2], borderTopWidth: 1, borderColor: th.border }}>
-                  <Row title={r.name} caption={r.ticket ?? r.code ?? undefined} />
+                  <Row title={r.name} caption={[r.ticket ?? r.code, r.hall ? (!r.hall.present ? t("examCell.sheetHallAbsent") : r.hall.answerBook ? t("examCell.sheetHallBook", { book: r.hall.answerBook }) : t("examCell.sheetHallNoBook")) : null].filter(Boolean).join(" · ") || undefined} />
                   {(sheet.parts ?? [null]).map((p) => {
                     const m = p ? r.parts?.find((x) => x.key === p.key) : { ...r, milli: r.externalMilli, carried: null };
                     if (!m) return null;

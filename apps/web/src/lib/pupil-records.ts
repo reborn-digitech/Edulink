@@ -18,6 +18,7 @@ import { schoolMark, uncheckedSchoolRefusal } from "./unchecked-school";
 import { pendingPenChange } from "./pen-changes";
 import { pendingRecordChange } from "./record-changes";
 import { categoriesOffered, categoryOnRecord, recordedCategory } from "./category-seat";
+import { collegeNumbersOf } from "./student-numbers";
 
 /**
  * The pupil record: the identity and admission details a certificate names.
@@ -141,7 +142,10 @@ export async function pupilRecordFor(ctx: ActiveContext, studentMembershipId: st
   const base = recordView(merged, enrolment?.rollNumber ?? null, enrolment?.repeating ?? null);
   // The student's own phone and email are the college office's and the student's own to read (decision 0002, 23 December 2026).
   const ownContact = viewer.canEdit || viewer.role === "STUDENT" ? { studentPhone: merged?.studentPhone ?? null, studentEmail: merged?.studentEmail ?? null } : {};
-  return { studentMembershipId, studentName: viewer.studentName, className: enrolment?.class.name ?? null, studentCode: viewer.studentCode, birthdate: viewer.birthdateKey, record: base && place ? { ...base, ...ownContact } : base, missing, missingForFiling: missingFilingFields(merged, place !== null), complete: missing.length === 0, canEdit: viewer.canEdit, canRequest: viewer.family, change: await pendingRecordChange(ctx, studentMembershipId), penEditable: ctx.role === "ADMIN" && !viewer.accountPen, penChange, penOnRecordOnly, penOnRecordAtCollege: (penOnRecordOnly || penCopyClearable) && mark!.college, ...(penCopyClearable ? { penCopyClearable: true } : {}), ...(place ? { collegeCategories: categoriesOffered(place.state)?.slice() ?? null } : {}) };
+  // The national numbers, the university's registration and a second programme: the office's and the student's own to read,
+  // and a guardian's who may open the record at all; never a teacher's (decision 0002, 24 December 2026).
+  const collegeNumbers = place && (viewer.canEdit || viewer.family) ? await collegeNumbersOf(viewer.schoolId, studentMembershipId, viewer.role) : null;
+  return { studentMembershipId, studentName: viewer.studentName, className: enrolment?.class.name ?? null, studentCode: viewer.studentCode, birthdate: viewer.birthdateKey, record: base && place ? { ...base, ...ownContact } : base, missing, missingForFiling: missingFilingFields(merged, place !== null), complete: missing.length === 0, canEdit: viewer.canEdit, canRequest: viewer.family, change: await pendingRecordChange(ctx, studentMembershipId), penEditable: ctx.role === "ADMIN" && !viewer.accountPen, penChange, penOnRecordOnly, penOnRecordAtCollege: (penOnRecordOnly || penCopyClearable) && mark!.college, ...(penCopyClearable ? { penCopyClearable: true } : {}), ...(place ? { collegeCategories: categoriesOffered(place.state)?.slice() ?? null } : {}), ...(collegeNumbers ? { collegeNumbers } : {}) };
 }
 
 /** A college's State, by its own address, which says which categories it picks from; null at a school or a junior college, whose record keeps the schools' list. */

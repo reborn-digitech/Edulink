@@ -89,7 +89,7 @@ const SELECT = {
   owner: { select: { status: true, leftAt: true, role: true, user: { select: { name: true, preferredName: true } } } },
   approval: { select: { ...LETTER, fileId: true } },
   filing: { select: FILING },
-  visit: { select: { title: true, framework: true } },
+  visit: { select: { title: true, framework: true, status: true } },
 } satisfies Prisma.CollegeApprovalPointSelect;
 type Row = Prisma.CollegeApprovalPointGetPayload<{ select: typeof SELECT }>;
 const NEAREST_FIRST = [{ dueOn: { sort: "asc", nulls: "last" } }, { receivedOn: "asc" }, { createdAt: "asc" }, { id: "asc" }] satisfies Prisma.CollegeApprovalPointOrderByWithRelationInput[];
@@ -159,7 +159,7 @@ async function pointViews(schoolId: string, rows: Row[], role: Role | null): Pro
       ? { of: "APPROVAL", id: p.approvalId!, label: letterLabel(t, p.approval, locale), href: role ? "/admin/approvals" : null }
       : p.filing
         ? { of: "FILING", id: p.filingId!, label: filingLabel(t, p.filing, departments), href: role ? (role === "PRINCIPAL" ? "/principal/accreditation" : "/iqac/documents") : null }
-        : { of: "VISIT", id: p.visitId!, label: p.visit?.title ?? "", href: role ? `/iqac/visits/${p.visitId}` : null };
+        : { of: "VISIT", id: p.visitId!, label: [p.visit?.title, p.visit?.status === "CANCELLED" ? t("peerVisit.statusCANCELLED") : null].filter(Boolean).join(" · "), href: role ? `/iqac/visits/${p.visitId}` : null };
     return { id: p.id, kind: p.kind, text: p.text, receivedOn: p.receivedOn, dueOn: p.dueOn, daysLeft: p.dueOn && !p.closedOn && !p.sentOn ? days(today, p.dueOn) : null, ...ownerOf(p, closed), reply: p.reply, replyFileId: p.replyFileId, sentOn: p.sentOn, result: p.result, closedOn: p.closedOn, attempt: attempts.get(p.id) ?? 1, parent };
   });
 }
@@ -216,12 +216,13 @@ export async function pointParents(ctx: ActiveContext, also?: { approvalId?: str
   const filing = { id: true, ...FILING } as const;
   const visit = { id: true, title: true, framework: true } as const;
   const standing = { schoolId: d.schoolId, state: { not: "WITHDRAWN" } };
+  const goingAhead = { schoolId: d.schoolId, status: { not: "CANCELLED" } };
   const [t, locale, letters, filings, visits] = await Promise.all([
     getT(),
     getLocale(),
     db.collegeApproval.findMany({ where: standing, orderBy: { createdAt: "desc" }, take: PARENTS_SHOWN.letters + 1, select: letter }),
     db.collegeFiling.findMany({ where: { schoolId: d.schoolId }, orderBy: { generatedAt: "desc" }, take: PARENTS_SHOWN.filings + 1, select: filing }),
-    db.peerTeamVisit.findMany({ where: { schoolId: d.schoolId }, orderBy: { fromDate: "desc" }, take: PARENTS_SHOWN.visits + 1, select: visit }),
+    db.peerTeamVisit.findMany({ where: goingAhead, orderBy: { fromDate: "desc" }, take: PARENTS_SHOWN.visits + 1, select: visit }),
   ]);
   const cut = letters.length > PARENTS_SHOWN.letters || filings.length > PARENTS_SHOWN.filings || visits.length > PARENTS_SHOWN.visits;
   letters.splice(PARENTS_SHOWN.letters);
@@ -229,7 +230,7 @@ export async function pointParents(ctx: ActiveContext, also?: { approvalId?: str
   visits.splice(PARENTS_SHOWN.visits);
   if (also?.approvalId && !letters.some((x) => x.id === also.approvalId)) letters.unshift(...(await db.collegeApproval.findMany({ where: { ...standing, id: also.approvalId }, select: letter })));
   if (also?.filingId && !filings.some((x) => x.id === also.filingId)) filings.unshift(...(await db.collegeFiling.findMany({ where: { schoolId: d.schoolId, id: also.filingId }, select: filing })));
-  if (also?.visitId && !visits.some((x) => x.id === also.visitId)) visits.unshift(...(await db.peerTeamVisit.findMany({ where: { schoolId: d.schoolId, id: also.visitId }, select: visit })));
+  if (also?.visitId && !visits.some((x) => x.id === also.visitId)) visits.unshift(...(await db.peerTeamVisit.findMany({ where: { ...goingAhead, id: also.visitId }, select: visit })));
   const departments = await departmentNames(d.schoolId, filings.map((f) => f.departmentId));
   return {
     letters: letters.map((a) => ({ value: `approvalId:${a.id}`, label: letterLabel(t, a, locale), asker: a.body as ApprovalBody })),
@@ -305,7 +306,8 @@ async function makePoint(tx: Tx, of: { schoolId: string; userId: string }, under
       ? await tx.collegeApproval.findFirst({ where: { ...where, state: { not: "WITHDRAWN" } }, select: { id: true } })
       : parent.field === "filingId"
         ? await tx.collegeFiling.findFirst({ where, select: { id: true } })
-        : await tx.peerTeamVisit.findFirst({ where, select: { id: true } });
+        : // A visit that was cancelled asked for nothing; what an earlier point of it is asked again still goes with it.
+          await tx.peerTeamVisit.findFirst({ where: { ...where, ...(point.followsId ? {} : { status: { not: "CANCELLED" } }) }, select: { id: true } });
   if (!there) throw new RuleRefusal("approvalPoints.refuseParent", 422, undefined, "approvalId");
   const text = oneBreak(point.text);
   if (text.length < 3) throw new RuleRefusal("approvalPoints.refuseText", 422, undefined, "text");

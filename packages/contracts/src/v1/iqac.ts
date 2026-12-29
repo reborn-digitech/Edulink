@@ -1,6 +1,8 @@
 import { z } from "zod";
 import { naacFrameworkSchema, naacFormulaIdSchema, NAAC_METRIC_KINDS, NAAC_WINDOWS } from "./naac";
 import { realDateKey } from "./calendar-keys";
+import { activityMoreSave, activityMoreView, activityPersonSchema } from "./activity-detail";
+import { citationSourceSchema, researchDetailKindSchema, researchDetailSchema, researcherIdsSchema } from "./research";
 
 /**
  * iqac: the IQAC module's coded lists and the shapes of its doors (module
@@ -272,7 +274,10 @@ export const iqacCycleSchema = z.object({
 });
 export type IqacCycle = z.infer<typeof iqacCycleSchema>;
 export const iqacCyclesSchema = z.object({ items: z.array(iqacCycleSchema), canEdit: z.boolean() });
-export const iqacCycleCreateSchema = z.object({ windowFrom: dayIn, windowTo: dayIn });
+/** `fromCycleId`: the earlier cycle whose written answers, their scores and typed figures the new one starts with. */
+export const iqacCycleCreateSchema = z.object({ windowFrom: dayIn, windowTo: dayIn, fromCycleId: z.string().min(1).max(60).optional() });
+export const iqacCycleDatesSchema = z.object({ windowFrom: dayIn, windowTo: dayIn });
+export const iqacCycleReopenSchema = z.object({ reason: z.string().trim().min(3).max(300) });
 
 /** A described question of the yearly report that has no place among the cycle's metrics: what the coordinator wrote, with no score. */
 export const iqacYearlyQuestionSchema = z.object({
@@ -332,7 +337,9 @@ export const iqacInputsSaveSchema = z.object({ values: z.array(z.object({ key: i
 
 export const iqacEvidenceUploadSchema = z.object({ fileId: z.string().min(1).max(200), title: z.string().trim().min(2).max(200) });
 export const iqacFileSchema = z.object({ fileId: z.string(), title: z.string(), uploadedAt: z.string().datetime(), by: z.string() });
-export const iqacFilesSchema = z.object({ items: z.array(iqacFileSchema) });
+export const iqacEvidenceQuerySchema = z.object({ page: z.coerce.number().int().min(1).max(10000).default(1) });
+/** `notShown`: how many older ones follow; `page` in the address asks for the next 200. */
+export const iqacFilesSchema = z.object({ items: z.array(iqacFileSchema), notShown: z.number().int().optional() });
 
 /* Registers ----------------------------------------------------------------- */
 
@@ -347,7 +354,36 @@ export const researchItemSaveSchema = z.object({
   fileId: z.string().max(200).nullable().default(null),
   /** An agreement's last day; kind MOU only. Null or left out: no end is said. */
   endsOn: dayIn.nullable().optional(),
+  /** One of the kinds that came later (RESEARCH_DETAIL_KINDS); it is the one kept, and `kind` is then the nearest old one. */
+  detailKind: researchDetailKindSchema.nullable().optional(),
+  /** A paper's journal, authors and identifiers, a patent's numbers and days, citations, a grant's agency. */
+  detail: researchDetailSchema.optional(),
+  /** The other teachers of the college on the entry. It counts once for the college and once for each of them. */
+  facultyIds: z.array(id).max(50).optional(),
+  /** Where the register holds this DOI already: put the teacher on that entry instead of refusing. */
+  joinDoi: z.boolean().optional(),
 });
+/** POST …/research/{itemId}: what is left out stays as it is; `detail` replaces the whole of what was said. */
+export const researchItemUpdateSchema = z.object({
+  kind: researchKindSchema.optional(),
+  detailKind: researchDetailKindSchema.nullable().optional(),
+  title: z.string().trim().min(3).max(400).optional(),
+  indexing: researchIndexingSchema.optional(),
+  year: z.number().int().min(1950).max(2100).optional(),
+  amountLakhs: z.number().min(0).max(100000).nullable().optional(),
+  departmentId: z.string().max(64).nullable().optional(),
+  /** A new file in the place of the old one. */
+  fileId: z.string().max(200).nullable().optional(),
+  endsOn: dayIn.nullable().optional(),
+  detail: researchDetailSchema.optional(),
+  /** Every teacher on the entry, the first one first. */
+  facultyIds: z.array(id).max(50).optional(),
+  /** The day the paper was retracted; null takes the mark off. */
+  retractedOn: dayIn.nullable().optional(),
+  /** The entry's `updatedAt` as it was read: a change made by somebody else since then is then refused (409) and not written over. */
+  seen: z.string().max(40).optional(),
+});
+export const researchItemCheckSchema = z.object({ checked: z.boolean(), seen: z.string().max(40).optional() });
 export const researchItemSchema = z.object({
   id: z.string(),
   kind: researchKindSchema,
@@ -363,6 +399,18 @@ export const researchItemSchema = z.object({
   endsOn: dateKey.nullable().optional(),
   /** How many activities were done under an agreement; kind MOU only. */
   activities: z.number().int().optional(),
+  /** The exact kind where it is one that came later; `kind` is then the nearest old one. */
+  detailKind: researchDetailKindSchema.optional(),
+  detail: researchDetailSchema.optional(),
+  /** Every teacher of the college on the entry, the first one first. */
+  faculty: z.array(z.object({ id: z.string(), name: z.string() })).optional(),
+  /** The day the quality desk last checked the entry as it stands; null: not checked since its last change. */
+  checkedOn: dateKey.nullable().optional(),
+  /** The paper was retracted that day: it stays on the list and leaves every count. */
+  retractedOn: dateKey.nullable().optional(),
+  canEdit: z.boolean().optional(),
+  canRemove: z.boolean().optional(),
+  updatedAt: z.string().datetime().optional(),
 });
 export const researchRegisterSchema = z.object({
   items: z.array(researchItemSchema),
@@ -371,6 +419,14 @@ export const researchRegisterSchema = z.object({
   scope: z.enum(["MINE", "DEPARTMENT", "COLLEGE"]),
   /** The agreements among the items with no activity under them: NAAC counts none of these. */
   agreementsNotCounted: z.number().int().optional(),
+  /** Whether the caller is the quality desk, which checks entries. */
+  canCheck: z.boolean().optional(),
+  notChecked: z.number().int().optional(),
+  retracted: z.number().int().optional(),
+  /** Patents by the calendar year of each step, from the days written on them. */
+  patentYears: z.array(z.object({ year: z.number().int(), filed: z.number().int(), published: z.number().int(), granted: z.number().int() })).optional(),
+  /** The latest count of each paper, added up by who counted; hIndex: so many papers were each cited at least that often. */
+  citations: z.array(z.object({ source: citationSourceSchema, papers: z.number().int(), count: z.number().int(), hIndex: z.number().int() })).optional(),
 });
 
 /** What an activity was besides its kind: a national day kept, which NAAC does not count as extension work, or work for inclusion, which has no kind of its own. There is no column for it: Activity.theme holds it, which only a capacity-building activity fills otherwise. It goes out in `mark` alone, never in `theme`, which an installed phone reads by the list of themes. */
@@ -393,8 +449,11 @@ export const activitySaveSchema = z.object({
   awareness: awarenessSubjectSchema.nullable().optional(),
   /** How long a course ran; asked of a VALUE_ADDED_COURSE, and of nothing else. */
   hours: z.number().min(0.5).max(5000).nullable().optional(),
+  ...activityMoreSave,
 });
-export const activitySchema = z.object({ id: z.string(), kind: activityKindSchema, title: z.string(), at: dateKey, participants: z.number().int(), staffParticipants: z.number().int(), theme: capacityThemeSchema.nullable(), departmentId: z.string().nullable(), fileId: z.string().nullable(), agreementId: z.string().nullable().optional(), mark: activityMarkSchema.nullable().optional(), hours: z.number().nullable().optional(), awareness: z.string().nullable().optional() });
+/** A correction carries the whole activity. The document, the department and what else was said of it stay as they are where they are left out. */
+export const activityChangeSchema = activitySaveSchema.extend({ version: z.string().min(1).max(100), fileId: z.string().min(1).max(200).nullable().optional(), departmentId: z.string().min(1).max(64).nullable().optional() });
+export const activitySchema = z.object({ id: z.string(), kind: activityKindSchema, title: z.string(), at: dateKey, participants: z.number().int(), staffParticipants: z.number().int(), theme: capacityThemeSchema.nullable(), departmentId: z.string().nullable(), fileId: z.string().nullable(), agreementId: z.string().nullable().optional(), mark: activityMarkSchema.nullable().optional(), hours: z.number().nullable().optional(), awareness: z.string().nullable().optional(), /** Who took part, by name. */ people: z.array(activityPersonSchema).optional(), ...activityMoreView });
 export const activitiesSchema = z.object({
   items: z.array(activitySchema),
   canEdit: z.boolean(),
@@ -404,6 +463,12 @@ export const activitiesSchema = z.object({
   staff: z.array(z.object({ id: z.string(), name: z.string() })).optional(),
   /** The courses among the items that NAAC does not count, as no run of them is known to have lasted 30 hours. */
   coursesNotCounted: z.number().int().optional(),
+  /** The faculty development programmes on the register said to have lasted fewer than five days: NAAC counts nobody for them. */
+  trainingsNotCounted: z.number().int().optional(),
+  /** The academic years with an activity, newest first; `year` in the address asks for one of them. */
+  years: z.array(z.number().int()).optional(),
+  /** How many older ones of what was asked are not among the items. */
+  notShown: z.number().int().optional(),
 });
 
 const committeeName = z.string().trim().min(3).max(200);
@@ -542,6 +607,8 @@ export const facultyRecordSchema = z.object({
   complete: z.boolean(),
   masterInEngineering: z.boolean().nullable().optional(),
   loadRelief: z.boolean().nullable().optional(),
+  /** The teacher's public researcher numbers (ORCID, Scopus…). */
+  researcherIds: researcherIdsSchema.optional(),
 });
 export const facultyRecordsSchema = z.object({ items: z.array(facultyRecordSchema), canEdit: z.boolean(), ratio: z.object({ students: z.number().int(), fullTime: z.number().int() }), /** A line for each teacher whose staff record and faculty record give a different designation or joining day, in the reader's language. */ recordsDiffer: z.array(missingLineSchema).optional() });
 
@@ -605,6 +672,8 @@ export const aqarViewSchema = z.object({
   canEdit: z.boolean(),
   /** Why nothing can be changed: the year's report is signed off or filed, or waits for the principal. */
   locked: z.enum(["SIGNED_OFF", "WITH_PRINCIPAL"]).nullable(),
+  /** No accreditation cycle holds the year, so what is typed with a cycle's figures has no place for it. */
+  noCycle: z.boolean().optional(),
   partA: aqarPartASchema,
   policyWords: z.number().int(),
   members: z.array(z.object({ name: z.string(), as: z.string() })),
@@ -815,7 +884,7 @@ export const filingFiledSchema = z.object({ fileId: z.string().max(200).nullable
 export const grievanceEscalateSchema = z.object({ note: z.string().trim().min(2).max(4000) });
 /** GET /api/v1/iqac/faculty-records/mine — a teacher's own record as the office keeps it; null until it does. */
 export const myFacultyProfileSchema = z
-  .object({ membershipId: z.string(), name: z.string(), role: z.string(), designation: z.string().nullable(), highestQualification: z.string().nullable(), netSetQualified: z.boolean(), apiScore: z.number(), fdps: z.number().int(), publications: z.number().int(), masterInEngineering: z.boolean().nullable().optional(), loadRelief: z.boolean().nullable().optional() })
+  .object({ membershipId: z.string(), name: z.string(), role: z.string(), designation: z.string().nullable(), highestQualification: z.string().nullable(), netSetQualified: z.boolean(), apiScore: z.number(), fdps: z.number().int(), publications: z.number().int(), masterInEngineering: z.boolean().nullable().optional(), loadRelief: z.boolean().nullable().optional(), /** The teacher's public researcher numbers (ORCID, Scopus…). */ researcherIds: researcherIdsSchema.optional() })
   .nullable();
 
 export type Voice = z.infer<typeof voiceSchema>;
@@ -833,7 +902,7 @@ export const facultyProfileSnapshotSchema = z.object({
   qualification: z.string(),
   netSetQualified: z.boolean(),
   experienceYears: z.number(),
-  research: z.array(z.object({ kind: z.string(), title: z.string(), year: z.number().int(), indexing: z.string() })),
+  research: z.array(z.object({ kind: z.string(), title: z.string(), year: z.number().int(), indexing: z.string(), /** The exact kind where it is one that came later. */ detailKind: z.string().optional() })),
 });
 export type FacultyProfileSnapshot = z.infer<typeof facultyProfileSnapshotSchema>;
 /**

@@ -150,11 +150,24 @@ describe("files, faculty photos and the thread (pure)", () => {
     expect(html).toMatch(/<li>Vikram Joshi<span>/);
   });
 
+  it("prints a member's post in the site's language, not by its code", () => {
+    const pages = CONFIG.pages.map((p) => ({ ...p, on: true }));
+    expect(renderSite({ ...CONFIG, pages }, DATA, "en", "FACULTY")).toContain("Asha Rao<span>Assistant professor, Physics</span>");
+    expect(renderSite({ ...CONFIG, pages }, DATA, "hi", "FACULTY")).toContain("Vikram Joshi<span>प्रोफ़ेसर, Chemistry</span>");
+    // One the dictionary does not know is printed as it stands, and one never kept leaves the department alone.
+    const other = { ...DATA, faculty: [{ ...DATA.faculty[0]!, designation: "Dean" }, { ...DATA.faculty[1]!, designation: "" }] };
+    const html = renderSite({ ...CONFIG, pages }, other, "en", "FACULTY");
+    expect(html).toContain("Asha Rao<span>Dean, Physics</span>");
+    expect(html).toContain("Vikram Joshi<span>Chemistry</span>");
+  });
+
   it("moves the nightly signature when a photo is set or a page leaves, and not otherwise", () => {
     const sig = refreshSignature(CONFIG, DATA);
     expect(refreshSignature(CONFIG, { ...DATA })).toBe(sig);
     expect(refreshSignature(CONFIG, { ...DATA, faculty: [DATA.faculty[0]!, { ...DATA.faculty[1]!, photo: { fileId: "f-v", alt: "V" } }] })).not.toBe(sig);
     expect(refreshSignature(CONFIG, { ...DATA, faculty: [DATA.faculty[1]!] })).not.toBe(sig);
+    // A promotion too, or the site would go on printing the old post.
+    expect(refreshSignature(CONFIG, { ...DATA, faculty: [{ ...DATA.faculty[0]!, designation: "ASSOCIATE_PROFESSOR" }, DATA.faculty[1]!] })).not.toBe(sig);
   });
 
   it("quotes the thread under a reply, newest first, the enquirer's own message last, every line marked", () => {

@@ -222,7 +222,7 @@ const FLAT: Record<string, string> = {
 };
 
 /** Paths under these prefixes whose second segment is an id, and the screen and param that id becomes. */
-const BY_ID: { prefix: string; pathname: string; param: string; not?: string[] }[] = [
+const BY_ID: { prefix: string; pathname: string; param: string; not?: string[]; /** Of the address's query, what the screen reads too. */ keep?: string }[] = [
   { prefix: "/teacher/assignments/", pathname: "/(app)/assignment", param: "assignmentId", not: ["new"] },
   { prefix: "/explore/", pathname: "/(app)/school", param: "schoolId" },
   { prefix: "/vacancies/", pathname: "/(app)/vacancy", param: "postingId" },
@@ -238,8 +238,10 @@ const BY_ID: { prefix: string; pathname: string; param: string; not?: string[] }
   { prefix: "/exam-cell/sessions/", pathname: "/(app)/exam-session", param: "sessionId" },
   { prefix: "/placement/drives/", pathname: "/(app)/placement-drive", param: "driveId" },
   // TA-499: a lecture to cover, a course file reviewed, a certificate issued, a pupil's record or fees to see.
+  // A hall opened again for its invigilator (24 Dec 2026).
+  { prefix: "/faculty/exams/halls/", pathname: "/(app)/exam-hall", param: "examRoomId" },
   { prefix: "/faculty/lectures/", pathname: "/(app)/lecture", param: "id" },
-  { prefix: "/faculty/offerings/", pathname: "/(app)/offering", param: "id" },
+  { prefix: "/faculty/offerings/", pathname: "/(app)/offering", param: "id", keep: "tab" },
   { prefix: "/certificates/", pathname: "/(app)/certificate", param: "id" },
   { prefix: "/admin/records/", pathname: "/(app)/pupil-record", param: "membershipId" },
   { prefix: "/admin/approvals/", pathname: "/(app)/approval", param: "approvalId", not: ["new", "points", "aicte"] },
@@ -272,7 +274,7 @@ export function screenFor(url: string, role?: RoleCode | null): ScreenTarget | n
   for (const rule of BY_ID) {
     if (!p.startsWith(rule.prefix)) continue;
     const rest = p.slice(rule.prefix.length).split("/");
-    if (rest.length === 1 && rest[0] && !(rule.not ?? []).includes(rest[0])) return { pathname: rule.pathname, params: { [rule.param]: rest[0] } };
+    if (rest.length === 1 && rest[0] && !(rule.not ?? []).includes(rest[0])) return { pathname: rule.pathname, params: { ...(rule.keep && q[rule.keep] ? { [rule.keep]: q[rule.keep]! } : {}), [rule.param]: rest[0] } };
   }
   if (p.startsWith("/remarks/c/") && seg[3]) return { pathname: "/(app)/messages/room", params: { conversationId: seg[3] } };
   if (p.startsWith("/remarks/") && seg[2] && seg.length === 3) return { pathname: "/(app)/messages/thread", params: { threadId: seg[2] } };

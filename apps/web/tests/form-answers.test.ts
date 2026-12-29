@@ -128,13 +128,17 @@ describe("the panels answer in place (A3-journeys-27)", () => {
     ["app/(app)/admin/inventory/assets/page.tsx", ["createAssetAction"]],
     ["app/(app)/admin/payroll/salaries/page.tsx", ["saveSalaryAction"]],
     ["app/(app)/admin/payroll/runs/[month]/page.tsx", ["editSlipAction"]],
+    // What an officer types of a camp, and of a breakage in a laboratory (24 Dec 2026).
+    ["components/stream-records/corps-page.tsx", ["enrolCorpsAction", "mine ? changeCorpsActivityAction : corpsActivityAction"]],
+    ["app/(app)/duties/lab/page.tsx", ["labBreakageAction"]],
     ["app/(app)/duties/teaching-practice/page.tsx", ["practiceSchoolAction", "practicePostingAction", "cancelPracticePostingAction", "lessonObservationAction"]],
   ];
   it.each(PANELS)("%s posts through <ActionForm>, which keeps the values and puts the refusal by its box", (file, actions) => {
     const text = read(file);
     for (const action of actions) {
-      expect(text).toContain(`<ActionForm action={${action}}`);
-      expect(text).not.toContain(`<form action={${action}}`);
+      const posts = text.match(/<(?:ActionForm|form)\b[^>]*?action=\{[^}]*\}/g)!.filter((x) => x.endsWith(`action={${action}}`));
+      expect(posts.map((x) => x.split(/\s/)[0])).toEqual(posts.map(() => "<ActionForm"));
+      expect(posts.length).toBeGreaterThan(0);
     }
   });
 
@@ -153,7 +157,7 @@ describe("the panels answer in place (A3-journeys-27)", () => {
     ["app/(app)/principal/staff/actions.ts", ["headDutyAction"]],
     ["app/(app)/admin/inventory/actions.ts", ["recordPurchaseAction", "createAssetAction"]],
     ["app/(app)/admin/payroll/actions.ts", ["saveSalaryAction", "editSlipAction"]],
-    ["app/(app)/duties/actions.ts", ["practiceSchoolAction", "practicePostingAction", "cancelPracticePostingAction", "lessonObservationAction"]],
+    ["app/(app)/duties/actions.ts", ["practiceSchoolAction", "practicePostingAction", "cancelPracticePostingAction", "lessonObservationAction", "labBreakageAction", "enrolCorpsAction", "corpsActivityAction", "changeCorpsActivityAction"]],
   ];
   it.each(ACTIONS)("%s answers a FormState instead of redirecting", (file, actions) => {
     const text = read(file);
@@ -323,6 +327,9 @@ describe("answerForm: what every converted action hands its form", () => {
   it("done with nothing to say starts the form clean with no toast; a library's own sentence is said as written", async () => {
     expect(await answerForm({ ok: true, n: 2 }, new FormData(), async () => null)).toEqual({ ok: true, n: 3 });
     expect(await answerForm(FORM_IDLE, new FormData(), async () => ({ text: "3 rows read" }))).toEqual({ ok: true, message: "3 rows read", n: 1 });
+    // One that names a line to put right stays on the page: a message is gone in seconds.
+    expect(await answerForm(FORM_IDLE, new FormData(), async () => ({ text: "Line 3 was not read", stays: true }))).toEqual({ ok: true, note: "Line 3 was not read", n: 1 });
+    expect(await answerForm(FORM_IDLE, new FormData(), async () => ({ text: "3 rows read", stays: false }))).toEqual({ ok: true, message: "3 rows read", n: 1 });
   });
 });
 

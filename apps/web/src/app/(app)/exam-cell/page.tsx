@@ -17,6 +17,7 @@ import { DateField, SelectField, TextField } from "@/components/ui/field";
 import { ActionForm } from "@/components/ui/action-form";
 import { DateTimeField } from "@/components/ui/date-time-field";
 import { FileField } from "@/components/ui/file-field";
+import { CorrectionsCard } from "@/components/academics/corrections";
 import { CellOff, Flash, Hidden, SESSION_STATUS_KEY, KIND_KEY, day, daysLine } from "@/components/exam-cell/parts";
 import { createSessionAction, decideGraceAction, signatureAction } from "./actions";
 
@@ -37,7 +38,7 @@ export default async function ExamCellPage({ searchParams }: { searchParams: Pro
   const [t, locale, on, kind] = await Promise.all([getT(), getLocale(), isModuleOn(ctx.schoolId, "EXAMS"), institutionKindOf(ctx.schoolId)]);
   const { ok, error } = await searchParams;
   if (!on) return <CellOff t={t} college={isCollegeKind(kind)} />;
-  const [home, again] = await Promise.all([examCellHome(ctx), attendAgainShown(ctx.schoolId)]);
+  const [home, again, corrections] = await Promise.all([examCellHome(ctx), attendAgainShown(ctx.schoolId), CorrectionsCard({ ctx })]);
   return (
     <div className="space-y-5">
       <PageHeader
@@ -96,6 +97,8 @@ export default async function ExamCellPage({ searchParams }: { searchParams: Pro
           </CardBody>
         </Card>
       ) : null}
+
+      {corrections}
 
       <Card>
         <CardHeader icon={<ExamIcon weight="duotone" className="size-5" />} title={t("examCell.sessionsTitle")} />

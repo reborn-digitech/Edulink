@@ -10,6 +10,7 @@ import { ModuleOff } from "@/components/module-off";
 import { LINK, ModuleFlash, NUM, TD, TH } from "@/components/module-flash";
 import { LoadWords, TeachersNeeded, TeachersNotes } from "@/components/academics/load";
 import { partRatesLine } from "@/components/exam-cell/course-parts";
+import { CorrectionsCard } from "@/components/academics/corrections";
 import { ChangeLink } from "@/components/academics/entry-edit";
 import { OfferingEdit, OfferingForm } from "@/components/academics/offering-form";
 import { SubstitutionBoard } from "@/components/academics/substitution-board";
@@ -86,6 +87,7 @@ export default async function HodHomePage({ searchParams }: { searchParams: Prom
           <StatTile className="h-full" label={t("academics.statCondonations")} value={home.condonationsWaiting} tone={home.condonationsWaiting ? "warn" : "neutral"} />
         </Link>
       </div>
+      <CorrectionsCard ctx={ctx} />
       <Card>
         <CardHeader icon={<ChalkboardTeacherIcon weight="duotone" className="size-5" />} title={t("academics.deptOfferingsTitle")} description={t("academics.deptOfferingsBody")} />
         <CardBody className="space-y-4">

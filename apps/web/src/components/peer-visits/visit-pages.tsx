@@ -13,7 +13,7 @@ import type { PointCount } from "@/lib/iqac-filings";
 import { formatDateKey } from "@/lib/dates";
 import { labelSaid } from "@/lib/said";
 import type { Translate, TranslationKey } from "@/lib/i18n/dictionary";
-import { addEvidenceAction, addScheduleAction, createVisitAction, removeItemAction, setVisitStatusAction } from "@/app/(app)/iqac/visits/actions";
+import { addEvidenceAction, addScheduleAction, createVisitAction, editVisitAction, removeItemAction, setVisitStatusAction } from "@/app/(app)/iqac/visits/actions";
 
 /**
  * THE PEER-TEAM VISIT FILE on the web (R-2, 5 Oct 2026), drawn the same for
@@ -26,6 +26,7 @@ const LINK = "font-medium text-accent-strong hover:underline";
 const TH = "px-3 py-2 text-xs font-semibold uppercase tracking-wide text-fg-muted";
 const TD = "px-3 py-2 align-top";
 export const LINK_KIND_KEY: Record<EvidenceLinkKind, TranslationKey> = { FILING: "peerVisit.linkFILING", FILE: "peerVisit.linkFILE", METRIC: "peerVisit.linkMETRIC", WORKSHEET: "peerVisit.linkWORKSHEET", LINK: "peerVisit.linkLINK", NOTE: "peerVisit.linkNOTE" };
+const STATUS_TONE = { PLANNED: "neutral", DONE: "ok", CANCELLED: "warn" } as const;
 const hhmm = (m: number | null) => (m === null ? "" : `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`);
 
 /** The programme an NBA visit is for; one that names none is the department's. */
@@ -58,7 +59,8 @@ export function VisitListView({ list, base, t, locale, thisYear }: { list: Visit
                   {visitedOf(v, t)}
                   <span className="text-fg-muted">{`${formatDateKey(v.fromDate, { dateStyle: "medium" }, locale)} – ${formatDateKey(v.toDate, { dateStyle: "medium" }, locale)}`}</span>
                   <span className="text-fg-muted">{t("peerVisit.counts", { slots: v.scheduleCount, lines: v.evidenceCount })}</span>
-                  <Badge tone={v.status === "DONE" ? "ok" : "neutral"}>{v.status === "DONE" ? t("peerVisit.statusDONE") : t("peerVisit.statusPLANNED")}</Badge>
+                  <Badge tone={STATUS_TONE[v.status]}>{t(`peerVisit.status${v.status}` as const)}</Badge>
+                  {v.cancelledReason ? <span className="basis-full text-fg">{t("peerVisit.cancelledLine", { reason: v.cancelledReason })}</span> : null}
                   {v.outcome ? <span className="line-clamp-2 basis-full text-fg">{`${t("peerVisit.outcome")}: ${v.outcome}`}</span> : null}
                 </li>
               ))}
@@ -116,7 +118,11 @@ export function VisitListView({ list, base, t, locale, thisYear }: { list: Visit
   );
 }
 
-export function VisitFileView({ v, base, t, locale, today, points }: { v: VisitDetail; base: string; t: Translate; locale: string; today: string; points?: PointCount }) {
+export function VisitFileView({ v: visit, base, t, locale, today, points }: { v: VisitDetail; base: string; t: Translate; locale: string; today: string; points?: PointCount }) {
+  const calledOff = visit.status === "CANCELLED";
+  // A visit called off is only read, until it is put back.
+  const v = calledOff ? { ...visit, canEdit: false } : visit;
+  const team = v.team.map((m) => (m.role ? `${m.name}, ${m.role}` : m.name)).join("\n");
   const days: string[] = [];
   for (let d = v.fromDate; d <= v.toDate && days.length < 8; ) {
     days.push(d);
@@ -128,16 +134,32 @@ export function VisitFileView({ v, base, t, locale, today, points }: { v: VisitD
     <>
       <input type="hidden" name="visitId" value={v.id} />
       <input type="hidden" name="base" value={base} />
+      <input type="hidden" name="statusWas" value={v.status} />
     </>
   );
   return (
     <div className="space-y-5">
+      {calledOff ? (
+        <Card data-testid="visit-called-off">
+          <CardBody className="space-y-3 pt-5 text-sm">
+            <p className="font-medium">{t("peerVisit.cancelledLine", { reason: v.cancelledReason ?? "" })}</p>
+            <p className="text-fg-muted">{t("peerVisit.cancelledNote")}</p>
+            {visit.canEdit ? (
+              <ActionForm action={setVisitStatusAction}>
+                {hidden}
+                <input type="hidden" name="status" value="PLANNED" />
+                <Button type="submit" variant="secondary">{t("peerVisit.putBack")}</Button>
+              </ActionForm>
+            ) : null}
+          </CardBody>
+        </Card>
+      ) : null}
       <div className="flex flex-wrap items-center gap-3 text-sm">
         <Badge tone="accent">{v.framework}</Badge>
         {v.departmentName ? <span>{v.departmentName}</span> : null}
         {visitedOf(v, t)}
         <span>{t("peerVisit.yearLine", { year: v.year })}</span>
-        <Badge tone={v.status === "DONE" ? "ok" : "neutral"}>{v.status === "DONE" ? t("peerVisit.statusDONE") : t("peerVisit.statusPLANNED")}</Badge>
+        <Badge tone={STATUS_TONE[v.status]}>{t(`peerVisit.status${v.status}` as const)}</Badge>
         <a className={LINK} href={`/api/v1/iqac/visits/${v.id}/export`}>{t("peerVisit.export")}</a>
       </div>
       {v.team.length ? <p className="text-sm">{t("peerVisit.teamLine", { team: v.team.map((m) => (m.role ? `${m.name} (${m.role})` : m.name)).join(", ") })}</p> : null}
@@ -302,6 +324,27 @@ export function VisitFileView({ v, base, t, locale, today, points }: { v: VisitD
         </CardBody>
       </Card>
 
+      {v.canEdit ? (
+        <Card data-testid="visit-edit">
+          <CardHeader title={t("peerVisit.editTitle")} description={t("peerVisit.editIntro")} />
+          <CardBody>
+            <ActionForm action={editVisitAction} className="grid gap-3 sm:grid-cols-2">
+              {hidden}
+              {Object.entries({ title: v.title, fromDate: v.fromDate, toDate: v.toDate, team }).map(([k, was]) => (
+                <input key={k} type="hidden" name={`${k}Was`} value={was} />
+              ))}
+              <TextField name="title" label={t("peerVisit.fieldTitle")} required minLength={2} maxLength={160} defaultValue={v.title} className="sm:col-span-2" />
+              <DateField name="fromDate" label={t("peerVisit.fieldFrom")} required defaultValue={v.fromDate} />
+              <DateField name="toDate" label={t("peerVisit.fieldTo")} required defaultValue={v.toDate} />
+              <TextAreaField name="team" label={t("peerVisit.fieldTeam")} hint={t("peerVisit.fieldTeamHint")} maxLength={3000} defaultValue={team} className="sm:col-span-2" />
+              <div className="sm:col-span-2">
+                <Button type="submit" variant="secondary">{t("common.save")}</Button>
+              </div>
+            </ActionForm>
+          </CardBody>
+        </Card>
+      ) : null}
+
       <AfterVisit v={v} base={base} t={t} locale={locale} today={today} points={points} />
 
       {v.canEdit ? (
@@ -310,6 +353,21 @@ export function VisitFileView({ v, base, t, locale, today, points }: { v: VisitD
           <input type="hidden" name="status" value={v.status === "DONE" ? "PLANNED" : "DONE"} />
           <Button type="submit" variant="secondary">{v.status === "DONE" ? t("peerVisit.markPlanned") : t("peerVisit.markDone")}</Button>
         </ActionForm>
+      ) : null}
+
+      {/* A visit with a report or an outcome took place: updateVisit refuses to call it off. */}
+      {v.canEdit && !v.reportOn && !v.reportHeld && !v.outcome ? (
+        <Card data-testid="visit-cancel">
+          <CardHeader title={t("peerVisit.cancelTitle")} description={t("peerVisit.cancelIntro")} />
+          <CardBody>
+            <ActionForm action={setVisitStatusAction} className="space-y-3">
+              {hidden}
+              <input type="hidden" name="status" value="CANCELLED" />
+              <TextField name="cancelledReason" label={t("peerVisit.cancelReason")} required minLength={3} maxLength={300} />
+              <Button type="submit" variant="secondary">{t("peerVisit.cancelButton")}</Button>
+            </ActionForm>
+          </CardBody>
+        </Card>
       ) : null}
     </div>
   );

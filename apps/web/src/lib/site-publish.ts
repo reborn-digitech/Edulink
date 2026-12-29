@@ -274,9 +274,9 @@ export function languagesOf(config: SiteConfig): SiteLanguage[] {
  */
 export function refreshSignature(config: SiteConfig, data: SiteData): string {
   const events = (data.events ?? []).map((e) => `${e.startKey}:${e.endKey}:${e.title}`).join(",");
-  // website-three (17 Oct 2026): the faculty pages published and their photos, so a page taken down or a photo withdrawn
+  // website-three (17 Oct 2026): the faculty pages published, their photos and posts, so a page taken down or a photo withdrawn
   // leaves the live site at the next refresh (and at once: faculty-profile.ts asks for this school's refresh).
-  const faculty = data.faculty.map((f) => `${f.name}:${f.photo?.fileId ?? ""}`).join(",");
+  const faculty = data.faculty.map((f) => `${f.name}:${f.photo?.fileId ?? ""}:${f.designation}`).join(",");
   // TA-224: the news shown and every file the pages make public, so a post taken down (or a picture whose post left the
   // site) leaves the live site at the next refresh, and at once where the takedown asks for it (refreshSchoolSite).
   const news = data.news.map((n) => n.id).join(",");

@@ -482,6 +482,107 @@ export const admissionFeeBodySchema = z.object({ amountPaise: z.number().int().m
 export const collegeOfferBodySchema = z.object({ feeStructureId: id.optional() });
 export const collegeSupernumeraryBodySchema = z.object({ reason: trimmed(3, 300) });
 export const collegeAdmitBodySchema = z.object({ prn: z.string().trim().max(40).optional(), apaarId: z.string().trim().regex(/^\d{12}$/).optional(), abcId: z.string().trim().regex(/^\d{12}$/).optional(), /** The category, seat and own number, where the application still lacks them. */ socialCategory: socialCategorySchema.optional(), seatKind: seatKindSchema.optional(), seatShare: seatShareSchema.nullable().optional(), studentPhone: studentPhoneSchema.optional() });
+/* National numbers, the university's registration of a student, and a second programme elsewhere (24 December 2026).
+ * Read by the office and the student, and never by the assistant (decision 0002). */
+/** How the second programme is taught there: in class, by distance, or online. */
+export const OTHER_PROGRAMME_MODES = ["REGULAR", "DISTANCE", "ONLINE"] as const;
+export const UNIVERSITY_RESULTS = ["ELIGIBLE", "PROVISIONAL", "NOT_ELIGIBLE"] as const;
+/** Where a student's registration stands. NUMBERED: the number is on record and nothing was written of how it came. */
+export const UNIVERSITY_STATES = ["NOT_SENT", "WAITING", "OBJECTION", "ELIGIBLE", "PROVISIONAL", "NOT_ELIGIBLE", "NUMBERED"] as const;
+export const UNIVERSITY_STEPS = ["SENT", "OBJECTION", "REPLY", "RESULT"] as const;
+/** The most students one step is written for: a division, or a page of the list. */
+export const UNIVERSITY_STEP_MOST = 300;
+const MOST_OBJECTIONS = 20;
+
+export const otherProgrammeSchema = z.object({ name: trimmed(2, 160), institution: trimmed(2, 160), mode: z.enum(OTHER_PROGRAMME_MODES), /** The day the office saw that the hours do not clash; null: not seen. */ hoursClearOn: dateKey.nullable() });
+export type OtherProgramme = z.infer<typeof otherProgrammeSchema>;
+/** One objection of the university with the college's answer. It is open while `repliedOn` is null. */
+export const universityObjectionSchema = z.object({ on: realDateKey, text: trimmed(3, 600), repliedOn: realDateKey.nullable(), reply: z.string().trim().max(600) });
+export type UniversityObjection = z.infer<typeof universityObjectionSchema>;
+const readObjection = z.object({ on: z.string(), text: z.string(), repliedOn: z.string().nullable(), reply: z.string() });
+export const universityRegistrationSchema = z.object({ state: z.enum(UNIVERSITY_STATES), sentOn: dateKey.nullable(), reference: z.string().nullable(), objections: z.array(readObjection), result: z.enum(UNIVERSITY_RESULTS).nullable(), resultOn: dateKey.nullable(), /** Sent back with a correction, so that two people do not write over each other. */ updatedAt: iso.nullable(),
+  /** What the university said for programmes the student was in before, the last one last. Read only. */
+  earlier: z.array(z.object({ programmeCode: z.string(), sentOn: z.string().nullable(), reference: z.string().nullable(), objections: z.array(readObjection), result: z.enum(UNIVERSITY_RESULTS).nullable(), resultOn: z.string().nullable() })).optional(),
+});
+export type UniversityRegistrationView = z.infer<typeof universityRegistrationSchema>;
+
+/** On a college student's record (certificates.ts, pupilRecordViewSchema): the three numbers, the registration and the second programme. */
+export const collegeNumbersSchema = z.object({
+  prn: z.string().nullable(),
+  apaarId: z.string().nullable(),
+  abcId: z.string().nullable(),
+  otherProgramme: otherProgrammeSchema.nullable(),
+  university: universityRegistrationSchema,
+  /** True for the college's admin, who writes them; the head, the student and a guardian who may open the record read. */
+  canEdit: z.boolean(),
+});
+export type CollegeNumbers = z.infer<typeof collegeNumbersSchema>;
+
+const listQuery = { programmeId: id.optional(), divisionId: id.optional(), q: z.string().trim().max(80).optional(), page: z.coerce.number().int().min(1).max(1000).optional() };
+const divisionPick = z.object({ id: z.string(), name: z.string(), programmeId: z.string() });
+const listedStudent = { studentMembershipId: z.string(), name: z.string(), studentCode: z.string().nullable(), programmeCode: z.string().nullable(), divisionName: z.string().nullable(), rollNumber: z.number().int().nullable(), prn: z.string().nullable() };
+const listed = { total: z.number().int(), page: z.number().int(), pages: z.number().int(), canEdit: z.boolean(), programmes: z.array(z.object({ id: z.string(), code: z.string() })), divisions: z.array(divisionPick) };
+
+/** GET /api/v1/admin/records/numbers. FAILED: whose credits could not go to the credit bank for want of the number, those who have left among them. */
+export const NUMBERS_SHOW = ["MISSING", "FAILED", "ALL"] as const;
+export const studentNumbersQuerySchema = z.object({ ...listQuery, show: z.enum(NUMBERS_SHOW).optional() });
+export const studentNumbersListSchema = z.object({
+  counts: z.object({ students: z.number().int(), noApaar: z.number().int(), noAbc: z.number().int(), creditsFailed: z.number().int() }),
+  rows: z.array(z.object({ ...listedStudent, apaarId: z.string().nullable(), abcId: z.string().nullable(), left: z.boolean(), creditsFailed: z.number().int() })),
+  ...listed,
+});
+export type StudentNumbersList = z.infer<typeof studentNumbersListSchema>;
+/** POST /api/v1/admin/records/numbers/{membershipId}: one student. A blank takes a number back, null the second programme; what is left out stays. */
+export const studentNumbersSaveSchema = z.object({
+  apaarId: z.string().trim().max(24).optional(),
+  abcId: z.string().trim().max(24).optional(),
+  /** The two numbers as the page that sends them read them: one left as it was read is not written, and one that somebody has changed since is not written over. */
+  was: z.object({ apaarId: z.string().nullable(), abcId: z.string().nullable() }).optional(),
+  otherProgramme: z.object({ name: trimmed(2, 160), institution: trimmed(2, 160), mode: z.enum(OTHER_PROGRAMME_MODES), hoursClear: z.boolean() }).nullable().optional(),
+});
+export type StudentNumbersSave = z.infer<typeof studentNumbersSaveSchema>;
+/** POST /api/v1/admin/records/numbers: a class pasted; each line a roll number (of `divisionId`), a PRN or a college code, then the APAAR and the credit bank's number. */
+export const studentNumbersSheetSchema = z.object({ text: z.string().max(400_000), divisionId: id.optional(), preview: z.boolean().optional() });
+
+/** What a paste or a step did, or would do: each student by name, and each line refused with its reason. */
+export const studentLinesResultSchema = z.object({
+  preview: z.boolean(),
+  changed: z.number().int(),
+  unchanged: z.number().int(),
+  lines: z.array(z.object({ line: z.number().int().nullable(), studentMembershipId: z.string(), name: z.string(), studentCode: z.string().nullable(), prn: z.string().nullable().optional(), apaarId: z.string().nullable().optional(), abcId: z.string().nullable().optional(), result: z.enum(UNIVERSITY_RESULTS).nullable().optional(), /** Terms whose credits wait for the credit bank again. */ creditsBack: z.number().int().optional() })),
+  refused: z.array(z.object({ line: z.number().int().nullable(), studentMembershipId: z.string().nullable(), name: z.string().nullable(), reason: z.string() })),
+});
+export type StudentLinesResult = z.infer<typeof studentLinesResultSchema>;
+
+/** GET /api/v1/admin/records/university. NO_NUMBER: eligible, for now or for good, and no number yet. */
+export const UNIVERSITY_SHOW = ["NOT_SENT", "WAITING", "OBJECTION", "PROVISIONAL", "NOT_ELIGIBLE", "NO_NUMBER", "ALL"] as const;
+export const universityQuerySchema = z.object({ ...listQuery, show: z.enum(UNIVERSITY_SHOW).optional() });
+export const universityListSchema = z.object({
+  counts: z.object({ students: z.number().int(), notSent: z.number().int(), waiting: z.number().int(), objection: z.number().int(), provisional: z.number().int(), notEligible: z.number().int(), noNumber: z.number().int() }),
+  rows: z.array(z.object({ ...listedStudent, state: z.enum(UNIVERSITY_STATES), sentOn: dateKey.nullable(), reference: z.string().nullable(), /** The last objection, open or answered. */ objection: readObjection.nullable(), /** The decision itself, which the state does not say while an objection made after it is open. */ result: z.enum(UNIVERSITY_RESULTS).nullable(), resultOn: dateKey.nullable() })),
+  ...listed,
+});
+export type UniversityList = z.infer<typeof universityListSchema>;
+/** POST /api/v1/admin/records/university: one step for the students named. SENT takes `reference`, OBJECTION and REPLY take `text`, RESULT takes `result`. */
+export const universityStepSchema = z.object({ step: z.enum(UNIVERSITY_STEPS), studentMembershipIds: z.array(id).min(1).max(UNIVERSITY_STEP_MOST), on: realDateKey, reference: z.string().trim().max(80).optional(), text: z.string().trim().max(600).optional(), result: z.enum(UNIVERSITY_RESULTS).optional() });
+export type UniversityStep = z.infer<typeof universityStepSchema>;
+/** POST /api/v1/admin/records/university/sheet: each line a roll number, PRN or college code, then the number the university gave, then its answer where the line says one (dated `on`). */
+export const universitySheetSchema = z.object({ text: z.string().max(400_000), divisionId: id.optional(), on: realDateKey.optional(), preview: z.boolean().optional() });
+/** POST /api/v1/admin/records/university/{membershipId}: one student's registration written whole, to correct it or take a step back. `updatedAt` as it was read. */
+export const universitySaveSchema = z.object({
+  sentOn: realDateKey.nullable(),
+  reference: z.string().trim().max(80).nullable(),
+  objections: z.array(universityObjectionSchema).max(MOST_OBJECTIONS),
+  result: z.enum(UNIVERSITY_RESULTS).nullable(),
+  resultOn: realDateKey.nullable(),
+  /** The number the university gave; a blank takes it back; left out, it stays. */
+  prn: z.string().trim().max(40).optional(),
+  /** The number as the page read it, as `was` of the two national numbers. */
+  prnWas: z.string().nullable().optional(),
+  updatedAt: iso.nullable(),
+});
+export type UniversitySave = z.infer<typeof universitySaveSchema>;
+
 export const collegeAdmittedSchema = z.object({ studentMembershipId: z.string(), studentCode: z.string(), enrolmentId: z.string(), demands: z.number().int(), receiptSerial: z.string().nullable() });
 export const collegeCancelBodySchema = z.object({ reason: trimmed(3, 300),
   /** The refund follows the round's rule and days, so none need be sent; a rule or a day that is not the round's is refused. */

@@ -270,6 +270,10 @@ const TAKEN_OUT: readonly { door: RegExp; fields: readonly string[]; holding?: r
   { door: /^\/api\/v1\/exam-cell(?:\/sessions\/\{sessionId\})?$/, holding: ["rule"], fields: ["reason", "decisionNote"] },
   // Why a result is held back, or a paper was never sat: an open case of unfair means, and a student debarred for one, are among the reasons. That it is so, and in which examination, is read.
   { door: /^\/api\/v1\/exam-cell\/(?:mine|after|sessions\/\{sessionId\}\/(?:results|missed-papers))$/, holding: ["released", "sessionName", "threshold"], fields: ["reason"] },
+  // A student's national number, beside the credits that go to the credit bank under it.
+  { door: /^\/api\/v1\/exam-cell\/after$/, fields: ["apaarId"] },
+  // Why an internal mark is corrected, and why that was refused: a student's illness on the day of the test as often as a slip of the pen.
+  { door: /^\/api\/v1\/academics\/internal\/corrections$/, fields: ["reason", "decisionNote"] },
   // Why a person's access was paused, or an expert's pay.
   { door: /^\/api\/v1\/admin\/(?:people|alumni)$/, fields: ["suspendedReason", "muteReason"] },
   { door: /^\/api\/v1\/expert\/payout$/, fields: ["note"] },
@@ -282,11 +286,16 @@ const TAKEN_OUT: readonly { door: RegExp; fields: readonly string[]; holding?: r
   { door: /^\/api\/v1\/college\/admissions\/(?:applications|refund-exceptions)(?:\/\{|$)/, holding: ["askedAt"], fields: ["reason", "note"] },
   // The numbers a person is paid and taxed by, even their last digits. A GSTIN holds the whole PAN.
   { door: /^\/api\/v1\/(?:admin\/payroll\/(?:salaries|runs\/\{month\})|expert\/(?:payout|invoices)|gigs\/questions|iqac\/faculty-records)$/, fields: ["bankLast4", "bankIfsc", "ifsc", "bankName", "upiId", "upiMasked", "panLast4", "pfUan", "esiNumber", "gstin"] },
+  // The contact of a person at the host of an internship, who is not of the college, why one was cancelled, and what the teacher noted on a visit.
+  { door: /^\/api\/v1\/(?:placement\/internships|student\/placement|family\/placement)$/, fields: ["host", "cancelledReason"] },
+  { door: /^\/api\/v1\/(?:placement\/internships|student\/placement|family\/placement)$/, holding: ["mode"], fields: ["note"] },
+  // Why a paper was retracted, in the words of whoever wrote it: it may speak of misconduct. That it was, and when, is read.
+  { door: /^\/api\/v1\/iqac\/research$/, fields: ["retractedReason"] },
   // Why a student has an outside mentor, in the words of whoever asked for one.
   { door: /^\/api\/v1\/shared\/mentoring$/, fields: ["purpose"] },
   // A notice's second line may be any of these: the words a leave was refused with, a mentor's message, why messages were paused, the last digits of a new bank account, which pupil may be struggling. Its title and its day are read, but for the titles that say such a thing themselves.
   { door: /^\/api\/v1\/shared\/notifications$/, fields: ["body"] },
-  { door: /^\/api\/v1\/shared\/notifications$/, titled: ["examCell.notifyMalpractice", "duties.examSquad.notifyFlagged", "iqac.notifyCaseTitle", "caseWork.notifyTitle", "iqac.notifyComplaintAppealed", "notifTitle.incidentIllness", "assistantService.counsellorTitle"], fields: ["title"] },
+  { door: /^\/api\/v1\/shared\/notifications$/, titled: ["examCell.notifyMalpractice", "examCell.notifyUnfairWaits", "examCell.notifyUnfairWritten", "examCell.notifyUnfairHearingOff", "examCell.notifyUnfairNobody", "duties.examSquad.notifyFlagged", "iqac.notifyCaseTitle", "caseWork.notifyTitle", "iqac.notifyComplaintAppealed", "notifTitle.incidentIllness", "assistantService.counsellorTitle"], fields: ["title"] },
 ];
 
 /** Is this title that sentence of the dictionary, in any of its languages and whatever name stands in it? */

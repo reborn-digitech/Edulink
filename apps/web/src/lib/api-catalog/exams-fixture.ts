@@ -27,6 +27,9 @@ export const EXAMS_FIXTURE = {
   schedule: (n: number) => pad("zzexsched", n),
   room: (n: number) => pad("zzexroom", n),
   invigilation: (n: number) => pad("zzexinvig", n),
+  /** zz.cstudent03's case at schedule(1), heard and decided without action; its steps 1 to 5. */
+  malpractice: (n: number) => pad("zzexmalp", n),
+  malpracticeStep: (n: number) => pad("zzexstep", n),
   run: pad("zzexrun", 1),
   revaluation: pad("zzexreval", 1),
   document: pad("zzexdoc", 1),

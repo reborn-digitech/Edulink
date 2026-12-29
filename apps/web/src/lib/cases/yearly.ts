@@ -6,7 +6,7 @@ import { addDaysToKey, dateKeyInZone, formatDateKey, todayKey } from "../dates";
 import { db } from "../db";
 import { translator, type TranslationKey } from "../i18n/dictionary";
 import type { Locale } from "../i18n/locales";
-import { named } from "../iqac-facts/activities";
+import { attendedElsewhere, named } from "../iqac-facts/activities";
 import { isCollegeKind } from "../institution";
 import { institutionKindOf } from "../modules";
 import { RuleRefusal } from "../rule-refusal";
@@ -73,7 +73,7 @@ export async function caseYear(ctx: ActiveContext, year: number, now: Date = new
         },
       }),
     ),
-    db.activity.findMany({ where: { schoolId: who.schoolId, theme: { in: who.kinds }, at: { gte: `${year}-01-01`, lte: asOf } }, select: { theme: true, title: true, at: true } }),
+    db.activity.findMany({ where: { schoolId: who.schoolId, theme: { in: who.kinds }, at: { gte: `${year}-01-01`, lte: asOf } }, select: { theme: true, title: true, at: true, detailJson: true } }),
   ]);
   const on = (at: Date) => dateKeyInZone(at, zone);
   // Whoever is named in a case finds it in no number either (totals.ts), and the sheet says so to everybody alike.
@@ -88,8 +88,8 @@ export async function caseYear(ctx: ActiveContext, year: number, now: Date = new
       return {
         kind,
         ...yearCounts(mine.map((f) => ({ receivedOn: on(f.receivedAt), disposedOn: earliest(f.grievance?.resolvedAt ?? null, f.closedAt, on), endedOn: f.steps[0] ? on(f.steps[0].at) : null })), year, asOf),
-        // One programme that two desks each wrote down is one.
-        workshops: new Set(programmes.filter((a) => a.theme === kind).map((a) => `${a.at} ${named(a.title)}`)).size,
+        // One programme that two desks each wrote down is one; one attended elsewhere is not the college's own.
+        workshops: new Set(programmes.filter((a) => a.theme === kind && !attendedElsewhere(a.detailJson)).map((a) => `${a.at} ${named(a.title)}`)).size,
         actions: [...actions].map(([actionCode, count]) => ({ actionCode, count })).sort((a, b) => (a.actionCode < b.actionCode ? -1 : 1)),
       };
     }),

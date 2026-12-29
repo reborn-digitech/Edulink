@@ -682,6 +682,49 @@ export const internalMarksSaveSchema = z.object({
 });
 export const internalMarksResultSchema = z.object({ saved: z.number().int(), skipped: z.array(z.object({ line: z.number().int(), reason: z.enum(["UNKNOWN_STUDENT", "AMBIGUOUS_STUDENT", "BAD_MARKS", "OVER_MAX"]) })) });
 
+/** A correction of one student's mark in one test, once the test is released or the marks are locked: asked with a reason, agreed or refused by somebody else. */
+export const INTERNAL_CORRECTION_STATUSES = ["PENDING", "AGREED", "REFUSED", "WITHDRAWN"] as const;
+export const internalCorrectionStatusSchema = z.enum(INTERNAL_CORRECTION_STATUSES);
+export const internalCorrectionSchema = z.object({
+  id: cuid,
+  offeringId: cuid,
+  courseCode: z.string(),
+  courseName: z.string(),
+  divisionName: z.string().nullable(),
+  test: z.string(),
+  maxMarks: z.number().int(),
+  studentMembershipId: cuid,
+  studentName: z.string(),
+  /** The mark as it stood when it was asked; null: absent, or none typed. */
+  from: z.number().nullable(),
+  /** The mark asked for; null: absent. */
+  to: z.number().nullable(),
+  reason: z.string(),
+  status: internalCorrectionStatusSchema,
+  askedAt: iso,
+  askedByName: z.string().nullable(),
+  /** Whose answer it waits for; null once it is answered. */
+  waitsFor: z.enum(["HOD", "EXAM_CONTROLLER", "PRINCIPAL"]).nullable(),
+  canDecide: z.boolean(),
+  canWithdraw: z.boolean(),
+  decidedAt: iso.nullable(),
+  decidedByName: z.string().nullable(),
+  decisionNote: z.string().nullable(),
+  /** The published results worked out before an agreed correction. RERUN: a corrected run will bring it in. UNIVERSITY: the figure in the university's own file stands there. */
+  results: z.array(z.object({ sessionId: cuid, sessionName: z.string(), state: z.enum(["RERUN", "UNIVERSITY"]), /** The corrected run is computed and waits to be published. */ computed: z.boolean().optional() })),
+});
+export type InternalCorrection = z.infer<typeof internalCorrectionSchema>;
+export const internalCorrectionsQuerySchema = z.object({ offeringId: cuid.optional() });
+export const internalCorrectionsSchema = z.object({
+  items: z.array(internalCorrectionSchema),
+  /** Of one course, for its teacher and the head: the tests whose marks are closed, and the students with the marks they have there. */
+  ask: z.object({ tests: z.array(z.object({ componentId: cuid, name: z.string(), maxMarks: z.number().int() })), students: z.array(z.object({ studentMembershipId: cuid, name: z.string(), rollNumber: z.number().int().nullable(), marks: z.record(z.string(), z.number().nullable()) })) }).nullable(),
+});
+export type InternalCorrections = z.infer<typeof internalCorrectionsSchema>;
+/** `marks` null: absent. */
+export const internalCorrectionAskSchema = z.object({ componentId: cuid, studentMembershipId: cuid, marks: z.number().min(0).max(500).multipleOf(0.1).nullable(), reason: z.string().trim().min(4).max(400) });
+export const internalCorrectionDecideSchema = z.object({ approve: z.boolean(), note: z.string().trim().max(400).optional() });
+
 /* ------------------------------------------------------------ course file */
 
 export const coursePlanWeekSchema = z.object({ week: z.number().int().min(1).max(30), topic: z.string().trim().min(1).max(200), coCodes: z.array(z.string().trim().min(1).max(8)).max(12), taughtOn: dateKey.nullable() });
@@ -808,7 +851,7 @@ export const studentAcademicsSchema = z.object({
   week: academicsTimetableSchema,
   attendance: z.array(courseAttendanceSchema),
   condonations: z.array(condonationSchema),
-  marks: z.array(z.object({ offeringId: cuid, courseCode: z.string(), courseName: z.string(), components: z.array(z.object({ name: z.string(), kind: internalKindSchema, maxMarks: z.number().int(), weight: z.number().int(), marks: z.number().nullable(), /** The part of the course's own table it counts to, by name, where the table has several. */ part: z.string().optional() })) })),
+  marks: z.array(z.object({ offeringId: cuid, courseCode: z.string(), courseName: z.string(), components: z.array(z.object({ name: z.string(), kind: internalKindSchema, maxMarks: z.number().int(), weight: z.number().int(), marks: z.number().nullable(), /** The part of the course's own table it counts to, by name, where the table has several. */ part: z.string().optional(), /** The last correction agreed to: the mark before it (null: absent, or none) and when. */ corrected: z.object({ from: z.number().nullable(), at: iso }).optional() })) })),
   mentor: z.object({ groupName: z.string(), facultyName: z.string() }).nullable(),
 });
 export type StudentAcademics = z.infer<typeof studentAcademicsSchema>;

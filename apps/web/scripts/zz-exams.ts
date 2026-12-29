@@ -72,10 +72,11 @@ export async function buildCollegeExams(db: PrismaClient): Promise<{ published: 
     if (!m) throw new Error(`zz-exams: ${email} (${role}) is missing; run the colleges first`);
     return m;
   };
-  const [ctrl, f1, f2, st1, st2, st3] = await Promise.all([
+  const [ctrl, f1, f2, hod, st1, st2, st3] = await Promise.all([
     member(s, "zz.examctrl@zz.test", "EXAM_CONTROLLER"),
     member(s, "zz.faculty01@zz.test", "FACULTY"),
     member(s, "zz.faculty02@zz.test", "FACULTY"),
+    member(s, "zz.hod01@zz.test", "HOD"),
     member(s, "zz.cstudent01@zz.test", "STUDENT"),
     member(s, "zz.cstudent02@zz.test", "STUDENT"),
     member(s, "zz.cstudent03@zz.test", "STUDENT"),
@@ -117,6 +118,19 @@ export async function buildCollegeExams(db: PrismaClient): Promise<{ published: 
     await db.hallTicket.upsert({ where: { id: F.ticket(k + 1) }, create: { id: F.ticket(k + 1), schoolId: s, sessionId: F.pastSession, formId: F.form(k + 1), studentMembershipId: st.id, number: `HT${String(k + 1).padStart(4, "0")}`, code: `ZZEXHT000${k + 1}`, issuedByUserId: ctrl.userId, issuedAt: new Date("2026-04-10T06:00:00Z") }, update: {} });
   }
   await db.invigilation.upsert({ where: { id: F.invigilation(1) }, create: { id: F.invigilation(1), schoolId: s, sessionId: F.pastSession, examRoomId: F.room(1), staffMembershipId: f1.id, status: "DONE" }, update: { status: "DONE" } });
+  // The HOD watched the same hall: the sweep's HOD opens its attendance and its sheet.
+  await db.invigilation.upsert({ where: { id: F.invigilation(3) }, create: { id: F.invigilation(3), schoolId: s, sessionId: F.pastSession, examRoomId: F.room(1), staffMembershipId: hod.id, status: "DONE" }, update: { status: "DONE" } });
+  // A case of unfair means at the first paper, decided without action before the results: it changes no result, and the sweep's controller and principal open it.
+  const unfair = { schoolId: s, sessionId: F.pastSession, scheduleId: F.schedule(1), studentMembershipId: st3.id, note: "ZZ A folded paper lay under the desk; it held no writing.", offenceCode: "CHIT", number: "UM/2026/001", reportedByUserId: f1.userId, decision: "NO_ACTION", decidedByUserId: ctrl.userId, decidedAt: new Date("2026-05-04T06:00:00Z"), createdAt: new Date("2026-04-20T10:00:00Z") };
+  await db.malpractice.upsert({ where: { id: F.malpractice(1) }, create: { id: F.malpractice(1), ...unfair }, update: {} });
+  for (const [n, step] of [
+    { kind: "SEIZED", onDay: "2026-04-20", text: "ZZ One folded paper." },
+    { kind: "NOTICE", onDay: "2026-04-22", text: "ZZ Say in writing what the paper was." },
+    { kind: "REPLY", onDay: "2026-04-24", text: "ZZ It was a blank sheet." },
+    { kind: "HEARING", onDay: "2026-04-29", text: "ZZ At 11, in the exam cell.", membersJson: JSON.stringify([{ name: "ZZ Dean of students", role: "Chair" }]) },
+    { kind: "DECISION", onDay: "2026-05-04", text: "ZZ The paper was blank.", decision: "NO_ACTION" },
+  ].entries())
+    await db.malpracticeStep.upsert({ where: { id: F.malpracticeStep(n + 1) }, create: { id: F.malpracticeStep(n + 1), schoolId: s, malpracticeId: F.malpractice(1), byUserId: ctrl.userId, createdAt: new Date(`${step.onDay}T06:00:00Z`), ...step }, update: {} });
   await db.remuneration.upsert({ where: { sessionId_staffMembershipId_kind: { sessionId: F.pastSession, staffMembershipId: f1.id, kind: "INVIGILATOR" } }, create: { schoolId: s, sessionId: F.pastSession, staffMembershipId: f1.id, kind: "INVIGILATOR", count: 1, ratePaise: 40000 }, update: {} });
 
   // The university's result file, imported: [internal, external] out of the scheme's 40 and 60.

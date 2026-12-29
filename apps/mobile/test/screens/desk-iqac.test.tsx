@@ -192,6 +192,67 @@ describe("the research register on the phone", () => {
     await waitFor(() => expect(calls().some((c) => c.line === "POST /api/v1/iqac/research/r1/remove")).toBe(true));
   });
 
+  const shared = (over: Record<string, unknown> = {}) => item("r1", { detail: { journal: "ZZ Letters", doi: "10.1000/r1", pages: "1-9", citations: [{ source: "SCOPUS", count: 4, on: "2026-12-01" }] }, faculty: [{ id: "m1", name: "ZZ Head" }, { id: "m2", name: "ZZ Mate" }], checkedOn: null, retractedOn: null, canEdit: true, canRemove: false, mine: false, updatedAt: "2026-12-24T06:00:00.000Z", ...over });
+  const mine = { perTeacher: { teachers: 1, publications: 1, books: 0 }, scope: "MINE" };
+
+  it("a teacher corrects a paper they share; what the form does not ask goes back as it was (RESEARCH-05, 24 Dec 2026)", async () => {
+    const { calls } = await mountStaff(<ResearchRegisterScreen />, "FACULTY", { "GET /api/v1/iqac/research": () => json({ items: [shared()], ...mine }), "POST /api/v1/iqac/research/r1": () => json({ items: [shared()], ...mine }) }, { me: atCollege("FACULTY") });
+    expect(await screen.findByText("Publication · 2026 · Scopus · ZZ Head, ZZ Mate · ZZ Letters · DOI 10.1000/r1 · not checked")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Remove: ZZ Paper r1" })).toBeNull();
+    await fireEvent.press(screen.getByRole("button", { name: "Change ZZ Paper r1" }));
+    expect(screen.getByText("Counts in the academic year 2026-27.")).toBeTruthy();
+    expect(screen.getByText("Its pages, publisher, citations, a retraction and the other teachers on it are written on the web.")).toBeTruthy();
+    await fireEvent.changeText(screen.getByLabelText("Year"), "2025");
+    expect(screen.getByText("Counts in the academic year 2025-26.")).toBeTruthy();
+    await fireEvent.changeText(screen.getByLabelText("ISSN"), "0378-5955");
+    await fireEvent.press(screen.getByRole("button", { name: "Save the correction" }));
+    await waitFor(() => expect(calls().find((c) => c.line === "POST /api/v1/iqac/research/r1")?.body).toEqual({ kind: "PUBLICATION", title: "ZZ Paper r1", indexing: "SCOPUS", year: 2025, endsOn: null, seen: "2026-12-24T06:00:00.000Z", detail: { journal: "ZZ Letters", doi: "10.1000/r1", issn: "0378-5955", pages: "1-9", authors: [], citations: [{ source: "SCOPUS", count: 4, on: "2026-12-01" }] } }));
+    expect(await screen.findByText("The entry is corrected.")).toBeTruthy();
+  });
+
+  it("a paper is asked where it is indexed, with no answer that the register refuses, and a row says it only where it is", async () => {
+    const teaching = item("r9", { title: "ZZ A teaching case", kind: "BOOK", detailKind: "TEACHING_CASE", indexing: "NONE" });
+    await mountStaff(<ResearchRegisterScreen />, "FACULTY", { "GET /api/v1/iqac/research": () => json({ items: [item("r1"), teaching], ...mine }) }, { me: atCollege("FACULTY") });
+    expect(await screen.findByText(/^Teaching case · /)).toBeTruthy();
+    expect(screen.queryByText(/Not indexed/)).toBeNull();
+    await fireEvent.press(await screen.findByRole("button", { name: "Add to the register" }));
+    expect(screen.getByRole("radio", { name: "Scopus" })).toBeTruthy();
+    expect(screen.queryByRole("radio", { name: "Not indexed" })).toBeNull();
+    // A conference paper that is indexed nowhere may stand on the register.
+    await fireEvent.press(screen.getByRole("radio", { name: "Conference paper" }));
+    expect(screen.getByRole("radio", { name: "Not indexed" })).toBeTruthy();
+  });
+
+  it("a model without a patent goes by the nearest old kind with its own beside it, and a patent says how far it has come (RESEARCH-15, RESEARCH-18)", async () => {
+    const { calls } = await mountStaff(<ResearchRegisterScreen />, "FACULTY", { "GET /api/v1/iqac/research": () => json({ items: [], ...mine }), "POST /api/v1/iqac/research": () => json({ items: [], ...mine }) }, { me: atCollege("FACULTY") });
+    const add = async (kind: string, title: string) => {
+      await fireEvent.press(await screen.findByRole("button", { name: "Add to the register" }));
+      await fireEvent.press(screen.getByRole("radio", { name: kind }));
+      await fireEvent.changeText(screen.getByLabelText("Title"), title);
+    };
+    const sent = () => calls().filter((c) => c.line === "POST /api/v1/iqac/research").map((c) => c.body as Record<string, unknown>);
+    await add("Teaching case", "ZZ A case");
+    await fireEvent.press(screen.getByRole("button", { name: "Add to the register" }));
+    await waitFor(() => expect(sent()[0]).toMatchObject({ kind: "BOOK", detailKind: "TEACHING_CASE", title: "ZZ A case" }));
+    await add("Patent", "ZZ A valve");
+    await fireEvent.press(screen.getByRole("radio", { name: "Granted" }));
+    await fireEvent.changeText(screen.getByLabelText("Granted on"), "2026-05-04");
+    await fireEvent.press(screen.getByRole("button", { name: "Add to the register" }));
+    await waitFor(() => expect(sent()[1]).toMatchObject({ kind: "PATENT", detail: { patent: { status: "GRANTED", grantedOn: "2026-05-04" } } }));
+    expect(sent()[1]).not.toHaveProperty("detailKind");
+  });
+
+  it("the desk marks an entry as checked, as it read it, and a retracted paper says it is in no count (RESEARCH-05, RESEARCH-17)", async () => {
+    const register = { items: [shared(), shared({ id: "r2", title: "ZZ Withdrawn", retractedOn: "2026-12-01", checkedOn: "2026-12-02" })], perTeacher: { teachers: 12, publications: 0.08, books: 0 }, scope: "COLLEGE", canCheck: true, notChecked: 1, retracted: 1 };
+    const { calls } = await mountStaff(<ResearchRegisterScreen />, "IQAC", { "GET /api/v1/iqac/research": () => json(register), "GET /api/v1/iqac/activities": () => json({ items: [], canEdit: true }), "POST /api/v1/iqac/research/r1/check": () => json(register) }, { me: atCollege("IQAC") });
+    expect(await screen.findByText(/retracted on 01\/12\/2026, in no count · checked on 02\/12\/2026/)).toBeTruthy();
+    expect(screen.getByText("Retracted papers, left out of every count: 1.")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: /^Change/ })).toBeNull();
+    await fireEvent.press(screen.getByRole("button", { name: "Mark as checked: ZZ Paper r1" }));
+    await waitFor(() => expect(calls().find((c) => c.line === "POST /api/v1/iqac/research/r1/check")?.body).toEqual({ checked: true, seen: "2026-12-24T06:00:00.000Z" }));
+    expect(await screen.findByText("Marked as checked.")).toBeTruthy();
+  });
+
   it("the desk reads the college's register with the per-teacher line and the activities", async () => {
     await mountStaff(<ResearchRegisterScreen />, "IQAC", {
       "GET /api/v1/iqac/research": () => json({ items: [item("r1", { mine: false })], perTeacher: { teachers: 12, publications: 1.25, books: 0.5 }, scope: "COLLEGE" }),
@@ -223,6 +284,29 @@ describe("the research register on the phone", () => {
     await fireEvent.press(screen.getAllByRole("button", { name: "Add to the register" })[0]!);
     await waitFor(() => expect(calls().find((c) => c.line === "POST /api/v1/iqac/research")?.body).toMatchObject({ kind: "MOU", endsOn: "2028-05-31" }));
     expect(await screen.findByText("Added to the register.")).toBeTruthy();
+  });
+
+  it("an activity's row says the rest, opens its document and its form on the web, and the register opens by year (NAAC-25, NAAC-27)", async () => {
+    const web = jest.spyOn(Linking, "openURL").mockResolvedValue(true);
+    const a = { id: "a1", kind: "FDP", title: "ZZ Teaching week", at: "2026-07-06", endsOn: "2026-07-10", participants: 12, staffParticipants: 1, theme: null, departmentId: null, fileId: "f1.pdf", people: [{ membershipId: "m1", name: "ZZ Asha", part: "SPEAKER" }], detail: { men: 5, women: 7, goals: [4], themes: ["GENDER"] }, version: "v1", closedBy: null };
+    await mountStaff(<ResearchRegisterScreen />, "IQAC", {
+      "GET /api/v1/iqac/research": () => json({ items: [], perTeacher: { teachers: 0, publications: 0, books: 0 }, scope: "COLLEGE" }),
+      "GET /api/v1/iqac/activities": ({ url }) => json(url.searchParams.get("year") === "2024" ? { items: [{ ...a, id: "a2", title: "ZZ Older week", closedBy: "SELF_STUDY", closedAs: "PRINCIPAL" }], canEdit: true, years: [2026, 2024], notShown: 0 } : { items: [a], canEdit: true, years: [2026, 2024], notShown: 3, trainingsNotCounted: 2 }),
+    }, { me: atCollege("IQAC") });
+    expect(await screen.findByText(/^Older activities not shown here: 3/)).toBeTruthy();
+    expect(screen.getByText(/that lasted fewer than five days: 2/)).toBeTruthy();
+    await fireEvent.press(screen.getByRole("button", { name: /ZZ Teaching week/ }));
+    expect(screen.getByText("Staff who took part: ZZ Asha (Speaker)")).toBeTruthy();
+    expect(screen.getByText("Sustainable Development Goals: 4. Quality education")).toBeTruthy();
+    await fireEvent.press(screen.getByRole("button", { name: "Correct or remove it on the web" }));
+    expect(web).toHaveBeenLastCalledWith(expect.stringContaining("/iqac/registers?year=2026&activity=a1"));
+    await fireEvent.press(screen.getByRole("button", { name: "Open the document on the web" }));
+    expect(web).toHaveBeenLastCalledWith(expect.stringContaining("/api/files/f1.pdf"));
+    await fireEvent.press(screen.getByRole("radio", { name: "2024-25" }));
+    await fireEvent.press(await screen.findByRole("button", { name: /ZZ Older week/ }));
+    expect(screen.getByText(/^Closed: the self-study report.* The principal has it now: this opens again if it is returned\.$/)).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Correct or remove it on the web" })).toBeNull();
+    web.mockRestore();
   });
 
   it("an empty activity register opens the web page where one is recorded: the desk's, and a head's own", async () => {

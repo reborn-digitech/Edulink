@@ -356,6 +356,28 @@ describe("the college's own marks missing for one student", () => {
   }, 60_000);
 });
 
+describe("a case opened after the draft was worked out", () => {
+  it("stops the publication until it is decided or its student is set aside", async () => {
+    on("2026-12-01");
+    const c = await college("Case");
+    const at = await c.session("ZZ Case", { students: [c.s.sat, c.s.case] });
+    const sheet = await paper(c, at, c.c1, "2026-11-05T05:00:00Z");
+    for (const n of ["sat", "case"] as const) for (const k of [c.c1, c.c2]) await c.mark(at, k, c.s[n], 50_000);
+    const draft = await compute(c.ctx("ctrl"), at);
+    later();
+    await db.malpractice.create({ data: { schoolId: c.id, sessionId: at, scheduleId: sheet.id, studentMembershipId: c.s.case, note: "ZZ", reportedByUserId: c.user.ctrl! } });
+    expect(await refusalOf(publishRun(c.ctx("ctrl"), at, draft.id!))).toMatchObject({ key: "examCell.refuseMalpracticeUndecided", status: 409, vars: { count: 1 } });
+    expect(await db.resultRun.count({ where: { sessionId: at, status: "PUBLISHED" } })).toBe(0);
+    expect(await heard(c, "case")).toEqual([]);
+    // Set aside, the student is in no run, and the other's result goes out while the case still waits.
+    await holdResult(c.ctx("ctrl"), at, { studentMembershipId: c.s.case, reason: "UNFAIR_MEANS_OPEN" });
+    later();
+    const next = await compute(c.ctx("ctrl"), at);
+    later();
+    expect(await publishRun(c.ctx("ctrl"), at, next.id!)).toMatchObject({ ok: true, count: 1 });
+  });
+});
+
 describe("which papers count as missed", () => {
   it("the button opens those of a session published before, and another year's session of the term opens nothing of them", async () => {
     on("2026-12-01");

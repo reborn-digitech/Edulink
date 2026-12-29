@@ -10,6 +10,10 @@ import { requireDuty } from "./duties";
 import { labDivisions, withChangesFrom } from "./stream-records";
 import { placesByRoom, writeOffBreakage } from "./inventory";
 import { readJson } from "./json";
+import { isBookOrPaper, kindSent, teachersOn } from "./research-items";
+import { askForDecider, casePage, casesOfVisit, visitBefore, visitsOnCases } from "./exam-unfair";
+import { dateKeyInZone, todayKey } from "./dates";
+import { schoolZone } from "./school-zone";
 import type { ActiveContext } from "./session";
 import type { Role } from "./constants";
 
@@ -34,8 +38,9 @@ import type { Role } from "./constants";
  *                  here, the duty's holder does not (A3-S-11).
  *   EXAM_SQUAD     the papers being sat and about to be, their halls, the
  *                  squad's visits (ExamSquadVisit, written by a squad member)
- *                  and the cases of unfair means the exam cell has entered;
- *                  a visit that found something tells the exam controllers.
+ *                  and the cases of unfair means, by name and state; a visit
+ *                  that found something tells the exam controllers and opens
+ *                  a case for each student it names (exam-unfair.ts).
  *
  * The teaching-practice coordinator's desk is teaching-practice.ts; the NSS
  * and NCC officers' is corps.ts.
@@ -119,25 +124,32 @@ const received = (i: { kind: string; amountLakhs: number | null }) => (i.kind ==
 export async function researchDesk(ctx: ActiveContext): Promise<ResearchDesk & Required<Pick<ResearchDesk, "totals">>> {
   const c = await deskCaller(ctx, "RESEARCH_DEAN", "IQAC");
   const [items, teachers, records] = await Promise.all([
-    db.researchItem.findMany({ where: { schoolId: c.schoolId }, orderBy: [{ year: "desc" }, { createdAt: "desc" }], select: { id: true, kind: true, title: true, indexing: true, year: true, amountLakhs: true, facultyMembershipId: true, faculty: { select: { user: { select: { name: true, preferredName: true } } } } } }),
+    db.researchItem.findMany({ where: { schoolId: c.schoolId }, orderBy: [{ year: "desc" }, { createdAt: "desc" }], select: { id: true, kind: true, title: true, indexing: true, year: true, amountLakhs: true, facultyMembershipId: true, facultyIdsJson: true, detailJson: true, retractedOn: true } }),
     db.membership.findMany({ where: { schoolId: c.schoolId, role: { in: ["FACULTY", "HOD"] }, status: "ACTIVE", leftAt: null }, select: { id: true, user: { select: { name: true, preferredName: true } } } }),
     db.facultyRecord.findMany({ where: { schoolId: c.schoolId }, select: { membershipId: true, apiScoreJson: true } }),
   ]);
+  // One who has left stays named on what they wrote.
+  const named = await db.membership.findMany({ where: { schoolId: c.schoolId, id: { in: [...new Set(items.flatMap(teachersOn))] } }, select: { id: true, user: { select: { name: true, preferredName: true } } } });
+  const nameBy = new Map(named.map((m) => [m.id, nameOf(m.user)]));
   const apiBy = new Map(records.map((r) => [r.membershipId, apiInputsOf(r.apiScoreJson)]));
   // A teacher's API score is appraisal input (A3-S-11): the office and the head read it; a member holding the duty
   // reads the counts and the register only.
   const detail = !c.holder;
+  // A retracted paper is listed and leaves every count.
+  const counted = items.filter((i) => i.retractedOn === null);
   const perFaculty = teachers
     .map((t) => {
-      const mine = items.filter((i) => i.facultyMembershipId === t.id);
+      const mine = counted.filter((i) => teachersOn(i).includes(t.id));
       const inputs = apiBy.get(t.id) ?? { teaching: 0, research: 0, service: 0 };
       return {
         membershipId: t.id,
         name: nameOf(t.user),
         publications: mine.filter((i) => i.kind === "PUBLICATION").length,
-        books: mine.filter((i) => i.kind === "BOOK" || i.kind === "CONFERENCE").length,
+        books: mine.filter(isBookOrPaper).length,
         projects: mine.filter((i) => i.kind === "PROJECT" || i.kind === "CONSULTANCY").length,
         amountLakhs: round2(mine.reduce((a, i) => a + received(i), 0)),
+        patents: mine.filter((i) => i.kind === "PATENT").length,
+        guided: mine.filter((i) => i.kind === "PHD_GUIDED").length,
         apiScoreInputs: detail ? inputs : null,
         apiScore: detail ? round2(inputs.teaching + inputs.research + inputs.service) : null,
       };
@@ -146,22 +158,22 @@ export async function researchDesk(ctx: ActiveContext): Promise<ResearchDesk & R
     .sort((a, b) => (b.apiScore ?? 0) - (a.apiScore ?? 0) || b.publications + b.projects - (a.publications + a.projects) || a.name.localeCompare(b.name));
   const years = [...new Set(items.map((i) => i.year))].sort((a, b) => b - a);
   const byYear = years.map((y) => {
-    const of = items.filter((i) => i.year === y);
+    const of = counted.filter((i) => i.year === y);
     return { year: y, publications: of.filter((i) => i.kind === "PUBLICATION").length, projects: of.filter((i) => i.kind === "PROJECT" || i.kind === "CONSULTANCY").length, amountLakhs: round2(of.reduce((a, i) => a + received(i), 0)) };
   });
   return {
-    items: items.map((i) => ({ id: i.id, kind: i.kind, title: i.title, indexing: i.indexing, year: i.year, amountLakhs: i.amountLakhs, facultyName: i.faculty ? nameOf(i.faculty.user) : null })),
+    items: items.map((i) => ({ id: i.id, ...kindSent(i.kind), title: i.title, indexing: i.indexing, year: i.year, amountLakhs: i.amountLakhs, facultyName: teachersOn(i).flatMap((id) => nameBy.get(id) ?? []).join(", ") || null, retractedOn: i.retractedOn })),
     perFaculty,
     byYear,
     // Added up from the years, never from `perFaculty`: a teacher who left keeps their work in the college's totals.
     totals: {
-      items: items.length,
+      items: counted.length,
       publications: byYear.reduce((a, y) => a + y.publications, 0),
       projects: byYear.reduce((a, y) => a + y.projects, 0),
       amountLakhs: round2(byYear.reduce((a, y) => a + y.amountLakhs, 0)),
       fromYear: years.at(-1) ?? null,
       toYear: years[0] ?? null,
-      seedGrants: items.filter((i) => i.kind === "SEED_MONEY").length,
+      seedGrants: counted.filter((i) => i.kind === "SEED_MONEY").length,
     },
   };
 }
@@ -170,35 +182,68 @@ export async function researchDesk(ctx: ActiveContext): Promise<ResearchDesk & R
 
 const DAY_MS = 86_400_000;
 
+const SEATS = { orderBy: { seatNo: "asc" }, select: { studentMembershipId: true, seatNo: true, student: { select: { user: { select: { name: true, preferredName: true } } } } } } as const;
+type SeatRow = { studentMembershipId: string; seatNo: number; student: { user: { name: string; preferredName: string | null } } };
+const seatsOf = (rows: readonly SeatRow[]) => rows.map((x) => ({ membershipId: x.studentMembershipId, seatNo: x.seatNo, name: nameOf(x.student.user) }));
+
 export async function examSquadDesk(ctx: ActiveContext, now: Date = new Date()): Promise<ExamSquadDesk> {
   const c = await deskCaller(ctx, "EXAM_SQUAD", "EXAMS", ["ADMIN", "PRINCIPAL", "EXAM_CONTROLLER"]);
+  const zone = await schoolZone(c.schoolId);
+  const today = todayKey(zone, now);
   const [papers, visits, cases] = await Promise.all([
     db.examSchedule.findMany({ where: { schoolId: c.schoolId, at: { gte: new Date(now.getTime() - 2 * DAY_MS), lte: new Date(now.getTime() + 60 * DAY_MS) } }, orderBy: { at: "asc" }, take: 100, select: { id: true, courseCode: true, courseName: true, at: true, durationMin: true, session: { select: { name: true } }, rooms: { orderBy: { name: "asc" }, select: { id: true, name: true } }, _count: { select: { squadVisits: true } } } }),
-    db.examSquadVisit.findMany({ where: { schoolId: c.schoolId }, orderBy: { at: "desc" }, take: 100, select: { id: true, scheduleId: true, examRoomId: true, at: true, byMembershipId: true, members: true, flagged: true, note: true, schedule: { select: { courseCode: true, rooms: { select: { id: true, name: true } } } } } }),
+    db.examSquadVisit.findMany({ where: { schoolId: c.schoolId }, orderBy: { at: "desc" }, take: 100, select: { id: true, scheduleId: true, examRoomId: true, at: true, byMembershipId: true, members: true, flagged: true, note: true, schedule: { select: { sessionId: true, courseCode: true, rooms: { select: { id: true, name: true } } } }, _count: { select: { cases: true } } } }),
     // The squad reads the student's name on a case, never its note (R-8, decided 5 Oct 2026: keep).
-    db.malpractice.findMany({ where: { schoolId: c.schoolId }, orderBy: { createdAt: "desc" }, take: 100, select: { id: true, createdAt: true, decision: true, schedule: { select: { courseCode: true } }, session: { select: { name: true } }, student: { select: { user: { select: { name: true, preferredName: true } } } } } }),
+    db.malpractice.findMany({ where: { schoolId: c.schoolId }, orderBy: { createdAt: "desc" }, take: 100, select: { id: true, number: true, createdAt: true, decision: true, schedule: { select: { courseCode: true } }, session: { select: { name: true } }, student: { select: { user: { select: { name: true, preferredName: true } } } } } }),
   ]);
-  const by = visits.length ? await db.membership.findMany({ where: { id: { in: [...new Set(visits.map((v) => v.byMembershipId))] } }, select: { id: true, user: { select: { name: true, preferredName: true } } } }) : [];
+  const onCases = await visitsOnCases(c.schoolId, visits.filter((v) => v.flagged));
+  // Who sits where: for the squad's member, in the halls of the papers sat by now; for the controller, in the hall of a visit that found something and named nobody.
+  const nobodyNamed = c.role === "EXAM_CONTROLLER" ? visits.filter((v) => v.flagged && v._count.cases === 0 && v.examRoomId && !onCases.has(v.id)) : [];
+  const [by, sat] = await Promise.all([
+    visits.length ? db.membership.findMany({ where: { id: { in: [...new Set(visits.map((v) => v.byMembershipId))] } }, select: { id: true, user: { select: { name: true, preferredName: true } } } }) : [],
+    db.examRoom.findMany({ where: { schoolId: c.schoolId, OR: [{ scheduleId: { in: c.holder ? papers.filter((p) => dateKeyInZone(p.at, zone) <= today).map((p) => p.id) : [] } }, { id: { in: nobodyNamed.map((v) => v.examRoomId!) } }] }, select: { id: true, seats: SEATS } }),
+  ]);
   const byName = new Map(by.map((m) => [m.id, nameOf(m.user)]));
+  // The note of a visit that opened a case is that case's report: for whoever reads the case, and the member who wrote it. Where the student had an open case it stands on that one, and the desk says so: by its number for whoever reads cases.
+  const readsCases = c.role === "EXAM_CONTROLLER" || c.role === "PRINCIPAL";
+  const seats = new Map(sat.map((r) => [r.id, seatsOf(r.seats)]));
   return {
-    papers: papers.map((p) => ({ scheduleId: p.id, sessionName: p.session.name, courseCode: p.courseCode, courseName: p.courseName, at: p.at.toISOString(), durationMin: p.durationMin, halls: p.rooms, visits: p._count.squadVisits })),
-    visits: visits.map((v) => ({ id: v.id, scheduleId: v.scheduleId, courseCode: v.schedule.courseCode, hallName: v.examRoomId ? (v.schedule.rooms.find((r) => r.id === v.examRoomId)?.name ?? null) : null, at: v.at.toISOString(), byName: byName.get(v.byMembershipId) ?? "", members: v.members, flagged: v.flagged, note: v.note })),
-    cases: cases.map((m) => ({ id: m.id, courseCode: m.schedule.courseCode, sessionName: m.session.name, reportedOn: m.createdAt.toISOString().slice(0, 10), studentName: nameOf(m.student.user), decided: m.decision !== null, decision: m.decision })),
+    papers: papers.map((p) => ({ scheduleId: p.id, sessionName: p.session.name, courseCode: p.courseCode, courseName: p.courseName, at: p.at.toISOString(), durationMin: p.durationMin, halls: p.rooms.map((h) => ({ ...h, ...(c.holder && seats.has(h.id) ? { seats: seats.get(h.id)! } : {}) })), visits: p._count.squadVisits })),
+    visits: visits.map((v) => ({ id: v.id, scheduleId: v.scheduleId, sessionId: v.schedule.sessionId, courseCode: v.schedule.courseCode, hallName: v.examRoomId ? (v.schedule.rooms.find((r) => r.id === v.examRoomId)?.name ?? null) : null, at: v.at.toISOString(), byName: byName.get(v.byMembershipId) ?? "", members: v.members, flagged: v.flagged, note: v._count.cases === 0 || readsCases || v.byMembershipId === c.membershipId ? v.note : "", cases: v._count.cases, ...(onCases.has(v.id) ? { onCase: { numbers: readsCases ? onCases.get(v.id)! : [] } } : {}), ...(nobodyNamed.includes(v) ? { seats: seats.get(v.examRoomId!) ?? [] } : {}) })),
+    cases: cases.map((m) => ({ id: m.id, number: m.number, courseCode: m.schedule.courseCode, sessionName: m.session.name, reportedOn: dateKeyInZone(m.createdAt, zone), studentName: nameOf(m.student.user), decided: m.decision !== null, decision: m.decision })),
   };
 }
 
-/** A squad member's visit to a paper's halls, logged now; one that found something is told to the exam controllers, who enter any case. */
-export async function recordSquadVisit(ctx: ActiveContext, input: { scheduleId: string; examRoomId: string | null; members: string; flagged: boolean; note: string }, now: Date = new Date()): Promise<{ id: string }> {
+/**
+ * A squad member's visit to a paper's halls, logged now; one that found something is told to the exam controllers. Where it
+ * names who it was found on, a case is opened for each in the same press, reported by this member (exam-unfair.ts), or its
+ * words are entered on the case the student has open; where it names nobody, a controller opens one from the visit.
+ */
+export async function recordSquadVisit(ctx: ActiveContext, input: { scheduleId: string; examRoomId: string | null; members: string; flagged: boolean; note: string; studentMembershipIds?: readonly string[] }, now: Date = new Date()): Promise<{ id: string }> {
   const c = await deskCaller(ctx, "EXAM_SQUAD", "EXAMS", []);
-  const schedule = await db.examSchedule.findFirst({ where: { id: input.scheduleId, schoolId: c.schoolId }, select: { id: true, courseCode: true, rooms: { select: { id: true } } } });
+  const schedule = await db.examSchedule.findFirst({ where: { id: input.scheduleId, schoolId: c.schoolId }, select: { id: true, sessionId: true, courseCode: true, rooms: { select: { id: true } } } });
   if (!schedule) throw new RuleRefusal("duties.examSquad.refuseUnknownPaper", 422, undefined, "scheduleId");
   if (input.examRoomId && !schedule.rooms.some((r) => r.id === input.examRoomId)) throw new RuleRefusal("duties.examSquad.refuseUnknownHall", 422, undefined, "examRoomId");
   if (input.flagged && input.note.trim().length < 3) throw new RuleRefusal("duties.examSquad.refuseNeedNote", 422, undefined, "note");
-  const row = await db.examSquadVisit.create({ data: { schoolId: c.schoolId, scheduleId: schedule.id, examRoomId: input.examRoomId, at: now, byMembershipId: c.membershipId, members: input.members.trim(), flagged: input.flagged, note: input.note.trim() }, select: { id: true } });
-  await audit({ schoolId: c.schoolId, actorUserId: c.userId, action: "duties.examSquad.visit", targetType: "ExamSquadVisit", targetId: row.id, meta: { scheduleId: schedule.id, flagged: input.flagged } });
-  if (input.flagged) {
-    const controllers = await db.membership.findMany({ where: { schoolId: c.schoolId, role: "EXAM_CONTROLLER", status: "ACTIVE", leftAt: null }, select: { userId: true } });
-    await Promise.all(controllers.map((m) => notify({ userId: m.userId, schoolId: c.schoolId, kind: "SYSTEM", titleKey: "duties.examSquad.notifyFlagged", titleVars: { course: schedule.courseCode }, url: "/exam-cell" }).catch(() => undefined)));
+  const named = input.studentMembershipIds ?? [];
+  if (named.length > 0 && !input.flagged) throw new RuleRefusal("duties.examSquad.refuseNamedClear", 422, undefined, "flagged");
+  const zone = await schoolZone(c.schoolId);
+  const { row, made, entered, again } = await db.$tenantTransaction(async (raw) => {
+    const tx = raw as typeof db;
+    const before = named.length > 0 ? await visitBefore(tx, { schoolId: c.schoolId, sessionId: schedule.sessionId, scheduleId: schedule.id, examRoomId: input.examRoomId, byMembershipId: c.membershipId, members: input.members.trim(), note: input.note.trim(), at: now }, named) : null;
+    if (before) return { row: { id: before }, made: [], entered: [], again: true };
+    const row = await tx.examSquadVisit.create({ data: { schoolId: c.schoolId, scheduleId: schedule.id, examRoomId: input.examRoomId, at: now, byMembershipId: c.membershipId, members: input.members.trim(), flagged: input.flagged, note: input.note.trim() }, select: { id: true } });
+    await audit({ schoolId: c.schoolId, actorUserId: c.userId, action: "duties.examSquad.visit", targetType: "ExamSquadVisit", targetId: row.id, meta: { scheduleId: schedule.id, flagged: input.flagged } }, tx);
+    return { row, again: false, ...(await casesOfVisit(tx, { schoolId: c.schoolId, userId: c.userId, timeZone: zone, sessionId: schedule.sessionId, scheduleId: schedule.id, examRoomId: input.examRoomId, visitId: row.id, at: now, note: input.note.trim() }, named)) };
+  });
+  if (input.flagged && !again) {
+    const cases = [...made, ...entered];
+    const holding = (role: "EXAM_CONTROLLER" | "PRINCIPAL") => db.membership.findMany({ where: { schoolId: c.schoolId, role, status: "ACTIVE", leftAt: null }, select: { userId: true } });
+    let controllers = await holding("EXAM_CONTROLLER");
+    // Without a controller the principal reads and decides the cases.
+    if (controllers.length === 0) controllers = await holding("PRINCIPAL");
+    if (made.length > 0) await askForDecider(c.schoolId, c.userId);
+    await Promise.all(controllers.map((m) => notify({ userId: m.userId, schoolId: c.schoolId, kind: "SYSTEM", titleKey: "duties.examSquad.notifyFlagged", titleVars: { course: schedule.courseCode }, url: cases.length === 1 ? casePage(cases[0]!.id) : "/duties/exam-squad" }).catch(() => undefined)));
   }
   return row;
 }

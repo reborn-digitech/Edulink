@@ -258,7 +258,7 @@ describe("the words and the memory", () => {
     const log = await db.auditLog.findMany({ where: { schoolId: ids.college } });
     expect(log.map((r) => [r.action, r.targetType, r.actorUserId, r.ip, r.meta]).sort()).toEqual([["case.remind", "CaseFile", null, null, "{}"], ["committee.termRemind", "CommitteeMember", null, null, "{}"]]);
     // The Safety Centre leaves the case's row out.
-    expect((await confidentialComplaintRows(ids.college, log)).size).toBe(1);
+    expect((await confidentialComplaintRows(ids.college, log, "ADMIN")).size).toBe(1);
     const said = inspect([rows.map(({ titleKey, bodyKey, title, body, url, kind }) => ({ titleKey, bodyKey, title, body, url, kind })), log, printed.map((p) => p.mock.calls)], { depth: 9, maxStringLength: null });
     // The clock's own name would tell the kind as well: a police report is asked for ragging alone.
     expect(said).not.toMatch(/ragging|harass|police|inquiry|copy_|appeal|ZZ Prompts|2026-07-\d\d(?!T)/i);

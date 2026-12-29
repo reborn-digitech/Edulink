@@ -163,6 +163,14 @@ const SHARED_WITH_ENGLISH = new Set([
    * cannot accept and no teacher has ever written on a board.
    */
   "join.codePlaceholder",
+  /**
+   * The identifiers of a paper and of its writer (24 Dec 2026): DOI, ISSN, ISBN and ORCID are printed in Latin letters on
+   * every journal, book and profile in any language. The hints beside them are translated.
+   */
+  "papers.doiField",
+  "papers.issnField",
+  "papers.isbnField",
+  "papers.id.orcid",
 ]);
 
 const placeholdersIn = (value: string): Set<string> =>

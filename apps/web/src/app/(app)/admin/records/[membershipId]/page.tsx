@@ -19,7 +19,9 @@ import { PreviousSchoolsPanel } from "@/components/previous-schools-panel";
 import { RecordCopyPanel } from "@/components/record-copy-panel";
 import { previousSchoolsFor } from "@/lib/previous-schools";
 import { recordCopyPreview } from "@/lib/record-copy";
-import { getT } from "@/lib/i18n/server";
+import { CollegeNumbersCard } from "@/components/college-numbers";
+import { CollegeNumbersForm } from "@/components/college-numbers-form";
+import { getLocale, getT } from "@/lib/i18n/server";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -92,6 +94,8 @@ export default async function OfficePupilRecordPage({ params }: { params: Promis
           <PupilRecordForm key={view.record?.updatedAt ?? "new"} view={view} required={[...REQUIRED_RECORD_FIELDS]} optional={[...OPTIONAL_RECORD_FIELDS]} filing={[...FILING_FORM_FIELDS]} admin={ctx.role === "ADMIN"} office />
         </CardBody>
       </Card>
+      {/* A college student's national numbers, registration with the university and second programme (24 December 2026). */}
+      {view.collegeNumbers ? view.collegeNumbers.canEdit ? <CollegeNumbersForm studentMembershipId={view.studentMembershipId} numbers={view.collegeNumbers} /> : <CollegeNumbersCard numbers={view.collegeNumbers} t={t} locale={await getLocale()} /> : null}
       {/* The PEN correction: the admin's door to proposing one, or the pending one the head decides here. */}
       <PupilRecordPenChange view={view} role={ctx.role === "ADMIN" ? "ADMIN" : "PRINCIPAL"} />
       {/* R-69 (10 Oct 2026): the coded lines the previous school's record would carry over, and the one click; nothing for a pupil with no leaving certificate elsewhere. */}

@@ -211,3 +211,67 @@ export async function emptyOldCases(now: Date, years: number, of: CasesOf = {}):
   }
   return out;
 }
+
+/* ------------------------------------------- a case of unfair means */
+
+/**
+ * The words of an unfair-means case (lib/exam-unfair.ts) go so many years after its last decision, by the same setting:
+ * the report, the steps with their papers, and its lines in the college's log. Its number, its offence and its decision
+ * stay, as the results stand on them; an empty report says that it was emptied. One that somebody asks to be kept, or
+ * whose appeal has no answer yet, stays whole, and so does one never decided.
+ */
+const UNFAIR = { id: true, sessionId: true, note: true, decidedAt: true, holdCode: true, squadVisitId: true, steps: { orderBy: [{ createdAt: "asc" }, { id: "asc" }], select: { kind: true, fileId: true, struckAt: true } } } as const satisfies Prisma.MalpracticeSelect;
+type UnfairRow = Prisma.MalpracticeGetPayload<{ select: typeof UNFAIR }>;
+const unfairGoes = (m: UnfairRow, years: number, timeZone: string, now: Date): boolean =>
+  !!m.decidedAt && m.note !== "" && !m.holdCode && keptUntil(m.decidedAt, years, timeZone) < todayKey(timeZone, now) && m.steps.filter((s) => !s.struckAt && ["APPEAL", "APPEAL_DECISION"].includes(s.kind)).at(-1)?.kind !== "APPEAL";
+
+/** Each college's cases that go tonight, read as that college. */
+async function unfairDue(now: Date, years: number, of: CasesOf): Promise<{ schoolId: string; timeZone: string; ids: string[] }[]> {
+  const colleges = await db.school.findMany({ where: of.schoolIds ? { id: { in: of.schoolIds } } : { kind: { in: [...COLLEGE_KINDS] } }, select: { id: true, timezone: true } });
+  const out: { schoolId: string; timeZone: string; ids: string[] }[] = [];
+  for (const c of colleges) {
+    const rows = await forSchool(c.id, () => db.malpractice.findMany({ where: { schoolId: c.id, note: { not: "" }, holdCode: null, decidedAt: { lt: new Date(now.getTime() - (years * 365 - 2) * 86_400_000) } }, select: UNFAIR }));
+    const ids = rows.filter((m) => unfairGoes(m, years, c.timezone, now)).map((m) => m.id);
+    if (ids.length > 0) out.push({ schoolId: c.id, timeZone: c.timezone, ids });
+  }
+  return out;
+}
+export const oldUnfairCases = async (now: Date, years: number, of: CasesOf = {}): Promise<number> => (await unfairDue(now, years, of)).reduce((n, c) => n + c.ids.length, 0);
+
+async function emptyUnfair(tx: Tx, c: { schoolId: string; timeZone: string; id: string }, years: number, now: Date): Promise<Omit<UnfairPurge, "cases" | "failed"> | null> {
+  const at = await tx.malpractice.findFirst({ where: { id: c.id, schoolId: c.schoolId }, select: { sessionId: true } });
+  if (!at) return null;
+  // As every write of a case holds it: a hold or an appeal comes before all of this, or finds nothing left.
+  await tx.$queryRaw`SELECT "id" FROM "ExamSession" WHERE "id" = ${at.sessionId} FOR UPDATE`;
+  const m = await tx.malpractice.findFirst({ where: { id: c.id, schoolId: c.schoolId }, select: UNFAIR });
+  if (!m || !unfairGoes(m, years, c.timeZone, now)) return null;
+  const papers = [...new Set(m.steps.flatMap((s) => (s.fileId ? [s.fileId] : [])))];
+  const steps = await tx.malpracticeStep.deleteMany({ where: { schoolId: c.schoolId, malpracticeId: m.id } });
+  await tx.malpractice.update({ where: { id: m.id }, data: { note: "", decisionNote: null }, select: { id: true } });
+  // The squad's own note is the same report: it goes with the last case that was opened from the visit.
+  if (m.squadVisitId && (await tx.malpractice.count({ where: { squadVisitId: m.squadVisitId, note: { not: "" } } })) === 0) await tx.examSquadVisit.updateMany({ where: { id: m.squadVisitId, schoolId: c.schoolId }, data: { note: "" } });
+  const log = await tx.auditLog.deleteMany({ where: { schoolId: c.schoolId, targetType: "Malpractice", targetId: m.id } });
+  // The papers last, and inside the transaction: should the store fail, the case stays whole and the next night tries again.
+  await tx.uploadTicket.deleteMany({ where: { fileId: { in: papers } } });
+  for (const id of papers) await deleteStoredFile(id);
+  return { steps: steps.count, papers: papers.length, logRows: log.count };
+}
+
+export type UnfairPurge = { cases: number; steps: number; papers: number; logRows: number; failed: number };
+/** Empties every unfair-means case whose time has passed, each by itself. A second run finds nothing. */
+export async function emptyOldUnfairCases(now: Date, years: number, of: CasesOf = {}): Promise<UnfairPurge> {
+  const out: UnfairPurge = { cases: 0, steps: 0, papers: 0, logRows: 0, failed: 0 };
+  for (const c of await unfairDue(now, years, of))
+    for (const id of c.ids) {
+      try {
+        const taken = await forSchool(c.schoolId, () => db.$tenantTransaction((tx) => emptyUnfair(tx as Tx, { ...c, id }, years, now), { timeout: 60_000 }));
+        if (!taken) continue;
+        out.cases += 1;
+        for (const k of ["steps", "papers", "logRows"] as const) out[k] += taken[k];
+      } catch (error) {
+        out.failed += 1;
+        console.error("[retention:sweep] an unfair-means case was not emptied", { error: error instanceof Error ? error.name : "unknown" });
+      }
+    }
+  return out;
+}

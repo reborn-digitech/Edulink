@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/states";
 import { PageHeader } from "@/components/ui/page-header";
 import type { Translate } from "@/lib/i18n/dictionary";
-import { BACKLOG_STATUS_KEY, CREDIT_STATUS_KEY, FORM_STATUS_KEY, Flash, HELD_REASON_KEY, Hidden, KIND_KEY, REVAL_KIND_KEY, REVAL_OUTCOME_KEY, TermResultCard, day, docKey, lastDayText, maySend, missedText, money, when } from "./parts";
+import { BACKLOG_STATUS_KEY, FORM_STATUS_KEY, Flash, HELD_REASON_KEY, Hidden, KIND_KEY, REVAL_KIND_KEY, REVAL_OUTCOME_KEY, TermResultCard, creditState, day, docKey, lastDayText, maySend, missedText, money, when } from "./parts";
 import { addBacklogAction, askRevaluationAction, submitFormAction } from "@/app/(app)/exam-cell/actions";
 import { AttendAgainCard } from "@/components/academics/attend-again";
 import { DESK_KEY } from "@/components/college-office/parts";
@@ -108,6 +108,7 @@ export function MyExamsView({ data, t, locale, back, ok, error, switcher, title 
                   {t("examCell.hallTicketNo", { number: x.number })}
                 </a>{" "}
                 · {x.sessionName}
+                {x.universitySeatNo ? ` · ${t("examCell.universitySeat", { number: x.universitySeatNo })}` : ""}
               </p>
             ))}
             {data.seating.map((s) => (
@@ -211,7 +212,7 @@ export function MyExamsView({ data, t, locale, back, ok, error, switcher, title 
           <CardBody className="space-y-1 text-sm">
             {data.credits.map((c) => (
               <p key={c.id}>
-                {c.termName} · {t(c.credits === 1 ? "examCell.creditsNOne" : "examCell.creditsN", { count: c.credits })} · {t(CREDIT_STATUS_KEY[c.status]!)} {c.abcRef ?? ""}
+                {c.termName} · {t(c.credits === 1 ? "examCell.creditsNOne" : "examCell.creditsN", { count: c.credits })} · {creditState(t, c)} {c.abcRef ?? ""}
               </p>
             ))}
           </CardBody>

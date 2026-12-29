@@ -10,10 +10,14 @@ import {
   companySaveSchema,
   driveSaveSchema,
   driveUpdateSchema,
+  internshipCancelSchema,
   internshipDecideSchema,
   internshipDiarySchema,
+  internshipEditSchema,
   internshipEvaluateSchema,
+  internshipExtendSchema,
   internshipProposeSchema,
+  internshipTeacherSchema,
   offerJoinedSchema,
   offerKindSaveSchema,
   offerSaveSchema,
@@ -30,11 +34,12 @@ import {
 } from "@edulink/contracts";
 import { AccessError, requireApiUser } from "@/lib/tenancy";
 import { RuleRefusal } from "@/lib/rule-refusal";
-import { indiaInstantOfLocalInput } from "@/lib/dates";
+import { indiaInstantOfLocalInput, isoToDisplayDate } from "@/lib/dates";
 import { lakhOf, offerNeedsConfirm } from "@/lib/placement-rules";
 import { getT } from "@/lib/i18n/server";
 import { answerForm } from "@/lib/form-action";
 import type { FieldMap, FormState } from "@/lib/form-state";
+import { readJson } from "@/lib/json";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
 import type { ActiveContext } from "@/lib/session";
 import { storeAttachments } from "@/lib/uploads";
@@ -61,7 +66,7 @@ import {
 } from "@/lib/placement";
 import { publishSeason } from "@/lib/placement-analytics";
 import { guardianConsentToApplication } from "@/lib/placement-student";
-import { addDiaryEntry, attachInternshipFile, decideInternship, evaluateInternship, proposeInternship } from "@/lib/placement-internships";
+import { addDiaryEntry, attachInternshipFile, cancelInternship, changeInternshipTeacher, decideInternship, editInternship, evaluateInternship, extendInternship, proposeInternship, removeDiaryEntry } from "@/lib/placement-internships";
 import { createProject, reviewProject } from "@/lib/placement-projects";
 import { addColleague, answerInvitation, inviteCompanyRecruiter, postRequirement, recruiterActor, recruiterActorForOffer, recruiterFeedback, registerCompany, removeColleague } from "@/lib/placement-recruiter";
 import { createMeet, linkMyCompany, offerMentorSlot, recordGift, referOpening, registerForMeet } from "@/lib/placement-alumni";
@@ -348,18 +353,80 @@ export async function decideInternshipAction(previous: FormState, formData: Form
   });
 }
 
+/** The rows of the marks by item as typed; a row left wholly blank is no item. */
+function itemRows(formData: FormData) {
+  const rows = Array.from({ length: Math.min(20, num(formData, "itemRows") ?? 0) }, (_, n) => ({ n, item: str(formData, `itemName${n}`), marks: num(formData, `itemMarks${n}`), outOf: num(formData, `itemOutOf${n}`) }));
+  return rows.filter((x) => x.item !== "" || x.marks !== null || x.outOf !== null);
+}
+
 export async function evaluateInternshipAction(previous: FormState, formData: FormData): Promise<FormState> {
+  const items = formData.has("itemRows") ? itemRows(formData) : null;
+  // The schema names an item by its place among those typed; the form's boxes by their row.
+  const fields: FieldMap = { "visit.on": "visitOn", "visit.note": "visitNote", itemName: "", ...Object.fromEntries((items ?? []).flatMap((x, at) => [[`itemMarks.${at}.item`, `itemName${x.n}`], [`itemMarks.${at}.marks`, `itemMarks${x.n}`], [`itemMarks.${at}.outOf`, `itemOutOf${x.n}`]])) };
   return run(previous, formData, async (ctx) => {
     const input = parsed(
       internshipEvaluateSchema.safeParse({
         ...(str(formData, "industryGrade") ? { industryGrade: str(formData, "industryGrade") } : {}),
-        ...(str(formData, "facultyVisitOn") ? { facultyVisitOn: str(formData, "facultyVisitOn") } : {}),
         ...(num(formData, "vivaMarks") !== null ? { vivaMarks: num(formData, "vivaMarks") } : {}),
         ...(num(formData, "credits") !== null ? { credits: num(formData, "credits") } : {}),
+        ...(formData.has("visitOn") ? { visit: { on: str(formData, "visitOn"), mode: str(formData, "visitMode"), note: str(formData, "visitNote") } } : {}),
+        ...(formData.has("removeVisitAt") ? { removeVisit: { at: num(formData, "removeVisitAt"), on: str(formData, "removeVisitOn"), ...(str(formData, "removeVisitMode") ? { mode: str(formData, "removeVisitMode") } : {}) } } : {}),
+        ...(formData.has("daysConfirmed") ? { daysConfirmed: num(formData, "daysConfirmed") } : {}),
+        ...(items ? { itemMarks: items.map(({ item, marks, outOf }) => ({ item, marks, outOf })) } : {}),
+        ...(formData.has("was") ? { was: readJson<unknown>(str(formData, "was"), {}) } : {}),
       }),
     );
     const v = await evaluateInternship(ctx, str(formData, "internshipId"), input);
+    if (input.visit) return "placement.visitSaved";
+    if (input.removeVisit) return "placement.visitRemoved";
+    if (input.daysConfirmed !== undefined) return "placement.daysSaved";
     return v.status === "CREDITED" ? { key: "placement.internshipCredited", vars: { credits: v.credits ?? 0 } } : "placement.internshipEvaluated";
+  }, fields);
+}
+
+/** Where and how an internship is done, as typed: blank says nothing, and a stipend of 0 says none. The contact only from a form that asks for it. */
+function internshipDetailsOf(formData: FormData) {
+  const stipend = num(formData, "stipend");
+  const [role, phone, email] = [str(formData, "hostRole"), str(formData, "hostPhone"), str(formData, "hostEmail")];
+  const name = str(formData, "hostName") || (role || phone || email ? str(formData, "supervisorName") : "");
+  return {
+    city: str(formData, "city") || null,
+    mode: str(formData, "mode") || null,
+    sector: str(formData, "sector") || null,
+    stipendPaise: stipend === null ? null : Math.round(stipend * 100),
+    ...(formData.has("contactAsked") ? { host: name || role || phone || email ? { name, role, phone, email } : null } : {}),
+  };
+}
+const internshipFactsOf = (formData: FormData) => ({ companyName: str(formData, "companyName"), kind: str(formData, "kind"), from: str(formData, "from"), to: str(formData, "to"), hours: num(formData, "hours"), windowSemester: num(formData, "windowSemester"), supervisorName: str(formData, "supervisorName") });
+const INTERNSHIP_FIELDS: FieldMap = { stipendPaise: "stipend", "host.name": "hostName", "host.role": "hostRole", "host.phone": "hostPhone", "host.email": "hostEmail" };
+
+/** A correction, by the student of a proposal and by the cell or the HOD after it; the library says which. */
+export async function editInternshipAction(previous: FormState, formData: FormData): Promise<FormState> {
+  return run(previous, formData, async (ctx) => {
+    await editInternship(ctx, str(formData, "internshipId"), parsed(internshipEditSchema.safeParse({ ...(formData.has("companyName") ? internshipFactsOf(formData) : {}), ...internshipDetailsOf(formData), ...(formData.has("companyId") ? { companyId: str(formData, "companyId") || null } : {}), ...(str(formData, "seen") ? { seen: str(formData, "seen") } : {}) })));
+    return "placement.internCorrected";
+  }, INTERNSHIP_FIELDS);
+}
+
+export async function extendInternshipAction(previous: FormState, formData: FormData): Promise<FormState> {
+  return run(previous, formData, async (ctx) => {
+    const v = await extendInternship(ctx, str(formData, "internshipId"), parsed(internshipExtendSchema.safeParse({ to: str(formData, "to"), ...(num(formData, "hours") !== null ? { hours: num(formData, "hours") } : {}) })));
+    return { key: "placement.internExtended", vars: { date: isoToDisplayDate(v.to) } };
+  });
+}
+
+export async function changeInternshipTeacherAction(previous: FormState, formData: FormData): Promise<FormState> {
+  return run(previous, formData, async (ctx) => {
+    await changeInternshipTeacher(ctx, str(formData, "internshipId"), parsed(internshipTeacherSchema.safeParse({ facultyMembershipId: str(formData, "facultyMembershipId") })));
+    return "placement.internTeacherChanged";
+  });
+}
+
+export async function cancelInternshipAction(previous: FormState, formData: FormData): Promise<FormState> {
+  return run(previous, formData, async (ctx) => {
+    const undo = str(formData, "undo") === "1";
+    await cancelInternship(ctx, str(formData, "internshipId"), parsed(internshipCancelSchema.safeParse({ reason: str(formData, "reason"), undo })));
+    return undo ? "placement.internRestored" : ctx.role === "STUDENT" ? "placement.internWithdrawn" : "placement.internCancelled";
   });
 }
 
@@ -414,9 +481,9 @@ export async function answerOfferAction(previous: FormState, formData: FormData)
 
 export async function proposeInternshipAction(previous: FormState, formData: FormData): Promise<FormState> {
   return run(previous, formData, async (ctx) => {
-    await proposeInternship(ctx, parsed(internshipProposeSchema.safeParse({ companyName: str(formData, "companyName"), kind: str(formData, "kind"), from: str(formData, "from"), to: str(formData, "to"), hours: num(formData, "hours"), windowSemester: num(formData, "windowSemester"), supervisorName: str(formData, "supervisorName") })));
+    await proposeInternship(ctx, parsed(internshipProposeSchema.safeParse({ ...internshipFactsOf(formData), ...internshipDetailsOf(formData) })));
     return "placement.internshipProposed";
-  });
+  }, INTERNSHIP_FIELDS);
 }
 
 export async function diaryAction(previous: FormState, formData: FormData): Promise<FormState> {
@@ -426,13 +493,21 @@ export async function diaryAction(previous: FormState, formData: FormData): Prom
   });
 }
 
+export async function removeDiaryAction(previous: FormState, formData: FormData): Promise<FormState> {
+  return run(previous, formData, async (ctx) => {
+    await removeDiaryEntry(ctx, str(formData, "internshipId"), parsed(internshipDiarySchema.safeParse({ on: str(formData, "on"), hours: num(formData, "hours"), text: str(formData, "text") })));
+    return "placement.diaryRemoved";
+  });
+}
+
 export async function internshipFileAction(previous: FormState, formData: FormData): Promise<FormState> {
   return run(previous, formData, async (ctx) => {
-    const kind = str(formData, "kind") === "DECLARATION" ? "DECLARATION" : "REPORT";
+    const typed = str(formData, "kind");
+    const kind = typed === "DECLARATION" || typed === "CERTIFICATE" ? typed : "REPORT";
     const storedFileId = await oneFile(formData, "file");
     if (!storedFileId) throw new FormError();
     await attachInternshipFile(ctx, str(formData, "internshipId"), { kind, fileId: null }, { storedFileId });
-    return kind === "REPORT" ? "placement.reportSaved" : "placement.declarationSaved";
+    return kind === "REPORT" ? "placement.reportSaved" : kind === "CERTIFICATE" ? "placement.certificateSaved" : "placement.declarationSaved";
   });
 }
 

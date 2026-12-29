@@ -44,10 +44,10 @@ import { gatherFacts, naacFacts, rankingOf, readEntered, WINDOW_SUM_INPUTS, type
 import { spendingOf } from "./iqac-facts/campus";
 import { academicYears, MAX_WINDOW_YEARS } from "./iqac-facts/context";
 import { seatYears } from "./iqac-facts/seats";
-import { evaluate, type Facts, nirfSubs, round2, shareBeforeCut, SURVEY_MIN_RESPONSES } from "./iqac-rules";
+import { FORMULAS, evaluate, type Facts, nirfSubs, round2, shareBeforeCut, SURVEY_MIN_RESPONSES } from "./iqac-rules";
 import { studentAid, type AidYear } from "./student-aid";
 import { ticked } from "./iqac-facts/entered";
-import { frameworkOf, iqacActor, iqacHash, writtenAnswers, type Desk, type Written } from "./iqac";
+import { frameworkOf, iqacActor, iqacHash, lockCycles, writtenAnswers, type Desk, type Written } from "./iqac";
 import { ownManualOf, type OwnManual } from "./naac-own-manual";
 import type { AqarFormCode } from "./aqar-form";
 import { aqarParts, type GreenRow, questionOfFigure, type SayWord } from "./aqar-part-a";
@@ -105,7 +105,7 @@ export function saysWhenEmpty(section: FilingSection): FilingSection {
   return section.table && !section.table.rows.length ? { ...section, table: undefined, paragraphs: [L.notRecorded, ...(section.paragraphs ?? [])] } : section;
 }
 export type FilingDocument = { title: string; subtitle: string; school: string; sections: FilingSection[]; footer: string; /** The published disclosure only: it shows the yearly ledger totals, which a person ticked. */ finance?: true };
-export type BuiltFiling = { format: "PDF" | "CSV"; body: string; figures: Record<string, number>; /** A council's return only (R-21): the no-history values it read, JSON, for the generator to store. */ snapshot?: string; /** The engineering report in the Board's present formats: the row the paper was made from. */ nbaReportId?: string };
+export type BuiltFiling = { format: "PDF" | "CSV"; body: string; figures: Record<string, number>; /** A council's return only (R-21): the no-history values it read, JSON, for the generator to store. */ snapshot?: string; /** A NAAC paper only: the accreditation cycle it was made on. */ cycleId?: string | null; /** The engineering report in the Board's present formats: the row the paper was made from. */ nbaReportId?: string };
 
 export const yearLabel = (y: number) => `${y}-${String((y + 1) % 100).padStart(2, "0")}`;
 export const windowOf = (y: number) => ({ from: `${y}-06-01`, to: `${y + 1}-05-31` });
@@ -201,10 +201,10 @@ const undated = (people: readonly StaffPerson[]) => people.filter((p) => p.joine
 /** The final-year students who sat the year's regular examinations and those who passed (final-year-results.ts), of every programme or of those named. Nobody appeared: no such result is on record. */
 async function resultsOf(schoolId: string, year: number, programmeIds?: readonly string[]) {
   const [r] = await resultsOfYears(schoolId, [year], programmeIds);
-  return { appeared: r!.appeared, passed: r!.passed };
+  return { appeared: r!.appeared, passed: r!.passed, heldBack: r!.heldBack };
 }
 /** The two figures as a filing keeps them; neither where nobody appeared. */
-const resultFigures = (r: { appeared: number; passed: number }): Record<string, number> => (r.appeared ? r : {});
+const resultFigures = (r: { appeared: number; passed: number }): Record<string, number> => (r.appeared ? { appeared: r.appeared, passed: r.passed } : {});
 
 function evidenceCount(raw: string): number {
   try {
@@ -237,12 +237,25 @@ const csvOf = (head: string[], rows: (string | number)[][]) => [head, ...rows].m
 type Paper = Awaited<ReturnType<typeof paperOf>>;
 type CsvRow = (string | number)[];
 
-const CYCLE_FOR_PAPER = { id: true, framework: true, windowFrom: true, windowTo: true, enteredJson: true } as const;
+const CYCLE_FOR_PAPER = { id: true, framework: true, status: true, windowFrom: true, windowTo: true, enteredJson: true } as const;
+const holdsYear = (c: { windowFrom: string; windowTo: string }, w: { from: string; to: string }) => c.windowFrom <= w.from && c.windowTo >= w.to;
+
+/**
+ * The cycle a paper is made on: the one named, else the one in use, else the newest. The yearly report is made on one
+ * whose years hold its own, where the college has one: its questions were answered and its figures typed there, and a
+ * cycle opened or reopened since has neither.
+ */
+async function cycleOfPaper(schoolId: string, kind: CollegeFilingKind, w: { from: string; to: string }, named: string | null) {
+  const cycles = await db.accreditationCycle.findMany({ where: { schoolId }, orderBy: { createdAt: "desc" }, select: CYCLE_FOR_PAPER });
+  const place = (c: (typeof cycles)[number]) => (c.id === named ? 0 : 1 + ["OPEN", "SUBMITTED", "CLOSED"].indexOf(c.status));
+  cycles.sort((a, b) => place(a) - place(b));
+  return (kind === "AQAR" ? cycles.find((c) => holdsYear(c, w)) : undefined) ?? cycles[0] ?? null;
+}
 
 async function paperOf(schoolId: string, kind: CollegeFilingKind, year: number, cycleId: string | null) {
   const p = await schoolProfile(schoolId);
   const w = windowOf(year);
-  const cycle = cycleId ? await db.accreditationCycle.findFirst({ where: { id: cycleId, schoolId }, select: CYCLE_FOR_PAPER }) : await db.accreditationCycle.findFirst({ where: { schoolId }, orderBy: { createdAt: "desc" }, select: CYCLE_FOR_PAPER });
+  const cycle = await cycleOfPaper(schoolId, kind, w, cycleId);
   const entered = readEntered(cycle?.enteredJson);
   // THE FILING'S OWN CLOCK (LIFECYCLE-8): every fact reader is handed the end of
   // the window the filing covers, never the day it is built, so an AQAR built in
@@ -266,7 +279,7 @@ export async function buildFiling(schoolId: string, kind: CollegeFilingKind, yea
     return { format: "PDF", body: JSON.stringify(built.document), figures: built.figures, snapshot: JSON.stringify(built.snapshot ?? {}), nbaReportId: built.nbaReportId };
   }
   const paper = await paperOf(schoolId, kind, year, cycleId);
-  if (kind === "SSR" || kind === "AQAR") return naacPaper(paper, kind);
+  if (kind === "SSR" || kind === "AQAR") return { ...(await naacPaper(paper, kind)), cycleId: paper.cycle?.id ?? null };
   if (kind === "AICTE_DISCLOSURE") {
     const doc = await disclosureDocument(schoolId, year, paper.asOf, "YEAR");
     return { format: "PDF", body: JSON.stringify(doc.document), figures: doc.figures };
@@ -301,8 +314,8 @@ async function naacContext(paper: Paper, kind: "SSR" | "AQAR"): Promise<NaacPape
   const to = kind === "SSR" && cycle ? cycle.windowTo : w.to;
   // A yearly AQAR takes from the cycle only the figures that are not five-year sums, and only from a cycle whose
   // window holds its year (TA-076); the year's own rows give the rest.
-  const yearly: Entered = kind === "AQAR" ? (cycle && cycle.windowFrom <= w.from && cycle.windowTo >= w.to ? Object.fromEntries(Object.entries(entered).filter(([k]) => !(WINDOW_SUM_INPUTS as readonly string[]).includes(k))) as Entered : {}) : entered;
-  const gathered = naacFacts(fw.code, await gatherFacts(paper.schoolId, from, to, yearly, paper.asOf, { doctoratesOnly: kind === "AQAR" }));
+  const yearly: Entered = kind === "AQAR" ? (cycle && holdsYear(cycle, w) ? Object.fromEntries(Object.entries(entered).filter(([k]) => !(WINDOW_SUM_INPUTS as readonly string[]).includes(k))) as Entered : {}) : entered;
+  const gathered = naacFacts(fw.code, await gatherFacts(paper.schoolId, from, to, yearly, paper.asOf, { doctoratesOnly: kind === "AQAR" }), kind === "AQAR");
   return { ...paper, kind, fw, own: await ownManualOf(paper.schoolId), from, to, gathered, typed: yearly };
 }
 
@@ -451,13 +464,16 @@ function whoIsCountedSection({ gathered }: NaacPaper): FilingSection {
 }
 
 /** What the registers' figures leave out and which shares were cut, so that the college reads it before NAAC does. */
-function leftOutLines({ gathered, fw }: NaacPaper): string[] {
+function leftOutLines({ kind, gathered, fw }: NaacPaper): string[] {
   const left = (fact: string, reason: string, label: string) => (gathered.reasons[fact]?.startsWith(reason) ? [`${label}: ${gathered.reasons[fact].slice(reason.length)}`] : []);
   const cut = fw.metrics.flatMap((m) => {
     const before = m.formula ? shareBeforeCut(m.formula, gathered.facts) : null;
     return before === null ? [] : [`${m.code} (${before}%)`];
   });
-  return [...left("mous", "agreements:", L.agreementsLeftOut), ...left("valueAddedCourses", "courses:", L.coursesLeftOut), ...(gathered.facts.valueAddedParticipants && fw.metrics.some((m) => m.formula === "VALUE_ADDED_ENROLMENT_PCT") ? [L.eachCourse] : []), ...(cut.length ? [`${L.sharesCut}: ${cut.join(", ")}`] : [])];
+  // Every form of the yearly report asks for the workshops, which the older lists of an affiliated college do not.
+  const asked = [...new Set([...fw.metrics.flatMap((m) => (m.formula ? FORMULAS[m.formula].inputs : [])), ...(kind === "AQAR" ? ["iprWorkshops"] : [])])];
+  const elsewhere = asked.flatMap((k) => (gathered.reasons[k]?.startsWith("attended:") ? [`${inEnglish(`iqac.fact.${k}` as TranslationKey)} ${gathered.reasons[k].slice("attended:".length)}`] : []));
+  return [...left("mous", "agreements:", L.agreementsLeftOut), ...(elsewhere.length ? [`${L.attendedLeftOut}: ${elsewhere.join("; ")}`] : []), ...left("valueAddedCourses", "courses:", L.coursesLeftOut), ...left(fw.metrics.some((m) => m.formula === "TEACHERS_IN_FDP_PCT") ? "teachersInFdp" : "staffInFdp", "trainings:", L.trainingsLeftOut), ...(gathered.facts.valueAddedParticipants && fw.metrics.some((m) => m.formula === "VALUE_ADDED_ENROLMENT_PCT") ? [L.eachCourse] : []), ...(cut.length ? [`${L.sharesCut}: ${cut.join(", ")}`] : [])];
 }
 
 const takenOffLine = (years: readonly YearTeachers[]): [string, string][] => {
@@ -477,7 +493,8 @@ function noteSection(c: NaacPaper): FilingSection {
   const noResult = gathered.facts.outgoingPassed !== undefined ? gathered.reasons.outgoingPassed : undefined;
   const unmarked = gathered.reasons.placed;
   const studying = gathered.reasons.outgoing;
-  return { heading: L.note, paragraphs: [...(noResult?.startsWith("results:") ? [`${L.noFinalResult}: ${noResult.slice("results:".length)}`] : []), ...(unmarked?.startsWith("unmarked:") ? [`${L.offersNotMarked}: ${unmarked.slice("unmarked:".length)}`] : []), ...(studying?.startsWith("studying:") ? [`${L.stillStudying}: ${studying.slice("studying:".length).split(",").join(", ")}`] : []), ...leftOutLines(c), L.notAScore] };
+  const held = gathered.reasons.passed;
+  return { heading: L.note, paragraphs: [...(noResult?.startsWith("results:") ? [`${L.noFinalResult}: ${noResult.slice("results:".length)}`] : []), ...(unmarked?.startsWith("unmarked:") ? [`${L.offersNotMarked}: ${unmarked.slice("unmarked:".length)}`] : []), ...(studying?.startsWith("studying:") ? [`${L.stillStudying}: ${studying.slice("studying:".length).split(",").join(", ")}`] : []), ...(held?.startsWith("held:") ? [`${L.resultsHeldBack}: ${held.slice("held:".length)}`] : []), ...leftOutLines(c), L.notAScore] };
 }
 
 /* The yearly report in the order of NAAC's own form (aqar-part-a.ts), 24 December 2026 */
@@ -491,12 +508,12 @@ function withSpending(c: NaacPaper): Facts {
   return { ...facts, infraLakhs: year?.infra ?? facts.infraLakhs ?? null, maintenanceLakhs: year?.maintenance ?? facts.maintenanceLakhs ?? null };
 }
 const yearlySource = async (c: NaacPaper) =>
-  aqarParts({ schoolId: c.schoolId, year: c.year, w: c.w, zone: c.zone, list: c.fw.code, p: c.p, facts: withSpending(c), written: await writtenFor(c), green: await greenItems(c), yearWord: yearLabel(c.year), dayWords });
+  aqarParts({ schoolId: c.schoolId, year: c.year, w: c.w, zone: c.zone, list: c.fw.code, held: c.cycle !== null && holdsYear(c.cycle, c.w), p: c.p, facts: withSpending(c), written: await writtenFor(c), green: await greenItems(c), yearWord: yearLabel(c.year), dayWords });
 async function yearlyOrder(c: NaacPaper): Promise<NaacOrder> {
   const { before, criteria, figures, form } = await yearlySource(c);
   return { before, metrics: criteria, figures, form };
 }
-/** What the page of the yearly report shows: the parts of the paper as they would be printed now, on the college's latest cycle. */
+/** What the page of the yearly report shows: the parts of the paper as they would be printed now, on the cycle the paper would be made on. */
 export async function yearlyParts(schoolId: string, year: number): ReturnType<typeof aqarParts> {
   return yearlySource(await naacContext(await paperOf(schoolId, "AQAR", year, null), "AQAR"));
 }
@@ -580,12 +597,14 @@ const nirfFacultyRows = ({ inputs, notCounted }: Ranking, marks: Marks): CsvRow[
 const nirfGraduationRows = ({ inputs, batches }: Ranking, marks: Marks): CsvRow[] => {
   const counted = batches.filter((b) => b.admitted > 0);
   const notKnown = batches.reduce((a, b) => a + b.notKnown, 0);
+  const heldBack = batches.reduce((a, b) => a + b.heldBack, 0);
   return [
     ...counted.map((b): CsvRow => ["GO", "GUE", `${L.finishedInTime} ${b.batchYear}`, `${b.admitted} / ${b.finished}`]),
     ["GO", "GUE", L.finishedInTimePct, shareOr(inputs.passInTimePct)],
     ["GO", "GUE", L.yearsCounted, L.batchesCounted.replace("{n}", String(counted.length)).replace("{of}", String(batches.length))],
     ...batches.flatMap((b) => b.noFinals.map((p): CsvRow => ["GO", "GUE", `${L.noFinals}: ${p.code} ${b.batchYear}`, p.students])),
     ...(notKnown ? [["GO", "GUE", L.finishNotKnown, notKnown]] : []),
+    ...(heldBack ? [["GO", "GUE", L.finishHeldBack, heldBack]] : []),
     ...markRow("GO", "GUE", marks),
     ...markRow("GO", "GPH", marks),
   ];
@@ -729,6 +748,7 @@ async function affiliationPaper(paper: Paper): Promise<BuiltFiling> {
   const rows: CsvRow[] = programmes.map((x) => [x.code, x.name, x.intake, x.admitted, x.enrolled, teachersIn(x.departmentId).length]);
   for (const [word, on] of byCategory(studentsOf(programmes))) rows.push([L.studentsByCategory, word, "", "", on.length, ""]);
   rows.push([L.results, `${L.appeared} / ${L.passed}`, "", "", res.appeared ? `${res.appeared} / ${res.passed}` : L.notRecorded, ""]);
+  if (res.heldBack) rows.push([L.results, L.resultsHeldBack, "", "", res.heldBack, ""]);
   for (const [k, v] of countedLines([[L.countedStudentsYear, yearLabel(year)], [L.countedTeachersDay, dayWords(day)]], { ...notes, teachersNoJoiningDay: undated(inService.filter((p) => links.some((l) => p.ids.includes(l.membershipId)))) })) rows.push([L.whoIsCounted, k, "", "", v, ""]);
   const figures = { programmes: programmes.length, intake: programmes.reduce((a, x) => a + x.intake, 0), admitted: programmes.reduce((a, x) => a + x.admitted, 0), ...resultFigures(res) };
   return { format: "CSV", body: csvOf([L.programmeCode, L.programmeName, L.intake, L.admitted, L.enrolled, L.faculty], rows), figures };
@@ -897,6 +917,7 @@ export async function disclosureDocument(schoolId: string, year: number, asOf: D
   // That none of these programmes is running is a fact of its own, and nothing that the college has left out.
   const ofThese = (s: FilingSection): FilingSection => (programmes.length || s.table?.rows.length ? s : { heading: s.heading, paragraphs: [L.noneOpen, ...(s.paragraphs ?? [])] });
   const beside = offersNotCounted(batches);
+  const held = results.flatMap((r) => (r.heldBack ? [`${yearLabel(r.y)}, ${L.resultsHeldBack}: ${r.heldBack}`] : []));
   // On the page anyone can open, the middle of one or two salaries is a person's own pay: held back as an exit survey's average is.
   const median = (s: (typeof batches)[number]) => (s.medianSalaryRupees === null ? L.notRecorded : of === "TODAY" && s.placed < SURVEY_MIN_RESPONSES ? L.medianOfFew : s.medianSalaryRupees);
   const document: FilingDocument = {
@@ -909,7 +930,7 @@ export async function disclosureDocument(schoolId: string, year: number, asOf: D
       ...(letters?.found ? [{ heading: "", letters }] : []),
       ofThese({ heading: L.programmes, table: { head: [L.programmeCode, L.programmeName, L.level, L.duration, L.intake, L.enrolled], rows: programmes.map((x) => [x.code, x.name, levelOnPaper(x.level), lengthOnPaper(x), x.intake, x.enrolled]), wide: 1 } }),
       ofThese({ heading: L.faculty, table: { head: [L.facultyName, L.designation, L.qualification, L.experience, L.appointment], rows: faculty.map((f) => [f.name, f.designation, f.qualification || L.notRecorded, f.experience, f.appointment || L.notRecorded]), wide: 0 }, ...(unplaced ? { paragraphs: [`${L.teachersNoDepartment}: ${unplaced}`] } : {}) }),
-      { heading: L.results, table: { head: [L.year, L.appeared, L.passed, L.passPct], rows: results.map((r) => r.appeared ? [yearLabel(r.y), r.appeared, r.passed, round2((r.passed / r.appeared) * 100)] : [yearLabel(r.y), L.notRecorded, L.notRecorded, L.notRecorded]) } },
+      { heading: L.results, table: { head: [L.year, L.appeared, L.passed, L.passPct], rows: results.map((r) => r.appeared ? [yearLabel(r.y), r.appeared, r.passed, round2((r.passed / r.appeared) * 100)] : [yearLabel(r.y), L.notRecorded, L.notRecorded, L.notRecorded]) }, ...(held.length ? { paragraphs: held } : {}) },
       { heading: L.placement, table: { head: [L.batch, L.outgoing, L.placed, L.higher, L.median], rows: batches.map((s) => [batchName(s), s.finalYear, s.placed, s.higherStudies, median(s)]) }, ...(beside.length ? { paragraphs: beside } : {}) },
       { heading: L.committees, table: { head: [L.committee, L.members], rows: committees.map((c) => [c.name, membersLine(c)]), wide: 1 }, ...(of === "TODAY" ? { committees } : {}) },
       finance,
@@ -1018,7 +1039,8 @@ export async function generateFilingAs(desk: Desk, input: FilingAsked): Promise<
   const generatedAt = await hourAfterSaves(own);
   const built = await buildFiling(desk.schoolId, input.kind, input.year, input.cycleId, departmentId, { snapshot: "live", programmeId });
   const nbaReportId = built.nbaReportId ?? null;
-  const data = { generatedAt, cycleId: input.cycleId, format: built.format, body: built.body, hash: iqacHash(built.body), figuresJson: JSON.stringify(built.figures), snapshotJson: built.snapshot ?? "{}", generatedByUserId: desk.userId };
+  // A NAAC paper keeps the cycle it was made on, which need not be the one named: it is built again on that one, and holds that one's dates.
+  const data = { generatedAt, cycleId: built.cycleId ?? input.cycleId, format: built.format, body: built.body, hash: iqacHash(built.body), figuresJson: JSON.stringify(built.figures), snapshotJson: built.snapshot ?? "{}", generatedByUserId: desk.userId };
   // ONE SAR PER DEPARTMENT AND YEAR, CHECKED WITH THE WRITE (TA-307): the find and the rebuild or insert under a lock of
   // that return's year, and the rebuild only while the SAR is still a draft or returned, so two generations at once
   // leave one row and a generation never rebuilds a SAR the principal signed in between.
@@ -1086,10 +1108,18 @@ async function ofOwnProgramme(desk: Desk, nbaReportId: string | null): Promise<b
   return Boolean(report?.programmeId);
 }
 
+/** The locks under which the dates of a self-study's cycle change, and the activities of its years (activity-record.ts whileOpen): held while it is sent, which closes both. */
+async function lockWindow(tx: typeof db, schoolId: string, cycleId: string | null): Promise<void> {
+  const { lockReturn } = await import("./council-filings");
+  await lockCycles(tx, schoolId);
+  const cycle = cycleId ? await tx.accreditationCycle.findFirst({ where: { id: cycleId, schoolId }, select: { windowFrom: true, windowTo: true } }) : null;
+  for (const year of cycle ? academicYears(cycle.windowFrom, cycle.windowTo) : []) await lockReturn(tx, { schoolId, kind: "AQAR", year, departmentId: null });
+}
+
 /** The IQAC sends a NAAC document or an NBA report to the principal: the head-approval pattern's ask. */
 export async function submitFiling(ctx: ActiveContext, filingId: string) {
   const desk = await iqacActor(ctx, ["IQAC", "ADMIN"]);
-  const f = await db.collegeFiling.findFirst({ where: { id: filingId, schoolId: desk.schoolId }, select: { id: true, kind: true, year: true, departmentId: true, status: true, nbaReportId: true } });
+  const f = await db.collegeFiling.findFirst({ where: { id: filingId, schoolId: desk.schoolId }, select: { id: true, kind: true, year: true, departmentId: true, status: true, nbaReportId: true, cycleId: true, body: true, submittedAt: true } });
   if (!f) throw new AccessError("iqac.refuseNoItem", "NOT_FOUND");
   if (!SIGNED_FILINGS.includes(f.kind as CollegeFilingKind)) throw new RuleRefusal("iqac.refuseNoSignoff", 422);
   if (f.status !== "DRAFT" && f.status !== "RETURNED") return listFilings(ctx);
@@ -1106,6 +1136,7 @@ export async function submitFiling(ctx: ActiveContext, filingId: string) {
   const sent = await db.$tenantTransaction(async (raw) => {
     const tx = raw as typeof db;
     await lockReturn(tx, own);
+    if (f.kind === "SSR") await lockWindow(tx, desk.schoolId, f.cycleId);
     const paper = await tx.collegeFiling.findFirst({ where: { id: f.id, schoolId: desk.schoolId, status: { in: ["DRAFT", "RETURNED"] } }, select: { generatedAt: true } });
     if (!paper) return { count: 0 };
     // The college's part is printed in a programme's paper too: what it says now goes to the principal, not what it said.
@@ -1113,6 +1144,18 @@ export async function submitFiling(ctx: ActiveContext, filingId: string) {
     return tx.collegeFiling.updateMany({ where: { id: f.id, schoolId: desk.schoolId, status: { in: ["DRAFT", "RETURNED"] } }, data: { status: "AWAITING_SIGNOFF", submittedAt: new Date() } });
   });
   if (sent.count !== 1) return listFilings(ctx);
+  // From here on nobody corrects an activity that a NAAC paper counts, nor the dates it is made over, so it is held
+  // against the records now, and is the desk's again where it is behind them: the principal would sign 600 at a camp
+  // that the register, closed by this very sending, gives as 60. An engineering report is measured by its own answers.
+  if (f.kind !== "NBA_SAR") {
+    let same = false;
+    try {
+      same = (await buildFiling(desk.schoolId, f.kind as CollegeFilingKind, f.year, f.cycleId)).body === f.body;
+    } finally {
+      if (!same) await db.collegeFiling.updateMany({ where: { id: f.id, schoolId: desk.schoolId, status: "AWAITING_SIGNOFF" }, data: { status: f.status, submittedAt: f.submittedAt } });
+    }
+    if (!same) throw new RuleRefusal("iqac.refuseOlderThanRecords", 409);
+  }
   await audit({ schoolId: desk.schoolId, actorUserId: desk.userId, action: "iqac.filing.submit", targetType: "CollegeFiling", targetId: f.id, meta: { kind: f.kind } });
   const bodyVars = await paperNamed(desk.schoolId, f);
   for (const h of heads) await notify({ userId: h.userId, schoolId: desk.schoolId, kind: "SYSTEM", titleKey: "iqac.notifySignoffTitle", bodyKey: `iqac.notifySignoffPaper${bodyVars.of ? "Of" : ""}`, bodyVars, url: "/principal/accreditation" });
@@ -1148,7 +1191,7 @@ export async function signOffFiling(ctx: ActiveContext, filingId: string, input:
   if (decided.count !== 1) throw new RuleRefusal("iqac.refuseNotAwaiting", 409);
   await audit({ schoolId: desk.schoolId, actorUserId: desk.userId, action: input.decision === "SIGN" ? "iqac.filing.signoff" : "iqac.filing.return", targetType: "CollegeFiling", targetId: f.id, meta: { kind: f.kind } });
   const bodyVars = await paperNamed(desk.schoolId, f);
-  if (f.generatedByUserId) await notify({ userId: f.generatedByUserId, schoolId: desk.schoolId, kind: "SYSTEM", titleKey: input.decision === "SIGN" ? "iqac.notifySignedTitle" : "iqac.notifyReturnedTitle", bodyKey: `iqac.notifySignedPaper${bodyVars.of ? "Of" : ""}`, bodyVars, url: "/iqac/documents" });
+  if (f.generatedByUserId) await notify({ userId: f.generatedByUserId, schoolId: desk.schoolId, kind: "SYSTEM", titleKey: input.decision === "SIGN" ? "iqac.notifySignedTitle" : "iqac.notifyReturnedTitle", bodyKey: `iqac.${input.note ? "notifySignedPaper" : "notifySignedPlain"}${bodyVars.of ? "Of" : ""}`, bodyVars, url: "/iqac/documents" });
   return listFilings(ctx);
 }
 

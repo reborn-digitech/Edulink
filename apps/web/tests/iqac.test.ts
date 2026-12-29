@@ -281,7 +281,7 @@ describe("the student's voice", () => {
     expect((await grievancePost(json("/api/v1/voice/grievances", { kind: "HARASSMENT", text: "ZZ Something I want the committee to see.", fileId }))).status).toBe(200);
     expect(await db.iqacFile.count({ where: { fileId } })).toBe(1);
     await as(ids.iqac, ids.quill, "IQAC");
-    const evidence = await body<{ items: { fileId: string; title: string; by: string }[] }>(await evidenceGet());
+    const evidence = await body<{ items: { fileId: string; title: string; by: string }[] }>(await evidenceGet(new Request("http://localhost/api")));
     expect(evidence.items.map((i) => i.fileId)).not.toContain(fileId);
     expect(evidence.items.some((i) => i.by === "ZZ Iqac Student2" || i.title === "HARASSMENT")).toBe(false);
     // With the Ombudsperson, it is closed to the office.

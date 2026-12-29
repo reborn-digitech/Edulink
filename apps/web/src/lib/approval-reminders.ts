@@ -4,6 +4,7 @@ import {
   approvalStanding,
   COLLEGE_KINDS,
   NAAC_GRADE_REMINDERS,
+  NAAC_NOTICE,
   newestLetterFirst,
   outlasts,
   POINT_OFFICE_FROM_DAYS,
@@ -113,7 +114,7 @@ export function lettersToChase<L extends DatedLetter>(granted: readonly L[]): L[
 /* ---------------------------------------------------------------- the job */
 
 type Told = { userId: string; url: string };
-type Notice = { key: string; /** Told under this key, it is not told again under its own. */ orKey?: string; targetType: string; what: string; stage: number | "ended"; lastDay: string; to: Told[]; titleKey: TranslationKey; titleVars: Record<string, string>; bodyKey: TranslationKey };
+type Notice = { key: string; /** Told under this key, it is not told again under its own. */ orKey?: string; targetType: string; what: string; stage: number | "ended"; lastDay: string; to: Told[]; titleKey: TranslationKey; titleVars: Record<string, string>; bodyKey: TranslationKey; bodyVars?: Record<string, string> };
 
 const REGISTER = "/admin/approvals";
 const POINTS = "/admin/approvals/points";
@@ -154,7 +155,7 @@ export async function remindApprovals(now: Date = new Date(), scope: { schoolIds
           titleKey: n.titleKey,
           titleVars: n.titleVars,
           bodyKey: n.bodyKey,
-          bodyVars: { college: college.name, date: noticeDate(n.lastDay, "plain") },
+          bodyVars: { college: college.name, date: noticeDate(n.lastDay, "plain"), ...n.bodyVars },
           url,
           meta: { event: "approval.remind", what: n.what, stage: n.stage },
         }).catch((error) => console.error("[approvals:remind] notify", error instanceof Error ? error.message : error));
@@ -224,7 +225,9 @@ async function dueAt(college: { id: string; naacGrade: string | null; naacValidU
       to: [...desk(NAAC_GRADE_REMINDERS.to.filter((r) => r !== "ADMIN"), REGISTER), ...desk(["ADMIN"], "/admin/settings/college")],
       titleKey: "approvalReminders.naacGrade",
       titleVars: {},
-      bodyKey: gradeStage === "ended" ? "approvalReminders.naacEnded" : "approvalReminders.naacSoon",
+      // A grade that ends while NAAC takes no applications stands by its notice: said with the notice's own day.
+      bodyKey: gradeEnds > NAAC_NOTICE.extendsAfter ? (gradeStage === "ended" ? "approvalReminders.naacEndedStands" : "approvalReminders.naacSoonStands") : gradeStage === "ended" ? "approvalReminders.naacEnded" : "approvalReminders.naacSoon",
+      bodyVars: { notice: noticeDate(NAAC_NOTICE.on, "plain") },
     });
   }
 

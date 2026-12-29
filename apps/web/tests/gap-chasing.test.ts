@@ -191,7 +191,8 @@ describe("a paper that runs out", () => {
     const c = await college("naac", { naacGrade: "A", naacValidUntil: new Date("2027-03-31T00:00:00Z") });
     expect((await mornings(c, "2027-01-28", "2027-04-02", chase(c))).PRINCIPAL).toEqual(["2027-01-28", "2027-01-30", "2027-04-01"]);
     const heard = await words(c.people.PRINCIPAL!.userId);
-    expect(heard.at(-1)!.body).toContain("may still stand under NAAC's notice");
+    expect(heard.at(-1)!.body).toContain("was 31/03/2027. By NAAC's notice of 22/04/2026, it still stands, until at most six months after NAAC's new graded scheme starts.");
+    expect(heard[0]!.body).toContain("is 31/03/2027. By NAAC's notice of 22/04/2026, a grade that ends now stands");
     expect((await words(c.people.ADMIN!.userId))[0]!.url).toBe("/admin/settings/college");
     await db.school.update({ where: { id: c.id }, data: { naacGrade: null } });
     expect(await remindApprovals(at("2027-04-05"), { schoolIds: [c.id] })).toMatchObject({ papers: 0 });

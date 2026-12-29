@@ -729,7 +729,7 @@ export const NAV: Record<Role, NavItem[]> = {
   ],
   EXAM_CONTROLLER: [
     // `also`: the list of who attends a subject again stands on the office's registration page, linked from the cell's home.
-    { href: "/exam-cell", labelKey: "role.examController", icon: "exam", primary: true, prefix: true, also: ["/admin/academics/registration"] },
+    { href: "/exam-cell", labelKey: "role.examController", icon: "exam", primary: true, prefix: true, also: ["/admin/academics/registration", "/faculty/exams/halls"] },
     // Messages (G4-30, risks batch 5 Oct 2026): the college desks answer here as FACULTY and HOD do; the phone has the same tab.
     { href: "/remarks", labelKey: "nav.messages", icon: "chat", prefix: true, group: "daily" },
     ...COLLEGE_STAFF_COMMON,
@@ -743,6 +743,8 @@ export const NAV: Record<Role, NavItem[]> = {
     ...COLLEGE_STAFF_COMMON,
     // Placement (4 Oct 2026): the placement table for the predictor and the filings.
     { href: "/placement/analytics", labelKey: "placement.tabAnalytics", icon: "chartLine", prefix: true, group: "running", module: "PLACEMENT" },
+    // The exam cell's published results by programme, gender and category (24 Dec 2026): the cell's other pages stay its own.
+    { href: "/exam-cell/analytics", labelKey: "examCell.analyticsTitle", icon: "chartLine", prefix: true, group: "running", module: "EXAMS" },
     // The IQAC desk's own pages (4 Oct 2026), and the faculty records it reads.
     { href: "/iqac/predictor", labelKey: "iqac.navPredictor", icon: "chartLine", prefix: true, group: "daily", module: "IQAC" },
     { href: "/iqac/documents", labelKey: "iqac.navDocuments", icon: "clipboard", prefix: true, group: "daily", module: "IQAC" },
@@ -753,6 +755,7 @@ export const NAV: Record<Role, NavItem[]> = {
     { href: "/iqac/grievances", labelKey: "iqac.navGrievances", icon: "shield", prefix: true, group: "running", module: "IQAC" },
     // The peer-team visit file (R-2, 5 Oct 2026): the schedule, the evidence index and the SAR pack.
     { href: "/iqac/visits", labelKey: "peerVisit.nav", icon: "clipboard", prefix: true, group: "running", module: "IQAC" },
+    { href: "/iqac/history", labelKey: "accreditationHistory.nav", icon: "medal", prefix: true, group: "running", module: "IQAC" },
     { href: "/admin/faculty-records", labelKey: "iqac.navFacultyRecords", icon: "users", prefix: true, group: "running", module: "IQAC" },
   ],
   TPO: [

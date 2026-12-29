@@ -11,7 +11,8 @@ import { Button } from "@/components/ui/button";
 import { PupilRecordForm } from "@/components/pupil-record-form";
 import { RecordChangePanel } from "@/components/record-change-panel";
 import { PupilRecordPenChange } from "@/components/pupil-record-pen-change";
-import { getT } from "@/lib/i18n/server";
+import { CollegeNumbersCard } from "@/components/college-numbers";
+import { getLocale, getT } from "@/lib/i18n/server";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -66,6 +67,8 @@ export default async function StudentRecordPage() {
           <PupilRecordForm key={`${view.record?.updatedAt ?? "new"}-${view.change?.id ?? "none"}`} view={view} required={[...REQUIRED_RECORD_FIELDS]} optional={[...OPTIONAL_RECORD_FIELDS]} filing={[...FILING_FORM_FIELDS]} />
         </CardBody>
       </Card>
+      {/* At a college: the national numbers, the registration with the university and a second programme, read only. */}
+      {view.collegeNumbers ? <CollegeNumbersCard numbers={view.collegeNumbers} t={t} locale={await getLocale()} /> : null}
       {/* A correction to the pupil's PEN, read only: the pupil is told where it stands, the guardian decides. */}
       <PupilRecordPenChange view={view} role="STUDENT" />
     </div>

@@ -40,7 +40,7 @@ export default async function ConductPage({ params, searchParams }: { params: Pr
     );
   const c = await conductView(ctx, s.id);
   const back = `/exam-cell/sessions/${s.id}/conduct`;
-  const faculty = s.staff.filter((m) => m.role === "FACULTY" || m.role === "HOD");
+  const faculty = s.staff.filter((m) => !m.left && (m.role === "FACULTY" || m.role === "HOD"));
   return (
     <SessionFrame t={t} session={s} current="conduct" autonomous ok={ok} error={error}>
       <Card>

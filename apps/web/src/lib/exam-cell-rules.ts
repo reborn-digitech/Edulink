@@ -1,5 +1,6 @@
 import { academicYearOf, BACKLOG_LIMIT_YEARS, DEFAULT_GRADING_TABLE, DEFAULT_PASSING_RULES, GRADE_LETTERS, RESULT_CLASSES, type ExamLateFeeSlab } from "@edulink/contracts";
 import { parseCsvRecords, toCsvValue } from "./csv";
+import { dateKeyInZone, todayKey } from "./dates";
 
 /**
  * THE EXAM CELL'S ARITHMETIC (module EXAMS, 4 October 2026), with no
@@ -262,9 +263,9 @@ export function chargesStatus(charges: readonly { status: string; paidPaise: num
 
 /**
  * THE SEATS OF ONE HALL FOR ONE PAPER, alternate so that no two students of
- * a course sit side by side: the first paper in a hall at an hour takes the
- * odd seats (1, 3, 5 …), a second paper at the same hour in the same hall
- * the even ones; a hall seats at most two papers at once. Students go in
+ * a course sit side by side: the first paper in a hall takes the
+ * odd seats (1, 3, 5 …), a second paper sat at the same time in the same hall
+ * the even ones (hallSides); a hall seats at most two papers at once. Students go in
  * the order given (the roll), and those who do not fit are returned.
  */
 export function alternateSeats<T>(students: readonly T[], capacity: number, parity: 0 | 1): { seated: { seatNo: number; who: T }[]; left: T[] } {
@@ -273,6 +274,31 @@ export function alternateSeats<T>(students: readonly T[], capacity: number, pari
   const seated = students.slice(0, seats.length).map((who, i) => ({ seatNo: seats[i]!, who }));
   return { seated, left: students.slice(seats.length) };
 }
+
+type HallPaper = { id: string; at: Date; durationMin: number; rooms: readonly { name: string }[] };
+/** Whether two papers are sat at one time, if only for a part of it: one that starts as the other ends is not. */
+const overlaps = (a: Omit<HallPaper, "rooms">, b: Omit<HallPaper, "rooms">) => a.at.getTime() < b.at.getTime() + b.durationMin * 60_000 && b.at.getTime() < a.at.getTime() + a.durationMin * 60_000;
+export const hallKey = (paperId: string, hall: string) => `${paperId}|${hall}`;
+/**
+ * WHICH SEATS A PAPER TAKES IN A HALL it shares with papers sat at the same time: 0 the odd, 1 the even, null none, as
+ * both are taken. In the order given, each paper takes the first side free of those it overlaps. `seated` holds the side
+ * of the papers that are not seated anew, which keep it.
+ */
+export function hallSides(papers: readonly HallPaper[], seated: ReadonlyMap<string, 0 | 1> = new Map()): Map<string, 0 | 1 | null> {
+  const sides = new Map<string, 0 | 1 | null>(seated);
+  for (const p of papers)
+    for (const { name } of p.rooms) {
+      if (sides.has(hallKey(p.id, name))) continue;
+      const taken = papers.filter((o) => o.id !== p.id && overlaps(o, p)).map((o) => sides.get(hallKey(o.id, name)));
+      sides.set(hallKey(p.id, name), !taken.includes(0) ? 0 : !taken.includes(1) ? 1 : null);
+    }
+  return sides;
+}
+
+type SeatedPaper = Omit<HallPaper, "rooms"> & { rooms: readonly { name: string; seats: readonly { seatNo: number }[] }[] };
+/** Whether a chair this paper gives a student is also given by another sat at the same time in the hall of that name. */
+export const sharesChair = (paper: SeatedPaper, papers: readonly SeatedPaper[]): boolean =>
+  papers.some((o) => o.id !== paper.id && overlaps(o, paper) && o.rooms.some((r) => paper.rooms.some((mine) => mine.name === r.name && mine.seats.some((x) => r.seats.some((y) => y.seatNo === x.seatNo)))));
 
 /** Whether two entries of one student's marks agree: both absent, or the same thousandths. */
 export function entriesAgree(a: { milli: number | null; absent: boolean }, b: { milli: number | null; absent: boolean }): boolean {
@@ -322,8 +348,8 @@ export function mayLapseIfLeft(firstFailedAt: Date, today: string, limit?: Paper
 /**
  * THE UNIVERSITY'S RESULT FILE, as this cell reads it: a CSV with a header
  * row naming PRN, SEAT_NO, COURSE_CODE, INTERNAL, EXTERNAL (and optionally
- * TOTAL, GRADE, which are the university's and are not trusted — the run
- * computes its own). The column order follows SPPU's result ledger as the
+ * TOTAL, GRADE, which are the university's: kept beside the marks to be
+ * compared, and never used, since the run computes its own). The column order follows SPPU's result ledger as the
  * owner described it (PRN first, then the seat number and the course); the
  * header is read by name, so a file in another order still reads. "AB" in
  * EXTERNAL is absent. UNTESTED against a real university file.
@@ -333,16 +359,18 @@ export function mayLapseIfLeft(firstFailedAt: Date, today: string, limit?: Paper
  * the import can leave out the whole student and not only the line.
  */
 export const RESULT_FILE_COLUMNS = ["PRN", "SEAT_NO", "COURSE_CODE", "INTERNAL", "EXTERNAL", "TOTAL", "GRADE"] as const;
-export type ResultFileRow = { line: number; prn: string; seatNo: string; courseCode: string; internal: number | null; external: number | null; absent: boolean; /** The part named on the line and its mark, where the file has the columns PART and MARKS. */ part?: { name: string; marks: number | null; absent: boolean } };
-export function parseResultFile(textIn: string): { rows: ResultFileRow[]; bad: { line: number; key: string; reason: "columns" | "marks" }[] } {
+export type ResultFileRow = { line: number; prn: string; seatNo: string; courseCode: string; internal: number | null; external: number | null; absent: boolean; /** The part named on the line and its mark, where the file has the columns PART and MARKS. */ part?: { name: string; marks: number | null; absent: boolean }; /** The total and the grade as the file prints them, where it has either column; a total that is no number is null. */ university?: { totalMilli: number | null; grade: string | null } };
+/** `unread`: the lines whose TOTAL says something that is no number ("70/100"): their marks are read, and the total is not kept. */
+export function parseResultFile(textIn: string): { rows: ResultFileRow[]; bad: { line: number; key: string; reason: "columns" | "marks" }[]; unread: number[] } {
   const { records, lineNumbers } = parseCsvRecords(textIn.trim());
   const [header, ...body] = records;
   const at = (name: string) => (header ?? []).findIndex((h) => h.trim().toUpperCase().replace(/[\s-]+/g, "_") === name);
-  const ix = { prn: at("PRN"), seat: at("SEAT_NO"), course: at("COURSE_CODE"), internal: at("INTERNAL"), external: at("EXTERNAL"), part: at("PART"), marks: at("MARKS") };
+  const ix = { prn: at("PRN"), seat: at("SEAT_NO"), course: at("COURSE_CODE"), internal: at("INTERNAL"), external: at("EXTERNAL"), part: at("PART"), marks: at("MARKS"), total: at("TOTAL"), grade: at("GRADE") };
   const byPart = ix.part >= 0 && ix.marks >= 0;
   const rows: ResultFileRow[] = [];
   const bad: { line: number; key: string; reason: "columns" | "marks" }[] = [];
-  if (ix.course < 0 || (ix.external < 0 && !byPart) || (ix.prn < 0 && ix.seat < 0)) return { rows, bad: [{ line: 1, key: (header ?? []).join(","), reason: "columns" }] };
+  const unread: number[] = [];
+  if (ix.course < 0 || (ix.external < 0 && !byPart) || (ix.prn < 0 && ix.seat < 0)) return { rows, bad: [{ line: 1, key: (header ?? []).join(","), reason: "columns" }], unread };
   body.forEach((cells, i) => {
     const line = lineNumbers[i + 1] ?? i + 2;
     if (cells.every((c) => c.trim() === "")) return;
@@ -358,12 +386,17 @@ export function parseResultFile(textIn: string): { rows: ResultFileRow[]; bad: {
     const internal = int === "" ? null : Number(int);
     if (!courseCode || (!prn && !seatNo)) return bad.push({ line, key: `${prn || seatNo}/${courseCode}`, reason: "columns" }) && undefined;
     if ((external !== null && !Number.isFinite(external)) || (internal !== null && !Number.isFinite(internal))) return bad.push({ line, key: `${prn || seatNo}/${courseCode}`, reason: "marks" }) && undefined;
-    if (!partName) return rows.push({ line, prn, seatNo, courseCode, internal, external, absent }) && undefined;
+    const total = Number(get(ix.total) || NaN);
+    const readable = total >= 0 && total <= 10_000;
+    // "AB" and a dash say that there is no total, which is not the same as one that cannot be read.
+    if (!readable && !/^(AB|ABS|[-–—.\s]*)$/i.test(get(ix.total))) unread.push(line);
+    const university = ix.total < 0 && ix.grade < 0 ? {} : { university: { totalMilli: readable ? Math.round(total * 1000) : null, grade: get(ix.grade).slice(0, 20) || null } };
+    if (!partName) return rows.push({ line, prn, seatNo, courseCode, internal, external, absent, ...university }) && undefined;
     const typed = get(ix.marks).toUpperCase();
     const away = typed === "AB" || typed === "ABS";
-    rows.push({ line, prn, seatNo, courseCode, internal, external, absent, part: { name: partName, marks: away || typed === "" || !Number.isFinite(Number(typed)) ? null : Number(typed), absent: away } });
+    rows.push({ line, prn, seatNo, courseCode, internal, external, absent, ...university, part: { name: partName, marks: away || typed === "" || !Number.isFinite(Number(typed)) ? null : Number(typed), absent: away } });
   });
-  return { rows, bad };
+  return { rows, bad, unread };
 }
 
 /** A file name for a CSV the cell cuts: a fixed stem and the session's name, safe for any file system. */
@@ -390,4 +423,13 @@ export const tenths = (v: number): number => Math.round(v) / 10;
 export function checkCode(bytes: Uint8Array): string {
   const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   return [...bytes].slice(0, 10).map((b) => alphabet[b % alphabet.length]).join("");
+}
+
+/* ------------------------------------------------ a case of unfair means */
+
+const daysFrom = (a: string, b: string) => Math.max(0, Math.round((Date.parse(b) - Date.parse(a)) / 86_400_000));
+/** The days of a case: from the report to its first decision, or to today. */
+export function daysOfCase(m: { createdAt: Date; decidedAt: Date | null; steps: readonly { kind: string; onDay: string }[] }, timeZone: string): number {
+  const first = m.steps.find((s) => s.kind === "DECISION")?.onDay ?? (m.decidedAt ? dateKeyInZone(m.decidedAt, timeZone) : todayKey(timeZone));
+  return daysFrom(dateKeyInZone(m.createdAt, timeZone), first);
 }

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { View } from "react-native";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { INDUSTRY_GRADES, inboxPeopleSchema, internshipListSchema, internshipViewSchema, projectListSchema, projectViewSchema, type InternshipView, type ProjectView } from "@edulink/contracts";
+import { INDUSTRY_GRADES, INTERNSHIP_VISIT_MODES, inboxPeopleSchema, internshipListSchema, internshipViewSchema, projectListSchema, projectViewSchema, type InternshipView, type ProjectView } from "@edulink/contracts";
 import type { TranslationKey } from "@edulink/i18n";
 import { Button, Card, Empty, Failed, Field, Loading, Row, Screen, SwitchRow, Text } from "@/components";
 import { api } from "@/lib/api";
@@ -12,10 +12,10 @@ import { useTheme } from "@/lib/theme";
 import { Chips, Notice, formatDateKey } from "../staff/shared";
 import { Pill } from "../family/shared";
 import { DATE_KEY, ModuleOffScreen, OfflineDecisionNote, intOfTyped, todayKey, useModuleOn } from "@/screens/shared/desk";
-import { INTERNSHIP_STATUS_KEY } from "./words";
+import { VISIT_MODE_KEY, internshipFacts, internshipStatusKey } from "./words";
 
 /** An internship's kind, in the phone's words: the AICTE's three from placement.*, a law college's and a management one's from the stream records. */
-const KIND_KEY: Record<string, TranslationKey> = { INDUSTRY: "placement.internKindINDUSTRY", RESEARCH: "placement.internKindRESEARCH", FAMILY_BUSINESS: "placement.internKindFAMILY_BUSINESS", COURT: "streamRecords.internKindCOURT", FIRM: "streamRecords.internKindFIRM", LEGAL_AID: "streamRecords.internKindLEGAL_AID", SUMMER: "streamRecords.internKindSUMMER" };
+const KIND_KEY: Record<string, TranslationKey> = { INDUSTRY: "placement.internKindINDUSTRY", RESEARCH: "placement.internKindRESEARCH", FAMILY_BUSINESS: "placement.internKindFAMILY_BUSINESS", COURT: "streamRecords.internKindCOURT", FIRM: "streamRecords.internKindFIRM", LEGAL_AID: "streamRecords.internKindLEGAL_AID", SUMMER: "streamRecords.internKindSUMMER", ON_THE_JOB: "placement.internKindON_THE_JOB" };
 
 /**
  * Students' work on the phone (the parity batch, 10 Oct 2026, R-4): the
@@ -26,8 +26,10 @@ const KIND_KEY: Record<string, TranslationKey> = { INDUSTRY: "placement.internKi
  * office, the department's for the HOD, a teacher's own supervisees and the
  * projects they guide). A proposed internship is approved naming its
  * supervising faculty (the people the inbox lists as FACULTY or HOD) or
- * refused with a reason; an approved one takes the industry grade, the
- * faculty visit, the viva and — the cell's or the HOD's word — the credits;
+ * refused with a reason; one whose report is in takes the industry grade,
+ * the viva and — the cell's or the HOD's word — the credits; from the
+ * approval on the supervisor adds each visit, or takes a wrong one off, and
+ * the days of attendance; correcting, extending and cancelling stay on the web;
  * a project's guide records a review, the final one with the marks. Every
  * write is the web's door; each is a decision, sent live and never queued.
  * Setting up a project stays on the web.
@@ -111,7 +113,7 @@ function InternshipCard({ item, canDecide, supervisors, creditsMax, onDone }: { 
   const { locale } = useLocale();
   const qc = useQueryClient();
   const role = useRole();
-  const [mode, setMode] = useState<"none" | "approve" | "refuse" | "evaluate">("none");
+  const [mode, setMode] = useState<"none" | "approve" | "refuse" | "evaluate" | "follow">("none");
   const [picked, setPicked] = useState<string | null>(item.facultyMembershipId);
   // The people load after the card draws: until the TPO picks one, the first teacher listed is the supervisor named.
   const supervisor = picked ?? supervisors[0]?.membershipId ?? "";
@@ -120,22 +122,34 @@ function InternshipCard({ item, canDecide, supervisors, creditsMax, onDone }: { 
   // What this person typed, null while a field is untouched (TA-153): an untouched field shows the internship as the server
   // last sent it, so a refresh after a colleague's grade or viva shows theirs, and Save sends only the fields changed here.
   const [gradeTyped, setGrade] = useState<string | null>(null);
-  const [visitTyped, setVisit] = useState<string | null>(null);
   const [vivaTyped, setViva] = useState<string | null>(null);
   const storedGrade = item.industryGrade ?? "";
-  const storedVisit = item.facultyVisitAt?.slice(0, 10) ?? "";
   const storedViva = item.vivaMarks === null ? "" : String(item.vivaMarks);
   const grade = gradeTyped ?? storedGrade;
-  const visit = visitTyped ?? storedVisit;
   const viva = vivaTyped ?? storedViva;
   const [credits, setCredits] = useState("");
+  const [visitOn, setVisitOn] = useState("");
+  const [visitMode, setVisitMode] = useState<string>("ON_SITE");
+  const [visitNote, setVisitNote] = useState("");
+  const [daysTyped, setDays] = useState<string | null>(null);
+  const storedDays = item.daysConfirmed === null || item.daysConfirmed === undefined ? "" : String(item.daysConfirmed);
+  const days = daysTyped ?? storedDays;
+  // What stood in a field when this person began to type over it: a refresh meanwhile brings a colleague's value, which the typed one hides.
+  const [read, setRead] = useState<{ industryGrade?: string | null; vivaMarks?: number | null; daysConfirmed?: number | null }>({});
+  const typed = (field: "industryGrade" | "vivaMarks" | "daysConfirmed", set: (v: string) => void) => (v: string) => {
+    set(v);
+    setRead((was) => (field in was ? was : { ...was, [field]: item[field] ?? null }));
+  };
   const [error, setError] = useState<string | null>(null);
   const settle = (text: string) => {
     setMode("none");
     setError(null);
     setGrade(null);
-    setVisit(null);
     setViva(null);
+    setVisitOn("");
+    setVisitNote("");
+    setDays(null);
+    setRead({});
     onDone({ tone: "ok", text });
     void qc.invalidateQueries({ queryKey: ["placement"] });
   };
@@ -149,23 +163,45 @@ function InternshipCard({ item, canDecide, supervisors, creditsMax, onDone }: { 
       const vivaN = viva.trim() === "" ? null : intOfTyped(viva);
       const creditsN = credits.trim() === "" ? null : intOfTyped(credits);
       if (viva.trim() !== "" && (vivaN === null || vivaN < 0 || vivaN > 100)) throw new Error(t("deskParity.checkViva"));
-      if (visit.trim() !== "" && !DATE_KEY.test(visit.trim())) throw new Error(t("deskParity.checkDate"));
       if (credits.trim() !== "" && (creditsN === null || creditsN < 1 || (!item.uncapped && creditsN > creditsMax))) throw new Error(item.uncapped ? t("deskParity.checkCreditsNoCeiling") : t("deskParity.checkCredits", { max: creditsMax }));
       // A field left as the server sent it is left out, which the door reads as "keep" (TA-153); one changed here is sent, blank as clear.
       const body = {
         ...(grade !== storedGrade ? { industryGrade: grade || null } : {}),
-        ...(visit.trim() !== storedVisit ? { facultyVisitOn: visit.trim() || null } : {}),
         ...(viva.trim() !== storedViva ? { vivaMarks: vivaN } : {}),
         ...(canDecide && creditsN !== null ? { credits: creditsN } : {}),
+        was: { industryGrade: item.industryGrade, vivaMarks: item.vivaMarks, ...read },
       };
       return internshipViewSchema.parse(unwrap(await api().post(`/api/v1/placement/internships/${item.id}/evaluate`, body)));
     },
     onSuccess: (r) => settle(r.status === "CREDITED" && r.credits !== null ? t("placement.internshipCredited", { credits: r.credits }) : t("placement.internshipEvaluated")),
     onError: (e: Error) => setError(e.message),
   });
+  const follow = useMutation({
+    mutationFn: async () => {
+      const daysN = days.trim() === "" ? null : intOfTyped(days);
+      if (visitOn.trim() !== "" && !DATE_KEY.test(visitOn.trim())) throw new Error(t("deskParity.checkDate"));
+      if (days.trim() !== "" && (daysN === null || daysN < 0)) throw new Error(t("placement.checkInternDays"));
+      const body = {
+        ...(visitOn.trim() !== "" ? { visit: { on: visitOn.trim(), mode: visitMode, note: visitNote.trim() } } : {}),
+        ...(days.trim() !== storedDays ? { daysConfirmed: daysN, was: { daysConfirmed: item.daysConfirmed ?? null, ...read } } : {}),
+      };
+      return internshipViewSchema.parse(unwrap(await api().post(`/api/v1/placement/internships/${item.id}/evaluate`, body)));
+    },
+    onSuccess: () => settle(t(visitOn.trim() !== "" ? "placement.visitSaved" : "placement.daysSaved")),
+    onError: (e: Error) => setError(e.message),
+  });
+  // One entered by mistake: named by its place, its day and how it was made, as on the web.
+  const takeOff = useMutation({
+    mutationFn: async (at: number) => {
+      const v = item.visits![at]!;
+      return internshipViewSchema.parse(unwrap(await api().post(`/api/v1/placement/internships/${item.id}/evaluate`, { removeVisit: { at, on: v.on, mode: v.mode } })));
+    },
+    onSuccess: () => settle(t("placement.visitRemoved")),
+    onError: (e: Error) => setError(e.message),
+  });
   const facts = [
     item.companyName,
-    t(KIND_KEY[item.kind] ?? "placement.internKindINDUSTRY"),
+    t(KIND_KEY[item.kindNow ?? item.kind] ?? "placement.internKindINDUSTRY"),
     `${formatDateKey(item.from, locale)} – ${formatDateKey(item.to, locale)}`,
     t("placement.hoursN", { hours: item.hours }),
     t("placement.windowN", { semester: item.windowSemester }),
@@ -174,15 +210,19 @@ function InternshipCard({ item, canDecide, supervisors, creditsMax, onDone }: { 
     item.hasReport ? t("placement.report") : t("deskParity.reportMissing"),
     item.needsDeclaration ? (item.hasDeclaration ? t("placement.declaration") : t("placement.declarationMissing")) : null,
     item.industryGrade ? t("placement.gradeIs", { grade: item.industryGrade }) : null,
-    item.vivaMarks === null ? null : `${t("placement.fieldViva")} ${item.vivaMarks}`,
+    item.vivaMarks === null || item.itemMarks?.length ? null : `${t("placement.fieldViva")} ${item.vivaMarks}`,
     item.credits === null ? null : t("placement.creditsIs", { credits: item.credits }),
+    ...internshipFacts(item, t, locale, (key) => formatDateKey(key, locale)),
   ]
     .filter(Boolean)
     .join(" · ");
-  const evaluable = (role === "TPO" || role === "HOD" || role === "FACULTY") && (item.status === "APPROVED" || item.status === "SUBMITTED" || item.status === "EVALUATED");
+  const marks = role === "TPO" || role === "HOD" || role === "FACULTY";
+  // The marks wait for the report; the visits and the days are written while the work is done.
+  const evaluable = marks && (item.status === "SUBMITTED" || item.status === "EVALUATED");
+  const followable = marks && (item.status === "APPROVED" || evaluable);
   return (
     <View style={{ gap: th.space[2], paddingVertical: th.space[2], borderTopWidth: 1, borderColor: th.border }}>
-      <Row title={item.studentName} caption={facts} right={<Pill label={t(INTERNSHIP_STATUS_KEY[item.status]!)} tone={item.status === "REFUSED" ? "danger" : item.status === "CREDITED" ? "ok" : item.status === "PROPOSED" ? "warn" : "accent"} />} />
+      <Row title={item.studentName} caption={facts} right={<Pill label={t(internshipStatusKey(item))} tone={item.status === "REFUSED" ? "danger" : item.status === "CREDITED" ? "ok" : item.status === "PROPOSED" ? "warn" : "accent"} />} />
       {error ? (
         <Text variant="sm" tone="danger" accessibilityLiveRegion="polite">
           {error}
@@ -213,11 +253,31 @@ function InternshipCard({ item, canDecide, supervisors, creditsMax, onDone }: { 
         </>
       ) : null}
       {evaluable && mode === "none" ? <Button label={t("deskParity.evaluate")} accessibilityLabel={`${t("deskParity.evaluate")}: ${item.studentName}`} variant="secondary" onPress={() => setMode("evaluate")} /> : null}
+      {followable && mode === "none" ? <Button label={t("placement.visitsTitle")} accessibilityLabel={`${t("placement.visitsTitle")}: ${item.studentName}`} variant="secondary" onPress={() => setMode("follow")} /> : null}
+      {mode === "follow" ? (
+        <>
+          {(item.visits ?? []).map((v, at) => (
+            <Row
+              key={`${v.on}-${at}`}
+              title={`${formatDateKey(v.on, locale)} · ${t(VISIT_MODE_KEY[v.mode]!)}`}
+              caption={v.note || undefined}
+              right={<Button label={t("placement.removeVisit")} accessibilityLabel={t("placement.removeVisitOf", { date: formatDateKey(v.on, locale) })} variant="secondary" disabled={takeOff.isPending || follow.isPending} onPress={() => takeOff.mutate(at)} />}
+            />
+          ))}
+          <Field label={t("placement.fieldVisitOn")} hint={t("deskParity.dateHint")} value={visitOn} onChangeText={setVisitOn} placeholder={todayKey()} autoCapitalize="none" autoCorrect={false} maxLength={10} />
+          <Chips label={t("placement.fieldVisitMode")} value={visitMode} options={INTERNSHIP_VISIT_MODES.map((m) => ({ value: m, label: t(VISIT_MODE_KEY[m]!) }))} onChange={setVisitMode} />
+          <Field label={t("placement.fieldVisitNote")} value={visitNote} onChangeText={setVisitNote} maxLength={1000} multiline />
+          <Field label={t("placement.fieldDaysConfirmed")} hint={t("placement.daysInDiary", { days: new Set(item.diary.map((d) => d.on)).size })} value={days} onChangeText={typed("daysConfirmed", setDays)} keyboardType="number-pad" maxLength={4} />
+          <View style={{ flexDirection: "row", flexWrap: "wrap", gap: th.space[2] }}>
+            <Button label={t("common.save")} disabled={follow.isPending || (visitOn.trim() === "" && days.trim() === storedDays)} busy={follow.isPending} onPress={() => follow.mutate()} />
+            <Button label={t("common.cancel")} variant="secondary" disabled={follow.isPending} onPress={() => setMode("none")} />
+          </View>
+        </>
+      ) : null}
       {mode === "evaluate" ? (
         <>
-          <Chips label={t("placement.fieldGrade")} value={grade} options={[{ value: "", label: "—" }, ...INDUSTRY_GRADES.map((g) => ({ value: g, label: g }))]} onChange={setGrade} />
-          <Field label={t("placement.fieldVisit")} hint={t("deskParity.dateHint")} value={visit} onChangeText={setVisit} placeholder={todayKey()} autoCapitalize="none" autoCorrect={false} maxLength={10} />
-          <Field label={t("placement.fieldViva")} value={viva} onChangeText={setViva} keyboardType="number-pad" maxLength={3} />
+          <Chips label={t("placement.fieldGrade")} value={grade} options={[{ value: "", label: "—" }, ...INDUSTRY_GRADES.map((g) => ({ value: g, label: g }))]} onChange={typed("industryGrade", setGrade)} />
+          <Field label={t("placement.fieldViva")} value={viva} onChangeText={typed("vivaMarks", setViva)} keyboardType="number-pad" maxLength={3} />
           {canDecide ? <Field label={t("placement.fieldCredits")} hint={item.uncapped ? t("deskParity.creditsHintNoCeiling") : t("deskParity.creditsHint", { max: creditsMax })} value={credits} onChangeText={setCredits} keyboardType="number-pad" maxLength={3} /> : null}
           <View style={{ flexDirection: "row", flexWrap: "wrap", gap: th.space[2] }}>
             <Button label={t("common.save")} disabled={evaluate.isPending} busy={evaluate.isPending} onPress={() => evaluate.mutate()} />
@@ -228,8 +288,8 @@ function InternshipCard({ item, canDecide, supervisors, creditsMax, onDone }: { 
               onPress={() => {
                 setMode("none");
                 setGrade(null);
-                setVisit(null);
                 setViva(null);
+                setRead(({ daysConfirmed }) => (daysConfirmed === undefined ? {} : { daysConfirmed }));
               }}
             />
           </View>

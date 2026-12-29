@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { realDateKey } from "./calendar-keys";
+import { activityMoreSave, activityMoreView } from "./activity-detail";
 import { nbaTileFiguresSchema } from "./nba-report";
 import type { StreamCode } from "./streams";
 
@@ -72,9 +73,9 @@ export function bciMinimumWeeks(durationYears: number): number {
 /** The windows a law internship may sit in: after each even semester of a five-year course. */
 export const LAW_INTERNSHIP_WINDOWS = [2, 4, 6, 8, 10] as const;
 
-/** The internship kinds a college's students may propose, by its streams: the AICTE's three always; the law kinds with LAW; SUMMER with MANAGEMENT. */
+/** The internship kinds a college's students may propose, by its streams: the AICTE's three and on-the-job training always; the law kinds with LAW; SUMMER with MANAGEMENT. */
 export function internshipKindsFor(streams: readonly StreamCode[]): string[] {
-  return ["INDUSTRY", "RESEARCH", "FAMILY_BUSINESS", ...(streams.includes("LAW") ? LAW_INTERNSHIP_KINDS : []), ...(streams.includes("MANAGEMENT") ? MANAGEMENT_INTERNSHIP_KINDS : [])];
+  return ["INDUSTRY", "RESEARCH", "FAMILY_BUSINESS", "ON_THE_JOB", ...(streams.includes("LAW") ? LAW_INTERNSHIP_KINDS : []), ...(streams.includes("MANAGEMENT") ? MANAGEMENT_INTERNSHIP_KINDS : [])];
 }
 export function isLawInternshipKind(kind: string): kind is LawInternshipKind {
   return (LAW_INTERNSHIP_KINDS as readonly string[]).includes(kind);
@@ -436,7 +437,9 @@ export type TeachingPracticeDesk = z.infer<typeof teachingPracticeDeskSchema>;
 export const corpsEnrolSchema = z.object({ studentMembershipIds: z.array(cuid).min(1).max(500), unit: text(80), enrolledOn: realDateKey.optional() });
 export const corpsLeaveSchema = z.object({ studentMembershipIds: z.array(cuid).min(1).max(500), on: realDateKey });
 // participantMembershipIds is capped at 1000 on purpose (item 16, 2 Nov 2026): an NSS or NCC camp enrols the whole corps of a large college, where an enrolment or leave sheet (500) is one unit's.
-export const corpsActivitySaveSchema = z.object({ title: text(160).min(2), at: realDateKey, hours: z.number().min(0.5).max(240), camp: z.boolean(), participantMembershipIds: z.array(cuid).max(1000), /** A national day kept, which NAAC does not count as extension work. */ nationalDay: z.boolean().optional() });
+export const corpsActivitySaveSchema = z.object({ title: text(160).min(2), at: realDateKey, hours: z.number().min(0.5).max(240), camp: z.boolean(), participantMembershipIds: z.array(cuid).max(1000), /** A national day kept, which NAAC does not count as extension work. */ nationalDay: z.boolean().optional(), ...activityMoreSave });
+/** A correction carries the whole activity; what else was said of it stays where `detail` is left out. */
+export const corpsActivityChangeSchema = corpsActivitySaveSchema.extend({ version: z.string().min(1).max(100) });
 /** GET /api/v1/duties/nss and /ncc */
 export const corpsDeskSchema = z.object({
   corps: corpsSchema,
@@ -446,15 +449,19 @@ export const corpsDeskSchema = z.object({
   /** Who has left the unit, with the day: the day pressed on the desk, or the day they left the college when that came first. */
   left: z.array(z.object({ studentMembershipId: cuid, name: z.string(), unit: z.string(), enrolledOn: dateKey, leftOn: dateKey, hours: z.number() })).optional(),
   students: z.array(z.object({ membershipId: cuid, name: z.string() })),
-  activities: z.array(z.object({ id: cuid, title: z.string(), at: dateKey, hours: z.number(), camp: z.boolean(), participants: z.number().int(), nationalDay: z.boolean().optional() })),
+  activities: z.array(z.object({ id: cuid, title: z.string(), at: dateKey, hours: z.number(), camp: z.boolean(), participants: z.number().int(), nationalDay: z.boolean().optional(), /** Who took part, by membership id. */ participantIds: z.array(cuid).optional(), ...activityMoreView })),
   summary: corpsSummarySchema,
   hoursPerYear: z.number().int(),
+  /** The years the unit has something on record for, newest first, this one among them; `year` in the address asks for one. */
+  years: z.array(z.number().int()).optional(),
+  /** False for a year that is over: its students are then those who were in the unit in that year. */
+  current: z.boolean().optional(),
 });
 export type CorpsDesk = z.infer<typeof corpsDeskSchema>;
 
 /** GET /api/v1/duties/research — the research dean's read. */
 export const researchDeskSchema = z.object({
-  items: z.array(z.object({ id: cuid, kind: z.string(), title: z.string(), indexing: z.string(), year: z.number().int(), amountLakhs: z.number().nullable(), facultyName: z.string().nullable() })),
+  items: z.array(z.object({ id: cuid, kind: z.string(), title: z.string(), indexing: z.string(), year: z.number().int(), amountLakhs: z.number().nullable(), /** Every teacher of the entry, the first of them first. */ facultyName: z.string().nullable(), /** The exact kind where it is one that came later; `kind` is then the nearest old one. */ detailKind: z.string().optional(), /** Retracted that day: listed, and in no count. */ retractedOn: dateKey.nullable().optional() })),
   perFaculty: z.array(
     z.object({
       membershipId: cuid,
@@ -463,6 +470,9 @@ export const researchDeskSchema = z.object({
       books: z.number().int(),
       projects: z.number().int(),
       amountLakhs: z.number(),
+      patents: z.number().int().optional(),
+      /** Ph.D. scholars guided. */
+      guided: z.number().int().optional(),
       /** The office's and the head's only; null to a member reading as the research dean (appraisal input, A3-S-11). */
       apiScoreInputs: z.object({ teaching: z.number(), research: z.number(), service: z.number() }).nullable(),
       apiScore: z.number().nullable(),
@@ -479,11 +489,11 @@ export type ResearchDesk = z.infer<typeof researchDeskSchema>;
 
 /** GET /api/v1/duties/exam-squad — the flying squad's desk. */
 export const examSquadDeskSchema = z.object({
-  papers: z.array(z.object({ scheduleId: cuid, sessionName: z.string(), courseCode: z.string(), courseName: z.string(), at: iso, durationMin: z.number().int(), halls: z.array(z.object({ id: cuid, name: z.string() })), visits: z.number().int() })),
-  visits: z.array(z.object({ id: cuid, scheduleId: cuid, courseCode: z.string(), hallName: z.string().nullable(), at: iso, byName: z.string(), members: z.string(), flagged: z.boolean(), note: z.string() })),
-  cases: z.array(z.object({ id: cuid, courseCode: z.string(), sessionName: z.string(), reportedOn: dateKey, studentName: z.string(), decided: z.boolean(), decision: z.string().nullable() })),
+  papers: z.array(z.object({ scheduleId: cuid, sessionName: z.string(), courseCode: z.string(), courseName: z.string(), at: iso, durationMin: z.number().int(), halls: z.array(z.object({ id: cuid, name: z.string(), /** Who sits there, for a paper of today or the two days before: a visit that found something names the student. */ seats: z.array(z.object({ membershipId: cuid, seatNo: z.number().int(), name: z.string() })).optional() })), visits: z.number().int() })),
+  visits: z.array(z.object({ id: cuid, scheduleId: cuid, sessionId: cuid.optional(), courseCode: z.string(), hallName: z.string().nullable(), at: iso, byName: z.string(), members: z.string(), flagged: z.boolean(), note: z.string(), /** Cases opened from it. */ cases: z.number().int().optional(), /** Its words stand on a case the student had open already: on which, for whoever reads cases, and no number for the others. */ onCase: z.object({ numbers: z.array(z.string()) }).optional(), /** For the exam controller, whom a case can be opened against: a visit that found something and named nobody. */ seats: z.array(z.object({ membershipId: cuid, seatNo: z.number().int(), name: z.string() })).optional() })),
+  cases: z.array(z.object({ id: cuid, number: z.string().nullable().optional(), courseCode: z.string(), sessionName: z.string(), reportedOn: dateKey, studentName: z.string(), decided: z.boolean(), decision: z.string().nullable() })),
 });
 export type ExamSquadDesk = z.infer<typeof examSquadDeskSchema>;
 /** POST /api/v1/duties/exam-squad/visits */
-export const examSquadVisitSaveSchema = z.object({ scheduleId: cuid, examRoomId: cuid.nullable(), members: text(300), flagged: z.boolean(), note: text(1000) });
+export const examSquadVisitSaveSchema = z.object({ scheduleId: cuid, examRoomId: cuid.nullable(), members: text(300), flagged: z.boolean(), note: text(1000), /** Who it was found on, of the students seated in that hall: a case is opened for each. */ studentMembershipIds: z.array(cuid).max(20).optional() });
 export const streamRecordsIdSchema = z.object({ id: cuid });

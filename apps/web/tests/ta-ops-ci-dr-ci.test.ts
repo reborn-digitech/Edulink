@@ -2,6 +2,7 @@
  * CI, the migrations' add-only rule and the public repository, from the operations and disaster-recovery batch of
  * the testing analysis of 13 November 2026. The workflows are read as text (the step that matters is quoted); the
  * one shell function the workflow defines is run against a stand-in npm. Nothing is pushed or dispatched.
+ * Beside them, the unit step's two halves (29 December 2026), run against a stand-in npx and psql.
  *
  *   TA-446: the check that the jobs runner serves no page could never fail (it now exits 1, under TA-522).
  *   TA-460: a role whose token could not be minted dropped out of three suites with every job green.
@@ -37,6 +38,41 @@ describe("TA-446: the jobs runner's no-page check can fail", () => {
     const step = stepRun(battery, "The jobs runner starts its schedule");
     expect(step).toMatch(/if curl -sf -o \/dev\/null --max-time 5 "http:\/\/\$addr:3999\/login"; then echo "[^"]*"; exit 1; fi/);
     expect(step).not.toMatch(/curl -sf -o \/dev\/null http:\/\/localhost:3999/);
+  });
+});
+
+describe("the unit suite in two halves side by side", () => {
+  it("each half has a database of its own, and the step fails when either half does", () => {
+    const step = stepRun(battery, "Unit and integration suite");
+    const script = step.slice(step.indexOf("run: |\n") + "run: |\n".length).replace(/^ {10}/gm, "");
+    const dir = mkdtempSync(join(tmpdir(), "zz-halves-"));
+    try {
+      mkdirSync(join(dir, "bin"));
+      writeFileSync(join(dir, ".env.example"), "");
+      const standIn = (name: string, body: string) => {
+        writeFileSync(join(dir, "bin", name), `#!/usr/bin/env bash\n${body}\n`);
+        chmodSync(join(dir, "bin", name), 0o755);
+      };
+      standIn("psql", "exit 0");
+      standIn("npx", `case "$*" in
+        "vitest run --shard=1/2") echo "half 1 on \${DATABASE_URL##*/}"; exit "$HALF_1" ;;
+        "vitest run --shard=2/2") echo "half 2 on \${DATABASE_URL##*/}"; exit "$HALF_2" ;;
+        *) echo "not a half: $*"; exit 9 ;;
+      esac`);
+      const run = (one: string, two: string) =>
+        spawnSync("bash", ["-e", "-c", script], {
+          cwd: dir,
+          encoding: "utf8",
+          env: { ...process.env, PATH: `${join(dir, "bin")}:${process.env.PATH}`, DATABASE_URL: "postgresql://app@localhost/edulink_ci", HALF_1: one, HALF_2: two },
+        });
+      const passed = run("0", "0");
+      expect(passed.status, passed.stdout + passed.stderr).toBe(0);
+      expect(passed.stdout).toMatch(/half 1 on edulink_ci\n[\s\S]*half 2 on edulink_ci_half\n/);
+      expect(run("1", "0").status).not.toBe(0);
+      expect(run("0", "1").status).not.toBe(0);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 });
 

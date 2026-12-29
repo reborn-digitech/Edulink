@@ -16,6 +16,7 @@ import { ModuleOff } from "@/components/module-off";
 import { day, DeskNav, IqacFlash, NotAScore } from "@/components/iqac/parts";
 import { NaacInsightsSection } from "@/components/iqac/insights";
 import { PredictorCycleCard } from "@/components/iqac/predictor-cycle";
+import { CycleSettingsCard } from "@/components/iqac/cycle-settings";
 import { CriterionCard, type EvidenceOption } from "@/components/iqac/predictor-criteria";
 import { YearlyQuestionsCard } from "@/components/iqac/yearly-questions";
 import { EnteredFigures } from "@/components/iqac/entered-figures";
@@ -64,10 +65,11 @@ export default async function PredictorPage({ searchParams }: { searchParams: Pr
   // At a college NAAC grades by a manual of its own there is no score, so no way to raise one, and the list to sign is NIRF's bands alone.
   const [insights, benchmarks] = await Promise.all([p.cycle.ownManual ? null : naacInsights(ctx, { cycleId }), benchmarksView(ctx)]);
   const back = `/iqac/predictor?cycle=${cycleId}`;
+  const settings = <CycleSettingsCard t={t} locale={locale} cycle={p.cycle} cycles={cycles.items} canWrite={cycles.canEdit} back={back} />;
   // Records the coordinator may cite as evidence: the registers' latest rows.
   const [research, activities, meetings] = p.canEdit
     ? await Promise.all([
-        db.researchItem.findMany({ where: { schoolId: ctx.schoolId }, orderBy: { createdAt: "desc" }, take: 30, select: { id: true, title: true } }),
+        db.researchItem.findMany({ where: { schoolId: ctx.schoolId, retractedOn: null }, orderBy: { createdAt: "desc" }, take: 30, select: { id: true, title: true } }),
         db.activity.findMany({ where: { schoolId: ctx.schoolId }, orderBy: { at: "desc" }, take: 30, select: { id: true, title: true, at: true } }),
         db.committeeMeeting.findMany({ where: { schoolId: ctx.schoolId }, orderBy: { at: "desc" }, take: 30, select: { id: true, at: true, committee: { select: { name: true } } } }),
       ])
@@ -82,6 +84,8 @@ export default async function PredictorPage({ searchParams }: { searchParams: Pr
       {/* The list the figures are measured against, and the IQAC coordinator's signature (G4-15). */}
       <BenchmarkListCard t={t} view={benchmarks} back={back} nirfOnly={Boolean(p.cycle.ownManual)} />
       <PredictorCycleCard t={t} locale={locale} predictor={p} back={back} />
+      {/* A closed cycle says so at once, with the way to open it again; an open one's dates and closing stand at the end. */}
+      {p.cycle.status === "OPEN" ? null : settings}
 
       {/* Actionable insights (5 Oct 2026): the way to the next band, ranked, each with where the change is made. */}
       {insights ? <NaacInsightsSection t={t} insights={insights} role={ctx.role} locale={locale} back={back} canRecompute={p.canEdit} simulatorHref={`/iqac/simulator?cycle=${cycleId}`} /> : null}
@@ -112,6 +116,7 @@ export default async function PredictorPage({ searchParams }: { searchParams: Pr
 
       <EnteredFigures t={t} predictor={p} back={back} />
       <EnteredOptions t={t} locale={locale} predictor={p} back={back} />
+      {p.cycle.status === "OPEN" ? settings : null}
     </div>
   );
 }

@@ -31,6 +31,7 @@ export async function GET() {
         predictor: cycle ? { cgpa: cycle.cgpa ?? null, grade: cycle.grade ?? null, nextGrade: g.predictor?.nextBand?.grade ?? null, distance: g.predictor?.nextBand?.distance ?? null } : null,
         lectures: g.lectures.map((d) => ({ departmentId: d.departmentId, name: d.name, lectures: d.lectures, marked: d.marked, presentPercent: d.presentPercent })),
         approvals: c.approvals,
+        correctionsWaiting: c.correctionsWaiting,
       }),
     );
   } catch (error) {

@@ -98,6 +98,14 @@ export const APPROVAL_REMINDERS: Record<ApprovalKind, ReminderPlan> = {
   LEASE: LONG,
   OTHER: YEARLY,
 };
+/**
+ * What NAAC has said while its new graded scheme is awaited (announcement of 29 June 2024; public notice of 22 April 2026):
+ * no application after `applicationsUntil`, no reassessment after `reassessmentUntil`, and a grade that ended after
+ * `extendsAfter` stands until at most `months` months after that scheme starts. The one place to change when NAAC writes again.
+ */
+export const NAAC_NOTICE = { on: "2026-04-22", applicationsUntil: "2024-06-30", reassessmentUntil: "2025-01-31", extendsAfter: "2024-01-27", months: 6 } as const;
+/** Whether a grade whose last day, as printed, is over still stands by that notice. */
+export const naacExtended = (lastDay: string, today: string): boolean => lastDay < today && lastDay > NAAC_NOTICE.extendsAfter;
 /** NAAC's grade stands in the college profile and not in a letter; it is told of like one. */
 export const NAAC_GRADE_REMINDERS: ReminderPlan = LONG;
 /** The days on which a paper that ends on `endsOn` is told of: a fire certificate to 31 March 2027 on 2 October 2026, 30 January, 17 March and 1 April 2027. */

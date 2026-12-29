@@ -14,7 +14,9 @@ export const docKey = (d: { kind: string; noDegree?: true }): TranslationKey => 
 export const REVAL_KIND_KEY: Record<string, TranslationKey> = { PHOTOCOPY: "examCell.revalPHOTOCOPY", REVAL: "examCell.revalREVAL" };
 export const REVAL_OUTCOME_KEY: Record<string, TranslationKey> = { PROVIDED: "examCell.outcomePROVIDED", UNCHANGED: "examCell.outcomeUNCHANGED", CHANGED: "examCell.outcomeCHANGED" };
 export const BACKLOG_KEY: Record<string, TranslationKey> = { OPEN: "examCell.backlogOPEN", CLEARED: "examCell.backlogCLEARED", LAPSED: "examCell.backlogLAPSED" };
-export const CREDIT_KEY: Record<string, TranslationKey> = { PENDING: "examCell.creditPENDING", SENT: "examCell.creditSENT", FAILED: "examCell.creditFAILED" };
+const CREDIT_KEY: Record<string, TranslationKey> = { PENDING: "examCell.creditPENDING", SENT: "examCell.creditSENT", FAILED: "examCell.creditFAILED" };
+/** Where a term's credits stand with the credit bank; those that could not go for want of an APAAR number say so. */
+export const creditState = (t: Translate, c: { status: string; apaarId: string | null }): string => [t(CREDIT_KEY[c.status]!), ...(c.status === "FAILED" && !c.apaarId ? [t("examCell.creditNoApaar")] : [])].join(": ");
 export const SESSION_STATUS_KEY: Record<string, TranslationKey> = { DRAFT: "examCell.statusDRAFT", FORMS: "examCell.statusFORMS", CONDUCT: "examCell.statusCONDUCT", ASSESSMENT: "examCell.statusASSESSMENT", PUBLISHED: "examCell.statusPUBLISHED", CLOSED: "examCell.statusCLOSED" };
 export const DUTY_KEY: Record<string, TranslationKey> = { ASSIGNED: "examCell.dutyASSIGNED", SWAPPED: "examCell.dutySWAPPED", DONE: "examCell.dutyDONE" };
 export const PAPER_KEY: Record<string, TranslationKey> = { ASSIGNED: "examCell.paperASSIGNED", SUBMITTED: "examCell.paperSUBMITTED", MODERATED: "examCell.paperMODERATED" };

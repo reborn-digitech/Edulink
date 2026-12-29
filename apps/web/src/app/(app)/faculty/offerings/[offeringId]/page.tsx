@@ -13,6 +13,7 @@ import { ModuleOff } from "@/components/module-off";
 import { LINK, ModuleFlash, NUM, TD, TH } from "@/components/module-flash";
 import { ATTAINMENT_BASIS_KEY, clock, INTERNAL_KIND_KEY, ITEM_KEY, LECTURE_KIND_KEY } from "@/components/academics/parts";
 import { MarksParts, PartSelect } from "@/components/academics/marks-parts";
+import { CorrectionsCard } from "@/components/academics/corrections";
 import { AttendanceReportTable } from "@/components/academics/report-table";
 import { requireRole } from "@/lib/tenancy";
 import { isModuleOn } from "@/lib/modules";
@@ -66,7 +67,7 @@ export default async function OfferingPage({ params, searchParams }: { params: P
         ]}
       />
       <ModuleFlash t={t} params={sp} />
-      {tab === "file" ? <FileTab t={t} file={file} /> : tab === "marks" ? <MarksTab t={t} offeringId={offeringId} ctx={ctx} /> : <AttendanceTab t={t} offeringId={offeringId} ctx={ctx} locale={locale} />}
+      {tab === "file" ? <FileTab t={t} file={file} /> : tab === "marks" ? <><MarksTab t={t} offeringId={offeringId} ctx={ctx} /><CorrectionsCard ctx={ctx} offeringId={offeringId} /></> : <AttendanceTab t={t} offeringId={offeringId} ctx={ctx} locale={locale} />}
     </div>
   );
 }

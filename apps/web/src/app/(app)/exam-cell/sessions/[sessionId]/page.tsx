@@ -82,7 +82,7 @@ export default async function SessionFormsPage({ params, searchParams }: { param
                     </p>
                     <div className="flex flex-wrap gap-1.5">
                       <Badge tone={f.status === "APPROVED" ? "ok" : f.status === "REFUSED" ? "danger" : f.status === "SUBMITTED" ? "accent" : "neutral"}>{t(FORM_STATUS_KEY[f.status]!)}</Badge>
-                      {f.hallTicket ? <Badge tone="info">{f.hallTicket.number}</Badge> : null}
+                      {f.hallTicket ? <Badge tone="info">{[f.hallTicket.number, f.hallTicket.universitySeatNo].filter(Boolean).join(" · ")}</Badge> : null}
                       {f.lockedAt ? <Badge tone="outline">{t("examCell.locked")}</Badge> : null}
                     </div>
                   </div>

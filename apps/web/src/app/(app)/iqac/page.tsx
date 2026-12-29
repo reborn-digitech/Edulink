@@ -5,7 +5,7 @@ import { requireRole } from "@/lib/tenancy";
 import { benchmarkStatus } from "@/lib/iqac-benchmarks";
 import { institutionKindOf, isModuleOn } from "@/lib/modules";
 import { isCollegeKind } from "@/lib/institution";
-import { iqacOverview } from "@/lib/iqac";
+import { iqacOverview, listCycles } from "@/lib/iqac";
 import { disclosureApplies, disclosureState, leftoverDisclosure } from "@/lib/iqac-filings";
 import { getLocale, getT } from "@/lib/i18n/server";
 import { db } from "@/lib/db";
@@ -13,7 +13,7 @@ import { PageHeader } from "@/components/ui/page-header";
 import { Card, CardBody, CardHeader, StatTile } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { DateField } from "@/components/ui/field";
+import { CheckboxField, DateField } from "@/components/ui/field";
 import { EmptyState } from "@/components/ui/states";
 import { ModuleOff } from "@/components/module-off";
 import { DeskNav, IqacFlash, NotAScore, day, keyed } from "@/components/iqac/parts";
@@ -58,6 +58,8 @@ export default async function IqacHome({ searchParams }: { searchParams: Promise
   const disclosureOn = await disclosureApplies(ctx.schoolId);
   const [o, disclosure, school] = await Promise.all([iqacOverview(ctx), disclosureOn ? disclosureState(ctx) : leftoverDisclosure(ctx), db.school.findUnique({ where: { id: ctx.schoolId }, select: { name: true } })]);
   const canEdit = ctx.role !== "PRINCIPAL";
+  // With none open, the last cycle: a new one may start with what was written in it.
+  const last = o.cycle || !canEdit ? undefined : (await listCycles(ctx)).items[0];
   // A new cycle proposes the five academic years that are over: from January to May the running one is not.
   const now = new Date();
   const year = now.getUTCMonth() >= 5 ? now.getUTCFullYear() : now.getUTCFullYear() - 1;
@@ -118,8 +120,10 @@ export default async function IqacHome({ searchParams }: { searchParams: Promise
                 <DateField name="windowFrom" label={t("iqac.windowFrom")} required defaultValue={`${year - 5}-06-01`} />
                 <DateField name="windowTo" label={t("iqac.windowTo")} required defaultValue={`${year}-05-31`} />
                 <Button type="submit">{t("iqac.openCycle")}</Button>
+                {last ? <CheckboxField name="fromCycleId" value={last.id} label={t("iqac.startFromLast", { from: day(last.windowFrom, locale), to: day(last.windowTo, locale) })} description={t("iqac.startFromLastHint")} className="sm:col-span-3" /> : null}
               </ActionForm>
             ) : null}
+            {last ? <Link className="inline-flex min-h-11 items-center text-sm text-accent-strong underline" href={`/iqac/predictor?cycle=${last.id}`}>{t("iqac.lookAtClosed")}</Link> : null}
           </CardBody>
         </Card>
       )}

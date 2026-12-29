@@ -281,6 +281,7 @@ const readOf = (door: string) => {
 
 /** What the model never reads on a door it does read, and one thing it still reads there. */
 const PRIVATE: Record<string, { never: string[]; still: string }> = {
+  "/academics/internal/corrections": { never: ["items.reason", "items.decisionNote"], still: "items.status" },
   "/academics/lectures/{lectureId}": { never: ["entries.absenceNote.reason", "entries.absenceNote.text"], still: "entries.status" },
   "/staff/attendance/register": { never: ["roster.note", "roster.absenceNote.reason", "roster.absenceNote.text"], still: "roster.status" },
   "/staff/attendance/me": { never: ["days.note"], still: "days.status" },
@@ -303,8 +304,9 @@ const PRIVATE: Record<string, { never: string[]; still: string }> = {
   // An open case of unfair means, and a student debarred for one, are among these codes.
   "/exam-cell/sessions/{sessionId}/results": { never: ["heldBack.reason"], still: "run.status" },
   "/exam-cell/sessions/{sessionId}/missed-papers": { never: ["opened.reason"], still: "opened.courseCode" },
-  "/exam-cell/after": { never: ["backlogs.missed.reason"], still: "backlogs.missed.sessionName" },
+  "/exam-cell/after": { never: ["backlogs.missed.reason", "credits.apaarId"], still: "backlogs.missed.sessionName" },
   "/exam-cell/mine": { never: ["backlogs.missed.reason", "heldBack.reason"], still: "heldBack.sessionName" },
+  "/iqac/research": { never: ["items.detail.retractedReason"], still: "items.retractedOn" },
   "/admin/people": { never: ["members.suspendedReason"], still: "members.status" },
   "/admin/alumni": { never: ["alumni.muteReason"], still: "alumni.lastClass" },
   "/academics/late-registrations": { never: ["items.reason"], still: "items.status" },
@@ -320,6 +322,9 @@ const PRIVATE: Record<string, { never: string[]; still: string }> = {
   "/college/admissions/applications": { never: ["items.cancelReason", "items.supernumeraryReason", "items.refundAsk.reason", "items.refundAsk.note", "items.documents.note"], still: "items.status" },
   "/college/admissions/applications/{applicationId}": { never: ["cancelReason", "supernumeraryReason", "refundAsk.reason", "refundAsk.note", "documents.note"], still: "refundAsk.status" },
   "/college/admissions/refund-exceptions": { never: ["items.reason", "items.note"], still: "items.status" },
+  "/placement/internships": { never: ["internships.host.name", "internships.host.role", "internships.host.phone", "internships.host.email", "internships.cancelledReason", "internships.visits.note"], still: "internships.visits.on" },
+  "/student/placement": { never: ["internships.host.name", "internships.host.phone", "internships.host.email", "internships.cancelledReason", "internships.visits.note"], still: "internships.cancelledOn" },
+  "/family/placement": { never: ["internships.host.name", "internships.host.phone", "internships.host.email", "internships.cancelledReason", "internships.visits.note"], still: "internships.cancelledOn" },
   "/duties/teaching-practice": { never: ["postings.cancelled.reason"], still: "postings.from" },
   "/admin/payroll/salaries": { never: ["staff.salary.pfUan", "staff.salary.esiNumber", "staff.salary.panLast4", "staff.salary.bankLast4", "staff.salary.bankIfsc", "staff.salary.bankName", "staff.salary.upiMasked"], still: "staff.designation" },
   "/admin/payroll/runs/{month}": { never: ["slips.bankLast4", "slips.upiMasked"], still: "slips.designation" },
@@ -403,7 +408,7 @@ describe("LEAK-03: the private facts the owner closed on 23 December 2026", () =
       const t = translator(code);
       const read = (title: string) => summariseDoor({ items: [{ kind: "SYSTEM", title, body: "", read: false, createdAt: "2027-01-04T06:00:00.000Z" }] }, { door: "/api/v1/shared/notifications", hints: none, question: "", firstNumber: 1 }).text;
       expect(read(t("notifTitle.leaveApproved")), code).toContain(t("notifTitle.leaveApproved"));
-      for (const title of [t("examCell.notifyMalpractice"), t("duties.examSquad.notifyFlagged", { course: "ZZ101" }), t("iqac.notifyCaseTitle"), t("caseWork.notifyTitle"), t("iqac.notifyComplaintAppealed"), t("notifTitle.incidentIllness", { name: "ZZ Asha" }), t("assistantService.counsellorTitle")]) {
+      for (const title of [t("examCell.notifyMalpractice"), t("examCell.notifyUnfairWaits", { number: "UM/2027/004" }), t("examCell.notifyUnfairWritten", { number: "UM/2027/004" }), t("examCell.notifyUnfairHearingOff"), t("examCell.notifyUnfairNobody"), t("duties.examSquad.notifyFlagged", { course: "ZZ101" }), t("iqac.notifyCaseTitle"), t("caseWork.notifyTitle"), t("iqac.notifyComplaintAppealed"), t("notifTitle.incidentIllness", { name: "ZZ Asha" }), t("assistantService.counsellorTitle")]) {
         expect(read(title), title).not.toContain(title);
         expect(read(title), title).toContain("4 January 2027");
       }

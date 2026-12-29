@@ -9,6 +9,8 @@ import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { ModuleOff } from "@/components/module-off";
 import { IqacFlash, SurveyForms, keyed, masterWords } from "./parts";
 import { ActivityRegister, ResearchRegister } from "./registers";
+import { ResearcherIdsForm } from "./researcher-ids";
+import { researchTeachers } from "@/lib/research-items";
 
 /**
  * A teacher's side of the IQAC module (4 Oct 2026), for /faculty/research and
@@ -18,7 +20,7 @@ import { ActivityRegister, ResearchRegister } from "./registers";
  * they teach (totals only, from five answers up), and the teachers' survey
  * when one is open.
  */
-export async function TeacherResearch({ role, back, ok, error }: { role: "FACULTY" | "HOD"; back: string; ok?: string; error?: string }) {
+export async function TeacherResearch({ role, back, ok, error, edit, year, activity }: { role: "FACULTY" | "HOD"; back: string; ok?: string; error?: string; edit?: string; /** A head's activities: the year to show, and the one to correct. */ year?: number; activity?: string }) {
   const ctx = await requireRole(role);
   const [t, locale] = await Promise.all([getT(), getLocale()]);
   const tt = keyed(t);
@@ -30,7 +32,7 @@ export async function TeacherResearch({ role, back, ok, error }: { role: "FACULT
       </div>
     );
   }
-  const [profile, research, voice, activities] = await Promise.all([myFacultyProfile(ctx), researchRegister(ctx), myVoice(ctx), role === "HOD" ? listActivities(ctx) : Promise.resolve(null)]);
+  const [profile, research, voice, activities, teachers] = await Promise.all([myFacultyProfile(ctx), researchRegister(ctx), myVoice(ctx), role === "HOD" ? listActivities(ctx, year) : Promise.resolve(null), researchTeachers(ctx.schoolId)]);
   const { timezone } = await db.school.findUniqueOrThrow({ where: { id: ctx.schoolId }, select: { timezone: true } });
   const offerings = await db.courseOffering.findMany({ where: { schoolId: ctx.schoolId, facultyMembershipId: ctx.membershipId }, select: { id: true } });
   const feedback = offerings.length ? await db.survey.findMany({ where: { schoolId: ctx.schoolId, kind: "COURSE_FEEDBACK", offeringId: { in: offerings.map((o) => o.id) } }, orderBy: { closesOn: "desc" }, take: 10, select: { id: true } }) : [];
@@ -41,7 +43,7 @@ export async function TeacherResearch({ role, back, ok, error }: { role: "FACULT
       <IqacFlash ok={ok} error={error} />
       <Card>
         <CardHeader title={t("iqac.myProfileTitle")} />
-        <CardBody className="text-sm">
+        <CardBody className="space-y-3 text-sm">
           {profile ? (
             <p>
               {profile.designation ? tt("iqac.designation." + profile.designation) : profile.role}
@@ -55,10 +57,12 @@ export async function TeacherResearch({ role, back, ok, error }: { role: "FACULT
           ) : (
             <p className="text-fg-muted">{t("iqac.myProfileEmpty")}</p>
           )}
+          {/* The numbers are kept on the office's record, so there is nowhere to write them before it is made. */}
+          {profile?.designation ? <ResearcherIdsForm t={t} back={back} ids={profile.researcherIds ?? {}} /> : <p className="text-fg-muted">{t("papers.numbersNoRecord")}</p>}
         </CardBody>
       </Card>
-      <ResearchRegister t={t} back={back} items={research.items} perTeacher={research.perTeacher} scope={research.scope} teachers={null} canRemoveAll={false} agreementsNotCounted={research.agreementsNotCounted} locale={locale} today={todayKey(timezone)} />
-      {activities ? <ActivityRegister t={t} back={back} items={activities.items} canEdit={activities.canEdit} staff={activities.staff ?? []} agreements={activities.agreements} coursesNotCounted={activities.coursesNotCounted} locale={locale} /> : null}
+      <ResearchRegister t={t} back={back} register={research} edit={edit} me={ctx.membershipId ?? ""} teachers={teachers} locale={locale} today={todayKey(timezone)} />
+      {activities ? <ActivityRegister t={t} back={back} items={activities.items} canEdit={activities.canEdit} staff={activities.staff ?? []} agreements={activities.agreements} coursesNotCounted={activities.coursesNotCounted} trainingsNotCounted={activities.trainingsNotCounted} years={activities.years} year={year} notShown={activities.notShown} editing={activity} locale={locale} /> : null}
       {results.map((r) => (
         <Card key={r.survey.id}>
           <CardHeader title={r.survey.title} description={[t("iqac.surveyKind.COURSE_FEEDBACK"), " · ", t("iqac.responsesLine", { n: r.survey.responses }), (r.overall !== null ? ` · ${t("iqac.overallLine", { mean: r.overall.toFixed(2) })}` : "")].join("")} />

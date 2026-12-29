@@ -180,6 +180,25 @@ describe("an internship's papers", () => {
     expect(await allowed(file("report"), as("otherAdmin", "ADMIN"))).toBe(false);
   });
 
+  it("a head who heads a department reads those of its own students and no others, as on their list", async () => {
+    const schoolId = school.a!;
+    const head = async (key: string) => {
+      ids[key] = (await db.user.create({ data: { name: `ZZ CFiles ${key} ${STAMP}`, email: `zz-cfiles-${key}-${STAMP}@test.invalid`, isTestFixture: true }, select: { id: true } })).id;
+      const { id } = await db.membership.create({ data: { userId: ids[key]!, schoolId, role: "HOD", status: "ACTIVE" }, select: { id: true } });
+      member[`${key}:HOD`] = id;
+      memberSchool[`${key}:HOD`] = schoolId;
+      return (await db.department.create({ data: { schoolId, code: key.toUpperCase(), name: `ZZ ${key}`, hodMembershipId: id }, select: { id: true } })).id;
+    };
+    const [departmentId] = [await head("ownhead"), await head("farhead")];
+    const programme = await db.programme.create({ data: { schoolId, departmentId, code: "ZZB", name: "ZZ B", level: "UG", durationYears: 3, regulator: "UGC" }, select: { id: true } });
+    const scheme = await db.scheme.create({ data: { schoolId, programmeId: programme.id, name: "ZZ Scheme", effectiveYear: 2025 }, select: { id: true } });
+    await db.studentProgramme.create({ data: { schoolId, studentMembershipId: member["student:STUDENT"]!, programmeId: programme.id, schemeId: scheme.id, entryYear: 2025, yearOfStudy: 2, semester: 4 } });
+    for (const name of ["report", "declaration", "certificate"]) {
+      expect(await allowed(file(name), as("ownhead", "HOD")), `${name}, the student's own head`).toBe(true);
+      expect(await allowed(file(name), as("farhead", "HOD")), `${name}, another department's head`).toBe(false);
+    }
+  });
+
   it("a minor's report to their guardian with no grant; another family's guardian never", async () => {
     expect(await allowed(file("minor-report"), as("minorGuardian", "PARENT"))).toBe(true);
     expect(await allowed(file("minor-report"), as("guardian", "PARENT"))).toBe(false);

@@ -3,6 +3,7 @@
 import {
   actionTakenSaveSchema,
   benchmarksSignSchema,
+  activityChangeSchema,
   activitySaveSchema,
   collegeFilingGenerateSchema,
   committeeChangeSchema,
@@ -16,16 +17,24 @@ import {
   grievanceActionSchema,
   grievanceFileSchema,
   iqacCycleCreateSchema,
+  iqacCycleDatesSchema,
+  iqacCycleReopenSchema,
   iqacInputsSaveSchema,
   iqacOptionSaveSchema,
   iqacScoreSchema,
   iqacYearlyAnswerSchema,
+  isResearchDetailKind,
+  NEAREST_RESEARCH_KIND,
+  researcherIdsSaveSchema,
+  RESEARCHER_IDS,
   researchItemSaveSchema,
+  researchItemUpdateSchema,
   surveySaveSchema,
   IQAC_ENTERED_INPUTS,
 } from "@edulink/contracts";
 import { requireApiUser } from "@/lib/tenancy";
 import { answerForm } from "@/lib/form-action";
+import { saveResearcherIds } from "@/lib/researcher-ids";
 import type { FieldMap, FormState } from "@/lib/form-state";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
 import type { ActiveContext } from "@/lib/session";
@@ -43,6 +52,7 @@ import { makeSurveyLink,
   answerSurvey,
   changeCommittee,
   changeMeeting,
+  changeCycleDates,
   closeCycle,
   closeSurvey,
   confirmMember,
@@ -58,15 +68,20 @@ import { makeSurveyLink,
   removeCommittee,
   removeMeeting,
   removeActivity,
+  checkResearchItem,
   removeResearchItem,
+  reopenCycle,
+  updateResearchItem,
   saveActionTaken,
   saveCommittee,
   saveEnteredInputs,
   saveFacultyRecord,
   scoreQualitative,
   transcribeResponse,
+  updateActivity,
   writeYearlyAnswer,
 } from "@/lib/iqac";
+import { ACTIVITY_BOXES, moreOf, staffOfForm } from "@/lib/activity-form";
 import { generateFiling, markFiled, setDisclosure, signOffFiling, submitFiling } from "@/lib/iqac-filings";
 import { signBenchmarks } from "@/lib/iqac-benchmarks";
 
@@ -164,7 +179,7 @@ function answersOf(formData: FormData): Record<string, number> {
 
 export async function openCycleAction(previous: FormState, formData: FormData): Promise<FormState> {
   return run(previous, formData, async (ctx) => {
-    await openCycle(ctx, parsed(iqacCycleCreateSchema.safeParse({ windowFrom: str(formData, "windowFrom"), windowTo: str(formData, "windowTo") })));
+    await openCycle(ctx, parsed(iqacCycleCreateSchema.safeParse({ windowFrom: str(formData, "windowFrom"), windowTo: str(formData, "windowTo"), fromCycleId: str(formData, "fromCycleId") || undefined })));
     return "iqac.openedCycle";
   });
 }
@@ -184,6 +199,18 @@ export async function closeCycleAction(previous: FormState, formData: FormData):
   return run(previous, formData, async (ctx) => {
     await closeCycle(ctx, str(formData, "cycleId"));
     return "iqac.closedCycle";
+  });
+}
+export async function changeCycleDatesAction(previous: FormState, formData: FormData): Promise<FormState> {
+  return run(previous, formData, async (ctx) => {
+    await changeCycleDates(ctx, str(formData, "cycleId"), parsed(iqacCycleDatesSchema.safeParse({ windowFrom: str(formData, "windowFrom"), windowTo: str(formData, "windowTo") })));
+    return "iqac.changedDates";
+  });
+}
+export async function reopenCycleAction(previous: FormState, formData: FormData): Promise<FormState> {
+  return run(previous, formData, async (ctx) => {
+    await reopenCycle(ctx, str(formData, "cycleId"), parsed(iqacCycleReopenSchema.safeParse({ reason: str(formData, "reason") })));
+    return "iqac.reopenedCycle";
   });
 }
 export async function scoreMetricAction(previous: FormState, formData: FormData): Promise<FormState> {
@@ -351,14 +378,63 @@ export async function answerSurveyAction(previous: FormState, formData: FormData
 
 /* Registers ------------------------------------------------------------------- */
 
+/** What the research form says of an entry beyond its five first boxes: the boxes named `detail.…` and the lines of citations. */
+function researchTyped(f: FormData) {
+  const of = (at: string) => Object.fromEntries([...f.keys()].filter((k) => k.startsWith(at) && !k.slice(at.length).includes(".")).map((k): [string, string] => [k.slice(at.length), str(f, k)]).filter(([, v]) => v !== ""));
+  const { authors, usedPaise, ...words } = of("detail.");
+  const { prototype, ...patent } = of("detail.patent.");
+  const lines = [...f.keys()].filter((k) => /^cite\.\d+\.count$/.test(k) && str(f, k) !== "").map((k) => k.slice(0, -"count".length));
+  const kind = str(f, "kind");
+  const first = str(f, "facultyMembershipId");
+  return {
+    // A kind that came later goes by the nearest old one with the exact one beside it, as a phone sends it.
+    kind: isResearchDetailKind(kind) ? NEAREST_RESEARCH_KIND[kind] : kind,
+    detailKind: isResearchDetailKind(kind) ? kind : null,
+    title: str(f, "title"),
+    indexing: str(f, "indexing") || "NONE",
+    year: Number(str(f, "year")),
+    amountLakhs: numOrNull(f, "amountLakhs"),
+    endsOn: str(f, "endsOn") || null,
+    facultyIds: [...(first ? [first] : []), ...f.getAll("colleagues").map(String).filter((id) => id && id !== first)],
+    detail: {
+      ...words,
+      ...(authors ? { authors: authors.split(/\r?\n/).map((a) => a.trim()).filter(Boolean) } : {}),
+      ...(usedPaise ? { usedPaise: Math.round(Number(usedPaise) * 100) } : {}),
+      ...(prototype || Object.keys(patent).length ? { patent: { ...patent, ...(prototype ? { prototype: true } : {}) } } : {}),
+      ...(lines.length ? { citations: lines.map((at) => ({ source: str(f, `${at}source`), count: Number(str(f, `${at}count`)), on: str(f, `${at}on`) })) } : {}),
+    },
+  };
+}
 export async function addResearchAction(previous: FormState, formData: FormData): Promise<FormState> {
   return run(previous, formData, async (ctx) =>
     withFile(ctx, formData, "RESEARCH", str(formData, "title"), async (fileId) => {
-      const amount = numOrNull(formData, "amountLakhs");
-      await addResearchItem(ctx, parsed(researchItemSaveSchema.safeParse({ kind: str(formData, "kind"), title: str(formData, "title"), indexing: str(formData, "indexing") || "NONE", year: Number(str(formData, "year")), amountLakhs: amount, facultyMembershipId: str(formData, "facultyMembershipId") || null, fileId, endsOn: str(formData, "endsOn") || null })));
+      const { facultyIds, ...typed } = researchTyped(formData);
+      await addResearchItem(ctx, parsed(researchItemSaveSchema.safeParse({ ...typed, facultyMembershipId: str(formData, "facultyMembershipId") || null, facultyIds, joinDoi: formData.get("joinDoi") === "on", fileId })));
       return "iqac.researchAdded" as const;
     }),
   );
+}
+/** The whole form is sent, so a box that was emptied is emptied; the file alone stays where none is chosen. */
+export async function updateResearchAction(previous: FormState, formData: FormData): Promise<FormState> {
+  return run(previous, formData, async (ctx) =>
+    withFile(ctx, formData, "RESEARCH", str(formData, "title"), async (fileId) => {
+      await updateResearchItem(ctx, str(formData, "itemId"), parsed(researchItemUpdateSchema.safeParse({ ...researchTyped(formData), retractedOn: str(formData, "retractedOn") || null, seen: str(formData, "seen") || undefined, ...(fileId ? { fileId } : {}) })));
+      return "papers.saved" as const;
+    }),
+  );
+}
+export async function checkResearchAction(previous: FormState, formData: FormData): Promise<FormState> {
+  return run(previous, formData, async (ctx) => {
+    const checked = str(formData, "checked") === "1";
+    await checkResearchItem(ctx, str(formData, "itemId"), { checked, seen: str(formData, "seen") || undefined });
+    return checked ? "papers.checkSaved" : "papers.checkTaken";
+  });
+}
+export async function saveResearcherIdsAction(previous: FormState, formData: FormData): Promise<FormState> {
+  return run(previous, formData, async (ctx) => {
+    await saveResearcherIds(ctx, parsed(researcherIdsSaveSchema.safeParse({ membershipId: str(formData, "membershipId") || undefined, ids: Object.fromEntries(RESEARCHER_IDS.map((k) => [k, str(formData, `ids.${k}`)])) })));
+    return "papers.numbersSaved";
+  });
 }
 export async function removeResearchAction(previous: FormState, formData: FormData): Promise<FormState> {
   return run(previous, formData, async (ctx) => {
@@ -369,11 +445,27 @@ export async function removeResearchAction(previous: FormState, formData: FormDa
 export async function addActivityAction(previous: FormState, formData: FormData): Promise<FormState> {
   return run(previous, formData, async (ctx) =>
     withFile(ctx, formData, "ACTIVITY", str(formData, "title"), async (fileId) => {
-      const staff = formData.getAll("staff").map(String).filter(Boolean);
-      await addActivity(ctx, parsed(activitySaveSchema.safeParse({ kind: str(formData, "kind"), title: str(formData, "title"), at: str(formData, "at"), participants: Number(str(formData, "participants") || "0"), participantMembershipIds: staff, theme: str(formData, "theme") || null, fileId, hours: numOrNull(formData, "hours"), agreementId: str(formData, "agreementId") || null, mark: str(formData, "mark") || null, awareness: str(formData, "awareness") || null })));
+      await addActivity(ctx, parsed(activitySaveSchema.safeParse({ ...(await activityOf(formData)), fileId })));
       return "iqac.activityAdded" as const;
     }),
+    ACTIVITY_BOXES,
   );
+}
+export async function updateActivityAction(previous: FormState, formData: FormData): Promise<FormState> {
+  return run(previous, formData, async (ctx) =>
+    withFile(ctx, formData, "ACTIVITY", str(formData, "title"), async (fileId) => {
+      // No new document leaves the one that is there, unless it is to be taken off.
+      const document = fileId ? { fileId } : str(formData, "dropFile") ? { fileId: null } : {};
+      await updateActivity(ctx, str(formData, "activityId"), parsed(activityChangeSchema.safeParse({ ...(await activityOf(formData)), ...document, version: str(formData, "version") })));
+      return "iqac.activityDetail.changed" as const;
+    }),
+    ACTIVITY_BOXES,
+  );
+}
+async function activityOf(formData: FormData) {
+  const { ids, parts } = staffOfForm(formData);
+  const { endsOn, detail } = moreOf(formData);
+  return { kind: str(formData, "kind"), title: str(formData, "title"), at: str(formData, "at"), participants: Number(str(formData, "participants") || "0"), participantMembershipIds: ids, theme: str(formData, "theme") || null, hours: numOrNull(formData, "hours"), agreementId: str(formData, "agreementId") || null, mark: str(formData, "mark") || null, awareness: str(formData, "awareness") || null, endsOn, detail: { ...detail, parts } };
 }
 
 export async function removeActivityAction(previous: FormState, formData: FormData): Promise<FormState> {

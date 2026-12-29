@@ -4,6 +4,7 @@ import { sessionWords } from "./approval-seats";
 import { attainmentLines } from "./council-filings";
 import { formatDateKey } from "./dates";
 import { db } from "./db";
+import { citedTitle, onEntry, teachersOn } from "./research-items";
 import { translator, type TranslationKey } from "./i18n/dictionary";
 import { profileRows, schoolProfile, type FilingDocument, type FilingSection } from "./iqac-filings";
 import { itemOfTyped, type NbaFacts } from "./nba-facts";
@@ -42,7 +43,10 @@ export async function keepNba(schoolId: string, programmeId: string, year: numbe
   const { reading, reportId } = await nbaReadingFor(schoolId, programmeId, year);
   const { from, to } = yearSpan(year);
   const { departmentId } = reading.programme!;
-  const staff = [...new Set((reading.facts?.teachers ?? []).flatMap((y) => [...y.counted, ...y.leftOut].filter((p) => p.departmentId === departmentId).map((p) => p.membershipId)))];
+  // The department's teachers today, its head, and whoever taught in it in a year the report counts: an entry that names one of them is the department's too, as on its head's list.
+  const [linked, headed] = await Promise.all([db.departmentFaculty.findMany({ where: { schoolId, departmentId }, select: { membershipId: true } }), db.department.findFirst({ where: { id: departmentId, schoolId }, select: { hodMembershipId: true } })]);
+  const taught = (reading.facts?.teachers ?? []).flatMap((y) => [...y.counted, ...y.leftOut].filter((p) => p.departmentId === departmentId));
+  const staff = [...new Set([...linked, ...taught].map((p) => p.membershipId).concat(headed?.hodMembershipId ?? []))];
   const [profile, offerings, register, activities] = await Promise.all([
     schoolProfile(schoolId),
     db.courseOffering.findMany({
@@ -51,16 +55,17 @@ export async function keepNba(schoolId: string, programmeId: string, year: numbe
       select: { id: true, roomId: true, slots: { select: { roomId: true } }, course: { select: { code: true, name: true } } },
     }),
     db.researchItem.findMany({
-      where: { schoolId, year: { gte: year - YEARS_BACK, lte: year }, OR: [{ departmentId }, { departmentId: null, facultyMembershipId: { in: staff } }] },
+      where: { schoolId, retractedOn: null, year: { gte: year - YEARS_BACK, lte: year }, OR: [{ departmentId }, ...onEntry(staff)] },
       orderBy: [{ year: "desc" }, { kind: "asc" }, { title: "asc" }, { id: "asc" }],
-      select: { kind: true, title: true, year: true, indexing: true, faculty: { select: { user: { select: { name: true } } } } },
+      select: { kind: true, title: true, year: true, indexing: true, detailJson: true, facultyMembershipId: true, facultyIdsJson: true },
     }),
     db.activity.findMany({ where: { schoolId, departmentId, at: { gte: yearSpan(year - YEARS_BACK).from, lte: to } }, orderBy: [{ at: "desc" }, { title: "asc" }, { id: "asc" }], select: { kind: true, title: true, at: true, participants: true } }),
   ]);
   const rooms = [...new Set(offerings.flatMap((o) => [o.roomId, ...o.slots.map((s) => s.roomId)]).filter((r): r is string => r !== null))];
   const [attainment, labs] = await Promise.all([attainmentLines(offerings), db.room.findMany({ where: { schoolId, id: { in: rooms }, kind: "LAB" }, orderBy: { name: "asc" }, select: { name: true, capacity: true } })]);
+  const names = new Map((await db.membership.findMany({ where: { schoolId, id: { in: [...new Set(register.flatMap(teachersOn))] } }, select: { id: true, user: { select: { name: true } } } })).map((m) => [m.id, m.user.name]));
   return {
-    kept: { reading, college: { name: profile.name, rows: profileRows(profile) }, attainment, register: register.map(({ faculty, ...r }) => ({ ...r, by: faculty?.user.name ?? null })), activities, labs },
+    kept: { reading, college: { name: profile.name, rows: profileRows(profile) }, attainment, register: register.map((r) => ({ kind: r.kind, title: citedTitle(r.title, r.detailJson), year: r.year, indexing: r.indexing, by: teachersOn(r).flatMap((id) => names.get(id) ?? []).join(", ") || null })), activities, labs },
     reportId,
   };
 }

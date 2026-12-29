@@ -1,5 +1,5 @@
-import type { TranslationKey, Translate } from "@edulink/i18n";
-import type { DriveApplicationView, EligibilityFail, OfferKind, OfferView, PlacementSector } from "@edulink/contracts";
+import { formatPaise, type Locale, type TranslationKey, type Translate } from "@edulink/i18n";
+import type { DriveApplicationView, EligibilityFail, InternshipView, OfferKind, OfferView, PlacementSector } from "@edulink/contracts";
 
 /**
  * The placement module's words on the phone (4 Oct 2026), the web's
@@ -23,6 +23,25 @@ const FAIL_KEY: Record<EligibilityFail["code"], TranslationKey> = {
   OPTED_OUT: "placement.failOPTED_OUT",
   PLACED: "placement.failPLACED",
 };
+
+/** The state in words: an internship that was cancelled is sent as refused, with its day (packages/contracts). */
+export const internshipStatusKey = (i: { status: string; cancelledOn?: string }): TranslationKey => (i.cancelledOn ? "placement.internCANCELLED" : INTERNSHIP_STATUS_KEY[i.status]!);
+const MODE_KEY: Record<string, TranslationKey> = { ON_SITE: "placement.internModeON_SITE", ONLINE: "placement.internModeONLINE", MIXED: "placement.internModeMIXED" };
+export const VISIT_MODE_KEY: Record<string, TranslationKey> = { ON_SITE: "placement.visitModeON_SITE", ONLINE: "placement.visitModeONLINE", PHONE: "placement.visitModePHONE" };
+
+/** Where and how it is done, what it pays, whom to ask there, the visits, the days and the marks by item, each where it is said. */
+export function internshipFacts(i: InternshipView, t: Translate, locale: Locale, day: (key: string) => string): string[] {
+  return [
+    i.cancelledOn ? (i.cancelledReason ? t("placement.internCancelledWhy", { date: day(i.cancelledOn), reason: i.cancelledReason }) : t("placement.internCancelledOn", { date: day(i.cancelledOn) })) : null,
+    i.city || null,
+    i.mode ? t(MODE_KEY[i.mode]!) : null,
+    i.stipendPaise === 0 ? t("placement.stipendNone") : i.stipendPaise ? t("placement.stipendIs", { amount: formatPaise(i.stipendPaise, locale) }) : null,
+    i.host ? t("placement.hostIs", { contact: [i.host.name, i.host.role, i.host.phone, i.host.email].filter(Boolean).join(", ") }) : null,
+    i.daysConfirmed === null || i.daysConfirmed === undefined ? null : t("placement.daysConfirmedIs", { days: i.daysConfirmed }),
+    i.visits?.length ? t("placement.visitsAre", { visits: i.visits.map((v) => `${day(v.on)} (${t(VISIT_MODE_KEY[v.mode]!)})`).join(", ") }) : null,
+    i.itemMarks?.length ? t("placement.itemsAre", { items: i.itemMarks.map((x) => `${x.item} ${x.marks}/${x.outOf}`).join(", "), marks: i.vivaMarks ?? "—" }) : null,
+  ].filter((x): x is string => x !== null);
+}
 
 export function lpa(rupees: number, t: Translate): string {
   return t("placement.lpa", { amount: String(Math.round((rupees / 100_000) * 100) / 100) });

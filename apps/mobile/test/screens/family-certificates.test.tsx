@@ -63,6 +63,18 @@ describe("the family's certificates", () => {
     expect(screen.queryByText("Revoked")).toBeNull();
   });
 
+  it("leads a pupil to the record the papers are drawn from", async () => {
+    await renderFamily(<FamilyCertificates />, ME_STUDENT, { [PATH]: () => ({ items: [] }), [REQUESTS]: noRequests });
+    await press(await screen.findByRole("button", { name: "Pupil record" }));
+    expect(mockRouter.push).toHaveBeenLastCalledWith({ pathname: "/(app)/record", params: {} });
+  });
+
+  it("leads a guardian to the chosen child's record", async () => {
+    await renderFamily(<FamilyCertificates />, ME_PARENT, { [PATH]: () => LIST, [REQUESTS]: noRequests, [CHILDREN_PATH]: () => ({ children: [child(ID.child, "ZZ Asha"), child(ID.child2, "ZZ Bela")] }) });
+    await press(await screen.findByRole("button", { name: "Pupil record" }));
+    expect(mockRouter.push).toHaveBeenLastCalledWith({ pathname: "/(app)/record", params: { child: ID.child } });
+  });
+
   it("with nothing issued, says so with the way home", async () => {
     await renderFamily(<FamilyCertificates />, ME_PARENT, { [PATH]: () => ({ items: [] }), [REQUESTS]: noRequests });
     expect(await screen.findByText("No certificates yet")).toBeTruthy();

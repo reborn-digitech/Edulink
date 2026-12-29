@@ -17,6 +17,17 @@ import type { FormState } from "@/lib/form-state";
  */
 const base = (form: FormData) => (field(form, "base") === "/hod/visits" ? "/hod/visits" : "/iqac/visits");
 
+/** The team as typed, one a line: "name, role". */
+const teamOf = (form: FormData) =>
+  field(form, "team")
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .map((line) => {
+      const [name, ...role] = line.split(",");
+      return { name: (name ?? "").trim(), role: role.join(",").trim() };
+    });
+
 /** "HH:mm" as minutes from midnight. */
 function minutes(raw: string, name: string): number {
   const m = /^(\d{2}):(\d{2})$/.exec(raw);
@@ -30,22 +41,33 @@ export async function createVisitAction(previous: FormState, form: FormData): Pr
     previous,
     form,
     async () => {
-      const team = field(form, "team")
-        .split("\n")
-        .map((line) => line.trim())
-        .filter(Boolean)
-        .slice(0, 20)
-        .map((line) => {
-          const [name, ...role] = line.split(",");
-          return { name: (name ?? "").trim(), role: role.join(",").trim() };
-        });
-      await createVisit(await requireApiUser(), visitSaveSchema.parse({ framework: field(form, "framework"), cycleId: field(form, "cycleId") || null, departmentId: field(form, "departmentId") || null, programmeId: field(form, "programmeId") || null, year: intField(form, "year"), title: field(form, "title"), fromDate: field(form, "fromDate"), toDate: field(form, "toDate"), team }));
+      await createVisit(await requireApiUser(), visitSaveSchema.parse({ framework: field(form, "framework"), cycleId: field(form, "cycleId") || null, departmentId: field(form, "departmentId") || null, programmeId: field(form, "programmeId") || null, year: intField(form, "year"), title: field(form, "title"), fromDate: field(form, "fromDate"), toDate: field(form, "toDate"), team: teamOf(form) }));
       return "peerVisit.created";
     },
     { revalidate: [b] },
   );
 }
 
+/** The title, the days and the team. A box that stands as it was drawn is not sent, so what somebody else corrected meanwhile stays. */
+export async function editVisitAction(previous: FormState, form: FormData): Promise<FormState> {
+  const b = base(form);
+  const id = field(form, "visitId");
+  return answerForm(
+    previous,
+    form,
+    async () => {
+      const same = (k: string) => field(form, k).replace(/\r\n?/g, "\n") === field(form, `${k}Was`).replace(/\r\n?/g, "\n");
+      const typed = { title: field(form, "title"), fromDate: field(form, "fromDate"), toDate: field(form, "toDate"), team: teamOf(form) };
+      const ctx = await requireApiUser();
+      const input = visitUpdateSchema.parse(Object.fromEntries(Object.entries(typed).filter(([k]) => !same(k))));
+      if (Object.keys(input).length) await updateVisit(ctx, id, input);
+      return "peerVisit.editSaved";
+    },
+    { revalidate: [`${b}/${id}`, b] },
+  );
+}
+
+/** Done, planned again or called off, from the status the page was drawn with. */
 export async function setVisitStatusAction(previous: FormState, form: FormData): Promise<FormState> {
   const b = base(form);
   const id = field(form, "visitId");
@@ -53,8 +75,9 @@ export async function setVisitStatusAction(previous: FormState, form: FormData):
     previous,
     form,
     async () => {
-      await updateVisit(await requireApiUser(), id, visitUpdateSchema.parse({ status: field(form, "status") }));
-      return field(form, "status") === "DONE" ? "peerVisit.markedDone" : "peerVisit.markedPlanned";
+      const status = field(form, "status");
+      await updateVisit(await requireApiUser(), id, visitUpdateSchema.parse({ status, statusWas: field(form, "statusWas") || undefined, ...(status === "CANCELLED" ? { cancelledReason: field(form, "cancelledReason") } : {}) }));
+      return status === "DONE" ? "peerVisit.markedDone" : status === "CANCELLED" ? "peerVisit.markedCancelled" : "peerVisit.markedPlanned";
     },
     { revalidate: [`${b}/${id}`, b] },
   );

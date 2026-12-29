@@ -5,12 +5,12 @@ import { Button } from "@/components/ui/button";
 import { ActionForm } from "@/components/ui/action-form";
 import { ConfirmSubmit } from "@/components/ui/confirm-submit";
 import { day, keyed } from "@/components/iqac/parts";
-import { closeCycleAction, moveCycleAction, recomputeAction } from "@/app/(app)/iqac/actions";
+import { moveCycleAction, recomputeAction } from "@/app/(app)/iqac/actions";
 
 /** "3 of 5 years counted": the grade of a window whose later years have not begun is of the years before them. */
 export const yearsLine = (t: Translate, cycle: Pick<IqacCycle, "years">) => (cycle.years ? t(cycle.years.of === 1 ? "iqac.yearsCountedOne" : "iqac.yearsCounted", { n: cycle.years.counted, of: cycle.years.of }) : undefined);
 
-/** The predictor's own card: the cycle's grade point, grade and trend, with the coordinator's recompute and close. */
+/** The predictor's own card: the cycle's grade point, grade and trend, with the coordinator's recompute. Its dates and its closing are apart (cycle-settings.tsx): one press beside this one closed years of written work. */
 export function PredictorCycleCard({ t, locale, predictor: p, back }: { t: Translate; locale: string; predictor: IqacPredictor; back: string }) {
   const tt = keyed(t);
   const cycleId = p.cycle.id;
@@ -40,13 +40,6 @@ export function PredictorCycleCard({ t, locale, predictor: p, back }: { t: Trans
                   </ConfirmSubmit>
                 </ActionForm>
               ) : null}
-              <ActionForm action={closeCycleAction}>
-                <input type="hidden" name="back" value={back} />
-                <input type="hidden" name="cycleId" value={cycleId} />
-                <Button type="submit" size="sm" variant="ghost">
-                  {t("iqac.closeCycle")}
-                </Button>
-              </ActionForm>
             </div>
           ) : undefined
         }

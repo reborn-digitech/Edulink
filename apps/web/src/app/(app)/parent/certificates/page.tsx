@@ -11,6 +11,7 @@ import { PageHeader } from "@/components/ui/page-header";
 import { FamilyCertificateList } from "@/components/certificates/family-list";
 import { CertificateRequestForm } from "@/components/certificates/request-form";
 import { CertificateRequestList } from "@/components/certificates/request-list";
+import { RecordLink } from "@/components/certificates/record-link";
 import { ChildSwitcher } from "../child-switcher";
 import { getT } from "@/lib/i18n/server";
 
@@ -57,7 +58,8 @@ export default async function ParentCertificatesPage({ searchParams }: { searchP
     );
   }
   const requests = await familyRequests(session, selectedId);
-  const from = children.length > 1 ? `/parent/certificates?child=${selectedId}` : "/parent/certificates";
+  const child = children.length > 1 ? `?child=${selectedId}` : "";
+  const from = `/parent/certificates${child}`;
 
   return (
     <div className="mx-auto max-w-3xl space-y-5">
@@ -65,7 +67,7 @@ export default async function ParentCertificatesPage({ searchParams }: { searchP
         <ArrowLeftIcon weight="bold" className="size-4" />
         {t("parent.overview")}
       </Link>
-      <PageHeader title={t("certificates.myTitle")} description={t("certificates.myIntro")} />
+      <PageHeader title={t("certificates.myTitle")} description={t("certificates.myIntro")} actions={<RecordLink t={t} href={`/parent/record${child}`} />} />
       <Card>
         <CardHeader icon={<CertificateIcon weight="duotone" className="size-5" />} title={t("certificates.title")} />
         <CardBody>
