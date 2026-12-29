@@ -387,8 +387,13 @@ test.describe("OPERATOR · the controls wait while a write is held", () => {
       await expect(first).toHaveAttribute("aria-checked", "true");
       // The other row's Students off through its sheet: written at once, and the list drawn again from the server.
       const second = page.getByTestId(`plans-open-students-${other!.id}`);
-      await second.click();
+      // By keyboard: on a list as short as CI's, at the tablet viewport, the page ends with this row under the held toast,
+      // where a pointer cannot reach its switch until the toast has gone; focus and Space reach it while the write is held.
+      await second.focus();
+      await page.keyboard.press("Space");
       const offSheet = page.getByTestId("plans-open-off-sheet");
+      // The guard: its sheet opens within the held toast's ten seconds.
+      await expect(offSheet, "the off sheet, within the held toast's ten seconds").toBeVisible({ timeout: Math.max(1, 10_000 - (Date.now() - pressedAt)) });
       await offSheet.getByRole("button", { name: "Confirm" }).click();
       await expect(offSheet).toBeHidden();
       // The redraw has landed when the other row reads off: nothing held draws it.
