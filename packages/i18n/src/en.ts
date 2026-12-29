@@ -26908,12 +26908,9 @@ export const en = {
       gradeLevel: "Year {level}",
     },
     passes: {
-      refuseIncluded: "This plan is included by the college's premium add-on, so there is nothing to buy.",
       refuseAskGuardian: "A plan for a student under eighteen is bought by a guardian. Ask yours from the Plans page.",
       askBody: "A plan for a student under eighteen is bought by a guardian. Ask yours, and they will be told in the app.",
       askedNobody: "No guardian is linked to your account yet. Ask your college's office.",
-      included: "Included by your college.",
-      includedChild: "Included by {name}'s college.",
     },
     payroll: {
       deptPRINCIPAL: "Principal",
