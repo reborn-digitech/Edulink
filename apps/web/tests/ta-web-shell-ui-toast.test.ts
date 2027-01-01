@@ -12,6 +12,8 @@
  * The outbox module is stood in for in the runtime's cases (what it answers is the point there), and so is the
  * browser's navigation, which jsdom does not do. No dictionary is loaded, so `t` answers with the key.
  */
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { setUpDom, type Dom } from "./ta-web-shell-ui-dom";
 import type { Toast } from "@/components/ui/toast";
@@ -144,6 +146,28 @@ describe("TA-605: a pinned toast stays", () => {
     const titles = cards().map((c) => c.querySelector("p")?.textContent);
     expect(titles).toContain("Change rejected");
     expect(titles).toHaveLength(4);
+  });
+
+  it("one that stands beside the four pushes none of them off, and is not pushed off by a fifth", async () => {
+    await mountProvider();
+    const gone: string[] = [];
+    await raise({ title: "beside", beside: true });
+    for (const title of ["one", "two", "three", "four"]) await raise({ title, onUndo: () => undefined, onCommit: () => void gone.push(title) });
+    expect([cards().length, gone]).toEqual([5, []]);
+    await raise({ title: "five" });
+    expect(cards().map((c) => c.querySelector("p")?.textContent)).toEqual(["beside", "two", "three", "four", "five"]);
+    expect(gone).toEqual(["one"]);
+  });
+});
+
+describe("where the toasts stand", () => {
+  it("clear of the tab bar at every width that has one, as a pinned toast stays there; and not on paper", async () => {
+    await mountProvider();
+    const place = doc().querySelector('[role="region"]')!.className.split(" ");
+    const bar = readFileSync(join(process.cwd(), "src/components/nav/app-shell.tsx"), "utf8").match(/className="(fixed inset-x-0 bottom-0 [^"]*)"/)![1]!.split(" ");
+    expect(bar.filter((c) => /:hidden$/.test(c) && !c.startsWith("print:"))).toEqual(["lg:hidden"]);
+    expect(place.filter((c) => /(^|:)pb-/.test(c))).toEqual(["pb-[calc(env(safe-area-inset-bottom,0px)+5.5rem)]", "lg:pb-[calc(env(safe-area-inset-bottom,0px)+1rem)]"]);
+    expect(place).toContain("print:hidden");
   });
 });
 

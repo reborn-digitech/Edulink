@@ -34,7 +34,8 @@ import { useT } from "@/lib/i18n";
  * its clock stops while the pointer is on it or the keyboard focus is in it,
  * so the control can be reached before it goes (TA-235). A pinned toast
  * (`duration: null`) is never pushed off by the ones after it (TA-605): the
- * oldest timed toast goes instead.
+ * oldest timed toast goes instead. One that stands `beside` them neither
+ * pushes another off nor is pushed off.
  */
 
 export type Toast = {
@@ -44,6 +45,8 @@ export type Toast = {
   tone?: "neutral" | "ok" | "warn" | "danger" | "accent";
   /** ms; null pins the toast until dismissed (used for errors needing action) */
   duration?: number | null;
+  /** Takes none of the four places: the app's own word (that a new version waits), which costs no change its Undo. */
+  beside?: boolean;
   action?: { label: string; onClick: () => void };
   onUndo?: () => void;
   /**
@@ -65,8 +68,8 @@ export function toastDuration(input: Pick<Toast, "duration" | "action" | "onUndo
 export function keepToasts(current: Toast[], next: Toast, limit = 4): { kept: Toast[]; dropped: Toast[] } {
   const all = [...current, next];
   const dropped: Toast[] = [];
-  while (all.length > limit) {
-    const oldestTimed = all.findIndex((t) => t !== next && t.duration !== null);
+  while (all.filter((t) => !t.beside).length > limit) {
+    const oldestTimed = all.findIndex((t) => t !== next && t.duration !== null && !t.beside);
     if (oldestTimed === -1) break;
     dropped.push(...all.splice(oldestTimed, 1));
   }
@@ -208,10 +211,11 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           </div>
         </>
       )}
+      {/* Clear of the tab bar at every width that has one (nav/app-shell.tsx, below lg), as a pinned toast would cover it for as long as it stands. */}
       <div
         role="region"
         aria-label={t2("shell.notifications")}
-        className="pointer-events-none fixed inset-x-0 bottom-0 z-[80] flex flex-col items-center gap-2 p-4 pb-[calc(env(safe-area-inset-bottom,0px)+5.5rem)] sm:items-end sm:pb-[calc(env(safe-area-inset-bottom,0px)+1rem)]"
+        className="pointer-events-none fixed inset-x-0 bottom-0 z-[80] flex flex-col items-center gap-2 p-4 pb-[calc(env(safe-area-inset-bottom,0px)+5.5rem)] sm:items-end lg:pb-[calc(env(safe-area-inset-bottom,0px)+1rem)] print:hidden"
       >
         {toasts.map((t) => (
           <ToastCard key={t.id} toast={t} onDismiss={(undone) => close(t.id, undone)} onHold={() => hold(t.id)} onRelease={() => release(t.id)} />

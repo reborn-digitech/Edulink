@@ -10,8 +10,8 @@
  *   TA-220 — next.config.ts reloaded the page whenever the network came back.
  *
  * The outbox and the worker's drain run here for real against an in-memory IndexedDB (fake-indexeddb, as
- * tests/offline-queue.test.ts). The worker file itself builds Serwist at module scope and cannot be loaded by a suite,
- * so its decisions live in src/lib/sw-helpers.ts, which runs here, and sw.ts is read to see it uses them.
+ * tests/offline-queue.test.ts). The worker file itself builds Serwist at module scope, so its decisions live in
+ * src/lib/sw-helpers.ts, which runs here, and sw.ts is read to see it uses them; tests/service-worker.test.ts loads it whole.
  */
 import "fake-indexeddb/auto";
 import { readFileSync } from "node:fs";

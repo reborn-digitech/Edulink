@@ -7,13 +7,15 @@ import { cn } from "@/lib/cn";
 import { useT } from "@/lib/i18n";
 import { RouterNudge } from "@/lib/navigation";
 import { relinkPush } from "@/lib/push-client";
-import { appPath, openAppPath } from "@/lib/sw-helpers";
+import { appPath, openAppPath, reloadApp, takeNewVersion } from "@/lib/sw-helpers";
+import { notTaken, sendUnsent } from "@/lib/unsent";
+import { closeStreams, openStreams } from "@/lib/use-events";
 
 /**
  * Cross-cutting client runtime, mounted once in the root layout:
  *   * registers the service worker
  *   * shows the offline banner and flushes the outbox on reconnect
- *   * surfaces "update available" when a new SW takes over
+ *   * says so while a new version waits, and brings it in when Refresh is pressed
  *   * captures the Android install prompt for our own Install button
  *
  * Renders nothing except the connectivity banner.
@@ -38,6 +40,9 @@ function subscribeToConnectivity(onChange: () => void): () => void {
 const readConnectivity = () => navigator.onLine;
 const assumeOnline = () => true;
 
+/** What `promise` answers; undefined once `ms` have passed without an answer. */
+const within = (ms: number, promise: Promise<boolean>) => Promise.race([promise, new Promise<undefined>((resolve) => setTimeout(resolve, ms))]);
+
 /**
  * `owner` is the signed-in person's id, null when nobody is signed in, and
  * undefined when the document cannot know: the worker's precached /offline
@@ -45,9 +50,10 @@ const assumeOnline = () => true;
  */
 export function AppRuntime({ owner }: { owner: string | null | undefined }) {
   const t = useT();
-  const { toast } = useToast();
+  const { toast, dismiss } = useToast();
   const online = useSyncExternalStore(subscribeToConnectivity, readConnectivity, assumeOnline);
-  const [updateReady, setUpdateReady] = useState(false);
+  /** Where a new version waits, once a new worker is installed beside the one in charge: its registration. Null again once its notice is closed. */
+  const [update, setUpdate] = useState<ServiceWorkerRegistration | null>(null);
   const wasOffline = useRef(false);
 
   /* ---- whose device this is right now ----
@@ -140,17 +146,24 @@ export function AppRuntime({ owner }: { owner: string | null | undefined }) {
       .register("/sw.js", { scope: "/" })
       .then((registration) => {
         if (cancelled) return;
-        registration.addEventListener("updatefound", () => {
-          const installing = registration.installing;
-          if (!installing) return;
-          installing.addEventListener("statechange", () => {
+        const watch = (worker: ServiceWorker | null) => {
+          if (!worker) return;
+          const look = () => {
             // "installed" with an existing controller means this is an update,
             // not a first install.
-            if (installing.state === "installed" && navigator.serviceWorker.controller) {
-              setUpdateReady(true);
-            }
-          });
-        });
+            if (worker.state === "installed" && navigator.serviceWorker.controller) setUpdate(registration);
+          };
+          look();
+          worker.addEventListener("statechange", look);
+        };
+        // One found before this page was opened, by another tab or by the page before: "updatefound" is not fired again
+        // for it, and it waits for as long as any page of the app is open.
+        const before = registration.waiting ?? registration.installing;
+        watch(before);
+        // This page came after that version did, so once its worker has taken over nothing is left to say; one that a later
+        // version has replaced meanwhile is "redundant", and then this page is not the newest.
+        navigator.serviceWorker.addEventListener("controllerchange", () => before && before.state !== "redundant" && setUpdate(null), { once: true });
+        registration.addEventListener("updatefound", () => watch(registration.installing));
       })
       .catch((error) => console.error("[sw] registration failed", error));
 
@@ -158,6 +171,65 @@ export function AppRuntime({ owner }: { owner: string | null | undefined }) {
       cancelled = true;
     };
   }, []);
+
+  /* ---- a new version waits: said until it is brought in, or closed ----
+   *
+   * By a pinned toast, since every page opened while it waits says it: a toast stands clear of the tab bar, lies over no
+   * other toast, and can be closed. Not said without a network, where the page could only be loaded again from the pages
+   * kept for offline, which are the old version's.
+   */
+  useEffect(() => {
+    if (!update || !online) return;
+    /** Whether anything answers: a device may say it is online where nothing does. */
+    const answers = () =>
+      fetch("/api/health", { cache: "no-store" }).then(
+        (response) => response.status < 500,
+        () => false,
+      );
+    const refresh = async () => {
+      const underWay = toast({ title: t("ui.loading"), duration: null, beside: true });
+      const stay = (unanswered: boolean) => {
+        dismiss(underWay);
+        setUpdate(update);
+        if (unanswered) toast({ tone: "warn", title: t("teacher.checkConnection"), beside: true });
+      };
+      const before = notTaken();
+      // The page can be worked on meanwhile, so it is asked until it holds nothing.
+      for (;;) {
+        // Where nothing answers, the page would be loaded again from those kept pages.
+        if (!(await within(5_000, answers()))) return stay(true);
+        const sent = sendUnsent();
+        const taken = sent ? await within(15_000, sent).catch(() => undefined) : true;
+        // A refusal is said by the part of the page that held it, and the page stays for that to be read: one heard while the
+        // server was asked, too.
+        if (!taken || notTaken() > before) return stay(taken === undefined);
+        if (!sent) break;
+      }
+      closeStreams();
+      takeNewVersion(update, navigator.serviceWorker, () => {
+        reloadApp();
+        // Still here after that: the load was stopped, or the person went back meanwhile.
+        setTimeout(() => {
+          openStreams();
+          stay(false);
+        }, 15_000);
+      });
+    };
+    let withdrawn = false;
+    const id = toast({
+      title: t("ui.newVersion"),
+      duration: null,
+      beside: true,
+      action: { label: t("ui.refresh"), onClick: () => void refresh() },
+      onCommit: () => {
+        if (!withdrawn) setUpdate(null);
+      },
+    });
+    return () => {
+      withdrawn = true;
+      dismiss(id);
+    };
+  }, [update, online, toast, dismiss, t]);
 
   /* ---- what a reconnection COSTS: flushing the outbox, and saying so -------
    *
@@ -274,19 +346,6 @@ export function AppRuntime({ owner }: { owner: string | null | undefined }) {
         </svg>
         {t("shell.offline")}
       </div>
-
-      {updateReady && (
-        <div className="fixed inset-x-0 bottom-0 z-[95] flex items-center justify-center gap-3 border-t border-border bg-surface px-4 py-3 pb-[calc(env(safe-area-inset-bottom,0px)+0.75rem)] shadow-lg print:hidden">
-          <span className="text-sm font-medium text-fg">{t("ui.newVersion")}</span>
-          <button
-            type="button"
-            onClick={() => window.location.reload()}
-            className="rounded-[var(--radius-md)] bg-accent px-4 py-2 text-sm font-semibold text-accent-fg"
-          >
-            {t("ui.refresh")}
-          </button>
-        </div>
-      )}
     </>
   );
 }

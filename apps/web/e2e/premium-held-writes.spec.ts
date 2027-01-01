@@ -1,4 +1,4 @@
-import { test, expect, type BrowserContext, type Page } from "@playwright/test";
+import { test, expect, type Browser, type BrowserContext, type Page } from "@playwright/test";
 import { PrismaClient } from "@prisma/client";
 import { config } from "dotenv";
 import { contextFor, sessions, VIEWPORTS } from "./actors";
@@ -62,10 +62,20 @@ async function quiet<T>(read: () => Promise<T>, ms = LANDS_WITHIN): Promise<T> {
   return last;
 }
 
+/**
+ * Leaves the page the way a reload, the address bar or a closed tab leaves it. The context's routes are lifted first: while one
+ * is set (contextFor refuses the event stream by one), the browser holds every request until this process lets it go, and what
+ * the page sends as it goes is dropped where the page is gone before that (CI run 51214029499, the switch still off).
+ */
+async function leave(page: Page): Promise<void> {
+  await page.context().unrouteAll({ behavior: "wait" });
+  await page.goto("about:blank");
+}
+
 /** Before a restore: Undo whatever is still held, leave the page, so that a write the Undo missed goes now as it would with the page, and wait out its landing. */
 async function leaveAndWait(page: Page | null, read: () => Promise<unknown>): Promise<void> {
   await undoIfShown(page);
-  await page?.goto("about:blank").catch(() => undefined);
+  if (page) await leave(page).catch(() => undefined);
   await quiet(read);
 }
 
@@ -84,9 +94,12 @@ async function premiumSchool() {
  * ordinary request the browser drops with the page; vitest cannot see a page go (tests/pending-writes.test.ts holds the rest).
  * On ZZ Premium School only (zz:fixtures; nobody may enroll there): Teachers may enroll, off as the fixture holds it, is
  * pressed on in the card and the page left within the toast's ten seconds; the door then reads it on, and it is put back off.
+ * Three times: on a first visit; with the page opened under the app's service worker, past which the write must go (src/sw.ts);
+ * and with the page loaded again by Refresh on the notice of a new version, which sends the write first and waits for its answer,
+ * and must also bring that version in (src/components/app-runtime.tsx).
  */
 test.describe("OPERATOR · a held write outlives the page", () => {
-  test("the card's Teachers switch pressed on, then the page left within the toast: the switch is on", async ({ browser, baseURL }) => {
+  const pressedThenLeft = async (browser: Browser, baseURL: string | undefined, ready: (page: Page) => Promise<void>, go: (page: Page) => Promise<void> = leave) => {
     const actor = all.OPERATOR;
     test.skip(!actor, "no operator actor");
     const school = await db.school.findUnique({ where: { slug: "zz-premium-school" }, select: { id: true, isTestFixture: true } });
@@ -99,13 +112,14 @@ test.describe("OPERATOR · a held write outlives the page", () => {
 
       page = await context.newPage();
       await page.goto(`/root/${school!.id}`, { waitUntil: "networkidle" });
+      await ready(page);
       const teachers = page.getByTestId("card-plans-open-teachers");
       await expect(teachers).toHaveAttribute("aria-checked", "false");
       await teachers.click();
       // The toast with its Undo: the switch is held, not yet written.
       await expect(page.getByTestId("toast").getByRole("button", { name: "Undo" })).toBeVisible();
-      // Left the way a reload, the address bar or a closed tab leaves it, well within the toast's ten seconds.
-      await page.goto("about:blank");
+      // Well within the toast's ten seconds.
+      await go(page);
       await expect.poll(async () => (await plans.read()).teachers, { timeout: LANDS_WITHIN, intervals: [250, 500, 1_000] }).toBe(true);
     } finally {
       // As the fixture holds it, nobody enrolling there, once anything still held has gone and landed.
@@ -116,6 +130,52 @@ test.describe("OPERATOR · a held write outlives the page", () => {
         await context.close();
       }
     }
+  };
+
+  test("the card's Teachers switch pressed on, then the page left within the toast: the switch is on", async ({ browser, baseURL }) => {
+    await pressedThenLeft(browser, baseURL, async () => undefined);
+  });
+
+  /**
+   * The page opened under the app's service worker. The worker stores the app's files before it takes a page: more than the
+   * file's minute on a slow runner. The page is then loaded again, as one that was open before the worker keeps none of the
+   * ways past it that the worker asks the browser for (src/sw.ts, requestRules).
+   */
+  const underTheWorker = async (page: Page) => {
+    const registered = await page.evaluate(async () => Boolean(await navigator.serviceWorker.getRegistration()));
+    test.skip(!process.env.CI && !registered, "no service worker: a development server has none (next.config.ts)");
+    const inCharge = () => page.evaluate(() => Boolean(navigator.serviceWorker.controller));
+    await expect.poll(inCharge, { timeout: 90_000 }).toBe(true);
+    await page.reload({ waitUntil: "networkidle" });
+    expect(await inCharge()).toBe(true);
+  };
+
+  test("the same with the page under the app's service worker: the switch is on", async ({ browser, baseURL }) => {
+    test.setTimeout(150_000);
+    await pressedThenLeft(browser, baseURL, underTheWorker);
+  });
+
+  test("the same with the page left by Refresh on the notice of a new version: the switch is on, and that version has the page", async ({ browser, baseURL }) => {
+    test.setTimeout(240_000);
+    const refresh = (page: Page) => page.getByTestId("toast").getByRole("button", { name: "Refresh", exact: true });
+    const comesIn = async (page: Page) => {
+      await underTheWorker(page);
+      // To the browser, the same worker under another address is a new version.
+      await page.evaluate(async () => void (await navigator.serviceWorker.register("/sw.js?a-new-version")));
+      await expect(refresh(page)).toBeVisible({ timeout: 90_000 });
+      await page.evaluate(() => void Object.assign(window, { beforeRefresh: true }));
+    };
+    await pressedThenLeft(browser, baseURL, comesIn, async (page) => {
+      await page.context().unrouteAll({ behavior: "wait" });
+      const order: string[] = [];
+      page.on("response", (response) => response.request().method() === "PUT" && response.url().endsWith("/plans-open") && order.push("the door answered"));
+      page.on("request", (request) => request.isNavigationRequest() && order.push("the page loaded again"));
+      await refresh(page).click();
+      const inCharge = () => page.evaluate(() => ("beforeRefresh" in window ? "the page not loaded again" : (navigator.serviceWorker.controller?.scriptURL ?? "no worker")));
+      await expect.poll(() => inCharge().catch(() => "the page being loaded"), { timeout: 30_000 }).toContain("?a-new-version");
+      // Refresh waited for the door: a write sent only as the page went would have had no answer by then.
+      expect(order).toEqual(["the door answered", "the page loaded again"]);
+    });
   });
 });
 

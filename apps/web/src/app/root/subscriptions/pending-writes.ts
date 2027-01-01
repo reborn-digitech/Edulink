@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef } from "react";
+import { addUnsent, untilAnswered } from "@/lib/unsent";
 
 /** The operator's own door that does what a held write does (the terms PUT, the payment POST, the enrolment PUT and the enrolment bulk POST). */
 export type DoorWrite = { url: string; method: "PUT" | "POST"; body: unknown };
@@ -13,7 +14,7 @@ export type DoorAnswer = "taken" | "refused" | "unknown";
 /** What the console does when a held write is sent early: take the Undo away at once, and hear how it went. */
 export type EarlySend = { onSending?: () => void; onSent?: (answer: DoorAnswer) => void };
 
-type Entry = { commit: () => void; early: () => void; leave: () => void };
+type Entry = { commit: () => void; early: () => Promise<boolean>; leave: () => void };
 
 /**
  * The held writes, apart from React so a suite can drive them (tests/pending-writes.test.ts). `send` makes the door's request
@@ -40,13 +41,12 @@ export function createPendingWrites(send: (door: DoorWrite) => Promise<DoorAnswe
     };
     /** Whether the Undo took the write back: false where it had already gone (its commit, an early send or an unmount). */
     const undo = (): boolean => finish();
-    const sendEarly = () => {
-      if (!finish()) return;
+    const sendEarly = async (): Promise<boolean> => {
+      if (!finish()) return true;
       early.onSending?.();
-      void send(door()).then(
-        (answer) => early.onSent?.(answer),
-        () => early.onSent?.("unknown"),
-      );
+      const answer = await send(door()).catch((): DoorAnswer => "unknown");
+      early.onSent?.(answer);
+      return answer === "taken";
     };
     // The console unmounting within the app: the write goes through its action now, its answer heard as a commit's, and
     // its Undo is taken away (the toast lives on in the layout); once marked done, the dismissal's commit does nothing.
@@ -61,10 +61,8 @@ export function createPendingWrites(send: (door: DoorWrite) => Promise<DoorAnswe
 
   return {
     hold,
-    /** The page is hidden or going: every write still held goes to its door now. */
-    sendEarly: () => {
-      for (const entry of [...pending.values()]) entry.early();
-    },
+    /** The page is hidden or going, or about to be loaded again by the app: every write still held goes to its door now. True once each was taken. */
+    sendEarly: async (): Promise<boolean> => (await Promise.all([...pending.values()].map((entry) => untilAnswered(entry.early())))).every(Boolean),
     /** The console unmounts within the app, where the page lives on: every write still held goes through its server action, and its Undo goes. */
     commitAll: () => {
       for (const entry of [...pending.values()]) entry.leave();
@@ -73,7 +71,11 @@ export function createPendingWrites(send: (door: DoorWrite) => Promise<DoorAnswe
   };
 }
 
-/** A door's request that outlives the page: sent with keepalive, as sign-out's is (src/lib/push-client.ts). */
+/**
+ * A door's request that outlives the page: sent with keepalive, as sign-out's is (src/lib/push-client.ts), and to a path under
+ * /api/, where such a write goes past the service worker, or is sent on by it (src/sw.ts): one that a worker hears and leaves
+ * to the browser is dropped with the page.
+ */
 export function sendToDoor(door: DoorWrite): Promise<DoorAnswer> {
   return fetch(door.url, {
     method: door.method,
@@ -94,8 +96,19 @@ export function sendToDoor(door: DoorWrite): Promise<DoorAnswer> {
  * is then not known. Every held write goes through this (tests/held-writes-source-rule.test.ts), so none is left without a
  * word when its answer is lost.
  */
-export function whenAnswered<T>(call: Promise<T>, answered: (answer: T) => void, unknown: () => void): void {
-  void call.then(answered, () => unknown());
+export function whenAnswered<T extends { ok: boolean }>(call: Promise<T>, answered: (answer: T) => void, unknown: () => void): void {
+  void untilAnswered(
+    call.then(
+      (answer) => {
+        answered(answer);
+        return answer.ok;
+      },
+      () => {
+        unknown();
+        return false;
+      },
+    ),
+  );
 }
 
 /**
@@ -129,11 +142,12 @@ export function barWaits(schoolIds: Iterable<string>, waiting: ReadonlySet<strin
  * ten seconds after the operator has read that it is done. A tab closed, reloaded or sent to another address meanwhile would
  * drop it: the toast's timers die with the page, and a server action is an ordinary request that the browser drops with the
  * page (the walk found the switch still off nine seconds after leaving). So every write still held goes at once, when the page
- * is hidden or left, to the operator's own door that does the same, as a keepalive request the browser finishes after the page
- * has gone; and through its own server action when this console unmounts within the app, where the page lives on. Each write
- * runs once. After an early send or an unmount the console is told (onSending) and takes the Undo away, since an Undo then
- * could not take it back; it hears how the door took an early send (onSent), and an unmount's answer as a commit's. A commit
- * whose answer is lost is said too (whenAnswered): whether it was saved is then not known.
+ * is hidden or left, or before the app loads it again (src/lib/unsent.ts), to the operator's own door that does the same, as a
+ * keepalive request the browser finishes after the page has gone; and through its own server action when this console unmounts
+ * within the app, where the page lives on. Each write runs once. After an early send or an unmount the console is told
+ * (onSending) and takes the Undo away, since an Undo then could not take it back; it hears how the door took an early send
+ * (onSent), and an unmount's answer as a commit's. A commit whose answer is lost is said too (whenAnswered): whether it was
+ * saved is then not known.
  */
 export function usePendingWrites() {
   const writes = useRef<ReturnType<typeof createPendingWrites> | null>(null);
@@ -144,11 +158,13 @@ export function usePendingWrites() {
   useEffect(() => {
     const held = writes.current!;
     const onVisibility = () => {
-      if (document.visibilityState === "hidden") held.sendEarly();
+      if (document.visibilityState === "hidden") void held.sendEarly();
     };
     document.addEventListener("visibilitychange", onVisibility);
     window.addEventListener("pagehide", held.sendEarly);
+    const sent = addUnsent(() => (held.size() > 0 ? held.sendEarly() : undefined));
     return () => {
+      sent();
       document.removeEventListener("visibilitychange", onVisibility);
       window.removeEventListener("pagehide", held.sendEarly);
       held.commitAll();

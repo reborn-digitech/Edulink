@@ -9,6 +9,7 @@
  */
 import { describe, expect, it, vi } from "vitest";
 import { barWaits, createPendingWrites, drawnOn, sendToDoor, whenAnswered, type DoorAnswer, type DoorWrite } from "@/app/root/subscriptions/pending-writes";
+import { sendUnsent } from "@/lib/unsent";
 
 const door: DoorWrite = { url: "/api/v1/operator/schools/s1/plans-open", method: "PUT", body: { teachers: true, expect: { students: false, teachers: false } } };
 const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
@@ -81,6 +82,22 @@ describe("held writes", () => {
     await settle();
     expect(refused).toHaveBeenCalledWith("refused");
     expect(lost).toHaveBeenCalledWith("unknown");
+  });
+
+  it("an early send answers whether every write held was taken, which the update notice's Refresh waits for", async () => {
+    const answers: DoorAnswer[] = ["taken", "refused", "unknown", "taken"];
+    const writes = createPendingWrites(async () => answers.shift()!);
+    const hold = (times: number) => Array.from({ length: times }, () => writes.hold(vi.fn(), () => door));
+    expect(await writes.sendEarly(), "nothing held").toBe(true);
+    hold(2);
+    expect(await writes.sendEarly(), "one of two refused").toBe(false);
+    hold(1);
+    expect(await writes.sendEarly(), "not known").toBe(false);
+    hold(1);
+    expect(await writes.sendEarly(), "taken").toBe(true);
+    const lost = createPendingWrites(() => Promise.reject(new Error("offline")));
+    lost.hold(vi.fn(), () => door);
+    expect(await lost.sendEarly(), "lost on the way").toBe(false);
   });
 
   it("an Undo before anything is sent writes nothing anywhere; the console unmounting within the app sends the rest by their actions", async () => {
@@ -172,6 +189,47 @@ describe("a held write's commit is heard both ways", () => {
     await settle();
     expect(lostUnknown).toHaveBeenCalledTimes(1);
     expect(lostAnswered).not.toHaveBeenCalled();
+  });
+});
+
+/** The update notice's Refresh (src/lib/unsent.ts) asked while a write is on its way: what it heard, once `end` has run and before. */
+async function heardByRefresh(end: () => void): Promise<unknown[][]> {
+  const heard = vi.fn();
+  void sendUnsent()?.then(heard);
+  await settle();
+  expect(heard, "answered before the write was").not.toHaveBeenCalled();
+  end();
+  await settle();
+  return heard.mock.calls;
+}
+
+describe("a held write already on its way is waited for before the app loads the page again (src/lib/unsent.ts)", () => {
+  it.each([
+    ["taken", { ok: true }, true],
+    ["refused in the action's answer", { ok: false }, false],
+    ["lost on the way", new TypeError("Failed to fetch"), false],
+  ])("a commit %s: Refresh hears it, and nothing is left of it afterwards", async (_, answer, taken) => {
+    let end: () => void = () => undefined;
+    const action = new Promise<{ ok: boolean }>((resolve, reject) => (end = () => (answer instanceof Error ? reject(answer) : resolve(answer))));
+    whenAnswered(action, () => undefined, () => undefined);
+    expect(await heardByRefresh(end)).toEqual([[taken]]);
+    expect(sendUnsent()).toBeUndefined();
+  });
+
+  it("two commits, one taken and one refused: Refresh hears that not all was taken", async () => {
+    const ends: (() => void)[] = [];
+    for (const ok of [true, false]) whenAnswered(new Promise<{ ok: boolean }>((resolve) => void ends.push(() => resolve({ ok }))), () => undefined, () => undefined);
+    expect(await heardByRefresh(() => ends.forEach((end) => end()))).toEqual([[false]]);
+  });
+
+  it("one sent early, as the page was hidden: Refresh hears its door's answer, and sends nothing again", async () => {
+    let answer: (answer: DoorAnswer) => void = () => undefined;
+    const send = vi.fn(() => new Promise<DoorAnswer>((resolve) => (answer = resolve)));
+    const writes = createPendingWrites(send);
+    writes.hold(vi.fn(), () => door);
+    void writes.sendEarly();
+    expect(await heardByRefresh(() => answer("refused"))).toEqual([[false]]);
+    expect(send).toHaveBeenCalledTimes(1);
   });
 });
 

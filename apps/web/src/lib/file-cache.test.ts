@@ -73,6 +73,8 @@ describe("service worker caching", () => {
   });
 
   it("still refuses to cache any API write", () => {
-    expect(swSource).toMatch(/request\.method !== "GET"/);
+    // What the worker does with each write is held by running it (tests/service-worker.test.ts).
+    const writesRule = swSource.slice(swSource.indexOf("...WRITES.map((method)"));
+    expect(writesRule.slice(0, 250)).toMatch(/method,\s*handler: new NetworkOnly\(\)/);
   });
 });
