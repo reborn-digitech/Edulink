@@ -126,6 +126,29 @@ describe("the contract matrix's module and college rules (LOAD-6)", () => {
   });
 });
 
+describe("a door that asks for a seat on a committee (x-without-seat, 2 January 2027)", () => {
+  const BENCH = "/api/v1/iqac/grievances/committee";
+  const ROUNDS = "/api/v1/duties/anti-ragging/rounds";
+  const refused = (status: 403 | 404): Answer => ({ ok: false, status, code: status === 403 ? "FORBIDDEN" : "NOT_FOUND" });
+  it("opens to whoever holds one, and answers everybody else of a role that can hold one its own refusal and no other", () => {
+    for (const role of ["FACULTY", "HOD", "EXAM_CONTROLLER", "IQAC", "TPO", "ACCOUNTS"]) {
+      expect({ role, bench: allowed(op(BENCH), role, LIMITED), rounds: allowed(op(ROUNDS), role, LIMITED) }).toEqual({ role, bench: "2xx-or-404", rounds: "2xx-or-403" });
+      for (const answer of [OK, refused(404)]) expect(verdict(BENCH, role, vidya, answer)).toBeNull();
+      for (const answer of [OK, refused(403)]) expect(verdict(ROUNDS, role, vidya, answer)).toBeNull();
+      expect(verdict(BENCH, role, vidya, refused(403))).toBe("wanted 2xx-or-404, got 403 (FORBIDDEN)");
+      expect(verdict(ROUNDS, role, vidya, refused(404))).toBe("wanted 2xx-or-403, got 404 (NOT_FOUND)");
+    }
+  });
+  it("the office and the head read the squad's rounds without a seat; a student reads neither door; where the module is off that answer alone is right", () => {
+    for (const role of ["ADMIN", "PRINCIPAL"]) expect(verdict(ROUNDS, role, vidya, refused(403))).toBe("wanted 2xx, got 403 (FORBIDDEN)");
+    for (const path of [BENCH, ROUNDS]) {
+      expect(allowed(op(path), "STUDENT", LIMITED)).toBe(403);
+      expect(verdict(path, "PRINCIPAL", northgate, MODULE_OFF)).toBeNull();
+      expect(verdict(path, "PRINCIPAL", northgate, refused(404))).toBe("wanted 403 MODULE_OFF, got 404 (NOT_FOUND)");
+    }
+  });
+});
+
 describe("a door for another kind of institution (x-kinds, owner-batch-item5)", () => {
   const NOT_HERE: Answer = { ok: false, status: 404, code: "NOT_FOUND" };
   it("the document marks the campus doors a college keeps, and not those a school shares", () => {

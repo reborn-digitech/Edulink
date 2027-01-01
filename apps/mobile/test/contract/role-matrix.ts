@@ -21,7 +21,10 @@
  * - a door naming the streams whose colleges it is for (x-streams, 23 December
  *   2026: a council's return) must answer 404 NOT_FOUND to a role it opens to at
  *   a college that teaches none of them ("untaught", by the actor's /me
- *   `streams`): the handler's answer, so a role it refuses is refused there too.
+ *   `streams`): the handler's answer, so a role it refuses is refused there too;
+ * - a door that asks for a seat on a committee (x-without-seat, 2 January 2027)
+ *   answers each role it names 2xx, or the 403 or 404 it gives whoever holds no
+ *   seat: who sits where is no fact of the role, and /me does not say it.
  *
  * Kept out of the contract test itself so the phone's ordinary battery can
  * hold these rules against the committed document without a server
@@ -30,9 +33,9 @@
 import { dutyHolderRoles, isCollegeKind, type Me } from "@edulink/contracts";
 
 export type Access = "anyone" | "signed-in" | "account" | "operator" | "app-admin" | string[];
-export type Op = { "x-access": Access; "x-limited-roles"?: string[]; "x-module"?: string; "x-college"?: boolean; "x-duties"?: string[]; "x-kinds"?: string[]; "x-streams"?: string[]; "x-feature"?: string | string[] };
+export type Op = { "x-access": Access; "x-limited-roles"?: string[]; "x-module"?: string; "x-college"?: boolean; "x-duties"?: string[]; "x-kinds"?: string[]; "x-streams"?: string[]; "x-without-seat"?: Record<string, 403 | 404>; "x-feature"?: string | string[] };
 export type Doc = { paths: Record<string, Record<string, Op>> };
-export type Want = "2xx" | 401 | 403 | "2xx-or-403";
+export type Want = "2xx" | 401 | 403 | "2xx-or-403" | "2xx-or-404";
 export type Off = "must" | "may" | "no" | "gone" | "untaught";
 /** Where an actor stands: the active school (null for a guardian), the modules on there (a guardian: the children's schools'), whether it is a college, and the active school's kind (null for a guardian) and streams (none at a school). */
 export type Tenant = { schoolId: string | null; modules: ReadonlySet<string>; college: boolean; kind: string | null; streams: readonly string[] } | null;
@@ -60,7 +63,9 @@ export function allowed(op: Op, role: string | null, limitedRoles: readonly stri
   // an office duty (owner-batch-item9, HEAD_PAGES) to an ADMIN only holding it: the actor's /me `adminDuties`.
   const binding = (op["x-duties"] ?? []).filter((d) => dutyHolderRoles(d).includes(role));
   if (binding.length && !binding.some((d) => duties.includes(d))) return 403;
-  return "2xx";
+  // A door that asks for a seat (x-without-seat): open to whoever holds one, and its own refusal to everybody else of the role.
+  const seatless = op["x-without-seat"]?.[role];
+  return seatless ? `2xx-or-${seatless}` : "2xx";
 }
 
 /** The actor's standing from its own /api/v1/me: no school and no school among its contexts (an expert, a recruiter) is null. */
@@ -79,7 +84,7 @@ export function tenantFromMe(me: Pick<Me, "active" | "modules" | "institutionKin
  */
 export function moduleOff(op: Op, want: Want, tenant: Tenant): Off {
   if (tenant?.schoolId && tenant.kind && op["x-kinds"] && !op["x-kinds"].includes(tenant.kind)) return "gone";
-  if (!tenant || (want !== "2xx" && want !== "2xx-or-403")) return "no";
+  if (!tenant || typeof want === "number") return "no";
   const module = op["x-module"];
   if (module && !tenant.modules.has(module)) return tenant.schoolId ? "must" : "may";
   if (tenant.schoolId && tenant.college && op["x-streams"] && !op["x-streams"].some((s) => tenant.streams.includes(s))) return "untaught";
@@ -103,8 +108,8 @@ export function judge(want: Want, off: Off, res: Answer, gated = false): string 
   if (gated && !res.ok && res.status === 404 && res.code === "FEATURE_OFF") return null;
   if (off === "gone" || off === "untaught") return !res.ok && res.status === 404 ? null : `wanted 404 (a door for ${off === "gone" ? "another kind of institution" : "colleges of other streams"}), got ${res.ok ? "2xx" : res.status}${res.ok ? "" : ` (${res.code})`}`;
   const isModuleOff = !res.ok && res.status === 403 && res.code === "MODULE_OFF";
-  const got = res.ok || ((want === "2xx" || want === "2xx-or-403") && res.status === 422) ? "2xx" : res.status;
-  const base = want === "2xx-or-403" ? got === "2xx" || got === 403 : got === want;
+  const got = res.ok || (typeof want !== "number" && res.status === 422) ? "2xx" : res.status;
+  const base = want === "2xx-or-403" ? got === "2xx" || got === 403 : want === "2xx-or-404" ? got === "2xx" || got === 404 : got === want;
   const fine = off === "must" ? isModuleOff : base || (off === "may" && isModuleOff);
   if (fine) return null;
   const wanted = off === "must" ? "403 MODULE_OFF" : off === "may" ? `${want} or 403 MODULE_OFF` : `${want}`;

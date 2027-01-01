@@ -14,7 +14,7 @@ import { zodToJsonSchema } from "zod-to-json-schema";
 import { ENDPOINTS, type Endpoint } from "../src/lib/api-catalog";
 import { COLLEGE_DOORS } from "./college-doors";
 import { isAdminDuty, PERSON_PLANS, PLAN_FEATURES } from "@edulink/contracts";
-import { featuresOf, reachMap } from "../src/lib/api-catalog/types";
+import { featuresOf, reachMap, seatlessMap } from "../src/lib/api-catalog/types";
 import { operationInputs } from "./openapi-params";
 
 /** The plans a door's feature may ask for (16 Oct 2026): a door of such a feature may answer 402 PLAN_REQUIRED, unless planFree or left to its handler. */
@@ -34,13 +34,21 @@ function dutyWords(duties: readonly string[]): string {
   return `${college.length ? ` A FACULTY or HOD only holding ${college.join(" or ")}.` : ""}${office.length ? ` An ADMIN only holding ${office.join(" or ")}, which the PRINCIPAL gives (every admin holds it while the school has no PRINCIPAL).` : ""}`;
 }
 
+/** Who of them needs a seat besides the role, and the answer without one. */
+function seatWords(e: Endpoint): string {
+  const seat = seatlessMap(e);
+  if (!seat || !Array.isArray(e.access)) return "";
+  const free = e.access.filter((r) => !seat[r]);
+  return ` All of these${free.length ? ` but ${free.join(" and ")}` : ""} need the seat the summary names; without it ${[...new Set(Object.values(seat))].join(" or ")}.`;
+}
+
 function describeAccess(e: Endpoint): string {
   if (e.access === "anyone") return "No session needed.";
   if (e.access === "signed-in") return e.limitedRoles?.length ? `Any signed-in session but a limited role's; of those, ${e.limitedRoles.join(", ")}.` : "Any signed-in session but a limited role's (the module roles DRIVER, LIBRARIAN, WARDEN, ALUMNUS; the college's FACULTY, HOD, EXAM_CONTROLLER, IQAC, TPO, ACCOUNTS; RECRUITER; and SUPPORT, the support staff).";
   if (e.access === "account") return "Decided by the person's memberships, not the session's role; the handler answers 403 otherwise.";
   if (e.access === "operator") return "The server operator.";
   if (e.access === "app-admin") return "The content team.";
-  return `Roles: ${e.access.join(", ")}.${dutyWords(e.duties ?? [])}${e.module ? ` Only while the school has ${e.module} switched on.` : ""}${e.kinds ? ` Only at an institution of kind ${e.kinds.join(" or ")}; elsewhere 404.` : ""}${e.streams ? ` Only at a college that teaches ${e.streams.join(" or ")}; elsewhere 404.` : ""}`;
+  return `Roles: ${e.access.join(", ")}.${dutyWords(e.duties ?? [])}${seatWords(e)}${e.module ? ` Only while the school has ${e.module} switched on.` : ""}${e.kinds ? ` Only at an institution of kind ${e.kinds.join(" or ")}; elsewhere 404.` : ""}${e.streams ? ` Only at a college that teaches ${e.streams.join(" or ")}; elsewhere 404.` : ""}`;
 }
 
 function build() {
@@ -69,6 +77,8 @@ function build() {
       ...(e.duties?.length ? { "x-duties": e.duties } : {}),
       // The rows each role reaches beyond the role (owner-batch-item13): the handler enforces it, the variant sweep checks it.
       ...(reachMap(e) ? { "x-reach": reachMap(e) } : {}),
+      // What a role of the access list is answered whose person holds no seat (2 Jan 2027): the handler refuses, and the phone's contract matrix takes it beside a 2xx.
+      ...(seatlessMap(e) ? { "x-without-seat": seatlessMap(e) } : {}),
       // A college's door (filed in a college module's catalog file): at a school it may answer 403 MODULE_OFF, module or none (LOAD-6).
       ...(COLLEGE_DOORS.has(e) ? { "x-college": true } : {}),
       responses: {

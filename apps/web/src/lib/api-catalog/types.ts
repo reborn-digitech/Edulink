@@ -136,6 +136,16 @@ export function reachMap(e: Pick<Endpoint, "access" | "reach">): Partial<Record<
   return out;
 }
 
+/** What each role is answered whose person lacks the seat the door asks for (Endpoint.withoutSeat); null where it asks for none. */
+export function seatlessMap(e: Pick<Endpoint, "access" | "withoutSeat">): Partial<Record<RoleCode, 403 | 404>> | null {
+  const answer = e.withoutSeat;
+  if (answer === undefined) return null;
+  if (typeof answer !== "number") return answer;
+  const out: Partial<Record<RoleCode, 403 | 404>> = {};
+  for (const role of Array.isArray(e.access) ? e.access : []) out[role] = answer;
+  return out;
+}
+
 export type Endpoint = {
   method: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
   /**
@@ -232,6 +242,15 @@ export type Endpoint = {
    * membership or a piece of work. Published as `x-reach`, per role.
    */
   reach?: ReachDeclaration;
+  /**
+   * WHAT A PERMITTED ROLE IS ANSWERED WHERE ITS PERSON HOLDS NO SEAT (2 January 2027): a seat on a committee may be
+   * anybody's on the staff, so the `access` of such a door names every role that can hold one, and the handler refuses
+   * whoever holds none with 403 or 404: one answer for every role, or one for each role that needs the seat where
+   * others (the office, the head) open the door without it. Not enforced by the gate. Published as `x-without-seat`,
+   * per role, so that the phone's contract matrix takes that answer beside a 2xx; the sweep goes by `statusByRole`
+   * and `emptyBodyStatus`, which are not published. tests/api-catalog.test.ts asks it of a read that names no row.
+   */
+  withoutSeat?: 403 | 404 | Partial<Record<RoleCode, 403 | 404>>;
   /**
    * How a variant the reach refuses is answered, where it is not 403 or 404 (owner-batch-item13): "filters" for a door
    * that answers 200 with what the caller reaches and nothing else (a list narrowed rather than refused), the variant

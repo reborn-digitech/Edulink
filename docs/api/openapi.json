@@ -234204,7 +234204,7 @@
     "/api/v1/iqac/grievances/committee": {
       "get": {
         "summary": "The students' ordinary complaints for a member who sits on the grievance committee with a seat the principal has confirmed (404 for anybody else): every one that waits or is on appeal and the newest decided ones, `older` counting the rest; none that is about the reader, nor one whose student has not said whom it is about. The student's name is left out where they asked for that. `maySit`: who may be entered as having sat; `needed`: how many a report takes",
-        "description": "Roles: ADMIN, PRINCIPAL, HOD, FACULTY, EXAM_CONTROLLER, IQAC, TPO, ACCOUNTS, LIBRARIAN, WARDEN, DRIVER. Only while the school has IQAC switched on.",
+        "description": "Roles: ADMIN, PRINCIPAL, HOD, FACULTY, EXAM_CONTROLLER, IQAC, TPO, ACCOUNTS, LIBRARIAN, WARDEN, DRIVER. All of these need the seat the summary names; without it 404. Only while the school has IQAC switched on.",
         "security": [
           {
             "bearer": []
@@ -234236,6 +234236,19 @@
           "LIBRARIAN": "ownDesk",
           "WARDEN": "ownDesk",
           "DRIVER": "ownDesk"
+        },
+        "x-without-seat": {
+          "ADMIN": 404,
+          "PRINCIPAL": 404,
+          "HOD": 404,
+          "FACULTY": 404,
+          "EXAM_CONTROLLER": 404,
+          "IQAC": 404,
+          "TPO": 404,
+          "ACCOUNTS": 404,
+          "LIBRARIAN": 404,
+          "WARDEN": 404,
+          "DRIVER": 404
         },
         "x-college": true,
         "responses": {
@@ -284762,7 +284775,7 @@
     "/api/v1/duties/anti-ragging/rounds": {
       "get": {
         "summary": "The anti-ragging squad's rounds alone, the latest 100 of `total`, for a member of the squad, the office, the head, or whoever sits on the anti-ragging committee now, whatever their role (403 for everybody else); `note` for the office, the head, the committee and whoever wrote the round",
-        "description": "Roles: ADMIN, PRINCIPAL, HOD, FACULTY, EXAM_CONTROLLER, IQAC, TPO, ACCOUNTS, LIBRARIAN, WARDEN, DRIVER. Only while the school has IQAC switched on.",
+        "description": "Roles: ADMIN, PRINCIPAL, HOD, FACULTY, EXAM_CONTROLLER, IQAC, TPO, ACCOUNTS, LIBRARIAN, WARDEN, DRIVER. All of these but ADMIN and PRINCIPAL need the seat the summary names; without it 403. Only while the school has IQAC switched on.",
         "security": [
           {
             "bearer": []
@@ -284782,6 +284795,17 @@
           "DRIVER"
         ],
         "x-module": "IQAC",
+        "x-without-seat": {
+          "HOD": 403,
+          "FACULTY": 403,
+          "EXAM_CONTROLLER": 403,
+          "IQAC": 403,
+          "TPO": 403,
+          "ACCOUNTS": 403,
+          "LIBRARIAN": 403,
+          "WARDEN": 403,
+          "DRIVER": 403
+        },
         "x-college": true,
         "responses": {
           "200": {
@@ -285074,7 +285098,7 @@
     "/api/v1/duties/anti-ragging/mentors": {
       "get": {
         "summary": "The seniors given to the freshers of an academic year, the running one when none is named: each senior with their freshers, the freshers without one (the first 200 of `withoutTotal`), and with `find` the seniors of that name or student code (the first 50 of `seniorsTotal`); the office, the head and whoever sits on the anti-ragging committee (403 for everybody else)",
-        "description": "Roles: ADMIN, PRINCIPAL, HOD, FACULTY, EXAM_CONTROLLER, IQAC, TPO, ACCOUNTS, LIBRARIAN, WARDEN, DRIVER. Only while the school has IQAC switched on.",
+        "description": "Roles: ADMIN, PRINCIPAL, HOD, FACULTY, EXAM_CONTROLLER, IQAC, TPO, ACCOUNTS, LIBRARIAN, WARDEN, DRIVER. All of these but ADMIN and PRINCIPAL need the seat the summary names; without it 403. Only while the school has IQAC switched on.",
         "security": [
           {
             "bearer": []
@@ -285094,6 +285118,17 @@
           "DRIVER"
         ],
         "x-module": "IQAC",
+        "x-without-seat": {
+          "HOD": 403,
+          "FACULTY": 403,
+          "EXAM_CONTROLLER": 403,
+          "IQAC": 403,
+          "TPO": 403,
+          "ACCOUNTS": 403,
+          "LIBRARIAN": 403,
+          "WARDEN": 403,
+          "DRIVER": 403
+        },
         "x-college": true,
         "responses": {
           "200": {
@@ -285303,7 +285338,7 @@
       },
       "post": {
         "summary": "Freshers of the running year given a senior, given another, or with a null senior left without one; `was` is the senior the page showed, and one changed since is 409. Each who gains or loses somebody is told once (audited)",
-        "description": "Roles: ADMIN, PRINCIPAL, HOD, FACULTY, EXAM_CONTROLLER, IQAC, TPO, ACCOUNTS, LIBRARIAN, WARDEN, DRIVER. Only while the school has IQAC switched on.",
+        "description": "Roles: ADMIN, PRINCIPAL, HOD, FACULTY, EXAM_CONTROLLER, IQAC, TPO, ACCOUNTS, LIBRARIAN, WARDEN, DRIVER. All of these but ADMIN and PRINCIPAL need the seat the summary names; without it 403. Only while the school has IQAC switched on.",
         "security": [
           {
             "bearer": []
@@ -285335,6 +285370,17 @@
           "LIBRARIAN": "ownSchool",
           "WARDEN": "ownSchool",
           "DRIVER": "ownSchool"
+        },
+        "x-without-seat": {
+          "HOD": 403,
+          "FACULTY": 403,
+          "EXAM_CONTROLLER": 403,
+          "IQAC": 403,
+          "TPO": 403,
+          "ACCOUNTS": 403,
+          "LIBRARIAN": 403,
+          "WARDEN": 403,
+          "DRIVER": 403
         },
         "x-college": true,
         "responses": {
@@ -285451,7 +285497,7 @@
     "/api/v1/duties/anti-ragging/surveys": {
       "get": {
         "summary": "The first-years' fortnightly surveys on ragging, the latest 30 of `total`, with how many answered, and how many first-years there are; `questions` holds the totals once a survey has closed with five answers, and is null before. The office, the head and whoever sits on the anti-ragging committee (403 for everybody else)",
-        "description": "Roles: ADMIN, PRINCIPAL, HOD, FACULTY, EXAM_CONTROLLER, IQAC, TPO, ACCOUNTS, LIBRARIAN, WARDEN, DRIVER. Only while the school has IQAC switched on.",
+        "description": "Roles: ADMIN, PRINCIPAL, HOD, FACULTY, EXAM_CONTROLLER, IQAC, TPO, ACCOUNTS, LIBRARIAN, WARDEN, DRIVER. All of these but ADMIN and PRINCIPAL need the seat the summary names; without it 403. Only while the school has IQAC switched on.",
         "security": [
           {
             "bearer": []
@@ -285471,6 +285517,17 @@
           "DRIVER"
         ],
         "x-module": "IQAC",
+        "x-without-seat": {
+          "HOD": 403,
+          "FACULTY": 403,
+          "EXAM_CONTROLLER": 403,
+          "IQAC": 403,
+          "TPO": 403,
+          "ACCOUNTS": 403,
+          "LIBRARIAN": 403,
+          "WARDEN": 403,
+          "DRIVER": 403
+        },
         "x-college": true,
         "responses": {
           "200": {
@@ -285614,7 +285671,7 @@
       },
       "post": {
         "summary": "Open one survey of the first-years for each fortnight of three months from `firstDay`, the fortnights that are over left out; the same first day sent again opens nothing twice, and a first day whose fortnights cross those already there is 409. Nobody's name is kept (audited)",
-        "description": "Roles: ADMIN, PRINCIPAL, HOD, FACULTY, EXAM_CONTROLLER, IQAC, TPO, ACCOUNTS, LIBRARIAN, WARDEN, DRIVER. Only while the school has IQAC switched on.",
+        "description": "Roles: ADMIN, PRINCIPAL, HOD, FACULTY, EXAM_CONTROLLER, IQAC, TPO, ACCOUNTS, LIBRARIAN, WARDEN, DRIVER. All of these but ADMIN and PRINCIPAL need the seat the summary names; without it 403. Only while the school has IQAC switched on.",
         "security": [
           {
             "bearer": []
@@ -285646,6 +285703,17 @@
           "LIBRARIAN": "ownSchool",
           "WARDEN": "ownSchool",
           "DRIVER": "ownSchool"
+        },
+        "x-without-seat": {
+          "HOD": 403,
+          "FACULTY": 403,
+          "EXAM_CONTROLLER": 403,
+          "IQAC": 403,
+          "TPO": 403,
+          "ACCOUNTS": 403,
+          "LIBRARIAN": 403,
+          "WARDEN": 403,
+          "DRIVER": 403
         },
         "x-college": true,
         "responses": {
@@ -285822,7 +285890,7 @@
     "/api/v1/duties/anti-ragging/surveys/{surveyId}/remove": {
       "post": {
         "summary": "Take off a survey on ragging that nobody has answered, with `rest` every later one too (409 where one has an answer) (audited)",
-        "description": "Roles: ADMIN, PRINCIPAL, HOD, FACULTY, EXAM_CONTROLLER, IQAC, TPO, ACCOUNTS, LIBRARIAN, WARDEN, DRIVER. Only while the school has IQAC switched on.",
+        "description": "Roles: ADMIN, PRINCIPAL, HOD, FACULTY, EXAM_CONTROLLER, IQAC, TPO, ACCOUNTS, LIBRARIAN, WARDEN, DRIVER. All of these but ADMIN and PRINCIPAL need the seat the summary names; without it 403. Only while the school has IQAC switched on.",
         "security": [
           {
             "bearer": []
@@ -285854,6 +285922,17 @@
           "LIBRARIAN": "ownSchool",
           "WARDEN": "ownSchool",
           "DRIVER": "ownSchool"
+        },
+        "x-without-seat": {
+          "HOD": 403,
+          "FACULTY": 403,
+          "EXAM_CONTROLLER": 403,
+          "IQAC": 403,
+          "TPO": 403,
+          "ACCOUNTS": 403,
+          "LIBRARIAN": 403,
+          "WARDEN": 403,
+          "DRIVER": 403
         },
         "x-college": true,
         "responses": {
@@ -311165,7 +311244,7 @@
     "/api/v1/office/council": {
       "get": {
         "summary": "A college's student councils of every year, for the office and the principal: the first and the last day, the members with the seat of each, and how it was chosen (the day, the posts, the candidates and the votes counted, never who voted); in Maharashtra, the seats of the state's Act in which nobody is; and the students on the other committees",
-        "description": "Roles: ADMIN, PRINCIPAL.",
+        "description": "Roles: ADMIN, PRINCIPAL. Only at an institution of kind COLLEGE or AUTONOMOUS_COLLEGE; elsewhere 404.",
         "security": [
           {
             "bearer": []
@@ -311174,6 +311253,10 @@
         "x-access": [
           "ADMIN",
           "PRINCIPAL"
+        ],
+        "x-kinds": [
+          "COLLEGE",
+          "AUTONOMOUS_COLLEGE"
         ],
         "responses": {
           "200": {
@@ -311734,7 +311817,7 @@
     "/api/v1/office/council/{councilId}/remove": {
       "post": {
         "summary": "The office removes a council entered by mistake, at a college; one that posted a notice or met stays (409); audited",
-        "description": "Roles: ADMIN.",
+        "description": "Roles: ADMIN. Only at an institution of kind COLLEGE or AUTONOMOUS_COLLEGE; elsewhere 404.",
         "security": [
           {
             "bearer": []
@@ -311742,6 +311825,10 @@
         ],
         "x-access": [
           "ADMIN"
+        ],
+        "x-kinds": [
+          "COLLEGE",
+          "AUTONOMOUS_COLLEGE"
         ],
         "responses": {
           "200": {
@@ -359973,7 +360060,7 @@
     "/api/v1/cases/yearly": {
       "get": {
         "summary": "The year's figures of harassment and ragging for the yearly report: received, decided, pending for more than ninety days, awareness programmes, and the actions ordered. Numbers and no person. A sitting member reads their own committee's, the head both, the office those of a committee that never had a confirmed member; anybody else is answered 404, and a case that names the reader is never counted for them. `as=pdf` is the sheet (application/pdf)",
-        "description": "Roles: ADMIN, PRINCIPAL, TEACHER, FACULTY, HOD, EXAM_CONTROLLER, IQAC, TPO, ACCOUNTS, LIBRARIAN, WARDEN, DRIVER. Only at an institution of kind COLLEGE or AUTONOMOUS_COLLEGE; elsewhere 404.",
+        "description": "Roles: ADMIN, PRINCIPAL, TEACHER, FACULTY, HOD, EXAM_CONTROLLER, IQAC, TPO, ACCOUNTS, LIBRARIAN, WARDEN, DRIVER. All of these but PRINCIPAL need the seat the summary names; without it 404. Only at an institution of kind COLLEGE or AUTONOMOUS_COLLEGE; elsewhere 404.",
         "security": [
           {
             "bearer": []
@@ -359997,6 +360084,19 @@
           "COLLEGE",
           "AUTONOMOUS_COLLEGE"
         ],
+        "x-without-seat": {
+          "ADMIN": 404,
+          "TEACHER": 404,
+          "FACULTY": 404,
+          "HOD": 404,
+          "EXAM_CONTROLLER": 404,
+          "IQAC": 404,
+          "TPO": 404,
+          "ACCOUNTS": 404,
+          "LIBRARIAN": 404,
+          "WARDEN": 404,
+          "DRIVER": 404
+        },
         "responses": {
           "200": {
             "description": "OK",
@@ -360156,7 +360256,7 @@
     "/api/v1/committees/reports": {
       "get": {
         "summary": "The reports recorded as sent, the latest 100 of `total`: on ragging to the university each week and then each month, the year's on ragging, and the internal committee's of the year, each with its period, its day, to whom, and its counts as sent. With `kind` and `from` also `draft`, the counts of that period up to today; with `as=pdf` the sheet of them (application/pdf). Numbers and no person; read by whoever reads the year's figures, anybody else is answered 404, and a case that names the reader is never counted for them",
-        "description": "Roles: ADMIN, PRINCIPAL, TEACHER, FACULTY, HOD, EXAM_CONTROLLER, IQAC, TPO, ACCOUNTS, LIBRARIAN, WARDEN, DRIVER. Only at an institution of kind COLLEGE or AUTONOMOUS_COLLEGE; elsewhere 404.",
+        "description": "Roles: ADMIN, PRINCIPAL, TEACHER, FACULTY, HOD, EXAM_CONTROLLER, IQAC, TPO, ACCOUNTS, LIBRARIAN, WARDEN, DRIVER. All of these but PRINCIPAL need the seat the summary names; without it 404. Only at an institution of kind COLLEGE or AUTONOMOUS_COLLEGE; elsewhere 404.",
         "security": [
           {
             "bearer": []
@@ -360180,6 +360280,19 @@
           "COLLEGE",
           "AUTONOMOUS_COLLEGE"
         ],
+        "x-without-seat": {
+          "ADMIN": 404,
+          "TEACHER": 404,
+          "FACULTY": 404,
+          "HOD": 404,
+          "EXAM_CONTROLLER": 404,
+          "IQAC": 404,
+          "TPO": 404,
+          "ACCOUNTS": 404,
+          "LIBRARIAN": 404,
+          "WARDEN": 404,
+          "DRIVER": 404
+        },
         "responses": {
           "200": {
             "description": "OK",

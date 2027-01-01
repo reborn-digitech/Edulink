@@ -8,7 +8,8 @@ import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { ENDPOINTS, type SweepFixture } from "@/lib/api-catalog";
 import { OUTSIDE_THE_CATALOG, UNVERSIONED } from "@/lib/api-catalog/unversioned";
-import { REACHES, reachFits, reachFor, reachRoles } from "@/lib/api-catalog/types"; // owner-batch-item13
+import type { RoleCode } from "@edulink/contracts";
+import { declaredStatus, REACHES, reachFits, reachFor, reachRoles, seatlessMap } from "@/lib/api-catalog/types"; // owner-batch-item13
 
 const ROOT = "src/app/api/v1";
 const METHODS = ["GET", "POST", "PUT", "PATCH", "DELETE"] as const;
@@ -65,6 +66,43 @@ describe("the /api/v1 catalog", () => {
       expect(seen.has(key), `duplicate ${key}`).toBe(false);
       seen.add(key);
     }
+  });
+
+  /** The sweep asks a read at its sample, or at its path alone: one that needs a query and names none is refused there as 422 to everybody it is for. */
+  it("a read that needs a query names a sample that gives it, or what an empty one is answered", () => {
+    const asked = ENDPOINTS.filter((e) => e.method === "GET" && e.request && e.access !== "operator" && e.access !== "app-admin" && e.emptyBodyStatus === undefined && !e.statusByRole && typeof e.sample !== "function");
+    const refused = asked.filter((e) => !e.request!.safeParse(Object.fromEntries(new URL(`http://x${(e.sample as string | undefined) ?? e.path}`).searchParams)).success);
+    expect(refused.map((e) => e.path)).toEqual([]);
+    expect(asked.length).toBeGreaterThan(20);
+  });
+
+  /**
+   * What the sweep expects of a role at a door (`statusByRole`, `emptyBodyStatus`) is not published, and the phone's
+   * contract matrix reads the published document alone: a read for a role whose person may hold no seat was taken for
+   * open to the whole role there (2 January 2027).
+   */
+  it("a read that names no row and may refuse a role it is for says so in the document: by the seat it asks for, or by the college's streams", () => {
+    const BY_THE_ROW: Record<string, string> = {
+      "/api/v1/iqac/disclosure": "the council's disclosure, refused at a college whose streams do not bring it; the web alone asks it",
+      "/api/v1/family/placement": "the child is named in the query, and a guardian of a pupil has no child at a college",
+    };
+    const silent: string[] = [];
+    let asked = 0;
+    for (const e of ENDPOINTS) {
+      if (e.method !== "GET" || e.path.includes("{") || typeof e.sample === "function" || e.sample?.includes("?") || e.streams || !Array.isArray(e.access) || BY_THE_ROW[e.path]) continue;
+      const seat = seatlessMap(e);
+      for (const role of e.access) {
+        const refusals = [declaredStatus(e, role) ?? 200].flat().filter((s) => s === 403 || s === 404);
+        // `emptyBodyStatus` is one answer for every role; a door that names the roles its seat binds has said which of them it is.
+        if (!refusals.length || (seat && !seat[role] && e.statusByRole?.[role] === undefined)) continue;
+        asked++;
+        if (!seat?.[role] || !refusals.includes(seat[role])) silent.push(`${e.path} as ${role}`);
+      }
+      // And no role is said to be refused for want of a seat where the sweep holds the door open to it.
+      for (const role of Object.keys(seat ?? {}) as RoleCode[]) if (!e.access.includes(role) || ![declaredStatus(e, role) ?? 200].flat().includes(seat![role]!)) silent.push(`${e.path} names ${role} for nothing`);
+    }
+    expect(silent).toEqual([]);
+    expect(asked).toBeGreaterThan(30);
   });
 
   /**

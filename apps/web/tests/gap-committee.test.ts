@@ -876,6 +876,14 @@ describe("the student council has a year", () => {
     expect((await recordDoor()).status).toBe(403);
     expect((await councilDoor(post({ name: "ZZ Council", members: [{ code: "ZZ-MEERA" }] }))).status).toBe(403);
     expect(NEVER_DOORS.some((d) => d.path.test("/api/v1/office/council"))).toBe(true);
+    // The councils of every year are a college's: at a school the two doors are not there, and the council's own door is.
+    await college({ kind: "SCHOOL" });
+    await asDoor("ADMIN", "GET /api/v1/office/council");
+    expect((await recordDoor()).status).toBe(404);
+    await asDoor("ADMIN", "POST /api/v1/office/council/{councilId}/remove");
+    expect((await to("none")).status).toBe(404);
+    await asDoor("ADMIN", "POST /api/v1/office/council");
+    expect((await councilDoor(post({ name: "ZZ Council", members: [{ code: "ZZ-MEERA" }] }))).status).toBe(200);
   });
 });
 

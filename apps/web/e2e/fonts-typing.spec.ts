@@ -52,7 +52,8 @@ test("the keyboard switched to Marathi turns English letters into Devanagari as 
   const name = page.getByTestId("template-name");
   await name.click();
   await expect(sw).toBeVisible();
-  await expect(sw).toHaveText("Typing: EN");
+  // The chip stands inside the box's right end, and in a box of half a column it says the language alone.
+  await expect(sw).toHaveText("EN");
   await sw.click();
   await expect(sw).toHaveAttribute("data-language", "hi");
   await sw.click();
