@@ -30,6 +30,7 @@ const LAYOUT_TOGGLES: (keyof Pick<CertificateLayout, "showLogo" | "showAddress" 
 const TOKEN = /\[\[\s*([a-z]+\.[A-Za-z]+)\s*\]\]/g;
 // Everything between double brackets (TA-577): a token TOKEN cannot read, [[Pupil.name]], is unknown too, not printed as typed.
 const WRITTEN = /\[\[([^[\]]*)\]\]/g;
+const PREFIX = /^[A-Za-z0-9-]{1,12}$/;
 
 let seq = 0;
 const nextKey = () => `row-${++seq}`;
@@ -90,6 +91,7 @@ export function TemplateEditor({ view, palette, template, readOnly = false }: { 
   const [draft, setDraft] = useState<Draft>(() => (template ? draftFrom(template, template.active) : view.presets[0] ? draftFrom(view.presets[0], true) : { kind: "CUSTOM", name: "", locale: "en", title: "", intro: "", rows: [], outro: "", layout: { font: "default", introFont: "default", outroFont: "default", signerLeft: "NONE", signerRight: "NONE", showSeal: false, showLogo: true, showAddress: true, useBrandColour: true, signatureLeft: "", signatureRight: "", footerNote: null, paper: "A4" }, serialPrefix: "CERT", active: true }));
   const [error, setError] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+  const form = useRef<HTMLFormElement>(null);
   /** A preset replaces every text at once; the fields are made anew so none keeps what it was showing. */
   const [generation, setGeneration] = useState(0);
   /** The row being dragged, the rows as they stand now, and where each is drawn: what a drag is worked out from. */
@@ -107,6 +109,12 @@ export function TemplateEditor({ view, palette, template, readOnly = false }: { 
   const labelOf = (key: string) => byKey.get(key)?.labels[reader] ?? null;
   const unknownIn = (text: string) => [...text.matchAll(WRITTEN)].map((m) => m[1]!.trim()).filter((key) => !byKey.has(key));
   const unknown = [...new Set([draft.title, draft.intro, draft.outro, ...draft.rows.map((r) => r.value)].flatMap(unknownIn))];
+
+  // The number a paper of this template would carry: the sample's own prefix is a transfer certificate's.
+  const prefix = draft.serialPrefix.trim().toUpperCase();
+  const numbered = (sample: string) => (PREFIX.test(prefix) ? sample.replace(/^[^/]*/, prefix) : sample);
+  const drawn = palette.map((p) => (p.key === "issue.serial" ? { ...p, samples: { en: numbered(p.samples.en), hi: numbered(p.samples.hi), mr: numbered(p.samples.mr) } } : p));
+  const serialHint = t("certificates.serialHint", { serial: numbered(byKey.get("issue.serial")?.samples.en ?? "TC/2026–27/0001") });
 
   const patch = (p: Partial<Draft>) => setDraft((d) => ({ ...d, ...p }));
   const patchLayout = (p: Partial<CertificateLayout>) => setDraft((d) => ({ ...d, layout: { ...d.layout, ...p } }));
@@ -156,6 +164,10 @@ export function TemplateEditor({ view, palette, template, readOnly = false }: { 
   useEffect(() => {
     rowsNow.current = draft.rows;
   }, [draft.rows]);
+  // The first box a refusal is about is gone to, as every form of the kit does: it stands far above the button.
+  useEffect(() => {
+    if (Object.keys(fieldErrors).length > 0) form.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+  }, [fieldErrors]);
   /**
    * The drag is followed on the WINDOW and not on the handle. A row that
    * changes place is moved in the page, the handle with it, and a handle
@@ -205,10 +217,10 @@ export function TemplateEditor({ view, palette, template, readOnly = false }: { 
     event.preventDefault();
     setError(null);
     const errors: Record<string, string> = {};
-    const needed = t("common.checkTheForm");
+    const needed = t("refusal.required");
     if (!draft.name.trim()) errors.name = needed;
     if (!draft.title.trim()) errors.title = needed;
-    if (!/^[A-Za-z0-9-]{1,12}$/.test(draft.serialPrefix.trim())) errors.serialPrefix = t("certificates.serialHint");
+    if (!PREFIX.test(prefix)) errors.serialPrefix = serialHint;
     const rows = draft.rows.filter((r) => r.label.trim() || r.value.trim());
     for (const r of rows) if (!r.label.trim()) errors[`row-${r.key}`] = needed;
     setFieldErrors(errors);
@@ -217,7 +229,8 @@ export function TemplateEditor({ view, palette, template, readOnly = false }: { 
       return;
     }
     if (Object.keys(errors).length > 0) {
-      setError(needed);
+      // Named by its label, the first as they stand on the page.
+      setError(t("common.checkField", { field: t(errors.name ? "certificates.name" : errors.serialPrefix ? "certificates.serialPrefix" : errors.title ? "certificates.heading" : "certificates.rowLabel") }));
       return;
     }
     const input: CertificateTemplateSave = {
@@ -234,7 +247,7 @@ export function TemplateEditor({ view, palette, template, readOnly = false }: { 
         signatureRight: draft.layout.signatureRight.trim().slice(0, 40),
         footerNote: draft.layout.footerNote?.trim().slice(0, 240) || null,
       },
-      serialPrefix: draft.serialPrefix.trim().toUpperCase(),
+      serialPrefix: prefix,
       active: draft.active,
     };
     startTransition(async () => {
@@ -282,7 +295,7 @@ export function TemplateEditor({ view, palette, template, readOnly = false }: { 
 
   return (
     <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]">
-      <form onSubmit={submit} noValidate className="min-w-0 space-y-6" data-testid="certificate-template-editor">
+      <form ref={form} onSubmit={submit} noValidate className="min-w-0 space-y-6" data-testid="certificate-template-editor">
         {readOnly && (
           <p className="rounded-[var(--radius-md)] border border-border bg-surface-muted px-3 py-2 text-sm text-fg-muted" data-testid="office-sets-this">
             {t("common.officeSetsThis")}
@@ -324,7 +337,7 @@ export function TemplateEditor({ view, palette, template, readOnly = false }: { 
                   ))}
                 </SelectField>
                 <FontSelect value={draft.layout.font} locale={draft.locale} onChange={(font) => patchLayout({ font })} testId="template-font" />
-                <TextField label={t("certificates.serialPrefix")} hint={t("certificates.serialHint")} value={draft.serialPrefix} maxLength={12} autoComplete="off" error={fieldErrors.serialPrefix} onChange={(e) => patch({ serialPrefix: e.target.value })} />
+                <TextField label={t("certificates.serialPrefix")} hint={serialHint} value={draft.serialPrefix} maxLength={12} autoComplete="off" error={fieldErrors.serialPrefix} onChange={(e) => patch({ serialPrefix: e.target.value })} />
               </div>
               <CheckboxField label={t("certificates.active")} checked={draft.active} onChange={(e) => patch({ active: e.target.checked })} />
             </CardBody>
@@ -474,7 +487,7 @@ export function TemplateEditor({ view, palette, template, readOnly = false }: { 
       </form>
 
       <aside aria-label={t("certificates.preview")} className="min-w-0 lg:sticky lg:top-20">
-        <TemplatePreview palette={palette} locale={draft.locale} title={draft.title} intro={draft.intro} rows={draft.rows} outro={draft.outro} layout={draft.layout} />
+        <TemplatePreview palette={drawn} locale={draft.locale} title={draft.title} intro={draft.intro} rows={draft.rows} outro={draft.outro} layout={draft.layout} />
       </aside>
     </div>
   );

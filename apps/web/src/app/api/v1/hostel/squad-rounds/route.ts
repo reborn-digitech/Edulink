@@ -1,7 +1,8 @@
 import { squadRoundSaveSchema, squadRoundSchema, squadRoundsSchema } from "@edulink/contracts";
 import { requireApiRoles } from "@/lib/api-roles";
 import { listSquadRounds, logSquadRound } from "@/lib/college-campus";
-import { apiFailure, apiInvalid, ok, readJson } from "@/lib/api-v1";
+import { apiInvalid, ok, readJson } from "@/lib/api-v1";
+import { moduleFailure } from "@/lib/rule-refusal";
 
 /** GET /api/v1/hostel/squad-rounds — The anti-ragging squad's rounds. */
 export async function GET() {
@@ -9,7 +10,7 @@ export async function GET() {
     const ctx = await requireApiRoles("WARDEN", "ADMIN", "PRINCIPAL", "IQAC");
     return ok(squadRoundsSchema.parse(await listSquadRounds(ctx)));
   } catch (error) {
-    return apiFailure(error, "api/v1/hostel/squad-rounds");
+    return moduleFailure(error, "api/v1/hostel/squad-rounds");
   }
 }
 
@@ -22,6 +23,6 @@ export async function POST(request: Request) {
     const b = parsed.data;
     return ok(squadRoundSchema.parse(await logSquadRound(ctx, b)));
   } catch (error) {
-    return apiFailure(error, "api/v1/hostel/squad-rounds");
+    return moduleFailure(error, "api/v1/hostel/squad-rounds");
   }
 }

@@ -1,9 +1,10 @@
 import "server-only";
-import { isDutyRole, type DutyCode, type ExamSquadDesk, type LabDesk, type ResearchDesk, type SchoolModuleCode } from "@edulink/contracts";
+import { isDutyRole, LAB_ROOM_KINDS, type DutyCode, type ExamSquadDesk, type LabDesk, type ResearchDesk, type SchoolModuleCode } from "@edulink/contracts";
 import { db } from "./db";
 import { AccessError } from "./access-error";
 import { RuleRefusal } from "./rule-refusal";
 import { audit } from "./audit";
+import { pagingOf, rowsOf } from "./list-page";
 import { notify } from "./notify";
 import { assertCollege, assertModuleOn, isModuleOn } from "./modules";
 import { requireDuty } from "./duties";
@@ -12,7 +13,7 @@ import { placesByRoom, writeOffBreakage } from "./inventory";
 import { readJson } from "./json";
 import { isBookOrPaper, kindSent, teachersOn } from "./research-items";
 import { askForDecider, casePage, casesOfVisit, visitBefore, visitsOnCases } from "./exam-unfair";
-import { dateKeyInZone, todayKey } from "./dates";
+import { addDaysToKey, dateKeyInZone, todayKey, zonedStartOfDay } from "./dates";
 import { schoolZone } from "./school-zone";
 import type { ActiveContext } from "./session";
 import type { Role } from "./constants";
@@ -67,7 +68,7 @@ const nameOf = (u: { name: string; preferredName: string | null }) => u.preferre
 
 export async function labDesk(ctx: ActiveContext): Promise<LabDesk> {
   const c = await deskCaller(ctx, "LAB_INCHARGE", "ACADEMICS");
-  const [inventoryOn, rooms] = await Promise.all([isModuleOn(c.schoolId, "INVENTORY"), db.room.findMany({ where: { schoolId: c.schoolId, kind: "LAB" }, orderBy: { name: "asc" }, select: { id: true, name: true, capacity: true } })]);
+  const [inventoryOn, rooms] = await Promise.all([isModuleOn(c.schoolId, "INVENTORY"), db.room.findMany({ where: { schoolId: c.schoolId, kind: { in: LAB_ROOM_KINDS } }, orderBy: { name: "asc" }, select: { id: true, name: true, capacity: true } })]);
   // What is kept in a lab is found by the room, however its place was typed (place-key.ts).
   const { roomOf, placesOf } = await placesByRoom(c.schoolId);
   const places = placesOf(rooms.map((r) => r.id));
@@ -104,7 +105,7 @@ export async function labDesk(ctx: ActiveContext): Promise<LabDesk> {
 /** A breakage in a lab: a member holding LAB_INCHARGE or the office writes it off the lab's stock (module INVENTORY). */
 export async function recordLabBreakage(ctx: ActiveContext, input: { roomId: string; itemCode: string; quantity: number; note: string }) {
   const c = await deskCaller(ctx, "LAB_INCHARGE", "INVENTORY", ["ADMIN"]);
-  const room = await db.room.findFirst({ where: { id: input.roomId, schoolId: c.schoolId, kind: "LAB" }, select: { id: true, name: true } });
+  const room = await db.room.findFirst({ where: { id: input.roomId, schoolId: c.schoolId, kind: { in: LAB_ROOM_KINDS } }, select: { id: true, name: true } });
   if (!room) throw new RuleRefusal("duties.lab.refuseNotLab", 422, undefined, "roomId");
   const movement = await writeOffBreakage({ schoolId: c.schoolId, itemCode: input.itemCode.trim(), location: room.name, quantity: input.quantity, note: input.note.trim(), byUserId: c.userId });
   await audit({ schoolId: c.schoolId, actorUserId: c.userId, action: "duties.lab.breakage", targetType: "StockMovement", targetId: movement.id, meta: { code: movement.itemCode, quantity: input.quantity, roomId: room.id } });
@@ -121,10 +122,10 @@ const round2 = (n: number) => Math.round(n * 100) / 100;
 /** The money an item brought in. Seed money is the college's own, paid out to its teacher, so it is not money received. */
 const received = (i: { kind: string; amountLakhs: number | null }) => (i.kind === "SEED_MONEY" ? 0 : (i.amountLakhs ?? 0));
 
-export async function researchDesk(ctx: ActiveContext): Promise<ResearchDesk & Required<Pick<ResearchDesk, "totals">>> {
+export async function researchDesk(ctx: ActiveContext, page = 1): Promise<ResearchDesk & Required<Pick<ResearchDesk, "totals" | "paging">>> {
   const c = await deskCaller(ctx, "RESEARCH_DEAN", "IQAC");
   const [items, teachers, records] = await Promise.all([
-    db.researchItem.findMany({ where: { schoolId: c.schoolId }, orderBy: [{ year: "desc" }, { createdAt: "desc" }], select: { id: true, kind: true, title: true, indexing: true, year: true, amountLakhs: true, facultyMembershipId: true, facultyIdsJson: true, detailJson: true, retractedOn: true } }),
+    db.researchItem.findMany({ where: { schoolId: c.schoolId }, orderBy: [{ year: "desc" }, { createdAt: "desc" }, { id: "desc" }], select: { id: true, kind: true, title: true, indexing: true, year: true, amountLakhs: true, facultyMembershipId: true, facultyIdsJson: true, detailJson: true, retractedOn: true } }),
     db.membership.findMany({ where: { schoolId: c.schoolId, role: { in: ["FACULTY", "HOD"] }, status: "ACTIVE", leftAt: null }, select: { id: true, user: { select: { name: true, preferredName: true } } } }),
     db.facultyRecord.findMany({ where: { schoolId: c.schoolId }, select: { membershipId: true, apiScoreJson: true } }),
   ]);
@@ -161,8 +162,10 @@ export async function researchDesk(ctx: ActiveContext): Promise<ResearchDesk & R
     const of = counted.filter((i) => i.year === y);
     return { year: y, publications: of.filter((i) => i.kind === "PUBLICATION").length, projects: of.filter((i) => i.kind === "PROJECT" || i.kind === "CONSULTANCY").length, amountLakhs: round2(of.reduce((a, i) => a + received(i), 0)) };
   });
+  const paging = pagingOf(items.length, page);
   return {
-    items: items.map((i) => ({ id: i.id, ...kindSent(i.kind), title: i.title, indexing: i.indexing, year: i.year, amountLakhs: i.amountLakhs, facultyName: teachersOn(i).flatMap((id) => nameBy.get(id) ?? []).join(", ") || null, retractedOn: i.retractedOn })),
+    paging,
+    items: rowsOf(items, paging).map((i) => ({ id: i.id, ...kindSent(i.kind), title: i.title, indexing: i.indexing, year: i.year, amountLakhs: i.amountLakhs, facultyName: teachersOn(i).flatMap((id) => nameBy.get(id) ?? []).join(", ") || null, retractedOn: i.retractedOn })),
     perFaculty,
     byYear,
     // Added up from the years, never from `perFaculty`: a teacher who left keeps their work in the college's totals.
@@ -180,8 +183,6 @@ export async function researchDesk(ctx: ActiveContext): Promise<ResearchDesk & R
 
 /* ------------------------------------------------------- the flying squad */
 
-const DAY_MS = 86_400_000;
-
 const SEATS = { orderBy: { seatNo: "asc" }, select: { studentMembershipId: true, seatNo: true, student: { select: { user: { select: { name: true, preferredName: true } } } } } } as const;
 type SeatRow = { studentMembershipId: string; seatNo: number; student: { user: { name: string; preferredName: string | null } } };
 const seatsOf = (rows: readonly SeatRow[]) => rows.map((x) => ({ membershipId: x.studentMembershipId, seatNo: x.seatNo, name: nameOf(x.student.user) }));
@@ -191,14 +192,14 @@ export async function examSquadDesk(ctx: ActiveContext, now: Date = new Date()):
   const zone = await schoolZone(c.schoolId);
   const today = todayKey(zone, now);
   const [papers, visits, cases] = await Promise.all([
-    db.examSchedule.findMany({ where: { schoolId: c.schoolId, at: { gte: new Date(now.getTime() - 2 * DAY_MS), lte: new Date(now.getTime() + 60 * DAY_MS) } }, orderBy: { at: "asc" }, take: 100, select: { id: true, courseCode: true, courseName: true, at: true, durationMin: true, session: { select: { name: true } }, rooms: { orderBy: { name: "asc" }, select: { id: true, name: true } }, _count: { select: { squadVisits: true } } } }),
+    db.examSchedule.findMany({ where: { schoolId: c.schoolId, at: { gte: zonedStartOfDay(addDaysToKey(today, -2), zone), lt: zonedStartOfDay(addDaysToKey(today, 61), zone) } }, orderBy: { at: "asc" }, take: 100, select: { id: true, courseCode: true, courseName: true, at: true, durationMin: true, session: { select: { name: true } }, rooms: { orderBy: { name: "asc" }, select: { id: true, name: true } }, _count: { select: { squadVisits: true } } } }),
     db.examSquadVisit.findMany({ where: { schoolId: c.schoolId }, orderBy: { at: "desc" }, take: 100, select: { id: true, scheduleId: true, examRoomId: true, at: true, byMembershipId: true, members: true, flagged: true, note: true, schedule: { select: { sessionId: true, courseCode: true, rooms: { select: { id: true, name: true } } } }, _count: { select: { cases: true } } } }),
     // The squad reads the student's name on a case, never its note (R-8, decided 5 Oct 2026: keep).
     db.malpractice.findMany({ where: { schoolId: c.schoolId }, orderBy: { createdAt: "desc" }, take: 100, select: { id: true, number: true, createdAt: true, decision: true, schedule: { select: { courseCode: true } }, session: { select: { name: true } }, student: { select: { user: { select: { name: true, preferredName: true } } } } } }),
   ]);
-  const onCases = await visitsOnCases(c.schoolId, visits.filter((v) => v.flagged));
+  const { on: onCases, back } = await visitsOnCases(c.schoolId, visits.filter((v) => v.flagged).map((v) => ({ ...v, cases: v._count.cases })));
   // Who sits where: for the squad's member, in the halls of the papers sat by now; for the controller, in the hall of a visit that found something and named nobody.
-  const nobodyNamed = c.role === "EXAM_CONTROLLER" ? visits.filter((v) => v.flagged && v._count.cases === 0 && v.examRoomId && !onCases.has(v.id)) : [];
+  const nobodyNamed = c.role === "EXAM_CONTROLLER" ? visits.filter((v) => v.flagged && v._count.cases === 0 && v.examRoomId && v.note !== "" && !onCases.has(v.id)) : [];
   const [by, sat] = await Promise.all([
     visits.length ? db.membership.findMany({ where: { id: { in: [...new Set(visits.map((v) => v.byMembershipId))] } }, select: { id: true, user: { select: { name: true, preferredName: true } } } }) : [],
     db.examRoom.findMany({ where: { schoolId: c.schoolId, OR: [{ scheduleId: { in: c.holder ? papers.filter((p) => dateKeyInZone(p.at, zone) <= today).map((p) => p.id) : [] } }, { id: { in: nobodyNamed.map((v) => v.examRoomId!) } }] }, select: { id: true, seats: SEATS } }),
@@ -209,7 +210,7 @@ export async function examSquadDesk(ctx: ActiveContext, now: Date = new Date()):
   const seats = new Map(sat.map((r) => [r.id, seatsOf(r.seats)]));
   return {
     papers: papers.map((p) => ({ scheduleId: p.id, sessionName: p.session.name, courseCode: p.courseCode, courseName: p.courseName, at: p.at.toISOString(), durationMin: p.durationMin, halls: p.rooms.map((h) => ({ ...h, ...(c.holder && seats.has(h.id) ? { seats: seats.get(h.id)! } : {}) })), visits: p._count.squadVisits })),
-    visits: visits.map((v) => ({ id: v.id, scheduleId: v.scheduleId, sessionId: v.schedule.sessionId, courseCode: v.schedule.courseCode, hallName: v.examRoomId ? (v.schedule.rooms.find((r) => r.id === v.examRoomId)?.name ?? null) : null, at: v.at.toISOString(), byName: byName.get(v.byMembershipId) ?? "", members: v.members, flagged: v.flagged, note: v._count.cases === 0 || readsCases || v.byMembershipId === c.membershipId ? v.note : "", cases: v._count.cases, ...(onCases.has(v.id) ? { onCase: { numbers: readsCases ? onCases.get(v.id)! : [] } } : {}), ...(nobodyNamed.includes(v) ? { seats: seats.get(v.examRoomId!) ?? [] } : {}) })),
+    visits: visits.map((v) => ({ id: v.id, scheduleId: v.scheduleId, sessionId: v.schedule.sessionId, courseCode: v.schedule.courseCode, hallName: v.examRoomId ? (v.schedule.rooms.find((r) => r.id === v.examRoomId)?.name ?? null) : null, at: v.at.toISOString(), byName: byName.get(v.byMembershipId) ?? "", members: v.members, flagged: v.flagged, note: (v._count.cases === 0 && !onCases.has(v.id)) || readsCases || v.byMembershipId === c.membershipId ? v.note : "", cases: v._count.cases, ...(onCases.has(v.id) ? { onCase: { numbers: readsCases ? onCases.get(v.id)! : [] } } : {}), ...(back.has(v.id) ? { takenBack: { reason: readsCases ? back.get(v.id)! : null } } : {}), ...(nobodyNamed.includes(v) ? { seats: seats.get(v.examRoomId!) ?? [] } : {}) })),
     cases: cases.map((m) => ({ id: m.id, number: m.number, courseCode: m.schedule.courseCode, sessionName: m.session.name, reportedOn: dateKeyInZone(m.createdAt, zone), studentName: nameOf(m.student.user), decided: m.decision !== null, decision: m.decision })),
   };
 }

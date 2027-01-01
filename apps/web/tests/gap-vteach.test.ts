@@ -159,11 +159,11 @@ describe("TEA-3: the practical record's answer", () => {
 
 describe("sentences a reader met on the desks", () => {
   it("TEA-11: a count of one never stands before a plural", () => {
-    expect(t("iqac.countsLine", { fdps: 1, publications: 1 })).toBe("FDPs: 1 · Publications: 1");
+    expect(t("iqac.countsLine", { fdps: 1, publications: 1 })).toBe("FDPs of five days or more: 1 · Publications: 1");
     expect(t("placement.sectorLine", { companies: 1, offers: 1 })).toBe("Companies: 1 · Offers: 1");
     for (const key of ["examCell.attempts", "deskParity.backlogAttempts"] as const) expect(t(key, { count: 1 }), key).toBe("Attempts: 1");
     expect(t("deskParity.publicationsN", { n: 1 })).toBe("Publications: 1");
-    expect(t("deskParity.fdpsN", { n: 1 })).toBe("FDPs: 1");
+    expect(t("deskParity.fdpsN", { n: 1 })).toBe("FDPs of five days or more: 1");
   });
 
   it("TEA-8, TEA-9: the moot form names no API, and only the web's is sent to the phone; the phone's placement line names the web, the web's its own page", () => {

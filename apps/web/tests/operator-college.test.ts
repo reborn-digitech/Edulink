@@ -246,20 +246,20 @@ describe("the regulators' calendar", () => {
 
   it("reminds Vidya's IQAC and office once per window: run twice, notified once", async () => {
     const first = await remindRegulatorDeadlines(NOW, { schoolIds: [vidyaId] });
-    // Winter exams (open), AISHE and NIRF (12 days): the three windows that apply to Vidya. The AQAR's is open too, and Vidya's fixtures have that return filed.
-    expect(first.windows).toBe(3);
-    expect(first.reminded).toBe(3);
+    // Winter exams (open), AISHE and NIRF (12 days), and the yearly fee proposal (open; an engineering college in Maharashtra that has sent none): the four windows that apply to Vidya. The AQAR's is open too, and Vidya's fixtures have that return filed.
+    expect(first.windows).toBe(4);
+    expect(first.reminded).toBe(4);
     expect(first.people).toBeGreaterThan(0);
     const iqac = await db.membership.findFirst({ where: { schoolId: vidyaId, role: "IQAC", status: "ACTIVE" }, select: { userId: true } });
     const toIqac = await db.notification.findMany({ where: { userId: iqac!.userId, titleKey: { startsWith: "operatorCollege.deadline." }, createdAt: { gte: STARTED } }, select: { url: true, titleKey: true } });
     expect(toIqac.map((n) => n.titleKey).sort()).toEqual(["operatorCollege.deadline.AISHE", "operatorCollege.deadline.NIRF"]);
     expect(new Set(toIqac.map((n) => n.url))).toEqual(new Set(["/iqac"]));
     const toAdmin = await db.notification.count({ where: { userId: vidyaAdminUserId, titleKey: { startsWith: "operatorCollege.deadline." }, createdAt: { gte: STARTED } } });
-    expect(toAdmin).toBe(3);
+    expect(toAdmin).toBe(4);
 
     const second = await remindRegulatorDeadlines(NOW, { schoolIds: [vidyaId] });
-    expect(second).toMatchObject({ windows: 3, reminded: 0, muted: 3, people: 0 });
-    expect(await db.notification.count({ where: { userId: vidyaAdminUserId, titleKey: { startsWith: "operatorCollege.deadline." }, createdAt: { gte: STARTED } } })).toBe(3);
+    expect(second).toMatchObject({ windows: 4, reminded: 0, muted: 4, people: 0 });
+    expect(await db.notification.count({ where: { userId: vidyaAdminUserId, titleKey: { startsWith: "operatorCollege.deadline." }, createdAt: { gte: STARTED } } })).toBe(4);
   });
 });
 

@@ -1,14 +1,16 @@
-import { researchItemSaveSchema, researchRegisterSchema } from "@edulink/contracts";
+import { researchItemSaveSchema, researchRegisterSchema, listPageQuerySchema } from "@edulink/contracts";
 import { requireApiRoles } from "@/lib/api-roles";
 import { addResearchItem, researchRegister } from "@/lib/iqac";
 import { apiInvalid, ok, readJson } from "@/lib/api-v1";
 import { moduleFailure } from "@/lib/rule-refusal";
 
 /** GET /api/v1/iqac/research — The research register: a teacher's own, an HOD's department's, the desk's whole college, with the per-teacher ratios. */
-export async function GET() {
+export async function GET(request: Request) {
   try {
     const ctx = await requireApiRoles("IQAC", "ADMIN", "PRINCIPAL", "FACULTY", "HOD");
-    return ok(researchRegisterSchema.parse(await researchRegister(ctx)));
+    const parsed = listPageQuerySchema.safeParse(Object.fromEntries(new URL(request.url).searchParams));
+    if (!parsed.success) return apiInvalid(parsed);
+    return ok(researchRegisterSchema.parse(await researchRegister(ctx, parsed.data.page)));
   } catch (error) {
     return moduleFailure(error, "api/v1/iqac/research");
   }

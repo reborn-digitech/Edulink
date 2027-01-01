@@ -4,6 +4,7 @@ import { SURVEY_SCALE } from "@edulink/contracts";
 import { requireRole } from "@/lib/tenancy";
 import { isModuleOn } from "@/lib/modules";
 import { surveyResults } from "@/lib/iqac";
+import { paperAnswers } from "@/lib/iqac-surveys";
 import { getLocale, getT } from "@/lib/i18n/server";
 import { dateKeyInZone } from "@/lib/dates";
 import { schoolZone } from "@/lib/school-zone";
@@ -11,8 +12,10 @@ import { PageHeader } from "@/components/ui/page-header";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { CheckboxField, TextAreaField, TextField } from "@/components/ui/field";
+import { FileField } from "@/components/ui/file-field";
 import { ModuleOff } from "@/components/module-off";
 import { IqacFlash, day, keyed } from "@/components/iqac/parts";
+import { AnswerBoxes, ChangeSurveyCard, PaperAnswersCard, toldWords } from "@/components/iqac/survey-desk";
 import { atrAction, surveyLinkAction, transcribeAction } from "../../actions";
 import { TableScroll } from "@/components/ui/table-scroll";
 import { ActionForm } from "@/components/ui/action-form";
@@ -38,18 +41,25 @@ export default async function SurveyResultsPage({ params, searchParams }: { para
   if (!(await isModuleOn(ctx.schoolId, "IQAC"))) return <ModuleOff page module="IQAC" t={t} college />;
   const [r, zone] = await Promise.all([surveyResults(ctx, surveyId), schoolZone(ctx.schoolId)]);
   const desk = ctx.role === "IQAC" || ctx.role === "ADMIN";
+  const byPaper = desk && (r.survey.kind === "EMPLOYER" || r.survey.kind === "PARENT") && r.survey.status === "OPEN";
+  const papers = byPaper ? await paperAnswers(ctx, surveyId) : [];
+  const told = desk ? toldWords(t, r.survey, zone, locale) : null;
   const back = `/iqac/surveys/${surveyId}`;
   return (
     <div className="space-y-5">
       <PageHeader
         title={r.survey.title}
-        description={[tt("iqac.surveyKind." + r.survey.kind), " · ", t("iqac.responsesLine", { n: r.survey.responses })].join("")}
+        description={[tt("iqac.surveyKind." + r.survey.kind), " · ", day(r.survey.opensOn, locale), " – ", day(r.survey.closesOn, locale), " · ", t(r.survey.responses === 1 ? "iqac.responsesLineOne" : "iqac.responsesLine", { n: r.survey.responses })].join("")}
         actions={
           desk || ctx.role === "PRINCIPAL" ? (
             <Button asChild variant="secondary">
               <Link href="/iqac/surveys">{t("iqac.surveysTitle")}</Link>
             </Button>
-          ) : undefined
+          ) : (
+            <Button asChild variant="secondary">
+              <Link href={ctx.role === "HOD" ? "/hod/feedback" : "/faculty/feedback"}>{t(ctx.role === "HOD" ? "surveyDesk.feedbackHead" : "surveyDesk.feedbackOwn")}</Link>
+            </Button>
+          )
         }
       />
       <IqacFlash ok={ok} error={error} />
@@ -64,7 +74,7 @@ export default async function SurveyResultsPage({ params, searchParams }: { para
               <table className="w-full text-left text-sm">
                 <thead className="text-fg-muted">
                   <tr>
-                    <th className="py-2 pr-2 font-medium">{t("iqac.titleField")}</th>
+                    <th className="py-2 pr-2 font-medium">{t("surveyDesk.colQuestion")}</th>
                     <th className="py-2 pr-2 font-medium">{t("iqac.meanLabel")}</th>
                     {SURVEY_SCALE.map((v) => (
                       <th key={v} className="py-2 pr-2 font-medium">
@@ -91,6 +101,8 @@ export default async function SurveyResultsPage({ params, searchParams }: { para
           )}
         </CardBody>
       </Card>
+      {told ? <p className="text-sm text-fg-muted">{told}</p> : null}
+      {desk && r.survey.status !== "CLOSED" ? <ChangeSurveyCard t={t} survey={r.survey} locale={locale} /> : null}
       <Card>
         <CardHeader title={t("iqac.atrTitle")} description={r.atr?.publishedAt ? t("iqac.atrPublishedOn", { date: day(dateKeyInZone(new Date(r.atr.publishedAt), zone), locale) }) : undefined} />
         <CardBody>
@@ -99,7 +111,7 @@ export default async function SurveyResultsPage({ params, searchParams }: { para
               <input type="hidden" name="back" value={back} />
               <input type="hidden" name="surveyId" value={surveyId} />
               <TextAreaField name="text" required minLength={10} label={t("iqac.atrField")} defaultValue={r.atr?.text ?? ""} />
-              <TextField name="file" type="file" label={t("iqac.fileField")} accept="application/pdf,image/*" />
+              <FileField name="file" label={t("iqac.fileField")} accept="application/pdf,image/*" />
               <CheckboxField name="publish" label={t("iqac.atrPublish")} defaultChecked={!!r.atr?.publishedAt} />
               <p className="text-xs text-fg-muted">{t("iqac.atrWebsiteNote")}</p>
               <Button type="submit">{t("iqac.atrSave")}</Button>
@@ -109,7 +121,7 @@ export default async function SurveyResultsPage({ params, searchParams }: { para
           )}
         </CardBody>
       </Card>
-      {desk && (r.survey.kind === "EMPLOYER" || r.survey.kind === "PARENT") && r.survey.status === "OPEN" ? (
+      {byPaper ? (
         <Card>
           <CardBody className="pt-5">
             <ActionForm action={surveyLinkAction}>
@@ -120,7 +132,8 @@ export default async function SurveyResultsPage({ params, searchParams }: { para
           </CardBody>
         </Card>
       ) : null}
-      {desk && (r.survey.kind === "EMPLOYER" || r.survey.kind === "PARENT") ? (
+      {byPaper ? <PaperAnswersCard t={t} surveyId={surveyId} papers={papers} questions={r.questions} /> : null}
+      {byPaper ? (
         <Card>
           <CardHeader title={t("iqac.transcribeTitle")} />
           <CardBody>
@@ -128,19 +141,7 @@ export default async function SurveyResultsPage({ params, searchParams }: { para
               <input type="hidden" name="back" value={back} />
               <input type="hidden" name="surveyId" value={surveyId} />
               <TextField name="source" required minLength={2} label={t("iqac.transcribeSource")} />
-              {r.questions.map((q) => (
-                <fieldset key={q.code} className="space-y-2">
-                  <legend className="text-sm font-medium">{q.label}</legend>
-                  <div className="flex flex-wrap gap-2">
-                    {SURVEY_SCALE.map((v) => (
-                      <label key={v} className="flex min-h-11 items-center gap-2 rounded-[var(--radius-md)] border border-border px-3 text-sm">
-                        <input type="radio" name={`q_${q.code}`} value={v} required />
-                        {tt("iqac.scale.s" + v)}
-                      </label>
-                    ))}
-                  </div>
-                </fieldset>
-              ))}
+              <AnswerBoxes t={t} questions={r.questions} />
               <Button type="submit">{t("iqac.transcribeButton")}</Button>
             </ActionForm>
           </CardBody>

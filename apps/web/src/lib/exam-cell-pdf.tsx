@@ -4,7 +4,7 @@ import React from "react";
 import { Document, Font, Image, Page, Path, StyleSheet, Svg, Text, View, renderToBuffer } from "@react-pdf/renderer";
 import type { Translate } from "./i18n/dictionary";
 import { encodeQr, qrSvgPath } from "./qr";
-import { formatInZone } from "./dates";
+import { formatInZone, isoToDisplayDate } from "./dates";
 import { readStoredFile } from "./storage";
 import type { attendanceSheetData, CourseByParts, documentForPdf, hallTicketForPdf } from "./exam-cell-after";
 import { milliText, passMarkMilli } from "./exam-cell-rules";
@@ -254,6 +254,10 @@ const termText = (term: { cls: string | null; status: string }, t: Translate) =>
 /** A course's marks under its line: its total, with its pass mark where it fell short, then each head with its parts, and each part under none. */
 const marksLines = (t: Translate, m: CourseByParts): string[] => [m.total?.met === false ? t("examCell.totalNeeds", { marks: milliText(m.totalMilli), of: milliText(m.maxMilli), needed: milliText(passMarkMilli(m.maxMilli, m.total.minPercent)) }) : t("examCell.partPlain", { name: t("examCell.colTotal"), marks: milliText(m.totalMilli), of: milliText(m.maxMilli) }), ...partLines(t, m).map((x) => (x.under.length ? `${x.line} (${x.under.map((p) => p.line).join("; ")})` : x.line))];
 
+/** "Minor in Data Science, 18 credits": what a degree certificate and a transcript name beside the degree. */
+const TRACK_WORDS: Record<string, "academics.trackMINOR" | "academics.trackHONOURS" | "academics.trackHONOURS_RESEARCH"> = { MINOR: "academics.trackMINOR", HONOURS: "academics.trackHONOURS", HONOURS_RESEARCH: "academics.trackHONOURS_RESEARCH" };
+const trackWords = (x: { kind: string; name: string; credits: number }, t: Translate) => t("examCell.pdfTrack", { track: t("academics.trackTitle", { kind: t(TRACK_WORDS[x.kind] ?? "academics.trackMINOR"), name: x.name }), credits: x.credits });
+
 /** The degree's sentence: no class where the programme gives none by its average, and no average where there is none. */
 function degreeText(data: Paper["data"], t: Translate): string {
   const said = { name: data.student.name, programme: data.student.programme ?? "—", year: data.yearOfPassing ?? "—" };
@@ -265,10 +269,10 @@ function degreeText(data: Paper["data"], t: Translate): string {
   return data.cgpa === null ? t("examCell.degreeTextPlain", said) : t("examCell.degreeTextNoClass", { ...said, cgpa: data.cgpa.toFixed(2) });
 }
 
-type Paper = Pick<Awaited<ReturnType<typeof documentForPdf>>, "row" | "data">;
+type Paper = Pick<Awaited<ReturnType<typeof documentForPdf>>, "row" | "data" | "zone">;
 
 /** One exam paper's page, on its own or among a class's. */
-function examDocumentPage({ row, data }: Paper, t: Translate, origin: string) {
+function examDocumentPage({ row, data, zone }: Paper, t: Translate, origin: string) {
   const signatures = (
     <View style={styles.signatures} wrap={false}>
       <View style={{ alignItems: "center" }}>
@@ -295,13 +299,18 @@ function examDocumentPage({ row, data }: Paper, t: Translate, origin: string) {
         <Fact label={t("examCell.pdfRoll")} value={data.student.code} />
         <Fact label={t("examCell.pdfPrn")} value={data.student.prn} />
         <Fact label={t("examCell.pdfProgramme")} value={data.student.programme} />
-        <Fact label={t("examCell.pdfIssued")} value={formatInZone(row.issuedAt, "Asia/Kolkata", { day: "numeric", month: "short", year: "numeric" })} />
+        <Fact label={t("examCell.pdfIssued")} value={formatInZone(row.issuedAt, zone, { day: "numeric", month: "short", year: "numeric" })} />
       </View>
     </>
   );
   const body =
     data.kind === "DEGREE" ? (
-      <Text style={styles.degreeBody}>{degreeText(data, t)}</Text>
+      <>
+        <Text style={styles.degreeBody}>{degreeText(data, t)}</Text>
+        {(data.tracks ?? []).map((x) => (
+          <Text key={`${x.kind}${x.name}`} style={[styles.degreeBody, { marginTop: 8 }]}>{t("examCell.pdfDegreeTrack", { track: trackWords(x, t) })}</Text>
+        ))}
+      </>
     ) : (
       <>
         {data.terms.map((term, i) => (
@@ -349,6 +358,11 @@ function examDocumentPage({ row, data }: Paper, t: Translate, origin: string) {
           <Text>{t("examCell.pdfCreditsEarned", { credits: data.creditsEarned })}</Text>
           {data.internshipCredits ? <Text>{t("examCell.pdfInternshipCredits", { credits: data.internshipCredits })}</Text> : null}
         </View>
+        {(data.tracks ?? []).map((x) => (
+          <Text key={`${x.kind}${x.name}`} style={{ marginTop: 4 }}>{t("examCell.pdfTrackDone", { track: trackWords(x, t), date: x.finishedOn ? isoToDisplayDate(x.finishedOn) : "—" })}</Text>
+        ))}
+        {data.activityPoints ? <Text style={{ marginTop: 4 }}>{t(data.activityPoints.target === null ? "examCell.pdfActivityPoints" : "examCell.pdfActivityPointsOf", { n: data.activityPoints.total, asked: data.activityPoints.target ?? "" })}</Text> : null}
+        {data.besideCredits ? <Text style={{ marginTop: 4 }}>{t("examCell.pdfBesideCredits", { credits: data.besideCredits })}</Text> : null}
       </>
     );
   return (

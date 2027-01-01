@@ -17,7 +17,7 @@ export function NbaToSign({ t, locale, zone, filing: f }: { t: Translate; locale
       <p>{t("nbaReport.page.signPaper", { date: day(dateKeyInZone(new Date(f.generatedAt), zone), locale) })}</p>
       {f.missing?.length ? (
         <details>
-          <summary className="flex min-h-11 cursor-pointer items-center text-accent-strong">{t("nbaReport.page.signMissing")}</summary>
+          <summary className="min-h-11 cursor-pointer py-2.5 text-accent-strong">{t("nbaReport.page.signMissing")}</summary>
           <ul className="list-inside list-disc space-y-1">
             {f.missing.map((m) => (
               <li key={m.text}>{m.text}</li>

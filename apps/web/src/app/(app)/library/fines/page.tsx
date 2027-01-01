@@ -17,15 +17,15 @@ export async function generateMetadata(): Promise<Metadata> {
  * and recorded here by the office. Waiving needs a reason and is audited.
  */
 export default async function LibraryFinesPage({ searchParams }: { searchParams: Promise<{ all?: string; ok?: string; error?: string; page?: string }> }) {
-  const { ctx, t, locale, on, canWrite } = await deskContext();
+  const { ctx, t, locale, on, canWrite, viewer } = await deskContext();
   const params = await searchParams;
   const { all, ok, error } = params;
   const page = Math.max(1, Math.min(10_000, Number.parseInt(typeof params.page === "string" ? params.page : "1", 10) || 1));
-  if (!on) return <DeskFrame t={t} on={false} current="fines" title={t("library.tabFines")}>{null}</DeskFrame>;
+  if (!on) return <DeskFrame viewer={viewer} t={t} on={false} current="fines" title={t("library.tabFines")}>{null}</DeskFrame>;
   const fines = await listFines(ctx, all ? "ALL" : "DUE", page);
   const back = all ? "/library/fines?all=1" : "/library/fines";
   return (
-    <DeskFrame t={t} on current="fines" title={t("library.tabFines")} description={t("library.finesIntro", { amount: money(fines.duePaise, locale) })} ok={ok} error={error}>
+    <DeskFrame viewer={viewer} t={t} on current="fines" title={t("library.tabFines")} description={t("library.finesIntro", { amount: money(fines.duePaise, locale) })} ok={ok} error={error}>
       <p className="text-sm">
         <Link href={all ? "/library/fines" : "/library/fines?all=1"} className="font-medium text-accent-strong hover:underline">
           {all ? t("library.showDue") : t("library.showAll")}

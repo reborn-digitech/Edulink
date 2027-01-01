@@ -27,11 +27,11 @@ export function whoWord(who: string | null): Who | "SOMEONE" {
 
 const LOCALES: Record<AssistantLanguage, string> = { en: "en-IN", hi: "hi-IN", mr: "mr-IN" };
 
-function dayIn(iso: string | null, language: AssistantLanguage): string {
+function dayIn(iso: string | null, language: AssistantLanguage, zone: string): string {
   if (!iso) return "";
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return "";
-  return d.toLocaleDateString(LOCALES[language], { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" });
+  return d.toLocaleDateString(LOCALES[language], { day: "numeric", month: "short", year: "numeric", timeZone: zone });
 }
 
 /** The compose page and the staff it lists: a person writes to staff from /remarks/people?role=staff. */
@@ -44,9 +44,9 @@ export function mayOfferCompose(role: Role): boolean {
 
 /**
  * The cited rows as LINK citations, in the answer's language: only rows whose page the role opens, each once.
- * `cited` is the set of numbers the answer cites. Pure.
+ * `cited` is the set of numbers the answer cites, `zone` the school's. Pure.
  */
-export function linkCitations(links: readonly RowLink[], cited: ReadonlySet<number>, role: Role, language: AssistantLanguage, kind?: string | null): AssistantCitation[] {
+export function linkCitations(links: readonly RowLink[], cited: ReadonlySet<number>, role: Role, language: AssistantLanguage, kind?: string | null, zone = "Asia/Kolkata"): AssistantCitation[] {
   const t = translator(language, kind);
   const out: AssistantCitation[] = [];
   for (const l of links) {
@@ -54,7 +54,7 @@ export function linkCitations(links: readonly RowLink[], cited: ReadonlySet<numb
     if (!l.pagePath.startsWith("/") || l.pagePath.startsWith("//") || !pageIsRoles(l.pagePath, role)) continue;
     if (l.kind === "COMPOSE" && !mayOfferCompose(role)) continue;
     const who = t(`assistantData.who.${whoWord(l.who)}` as TranslationKey);
-    const date = dayIn(l.at, language);
+    const date = dayIn(l.at, language, zone);
     const title = t(`assistantData.link.${l.kind}${date || l.kind === "COMPOSE" ? "" : "Undated"}` as TranslationKey, { who, date });
     out.push({ kind: "LINK", n: l.n, title, pagePath: l.pagePath, rowId: l.id });
   }

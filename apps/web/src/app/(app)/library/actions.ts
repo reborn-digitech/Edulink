@@ -1,13 +1,16 @@
 "use server";
 
+import { afterResponse } from "@/lib/after-response";
 import {
   eResourceSaveSchema,
+  eResourceUsersSaveSchema,
   isbnImportBodySchema,
   libraryCopySaveSchema,
   libraryCopyUpdateSchema,
   libraryFineCreateSchema,
   libraryFineWaiveSchema,
   libraryIssueCreateSchema,
+  libraryMinimumSaveSchema,
   libraryReturnSchema,
   librarySettingsSaveSchema,
   libraryStockTakeSeenSchema,
@@ -17,10 +20,14 @@ import {
   periodicalSubscriptionSaveSchema,
 } from "@edulink/contracts";
 import { parseRupees } from "@edulink/i18n";
+import { displayDateToIso, formatDateKey, isDateKey } from "@/lib/dates";
+import { getLocale, getT } from "@/lib/i18n/server";
+import { RuleRefusal } from "@/lib/access-error";
+import { addEResourceUsers, removeEResourceUser } from "@/lib/library-eresource-users";
+import { saveLibraryMinimum } from "@/lib/library-register";
 import { AccessError, requireApiUser } from "@/lib/tenancy";
-import { answerForm } from "@/lib/form-action";
+import { answerForm, type FormDone } from "@/lib/form-action";
 import type { FieldMap, FormState } from "@/lib/form-state";
-import type { TranslationKey } from "@/lib/i18n/dictionary";
 import type { ActiveContext } from "@/lib/session";
 import {
   addCopy,
@@ -73,7 +80,7 @@ const num = (formData: FormData, name: string) => {
   return v === "" ? NaN : Number(v);
 };
 
-type Done = TranslationKey | { key: TranslationKey; vars: Record<string, string | number> } | null;
+type Done = FormDone;
 
 /**
  * Every form answers in place (A3-journeys-27, risks batch): through
@@ -85,6 +92,25 @@ async function run(previous: FormState, formData: FormData, work: (ctx: ActiveCo
   return answerForm(previous, formData, async () => work(await requireApiUser()), { revalidate: [backOf(formData)], fields });
 }
 
+/** A date box: empty is no date, and what is no date is refused beside the box, not taken as none. */
+function dateOf(formData: FormData, name: string): string | null {
+  const raw = str(formData, name);
+  if (!raw) return null;
+  const key = isDateKey(raw) ? raw : displayDateToIso(raw);
+  if (!key) throw Object.assign(new FormError(), { formField: name });
+  return key;
+}
+function rupeesOf(formData: FormData, name: string): number | null {
+  const raw = str(formData, name);
+  if (!raw) return null;
+  const paise = parseRupees(raw);
+  if (paise === null) throw new RuleRefusal("library.refuseAmount", 422, undefined, name);
+  return paise;
+}
+/** What the accession register keeps of a copy, on a college's forms alone; a school's form has none of these boxes. */
+const factsOf = (formData: FormData) => (formData.has("price") ? { receivedOn: dateOf(formData, "receivedOn"), pricePaise: rupeesOf(formData, "price"), supplier: str(formData, "supplier"), billRef: str(formData, "billRef"), source: str(formData, "source") || null } : {});
+const collegeTitleOf = (formData: FormData) => (formData.has("edition") ? { edition: str(formData, "edition"), departmentId: str(formData, "departmentId") || null } : {});
+
 class FormError extends Error {
   override name = "FormError";
 }
@@ -93,11 +119,14 @@ function parsed<T>(result: { success: true; data: T } | { success: false; error?
   return result.data;
 }
 
+/** A day as the desk's own lists print it. */
+const dayOf = async (key: string) => formatDateKey(key, { day: "numeric", month: "short", year: "numeric" }, await getLocale());
+
 export async function issueAction(previous: FormState, formData: FormData): Promise<FormState> {
   return run(previous, formData, async (ctx): Promise<Done> => {
     const input = parsed(libraryIssueCreateSchema.safeParse({ accession: str(formData, "accession"), membershipId: str(formData, "membershipId") }));
     const loan = await issueCopy(ctx, input);
-    return { key: "library.lentTo", vars: { title: loan.title, name: loan.memberName, due: loan.dueOn } };
+    return { key: "library.lentTo", vars: { title: loan.title, name: loan.memberName, due: await dayOf(loan.dueOn) } };
   });
 }
 
@@ -113,7 +142,7 @@ export async function returnAction(previous: FormState, formData: FormData): Pro
 export async function renewAction(previous: FormState, formData: FormData): Promise<FormState> {
   return run(previous, formData, async (ctx): Promise<Done> => {
     const loan = await renewLoan(ctx, str(formData, "issueId"));
-    return { key: "library.renewedTo", vars: { due: loan.dueOn } };
+    return { key: "library.renewedTo", vars: { due: await dayOf(loan.dueOn) } };
   });
 }
 
@@ -131,6 +160,8 @@ export async function createTitleAction(previous: FormState, formData: FormData)
         subject: str(formData, "subject"),
         language: str(formData, "language") || "OTHER",
         category: str(formData, "category") || "GENERAL",
+        ...collegeTitleOf(formData),
+        ...(formData.has("price") ? { facts: factsOf(formData) } : {}),
         copies: accessions.map((accession) => ({ accession, rack: str(formData, "rack") })),
       }),
     );
@@ -152,6 +183,8 @@ export async function updateTitleAction(previous: FormState, formData: FormData)
         subject: str(formData, "subject"),
         language: str(formData, "language") || "OTHER",
         category: str(formData, "category") || "GENERAL",
+        ...collegeTitleOf(formData),
+        version: str(formData, "version") || undefined,
       }),
     );
     await updateTitle(ctx, str(formData, "titleId"), input);
@@ -161,7 +194,7 @@ export async function updateTitleAction(previous: FormState, formData: FormData)
 
 export async function addCopyAction(previous: FormState, formData: FormData): Promise<FormState> {
   return run(previous, formData, async (ctx): Promise<Done> => {
-    await addCopy(ctx, parsed(libraryCopySaveSchema.safeParse({ titleId: str(formData, "titleId"), accession: str(formData, "accession"), rack: str(formData, "rack") })));
+    await addCopy(ctx, parsed(libraryCopySaveSchema.safeParse({ titleId: str(formData, "titleId"), accession: str(formData, "accession"), rack: str(formData, "rack"), ...factsOf(formData) })));
     return "library.saved";
   });
 }
@@ -175,13 +208,63 @@ export async function copyStatusAction(previous: FormState, formData: FormData):
   });
 }
 
+/** A college's form for one copy: its state is sent only where it was changed, so a corrected price does not say that a missing book is back. */
+export async function copySaveAction(previous: FormState, formData: FormData): Promise<FormState> {
+  return run(previous, formData, async (ctx): Promise<Done> => {
+    const status = str(formData, "status");
+    const input = parsed(
+      libraryCopyUpdateSchema.safeParse({
+        accession: str(formData, "accession"),
+        rack: str(formData, "rack"),
+        ...(status && status !== str(formData, "drawnStatus") ? { status } : {}),
+        ...factsOf(formData),
+        ...((status || str(formData, "drawnStatus")) === "WITHDRAWN" ? { withdrawnReason: str(formData, "withdrawnReason"), ...(str(formData, "withdrawnOn") ? { withdrawnOn: str(formData, "withdrawnOn") } : {}) } : {}),
+        version: str(formData, "version") || undefined,
+      }),
+    );
+    await updateCopy(ctx, str(formData, "copyId"), input);
+    return "library.saved";
+  }, { pricePaise: "price" });
+}
+
+/** A copy a stock-take did not find has turned up. */
+export async function copyFoundAction(previous: FormState, formData: FormData): Promise<FormState> {
+  return run(previous, formData, async (ctx): Promise<Done> => {
+    await updateCopy(ctx, str(formData, "copyId"), { found: true });
+    return "library.foundDone";
+  });
+}
+
+/** The college's own numbers for a department, or for the whole college; an empty box is not asked. */
+export async function minimumAction(previous: FormState, formData: FormData): Promise<FormState> {
+  return run(previous, formData, async (ctx): Promise<Done> => {
+    const n = (name: string) => (str(formData, name) ? num(formData, name) : undefined);
+    await saveLibraryMinimum(ctx, parsed(libraryMinimumSaveSchema.safeParse({ departmentId: str(formData, "departmentId"), titles: n("titles"), volumes: n("volumes"), journals: n("journals"), eResources: n("eResources"), seats: n("seats"), version: str(formData, "version") || undefined })));
+    return "library.saved";
+  });
+}
+
+/** What a sheet left out, line by line, on the page until the next one: the first forty, and how many more. */
+const NAMED = 40;
 export async function importAction(previous: FormState, formData: FormData): Promise<FormState> {
   return run(previous, formData, async (ctx): Promise<Done> => {
     const text = str(formData, "text");
     if (!text) throw new FormError();
     const r = await importCatalogue(ctx, text);
     if (r.noHeader) return "library.importNoHeader";
-    return { key: "library.importDone", vars: { titles: r.titlesCreated, matched: r.titlesMatched, copies: r.copiesCreated, skipped: r.skipped.length } };
+    const done = { key: "library.importDone" as const, vars: { titles: r.titlesCreated, matched: r.titlesMatched, copies: r.copiesCreated, skipped: r.skipped.length } };
+    // A school's answer is as it was; a college's also names what was filled and what could not be read.
+    if (!r.notRead) return done;
+    const t = await getT();
+    const lines = [...r.skipped.map((s) => ({ line: s.line, text: t(`library.skip${s.reason}`, { line: s.line }) })), ...r.notRead.map((c) => ({ line: c.line, text: t(`library.notRead${c.field}`, { line: c.line, value: c.value }) }))].sort((a, b) => a.line - b.line);
+    const answer = [
+      t(done.key, done.vars),
+      r.copiesCompleted ? t(r.copiesCompleted === 1 ? "library.importCompletedOne" : "library.importCompleted", { count: r.copiesCompleted }) : "",
+      ...lines.slice(0, NAMED).map((l) => l.text),
+      lines.length > NAMED ? t("library.importMoreLines", { count: lines.length - NAMED }) : "",
+      r.linesLeft ? t("library.importLinesLeft", { count: r.linesLeft }) : "",
+    ].filter(Boolean).join(" ");
+    return { text: answer, stays: lines.length > 0 || Boolean(r.linesLeft) };
   });
 }
 
@@ -210,7 +293,8 @@ export async function noticesAction(previous: FormState, formData: FormData): Pr
 
 export async function raiseFineAction(previous: FormState, formData: FormData): Promise<FormState> {
   return run(previous, formData, async (ctx): Promise<Done> => {
-    const paise = parseRupees(str(formData, "amount"));
+    const paise = rupeesOf(formData, "amount");
+    if (!paise) throw new RuleRefusal("library.refuseAmount", 422, undefined, "amount");
     await raiseFine(ctx, parsed(libraryFineCreateSchema.safeParse({ issueId: str(formData, "issueId"), reason: str(formData, "reason"), paise })));
     return "library.fineRaised";
   });
@@ -232,8 +316,10 @@ export async function settleFineAction(previous: FormState, formData: FormData):
 
 export async function stockTakeFormAction(previous: FormState, formData: FormData): Promise<FormState> {
   return run(previous, formData, async (ctx): Promise<Done> => {
-    const action = str(formData, "action") === "FINISH" ? "FINISH" : "START";
-    const r = await stockTakeAction(ctx, action);
+    const asked = str(formData, "action");
+    const action = asked === "FINISH" || asked === "REOPEN" ? asked : "START";
+    const r = await stockTakeAction(ctx, action, afterResponse("library.stocktake"));
+    if (action === "REOPEN") return "library.stockReopened";
     return action === "START" ? "library.stockStarted" : { key: "library.stockFinished", vars: { seen: r.seen, total: r.total } };
   });
 }
@@ -242,6 +328,8 @@ export async function stockSeenAction(previous: FormState, formData: FormData): 
   return run(previous, formData, async (ctx): Promise<Done> => {
     const input = parsed(libraryStockTakeSeenSchema.safeParse({ accession: str(formData, "accession") }));
     const r = await stockTakeSeen(ctx, input.accession);
+    // It stays on the page: a book that stands as lent still has to be taken back.
+    if (r.marked?.notCounted) return { note: { key: `library.stockNotCounted_${r.marked.notCounted}`, vars: { accession: input.accession } } };
     return { key: "library.stockSeen", vars: { accession: input.accession, seen: r.seen, total: r.total } };
   });
 }
@@ -309,6 +397,39 @@ export async function eResourceSaveAction(previous: FormState, formData: FormDat
     },
     { "collegeOffice.refuseUrl": "url" },
   );
+}
+
+/** A college's membership of an e-resource: its number, days and cost; a renewal, or a renewal taken back. Never a password. */
+export async function eResourceTermAction(previous: FormState, formData: FormData): Promise<FormState> {
+  return run(
+    previous,
+    formData,
+    async (ctx): Promise<Done> => {
+      const takeBack = formData.has("takeBack");
+      const term = takeBack ? { takeBack } : { memberNumber: str(formData, "memberNumber"), validFrom: dateOf(formData, "validFrom"), validUntil: dateOf(formData, "validUntil"), costPaise: rupeesOf(formData, "cost"), ...(formData.has("renew") ? { renew: true } : {}) };
+      const saved = await saveEResource(ctx, parsed(eResourceSaveSchema.safeParse({ name: str(formData, "name"), url: str(formData, "url"), kind: str(formData, "kind"), version: str(formData, "version") || undefined, ...term })));
+      return { key: "schoolForms.eresSaved", vars: { name: saved.name } };
+    },
+    { costPaise: "cost" },
+  );
+}
+
+/** People added to an e-resource's list by code; the codes nobody here answers to stay on the page. */
+export async function eResourceUsersAddAction(previous: FormState, formData: FormData): Promise<FormState> {
+  return run(previous, formData, async (ctx): Promise<Done> => {
+    const codes = str(formData, "codes").split(/[\s,;]+/).filter(Boolean);
+    if (codes.length > 500) throw new RuleRefusal("library.refuseManyCodes", 422, undefined, "codes");
+    const r = await addEResourceUsers(ctx, str(formData, "resourceId"), parsed(eResourceUsersSaveSchema.safeParse({ codes })).codes);
+    const done = { key: r.added === 1 ? ("library.usersAddedOne" as const) : ("library.usersAdded" as const), vars: { count: r.added ?? 0, already: r.already ?? 0 } };
+    return r.notFound?.length ? { ...done, note: { key: "library.usersNotFound", vars: { codes: r.notFound.join(", ") } } } : done;
+  });
+}
+
+export async function eResourceUserRemoveAction(previous: FormState, formData: FormData): Promise<FormState> {
+  return run(previous, formData, async (ctx): Promise<Done> => {
+    await removeEResourceUser(ctx, str(formData, "resourceId"), str(formData, "membershipId"));
+    return "library.saved";
+  });
 }
 
 /** A publisher's ISBN list pasted: titles added once by ISBN; an ISBN whose check digit fails is named back. */

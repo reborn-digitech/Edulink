@@ -38,6 +38,8 @@ import { CollegeDayCards, CollegeDayTiles } from "@/components/academics/college
 import { collegeDay } from "@/lib/family-college";
 import { mustSignConduct } from "@/lib/conduct";
 import { streamsOf } from "@/lib/streams";
+import { undertakingsToGive } from "@/lib/ragging-undertakings";
+import { UndertakingAsks } from "@/components/undertakings/state";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
@@ -65,9 +67,9 @@ export default async function StudentHome() {
   const timezone = membership.school.timezone;
   const today = todayKey(timezone);
   // A college keeps no day register and no school grid: its home says the lectures, attendance by course and the next examination (22 Dec 2026).
-  const [college, streams, askConduct] = isCollegeKind(membership.school.kind)
-    ? await Promise.all([collegeDay({ schoolId: ctx.schoolId, userId: ctx.user.id, membershipId: ctx.membershipId, timeZone: timezone }).then((d) => d.college), streamsOf(ctx.schoolId), mustSignConduct(ctx.schoolId, ctx.membershipId, today)])
-    : [null, [], false];
+  const [college, streams, askConduct, undertakings] = isCollegeKind(membership.school.kind)
+    ? await Promise.all([collegeDay({ schoolId: ctx.schoolId, userId: ctx.user.id, membershipId: ctx.membershipId, timeZone: timezone }).then((d) => d.college), streamsOf(ctx.schoolId), mustSignConduct(ctx.schoolId, ctx.membershipId, today), undertakingsToGive(ctx)])
+    : [null, [], false, null];
 
   const [attendance, streak, todayMark, upcoming, examMarks, week, recordMissing] = await Promise.all([
     getAttendanceSummary(ctx.schoolId, ctx.membershipId, addDaysToKey(today, -28), today),
@@ -145,6 +147,8 @@ export default async function StudentHome() {
           />
         </Card>
       ) : null}
+
+      {undertakings ? <UndertakingAsks t={t} asks={undertakings} /> : null}
 
       <div className="flex items-center gap-4">
         <Avatar avatarKey={membership.user.avatarKey} name={membership.user.name} size="lg" ring />

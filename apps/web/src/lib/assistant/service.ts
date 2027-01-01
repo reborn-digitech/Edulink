@@ -74,7 +74,7 @@ import { aboutCall, aboutName, aboutRow } from "./explain";
 import { summariseDoor } from "./summary";
 import { figureSet, unsupportedFigures, type FigureSet } from "./figures";
 import { featuresOf } from "../api-catalog/types";
-import { addDaysToKey, formatDateKey, zonedStartOfDay } from "../dates";
+import { addDaysToKey, formatDateKey, safeTimeZone, zonedStartOfDay } from "../dates";
 import { suggestionsFor } from "./suggestions";
 // Vidura pass 3 (18 Oct 2026): the operator's standard answers.
 import { countStandardHit, findStandardAnswer } from "./standard-store";
@@ -783,7 +783,8 @@ async function answerQuestion(a: AnswerInput): Promise<Outcome> {
   // "Explain this" (pass 2) names the child whose row it is: every door of the question reads that child.
   if (dataCtx && a.about?.childId && dataCtx.children.some((c) => c.id === a.about!.childId)) dataCtx.childId = a.about.childId;
   // The window of days asked about (pass 2, when.ts), in the school's own calendar.
-  const hints = hintsOf(a.original, now, dataCtx?.calendar);
+  const zone = safeTimeZone(school.timezone);
+  const hints = { ...hintsOf(a.original, now, dataCtx?.calendar), zone };
 
   // 1e. "EXPLAIN THIS TO ME" (Vidura pass 2, explain.ts): the row the link names, read again through the person's own
   // door, as the person, and only that row kept; nothing found (another child's, gone, a door the role does not pass)
@@ -1038,7 +1039,7 @@ async function answerQuestion(a: AnswerInput): Promise<Outcome> {
     if (policy.assessed && dataCtx && (asksExamScope(a.original) || asksAboutExams(a.original))) {
       const examDoors = chooseDoors({ hits: [FAMILY_EXAMS_DOOR, COLLEGE_EXAMS_DOOR].map((d) => ({ door: `GET ${d}`, similarity: 1 })), language, ctx: dataCtx, hints });
       const runs = a.toolRuns ? a.toolRuns.map(harnessRun) : await deps.runDoors({ chosen: examDoors, ctx: dataCtx, schoolId: asker.schoolId, userId: asker.userId, question: a.original, hints, lexicon: a.lexicon, firstNumber: 1000, conversationId: null, now });
-      const summary = examSummary(runs);
+      const summary = examSummary(runs, zone);
       exams = summary ? withoutInjectedLines(stripIdentifiers(summary, a.lexicon).text) : null;
       if (exams) allowedText += `\n${exams}`;
     }
@@ -1060,7 +1061,7 @@ async function answerQuestion(a: AnswerInput): Promise<Outcome> {
     const childLabel = (r: DataRun) => (r.child ? `child ${r.child.n}${r.child.className ? ` (${r.child.className})` : ""}` : null);
     const data: { name: string; json: string; page: string | null; child?: string | null; n?: number }[] = runs.filter((r) => r.ok && r.data).map((r) => ({ name: doorTitle(r.door), json: withoutInjectedLines(r.data!), page: pageForDoor(r.door, asker.role), child: childLabel(r) }));
     // The exam-scope reader's lines first, so "when is my next exam" is answered from the sittings ahead, not guessed from the marks.
-    const summary = examSummary(runs);
+    const summary = examSummary(runs, zone);
     if (summary) data.unshift({ name: EXAMS_SUMMARY_NAME, json: withoutInjectedLines(stripIdentifiers(summary, a.lexicon).text), page: pageForDoor(runs.find((r) => r.ok && r.raw !== undefined && (r.door === FAMILY_EXAMS_DOOR || r.door === COLLEGE_EXAMS_DOOR))?.door ?? FAMILY_EXAMS_DOOR, asker.role) });
     if (aboutData) data.unshift({ name: aboutData.name, json: aboutData.json, page: null });
     // Pass 2: a window of days no door read could be narrowed to ("next week" of a record kept by no date).
@@ -1068,7 +1069,7 @@ async function answerQuestion(a: AnswerInput): Promise<Outcome> {
     windowUnserved = !aboutData && read.length > 0 && read.every((r) => r.window === "UNSERVED");
     allowedText += `\n${data.map((d) => d.json).join("\n")}`;
     // The rows as the doors returned them and the summaries' own totals (code's), normalised once into a set.
-    recordFigures = data.length ? figureSet([...data.map((d) => d.json), ...data.map((d) => d.child ?? "")], runs.filter((r) => r.ok).map((r) => r.raw)) : null;
+    recordFigures = data.length ? figureSet([...data.map((d) => d.json), ...data.map((d) => d.child ?? "")], runs.filter((r) => r.ok).map((r) => r.raw), zone) : null;
     rowLinks = runs.flatMap((r) => r.links);
     // Each <data> block is numbered too, after the rows: the model cites what it read, and a block's number is a
     // real thing retrieved (the gate's rule), shown as no source of its own (the mark is taken out of the text).
@@ -1178,7 +1179,7 @@ async function answerQuestion(a: AnswerInput): Promise<Outcome> {
   }
   // F-13: the marks and the sources list renumbered together (1, 2, 3 in the order cited), a mark whose row was dropped
   // from the sources removed; an answer stopped at its cap keeps the prompt's numbers for "Go on".
-  const shown = renumberCitations(body, [...citationsByNumber.filter((c) => cited.has(c.n)), ...(gate.mode === "HELP" ? linkCitations(rowLinks, cited, asker.role, language, school.kind) : [])], { keepNumbers: result.finishReason === "length" });
+  const shown = renumberCitations(body, [...citationsByNumber.filter((c) => cited.has(c.n)), ...(gate.mode === "HELP" ? linkCitations(rowLinks, cited, asker.role, language, school.kind, zone) : [])], { keepNumbers: result.finishReason === "length" });
   body = shown.body;
   return {
     verdict: hint ? "HINT" : "ANSWERED",
@@ -1283,12 +1284,14 @@ export async function previewAnswer(
     /** Pass 4: a college's streams (its own sources searched first), and a student who is a recorded adult (the links). */
     streams?: string[];
     adult?: boolean;
+    /** The institution's zone; India's where none is given. */
+    timezone?: string;
   },
   deps: AssistantDeps = realDeps(),
 ): Promise<Outcome & { language: AssistantLanguage }> {
   const original = input.question.trim();
   const language = input.language ?? detectLanguage(original) ?? "en";
-  const school = { id: "preview", timezone: "Asia/Kolkata", board: input.board ?? "CBSE", kind: input.college ? "COLLEGE" : "SCHOOL", helplineText: null };
+  const school = { id: "preview", timezone: input.timezone ?? "Asia/Kolkata", board: input.board ?? "CBSE", kind: input.college ? "COLLEGE" : "SCHOOL", helplineText: null };
   const asker: Asker = { userId: "preview", role: input.role, membershipId: null, schoolId: "preview", locale: language };
   try {
     const now = deps.now();

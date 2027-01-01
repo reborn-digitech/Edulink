@@ -4,13 +4,13 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { surveyResultsSchema, surveysSchema } from "@edulink/contracts";
 import type { z } from "zod";
 import type { TranslationKey } from "@edulink/i18n";
-import { Button, Card, Empty, Failed, Loading, Row, Screen, Text } from "@/components";
+import { Button, Card, Empty, Failed, Field, Loading, Row, Screen, Text } from "@/components";
 import { api } from "@/lib/api";
 import { unwrap } from "@/lib/query";
 import { useLocale, useT } from "@/lib/i18n";
 import { useTheme } from "@/lib/theme";
 import { Notice, formatDateKey } from "../staff/shared";
-import { Confirm, Pill } from "../family/shared";
+import { Confirm, Pill, openWeb } from "../family/shared";
 import { ModuleOffScreen, OfflineDecisionNote, useModuleOn } from "@/screens/shared/desk";
 
 type Survey = z.infer<typeof surveysSchema>["items"][number];
@@ -22,8 +22,10 @@ type Survey = z.infer<typeof surveysSchema>["items"][number];
  * respondent, hidden below five answers (GET /iqac/surveys/{id}); the desk
  * closes a survey now through the web's door (POST .../close), asked once
  * since the salt is wiped and no answer can be matched to a person after.
- * Opening a survey, the action-taken report and the signed links stay on
- * the web. A close is a decision, sent live and never queued.
+ * The desk also corrects a survey's title and days before the first answer,
+ * moves the last day after it, and removes one nobody has answered.
+ * Opening a survey, the action-taken report, the signed links and the paper
+ * forms stay on the web. A close is a decision, sent live and never queued.
  */
 export function SurveysDeskScreen() {
   const t = useT();
@@ -54,6 +56,7 @@ export function SurveysDeskScreen() {
           ))}
         </Card>
       ) : null}
+      {d?.notShown ? <Button label={t("surveyDesk.older", { n: d.notShown })} variant="secondary" onPress={() => openWeb("/iqac/surveys?page=2")} /> : null}
     </Screen>
   );
 }
@@ -65,7 +68,20 @@ function SurveyCard({ survey, canEdit, onDone }: { survey: Survey; canEdit: bool
   const qc = useQueryClient();
   const [open, setOpen] = useState(false);
   const [asked, setAsked] = useState(false);
+  const [removing, setRemoving] = useState(false);
+  const [editing, setEditing] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const remove = useMutation({
+    mutationFn: async () => unwrap(await api().post(`/api/v1/iqac/surveys/${survey.id}/remove`, {})),
+    onSuccess: () => {
+      onDone({ tone: "ok", text: t("surveyDesk.removed") });
+      void qc.invalidateQueries({ queryKey: ["iqac"] });
+    },
+    onError: (e: Error) => {
+      setRemoving(false);
+      setError(e.message);
+    },
+  });
   const results = useQuery({ queryKey: ["iqac", "survey", survey.id], enabled: open, queryFn: async () => surveyResultsSchema.parse(unwrap(await api().get(`/api/v1/iqac/surveys/${survey.id}`))) });
   const close = useMutation({
     mutationFn: async () => unwrap(await api().post(`/api/v1/iqac/surveys/${survey.id}/close`, {})),
@@ -85,7 +101,7 @@ function SurveyCard({ survey, canEdit, onDone }: { survey: Survey; canEdit: bool
     <View style={{ gap: th.space[2], paddingVertical: th.space[2], borderTopWidth: 1, borderColor: th.border }}>
       <Row
         title={survey.title}
-        caption={[t(`iqac.surveyKind.${survey.kind}` as TranslationKey), `${formatDateKey(survey.opensOn, locale)} – ${formatDateKey(survey.closesOn, locale)}`, t("iqac.responsesLine", { n: survey.responses }), t(survey.anonymous ? "iqac.anonymous" : "iqac.named")].join(" · ")}
+        caption={[t(`iqac.surveyKind.${survey.kind}` as TranslationKey), `${formatDateKey(survey.opensOn, locale)} – ${formatDateKey(survey.closesOn, locale)}`, t(survey.responses === 1 ? "iqac.responsesLineOne" : "iqac.responsesLine", { n: survey.responses }), t(survey.anonymous ? "iqac.anonymous" : "iqac.named")].join(" · ")}
         right={<Pill label={t(`iqac.surveyStatus.${survey.status}` as TranslationKey)} tone={survey.status === "OPEN" ? "ok" : survey.status === "UPCOMING" ? "accent" : "muted"} />}
         onPress={() => setOpen((v) => !v)}
       />
@@ -123,10 +139,59 @@ function SurveyCard({ survey, canEdit, onDone }: { survey: Survey; canEdit: bool
       ) : null}
       {canEdit && survey.status !== "CLOSED" ? (
         <>
-          {asked ? <Confirm question={t("deskParity.surveyCloseConfirm", { title: survey.title })} confirmLabel={t("iqac.closeButton")} busy={close.isPending} onConfirm={() => close.mutate()} onCancel={() => setAsked(false)} /> : <Button label={t("iqac.closeButton")} accessibilityLabel={`${t("iqac.closeButton")}: ${survey.title}`} variant="ghost" onPress={() => setAsked(true)} />}
-          {asked ? <OfflineDecisionNote /> : null}
+          {asked ? <Confirm question={t("surveyDesk.closeAsk", { title: survey.title })} confirmLabel={t("iqac.closeButton")} busy={close.isPending} onConfirm={() => close.mutate()} onCancel={() => setAsked(false)} /> : <Button label={t("iqac.closeButton")} accessibilityLabel={`${t("iqac.closeButton")}: ${survey.title}`} variant="ghost" onPress={() => setAsked(true)} />}
+          {/* An older server sends no version, and takes no correction. */}
+          {survey.version && !editing ? <Button label={t("surveyDesk.changeOpen")} accessibilityLabel={`${t("surveyDesk.changeOpen")}: ${survey.title}`} variant="ghost" onPress={() => setEditing(true)} /> : null}
+          {survey.version && editing ? <CorrectSurvey survey={survey} version={survey.version} onDone={onDone} onClose={() => setEditing(false)} /> : null}
+          {survey.version && survey.responses === 0 ? (
+            removing ? (
+              <Confirm question={t("surveyDesk.removeAsk", { title: survey.title })} confirmLabel={t("surveyDesk.remove")} busy={remove.isPending} onConfirm={() => remove.mutate()} onCancel={() => setRemoving(false)} />
+            ) : (
+              <Button label={t("surveyDesk.remove")} accessibilityLabel={`${t("surveyDesk.remove")}: ${survey.title}`} variant="ghost" onPress={() => setRemoving(true)} />
+            )
+          ) : null}
+          {asked || removing || editing ? <OfflineDecisionNote /> : null}
         </>
       ) : null}
+    </View>
+  );
+}
+
+/** Title and both days until the first answer; after it the last day alone. */
+function CorrectSurvey({ survey, version, onDone, onClose }: { survey: Survey; version: string; onDone: (n: { tone: "ok" | "danger"; text: string }) => void; onClose: () => void }) {
+  const t = useT();
+  const th = useTheme();
+  const qc = useQueryClient();
+  const [title, setTitle] = useState(survey.title);
+  const [opensOn, setOpensOn] = useState(survey.opensOn);
+  const [closesOn, setClosesOn] = useState(survey.closesOn);
+  const [error, setError] = useState<string | null>(null);
+  const answered = survey.responses > 0;
+  const save = useMutation({
+    mutationFn: async () => unwrap(await api().post(`/api/v1/iqac/surveys/${survey.id}`, { title: title.trim(), opensOn: opensOn.trim(), closesOn: closesOn.trim(), seen: version })),
+    onSuccess: () => {
+      onClose();
+      onDone({ tone: "ok", text: t("surveyDesk.changed") });
+      void qc.invalidateQueries({ queryKey: ["iqac"] });
+    },
+    onError: (e: Error) => setError(e.message),
+  });
+  const date = (label: string, value: string, set: (v: string) => void) => <Field label={label} value={value} onChangeText={set} placeholder="YYYY-MM-DD" autoCapitalize="none" keyboardType="numbers-and-punctuation" maxLength={10} />;
+  return (
+    <View style={{ gap: th.space[2] }}>
+      <Text variant="sm" tone="muted">
+        {t(answered ? "surveyDesk.changeAnswered" : "surveyDesk.changeIntro")}
+      </Text>
+      {answered ? null : <Field label={t("iqac.titleField")} value={title} onChangeText={setTitle} maxLength={200} />}
+      {answered ? null : date(t("iqac.opensField"), opensOn, setOpensOn)}
+      {date(t("iqac.closesField"), closesOn, setClosesOn)}
+      {error ? (
+        <Text variant="sm" tone="danger" accessibilityLiveRegion="polite">
+          {error}
+        </Text>
+      ) : null}
+      <Button label={t("surveyDesk.changeSave")} busy={save.isPending} disabled={title.trim().length < 3 || save.isPending} onPress={() => save.mutate()} />
+      <Button label={t("common.cancel")} variant="secondary" disabled={save.isPending} onPress={onClose} />
     </View>
   );
 }

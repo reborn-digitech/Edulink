@@ -14,12 +14,12 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /** The library's year at a glance: loans per month, the most borrowed books, and what is overdue by class. */
 export default async function LibraryReportsPage() {
-  const { ctx, t, locale, on } = await deskContext();
-  if (!on) return <DeskFrame t={t} on={false} current="reports" title={t("library.tabReports")}>{null}</DeskFrame>;
+  const { ctx, t, locale, on, viewer } = await deskContext(true);
+  if (!on) return <DeskFrame viewer={viewer} t={t} on={false} current="reports" title={t("library.tabReports")}>{null}</DeskFrame>;
   const r = await libraryReports(ctx);
   const peak = Math.max(1, ...r.issuesByMonth.map((m) => m.count));
   return (
-    <DeskFrame t={t} on current="reports" title={t("library.tabReports")} description={t("library.reportsIntro")}>
+    <DeskFrame viewer={viewer} t={t} on current="reports" title={t("library.tabReports")} description={t("library.reportsIntro")}>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
         <StatTile label={t("library.statTitles")} value={r.totals.titles} />
         <StatTile label={t("library.statCopies")} value={r.totals.copies} />
@@ -28,6 +28,7 @@ export default async function LibraryReportsPage() {
         <StatTile label={t("library.statMembers")} value={r.totals.members} />
         <StatTile label={t("library.statDue")} value={money(r.totals.duePaise, locale)} />
       </div>
+      {viewer.college ? <p className="text-sm text-fg-muted">{t("library.statBooksNote")}</p> : null}
       <Card>
         <CardHeader icon={<ChartBarIcon weight="duotone" className="size-5" />} title={t("library.issuesByMonth")} />
         <CardBody>

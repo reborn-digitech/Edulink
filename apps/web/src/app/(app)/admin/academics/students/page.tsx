@@ -22,7 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /** Each student's seat: programme, scheme, year and semester, division with roll number, the university's PRN, and how the student entered, fifty to a page and searched by name, code, programme and division; with ?entry=NOT_SAID, the list of those of whom that is not said. */
 export default async function StudentsPage({ searchParams }: { searchParams: SearchParams }) {
-  const { ctx, t, on, college, canEdit } = await academicsGate();
+  const { ctx, t, on, college, canEdit, streams } = await academicsGate();
   if (!on) return <ModuleOff page module="ACADEMICS" t={t} college={college} />;
   const params = await searchParams;
   const programmeId = one(params.programme);
@@ -79,6 +79,7 @@ export default async function StudentsPage({ searchParams }: { searchParams: Sea
       <Card>
         <CardHeader icon={<IdentificationCardIcon weight="duotone" className="size-5" />} title={t("academics.seatsTitle")} description={t("academics.seatsBody")} />
         <CardBody className="space-y-4">
+          <p className="text-sm"><Link href="/admin/academics/tracks" className="font-medium text-accent-strong hover:underline">{t("academics.tracksTitle")}</Link>{streams.length === 0 || streams.includes("ENGINEERING") ? <Link href="/admin/academics/points" className="ml-4 font-medium text-accent-strong hover:underline">{t("activityPoints.officeTitle")}</Link> : null}</p>
           {notSaid > 0 ? (
             <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
               <span data-testid="entry-not-said">{t("academics.entryCount", { n: notSaid })}</span>

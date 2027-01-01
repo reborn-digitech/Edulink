@@ -7,6 +7,7 @@ import { requireUser } from "@/lib/tenancy";
 import { certificateView, paperKindOf } from "@/lib/certificates";
 import { formatDate } from "@/lib/dates";
 import { getLocale, getT } from "@/lib/i18n/server";
+import { schoolZone } from "@/lib/school-zone";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
 import { PrintButton } from "../../reports/[studentMembershipId]/print-button";
 import { RevokeForm } from "./revoke-form";
@@ -64,6 +65,9 @@ export default async function CertificatePage({ params, searchParams }: { params
     notFound();
   }
 
+  // Its days are the school's own, as the PDF and the public check say them: a paper issued at two in the morning was not issued the day before.
+  const zone = await schoolZone(session.schoolId);
+  const issuedOn = formatDate(new Date(cert.issuedAt), zone);
   const { layout, school } = cert;
   const logoUrl = layout.showLogo && school.logoPath ? `/api/files/${school.logoPath}` : null;
   const brand = layout.useBrandColour && school.brandPrimary ? { color: school.brandPrimary } : undefined;
@@ -116,7 +120,7 @@ export default async function CertificatePage({ params, searchParams }: { params
 
       {cert.revokedAt && (
         <p className="mb-4 rounded-[var(--radius-md)] border border-danger/40 bg-danger-soft px-4 py-3 text-sm font-semibold text-danger print:border-black print:bg-transparent print:text-black" data-testid="revoked-banner">
-          {t("certificates.revokedBanner", { date: formatDate(new Date(cert.revokedAt)), reason: cert.revokedReason ?? "—" })}
+          {t("certificates.revokedBanner", { date: formatDate(new Date(cert.revokedAt), zone), reason: cert.revokedReason ?? "—" })}
         </p>
       )}
 
@@ -143,7 +147,7 @@ export default async function CertificatePage({ params, searchParams }: { params
             <p className="font-mono text-sm text-fg print:text-black" data-testid="certificate-serial">
               {cert.serial}
             </p>
-            <p>{formatDate(new Date(cert.issuedAt))}</p>
+            <p>{issuedOn}</p>
           </div>
         </header>
 
@@ -224,7 +228,7 @@ export default async function CertificatePage({ params, searchParams }: { params
           {layout.footerNote && <p className="mb-1">{layout.footerNote}</p>}
           <p>{t("certificates.verifyLine", { url: `${await siteOrigin()}/certificates/check`, code: cert.code })}</p>
           <p className="mt-1">
-            {[cert.issuedByName ? t("certificates.issuedBy", { name: cert.issuedByName }) : null, t("certificates.issuedOn", { date: formatDate(new Date(cert.issuedAt)) })].filter(Boolean).join(" · ")}
+            {[cert.issuedByName ? t("certificates.issuedBy", { name: cert.issuedByName }) : null, t("certificates.issuedOn", { date: issuedOn })].filter(Boolean).join(" · ")}
           </p>
         </footer>
       </div>

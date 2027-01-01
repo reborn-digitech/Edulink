@@ -26,6 +26,7 @@ import type { TranslationKey } from "@/lib/i18n/dictionary";
 import { monthName, payPostKey, payrollGate } from "../../shared";
 import { bankBatchAction, draftRunAction, editSlipAction, lockRunAction, recordPaymentAction, shareRunAction, utrSheetAction, voidPaymentAction } from "../../actions";
 import { DateField, SelectField, TextAreaField, TextField } from "@/components/ui/field";
+import { FileField } from "@/components/ui/file-field";
 import type { Translate } from "@/lib/i18n/dictionary";
 import { TableScroll } from "@/components/ui/table-scroll";
 
@@ -48,7 +49,7 @@ export async function generateMetadata({ params }: { params: Promise<{ month: st
  * refused lines, each with why) answers in place, what was typed kept. The run is PAID when the last slip is recorded.
  */
 export default async function PayrollRunPage({ params, searchParams }: { params: Promise<{ month: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  const { ctx, t, locale, on, college, canEdit } = await payrollGate();
+  const { ctx, t, locale, on, zone, college, canEdit } = await payrollGate();
   if (!on) return <ModuleOff page module="PAYROLL" t={t} />;
   const { month } = await params;
   const sp = await searchParams;
@@ -92,7 +93,7 @@ export default async function PayrollRunPage({ params, searchParams }: { params:
       {locked && run.lockedAt ? (
         <p className="flex items-center gap-2 text-sm text-fg-muted">
           <LockIcon className="size-4" aria-hidden="true" />
-          {t("payroll.lockedBy", { name: run.lockedByName ?? "", date: formatInZone(new Date(run.lockedAt), "Asia/Kolkata", { day: "numeric", month: "short", year: "numeric" }, locale) })}
+          {t("payroll.lockedBy", { name: run.lockedByName ?? "", date: formatInZone(new Date(run.lockedAt), zone, { day: "numeric", month: "short", year: "numeric" }, locale) })}
         </p>
       ) : null}
 
@@ -139,7 +140,7 @@ export default async function PayrollRunPage({ params, searchParams }: { params:
             {run.exports.length ? (
               <ul className="text-xs text-fg-muted">
                 {run.exports.slice(0, 10).map((e, i) => (
-                  <li key={i}>{t(e.rows === 1 ? "teachPay.exportLineOne" : "payroll.exportLine", { file: e.fileName, rows: e.rows, by: e.byName, date: formatInZone(new Date(e.createdAt), "Asia/Kolkata", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }, locale) })}</li>
+                  <li key={i}>{t(e.rows === 1 ? "teachPay.exportLineOne" : "payroll.exportLine", { file: e.fileName, rows: e.rows, by: e.byName, date: formatInZone(new Date(e.createdAt), zone, { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }, locale) })}</li>
                 ))}
               </ul>
             ) : null}
@@ -182,7 +183,7 @@ export default async function PayrollRunPage({ params, searchParams }: { params:
             <p className="flex items-center gap-2 text-sm">
               {run.status === "PAID" ? <CheckCircleIcon weight="fill" className="size-4 text-ok" aria-hidden="true" /> : null}
               {run.status === "PAID" && run.paidAt
-                ? t("salaryPay.runPaid", { date: formatInZone(new Date(run.paidAt), "Asia/Kolkata", { day: "numeric", month: "short", year: "numeric" }, locale) })
+                ? t("salaryPay.runPaid", { date: formatInZone(new Date(run.paidAt), zone, { day: "numeric", month: "short", year: "numeric" }, locale) })
                 : t("salaryPay.paymentsCount", { paid: run.payments.paid, due: run.payments.due, amount: money(run.payments.paidPaise) })}
             </p>
             {unpaidBank.length ? (
@@ -214,7 +215,7 @@ export default async function PayrollRunPage({ params, searchParams }: { params:
                 <ActionForm action={utrSheetAction} className="space-y-3">
                   <p className="text-sm text-fg-muted">{t("salaryPay.sheetBody")}</p>
                   <input type="hidden" name="month" value={run.month} />
-                  <TextField label={t("salaryPay.sheetFile")} name="file" type="file" accept=".csv,text/csv" />
+                  <FileField label={t("salaryPay.sheetFile")} name="file" accept=".csv,text/csv" />
                   <TextAreaField label={t("salaryPay.sheetPaste")} name="csv" maxLength={200000} placeholder={FILE_HEADINGS.UTR_SHEET.join(",")} />
                   <Button type="submit" size="sm" variant="secondary">{t("salaryPay.sheetButton")}</Button>
                 </ActionForm>

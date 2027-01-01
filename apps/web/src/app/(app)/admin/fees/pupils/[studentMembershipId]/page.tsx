@@ -170,7 +170,7 @@ export default async function PupilFeesPage({ params }: { params: Promise<{ stud
           </Card>
 
           {/* ---------------- settle on leaving (R-61 Q2) ---------------- */}
-          {settlement && <LeavingSettlementCard view={settlement} office={ctx.role === "ADMIN"} locale={locale} />}
+          {settlement && <LeavingSettlementCard view={settlement} zone={school.timezone} office={ctx.role === "ADMIN"} locale={locale} />}
 
           {/* ---------------- concessions ---------------- */}
           <Card>
@@ -180,7 +180,7 @@ export default async function PupilFeesPage({ params }: { params: Promise<{ stud
                 studentMembershipId={p.studentMembershipId}
                 office={office && Boolean(ledger.year)}
                 heads={heads.map((h) => ({ id: h.id, name: h.name }))}
-                concessions={ledger.concessions.map((c) => ({ id: c.id, headId: c.headId, headName: c.headName, kind: c.kind, value: c.value, reason: c.reason, grantedBy: c.grantedBy, revoked: c.revokedAt !== null, ifTakenBack: takenBack?.get(c.id) ?? null }))}
+                concessions={ledger.concessions.map((c) => ({ id: c.id, headId: c.headId, headName: c.headName, kind: c.kind, value: c.value, reason: c.reason, grantedBy: c.grantedBy, revoked: c.revokedAt !== null, standing: c.approvalStatus, ifTakenBack: takenBack?.get(c.id) ?? null }))}
               />
             </CardBody>
           </Card>

@@ -26,6 +26,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 import { orRefusal, NbaSimulatorPage, type SimulatorQuery as Query } from "@/components/iqac/nba-simulator-page";
+import { schoolZone } from "@/lib/school-zone";
 
 /**
  * THE SIMULATOR (module IQAC, 5 Oct 2026): the IQAC changes the figures and
@@ -139,8 +140,8 @@ export default async function SimulatorPage({ searchParams }: { searchParams: Pr
       {loaded?.value ? <p className="text-sm font-medium">{t("insights.scenarioBanner", { name: list.items.find((s) => s.id === query.load)?.name ?? "" }) + (otherList ? ` ${t("insights.scenarioOtherList")}` : "")}</p> : null}
       {/* `key`: a loaded scenario starts the simulator afresh. */}
       <NaacSimulator key={query.load ?? "today"} framework={(today.list ?? today.framework) as NaacListCode} baseline={today.inputs} initial={initial} ranking={today.nirfBasis} cycleId={cycleId} back={back} canSave={(ctx.role === "IQAC" || ctx.role === "PRINCIPAL") && cycle.status !== "CLOSED"} />
-      <ScenarioPanel t={t} locale={locale} list={list} base={base} back={back} compare={compare?.value ?? null} />
-      {shown?.value ? <NaacInsightsSection t={t} insights={shown.value} role={ctx.role} locale={locale} back={back} simulatorHref={null} /> : null}
+      <ScenarioPanel t={t} locale={locale} zone={await schoolZone(ctx.schoolId)} list={list} base={base} back={back} compare={compare?.value ?? null} />
+      {shown?.value ? <NaacInsightsSection t={t} insights={shown.value} role={ctx.role} locale={locale} zone={await schoolZone(ctx.schoolId)} back={back} simulatorHref={null} /> : null}
     </div>
   );
 }

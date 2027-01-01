@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { HostelLeaveRow } from "@edulink/contracts";
+import type { HostelLeaveRow, HostelMedical } from "@edulink/contracts";
 import { requireRole } from "@/lib/tenancy";
 import { isModuleOn } from "@/lib/modules";
 import { db } from "@/lib/db";
@@ -25,6 +25,12 @@ export const MEAL_KEY: Record<"BREAKFAST" | "LUNCH" | "SNACKS" | "DINNER", Trans
 export const HOSTEL_KIND_KEY: Record<"BOYS" | "GIRLS" | "MIXED", TranslationKey> = { BOYS: "hostel.hostelBOYS", GIRLS: "hostel.hostelGIRLS", MIXED: "hostel.hostelMIXED" };
 export const ROOM_KIND_KEY: Record<"DORMITORY" | "SHARED" | "SINGLE" | "SICK_BAY", TranslationKey> = { DORMITORY: "hostel.roomDORMITORY", SHARED: "hostel.roomSHARED", SINGLE: "hostel.roomSINGLE", SICK_BAY: "hostel.roomSICK_BAY" };
 export const WEEKDAY_KEY: Record<number, TranslationKey> = { 1: "hostel.day1", 2: "hostel.day2", 3: "hostel.day3", 4: "hostel.day4", 5: "hostel.day5", 6: "hostel.day6", 7: "hostel.day7" };
+
+/** The doctor or hospital a college hostel calls, in one line, as the warden and the boarders read it (29 Dec 2026). */
+export function doctorLine(m: HostelMedical, t: Translate): string {
+  const far = m.distanceKm === null ? null : m.distanceKm === 0 ? t("hostel.doctorHere") : t("hostel.doctorKm", { km: m.distanceKm });
+  return t("hostel.doctorIs", { line: [m.provider, far, m.hours, m.phone].filter(Boolean).join(" · ") });
+}
 
 export async function wardenContext() {
   const ctx = await requireRole("WARDEN", "ADMIN", "PRINCIPAL");

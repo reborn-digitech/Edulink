@@ -277,7 +277,7 @@ export function alternateSeats<T>(students: readonly T[], capacity: number, pari
 
 type HallPaper = { id: string; at: Date; durationMin: number; rooms: readonly { name: string }[] };
 /** Whether two papers are sat at one time, if only for a part of it: one that starts as the other ends is not. */
-const overlaps = (a: Omit<HallPaper, "rooms">, b: Omit<HallPaper, "rooms">) => a.at.getTime() < b.at.getTime() + b.durationMin * 60_000 && b.at.getTime() < a.at.getTime() + a.durationMin * 60_000;
+export const overlaps = (a: Pick<HallPaper, "at" | "durationMin">, b: Pick<HallPaper, "at" | "durationMin">) => a.at.getTime() < b.at.getTime() + b.durationMin * 60_000 && b.at.getTime() < a.at.getTime() + a.durationMin * 60_000;
 export const hallKey = (paperId: string, hall: string) => `${paperId}|${hall}`;
 /**
  * WHICH SEATS A PAPER TAKES IN A HALL it shares with papers sat at the same time: 0 the odd, 1 the even, null none, as

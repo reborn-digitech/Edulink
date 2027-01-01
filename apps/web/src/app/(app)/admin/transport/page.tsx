@@ -22,7 +22,7 @@ import { AllotForm, AssignmentForm, BusForm, EndButton, RouteEditor, SettingsFor
 import { fieldClass } from "@/components/ui/field-class";
 import { ActionForm } from "@/components/ui/action-form";
 import { Button } from "@/components/ui/button";
-import { TextField } from "@/components/ui/field";
+import { DateField, TextField } from "@/components/ui/field";
 import { formatPaise } from "@edulink/i18n";
 import { routeFeesAction } from "./actions";
 
@@ -123,7 +123,7 @@ export default async function TransportPage({ searchParams }: { searchParams: Pr
               <CardBody>
                 <ActionForm action={routeFeesAction} className="flex flex-wrap items-end gap-3">
                   <TextField name="termLabel" required maxLength={40} label={t("collegeOffice.termLabel")} defaultValue={t("schoolCampus.termDefault")} />
-                  <TextField name="dueDateKey" type="date" required label={t("collegeOffice.termDue")} />
+                  <DateField name="dueDateKey" required label={t("collegeOffice.termDue")} />
                   <Button type="submit">{t("collegeOffice.raiseRouteFees")}</Button>
                 </ActionForm>
               </CardBody>

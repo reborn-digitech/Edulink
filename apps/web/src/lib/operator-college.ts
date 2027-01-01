@@ -6,6 +6,7 @@ import {
   deadlineWindows,
   noticeYears,
   modulesForKind,
+  isFeeProposalRow,
   REGULATOR_DEADLINES,
   SCHOOL_MODULES,
   subscriptionTerms,
@@ -42,11 +43,12 @@ import { MODULE_META } from "./module-meta";
 import { placementSummary } from "./placement-analytics";
 import { gradeOf } from "./iqac-rules";
 import { ownManualOf } from "./naac-own-manual";
-import { collegesWithAicteProgramme } from "./streams";
+import { collegesWithAicteProgramme, councilsOfColleges } from "./streams";
 import { addDaysToKey, safeTimeZone, todayKey, zonedStartOfDay } from "./dates";
 import { openComplaints } from "./cases/totals";
 import { enteredNotices } from "./regulator-calendar";
 import { applicationFor, asksForApplication, yearlyApplications } from "./approval-reminders";
+import { aidOf, proposalDays, sessionsSent } from "./fee-proposal";
 
 /**
  * THE OPERATOR'S COLLEGE CONSOLE (4 October 2026). Whoever runs the server
@@ -318,11 +320,11 @@ async function collegeSubjects(where: { fixtures?: boolean; schoolIds?: string[]
   const schools = await db.school.findMany({
     where: { kind: { in: [...COLLEGE_KINDS] }, removedAt: null, ...(where.schoolIds ? { id: { in: where.schoolIds } } : where.fixtures ? {} : { isTestFixture: false }) },
     orderBy: { name: "asc" },
-    select: { id: true, name: true, kind: true, timezone: true, aicteApprovalRef: true, naacGrade: true, streamsJson: true },
+    select: { id: true, name: true, kind: true, timezone: true, aicteApprovalRef: true, naacGrade: true, streamsJson: true, region: true, identityJson: true },
   });
   const iqac = new Set((await db.schoolModule.findMany({ where: { schoolId: { in: schools.map((s) => s.id) }, module: "IQAC" }, select: { schoolId: true } })).map((r) => r.schoolId));
   // The streams (5 Oct 2026) decide which rows apply where they are recorded: a law college is not reminded of AICTE's extension.
-  return schools.map(({ streamsJson, ...s }) => ({ ...s, streams: parseStreams(streamsJson), iqacOn: iqac.has(s.id) }));
+  return schools.map(({ streamsJson, identityJson, ...s }) => ({ ...s, aid: aidOf(identityJson), streams: parseStreams(streamsJson), iqacOn: iqac.has(s.id) }));
 }
 
 const daysBetween = (from: string, to: string) => Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86_400_000);
@@ -334,6 +336,8 @@ const daysBetween = (from: string, to: string) => Math.round((Date.parse(`${to}T
  * opening the calendar is no visit to any college. For the same reason it
  * does not name a college whose AICTE extension comes from one programme's
  * council alone; that college is reminded, and sees the row on its own desk.
+ * For the councils of the health sciences it names every college of that stream,
+ * as only the programmes say which council is meant.
  */
 export async function regulatorCalendar(session: ActiveContext, opts: { fixtures?: boolean; schoolIds?: string[]; now?: Date } = {}): Promise<OperatorCollegeCalendar> {
   assertSuperuser(session);
@@ -356,6 +360,7 @@ export async function regulatorCalendar(session: ActiveContext, opts: { fixtures
         colleges: applies.map((c) => ({ schoolId: c.id, name: c.name, kind: c.kind })),
         noticed: w.entered,
         note: w.note,
+        ...(w.lateUntil ? { lateUntil: w.lateUntil } : {}),
       });
     }
   }
@@ -363,7 +368,7 @@ export async function regulatorCalendar(session: ActiveContext, opts: { fixtures
   return { today, until, items };
 }
 
-const NOTICE_SELECT = { id: true, code: true, year: true, opensOn: true, closesOn: true, note: true, updatedAt: true } as const;
+const NOTICE_SELECT = { id: true, code: true, year: true, opensOn: true, closesOn: true, lateUntil: true, note: true, updatedAt: true } as const;
 const noticeView = (n: { code: string; updatedAt: Date } & Omit<RegulatorNoticeView, "code" | "updatedAt">): RegulatorNoticeView => ({ ...n, code: n.code as RegulatorDeadlineCode, updatedAt: n.updatedAt.toISOString() });
 
 /** The councils' notices the operator has entered, the newest year first. */
@@ -383,8 +388,10 @@ export async function saveRegulatorNotice(session: ActiveContext, input: Regulat
   if (!noticeYears(input.code, input.opensOn).some((w) => w.year === input.year)) return { ok: false, errorKey: "operatorCollege.noticeYearFar" };
   const { code, year, opensOn, closesOn, note } = input;
   const before = await db.regulatorNotice.findUnique({ where: { code_year: { code, year } }, select: NOTICE_SELECT });
-  if (before && before.opensOn === opensOn && before.closesOn === closesOn && before.note === note) return { ok: true, notice: noticeView(before), changed: false };
-  const data = { opensOn, closesOn, note, updatedByUserId: session.user.id };
+  // A caller that says nothing of a late day leaves the one that stands, while the window still closes by it; null takes it away.
+  const lateUntil = input.lateUntil !== undefined ? input.lateUntil : before?.lateUntil && before.lateUntil >= closesOn ? before.lateUntil : null;
+  if (before && before.opensOn === opensOn && before.closesOn === closesOn && before.lateUntil === lateUntil && before.note === note) return { ok: true, notice: noticeView(before), changed: false };
+  const data = { opensOn, closesOn, lateUntil, note, updatedByUserId: session.user.id };
   const saved = await db.regulatorNotice.upsert({ where: { code_year: { code, year } }, update: data, create: { code, year, ...data }, select: NOTICE_SELECT });
   await audit({
     schoolId: null,
@@ -392,7 +399,7 @@ export async function saveRegulatorNotice(session: ActiveContext, input: Regulat
     action: "superuser.regulator.notice",
     targetType: "RegulatorNotice",
     targetId: saved.id,
-    meta: { code, year, before: before && { opensOn: before.opensOn, closesOn: before.closesOn, note: before.note }, after: { opensOn, closesOn, note } },
+    meta: { code, year, before: before && { opensOn: before.opensOn, closesOn: before.closesOn, lateUntil: before.lateUntil, note: before.note }, after: { opensOn, closesOn, lateUntil, note } },
   });
   return { ok: true, notice: noticeView(saved), changed: true };
 }
@@ -409,7 +416,7 @@ export async function removeRegulatorNotice(session: ActiveContext, id: string):
     action: "superuser.regulator.noticeRemove",
     targetType: "RegulatorNotice",
     targetId: before.id,
-    meta: { code: before.code, year: before.year, before: { opensOn: before.opensOn, closesOn: before.closesOn, note: before.note } },
+    meta: { code: before.code, year: before.year, before: { opensOn: before.opensOn, closesOn: before.closesOn, lateUntil: before.lateUntil, note: before.note } },
   });
   return { ok: true };
 }
@@ -422,7 +429,7 @@ export async function removeRegulatorNotice(session: ActiveContext, id: string):
 async function toldSinceMoved(prefix: string, year: number, dates: string): Promise<string[]> {
   const rows = await db.auditLog.findMany({ where: { action: "superuser.regulator.remind", targetId: { startsWith: prefix } }, orderBy: { createdAt: "desc" }, select: { targetId: true, meta: true } });
   const told = rows.filter((r) => ((JSON.parse(r.meta) as { year?: number }).year ?? Number(r.targetId!.slice(prefix.length, prefix.length + 4))) === year).map((r) => r.targetId!);
-  const other = told.findIndex((id) => id.replace(/:last$/, "") !== dates);
+  const other = told.findIndex((id) => id.replace(/:(last|late)$/, "") !== dates);
   return other < 0 ? told : told.slice(0, other);
 }
 
@@ -437,13 +444,15 @@ export type RegulatorRemindOutcome = { colleges: number; windows: number; remind
  * fourteen days of a window whose return is not marked filed (22 Dec 2026: the
  * AQAR's window opens in July and its last date is 31 December), or, for
  * AICTE's extension and the affiliation (24 Dec 2026), whose application is
- * not in the approvals register. A window whose return is filed, or that the
- * college has applied for, is not told at all, moved dates included. The memory is the
+ * not in the approvals register, and for the fee proposal whose session has no
+ * day of sending. A window whose return is filed, or that the college has
+ * applied for, is not told at all, moved dates included. The memory is the
  * operator's own log, a `superuser.regulator.remind` row whose target is
  * "college:code:window-start", with ":last" for the second, as
  * remindSubscriptions keeps its week. A window the operator's notice moved
  * carries its closing day in the target as well, so that each college is told
- * the new dates, and told again when they are extended; a usual window does
+ * the new dates, and told again when they are extended; one that takes papers late against a charge (lateUntil, 29 Dec
+ * 2026) is told of once more in those days, with ":late"; a usual window does
  * not, so that nobody is told twice of one told before 23 Dec 2026. Only what
  * was told since the dates last changed counts (toldSinceMoved). A
  * scope narrows to a test's institutions (fixtures included); unscoped, the
@@ -452,22 +461,30 @@ export type RegulatorRemindOutcome = { colleges: number; windows: number; remind
 export async function remindRegulatorDeadlines(now: Date = new Date(), scope: { schoolIds?: string[] } = {}): Promise<RegulatorRemindOutcome> {
   const colleges = await collegeSubjects({ schoolIds: scope.schoolIds });
   const out: RegulatorRemindOutcome = { colleges: colleges.length, windows: 0, reminded: 0, muted: 0, people: 0 };
-  const aicte = await collegesWithAicteProgramme(colleges.map((c) => c.id));
+  const ids = colleges.map((c) => c.id);
+  const [aicte, councils] = await Promise.all([collegesWithAicteProgramme(ids), councilsOfColleges(ids)]);
   const notices = await enteredNotices();
   const rows = REGULATOR_DEADLINES.map((r) => withNotices(r, notices));
   for (const college of colleges) {
     const today = todayKey(safeTimeZone(college.timezone), now);
     const horizon = addDaysToKey(today, REGULATOR_REMIND_AHEAD_DAYS);
-    const [filings, letters] = await Promise.all([db.collegeFiling.findMany({ where: { schoolId: college.id, status: "FILED" }, select: { kind: true, year: true, status: true } }), yearlyApplications(college.id)]);
+    const [feeSent, filings, letters] = await Promise.all([sessionsSent(college.id), db.collegeFiling.findMany({ where: { schoolId: college.id, status: "FILED" }, select: { kind: true, year: true, status: true } }), yearlyApplications(college.id)]);
     for (const row of rows) {
       const application = asksForApplication(row.code);
-      if (!deadlineApplies(row, { ...college, aicteProgramme: aicte.has(college.id) })) continue;
+      if (!deadlineApplies(row, { ...college, aicteProgramme: aicte.has(college.id), councils: councils.get(college.id) ?? [] })) continue;
       for (const w of deadlineWindows(row, today, horizon)) {
+        // The proposal opened for a session is for the one after: that of October 2026 for 2027-28. With good cause it is
+        // still taken after its last day, which is told only once that day has passed.
+        const proposal = isFeeProposalRow(row.code);
+        if (proposal && (feeSent.has(w.returnYear + 2) || (row.code === "FEE_PROPOSAL_LATE" && proposalDays(w.returnYear + 2, notices).dueOn >= today))) continue;
         if (windowFiled(row.filing, w, filings) || applicationFor(row.code, w, letters, today).done) continue;
         out.windows++;
-        const last = (row.filing !== null || application) && w.to <= horizon;
+        // Past its last day a window is here only while a late charge is taken, and then for a paper that can be marked alone.
+        const late = w.to < today;
+        const last = (row.filing !== null || application || proposal) && w.to <= horizon;
+        if (late && !application && !(row.filing !== null && college.iqacOn)) continue;
         const dates = `${college.id}:${row.code}:${w.from}${w.moved ? `:${w.to}` : ""}`;
-        const targetId = `${dates}${last ? ":last" : ""}`;
+        const targetId = `${dates}${late ? ":late" : last ? ":last" : ""}`;
         if ((await toldSinceMoved(`${college.id}:${row.code}:`, w.year, dates)).includes(targetId)) {
           out.muted++;
           continue;
@@ -480,7 +497,7 @@ export async function remindRegulatorDeadlines(now: Date = new Date(), scope: { 
         const people = new Map<string, string>();
         for (const m of members) if (!people.has(m.userId) || m.role === "IQAC") people.set(m.userId, m.role);
         const open = w.from <= today;
-        const vars = { from: w.from, to: w.to, college: college.name };
+        const vars = { from: w.from, to: w.to, college: college.name, late: w.lateUntil ?? "" };
         for (const [userId, role] of people) {
           await notify({
             userId,
@@ -490,9 +507,9 @@ export async function remindRegulatorDeadlines(now: Date = new Date(), scope: { 
             titleVars: vars,
             // Without the quality cell a college has nowhere to mark a return as filed, so it is told the last date alone.
             // The approvals register needs no quality cell: any college can mark an application there.
-            bodyKey: last && application ? "operatorCollege.remindBodyApply" : last && college.iqacOn ? "operatorCollege.remindBodyLast" : open ? "operatorCollege.remindBodyOpen" : "operatorCollege.remindBodySoon",
+            bodyKey: late ? (application ? "operatorCollege.remindBodyLateApply" : "operatorCollege.remindBodyLate") : last && proposal ? "operatorCollege.remindBodyFeeProposal" : last && application ? "operatorCollege.remindBodyApply" : last && college.iqacOn ? "operatorCollege.remindBodyLast" : open ? "operatorCollege.remindBodyOpen" : "operatorCollege.remindBodySoon",
             bodyVars: vars,
-            url: application ? "/admin/approvals" : role === "IQAC" ? "/iqac" : "/admin/settings/college",
+            url: proposal ? "/accounts/fee-proposal" : application ? "/admin/approvals" : role === "IQAC" ? "/iqac" : "/admin/settings/college",
             meta: { event: "regulator.deadline", code: row.code, from: w.from },
           }).catch((error) => console.error("[accounts:tidy] regulator notify", error instanceof Error ? error.message : error));
         }

@@ -8,7 +8,7 @@ import { SelectField, TextField } from "@/components/ui/field";
 import { ModuleOff } from "@/components/module-off";
 import { LINK, NUM, TD, TH } from "@/components/module-flash";
 import { inventorySetup, listItems, listMovements } from "@/lib/inventory";
-import { formatDateKey, formatInZone } from "@/lib/dates";
+import { formatDateKey, formatInZone, todayKey } from "@/lib/dates";
 import { getT } from "@/lib/i18n/server";
 import { inventoryGate, InventoryTop } from "../shared";
 import { recordMovementAction, stockTakeAction } from "../actions";
@@ -32,10 +32,10 @@ function shift(month: string, by: number): string {
  * and each difference is written as an adjustment in one go.
  */
 export default async function InventoryMovements({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  const { ctx, t, locale, on, canEdit } = await inventoryGate();
+  const { ctx, t, locale, on, zone, canEdit } = await inventoryGate();
   if (!on) return <ModuleOff page module="INVENTORY" t={t} />;
   const params = await searchParams;
-  const month = typeof params.month === "string" && MONTH.test(params.month) ? params.month : new Date().toISOString().slice(0, 7);
+  const month = typeof params.month === "string" && MONTH.test(params.month) ? params.month : todayKey(zone).slice(0, 7);
   const location = typeof params.location === "string" ? params.location.slice(0, 60) : "";
   const [{ movements }, setup, { items }] = await Promise.all([listMovements(ctx, { month }), inventorySetup(ctx), listItems(ctx)]);
   const monthLabel = formatDateKey(`${month}-01`, { month: "long", year: "numeric" }, locale);
@@ -72,7 +72,7 @@ export default async function InventoryMovements({ searchParams }: { searchParam
                 <tbody className="divide-y divide-border">
                   {movements.map((m) => (
                     <tr key={m.id}>
-                      <td className={TD}>{formatInZone(new Date(m.at), "Asia/Kolkata", { day: "numeric", month: "short" }, locale)}</td>
+                      <td className={TD}>{formatInZone(new Date(m.at), zone, { day: "numeric", month: "short" }, locale)}</td>
                       <td className={TD}>{m.itemName}</td>
                       <td className={TD}>{t(`inventory.kind${m.kind}`)}{m.reference ? <span className="block text-xs text-fg-muted">{m.reference}</span> : null}</td>
                       <td className={NUM}>{m.delta > 0 ? `+${m.delta}` : m.delta} {m.unit}</td>

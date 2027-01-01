@@ -13,6 +13,7 @@ import {
 } from "@edulink/contracts";
 import { db } from "./db";
 import { audit } from "./audit";
+import { LIST_PAGE, pagingOf } from "./list-page";
 import { AccessError } from "./access-error";
 import { RuleRefusal } from "./rule-refusal";
 import { cellOf, rollOf, studentOf } from "./placement";
@@ -80,12 +81,14 @@ function summary(t: TrainingRow, now: Date, me: string | null): TrainingSummary 
 }
 
 /** The cell's trainings, the open ones first, and how many students have completed one. */
-export async function listTrainings(ctx: ActiveContext, now = new Date()): Promise<TrainingList> {
+export async function listTrainings(ctx: ActiveContext, now = new Date(), page = 1): Promise<TrainingList & Required<Pick<TrainingList, "paging" | "open">>> {
   const cell = await cellOf(ctx, "read");
-  const rows = await db.softSkillsTraining.findMany({ where: { schoolId: cell.schoolId }, include: TRAINING_INCLUDE, orderBy: [{ status: "desc" }, { createdAt: "desc" }], take: 200 });
+  const [total, open] = await Promise.all([db.softSkillsTraining.count({ where: { schoolId: cell.schoolId } }), db.softSkillsTraining.count({ where: { schoolId: cell.schoolId, status: "OPEN" } })]);
+  const paging = pagingOf(total, page);
+  const rows = await db.softSkillsTraining.findMany({ where: { schoolId: cell.schoolId }, include: TRAINING_INCLUDE, orderBy: [{ status: "desc" }, { createdAt: "desc" }, { id: "desc" }], skip: Math.max(0, paging.from - 1), take: LIST_PAGE });
   const roll = await rollOf(cell.schoolId);
   const completions = await softSkillsCompletions(cell.schoolId, roll.map((r) => r.id));
-  return { trainings: rows.map((t) => summary(t, now, null)), studentsCompleted: completions.size, canEdit: cell.canEdit };
+  return { paging, open, trainings: rows.map((t) => summary(t, now, null)), studentsCompleted: completions.size, canEdit: cell.canEdit };
 }
 
 /** A student's view: the open trainings and every one they are or were on, with their completions. */

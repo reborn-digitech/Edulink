@@ -11,6 +11,7 @@ import { EXPERT_OFFERING_META, type ExpertOffering } from "@/lib/constants";
 import { useT } from "@/lib/i18n";
 import { actionError } from "@/lib/action-error";
 import { formatDate } from "@/lib/dates";
+import { PLATFORM_ZONE } from "@/lib/competition-forms";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
 import { decideExpertApplicationAction } from "./actions";
 
@@ -74,7 +75,7 @@ export function ApplicationRow({ entry }: { entry: OperatorExpertApplication }) 
       <header className="space-y-1">
         <h3 className="text-base font-semibold text-fg">{entry.name}</h3>
         <p className="text-sm text-fg-muted">{entry.headline}</p>
-        <p className="text-xs text-fg-subtle">{t("expertApply.appliedOn", { date: formatDate(new Date(entry.createdAt)) })}</p>
+        <p className="text-xs text-fg-subtle">{t("expertApply.appliedOn", { date: formatDate(new Date(entry.createdAt), PLATFORM_ZONE) })}</p>
       </header>
 
       <dl className="space-y-2">
@@ -103,7 +104,7 @@ export function ApplicationRow({ entry }: { entry: OperatorExpertApplication }) 
           ),
         )}
         {row(t("expertApply.labelBio"), <span className="whitespace-pre-line">{entry.bio}</span>)}
-        {row("", <span className="text-xs text-fg-muted">{t("expertApply.labelDeclared", { date: formatDate(new Date(entry.declarationAt)) })}</span>)}
+        {row("", <span className="text-xs text-fg-muted">{t("expertApply.labelDeclared", { date: formatDate(new Date(entry.declarationAt), PLATFORM_ZONE) })}</span>)}
       </dl>
 
       <div className="flex flex-wrap items-center gap-3">

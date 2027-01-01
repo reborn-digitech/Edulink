@@ -29,6 +29,7 @@ import type { SchoolModuleCode } from "@edulink/contracts";
 import { lawInternshipSummary, nssSummary, practicalRecordSummary, teachingPracticeSummary } from "./stream-summaries";
 import { SEATED_NOW } from "./academics";
 import { attendedAgain, EVER_SHORT } from "./attendance-bars";
+import { releaseBatchHours } from "./timetable-hours";
 
 /**
  * STREAM RECORDS (the owner's decision of 5 October 2026; the codes and the
@@ -231,14 +232,14 @@ async function visitorsOf(schoolId: string, divisionIds: string[]): Promise<{ st
 /**
  * The divisions a reader of the batches sees (A3-S-11, audit of 5 Oct 2026):
  * the office and the head the whole college; a FACULTY the divisions they
- * teach an offering in; an HOD those and every division of a programme of a
+ * teach an offering in, or an hour of one; an HOD those and every division of a programme of a
  * department they head. The batches carry the students' names, which a
  * teacher of another department has no reason to read.
  */
 async function labScope(c: Caller): Promise<Prisma.DivisionWhereInput> {
   if (c.role === "ADMIN" || c.role === "PRINCIPAL") return {};
   const [taught, headed] = await Promise.all([
-    db.courseOffering.findMany({ where: { schoolId: c.schoolId, facultyMembershipId: c.membershipId, divisionId: { not: null } }, select: { divisionId: true } }),
+    db.courseOffering.findMany({ where: { schoolId: c.schoolId, OR: [{ facultyMembershipId: c.membershipId }, { slots: { some: { facultyMembershipId: c.membershipId } } }], divisionId: { not: null } }, select: { divisionId: true } }),
     c.role === "HOD" ? hodDepartmentIds(c) : Promise.resolve([] as string[]),
   ]);
   const own = [...new Set(taught.map((o) => o.divisionId).filter((x): x is string => Boolean(x)))];
@@ -275,6 +276,7 @@ export async function splitLabBatches(ctx: ActiveContext, input: { divisionId: s
   if (sizes.length > BATCH_NAMES.length) throw new RuleRefusal("streamRecords.refuseTooManyBatches", 422, undefined, "size");
   const names = sizes.map((_, i) => BATCH_NAMES[i]!);
   const from = await effectiveFrom(division.divisionId, c.timeZone);
+  let hoursRemoved = 0;
   const keptForPostings = await db.$tenantTransaction(async (raw) => {
     const tx = raw as Tx;
     const want = new Map<string, string>();
@@ -291,13 +293,13 @@ export async function splitLabBatches(ctx: ActiveContext, input: { divisionId: s
     // division too).
     const unused = await tx.labBatch.findMany({ where: { divisionId: division.divisionId, name: { notIn: names } }, select: { id: true, _count: { select: { lectures: { where: { attendance: { some: {} } } }, clinicalPostings: true } } } });
     const held = (b: (typeof unused)[number]) => b._count.lectures > 0 || b._count.clinicalPostings > 0;
-    const keep = unused.filter(held).map((b) => b.id);
-    if (keep.length) await tx.offeringSlot.updateMany({ where: { labBatchId: { in: keep } }, data: { labBatchId: null } });
+    // Two batches of a course at one hour would leave the whole division there twice (ACAD-15): timetable-hours.ts keeps one.
+    if (unused.length) hoursRemoved = (await releaseBatchHours(tx, { schoolId: c.schoolId, today: todayKey(c.timeZone) }, unused.map((b) => b.id))).removed;
     const remove = unused.filter((b) => !held(b)).map((b) => b.id);
     if (remove.length) await tx.labBatch.deleteMany({ where: { id: { in: remove } } });
     return unused.filter((b) => b._count.clinicalPostings > 0).length;
   });
-  await audit({ schoolId: c.schoolId, actorUserId: c.userId, action: "streamRecords.labBatches.split", targetType: "Division", targetId: division.divisionId, meta: { batches: names.length, size, students: people.length, from, keptForPostings } });
+  await audit({ schoolId: c.schoolId, actorUserId: c.userId, action: "streamRecords.labBatches.split", targetType: "Division", targetId: division.divisionId, meta: { batches: names.length, size, students: people.length, from, keptForPostings, ...(hoursRemoved ? { hoursRemoved } : {}) } });
   // The answer names the day the change took effect (R-24): "" (from the start) is null.
   return { ...(await labBatches(ctx, { divisionId: division.divisionId })), effectiveFrom: from || null };
 }
@@ -360,16 +362,37 @@ function writes(c: Caller, o: OfferingFacts, hodDepts: readonly string[]): boole
   return (c.role === "FACULTY" || c.role === "HOD") && (o.facultyMembershipId === c.membershipId || hodDepts.includes(o.departmentId));
 }
 
+/**
+ * The laboratory hours somebody takes of a colleague's course (ACAD-15): they conduct the experiments of those batches, so
+ * they write and sign those students' record and read nobody else's. By offering, the batches; null is the whole division.
+ */
+async function batchesTaken(c: Pick<Caller, "schoolId" | "membershipId">): Promise<Map<string, Set<string> | null>> {
+  const slots = await db.offeringSlot.findMany({ where: { schoolId: c.schoolId, facultyMembershipId: c.membershipId, kind: "LAB" }, select: { offeringId: true, labBatchId: true } });
+  const out = new Map<string, Set<string> | null>();
+  for (const s of slots) out.set(s.offeringId, s.labBatchId === null || out.get(s.offeringId) === null ? null : new Set([...(out.get(s.offeringId) ?? []), s.labBatchId]));
+  return out;
+}
+
+/** Whether these students are all of the batches somebody takes in a course. */
+async function inBatchesTaken(taken: Map<string, Set<string> | null>, offeringId: string, students: readonly string[]): Promise<boolean> {
+  const batches = taken.get(offeringId);
+  if (batches === undefined) return false;
+  if (batches === null) return true;
+  const members = await db.labBatchMember.findMany({ where: { batchId: { in: [...batches] }, untilKey: null, studentMembershipId: { in: [...students] } }, select: { studentMembershipId: true } });
+  const here = new Set(members.map((m) => m.studentMembershipId));
+  return students.every((s) => here.has(s));
+}
+
 /** An offering that keeps a practical record: practical hours, or practical credits on its course (the sheet's own filter). */
 const keepsPracticals = (o: OfferingFacts): boolean => o.practicalHours > 0 || o.course.creditsP > 0;
 
 export async function practicalSheet(ctx: ActiveContext, query: { offeringId?: string } = {}): Promise<PracticalSheet> {
   const c = await recordsCaller(ctx, ["FACULTY", "HOD", "ADMIN", "PRINCIPAL"]);
-  const [duties, hodDepts] = await Promise.all([myDuties(ctx), hodDepartmentIds(c)]);
+  const [duties, hodDepts, taken] = await Promise.all([myDuties(ctx), hodDepartmentIds(c), batchesTaken(c)]);
   const labIncharge = duties.includes("LAB_INCHARGE");
   const office = c.role === "ADMIN" || c.role === "PRINCIPAL";
   const lab = { OR: [{ practicalHours: { gt: 0 } }, { course: { creditsP: { gt: 0 } } }] };
-  const scope = office || labIncharge ? {} : { OR: [{ facultyMembershipId: c.membershipId }, ...(hodDepts.length ? [{ course: { scheme: { programme: { departmentId: { in: hodDepts } } } } }] : [])] };
+  const scope = office || labIncharge ? {} : { OR: [{ facultyMembershipId: c.membershipId }, { id: { in: [...taken.keys()] } }, ...(hodDepts.length ? [{ course: { scheme: { programme: { departmentId: { in: hodDepts } } } } }] : [])] };
   const rows = await db.courseOffering.findMany({ where: { schoolId: c.schoolId, AND: [lab, scope] }, orderBy: [{ term: { startsOn: "desc" } }, { course: { code: "asc" } }], take: 200, select: OFFERING_SELECT });
   const offerings = rows.map(toFacts);
   const [faculty, divisions] = await Promise.all([
@@ -378,15 +401,20 @@ export async function practicalSheet(ctx: ActiveContext, query: { offeringId?: s
   ]);
   const facultyName = new Map(faculty.map((f) => [f.id, nameOf(f.user)]));
   const divisionName = new Map(divisions.map((d) => [d.id, d.class.name]));
-  const chosen = offerings.find((o) => o.id === query.offeringId) ?? offerings.find((o) => o.facultyMembershipId === c.membershipId) ?? offerings[0] ?? null;
+  const chosen = offerings.find((o) => o.id === query.offeringId) ?? offerings.find((o) => o.facultyMembershipId === c.membershipId || taken.has(o.id)) ?? offerings[0] ?? null;
   if (query.offeringId && chosen?.id !== query.offeringId) throw new AccessError("streamRecords.refuseNotYourOffering");
-  const list = offerings.map((o) => ({ offeringId: o.id, courseCode: o.course.code, courseName: o.course.name, divisionName: o.divisionId ? (divisionName.get(o.divisionId) ?? null) : null, facultyName: o.facultyMembershipId ? (facultyName.get(o.facultyMembershipId) ?? null) : null, practicalHours: o.practicalHours, mine: o.facultyMembershipId === c.membershipId }));
+  const list = offerings.map((o) => ({ offeringId: o.id, courseCode: o.course.code, courseName: o.course.name, divisionName: o.divisionId ? (divisionName.get(o.divisionId) ?? null) : null, facultyName: o.facultyMembershipId ? (facultyName.get(o.facultyMembershipId) ?? null) : null, practicalHours: o.practicalHours, mine: o.facultyMembershipId === c.membershipId || taken.has(o.id) }));
   if (!chosen) return { offerings: list, offeringId: null, students: [], records: [], canWrite: false, canSign: false };
-  const [regs, records, batches] = await Promise.all([
+  const [allRegs, allRecords, batches] = await Promise.all([
     db.courseRegistration.findMany({ where: { offeringId: chosen.id, status: "REGISTERED" }, select: { studentMembershipId: true, student: { select: { user: { select: { name: true, preferredName: true } }, enrollments: { where: { status: "ACTIVE", class: { division: { isNot: null } } }, select: { rollNumber: true, class: { select: { division: { select: { id: true } } } } } } } } } }),
     db.practicalRecord.findMany({ where: { offeringId: chosen.id }, orderBy: [{ experimentNo: "asc" }, { performedOn: "asc" }] }),
-    chosen.divisionId ? db.labBatchMember.findMany({ where: { divisionId: chosen.divisionId, untilKey: null }, select: { studentMembershipId: true, batch: { select: { name: true } } } }) : Promise.resolve([]),
+    chosen.divisionId ? db.labBatchMember.findMany({ where: { divisionId: chosen.divisionId, untilKey: null }, select: { studentMembershipId: true, batchId: true, batch: { select: { name: true } } } }) : Promise.resolve([]),
   ]);
+  const whole = office || labIncharge || writes(c, chosen, hodDepts);
+  const theirs = taken.get(chosen.id);
+  const mayRead = whole || !theirs ? null : new Set(batches.filter((b) => theirs.has(b.batchId)).map((b) => b.studentMembershipId));
+  const regs = allRegs.filter((r) => !mayRead || mayRead.has(r.studentMembershipId));
+  const records = allRecords.filter((r) => !mayRead || mayRead.has(r.studentMembershipId));
   const batchOf = new Map(batches.map((b) => [b.studentMembershipId, b.batch.name]));
   const students = regs
     .map((r) => ({ studentMembershipId: r.studentMembershipId, name: nameOf(r.student.user), rollNumber: r.student.enrollments.find((e) => !chosen.divisionId || e.class.division?.id === chosen.divisionId)?.rollNumber ?? null, batchName: batchOf.get(r.studentMembershipId) ?? null }))
@@ -394,13 +422,16 @@ export async function practicalSheet(ctx: ActiveContext, query: { offeringId?: s
   const studentName = new Map(students.map((s) => [s.studentMembershipId, s.name]));
   const signers = await db.membership.findMany({ where: { id: { in: records.map((r) => r.signedByMembershipId).filter((x): x is string => Boolean(x)) } }, select: { id: true, user: { select: { name: true, preferredName: true } } } });
   const signerName = new Map(signers.map((s) => [s.id, nameOf(s.user)]));
-  const canWrite = writes(c, chosen, hodDepts);
+  const canWrite = writes(c, chosen, hodDepts) || taken.has(chosen.id);
+  // A lab in-charge reads the whole class, and writes for the batch they take.
+  const writeFor = canWrite && !writes(c, chosen, hodDepts) && theirs && !mayRead ? batches.filter((b) => theirs.has(b.batchId)).map((b) => b.studentMembershipId) : null;
   return {
     offerings: list,
     offeringId: chosen.id,
     students,
     records: records.map((r) => ({ id: r.id, studentMembershipId: r.studentMembershipId, studentName: studentName.get(r.studentMembershipId) ?? "", experimentNo: r.experimentNo, title: r.title, performedOn: r.performedOn, marks: r.marks, signed: Boolean(r.signedAt), signedByName: r.signedByMembershipId ? (signerName.get(r.signedByMembershipId) ?? null) : null, signedAt: r.signedAt?.toISOString() ?? null })),
     canWrite,
+    ...(writeFor ? { writeFor } : {}),
     canSign: canWrite || (labIncharge && (c.role === "FACULTY" || c.role === "HOD")),
   };
 }
@@ -411,7 +442,9 @@ export async function savePracticals(ctx: ActiveContext, input: { offeringId: st
   const row = await db.courseOffering.findFirst({ where: { id: input.offeringId, schoolId: c.schoolId }, select: OFFERING_SELECT });
   if (!row) throw new AccessError("access.entryNotFound", "NOT_FOUND");
   const offering = toFacts(row);
-  if (!writes(c, offering, await hodDepartmentIds(c))) throw new AccessError("streamRecords.refuseNotYourOffering");
+  const batchesOnly = !writes(c, offering, await hodDepartmentIds(c));
+  const taken = batchesOnly ? await batchesTaken(c) : null;
+  if (taken && !taken.has(offering.id)) throw new AccessError("streamRecords.refuseNotYourOffering");
   // The record is a lab course's at a college whose streams keep labs (TA-494), as the sheet and the batch split read it:
   // rows on a course with no practicals were written and then never shown, though the lab desk signed and counted them.
   if (!labStreams(await streamsOf(c.schoolId))) throw new RuleRefusal("streamRecords.refuseNoLabs", 409);
@@ -422,6 +455,7 @@ export async function savePracticals(ctx: ActiveContext, input: { offeringId: st
   const ids = [...entries.keys()];
   const registered = await db.courseRegistration.count({ where: { offeringId: offering.id, status: "REGISTERED", studentMembershipId: { in: ids } } });
   if (registered !== ids.length) throw new RuleRefusal("streamRecords.refuseNotRegistered", 422, undefined, "entries");
+  if (taken && !(await inBatchesTaken(taken, offering.id, ids))) throw new RuleRefusal("streamRecords.refuseNotYourBatch", 422, undefined, "entries");
   const { count, kept } = await db.$tenantTransaction(async (raw) => {
     const tx = raw as Tx;
     // The experiment's rows are held first (TA-208): a signature landing between the count and the writes waits, and one
@@ -459,11 +493,11 @@ export async function savePracticals(ctx: ActiveContext, input: { offeringId: st
   return { count, ...(kept.length ? { kept } : {}) };
 }
 
-/** Rows signed by the offering's teacher, its department's HOD, or a member holding LAB_INCHARGE (any department's: the in-charge signs college-wide, R-8, decided 5 Oct 2026: keep); already-signed rows are left as they are. */
+/** Rows signed by the offering's teacher, whoever takes that batch's laboratory hour, its department's HOD, or a member holding LAB_INCHARGE (any department's: the in-charge signs college-wide, R-8, decided 5 Oct 2026: keep); already-signed rows are left as they are. */
 export async function signPracticals(ctx: ActiveContext, recordIds: readonly string[]): Promise<{ count: number }> {
   const c = await recordsCaller(ctx, ["FACULTY", "HOD"]);
   const ids = [...new Set(recordIds)];
-  const rows = await db.practicalRecord.findMany({ where: { id: { in: ids }, schoolId: c.schoolId }, select: { id: true, offering: { select: OFFERING_SELECT } } });
+  const rows = await db.practicalRecord.findMany({ where: { id: { in: ids }, schoolId: c.schoolId }, select: { id: true, studentMembershipId: true, offering: { select: OFFERING_SELECT } } });
   if (rows.length !== ids.length) throw new AccessError("access.entryNotFound", "NOT_FOUND");
   // The same lab rule as the save (TA-494).
   if (!labStreams(await streamsOf(c.schoolId))) throw new RuleRefusal("streamRecords.refuseNoLabs", 409);
@@ -471,7 +505,12 @@ export async function signPracticals(ctx: ActiveContext, recordIds: readonly str
   const labIncharge = (await myDuties(ctx)).includes("LAB_INCHARGE");
   if (!labIncharge) {
     const hodDepts = await hodDepartmentIds(c);
-    if (rows.some((r) => !writes(c, toFacts(r.offering), hodDepts))) throw new AccessError("streamRecords.refuseNotYourOffering");
+    const others = rows.filter((r) => !writes(c, toFacts(r.offering), hodDepts));
+    const taken = others.length ? await batchesTaken(c) : null;
+    for (const offeringId of new Set(others.map((r) => r.offering.id))) {
+      if (!taken!.has(offeringId)) throw new AccessError("streamRecords.refuseNotYourOffering");
+      if (!(await inBatchesTaken(taken!, offeringId, others.filter((r) => r.offering.id === offeringId).map((r) => r.studentMembershipId)))) throw new RuleRefusal("streamRecords.refuseNotYourBatch", 422, undefined, "recordIds");
+    }
   }
   const done = await db.practicalRecord.updateMany({ where: { id: { in: ids }, schoolId: c.schoolId, signedAt: null }, data: { signedAt: new Date(), signedByMembershipId: c.membershipId } });
   if (done.count) await audit({ schoolId: c.schoolId, actorUserId: c.userId, action: "streamRecords.practical.sign", targetType: "PracticalRecord", targetId: ids[0]!, meta: { count: done.count, asLabIncharge: labIncharge } });

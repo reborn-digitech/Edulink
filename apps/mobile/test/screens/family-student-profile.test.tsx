@@ -109,6 +109,6 @@ describe("the pupil's profile", () => {
     await press(screen.getByRole("button", { name: "Download" }));
     await waitFor(() => expect(Sharing.shareAsync).toHaveBeenCalled());
     expect(calls(fetch, "/api/v1/family/export")).toHaveLength(1);
-    expect(Sharing.shareAsync).toHaveBeenCalledWith(expect.stringMatching(/relay-export-ZZ Pupil Full\.json$/), expect.objectContaining({ mimeType: "application/json" }));
+    expect(Sharing.shareAsync).toHaveBeenCalledWith(expect.stringMatching(/relay-export-ZZ Pupil Full-\d{4}-\d{2}-\d{2}\.json$/), expect.objectContaining({ mimeType: "application/json" }));
   });
 });

@@ -80,7 +80,7 @@ An internship is not counted as placed, its pay stays out of the salary figures,
 
 ## How do I grant a student the dream flag?
 
-Open `/placement/students` ("Students"): "The roll as the cell reads it: each record from the exam cell and the office, never typed here." Each student shows their programme and batch, CGPA, live backlogs, attendance, "This season" ("Opted out", "Higher studies", "Starting up", or "No profile yet" until they save a placement profile), their offers with the accepted package, and "Dream". Press "Grant" to give the dream flag; it then reads "Dream flag" and a second press withdraws it. With the flag a placed student may apply to a drive paying at least the dream ratio times their accepted package.
+Open `/placement/students` ("Students"): "The roll as the cell reads it: each record from the exam cell and the office, never typed here." Each student shows their programme and batch, CGPA, live backlogs (a paper of a minor or honours is not one), attendance, "This season" ("Opted out", "Higher studies", "Starting up", or "No profile yet" until they save a placement profile), their offers with the accepted package, and "Dream". Press "Grant" to give the dream flag; it then reads "Dream flag" and a second press withdraws it. With the flag a placed student may apply to a drive paying at least the dream ratio times their accepted package.
 
 ## How do I approve, follow and credit an internship?
 
@@ -97,7 +97,7 @@ Credits are refused until the report, the grade, the viva and any declaration ar
 
 ## How do I correct, extend or cancel an internship?
 
-Open `/placement/internships` and press "Record or correct" on the internship; the department's HOD does the same from `/hod/projects`.
+Open `/placement/internships` and press "Record or correct" on the internship; the department's HOD does the same from `/hod/projects`. When the office records that a teacher is leaving who still guides students, you are told "{name} is leaving: name another guide": give each of their internships to another teacher there.
 
 1. "Correct this internship" mends the company, the kind, the dates, the hours and the rest, and tells the student. Dates that would leave out a day already in the diary, or a visit made before the first day, are refused: the student takes a wrong day off the diary, and "Take off" removes a wrong visit. Once the credits are given, only the place, the stipend and the contact may still be written.
 2. "Company on the cell's list" says which of your companies it is. Only the placement cell sets it.
@@ -120,7 +120,7 @@ The first attendance mark fixes the talk as held, after which it can be neither 
 
 ## How do I run a soft-skills training?
 
-Open `/placement/training` ("Soft-skills training"): "Courses in communication, aptitude, group discussion and interviews, with each session's attendance; a student completes one at its share of the sessions." The tiles count the trainings open for enrolment and "Students who completed one".
+Open `/placement/training` ("Soft-skills training"): "Courses in communication, aptitude, group discussion and interviews, with each session's attendance; a student completes one at its share of the sessions." The tiles count the trainings open for enrolment and "Students who completed one". Fifty courses stand on a page, with how many there are in all.
 
 1. Under "Make a training", give the "Title", the "Skill" ("Communication", "Aptitude", "Group discussion", "Interviews", "Resume writing", "Teamwork", "Leadership", "Email etiquette" or "Other"), the "Trainer", "Seats", "Attendance to complete (%)" (75 unless you change it) and "What it covers". Press "Make the training".
 2. Open it. Under "Sessions", add each with "Starts", "Minutes", "Topic" and "Venue" and press "Add the session"; "Cancel" a session with no marks, or "Bring back" a cancelled one.
@@ -152,6 +152,12 @@ At a college, a council, the university or a visiting team asks things of the co
 3. Press "Save my reply". You can change it until the office has sent it.
 
 The office sends your reply and marks the day; you send nothing to the council yourself. When the office names another person, or the point is closed, it leaves your page. In the Shalaghar app on your phone the same points are under "More", "Points I answer"; there "Attach" takes a PDF, or a photograph you have already taken.
+
+## How do I decide students' complaints as a member of the grievance committee?
+
+The office adds you with a last day, and the principal confirms you. From then until your last day "Students' complaints" at `/iqac/grievances/committee` is in your menu, on the web and in the app. It lists the students' complaints but those of harassment and ragging. One that is about you is never listed, nor one whose student has not said yet whom it is about; where the student kept their name back you read "Name withheld".
+
+On a complaint you read the student's words and papers and the college's comments, which are due within fifteen days. Three days before the day of the decision, and once more when it is past, the members who can decide it are told. You can press "Ask the student a question" or "Fix a hearing", which tells the student, the office and the other members of the day. After the hearing use "Enter a hearing that was held" and tick the members who sat. "Make the committee's report" then decides the complaint, within fifteen working days of its filing; it needs at least three members who sat, a student member not counted. While fewer than three can sit on a complaint, the office and the principal decide it and the page tells you so. The student reads the report at once and may appeal within fifteen days. If the student has left the college, send them a copy and then use "Enter that the student has a copy".
 
 ## What does a seat on the Internal Complaints Committee or the anti-ragging committee open?
 

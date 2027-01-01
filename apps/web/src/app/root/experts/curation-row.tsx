@@ -12,6 +12,7 @@ import type { CurationEntry } from "@/lib/superuser";
 import { useT } from "@/lib/i18n";
 import { actionError } from "@/lib/action-error";
 import { formatDate } from "@/lib/dates";
+import { PLATFORM_ZONE } from "@/lib/competition-forms";
 import { TextAreaField } from "@/components/ui/field";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
 import type { ExpertKyc } from "@edulink/contracts";
@@ -168,8 +169,8 @@ export function CurationRow({ entry }: { entry: CurationEntry }) {
           <Badge tone={KYC_TONE[kyc.status]} size="sm">
             {t(KYC_KEY[kyc.status])}
           </Badge>
-          {kyc.submittedAt && <span className="text-xs text-fg-muted">{t("expert.kycSubmittedOn", { date: formatDate(new Date(kyc.submittedAt)) })}</span>}
-          {kyc.decidedAt && <span className="text-xs text-fg-muted">{t("expert.kycDecidedOn", { date: formatDate(new Date(kyc.decidedAt)) })}</span>}
+          {kyc.submittedAt && <span className="text-xs text-fg-muted">{t("expert.kycSubmittedOn", { date: formatDate(new Date(kyc.submittedAt), PLATFORM_ZONE) })}</span>}
+          {kyc.decidedAt && <span className="text-xs text-fg-muted">{t("expert.kycDecidedOn", { date: formatDate(new Date(kyc.decidedAt), PLATFORM_ZONE) })}</span>}
         </p>
         {kyc.note && <p className="text-sm text-fg-muted">{kyc.note}</p>}
         {kyc.documents.length === 0 ? (

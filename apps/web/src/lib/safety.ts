@@ -342,12 +342,12 @@ export async function listAudit(
       orderBy: [{ createdAt: "desc" }, { id: "desc" }],
       take,
     });
-  // The rows about a harassment or a ragging complaint, and for the office those of a case of unfair means, stay in the table and off this page (iqac-confidential.ts). The
+  // The rows about a harassment or a ragging complaint, for the office those of a case of unfair means, and those about a complaint against the reader, stay in the table and off this page (iqac-confidential.ts). The
   // page is filled up from the older rows: a short one would show that something was left out, and end the paging.
   const rows: Awaited<ReturnType<typeof page>> = [];
   for (;;) {
     const read = await page();
-    const hidden = await confidentialComplaintRows(session.schoolId, read, session.role);
+    const hidden = await confidentialComplaintRows(session.schoolId, read, session.role, { userId: session.user.id });
     rows.push(...read.filter((r) => !hidden.has(r.id)).slice(0, take - rows.length));
     if (rows.length >= take || read.length < take) break;
     cursor = read[read.length - 1]!;

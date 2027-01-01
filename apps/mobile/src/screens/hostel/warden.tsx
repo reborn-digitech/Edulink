@@ -243,7 +243,7 @@ function Night({ onLeave }: { onLeave: () => void }) {
         ))}
       </Card>
       <Card title={`${t("collegeDesks.nightTitle")} · ${formatDate(n.dateKey)}`}>
-        {n.leaves.length === 0 ? <Empty icon="calendar" title={t("collegeDesks.nightNone")} body={t("collegeDesks.nightNoneBody", { date: n.dateKey })} action={<Button label={t("collegeDesks.nightOpenLeave")} variant="secondary" onPress={onLeave} />} /> : null}
+        {n.leaves.length === 0 ? <Empty icon="calendar" title={t("collegeDesks.nightNone")} body={t("collegeDesks.nightNoneBody", { date: formatDate(n.dateKey) })} action={<Button label={t("collegeDesks.nightOpenLeave")} variant="secondary" onPress={onLeave} />} /> : null}
         {n.leaves.map((l) => (
           <View key={l.leaveId} style={{ gap: th.space[1] }}>
             <Row

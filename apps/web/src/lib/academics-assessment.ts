@@ -6,10 +6,11 @@ import { RuleRefusal } from "./rule-refusal";
 import { audit } from "./audit";
 import { notify } from "./notify";
 import { readJson, writeJson } from "./json";
-import { academicsCaller, departmentsOfMember, headsDepartment, nameOf, namesOf, passingRulesSaved, readCodes, readOutcomes, readPassingRules, registeredStudying, type Caller } from "./academics";
+import { academicsCaller, departmentsOfMember, divisionNames, headsDepartment, nameOf, namesOf, passingRulesSaved, readCodes, readOutcomes, readPassingRules, registeredStudying, type Caller } from "./academics";
 import { inUse } from "./academics-remove";
 import { internalTotalHundredths, parseMarks, sumWeights } from "./academics-rules";
 import { coursesOf } from "./exam-cell-academics";
+import { fixedKey, fixedMarks } from "./internal-corrections";
 import { readMarksPlan } from "./marks-plan";
 import type { ActiveContext } from "./session";
 
@@ -86,10 +87,10 @@ const sumOf = (parts: Record<string, number>) => Object.values(parts).reduce((a,
 
 const isLocked = async (offeringId: string) => Boolean(await db.internalLock.findUnique({ where: { offeringId }, select: { id: true } }));
 
-export async function registeredOn(offeringId: string) {
+export async function registeredOn(offeringId: string, tx: Pick<Tx, "courseOffering" | "courseRegistration"> = db) {
   // The sheet's roster, the countersign's and the lock's (TA-003): not one who left before the term's last day.
-  const term = await db.courseOffering.findUnique({ where: { id: offeringId }, select: { term: { select: { endsOn: true } } } });
-  const regs = await db.courseRegistration.findMany({
+  const term = await tx.courseOffering.findUnique({ where: { id: offeringId }, select: { term: { select: { endsOn: true } } } });
+  const regs = await tx.courseRegistration.findMany({
     where: { offeringId, ...registeredStudying(term?.term.endsOn) },
     select: { studentMembershipId: true, student: { select: { studentCode: true, user: { select: { name: true, preferredName: true } }, academicSeat: { select: { divisionId: true } }, enrollments: { where: { status: "ACTIVE", class: { division: { isNot: null } } }, select: { rollNumber: true, class: { select: { division: { select: { id: true } } } } } } } } },
   });
@@ -211,6 +212,15 @@ export async function saveComponent(ctx: ActiveContext, offeringId: string, inpu
   return { id };
 }
 
+/** Refuses marks for whoever is not on the course now: by name where they were on it when the page was opened, so that the teacher knows whose line to leave. */
+async function assertOnCourse(tx: Pick<Tx, "courseRegistration">, offeringId: string, now: ReadonlyMap<string, string>, ids: readonly string[]): Promise<void> {
+  const off = ids.filter((id) => !now.has(id));
+  if (!off.length) return;
+  const were = await tx.courseRegistration.findMany({ where: { offeringId, studentMembershipId: { in: off } }, select: { student: { select: { user: { select: { name: true, preferredName: true } } } } } });
+  if (were.length < new Set(off).size) throw new RuleRefusal("academics.refuseNotRegistered", 422, undefined, "entries");
+  throw new RuleRefusal("academics.refuseNoLongerRegistered", 422, { names: were.map((r) => nameOf(r.student.user)).sort((a, b) => a.localeCompare(b)).join(", ") }, "entries");
+}
+
 /**
  * Marks for one component: a list of { student, marks } (null for absent),
  * or a pasted sheet whose lines are a roll number or student code and the
@@ -220,10 +230,10 @@ export async function saveComponent(ctx: ActiveContext, offeringId: string, inpu
  */
 export async function saveInternalMarks(ctx: ActiveContext, offeringId: string, input: { componentId: string; entries?: { studentMembershipId: string; marks: number | null; typed?: string }[]; sheet?: string }): Promise<{ saved: number; skipped: { line: number; reason: "UNKNOWN_STUDENT" | "AMBIGUOUS_STUDENT" | "BAD_MARKS" | "OVER_MAX" }[] }> {
   const c = await academicsCaller(ctx, ["FACULTY", "HOD"]);
-  const { isFaculty, isHod } = await offeringOf(c, offeringId);
+  const { o, isFaculty, isHod } = await offeringOf(c, offeringId);
   if (!isFaculty && !isHod) throw new AccessError("academics.refuseNotYours");
   if (await isLocked(offeringId)) throw new RuleRefusal("academics.refuseLocked", 409);
-  const k = await db.internalComponent.findFirst({ where: { id: input.componentId, offeringId }, select: { id: true, maxMarks: true, releasedAt: true, moderatedAt: true, name: true } });
+  const k = await db.internalComponent.findFirst({ where: { id: input.componentId, offeringId }, select: { id: true, kind: true, maxMarks: true, releasedAt: true, moderatedAt: true, name: true } });
   if (!k) throw new RuleRefusal("academics.refuseUnknownComponent", 422, undefined, "componentId");
   if (k.releasedAt) throw new RuleRefusal("academics.refuseReleased", 409);
   const students = await registeredOn(offeringId);
@@ -231,8 +241,8 @@ export async function saveInternalMarks(ctx: ActiveContext, offeringId: string, 
   const skipped: { line: number; reason: "UNKNOWN_STUDENT" | "AMBIGUOUS_STUDENT" | "BAD_MARKS" | "OVER_MAX" }[] = [];
   const rows: { studentMembershipId: string; tenths: number | null }[] = [];
   if (input.entries) {
+    await assertOnCourse(db, offeringId, names, input.entries.map((e) => e.studentMembershipId));
     for (const [i, e] of input.entries.entries()) {
-      if (!names.has(e.studentMembershipId)) throw new RuleRefusal("academics.refuseNotRegistered", 422, undefined, "entries");
       // What was typed in the box where it is no number and not AB: refused, and never the null of an absent student.
       if (e.typed !== undefined) throw new RuleRefusal("academics.refuseBadMarks", 422, { name: names.get(e.studentMembershipId)!, value: e.typed }, `entries.${i}.marks`);
       const tenths = e.marks === null ? null : Math.round(e.marks * 10);
@@ -276,8 +286,17 @@ export async function saveInternalMarks(ctx: ActiveContext, offeringId: string, 
       if (await tx.internalLock.findUnique({ where: { offeringId }, select: { id: true } })) throw new RuleRefusal("academics.refuseLocked", 409);
       const now = await tx.internalComponent.findUniqueOrThrow({ where: { id: k.id }, select: { releasedAt: true, moderatedAt: true } });
       if (now.releasedAt) throw new RuleRefusal("academics.refuseReleased", 409);
+      // A course is given up under the offering's row too (withdrawCourse): read again, so that no mark lands for somebody who has.
+      await assertOnCourse(tx, offeringId, new Map((await registeredOn(offeringId, tx)).map((s) => [s.studentMembershipId, s.name])), rows.map((r) => r.studentMembershipId));
       const existing = new Map((await tx.internalMark.findMany({ where: { componentId: k.id }, select: { studentMembershipId: true, marksTenths: true } })).map((m) => [m.studentMembershipId, m.marksTenths]));
       const changed = rows.filter((r) => !existing.has(r.studentMembershipId) || existing.get(r.studentMembershipId) !== r.tenths);
+      // A mark agreed to by a request, or held by a published result, is not typed over where the student came from another class.
+      const fixed = changed.length ? await fixedMarks(tx, { schoolId: c.schoolId, offeringId, termId: o.termId, courseId: o.courseId }, changed.map((r) => r.studentMembershipId)) : new Map<string, number | null>();
+      for (const r of changed) {
+        const held = fixed.get(fixedKey(r.studentMembershipId, k));
+        const stands = existing.has(r.studentMembershipId) ? existing.get(r.studentMembershipId)! : held;
+        if (held !== undefined && stands !== r.tenths) throw new RuleRefusal(stands === null ? "academics.refuseMarkFixedAbsent" : "academics.refuseMarkFixed", 409, { name: names.get(r.studentMembershipId)!, mark: String((stands ?? 0) / 10) }, "entries");
+      }
       for (const r of changed) {
         await tx.internalMark.upsert({
           where: { componentId_studentMembershipId: { componentId: k.id, studentMembershipId: r.studentMembershipId } },
@@ -302,7 +321,7 @@ export async function saveInternalMarks(ctx: ActiveContext, offeringId: string, 
 const enteredBy = (k: { moderatedAt: Date | null; marks: { enteredByUserId: string; moderatedAt: Date | null }[] }, userId: string) => k.marks.some((m) => m.enteredByUserId === userId && (m.moderatedAt === null || k.moderatedAt !== null));
 
 /** One test of two classes of a course: the same name, whatever its letters' case, the same kind and the same maximum. */
-const testKey = (k: { name: string; kind: string; maxMarks: number }) => `${k.name.trim().toLowerCase()}|${k.kind}|${k.maxMarks}`;
+export const testKey = (k: { name: string; kind: string; maxMarks: number }) => `${k.name.trim().toLowerCase()}|${k.kind}|${k.maxMarks}`;
 
 /**
  * A student's test marks brought along to the classes they are now registered on, from any other class of the same
@@ -540,14 +559,14 @@ export async function releasedMarksFor(studentMembershipId: string, termId: stri
 }
 
 /** The components of the department's offerings this member may countersign (for their home). */
-export async function toModerateFor(c: Caller): Promise<{ componentId: string; offeringId: string; courseCode: string; name: string; facultyName: string | null }[]> {
+export async function toModerateFor(c: Caller): Promise<{ componentId: string; offeringId: string; courseCode: string; name: string; divisionName: string | null; facultyName: string | null }[]> {
   const depts = await departmentsOfMember(c.schoolId, c.membershipId);
   if (!depts.length) return [];
   const rows = await db.internalComponent.findMany({
     where: { schoolId: c.schoolId, moderatedAt: null, offering: { lock: null, course: { scheme: { programme: { departmentId: { in: depts } } } }, NOT: { facultyMembershipId: c.membershipId } }, marks: { some: {}, none: { enteredByUserId: c.userId, moderatedAt: null } } },
-    select: { id: true, name: true, offeringId: true, offering: { select: { facultyMembershipId: true, course: { select: { code: true } } } } },
+    select: { id: true, name: true, offeringId: true, offering: { select: { facultyMembershipId: true, divisionId: true, course: { select: { code: true } } } } },
     take: 50,
   });
-  const names = await namesOf(rows.map((r) => r.offering.facultyMembershipId));
-  return rows.map((r) => ({ componentId: r.id, offeringId: r.offeringId, courseCode: r.offering.course.code, name: r.name, facultyName: r.offering.facultyMembershipId ? (names.get(r.offering.facultyMembershipId) ?? null) : null }));
+  const [names, divisions] = await Promise.all([namesOf(rows.map((r) => r.offering.facultyMembershipId)), divisionNames(rows.map((r) => r.offering.divisionId))]);
+  return rows.map((r) => ({ componentId: r.id, offeringId: r.offeringId, courseCode: r.offering.course.code, name: r.name, divisionName: divisions.get(r.offering.divisionId ?? "") ?? null, facultyName: r.offering.facultyMembershipId ? (names.get(r.offering.facultyMembershipId) ?? null) : null }));
 }

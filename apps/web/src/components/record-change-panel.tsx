@@ -24,7 +24,7 @@ const STATUS = { PENDING: { key: "recordChanges.statusPending", tone: "warn" }, 
  * will read — and the family the way to take a waiting ask back. What the
  * reader may do is the server's answer (`can`), not this component's guess.
  */
-export function RecordChangePanel({ change }: { change: RecordChangeView }) {
+export function RecordChangePanel({ change, zone }: { change: RecordChangeView; zone: string }) {
   const t = useT();
   const router = useRouter();
   const { toast } = useToast();
@@ -59,7 +59,7 @@ export function RecordChangePanel({ change }: { change: RecordChangeView }) {
         <Badge tone={status.tone} size="sm">
           {t(status.key)}
         </Badge>
-        {t(change.byPupil ? "recordChanges.askedByPupil" : "recordChanges.askedBy", { name: change.requestedByName, date: formatDate(new Date(change.createdAt)) })}
+        {t(change.byPupil ? "recordChanges.askedByPupil" : "recordChanges.askedBy", { name: change.requestedByName, date: formatDate(new Date(change.createdAt), zone) })}
       </p>
       <ul className="space-y-1 text-sm text-fg">
         {change.changes.map((c) => (

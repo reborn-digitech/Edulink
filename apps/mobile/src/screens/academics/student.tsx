@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "expo-router";
-import { condonationSchema, studentAcademicsSchema, CONDONATION_GROUNDS, type CourseAttendance } from "@edulink/contracts";
+import { exactKindOf, condonationSchema, studentAcademicsSchema, CONDONATION_GROUNDS, type CourseAttendance } from "@edulink/contracts";
 import { Button, Card, Empty, Failed, Field, Loading, Row, Screen, Text } from "@/components";
 import { api } from "@/lib/api";
 import { unwrap } from "@/lib/query";
@@ -9,7 +9,10 @@ import { useLocale, useT } from "@/lib/i18n";
 import { formatInstant } from "../family/shared";
 import { Chips, Notice } from "../staff/shared";
 import { useSessionIfAny } from "@/lib/session";
+import { CreditHeadsCard } from "./credit-heads";
+import { TracksCard } from "./tracks";
 import { CONDONATION_KEY, GROUND_KEY, INTERNAL_KIND_KEY, clock, lectureKindLabel, attendanceCaption } from "./words";
+import { UndertakingsCard } from "./undertakings";
 
 /** One course's attendance as a row: attended of held, the percentage, the standing and how many more may be missed. */
 export function AttendanceRows({ rows }: { rows: CourseAttendance[] }) {
@@ -69,7 +72,7 @@ export function StudentAcademicsScreen() {
           <Card title={t("academics.todayLectures")}>
             {a.today.length === 0 ? <Text tone="muted">{t("academics.noLectures")}</Text> : null}
             {a.today.map((c) => (
-              <Row key={c.slotId} title={`${clock(c.startMinute, c.endMinute)} · ${c.courseCode}`} caption={[lectureKindLabel(c.kind, t, streams), c.labBatchName ? t("streamRecords.batchN", { name: c.labBatchName }) : null, c.roomName, c.facultyName].filter(Boolean).join(" · ")} />
+              <Row key={c.slotId} title={`${clock(c.startMinute, c.endMinute)} · ${c.courseCode}`} caption={[lectureKindLabel(exactKindOf(c), t, streams), c.labBatchName ? t("streamRecords.batchN", { name: c.labBatchName }) : null, c.roomName, c.facultyName].filter(Boolean).join(" · ")} />
             ))}
             <Button label={t("academics.registrationTitle")} variant="secondary" onPress={() => router.push("/(app)/registration" as never)} />
           </Card>
@@ -100,11 +103,16 @@ export function StudentAcademicsScreen() {
               </Card>
             ))}
           </Card>
+          {a.creditHeads ? <CreditHeadsCard heads={a.creditHeads} /> : null}
+          {a.tracks?.length ? <TracksCard tracks={a.tracks} /> : null}
           <Card title={t("academics.myMentor")}>
             <Text>{a.mentor ? t("academics.mentorIs", { name: a.mentor.facultyName, group: a.mentor.groupName }) : t("academics.noMentor")}</Text>
+            {a.firstYear?.senior ? <Text>{t("academics.mySenior", { name: a.firstYear.senior })}</Text> : null}
+            {a.firstYear?.freshers.length ? <Text>{t("academics.myFreshers", { names: a.firstYear.freshers.join(", ") })}</Text> : null}
           </Card>
         </>
       ) : null}
+      {a ? <UndertakingsCard /> : null}
     </Screen>
   );
 }

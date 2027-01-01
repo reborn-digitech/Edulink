@@ -10,7 +10,7 @@ import { unwrap } from "@/lib/query";
 import { formatWith, latn as latnOf, weekdayName as weekdayNameOf } from "@/lib/dates";
 import { webPathUrl } from "@/lib/links";
 import { useLocale, useT } from "@/lib/i18n";
-import { useChildWords } from "@/lib/institution";
+import { useChildWords, useZone } from "@/lib/institution";
 import { useTheme } from "@/lib/theme";
 import { KEYS, keyStore } from "@/lib/storage";
 
@@ -112,6 +112,11 @@ export function levelName(t: Translate, level: number): string {
 /** A YYYY-MM-DD day key, formatted without a time zone ever moving it: dd/mm/yyyy (src/lib/dates.ts). */
 export function formatDateKey(dateKey: string, locale = "en", opts: Intl.DateTimeFormatOptions = { day: "numeric", month: "short", year: "numeric" }): string {
   return /^\d{4}-\d{2}-\d{2}$/.test(dateKey) ? formatWith(dateKey, opts, locale) : dateKey;
+}
+
+/** The day an instant fell on, in the school's zone (useZone): the first ten letters of the instant are the day before for anything done before half past five in the morning in India. */
+export function formatDayOf(iso: string, locale: string | undefined, timeZone: string | undefined): string {
+  return formatWith(iso, { day: "numeric", month: "numeric", year: "numeric" }, locale ?? "en", timeZone);
 }
 
 /** An ISO instant, in the school's zone when one is given (a meeting happens at the school): dd/mm/yyyy HH:mm when it has a day. */
@@ -248,9 +253,10 @@ export function ChildSwitcher({ pupils, selectedId, onSelect }: { pupils: Family
 export function ChildLeftBanner({ name, leftAt }: { name: string; leftAt: string }) {
   const t = useT();
   const { locale } = useLocale();
+  const zone = useZone();
   return (
     <Note tone="warn">
-      <Text variant="sm">{t("parent.childLeftBanner", { name, date: formatDateKey(leftAt.slice(0, 10), locale) })}</Text>
+      <Text variant="sm">{t("parent.childLeftBanner", { name, date: formatDayOf(leftAt, locale, zone) })}</Text>
     </Note>
   );
 }

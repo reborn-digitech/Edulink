@@ -18,7 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /** What staff have asked the stores for: the waiting ones first, each fulfilled from a place (issued to the asker) or declined with a reason. */
 export default async function InventoryRequests({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  const { ctx, t, locale, on, canEdit } = await inventoryGate();
+  const { ctx, t, locale, on, zone, canEdit } = await inventoryGate();
   if (!on) return <ModuleOff page module="INVENTORY" t={t} />;
   const params = await searchParams;
   const [{ requests }, setup] = await Promise.all([listRequests(ctx), inventorySetup(ctx)]);
@@ -41,7 +41,7 @@ export default async function InventoryRequests({ searchParams }: { searchParams
                     <Badge tone={r.status === "PENDING" ? "accent" : r.status === "FULFILLED" ? "ok" : "neutral"} size="sm">{t(`inventory.request${r.status}`)}</Badge>
                   </div>
                   <p className="text-xs text-fg-muted">
-                    {formatInZone(new Date(r.createdAt), "Asia/Kolkata", { day: "numeric", month: "short" }, locale)}
+                    {formatInZone(new Date(r.createdAt), zone, { day: "numeric", month: "short" }, locale)}
                     {r.note ? ` · ${r.note}` : ""}
                     {r.decisionNote ? ` · ${r.decisionNote}` : ""}
                   </p>

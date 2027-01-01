@@ -34,12 +34,12 @@ function longDate(dateKey: string): string {
   return `${d} ${new Date(Date.UTC(y, m - 1, d)).toLocaleString("en-GB", { month: "long", timeZone: "UTC" })} ${y}`;
 }
 
-/** Indian school time, the product's one zone for now; the door's instants carry none. */
-function whenIST(iso: unknown): string {
+/** The institution's own day and clock; the door's instants carry no zone. */
+function whenIn(iso: unknown, zone: string): string {
   if (typeof iso !== "string" || Number.isNaN(Date.parse(iso))) return "";
   const d = new Date(iso);
-  const date = longDate(d.toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" }));
-  const time = d.toLocaleTimeString("en-GB", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit" });
+  const date = longDate(d.toLocaleDateString("en-CA", { timeZone: zone }));
+  const time = d.toLocaleTimeString("en-GB", { timeZone: zone, hour: "2-digit", minute: "2-digit" });
   return `${date} at ${time}`;
 }
 
@@ -78,14 +78,14 @@ export function examSummaryFromFamily(raw: unknown): string | null {
 }
 
 /** The college door (`myExamsSchema`): the sessions' forms, the papers seated ahead, the results out. */
-export function examSummaryFromCollege(raw: unknown): string | null {
+export function examSummaryFromCollege(raw: unknown, zone = "Asia/Kolkata"): string | null {
   const d = unwrap(raw);
   if (!d || !Array.isArray(d.forms) || !Array.isArray(d.seating)) return null;
   const lines: string[] = [];
   const now = Date.now();
   const published = new Map<string, string>();
   for (const r of (Array.isArray(d.results) ? d.results : []) as { sessionName?: string; publishedAt?: string | null }[]) {
-    if (r.sessionName && r.publishedAt) published.set(r.sessionName, whenIST(r.publishedAt).replace(/ at .*$/, ""));
+    if (r.sessionName && r.publishedAt) published.set(r.sessionName, whenIn(r.publishedAt, zone).replace(/ at .*$/, ""));
   }
   // Newest session first, so "when does my session start" reads the one that matters.
   const forms = [...(d.forms as { sessionName?: string; status?: string; opensAt?: string | null; closesAt?: string | null; courses?: { code?: string; name?: string }[] }[])]
@@ -100,13 +100,13 @@ export function examSummaryFromCollege(raw: unknown): string | null {
       continue;
     }
     const closed = form.closesAt ? Date.parse(form.closesAt) < now : false;
-    const window = form.opensAt && form.closesAt ? `, forms ${closed ? "were open" : "open"} ${whenIST(form.opensAt).replace(/ at .*$/, "")} to ${whenIST(form.closesAt).replace(/ at .*$/, "")}` : "";
+    const window = form.opensAt && form.closesAt ? `, forms ${closed ? "were open" : "open"} ${whenIn(form.opensAt, zone).replace(/ at .*$/, "")} to ${whenIn(form.closesAt, zone).replace(/ at .*$/, "")}` : "";
     lines.push(`Exam session ${form.sessionName}: form ${(form.status ?? "").toLowerCase() || "on record"}${window}${papers}.`);
   }
   const ahead = (d.seating as { courseCode?: string; courseName?: string; at?: string; roomName?: string }[])
     .filter((s) => s.at && Date.parse(s.at) >= now)
     .sort((a, b) => Date.parse(a.at!) - Date.parse(b.at!));
-  if (ahead.length) lines.push(`Papers scheduled: ${ahead.map((s) => `${s.courseName ?? s.courseCode ?? "paper"}${s.courseCode && s.courseName ? ` (${s.courseCode})` : ""} on ${whenIST(s.at)}${s.roomName ? ` in ${s.roomName}` : ""}`).join("; ")}.`);
+  if (ahead.length) lines.push(`Papers scheduled: ${ahead.map((s) => `${s.courseName ?? s.courseCode ?? "paper"}${s.courseCode && s.courseName ? ` (${s.courseCode})` : ""} on ${whenIn(s.at, zone)}${s.roomName ? ` in ${s.roomName}` : ""}`).join("; ")}.`);
   else if (lines.length) lines.push("No paper is scheduled ahead on the platform; the exam cell announces the next session's dates.");
   return lines.length ? lines.join("\n") : null;
 }
@@ -118,12 +118,12 @@ const COLLEGE_NAMES = new Set(["collegeExams", COLLEGE_EXAMS_DOOR]);
 const FAMILY_NAMES = new Set(["myExams", "childExams", FAMILY_EXAMS_DOOR]);
 
 /** The lines from whichever exams doors answered, in the order they ran; null when none did. */
-export function examSummary(runs: readonly { name?: string; door?: string; ok: boolean; raw?: unknown }[]): string | null {
+export function examSummary(runs: readonly { name?: string; door?: string; ok: boolean; raw?: unknown }[], zone = "Asia/Kolkata"): string | null {
   const parts: string[] = [];
   for (const run of runs) {
     if (!run.ok || run.raw === undefined) continue;
     const name = run.door ?? run.name ?? "";
-    const text = COLLEGE_NAMES.has(name) ? examSummaryFromCollege(run.raw) : FAMILY_NAMES.has(name) ? examSummaryFromFamily(run.raw) : null;
+    const text = COLLEGE_NAMES.has(name) ? examSummaryFromCollege(run.raw, zone) : FAMILY_NAMES.has(name) ? examSummaryFromFamily(run.raw) : null;
     if (text) parts.push(text);
   }
   return parts.length ? parts.join("\n") : null;

@@ -8,7 +8,8 @@
  */
 import type { Locale } from "./locales";
 
-const INTL_LOCALE: Record<Locale, string> = { en: "en-IN", hi: "hi-IN", mr: "mr-IN" };
+// Marathi takes en-IN: mr-IN groups an amount of money by thousands ("₹1,450,000"), though a plain number by lakhs.
+const INTL_LOCALE: Record<Locale, string> = { en: "en-IN", hi: "hi-IN", mr: "en-IN" };
 
 /** "₹1,250.50" — whole rupees drop the paise ("₹1,250") unless `always` is set. */
 export function formatPaise(paise: number, locale: Locale = "en", opts: { always?: boolean } = {}): string {

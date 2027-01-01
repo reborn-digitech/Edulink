@@ -242,7 +242,7 @@ describe("a paper that runs out", () => {
   it("leaves a school alone, and every college but the one asked for", async () => {
     await letter(school, { validUntil: "2027-03-31" });
     await letter(desk, { validUntil: "2027-03-31" });
-    expect(await remindApprovals(at("2027-02-01"), { schoolIds: [school.id, fire.id] })).toEqual({ colleges: 1, papers: 0, points: 0, people: 0, perSchool: {} });
+    expect(await remindApprovals(at("2027-02-01"), { schoolIds: [school.id, fire.id] })).toEqual({ colleges: 1, papers: 0, points: 0, dates: 0, people: 0, perSchool: {} });
     expect(await db.notification.count({ where: { userId: { in: [...Object.values(school.people), ...Object.values(desk.people)].map((p) => p.userId) } } })).toBe(0);
   });
 });

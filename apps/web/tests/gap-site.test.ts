@@ -384,7 +384,7 @@ describe("EXTRA-Q06: 40 publications, 33 by present teachers, 5 by one who left 
     expect(html.match(/Publications (\d+)/)?.[1], "the publications at the top of the page").toBe("40");
     expect([...html.matchAll(/20\d\d: publications (\d+)/g)].reduce((a, m) => a + Number(m[1]), 0)).toBe(40);
     expect(html).toContain("2024–2026");
-    const d = await (await researchGet()).json();
+    const d = await (await researchGet(new Request("http://localhost/api/v1/duties/research"))).json();
     expect(d.totals).toEqual({ items: 42, publications: 40, projects: 1, amountLakhs: 4.5, fromYear: 2024, toYear: 2026, seedGrants: 1 });
     expect(d.byYear.reduce((a: number, y: { amountLakhs: number }) => a + y.amountLakhs, 0)).toBe(4.5);
   });

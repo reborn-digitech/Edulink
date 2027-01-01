@@ -8,6 +8,7 @@ import { getT } from "./i18n/server";
 import type { Translate } from "./i18n/dictionary";
 import { notify } from "./notify";
 import { RuleRefusal } from "./rule-refusal";
+import type { Defer } from "./after-response";
 import type { ActiveContext } from "./session";
 import { cellOf, sessionOf } from "./exam-cell";
 import { studentIdsOf } from "./exam-cell-academics";
@@ -44,8 +45,11 @@ export function parseSeatNumbers(textIn: string): Line[] {
 }
 
 const WRITE_TX_MS = 60_000;
+/** The notices go out this many at a time: a whole college's list is some two thousand of them. */
+export const SEAT_NOTICE_BATCH = 10;
 
-export async function saveSeatNumbers(ctx: ActiveContext, sessionId: string, textIn: string): Promise<ExamSeatNumbersResult> {
+/** `defer`: where the students' notices run, the door's and the action's `afterResponse`, as for a set of report cards (report-cards.ts); without one, inline. */
+export async function saveSeatNumbers(ctx: ActiveContext, sessionId: string, textIn: string, opts: { defer?: Defer } = {}): Promise<ExamSeatNumbersResult> {
   const cell = await cellOf(ctx);
   if (cell.autonomous) throw new AccessError("examCell.refuseSeatNosAutonomous");
   const s = await sessionOf(cell, sessionId);
@@ -118,7 +122,13 @@ export async function saveSeatNumbers(ctx: ActiveContext, sessionId: string, tex
     await audit({ schoolId: cell.schoolId, actorUserId: cell.userId, action: "exam.seatNumbers.save", targetType: "ExamSession", targetId: s.id, meta: { saved: changed.length - cleared, cleared, refused: refused.length } });
     // A ticket already printed no longer says what the hall's list says.
     const people = await db.membership.findMany({ where: { id: { in: changed }, status: "ACTIVE", leftAt: null }, select: { userId: true } });
-    await Promise.all(people.map((p) => notify({ userId: p.userId, schoolId: cell.schoolId, kind: "SYSTEM", titleKey: "examCell.notifySeatNo", titleVars: { session: s.name }, bodyKey: "examCell.notifySeatNoBody", url: "/student/exams" })));
+    const tell = async () => {
+      for (let i = 0; i < people.length; i += SEAT_NOTICE_BATCH)
+        // One notice that fails keeps nobody else's back.
+        await Promise.all(people.slice(i, i + SEAT_NOTICE_BATCH).map((p) => notify({ userId: p.userId, schoolId: cell.schoolId, kind: "SYSTEM", titleKey: "examCell.notifySeatNo", titleVars: { session: s.name }, bodyKey: "examCell.notifySeatNoBody", url: "/student/exams" }).catch((error) => console.error("[seat-numbers] notice failed", error instanceof Error ? error.name : "unknown"))));
+    };
+    if (opts.defer) opts.defer(tell);
+    else await tell();
   }
   return { saved: changed.length - cleared, cleared, unchanged, refused };
 }

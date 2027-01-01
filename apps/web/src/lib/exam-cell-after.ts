@@ -1,6 +1,6 @@
 import "server-only";
 import { createHash, randomBytes } from "node:crypto";
-import { REVALUATION_WINDOW_DAYS, type BacklogRow, type CreditPushRow, type ExamActionResult, type ExamAfter, type ExamConduct, type ExamDocumentCheck, type ExamDocumentRow, type ExamDuties, type MyExams, papersToRevalue, partsGivenBy, type CourseResultView, type MarksPlan, type ResultPart, type RevaluationRow } from "@edulink/contracts";
+import { besideDegree, REVALUATION_WINDOW_DAYS, type BacklogRow, type ConvocationBuilt, type CreditPushRow, type ExamActionResult, type ExamAfter, type ExamConduct, type ExamDocumentCheck, type ExamDocumentRow, type ExamDuties, type MyExams, type StudentCreditHeads, papersToRevalue, partsGivenBy, type CourseResultView, type MarksPlan, type ResultPart, type RevaluationRow } from "@edulink/contracts";
 import { db } from "./db";
 import { AccessError } from "./access-error";
 import { assertGuardianAccess } from "./tenancy";
@@ -19,15 +19,20 @@ import { RuleRefusal } from "./rule-refusal";
 import { open as openSealed, seal, sealingAvailable } from "./secret-box";
 import { pngFrom, SIGNATURE_LIMIT } from "./signatures";
 import { forSchool } from "./tenant-context";
+import { schoolZone } from "./school-zone";
 import { currentTerm, readPassingRules } from "./academics";
+import { creditsUnderHeads, headsShort, headsShortWords, type HeadShort } from "./academics-credits";
+import { pointsForPaper } from "./activity-points";
+import { earnedByTrack, trackCoursesOf, tracksOf, trackView } from "./track-credits";
 import { internshipCredits } from "./placement-internships";
 import { EXAM_CODE_SHAPE, examDocumentByCode, noDegreeOn } from "./exam-document-check";
 import type { ActiveContext } from "./session";
 import { assertAutonomous, barredCourses, cellOf, chargeLess, chargesOf, chargesView, formCourses, paperMarksOf, papersToSit, sessionOf, standingCharges, statusAtLeast, type FormCourse } from "./exam-cell";
 import { assertHallReader, MARKED_SEAT } from "./exam-hall";
+import { correctionsToCome } from "./internal-corrections";
 import { draftsOvertaken, examPart, graceCarry, namedCourses, newVersion, oldPaperCreditsTenths, ownSchemesOf, resultsByMarks, sgpaCourses, termResultView, type ResultByMarks } from "./exam-cell-marks";
 import { sessionsFirstPublished } from "./exam-first-published";
-import { coursesOf, seatsOf, studentIdsOf, termNames, type CourseFacts } from "./exam-cell-academics";
+import { courseStandings, coursesOf, passedIn, seatsOf, studentIdsOf, termNames, type CourseFacts } from "./exam-cell-academics";
 import { myAttendAgain, oldPapersOf, type OldPaper } from "./exam-old-papers";
 import { readMissed } from "./attendance-bars";
 import { missedIn } from "./exam-missed-papers";
@@ -225,15 +230,22 @@ async function publishedResultsOf(schoolId: string, studentMembershipId: string)
   return { terms, rows, firstAt, ownAt, missed };
 }
 
-/** The CGPA and credits of one student from every published result: each course at its latest result that counts (`latest`, countingRows), sessions in the order their results first came out. `lastAt`: when the last of those came out for this student. */
+/**
+ * The CGPA and credits of one student from every published result: each course at its latest result that counts (`latest`, countingRows),
+ * sessions in the order their results first came out. The average and the credits are of every course; `tracks` are those taken for a
+ * minor, honours or research year (track-credits.ts), of which the degree's own check leaves out: `lastAt`, when the last result of the
+ * ordinary degree came out for this student, and `openBacklogs`, its papers still to pass, are without them.
+ */
 async function cgpaOf(schoolId: string, studentMembershipId: string) {
-  const [{ terms, rows, firstAt, ownAt, missed }, backlogs] = await Promise.all([publishedResultsOf(schoolId, studentMembershipId), db.backlog.findMany({ where: { schoolId, studentMembershipId, status: { not: "CLEARED" } }, select: { courseId: true } })]);
+  const [{ terms, rows, firstAt, ownAt, missed }, backlogs, byStudent] = await Promise.all([publishedResultsOf(schoolId, studentMembershipId), db.backlog.findMany({ where: { schoolId, studentMembershipId, status: { not: "CLEARED" } }, select: { courseId: true, status: true } }), trackCoursesOf(schoolId, [studentMembershipId])]);
+  const tracks = byStudent.get(studentMembershipId)!;
   const at = new Map(terms.map((t) => [t.runId, firstAt(t)]));
   const withAt = countingRows(rows.map((r) => ({ courseId: r.courseId, creditsTenths: r.creditsTenths, pointsTenths: r.pointsTenths, at: at.get(r.runId) ?? 0, passed: r.status === "PASS", row: r })), new Set(backlogs.map((b) => b.courseId)));
   const latest = new Map<string, (typeof withAt)[number]>();
   for (const r of withAt) if (!latest.has(r.courseId) || latest.get(r.courseId)!.at <= r.at) latest.set(r.courseId, r);
   const came = new Map(terms.map((t) => [t.runId, ownAt(t)]));
-  return { cgpa: cgpaHundredths(withAt), creditsEarnedTenths: [...latest.values()].filter((r) => r.passed).reduce((a, r) => a + r.creditsTenths, 0), terms, rows, latest: new Map([...latest].map(([id, r]) => [id, r.row])), at, ownAt, missed, lastAt: latest.size ? Math.max(...[...latest.values()].map((r) => came.get(r.row.runId) ?? r.at)) : null };
+  const lastOf = (list: (typeof withAt)[number][]) => (list.length ? Math.max(...list.map((r) => came.get(r.row.runId) ?? r.at)) : null);
+  return { cgpa: cgpaHundredths(withAt), creditsEarnedTenths: [...latest.values()].filter((r) => r.passed).reduce((a, r) => a + r.creditsTenths, 0), terms, rows, latest: new Map([...latest].map(([id, r]) => [id, r.row])), at, ownAt, missed, tracks, openBacklogs: backlogs.filter((b) => b.status === "OPEN" && !tracks.beside.has(b.courseId)).length, lastAt: lastOf([...latest.values()].filter((r) => !tracks.beside.has(r.courseId))) ?? lastOf([...latest.values()]) };
 }
 
 /**
@@ -243,22 +255,74 @@ async function cgpaOf(schoolId: string, studentMembershipId: string) {
  * and the convocation list read it beside "no open backlog", which a first-year student with one clean term also
  * met. No seat, no scheme to read: not finished. A scheme that finishes by its courses counts them and no credit
  * (`courses`, else null): every core course of it and every other course the student is registered for, passed.
+ * Where the scheme asks least credits by head (ACAD-03), each is reached too: `heads` are those that are not.
+ * A course taken for a minor or honours counts to neither, passed or not; `held` has its credits too.
  */
-async function programmeFinished(schoolId: string, studentMembershipId: string, standing: Awaited<ReturnType<typeof cgpaOf>>): Promise<{ done: boolean; earned: number; needed: number | null; internships: number; courses: { passed: number; needed: number } | null }> {
+async function programmeFinished(schoolId: string, studentMembershipId: string, standing: Awaited<ReturnType<typeof cgpaOf>>): Promise<{ done: boolean; earned: number; needed: number | null; internships: number; courses: { passed: number; needed: number } | null; heads: HeadShort[]; held: number }> {
   const [seat, internships] = await Promise.all([db.studentProgramme.findFirst({ where: { schoolId, studentMembershipId }, select: { schemeId: true, scheme: { select: { passingRules: true } } } }), internshipCredits(studentMembershipId)]);
   const rules = seat ? readPassingRules(seat.scheme.passingRules) : null;
   const needed = rules?.totalCredits ?? null;
   const internshipTenths = internships.reduce((a, r) => a + r.credits * 10, 0);
-  const totalTenths = standing.creditsEarnedTenths + internshipTenths;
-  const credits = { earned: tenths(totalTenths), needed, internships: tenths(internshipTenths) };
-  if (!seat || rules?.finishBy !== "COURSES") return { done: needed !== null && totalTenths >= needed * 10, ...credits, courses: null };
-  const [core, chosen, openBacklogs] = await Promise.all([
-    db.course.findMany({ where: { schoolId, schemeId: seat.schemeId, kind: "CORE" }, select: { id: true } }),
+  const besideTenths = passedCredits(standing).filter((r) => standing.tracks.beside.has(r.courseId)).reduce((a, r) => a + r.tenths, 0);
+  const totalTenths = standing.creditsEarnedTenths - besideTenths + internshipTenths;
+  const credits = { earned: tenths(totalTenths), needed, internships: tenths(internshipTenths), held: tenths(totalTenths + besideTenths) };
+  if (!seat || rules?.finishBy !== "COURSES") {
+    const heads = seat && rules?.headMinimums ? headsShort(await creditsUnderHeads(schoolId, studentMembershipId, { id: seat.schemeId, least: rules.headMinimums.heads }, degreeCredits(standing), internshipTenths)) : [];
+    return { done: needed !== null && totalTenths >= needed * 10 && heads.length === 0, ...credits, courses: null, heads };
+  }
+  const [core, chosen, standings] = await Promise.all([
+    db.course.findMany({ where: { schoolId, schemeId: seat.schemeId, kind: "CORE" }, select: { id: true, code: true } }),
     db.courseRegistration.findMany({ where: { schoolId, studentMembershipId, status: "REGISTERED", kind: { not: "CORE" } }, select: { offering: { select: { courseId: true } } } }),
-    db.backlog.count({ where: { schoolId, studentMembershipId, status: "OPEN" } }),
+    courseStandings(schoolId, [studentMembershipId]),
   ]);
-  const { done, ...courses } = finishedByCourses({ core: core.map((c) => c.id), electives: chosen.map((r) => r.offering.courseId), passed: new Set([...standing.latest.values()].filter((r) => r.status === "PASS").map((r) => r.courseId)), openBacklogs });
-  return { done, ...credits, courses };
+  // A core course passed under its code in the scheme the student came from is not asked again at registration, so it is passed here too.
+  const byCode = core.filter((k) => passedIn(standings.get(studentMembershipId), k) !== null).map((k) => k.id);
+  const { done, ...courses } = finishedByCourses({ core: core.map((c) => c.id), electives: chosen.map((r) => r.offering.courseId).filter((id) => !standing.tracks.beside.has(id)), passed: new Set([...byCode, ...[...standing.latest.values()].filter((r) => r.status === "PASS").map((r) => r.courseId)]), openBacklogs: standing.openBacklogs });
+  return { done, ...credits, courses, heads: [] };
+}
+/** The courses passed, each once at the result that counts, with its credits. */
+const passedCredits = (standing: Awaited<ReturnType<typeof cgpaOf>>) => [...standing.latest.values()].filter((r) => r.status === "PASS").map((r) => ({ courseId: r.courseId, tenths: r.creditsTenths }));
+/** Those of them that count to the ordinary degree. */
+const degreeCredits = (standing: Awaited<ReturnType<typeof cgpaOf>>) => passedCredits(standing).filter((r) => !standing.tracks.beside.has(r.courseId));
+
+/** What a student has earned for each of their tracks, in tenths. */
+export async function trackCredits(schoolId: string, studentMembershipId: string): Promise<Map<string, number>> {
+  const standing = await cgpaOf(schoolId, studentMembershipId);
+  return earnedByTrack(passedCredits(standing), standing.tracks.of);
+}
+
+/** How a student did over the first `last` semesters by the results kept here: how many of them have a course of the student's own programme with a result, and the average in per cent, of the marks where the scheme classes by them and else ten times the grade average, as the research year's 7.5 is its 75. */
+export async function averageOfSemesters(schoolId: string, studentMembershipId: string, last: number): Promise<{ semesters: number; percent: number | null }> {
+  const standing = await cgpaOf(schoolId, studentMembershipId);
+  const [seat, courses] = await Promise.all([
+    db.studentProgramme.findFirst({ where: { schoolId, studentMembershipId }, select: { programmeId: true } }),
+    db.course.findMany({ where: { schoolId, id: { in: [...standing.latest.keys()] } }, select: { id: true, semester: true, scheme: { select: { programmeId: true } } } }),
+  ]);
+  const semesterOf = new Map(courses.map((k) => [k.id, k.semester]));
+  // An elective of another programme stands in that one's semester, which is none of this student's.
+  const own = new Set(courses.filter((k) => k.scheme.programmeId === seat?.programmeId).map((k) => k.id));
+  const rows = [...standing.latest.values()].filter((r) => (semesterOf.get(r.courseId) ?? Infinity) <= last);
+  const byMarks = (await rulesFor(schoolId, studentMembershipId, standing))?.classBy === "PERCENT";
+  const milli = byMarks ? percentOfMarks(rows) : null;
+  const cgpa = byMarks ? null : cgpaHundredths(rows.map((r) => ({ courseId: r.courseId, creditsTenths: r.creditsTenths, pointsTenths: r.pointsTenths, at: 0 })));
+  return { semesters: new Set(rows.filter((r) => own.has(r.courseId)).map((r) => semesterOf.get(r.courseId))).size, percent: milli !== null ? milli / 1000 : cgpa !== null ? cgpa / 10 : null };
+}
+
+/** The courses a student has passed by the published results kept here, and the credits earned with them: registration asks both. */
+export async function passedSoFar(schoolId: string, studentMembershipId: string): Promise<{ courseIds: Set<string>; earnedTenths: number }> {
+  const [standing, internships] = await Promise.all([cgpaOf(schoolId, studentMembershipId), internshipCredits(studentMembershipId)]);
+  return { courseIds: new Set(passedCredits(standing).map((r) => r.courseId)), earnedTenths: standing.creditsEarnedTenths + internships.reduce((a, r) => a + r.credits * 10, 0) };
+}
+
+/** What a student has earned under each credit head of their scheme, for their own page; null where the scheme uses none. */
+export async function studentCreditHeads(schoolId: string, studentMembershipId: string): Promise<StudentCreditHeads | null> {
+  const seat = await db.studentProgramme.findFirst({ where: { schoolId, studentMembershipId }, select: { schemeId: true, scheme: { select: { passingRules: true } } } });
+  if (!seat) return null;
+  const rules = readPassingRules(seat.scheme.passingRules);
+  const [standing, internships] = await Promise.all([cgpaOf(schoolId, studentMembershipId), internshipCredits(studentMembershipId)]);
+  // A scheme that finishes by its courses asks no credits.
+  const under = await creditsUnderHeads(schoolId, studentMembershipId, { id: seat.schemeId, least: rules.finishBy === "COURSES" ? {} : (rules.headMinimums?.heads ?? {}) }, degreeCredits(standing), internships.reduce((a, r) => a + r.credits * 10, 0));
+  return under && { hasResult: standing.terms.length > 0 || internships.length > 0, rows: under.rows, noHeadTenths: under.noHeadTenths };
 }
 
 /**
@@ -297,11 +361,12 @@ async function termsByMarks(schoolId: string, studentMembershipId: string, stand
  * programme's credits earned, or its courses passed. The provisional, completion and migration certificates (college-records.ts) print the
  * year and the final result only once `finished`. Bound to the college by the caller.
  */
-export async function programmeCompletion(schoolId: string, studentMembershipId: string): Promise<{ finished: boolean; openBacklogs: number; earned: number; needed: number | null; courses: { passed: number; needed: number } | null; yearOfPassing: number | null; cls: ReturnType<typeof classFor> }> {
-  const [standing, openBacklogs, timeZone] = await Promise.all([cgpaOf(schoolId, studentMembershipId), db.backlog.count({ where: { schoolId, studentMembershipId, status: "OPEN" } }), zoneOf(schoolId)]);
+export async function programmeCompletion(schoolId: string, studentMembershipId: string): Promise<{ finished: boolean; openBacklogs: number; earned: number; needed: number | null; courses: { passed: number; needed: number } | null; heads: HeadShort[]; yearOfPassing: number | null; cls: ReturnType<typeof classFor> }> {
+  const [standing, timeZone] = await Promise.all([cgpaOf(schoolId, studentMembershipId), zoneOf(schoolId)]);
+  const { openBacklogs } = standing;
   const programme = await programmeFinished(schoolId, studentMembershipId, standing);
   const finished = standing.terms.length > 0 && openBacklogs === 0 && programme.done;
-  return { finished, openBacklogs, earned: programme.earned, needed: programme.needed, courses: programme.courses, yearOfPassing: finished ? yearPassed(standing, timeZone) : null, cls: finished ? await programmeClass(schoolId, studentMembershipId, standing) : null };
+  return { finished, openBacklogs, earned: programme.earned, needed: programme.needed, courses: programme.courses, heads: programme.heads, yearOfPassing: finished ? yearPassed(standing, timeZone) : null, cls: finished ? await programmeClass(schoolId, studentMembershipId, standing) : null };
 }
 
 /**
@@ -405,7 +470,7 @@ export async function myExams(ctx: ActiveContext, childId?: string): Promise<MyE
   const timeZone = await zoneOf(who.schoolId);
   const today = todayKey(timeZone);
   const t = await getT();
-  const [forms, tickets, seats, docs, openBacklogs, revaluations, backlogs, credits, standing, internships, heldBack] = await Promise.all([
+  const [forms, tickets, seats, docs, openBacklogs, revaluations, backlogs, credits, standing, internships, heldBack, corrected] = await Promise.all([
     db.examForm.findMany({ where: { schoolId: who.schoolId, studentMembershipId: sid }, include: { session: true }, orderBy: { createdAt: "desc" } }),
     db.hallTicket.findMany({ where: { schoolId: who.schoolId, studentMembershipId: sid }, include: { session: { select: { name: true } } }, orderBy: { issuedAt: "desc" } }),
     db.seating.findMany({ where: { schoolId: who.schoolId, studentMembershipId: sid, schedule: { session: { status: { notIn: ["CLOSED"] } } } }, include: { schedule: { select: { courseCode: true, courseName: true, at: true } }, room: { select: { name: true } } }, orderBy: { schedule: { at: "asc" } } }),
@@ -417,6 +482,7 @@ export async function myExams(ctx: ActiveContext, childId?: string): Promise<MyE
     cgpaOf(who.schoolId, sid),
     internshipCredits(sid),
     myHeldResults(who.schoolId, sid, who.canAct),
+    correctionsToCome(who.schoolId, sid),
   ]);
   const courseIds = [...forms.flatMap((f) => formCourses(f.coursesJson).map((c) => c.courseId)), ...openBacklogs.map((b) => b.courseId), ...standing.rows.map((r) => r.courseId), ...[...standing.missed.values()].flat()];
   // The fee line says open, paid or waived (QA-42), read from the forms' demands as the cell's session page reads them.
@@ -436,13 +502,14 @@ export async function myExams(ctx: ActiveContext, childId?: string): Promise<MyE
         revaluationOpenUntil: until && today <= until ? until : null,
         // That attendance barred a subject is a guardian's to read only under that grant (TA-067).
         result: termResultView(term, standing.rows.filter((r) => r.runId === term.runId), courses, { name: name.user.name, code: name.studentCode }, byMarks.get(term.runId), who.seesAttendance ? barredCourses(forms.find((f) => f.sessionId === term.run.session.id)?.coursesJson ?? "[]") : [], (await unsatIn(standing, term)).notEntered),
-        // Read as "under correction", not as the old result beside "Marks changed", until the corrected run is published.
-        underCorrection: [...new Set(revaluations.filter((r) => r.sessionId === term.run.session.id && r.correction).map((r) => r.courseId))],
+        // Read as "under correction", not as the old result beside "Marks changed", until the corrected run is published: after a revaluation, and after a closed internal mark was put right.
+        underCorrection: [...new Set([...revaluations.filter((r) => r.correction), ...corrected].filter((r) => r.sessionId === term.run.session.id).map((r) => r.courseId))],
       };
     }),
   );
   return {
     name: who.name,
+    timeZone,
     canAct: who.canAct,
     forms: forms.map((f) => {
       const cs = papersToSit(f.coursesJson);
@@ -882,7 +949,9 @@ export async function afterView(ctx: ActiveContext, opts: { q?: string } = {}): 
     db.examSession.findMany({ where: { schoolId: cell.schoolId, kind: { not: "SUPPLEMENTARY" }, runs: { some: { status: "PUBLISHED" } } }, select: { id: true, name: true } }),
     db.division.findMany({ where: { schoolId: cell.schoolId, class: { archivedAt: null } }, select: { id: true, class: { select: { name: true } } } }),
   ]);
-  const [firstOut, limited] = await Promise.all([sessionsFirstPublished(mainSessions.map((s) => s.id)), db.programme.findFirst({ where: { schoolId: cell.schoolId, maxYears: { not: null } }, select: { id: true } })]);
+  const [firstOut, limited, levels] = await Promise.all([sessionsFirstPublished(mainSessions.map((s) => s.id)), db.programme.findFirst({ where: { schoolId: cell.schoolId, maxYears: { not: null } }, select: { id: true } }), db.programme.findMany({ where: { schoolId: cell.schoolId }, distinct: ["level"], select: { level: true } })]);
+  // The word of the form is the word of the paper (issueDocument): a diploma's paper is no degree certificate.
+  const finishedPapers = [...(levels.length === 0 || levels.some((p) => !NO_DEGREE.has(p.level)) ? ["DEGREE" as const] : []), ...(levels.some((p) => NO_DEGREE.has(p.level)) ? ["CERTIFICATE" as const] : [])];
   return {
     autonomous: cell.autonomous,
     canWrite: cell.canWrite,
@@ -892,6 +961,7 @@ export async function afterView(ctx: ActiveContext, opts: { q?: string } = {}): 
     backlogsTotal,
     ...(limited ? { backlogsByProgramme: true } : {}),
     documents: docs.map(docRow),
+    finishedPapers,
     credits,
     creditsTotal,
     abcConnected: process.env.ABC_STUB_SEND === "1",
@@ -909,9 +979,15 @@ export type ExamDocumentData = {
   student: { name: string; code: string | null; prn: string | null; programme: string | null };
   terms: { sessionName: string; publishedOn: string | null; sgpa: number | null; credits: number; status: string; cls: string | null; courses: { code: string; name: string; credits: number; grade: string; points: number; status: string; /** The repeat session the grade is from, on a grade card. */ fromSession?: string; /** The marks by part of a course with its own table, as judged. */ marks?: CourseByParts; distinction?: true }[]; /** Marks got of marks possible, where the programme gives its classes by it. */ percentMilli?: number; /** The credits of old papers passed beside the term's own courses, which `credits` is of. */ oldPaperCredits?: number; /** Its subjects not sat for a shortage of attendance, nor since. */ barred?: { code: string; name: string }[]; /** Its other papers the student was not entered for, nor sat since. */ notEntered?: { code: string; name: string }[] }[];
   cgpa: number | null;
-  /** Every credit the student holds, `internshipCredits` among them; a paper issued before they were counted names none. */
+  /** Every credit the student holds, `internshipCredits` and `besideCredits` among them; a paper issued before they were counted names none. */
   creditsEarned: number;
   internshipCredits?: number;
+  /** The minors, honours and research year finished beside the degree: on the certificate and the transcript. */
+  tracks?: { kind: string; name: string; credits: number; finishedOn: string | null }[];
+  /** On a transcript, the credits of courses taken for a minor or honours that this paper does not name as finished, which count to no degree; one of a programme the student was moved from too. */
+  besideCredits?: number;
+  /** On a transcript, the technical council's activity points approved and those it asks (null: not known): beside the credits, and in no average. */
+  activityPoints?: { total: number; target: number | null };
   cls: string | null;
   /** PERCENT: the programme gives its classes by the percentage of marks, so none is said of the whole programme. */
   classBy?: "PERCENT";
@@ -944,12 +1020,17 @@ export async function issueDocument(ctx: ActiveContext, input: { kind: "GRADE_CA
   if (!student) throw new AccessError("access.thatContentNoLongerExists", "NOT_FOUND");
   const standing = await cgpaOf(cell.schoolId, student.id);
   if (standing.terms.length === 0) throw new RuleRefusal("examCell.refuseNoResult", 409);
-  if (input.kind === "DEGREE" && (await db.backlog.count({ where: { studentMembershipId: student.id, status: "OPEN" } })) > 0) throw new RuleRefusal("examCell.refuseDegreeBacklogs", 409);
+  if (input.kind === "DEGREE" && standing.openBacklogs > 0) throw new RuleRefusal("examCell.refuseDegreeBacklogs", 409);
   const finished = await programmeFinished(cell.schoolId, student.id, standing);
   if (input.kind === "DEGREE") {
     if (!finished.done && finished.courses) throw new RuleRefusal("examCell.refuseDegreeCourses", 409, { ...finished.courses });
+    if (!finished.done && finished.heads.length && finished.earned >= (finished.needed ?? Infinity)) throw new RuleRefusal("examCell.refuseDegreeHeads", 409, { heads: headsShortWords(await getT(), finished.heads) });
     if (!finished.done) throw new RuleRefusal("examCell.refuseDegreeCredits", 409, { earned: finished.earned, needed: finished.needed ?? "—" });
   }
+  const tracks = input.kind === "GRADE_CARD" ? null : await tracksForPaper(cell.schoolId, student.id, standing);
+  const points = input.kind === "TRANSCRIPT" ? await pointsForPaper(cell.schoolId, student.id) : null;
+  // A result put right since may have taken credits from one the office marked as finished: a degree names none that is not.
+  if (input.kind === "DEGREE" && tracks?.fallenShort) throw new RuleRefusal("examCell.refuseDegreeTrack", 409, { name: tracks.fallenShort.name, earned: tenths(tracks.fallenShort.earnedTenths), asked: tenths(tracks.fallenShort.creditsTenths) });
   // The latest term with papers of its own: a repeat examination of old papers is not a term.
   const ownPapers = (runId: string) => standing.rows.some((r) => r.runId === runId && r.kind === "REGULAR");
   const newestFirst = [...standing.terms].reverse();
@@ -990,8 +1071,11 @@ export async function issueDocument(ctx: ActiveContext, input: { kind: "GRADE_CA
     student: { name: student.user.name, code: student.studentCode, prn: ids.get(student.id)?.prn ?? null, programme: seats.get(student.id)?.programmeName ?? null },
     terms,
     cgpa: sgpaNumber(standing.cgpa),
-    creditsEarned: finished.earned,
+    creditsEarned: finished.held,
     ...(finished.internships > 0 ? { internshipCredits: finished.internships } : {}),
+    ...(tracks?.finished.length ? { tracks: tracks.finished.map((x) => ({ kind: x.kind, name: x.name, credits: tenths(x.earnedTenths), finishedOn: x.finishedOn })) } : {}),
+    ...(input.kind === "TRANSCRIPT" && tracks?.otherTenths ? { besideCredits: tenths(tracks.otherTenths) } : {}),
+    ...(points ? { activityPoints: points } : {}),
     cls: classOfProgramme(standing.cgpa, rules),
     ...(rules?.classBy === "PERCENT" ? { classBy: "PERCENT" as const } : {}),
     yearOfPassing: input.kind === "DEGREE" ? yearPassed(standing, cell.timeZone) : null,
@@ -1001,12 +1085,24 @@ export async function issueDocument(ctx: ActiveContext, input: { kind: "GRADE_CA
   const prefix = DOC_PREFIX[input.kind];
   const issued = await db.$tenantTransaction(async (raw) => {
     const tx = raw as Tx;
+    if (input.kind === "DEGREE") {
+      // The office may give a course to a minor or back to the degree (setTrackCourse, which takes the same row): not while the certificate is being made from what was read.
+      await tx.$queryRaw`SELECT "id" FROM "StudentProgramme" WHERE "studentMembershipId" = ${student.id} AND "schoolId" = ${cell.schoolId} FOR UPDATE`;
+      const [was, now] = [standing.tracks.beside, (await trackCoursesOf(cell.schoolId, [student.id], tx)).get(student.id)!.beside];
+      const moved = [...was, ...now].find((id) => !was.has(id) || !now.has(id));
+      if (moved) throw new RuleRefusal("examCell.refuseTrackMeanwhile", 409, { name: courses.get(moved)?.code ?? "—" });
+    }
     if (year) await tx.$queryRaw`SELECT "id" FROM "AcademicYear" WHERE "id" = ${year.id} FOR UPDATE`;
     else await tx.$queryRaw`SELECT "id" FROM "School" WHERE "id" = ${cell.schoolId} FOR UPDATE`;
     // Asked under the lock, so two people pressing at once do not issue two.
     if (input.unlessStanding) {
       const had = await tx.examDocument.findFirst({ where: { schoolId: cell.schoolId, studentMembershipId: student.id, kind: input.kind, sessionId: chosen.run.session.id, revokedAt: null }, orderBy: { issuedAt: "desc" }, select: { id: true, serial: true, dataJson: true } });
       if (had?.dataJson === JSON.stringify(data)) return { id: had.id, serial: had.serial, already: true };
+    }
+    // The office may take a finish back (setTrackState): not while a certificate that names it is being made.
+    for (const x of tracks?.finished ?? []) {
+      const [now] = await tx.$queryRaw<{ status: string }[]>`SELECT "status" FROM "StudentTrack" WHERE "id" = ${x.id} FOR UPDATE`;
+      if (now?.status !== "FINISHED") throw new RuleRefusal("examCell.refuseTrackMeanwhile", 409, { name: x.name });
     }
     const last = await tx.examDocument.findFirst({ where: { schoolId: cell.schoolId, kind: input.kind, yearLabel }, orderBy: { number: "desc" }, select: { number: true } });
     const number = (last?.number ?? 0) + 1;
@@ -1020,6 +1116,18 @@ export async function issueDocument(ctx: ActiveContext, input: { kind: "GRADE_CA
   await audit({ schoolId: cell.schoolId, actorUserId: cell.userId, action: "exam.document.issue", targetType: "ExamDocument", targetId: issued.id, meta: { kind: input.kind, serial: issued.serial, studentMembershipId: student.id } });
   await notify({ userId: student.userId, schoolId: cell.schoolId, kind: "SYSTEM", titleKey: "examCell.notifyDocument", bodyKey: "examCell.notifyDocumentBody", bodyVars: { serial: issued.serial }, url: "/student/exams" });
   return { ok: true, id: issued.id, count: null };
+}
+
+/** What a degree certificate or a transcript says of a student's minors, honours and research year: those finished in the programme they are in, and the credits of the courses taken for any other, one of a former programme among them. `fallenShort`: one marked as finished that no longer has its credits. */
+async function tracksForPaper(schoolId: string, studentMembershipId: string, standing: Awaited<ReturnType<typeof cgpaOf>>) {
+  const seat = await db.studentProgramme.findFirst({ where: { schoolId, studentMembershipId }, select: { programmeId: true } });
+  if (!seat) return null;
+  const earned = earnedByTrack(passedCredits(standing), standing.tracks.of);
+  const [every, here] = await Promise.all([tracksOf(schoolId, studentMembershipId), tracksOf(schoolId, studentMembershipId, seat.programmeId)]);
+  const all = here.map((x) => trackView(x, earned));
+  const finished = all.filter((x) => x.status === "FINISHED" && x.earnedTenths >= x.creditsTenths);
+  const named = new Set(finished.map((x) => x.id));
+  return { finished, fallenShort: all.find((x) => x.status === "FINISHED" && x.earnedTenths < x.creditsTenths), otherTenths: every.filter((x) => besideDegree(x.kind) && !named.has(x.id)).reduce((a, x) => a + (earned.get(x.id) ?? 0), 0) };
 }
 
 /** The students of one class with a result in one main examination, in roll order. */
@@ -1050,7 +1158,8 @@ export async function gradeCardsForPdf(ctx: ActiveContext, input: { sessionId: s
   const { session, className, students } = await classWithResult(cell.schoolId, input);
   const rows = await db.examDocument.findMany({ where: { schoolId: cell.schoolId, kind: "GRADE_CARD", sessionId: session.id, studentMembershipId: { in: students }, revokedAt: null }, orderBy: { issuedAt: "asc" } });
   const latest = new Map(rows.map((r) => [r.studentMembershipId, r]));
-  const cards = students.flatMap((id) => latest.get(id) ?? []).map((row) => ({ row, data: JSON.parse(row.dataJson) as ExamDocumentData }));
+  const zone = await schoolZone(cell.schoolId);
+  const cards = students.flatMap((id) => latest.get(id) ?? []).map((row) => ({ row, data: JSON.parse(row.dataJson) as ExamDocumentData, zone }));
   if (cards.length === 0) throw new RuleRefusal("examCell.refuseNoCards", 409);
   return { sessionName: session.name, className, cards };
 }
@@ -1094,7 +1203,7 @@ export async function documentForPdf(ctx: ActiveContext, documentId: string) {
   const data = JSON.parse(row.dataJson) as ExamDocumentData;
   // That attendance was short is a guardian's to read only under that grant, on the paper as on the page (TA-067).
   if (ctx.role === "PARENT" && data.terms.some((x) => x.barred) && !(await parentMaySee(row.studentMembershipId, "ATTENDANCE", ctx.user.id))) for (const x of data.terms) delete x.barred;
-  return { row, data, issuerName: issuer?.name ?? "—" };
+  return { row, data, zone: await schoolZone(row.schoolId), issuerName: issuer?.name ?? "—" };
 }
 
 /** A hall ticket's facts for its PDF: the student, the papers with hall and seat. */
@@ -1162,15 +1271,20 @@ type Graduate = { studentMembershipId: string; name: string; programme: string |
  * An autonomous college's convocation list for a year: every student whose
  * latest result first came out that year (yearPassed, as their degree says), who
  * carries no open backlog and who has earned the programme's credits, or
- * passed its courses (programmeFinished, TA-068), with the CGPA and class. Drawn again while a draft; final once
+ * passed its courses (programmeFinished, TA-068), with the CGPA and class. The last term itself need not be a pass: a paper
+ * of a minor or honours failed in it holds back no degree. Drawn again while a draft; final once
  * finalised.
  *
  * WHO WAS MISSED BY AN EARLIER, FINAL LIST IS ON THE NEXT ONE: a result
  * corrected after that list was final can finish the programme in its year, so
  * the student is on no list. They are taken here once, with the year they
  * finished beside their name.
+ *
+ * `leftOut`: who would be on the list but for a minor, honours or research year marked as finished whose credits are no
+ * longer all passed; issueDocument refuses their degree. Putting that right is no result, so whoever has a track is looked
+ * at again for the next list whether or not a result came out since.
  */
-export async function buildConvocation(ctx: ActiveContext, input: { year: number; finalize: boolean }): Promise<ExamActionResult> {
+export async function buildConvocation(ctx: ActiveContext, input: { year: number; finalize: boolean }): Promise<ConvocationBuilt> {
   const cell = await cellOf(ctx);
   assertAutonomous(cell);
   const existing = await db.convocation.findUnique({ where: { schoolId_year: { schoolId: cell.schoolId, year: input.year } } });
@@ -1187,34 +1301,42 @@ export async function buildConvocation(ctx: ActiveContext, input: { year: number
   const lateAt = new Map(lateRuns.map((r) => [r.id, r.publishedAt!]));
   // Already on a final list, or on an earlier year's draft: nobody graduates twice.
   const listed = new Set(others.filter((c) => c.status === "FINAL" || c.year < input.year).flatMap((c) => readJsonArray<Graduate>(c.listJson).map((g) => g.studentMembershipId)));
-  const terms = await db.termResult.findMany({ where: { schoolId: cell.schoolId, OR: [{ status: "PASS", runId: { in: runs.map((r) => r.id) } }, { runId: { in: [...lateAt.keys()] } }] }, select: { studentMembershipId: true, runId: true } });
+  const terms = await db.termResult.findMany({ where: { schoolId: cell.schoolId, runId: { in: [...runs.map((r) => r.id), ...lateAt.keys()] } }, select: { studentMembershipId: true, runId: true } });
   const lateFor = new Map<string, Date>();
   for (const t of terms) {
     const at = lateAt.get(t.runId);
     if (at && at > (lateFor.get(t.studentMembershipId) ?? new Date(0))) lateFor.set(t.studentMembershipId, at);
   }
-  const candidates = [...new Set(terms.map((t) => t.studentMembershipId))];
-  const [open, people, seats] = await Promise.all([
-    db.backlog.findMany({ where: { schoolId: cell.schoolId, status: "OPEN", studentMembershipId: { in: candidates } }, select: { studentMembershipId: true } }),
+  const onTrack = new Set((finalAt.size ? await db.studentTrack.findMany({ where: { schoolId: cell.schoolId }, distinct: ["studentMembershipId"], select: { studentMembershipId: true } }) : []).map((x) => x.studentMembershipId).filter((id) => !listed.has(id)));
+  const candidates = [...new Set([...terms.map((t) => t.studentMembershipId), ...onTrack])];
+  const [open, beside, people, seats] = await Promise.all([
+    db.backlog.findMany({ where: { schoolId: cell.schoolId, status: "OPEN", studentMembershipId: { in: candidates } }, select: { studentMembershipId: true, courseId: true } }),
+    trackCoursesOf(cell.schoolId, candidates),
     db.membership.findMany({ where: { id: { in: candidates } }, select: { id: true, user: { select: { name: true } } } }),
     seatsOf(cell.schoolId, candidates),
   ]);
-  const blocked = new Set(open.map((b) => b.studentMembershipId));
+  const blocked = new Set(open.filter((b) => !beside.get(b.studentMembershipId)!.beside.has(b.courseId)).map((b) => b.studentMembershipId));
   const list: Graduate[] = [];
+  const leftOut: NonNullable<ConvocationBuilt["leftOut"]> = [];
   for (const p of people.filter((x) => !blocked.has(x.id)).sort((a, b) => a.user.name.localeCompare(b.user.name))) {
     const standing = await cgpaOf(cell.schoolId, p.id);
     const finished = yearPassed(standing, cell.timeZone);
     if (finished !== input.year) {
       const closed = finished === null ? undefined : finalAt.get(finished);
-      if (!closed || listed.has(p.id) || !((lateFor.get(p.id) ?? closed) > closed)) continue;
+      if (!closed || listed.has(p.id) || (!onTrack.has(p.id) && !((lateFor.get(p.id) ?? closed) > closed))) continue;
     }
     // The year's graduates are those who finished the programme (TA-068), not every student with a clean term.
     if (!(await programmeFinished(cell.schoolId, p.id, standing)).done) continue;
+    const short = (await tracksForPaper(cell.schoolId, p.id, standing))?.fallenShort;
+    if (short) {
+      leftOut.push({ studentMembershipId: p.id, name: p.user.name, track: short.name, earned: tenths(short.earnedTenths), asked: tenths(short.creditsTenths) });
+      continue;
+    }
     list.push({ studentMembershipId: p.id, name: p.user.name, programme: seats.get(p.id)?.programmeName ?? null, cgpa: sgpaNumber(standing.cgpa), cls: await programmeClass(cell.schoolId, p.id, standing), ...(finished !== input.year ? { finishedYear: finished! } : {}) });
   }
   const row = await db.convocation.upsert({ where: { schoolId_year: { schoolId: cell.schoolId, year: input.year } }, create: { schoolId: cell.schoolId, year: input.year, listJson: JSON.stringify(list), status: input.finalize ? "FINAL" : "DRAFT", finalizedAt: input.finalize ? new Date() : null, createdByUserId: cell.userId }, update: { listJson: JSON.stringify(list), status: input.finalize ? "FINAL" : "DRAFT", finalizedAt: input.finalize ? new Date() : null }, select: { id: true } });
-  await audit({ schoolId: cell.schoolId, actorUserId: cell.userId, action: input.finalize ? "exam.convocation.final" : "exam.convocation.build", targetType: "Convocation", targetId: row.id, meta: { year: input.year, graduates: list.length } });
-  return { ok: true, id: row.id, count: list.length };
+  await audit({ schoolId: cell.schoolId, actorUserId: cell.userId, action: input.finalize ? "exam.convocation.final" : "exam.convocation.build", targetType: "Convocation", targetId: row.id, meta: { year: input.year, graduates: list.length, ...(leftOut.length ? { leftOut: leftOut.length } : {}) } });
+  return { ok: true, id: row.id, count: list.length, ...(leftOut.length ? { leftOut } : {}) };
 }
 
 /* -------------------------------------------------------------------------- */
@@ -1419,7 +1541,7 @@ export async function checkExamDocument(schoolId: string | null | undefined, cod
     const school = await db.school.findUnique({ where: { id: schoolId }, select: { name: true } });
     // A ticket admits to the hall: one of a student who has left is not valid (TA-569), as its PDF is no longer printed (A3-S-15).
     const stillHere = ticket.student.status === "ACTIVE" && ticket.student.leftAt === null;
-    return { valid: ticket.session.status !== "CLOSED" && stillHere, kind: "HALL_TICKET", serial: ticket.number, schoolName: school?.name ?? null, issuedAt: ticket.issuedAt.toISOString(), revokedAt: null };
+    return { valid: ticket.session.status !== "CLOSED" && stillHere, kind: "HALL_TICKET", serial: ticket.number, schoolName: school?.name ?? null, issuedAt: ticket.issuedAt.toISOString(), revokedAt: null, timeZone: await schoolZone(schoolId) };
   });
 }
 

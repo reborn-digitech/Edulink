@@ -32,6 +32,7 @@ export async function GET() {
         lectures: g.lectures.map((d) => ({ departmentId: d.departmentId, name: d.name, lectures: d.lectures, marked: d.marked, presentPercent: d.presentPercent })),
         approvals: c.approvals,
         correctionsWaiting: c.correctionsWaiting,
+        feesAboveWaiting: c.feesAboveWaiting,
       }),
     );
   } catch (error) {

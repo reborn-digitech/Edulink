@@ -14,6 +14,10 @@ import { IqacFlash } from "@/components/iqac/parts";
 import { FacultyProfileCard } from "@/components/faculty-profile-card";
 import { removePublicPhotoAction, setPublicPhotoAction, setPublicProfileAction } from "./actions";
 import { ActionForm } from "@/components/ui/action-form";
+import { TeacherHistoryPanel } from "@/components/iqac/teacher-history";
+import { teacherHistories } from "@/lib/teacher-history";
+import { TeacherCredentialList } from "@/components/iqac/teacher-credentials";
+import { teacherCredentials } from "@/lib/teacher-credentials";
 // website-three (17 Oct 2026)
 import { FileField } from "@/components/ui/file-field";
 import { CheckboxField } from "@/components/ui/field";
@@ -44,7 +48,7 @@ export default async function FacultyProfilePage({ searchParams }: { searchParam
       </div>
     );
   }
-  const mine = await myPublicProfile(ctx);
+  const [mine, history, papers] = await Promise.all([myPublicProfile(ctx), teacherHistories(ctx).then((h) => h.items[0]), teacherCredentials(ctx).then((c) => c.items[0])]);
   const zone = (await db.school.findUnique({ where: { id: ctx.schoolId }, select: { timezone: true } }))?.timezone ?? "Asia/Kolkata";
   return (
     <div className="space-y-5">
@@ -119,6 +123,22 @@ export default async function FacultyProfilePage({ searchParams }: { searchParam
           </Card>
         </>
       )}
+      {history ? (
+        <Card id="history">
+          <CardHeader title={t("teacherHistory.title")} />
+          <CardBody>
+            <TeacherHistoryPanel t={t} locale={locale} h={history} />
+          </CardBody>
+        </Card>
+      ) : null}
+      {papers ? (
+        <Card id="credentials">
+          <CardHeader title={t("teacherCredential.title")} description={t("teacherCredential.introOwn")} />
+          <CardBody>
+            <TeacherCredentialList t={t} locale={locale} p={papers} canWrite={false} university={null} />
+          </CardBody>
+        </Card>
+      ) : null}
     </div>
   );
 }

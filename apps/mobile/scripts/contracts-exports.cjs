@@ -1,5 +1,5 @@
 /**
- * The contracts package bundled with plain exports.
+ * The contracts package and the phone's own files bundled with plain exports.
  *
  * Metro, as Expo sets it up, turns every `export const` of every file into a
  * getter, `Object.defineProperty(exports, "name", { enumerable: true, get() {
@@ -22,10 +22,19 @@
  * @edulink/i18n import nothing from it, and test/lib/contracts-exports.test.ts
  * holds the package's own imports free of cycles (the index's among them), and
  * every file free of `export let` (whose later assignments only a live binding
- * would carry). The screens that import the contracts keep live bindings and
- * read the package as before. Every other file goes through untouched. The
- * package came to 441 KB of the bundle from 618 KB, every export and schema
- * still in it (15 Nov 2026).
+ * would carry). The package came to 441 KB of the bundle from 618 KB, every
+ * export and schema still in it (15 Nov 2026).
+ *
+ * THE PHONE'S OWN FILES TOO (29 Dec 2026), apps/mobile/src: with live bindings
+ * every use of an import was written as a read on its module, `(0,n.useT)()`,
+ * and minified code cannot shorten it: 23,900 such calls stood in the bundle.
+ * The same rules make the plain form the same program: no file of the phone's
+ * imports itself by way of others, and none exports what it assigns again
+ * (test/lib/contracts-exports.test.ts reads all of them). The one pair that
+ * did, lib/i18n-words.ts and the file that keeps a language on the phone, has
+ * what both need in lib/i18n-words-kept.ts. Every library goes through
+ * untouched, live bindings and all: whether their files import each other is
+ * not this repository's to hold.
  *
  * metro.config.js sets it as the transformer for every bundle, the
  * development server's too, so what a screen reads while it is written is
@@ -56,11 +65,16 @@ const UPSTREAM = require.resolve("@expo/metro-config/build/transform-worker/tran
 /** A source file of the contracts package, wherever the workspace is checked out; Metro names a file relative to the project. */
 const CONTRACTS_FILE = /(?:^|[\\/])packages[\\/]contracts[\\/]src[\\/](?:[\w-]+[\\/])*[\w-]+\.ts$/;
 
+/** A source file of the phone's own, by the name Metro gives it (`src/…`, relative to apps/mobile) or its place in the repository; its routes have brackets in their names. */
+const OWN_FILE = /^(?:(?:.*[\\/])?apps[\\/]mobile[\\/])?src[\\/](?:[^\\/]+[\\/])*[^\\/]+\.tsx?$/;
+
+const plain = (filename) => CONTRACTS_FILE.test(filename) || OWN_FILE.test(filename);
+
 const upstream = () => require(UPSTREAM);
 
-/** The options a file is transformed with: live bindings off for a contracts file, as given for any other. */
+/** The options a file is transformed with: live bindings off for a contracts file and the phone's own, as given for any other. */
 function optionsFor(filename, options) {
-  if (!CONTRACTS_FILE.test(filename)) return options;
+  if (!plain(filename)) return options;
   return { ...options, customTransformOptions: { ...options.customTransformOptions, liveBindings: "false" } };
 }
 
@@ -74,4 +88,4 @@ function transform(config, projectRoot, filename, data, options) {
 /** This file's text, for metro.config.js to put in the transformer's cache key. */
 const CACHE_KEY = crypto.createHash("sha1").update(fs.readFileSync(__filename)).digest("hex");
 
-module.exports = { CACHE_KEY, CONTRACTS_FILE, UPSTREAM, optionsFor, transform };
+module.exports = { CACHE_KEY, CONTRACTS_FILE, OWN_FILE, UPSTREAM, optionsFor, transform };

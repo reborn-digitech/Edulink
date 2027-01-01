@@ -295,7 +295,8 @@ describe("NAAC-33: the statement on the education policy", () => {
     expect(view.policyWords).toBe(500);
     const s = heading(await paper("ug"), L.policy);
     expect(s.paragraphs!.filter((p) => Object.values(L.policyHeads).includes(p as never))).toHaveLength(6);
-    expect(s.paragraphs).toContain("Words: 500 of 500");
+    // How many words are left is the form's to say (tests/gap-mend4-quality.test.ts).
+    expect(s.paragraphs!.some((p) => p.startsWith("Words: "))).toBe(false);
     expect(await refusal(save("ug.IQAC", { partA: { policy: { ...policy, distance: "one two" } } }))).toBe("iqac.aqarRefusePolicyWords");
     expect((await yearlyReport(people["ug.IQAC"]!)).policyWords).toBe(500);
   });
@@ -465,9 +466,9 @@ describe("the words of the page and of the paper", () => {
     expect(await post({ part: "plan", "action.0": "", "outcome.0": "ZZ out" })).toEqual(["action.0", "Fill in the whole line, or empty it."]);
   });
 
-  it("counts one word as it counts many, on the page and on the paper", async () => {
+  it("counts one word as it counts many on the page, and leaves the count off the paper", async () => {
     await save("pg.ADMIN", { year: 2024, partA: { policy: { disciplines: "ZZ" } } });
-    expect(heading(await paper("pg", 2024), L.policy).paragraphs).toContain("Words: 1 of 500");
+    expect(heading(await paper("pg", 2024), L.policy).paragraphs!.some((x) => x.startsWith("Words: "))).toBe(false);
     expect(await page("pg.IQAC", "2024")).toContain("Words: 1 of 500");
   });
 });

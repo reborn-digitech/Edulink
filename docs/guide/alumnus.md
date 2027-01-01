@@ -68,7 +68,7 @@ Open `/record` ("Your school record" on `/alumni`, or "Open it" under "Your scho
 
 ## How do I answer the college's alumni survey?
 
-Open `/alumni/survey` ("Alumni survey"; only at a college with the IQAC module on): "Tell the college how it prepared you. Your name is not kept with your answers." Answer the forms the college has opened. On `/alumni/college` a line reads "The college's alumni survey is open." with "Answer the survey" while one is open.
+Open `/alumni/survey` ("Alumni survey"; only at a college with the IQAC module on): "Tell the college how it prepared you. Your name is not kept with your answers." Answer the forms the college has opened. You are told in the app when one opens and, if it is open for three days or more, once more before it closes. On `/alumni/college` a line reads "The college's alumni survey is open." with "Answer the survey" while one is open.
 
 ## At a college: how do I mentor, refer an opening and come to a meet?
 

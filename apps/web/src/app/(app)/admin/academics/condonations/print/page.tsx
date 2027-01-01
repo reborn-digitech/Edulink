@@ -60,7 +60,7 @@ export default async function ExcusedPrintPage({ searchParams }: { searchParams:
               <tbody className="divide-y divide-border print:divide-black/20">
                 {list.rows.map((r) => (
                   <tr key={`${r.studentMembershipId}|${r.courseCode}`} className="break-inside-avoid">
-                    <td className={cell}>
+                    <td className={`${cell} [overflow-wrap:anywhere]`}>
                       <span className="block font-medium">{r.name}</span>
                       <span className="block text-xs text-fg-muted print:text-black/70">{[r.programmeCode, r.prn].filter(Boolean).join(" · ")}</span>
                     </td>
@@ -72,7 +72,7 @@ export default async function ExcusedPrintPage({ searchParams }: { searchParams:
                       {r.decisionNote ? <span className="block text-xs text-fg-muted print:text-black/70">{r.decisionNote}</span> : null}
                       {r.counts ? null : <span className="block text-xs font-medium text-warn print:text-black">{t("academics.excusedNotCounting")}</span>}
                     </td>
-                    <td className={`${cell} pr-0`}>
+                    <td className={`${cell} pr-0 [overflow-wrap:anywhere]`}>
                       {r.decidedBy ?? "—"}
                       {r.decidedAt ? <span className="block text-xs text-fg-muted print:text-black/70">{formatDateKey(dateKeyInZone(r.decidedAt, zone), { day: "numeric", month: "long", year: "numeric" }, locale)}</span> : null}
                     </td>

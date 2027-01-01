@@ -98,7 +98,15 @@ export function IqacHome() {
           </Card>
           <Card title={t("iqac.calendarTitle")}>
             {o.calendar.map((c) => (
-              <Row key={c.code} title={calendarLabel(t, c.code, c.label)} caption={`${t("iqac.calendarDue", { from: formatDate(c.from), to: formatDate(c.to) })}${c.filedThisYear ? ` · ${t("iqac.calendarFiled")}` : ""}${c.appliedOn ? ` · ${t("iqac.calendarApplied", { date: formatDate(c.appliedOn) })}` : ""}${c.noticed ? ` · ${[t("iqac.calendarNoticed"), c.note].filter(Boolean).join(" ")}` : ""}`} />
+              <Row key={c.code} title={calendarLabel(t, c.code, c.label)} caption={`${t("iqac.calendarDue", { from: formatDate(c.from), to: formatDate(c.to) })}${c.filedThisYear ? ` · ${t("iqac.calendarFiled")}` : ""}${c.appliedOn ? ` · ${t("iqac.calendarApplied", { date: formatDate(c.appliedOn) })}` : ""}${c.noticed ? ` · ${[t("iqac.calendarNoticed"), c.lateUntil ? t("collegeDates.lateUntilSentence", { date: formatDate(c.lateUntil) }) : "", c.note].filter(Boolean).join(" ")}` : ""}`} />
+            ))}
+            {/* The councils that keep no usual days (29 Dec 2026): only what their notices say, named by the server in the reader's language. */}
+            {o.councilDates?.map((w) => (
+              <Row
+                key={w.code}
+                title={`${w.label} ${t("collegeDates.forSession", { session: `${w.session}-${String((w.session + 1) % 100).padStart(2, "0")}` })}`}
+                caption={[t("iqac.calendarDue", { from: formatDate(w.from), to: formatDate(w.to) }), w.lateUntil ? t("collegeDates.lateUntil", { date: formatDate(w.lateUntil) }) : "", w.appliedOn ? t("iqac.calendarApplied", { date: formatDate(w.appliedOn) }) : "", w.note].filter(Boolean).join(" · ")}
+              />
             ))}
             <Text variant="xs" tone="muted">
               {t("iqac.calendarCheck")}

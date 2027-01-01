@@ -12,6 +12,7 @@ import { EmptyState } from "@/components/ui/states";
 import { DirectoryControls } from "./controls";
 import { DirectoryMenu } from "./directory-menu";
 import { formatDate, formatDateKey } from "@/lib/dates";
+import { schoolZone } from "@/lib/school-zone";
 import { readJsonArray } from "@/lib/json";
 import { getT, getRelativeTime } from "@/lib/i18n/server";
 import { isDeliverableEmail } from "@/lib/login-name";
@@ -23,7 +24,12 @@ import { offeredDuties } from "@/lib/duties";
 import { pendingParentInvites } from "@/lib/parent-link";
 import { PersonLink } from "@/components/person-link";
 import { isGovernmentInstitution, offersStaffLeaving } from "@/lib/staff-leaving";
+import { openGuiding } from "@/lib/open-guiding";
+import { openTeaching } from "@/lib/open-teaching";
+import { GuidingLine } from "./guiding-line";
+import { TeachingLine } from "./teaching-line";
 import { dayKeyOf } from "@/lib/joining-day";
+import { TEACHERS_LIST_ROLES } from "@/lib/on-the-rolls";
 import { PageHeader } from "@/components/ui/page-header";
 import { birthdateElsewhereRows } from "@/lib/student-place";
 import { designationText } from "@/lib/said";
@@ -63,6 +69,7 @@ export default async function DirectoryPage({
     : null;
   const sort = params.sort === "recent" ? "recent" : "name";
   // The role chips by the institution's kind (4 Oct 2026): a college's six staff roles at a college, TEACHER elsewhere.
+  const zone = await schoolZone(ctx.schoolId);
   const kindRow = await db.school.findUnique({ where: { id: ctx.schoolId }, select: { kind: true, managementType: true } });
   const roleChips = SCHOOL_ROLES.filter((r) => (isCollegeKind(kindRow?.kind) ? r !== "TEACHER" : !isCollegeRole(r)));
   // The duties a college's streams offer its teachers (5 Oct 2026): the row menu's editor on a FACULTY or HOD.
@@ -172,6 +179,8 @@ export default async function DirectoryPage({
   // checked: the office where they study adds or changes their date of birth (decision 0012's amendment to point 32,
   // clause (h)), and the row's menu offers no such item. At a school not checked no row is marked.
   const birthdateElsewhere = await birthdateElsewhereRows(ctx.schoolId, members);
+  const staff = members.filter((m) => m.role !== "STUDENT").map((m) => m.id);
+  const [guiding, teaching] = await Promise.all([openGuiding(ctx.schoolId, staff), openTeaching(ctx.schoolId, staff)]);
 
   const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
   // The export is THE LIST ON SCREEN. Standing on "Left" and pressing Export
@@ -385,6 +394,9 @@ export default async function DirectoryPage({
                             {t("people.leavingOn", { date: formatDateKey(member.scheduledDeparture.leaveOnKey, { dateStyle: "medium" }) })}
                           </p>
                         )}
+                        {/* What another teacher has to take over, on the row of whoever has left or is about to. */}
+                        {(member.leftAt || member.scheduledDeparture) && guiding.has(member.id) && <GuidingLine guiding={guiding.get(member.id)!} />}
+                        {(member.leftAt || member.scheduledDeparture) && teaching.has(member.id) && <TeachingLine teaching={teaching.get(member.id)!} />}
                         {/* The name papers print, where it is not the one the row is called by: staff only; a pupil's is on their page. */}
                         {role !== "STUDENT" && member.user.name !== displayName && (
                           <p className="mt-0.5 text-xs text-fg-subtle" data-testid="legal-name">
@@ -435,6 +447,7 @@ export default async function DirectoryPage({
                         <DirectoryMenu
                           membershipId={member.id}
                           name={displayName}
+                          zone={zone}
                           isStudent={role === "STUDENT"}
                           college={isCollegeKind(kindRow?.kind)}
                           isSupport={role === "SUPPORT"}
@@ -464,7 +477,7 @@ export default async function DirectoryPage({
                                   professionalQualification: member.staffRecord?.professionalQualification ?? "",
                                   appointmentType: member.staffRecord?.appointmentType ?? "",
                                   appointedSubject: member.staffRecord?.appointedSubject ?? "",
-                                  ...(isCollegeKind(kindRow?.kind) ? { college: { checkInMinute: member.staffRecord?.checkInMinute ?? null, facultyRecord: member.facultyRecord } } : {}),
+                                  ...(isCollegeKind(kindRow?.kind) ? { college: { checkInMinute: member.staffRecord?.checkInMinute ?? null, ...(TEACHERS_LIST_ROLES.includes(role) ? {} : { staffGroup: member.staffRecord?.staffGroup ?? null }), facultyRecord: member.facultyRecord } } : {}),
                                 }
                           }
                           duties={isDutyRole(role) && isCollegeKind(kindRow?.kind) ? { held: parseDuties(member.dutiesJson), offered: dutiesOffered } : undefined}
@@ -472,6 +485,8 @@ export default async function DirectoryPage({
                           hasLeft={member.leftAt !== null}
                           staffLeaving={offersStaffLeaving(role)}
                           government={isGovernmentInstitution(kindRow?.managementType)}
+                          guiding={guiding.get(member.id)}
+                          teaching={teaching.get(member.id)}
                         />
                       )}
                     </div>

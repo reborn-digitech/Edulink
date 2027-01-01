@@ -28,13 +28,14 @@ async function read(of: Of, where: Prisma.GrievanceWhereInput, by: SeenBy): Prom
       orderBy: [{ filedAt: "desc" }, { id: "desc" }],
       select: {
         id: true, kind: true, status: true, filedAt: true, dueOn: true, resolvedAt: true,
+        steps: { where: { code: "WITHDRAWN", struckAt: null }, select: { at: true } },
         // The two steps by which an inquiry is over, and no other.
         caseFile: { select: { receivedAt: true, closedAt: true, steps: { where: { struckAt: null, code: { in: ["INQUIRY_ENDED", "CONCILIATION_SETTLED"] } }, select: { code: true, at: true } } } },
       },
     }),
   );
   const shown = by === "WHOLE" ? null : new Set(await notNamedIn({ schoolId: of.schoolId, userId: by.userId }, found.map((g) => g.id)));
-  return found.flatMap((g) => (shown && !shown.has(g.id) ? [] : [{ id: g.id, kind: g.kind, status: g.status, filedAt: g.filedAt, times: complaintTimes(g, g.caseFile, of.now, of.zone) }]));
+  return found.flatMap((g) => (shown && !shown.has(g.id) ? [] : [{ id: g.id, kind: g.kind, status: g.status, filedAt: g.filedAt, times: complaintTimes({ ...g, withdrawnAt: g.steps.at(-1)?.at }, g.caseFile, of.now, of.zone) }]));
 }
 const count = (rows: readonly Row[]) => ({ open: rows.filter((g) => g.times.waiting).length, late: rows.filter((g) => g.times.late).length });
 
@@ -64,12 +65,12 @@ export type MonthFigures = { filed: number; resolved: number; withinLimit: numbe
 /** `reference` and `nextOn` are those of a harassment or a ragging complaint's case: that it exists, and its next legal day. */
 export type DeskRow = Row & { reference: string | null; nextOn: string | null };
 /**
- * The grievance desk: the newest `most` complaints with every older one still waiting and those of the month asked for,
+ * The grievance desk: the newest `most` complaints with every older one still waiting or on appeal, and those of the month asked for,
  * and the month's figures over every row. Whoever is named in a case finds neither its row nor its number.
  */
-export async function deskComplaints(of: Of, by: { userId: string }, filedInMonth: { gte: Date; lt: Date }, most: number): Promise<{ rows: DeskRow[]; ordinary: MonthFigures; apart: ({ kind: "RAGGING" | "HARASSMENT" } & MonthFigures)[] }> {
+export async function deskComplaints(of: Of, by: { userId: string }, filedInMonth: { gte: Date; lt: Date }, most: number): Promise<{ rows: DeskRow[]; /** A case is never withdrawn here, so the ordinary ones alone count it. */ ordinary: MonthFigures & { withdrawn: number }; apart: ({ kind: "RAGGING" | "HARASSMENT" } & MonthFigures)[] }> {
   const newest = await db.grievance.findMany({ where: { schoolId: of.schoolId }, orderBy: [{ filedAt: "desc" }, { id: "desc" }], take: most, select: { id: true } });
-  const rows = await read(of, { OR: [{ id: { in: newest.map((g) => g.id) } }, { status: { in: ["OPEN", "ACKNOWLEDGED"] } }, { filedAt: filedInMonth }] }, by);
+  const rows = await read(of, { OR: [{ id: { in: newest.map((g) => g.id) } }, { status: { in: ["OPEN", "ACKNOWLEDGED", "ESCALATED"] } }, { filedAt: filedInMonth }] }, by);
   const cases = await forCaseDesk(() =>
     db.caseFile.findMany({
       where: { schoolId: of.schoolId, grievanceId: { in: rows.filter((g) => grievanceInquiryDays(g.kind) !== null).map((g) => g.id) } },
@@ -79,8 +80,9 @@ export async function deskComplaints(of: Of, by: { userId: string }, filedInMont
   const caseOf = new Map(cases.map((c) => [c.grievanceId, c]));
   const old = cases.filter((c) => pastItsYears(c, of.now)).flatMap((c) => c.grievanceId ?? []);
   const emptied = old.length > 0 ? await emptiedOf({ schoolId: of.schoolId, id: { in: old } }) : new Set<string>();
+  const inMonth = rows.filter((g) => g.filedAt >= filedInMonth.gte && g.filedAt < filedInMonth.lt);
   const month = (takes: (kind: string) => boolean): MonthFigures => {
-    const filed = rows.filter((g) => takes(g.kind) && g.filedAt >= filedInMonth.gte && g.filedAt < filedInMonth.lt);
+    const filed = inMonth.filter((g) => takes(g.kind));
     return {
       filed: filed.length,
       resolved: filed.filter((g) => g.status === "RESOLVED").length,
@@ -98,7 +100,7 @@ export async function deskComplaints(of: Of, by: { userId: string }, filedInMont
       if (emptied.has(g.id)) return [];
       return { ...g, reference: c?.reference ?? null, nextOn: (c && g.times.waiting && nextCaseDay(caseDays(c, c.steps, of.zone))?.dueOn) || null };
     }),
-    ordinary: month((kind) => grievanceInquiryDays(kind) === null),
+    ordinary: { ...month((kind) => grievanceInquiryDays(kind) === null), withdrawn: inMonth.filter((g) => g.status === "WITHDRAWN").length },
     apart: (["RAGGING", "HARASSMENT"] as const).map((kind) => ({ kind, ...month((k) => k === kind) })),
   };
 }

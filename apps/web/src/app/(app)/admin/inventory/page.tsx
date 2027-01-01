@@ -18,7 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /** The stores and the asset register at a glance: what is low, what moved last, who is waiting. */
 export default async function InventoryOverview({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  const { ctx, t, locale, on } = await inventoryGate();
+  const { ctx, t, locale, on, zone } = await inventoryGate();
   if (!on) return <ModuleOff page module="INVENTORY" t={t} />;
   const params = await searchParams;
   const s = await inventorySummary(ctx);
@@ -89,7 +89,7 @@ export default async function InventoryOverview({ searchParams }: { searchParams
                 <tbody className="divide-y divide-border">
                   {s.recentMovements.map((m) => (
                     <tr key={m.id}>
-                      <td className={TD}>{formatInZone(new Date(m.at), "Asia/Kolkata", { day: "numeric", month: "short" }, locale)}</td>
+                      <td className={TD}>{formatInZone(new Date(m.at), zone, { day: "numeric", month: "short" }, locale)}</td>
                       <td className={TD}>{m.itemName}</td>
                       <td className={TD}>{t(`inventory.kind${m.kind}`)}</td>
                       <td className={NUM}>{m.delta > 0 ? `+${m.delta}` : m.delta}</td>

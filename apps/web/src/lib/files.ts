@@ -16,7 +16,9 @@ import { hodStudents } from "./placement-internships";
 import { onEntry } from "./research-items";
 import { filesShownToHead } from "./visit-files";
 import { approvalFileFor } from "./approval-points";
+import { proofForNamed } from "./quality-plan";
 import { caseFileFor } from "./cases/access";
+import { readsComplaintPaper } from "./grievance-bench";
 
 /**
  * Per-file read authorisation.
@@ -52,7 +54,9 @@ export type FileAccess =
   // end meta-posting
   // figures (10 Oct 2026): a practice question's figure; shared, nothing personal, cached privately.
   | { allowed: true; kind: "quiz"; public: false }
-  | { allowed: true; kind: "assignment" | "submission" | "post" | "application" | "kyc" | "purchase" | "academics" | "scholarship" | "placement" | "iqac" | "case" | "conduct"; public: false }
+  | { allowed: true; kind: "assignment" | "submission" | "post" | "application" | "kyc" | "purchase" | "academics" | "scholarship" | "placement" | "iqac" | "case" | "conduct" | "office"; public: false }
+  // The staff's part of the second wave (26 Dec 2026): a person's own papers, the accounts office's, a photo of something broken.
+  | { allowed: true; kind: "staff" | "accounts" | "repair"; public: false }
   | { allowed: false; reason: "not-found" | "unauthenticated" | "forbidden" };
 
 const DENY: FileAccess = { allowed: false, reason: "not-found" };
@@ -131,6 +135,15 @@ export async function authorizeFileRead(
   if (ofCase === "YES") return { allowed: true, kind: "case", public: false };
   // An unfair-means case's paper (25 Dec 2026): opened at the case's own door alone, never here, whoever asks.
   if (await newColumnLookup(() => db.malpracticeStep.findFirst({ where: { fileId }, select: { id: true } }))) return session ? DENY : { allowed: false, reason: "unauthenticated" };
+  // So with a complaint's step, the safety register's paper, a committee's report and the public shelf (26 Dec 2026): each is
+  // opened at its own record's door, which knows who may (and, for the shelf, whether the paper is still up).
+  const atItsOwnDoor = await Promise.all([
+    newColumnLookup(() => db.grievanceStep.findFirst({ where: { fileId }, select: { id: true } })),
+    newColumnLookup(() => db.safetyEvent.findFirst({ where: { fileId }, select: { id: true } })),
+    newColumnLookup(() => db.committeeReport.findFirst({ where: { fileId }, select: { id: true } })),
+    newColumnLookup(() => db.publicPaper.findUnique({ where: { fileId }, select: { id: true } })),
+  ]);
+  if (atItsOwnDoor.some(Boolean)) return session ? DENY : { allowed: false, reason: "unauthenticated" };
 
   // ---- 1. school logo: effectively public (sign-in page, invitation emails)
   const logo = await db.school.findFirst({
@@ -292,6 +305,41 @@ export async function authorizeFileRead(
     return DENY;
   }
 
+  // ---- 2d-staff. the staff's part of the second wave (26 Dec 2026). A council's registration or a university's
+  // approval: the teacher it is about, the office and the principal. A gratuity nomination: the person who signed it,
+  // the office, the accounts office and the principal, as it names their family.
+  const credential = await db.teacherCredential.findFirst({ where: { fileId }, select: { schoolId: true, membership: { select: { userId: true } } } });
+  if (credential) {
+    if (credential.membership.userId === user.id) return { allowed: true, kind: "staff", public: false };
+    if ((role === "ADMIN" || role === "PRINCIPAL") && schoolId === credential.schoolId) return { allowed: true, kind: "staff", public: false };
+    return DENY;
+  }
+  const nomination = await db.gratuityNomination.findFirst({ where: { fileId }, select: { schoolId: true, membership: { select: { userId: true } } } });
+  if (nomination) {
+    if (nomination.membership.userId === user.id) return { allowed: true, kind: "staff", public: false };
+    if ((role === "ADMIN" || role === "PRINCIPAL" || role === "ACCOUNTS") && schoolId === nomination.schoolId) return { allowed: true, kind: "staff", public: false };
+    return DENY;
+  }
+  // An agency's monthly proofs, which may name its workers, and the fee authority's orders: the office, the accounts
+  // office and the principal. The auditor's paper: the quality coordinator too, who reports from it.
+  const agencyMonth = await db.labourAgencyMonth.findFirst({ where: { OR: [{ wagesProofFileId: fileId }, { insuranceProofFileId: fileId }] }, select: { schoolId: true } });
+  const feeOrder = agencyMonth ? null : await db.feeProposal.findFirst({ where: { OR: [{ interimFileId: fileId }, { orderFileId: fileId }] }, select: { schoolId: true } });
+  const auditedYear = agencyMonth || feeOrder ? null : await db.yearAccount.findFirst({ where: { fileId }, select: { schoolId: true } });
+  const ofAccounts = agencyMonth ?? feeOrder ?? auditedYear;
+  if (ofAccounts) {
+    if (schoolId !== ofAccounts.schoolId) return DENY;
+    if (role === "ADMIN" || role === "PRINCIPAL" || role === "ACCOUNTS" || (role === "IQAC" && auditedYear)) return { allowed: true, kind: "accounts", public: false };
+    return DENY;
+  }
+  // The photo on a request for a repair: who asked, who was given it, the office and the principal.
+  const repair = await db.serviceRequest.findFirst({ where: { fileId }, select: { schoolId: true, assignedMembershipId: true, askedBy: { select: { userId: true } } } });
+  if (repair) {
+    if (repair.askedBy.userId === user.id) return { allowed: true, kind: "repair", public: false };
+    if (!membershipId || schoolId !== repair.schoolId) return DENY;
+    if (role === "ADMIN" || role === "PRINCIPAL" || repair.assignedMembershipId === membershipId) return { allowed: true, kind: "repair", public: false };
+    return DENY;
+  }
+
   // ---- 2e. the college's academics (4 Oct 2026). A condonation's document:
   // the student who asked, the HOD of their programme's department, the
   // principal and the office. A course file's resource or question paper:
@@ -346,11 +394,11 @@ export async function authorizeFileRead(
   // ---- 2f. placement (4 Oct 2026). An offer letter: the student it is for,
   // a guardian who may see their PLACEMENT (always, for a minor), the host
   // college's cell (the TPO, the office, the principal) and a recruiter bound
-  // to the drive's company while the drive is live. An internship's report, its
+  // to the drive's company while the drive is live; the proof that they joined, the same people. An internship's report, its
   // certificate or a parent's declaration: the student, such a guardian, the supervising
   // faculty member, the college's TPO, office and principal, and a HOD who finds the
   // internship on their own list (hodStudents).
-  const letter = await db.offer.findFirst({ where: { letterFileId: fileId }, select: { schoolId: true, studentMembershipId: true, student: { select: { userId: true } }, drive: { select: { companyId: true, status: true } } } });
+  const letter = await db.offer.findFirst({ where: { OR: [{ letterFileId: fileId }, { joiningProofFileId: fileId }] }, select: { schoolId: true, studentMembershipId: true, student: { select: { userId: true } }, drive: { select: { companyId: true, status: true } } } });
   if (letter) {
     if (letter.student.userId === user.id) return { allowed: true, kind: "placement", public: false };
     if ((role === "TPO" || role === "ADMIN" || role === "PRINCIPAL") && schoolId === letter.schoolId) return { allowed: true, kind: "placement", public: false };
@@ -374,6 +422,61 @@ export async function authorizeFileRead(
     return DENY;
   }
 
+  // The proof of a claim for activity points (26 Dec 2026): the student's, the teacher's it waits for, and the college's
+  // office and principal.
+  const points = await newColumnLookup(() => db.activityPoint.findFirst({ where: { fileId }, select: { schoolId: true, teacherMembershipId: true, student: { select: { userId: true } } } }));
+  if (points) {
+    if (points.student.userId === user.id) return { allowed: true, kind: "academics", public: false };
+    if (schoolId === points.schoolId && (role === "ADMIN" || role === "PRINCIPAL" || (membershipId && points.teacherMembershipId === membershipId))) return { allowed: true, kind: "academics", public: false };
+    return DENY;
+  }
+  // ---- 2f-records. The records of 26 December 2026. A job found without a drive: whoever opens an offer letter at the
+  // student's own college. A students' project's report and an agency's certificate of field work: the students they are
+  // of, the teacher who guides or confirms, the head of a department of theirs and the office. An examination passed or an award won: the student,
+  // the quality cell and the office. An office letter: the office, the principal and the desk it is on. Nobody else.
+  const outside = await newColumnLookup(() => db.outsideJob.findFirst({ where: { proofFileId: fileId }, select: { schoolId: true, studentMembershipId: true, removedAt: true, student: { select: { userId: true } } } }));
+  if (outside) {
+    if ((role === "TPO" || role === "ADMIN" || role === "PRINCIPAL") && schoolId === outside.schoolId) return { allowed: true, kind: "placement", public: false };
+    // Taken off as wrong, it may be another student's paper: the college's cell alone opens it.
+    if (outside.removedAt) return DENY;
+    if (outside.student.userId === user.id) return { allowed: true, kind: "placement", public: false };
+    if (await placementGuardian(user.id, outside.studentMembershipId)) return { allowed: true, kind: "placement", public: false };
+    return DENY;
+  }
+  /** Whether a head finds any of these students on their own list, as for an internship above. */
+  const headOfAny = async (studentIds: readonly string[]): Promise<boolean> => {
+    if (role !== "HOD" || !schoolId || !membershipId) return false;
+    const own = await hodStudents({ schoolId, membershipId, role });
+    return !own || studentIds.some((id) => own.has(id));
+  };
+  const project = await newColumnLookup(() => db.project.findFirst({ where: { reportFileId: fileId }, select: { schoolId: true, guideMembershipId: true, studentMembershipIds: true } }));
+  if (project) {
+    if (schoolId !== project.schoolId || !membershipId) return DENY;
+    if (role === "TPO" || role === "ADMIN" || role === "PRINCIPAL") return { allowed: true, kind: "academics", public: false };
+    const students = readJsonArray<string>(project.studentMembershipIds);
+    if (project.guideMembershipId === membershipId || (role === "STUDENT" && students.includes(membershipId)) || (await headOfAny(students))) return { allowed: true, kind: "academics", public: false };
+    return DENY;
+  }
+  const fieldWork = await newColumnLookup(() => db.fieldPlacement.findFirst({ where: { certificateFileId: fileId }, select: { schoolId: true, teacherMembershipId: true, studentMembershipId: true, student: { select: { userId: true } } } }));
+  if (fieldWork) {
+    if (fieldWork.student.userId === user.id) return { allowed: true, kind: "academics", public: false };
+    if (schoolId !== fieldWork.schoolId || !membershipId) return DENY;
+    if (role === "ADMIN" || role === "PRINCIPAL" || fieldWork.teacherMembershipId === membershipId || (await headOfAny([fieldWork.studentMembershipId]))) return { allowed: true, kind: "academics", public: false };
+    return DENY;
+  }
+  const won = await newColumnLookup(() => db.studentAchievement.findFirst({ where: { fileId }, select: { schoolId: true } }));
+  if (won) {
+    if ((role === "IQAC" || role === "ADMIN" || role === "PRINCIPAL") && schoolId === won.schoolId) return { allowed: true, kind: "iqac", public: false };
+    // A team's certificate stands on the row of each member.
+    if (await db.studentAchievement.count({ where: { fileId, student: { userId: user.id } } })) return { allowed: true, kind: "iqac", public: false };
+    return DENY;
+  }
+  const letterOf = await newColumnLookup(() => db.letter.findFirst({ where: { fileId }, select: { schoolId: true, deskMembershipId: true } }));
+  if (letterOf) {
+    if (schoolId !== letterOf.schoolId || !membershipId) return DENY;
+    return role === "ADMIN" || role === "PRINCIPAL" || letterOf.deskMembershipId === membershipId ? { allowed: true, kind: "office", public: false } : DENY;
+  }
+
   // The code of conduct as a file (24 Dec 2026): the whole college reads it, every role.
   const conduct = await db.conductCode.findFirst({ where: { fileId }, select: { schoolId: true } });
   if (conduct) return membershipId && schoolId === conduct.schoolId ? { allowed: true, kind: "conduct", public: false } : DENY;
@@ -394,13 +497,19 @@ export async function authorizeFileRead(
     if (role === "FACULTY" && membershipId && schoolId === iqacFile.schoolId && iqacFile.purpose === "RESEARCH" && (await db.researchItem.count({ where: { schoolId, fileId, OR: onEntry([membershipId]) } })) > 0) return { allowed: true, kind: "iqac", public: false };
     // And a file that the coordinator named on a visit of the head's own department, for as long as the line stands (visit-files.ts).
     if (role === "HOD" && membershipId && schoolId === iqacFile.schoolId && (await filesShownToHead({ schoolId, membershipId, userId: user.id }, [iqacFile.id])).has(iqacFile.id)) return { allowed: true, kind: "iqac", public: false };
-    // A grievance's attachment is the office's and the head's alone, as its words are.
+    // A grievance's attachment is read by whoever reads its words: the office, the head and the grievance committee, and never whom it is about (grievance-bench.ts).
+    if (iqacFile.purpose === "GRIEVANCE" && schoolId === iqacFile.schoolId && membershipId) {
+      const reads = await readsComplaintPaper({ schoolId, userId: user.id, membershipId, role: role ?? "" }, fileId);
+      if (reads !== null) return reads ? { allowed: true, kind: "iqac", public: false } : DENY;
+    }
     if ((role === "ADMIN" || role === "PRINCIPAL") && schoolId === iqacFile.schoolId) return { allowed: true, kind: "iqac", public: false };
     // So are the minutes of an ICC or anti-ragging committee's meeting (TA-304), whatever purpose the file was first registered under.
     if (role === "IQAC" && iqacFile.purpose !== "GRIEVANCE" && schoolId === iqacFile.schoolId && !(await confidentialMinutes(iqacFile.schoolId, [fileId])).has(fileId)) return { allowed: true, kind: "iqac", public: false };
     // A paper of the approvals register (24 Dec 2026): a council's letter, a reply, a receipt, a visit's report. The desk
     // and the uploader above; and whoever is named on an open point, of any staff role, that point's letter and reply.
     if (iqacFile.purpose === "APPROVAL" && schoolId === iqacFile.schoolId && (await approvalFileFor(fileId, session))) return { allowed: true, kind: "iqac", public: false };
+    // The proof beside a goal or a finding: whoever is named on it now, when somebody named before them sent the paper (29 Dec 2026).
+    if (iqacFile.purpose === "ACTIVITY" && membershipId && schoolId === iqacFile.schoolId && (await proofForNamed(fileId, schoolId, membershipId))) return { allowed: true, kind: "iqac", public: false };
     return DENY;
   }
 

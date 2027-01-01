@@ -13,6 +13,7 @@ import { PageHeader } from "@/components/ui/page-header";
 import { Card, CardBody } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { SelectField, TextField } from "@/components/ui/field";
+import { BESIDE_BOX } from "@/components/ui/field-class";
 import { EmptyState } from "@/components/ui/states";
 import { ModuleOff } from "@/components/module-off";
 import { DeskNav, IqacFlash, keyed } from "@/components/iqac/parts";
@@ -110,7 +111,7 @@ export default async function CouncilPage({ params, searchParams }: { params: Pr
         <>
           <Card>
             <CardBody className="pt-5">
-              <form method="get" action={here} className="grid gap-3 sm:grid-cols-4 sm:items-end">
+              <form method="get" action={here} className="grid gap-3 sm:grid-cols-4 sm:items-start">
                 <TextField name="year" type="number" min={2000} max={2100} label={t("iqac.yearField")} hint={t("iqac.yearHint")} defaultValue={view.year} />
                 {kind === "NBA_SAR" ? (
                   <SelectField name="departmentId" label={t("councilFilings.departmentField")} defaultValue={view.departmentId ?? ""}>
@@ -121,13 +122,13 @@ export default async function CouncilPage({ params, searchParams }: { params: Pr
                     ))}
                   </SelectField>
                 ) : null}
-                <Button type="submit" variant="secondary">
+                <Button type="submit" variant="secondary" className={BESIDE_BOX}>
                   {t("councilFilings.showButton")}
                 </Button>
               </form>
             </CardBody>
           </Card>
-          {insights ? <NbaInsightsSection t={t} insights={insights} role={ctx.role} locale={locale} simulatorHref={`/iqac/simulator?kind=nba&year=${view.year}${of}`} /> : null}
+          {insights ? <NbaInsightsSection t={t} insights={insights} role={ctx.role} locale={locale} zone={await schoolZone(ctx.schoolId)} simulatorHref={`/iqac/simulator?kind=nba&year=${view.year}${of}`} /> : null}
           <CouncilWorksheet t={t} locale={locale} zone={await schoolZone(ctx.schoolId)} view={view} back={back} />
         </>
       )}

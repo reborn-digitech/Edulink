@@ -45,7 +45,7 @@ export function NbaSetUpForm({ t, view, departments }: { t: Translate; view: Cou
       <CardHeader title={t("nbaReport.page.setUpTitle")} description={t("nbaReport.page.setUpIntro")} />
       <CardBody>
         <details open={!setUpDone}>
-          <summary className="flex min-h-11 cursor-pointer items-center text-sm font-medium text-accent-strong">{t("nbaReport.page.setUpOpen")}</summary>
+          <summary className="min-h-11 cursor-pointer py-2.5 text-sm font-medium text-accent-strong">{t("nbaReport.page.setUpOpen")}</summary>
           <ActionForm key={storedMark(JSON.stringify(setUp), format)} action={saveNbaSetUpAction} className="space-y-5 pt-2">
             <input type="hidden" name="programmeId" value={scope} />
             <input type="hidden" name="year" value={view.year} />

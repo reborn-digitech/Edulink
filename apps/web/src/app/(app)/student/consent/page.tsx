@@ -4,6 +4,7 @@ import { requireRole } from "@/lib/tenancy";
 import { myStudentConsent } from "@/lib/student-consent";
 import { waitingClaimsForStudent } from "@/lib/guardian-claims";
 import { formatDate } from "@/lib/dates";
+import { schoolZone } from "@/lib/school-zone";
 import { getRelativeTime, getT } from "@/lib/i18n/server";
 import { PageHeader } from "@/components/ui/page-header";
 import { birthdateNotOnRecordText } from "@/components/birthdate-not-on-record";
@@ -33,6 +34,7 @@ export default async function ConsentPage() {
   const t = await getT();
   const relativeTime = await getRelativeTime();
   const [view, claims] = await Promise.all([myStudentConsent(ctx), waitingClaimsForStudent(ctx)]);
+  const zone = await schoolZone(ctx.schoolId);
   const names = view.guardians.map((g) => g.name).join(", ");
   return (
     <div className="mx-auto max-w-2xl space-y-5">
@@ -72,7 +74,7 @@ export default async function ConsentPage() {
               <CardHeader
                 icon={<UsersIcon weight="duotone" className="size-5" />}
                 title={guardian.name}
-                description={[t(RELATION_KEY[guardian.relation]), t("people.familyLinkSince", { date: formatDate(guardian.since) })].join(" · ")}
+                description={[t(RELATION_KEY[guardian.relation]), t("people.familyLinkSince", { date: formatDate(guardian.since, zone) })].join(" · ")}
               />
               <CardBody>
                 <ul className="divide-y divide-border">

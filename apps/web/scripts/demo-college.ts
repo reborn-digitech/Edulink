@@ -345,7 +345,8 @@ async function buildAcademics(college: College, people: People) {
     const offering = await db.courseOffering.upsert({ where: { termId_courseId_divisionId: { termId: current.id, courseId: c.id, divisionId: divisions[divKey]!.id } }, create: { schoolId: s, termId: current.id, courseId: c.id, divisionId: divisions[divKey]!.id, ...data }, update: {}, select: { id: true } });
     const slots: { id: string; weekday: number; bell: number }[] = [];
     for (const [weekday, bell] of hours) {
-      const slot = await db.offeringSlot.upsert({ where: { offeringId_weekday_periodId: { offeringId: offering.id, weekday, periodId: bells[bell - 1]!.id } }, create: { schoolId: s, offeringId: offering.id, weekday, periodId: bells[bell - 1]!.id, kind: code === "PHY302" && weekday === 6 ? "LAB" : "LECTURE" }, update: {}, select: { id: true } });
+      const at = { offeringId: offering.id, weekday, periodId: bells[bell - 1]!.id };
+      const slot = (await db.offeringSlot.findFirst({ where: at, select: { id: true } })) ?? (await db.offeringSlot.create({ data: { schoolId: s, ...at, kind: code === "PHY302" && weekday === 6 ? "LAB" : "LECTURE" }, select: { id: true } }));
       slots.push({ id: slot.id, weekday, bell });
     }
     const roster = students.filter((st) => divisionOf(st) === divKey);

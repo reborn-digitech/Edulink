@@ -88,6 +88,83 @@ describe("a student's voice on the phone (the IQAC module, 4 Oct 2026)", () => {
     expect(screen.getByText(/must end within 90 days/)).toBeTruthy();
   });
 
+  describe("a complaint step by step (24 Dec 2026)", () => {
+    const step = (id: string, over: Record<string, unknown> = {}) => ({ id, code: "ADDED", side: "STUDENT", on: "2026-10-08", forOn: null, forTime: null, note: "ZZ my receipt", paper: false, decision: false, struck: null, canTakeBack: false, ...over });
+    const g = { id: "g2", kind: "FEES", text: "ZZ My scholarship was not shown.", status: "OPEN", filedAt: "2026-10-01T05:00:00.000Z", dueOn: "2030-10-20", overdue: false, response: "", escalatedAt: null, open: true, mayAppeal: false, appealBy: null, appeal: null, question: null, withdrawnOn: null, steps: [] as unknown[] };
+    const mountOne = (first: Record<string, unknown>, next: Record<string, unknown> = first) => {
+      const answer = () => json(voice({ surveys: [], grievances: [{ ...g, ...next }] }));
+      return mountStaff(<VoiceScreen />, "STUDENT", { "GET /api/v1/voice": () => json({ ...voice({ surveys: [], grievances: [{ ...g, ...first }] }), ombudsperson: { name: "ZZ Dr Rao", contact: "ombuds@zz.invalid", university: "ZZ University", termFrom: null, termTo: "2026-06-30" } }), "POST /api/v1/voice/grievances/g2/add": answer, "POST /api/v1/voice/grievances/g2/withdraw": answer, "POST /api/v1/voice/grievances/g2/take-back": answer }, { me: atCollege("STUDENT", ["ACADEMICS", "IQAC"]) });
+    };
+
+    it("answers the college's question, and withdraws", async () => {
+      const asked = step("s1", { code: "ASKED", side: "COLLEGE", note: "ZZ Which term?", forOn: "2026-10-12" });
+      const { calls } = await mountOne({ question: { text: "ZZ Which term?", answerBy: "2026-10-12" }, steps: [asked] }, { steps: [asked, step("s2", { code: "ANSWERED", note: "ZZ the second", canTakeBack: true })] });
+      expect(await screen.findByText("The college waits for an answer by 12/10/2026.")).toBeTruthy();
+      expect(screen.getByText("The college's question \u00b7 08/10/2026 \u00b7 answer by 12/10/2026")).toBeTruthy();
+      expect(screen.getByText("ZZ Dr Rao, ZZ University")).toBeTruthy();
+      expect(screen.getByText("This term ended on 30/06/2026.")).toBeTruthy();
+      await fireEvent.changeText(screen.getByLabelText("Your answer"), "ZZ the second");
+      await fireEvent.press(screen.getByRole("button", { name: "Send the answer" }));
+      expect(await screen.findByText("ZZ the second")).toBeTruthy();
+      expect(calls().find((c) => c.line === "POST /api/v1/voice/grievances/g2/add")?.body).toEqual({ text: "ZZ the second", fileId: null, answer: true });
+      expect(screen.queryByLabelText("Your answer")).toBeNull();
+      await fireEvent.press(screen.getByRole("button", { name: "Withdraw this complaint" }));
+      expect(screen.getByText(/You can open it again until 20\/10\/2030/)).toBeTruthy();
+      await fireEvent.press(screen.getByRole("button", { name: "Withdraw it" }));
+      await waitFor(() => expect(calls().find((c) => c.line === "POST /api/v1/voice/grievances/g2/withdraw")?.body).toEqual({ note: "" }));
+    });
+
+    it("shows a withdrawn complaint as withdrawn, and opens it again", async () => {
+      const { calls } = await mountOne({ status: "RESOLVED", open: false, withdrawnOn: "2026-10-08", steps: [step("s3", { code: "WITHDRAWN", note: "", canTakeBack: true })] }, { steps: [step("s3", { code: "WITHDRAWN", note: "", struck: { on: "2026-10-09", reason: "" } })] });
+      expect(await screen.findByText(/^Withdrawn/)).toBeTruthy();
+      for (const name of ["Take it to the Ombudsperson", "Add facts or a paper"]) expect(screen.queryByRole("button", { name })).toBeNull();
+      await fireEvent.press(screen.getByRole("button", { name: "Open it again" }));
+      await fireEvent.press(screen.getAllByRole("button", { name: "Open it again" })[1]!);
+      expect(await screen.findByText("Taken back on 09/10/2026.")).toBeTruthy();
+      expect(calls().find((c) => c.line === "POST /api/v1/voice/grievances/g2/take-back")?.body).toEqual({ stepId: "s3", note: "" });
+    });
+
+    it("keeps the first reply beside the decision, and offers no appeal once its days are over", async () => {
+      await mountOne({ status: "RESOLVED", open: false, response: "ZZ last words", mayAppeal: false, appealBy: "2026-10-23", steps: [step("s4", { code: "REPLY", side: "COLLEGE", note: "ZZ first words" }), step("s5", { code: "REPLY", side: "COLLEGE", note: "ZZ last words", decision: true })] });
+      expect(await screen.findByText("ZZ first words")).toBeTruthy();
+      expect(screen.getByText("The decision \u00b7 08/10/2026")).toBeTruthy();
+      expect(screen.getAllByText(/ZZ last words/)).toHaveLength(1);
+      expect(screen.getByText(/fifteen days to appeal ended on 23\/10\/2026/)).toBeTruthy();
+      expect(screen.queryByRole("button", { name: "Take it to the Ombudsperson" })).toBeNull();
+    });
+  });
+
+  describe("whom an ordinary complaint is about (24 December 2026)", () => {
+    const aboutPeople = [{ membershipId: "p1", name: "ZZ Head", post: "PRINCIPAL", reads: true }, { membershipId: "c1", name: "ZZ Cell", post: "CELL", reads: false }];
+    const g = { id: "g9", kind: "OTHER", kindExact: "PAPERS_WITHHELD", text: "ZZ My papers.", status: "OPEN", filedAt: "2026-10-01T05:00:00.000Z", dueOn: "2030-10-20", overdue: false, response: "", escalatedAt: null, open: true, mayAppeal: false, appealBy: null, appeal: null, question: null, withdrawnOn: null, steps: [], about: { asked: false, membershipIds: [] } };
+
+    it("is asked in the form, and the answer goes with it", async () => {
+      const { calls } = await mountStaff(<VoiceScreen />, "STUDENT", { "GET /api/v1/voice": () => json({ ...voice({ surveys: [] }), aboutPeople }), "POST /api/v1/voice/grievances": () => json({ ...voice({ surveys: [], grievances: [g] }), aboutPeople }) }, { me: atCollege("STUDENT", ["ACADEMICS", "IQAC"]) });
+      await fireEvent.press(await screen.findByRole("radio", { name: "Certificates or papers held back" }));
+      await fireEvent.changeText(screen.getByLabelText("What happened, and what you would like done"), "ZZ My papers are held back.");
+      expect(screen.getByRole("button", { name: "Send to the committee" })).toBeDisabled();
+      await fireEvent.press(screen.getByRole("checkbox", { name: /ZZ Head/ }));
+      expect(screen.getByText(/You have ticked everybody at the college who could work on this/)).toBeTruthy();
+      await fireEvent.press(screen.getByRole("button", { name: "Send to the committee" }));
+      await waitFor(() => expect(calls().find((c) => c.line === "POST /api/v1/voice/grievances")?.body).toEqual({ kind: "PAPERS_WITHHELD", text: "ZZ My papers are held back.", fileId: null, anonymousToStaff: false, about: [{ membershipId: "p1", name: "" }], noneOfThese: false }));
+    });
+
+    it("is answered later on the complaint, and who speaks for the student is sent", async () => {
+      const answer = () => json({ ...voice({ surveys: [], grievances: [{ ...g, about: { asked: true, membershipIds: [] } }] }), aboutPeople });
+      const { calls } = await mountStaff(<VoiceScreen />, "STUDENT", { "GET /api/v1/voice": () => json({ ...voice({ surveys: [], grievances: [g] }), aboutPeople }), "POST /api/v1/voice/grievances/g9/about": answer, "POST /api/v1/voice/grievances/g9/add": answer }, { me: atCollege("STUDENT", ["ACADEMICS", "IQAC"]) });
+      await fireEvent.press(await screen.findByRole("button", { name: "Say whom it is about" }));
+      // The form above asks the same of a new complaint; the last one is this complaint's.
+      await fireEvent.press(screen.getAllByRole("checkbox", { name: "None of these" }).at(-1)!);
+      await fireEvent.press(screen.getByRole("button", { name: "Send my answer" }));
+      await waitFor(() => expect(calls().find((c) => c.line === "POST /api/v1/voice/grievances/g9/about")?.body).toEqual({ membershipIds: [], noneOfThese: true }));
+      expect(await screen.findByRole("button", { name: "Change whom it is about" })).toBeTruthy();
+      await fireEvent.press(screen.getByRole("button", { name: "Say who speaks for you at a hearing" }));
+      await fireEvent.changeText(screen.getByLabelText("Who it is, and how you know them"), "ZZ My brother");
+      await fireEvent.press(screen.getByRole("button", { name: "Send this" }));
+      await waitFor(() => expect(calls().find((c) => c.line === "POST /api/v1/voice/grievances/g9/add")?.body).toEqual({ text: "ZZ My brother", fileId: null, answer: false, representative: true }));
+    });
+  });
+
   it("offers an alumnus the alumni survey and no grievance line", async () => {
     await mountStaff(<VoiceScreen />, "ALUMNUS", { "GET /api/v1/voice": () => json(voice({ surveys: [{ ...SSS, id: "al1", kind: "ALUMNI", title: "ZZ Alumni survey 2026" }], canFileGrievance: false })) }, { me: atCollege("ALUMNUS", ["ALUMNI", "IQAC"]) });
     expect(await screen.findByText("ZZ Alumni survey 2026")).toBeTruthy();
@@ -158,6 +235,13 @@ describe("the IQAC coordinator's home on the phone (4 Oct 2026)", () => {
     await mountStaff(<IqacHome />, "IQAC", { "GET /api/v1/iqac/overview": () => json({ ...overview, calendar }) }, { me: atCollege("IQAC", ["ACADEMICS", "IQAC"]) });
     expect(await screen.findByText(/ · Applied on 12\/01\/2027$/)).toBeTruthy();
     expect(screen.getAllByText(/Applied on/)).toHaveLength(1);
+  });
+
+  it("the councils that keep no usual days stand by their notices, with the session and the last day against a late charge (COUNCIL-09)", async () => {
+    const councilDates = [{ code: "BCI_YEARLY", council: "BCI", label: "ZZ the Bar Council's application", source: "https://example.test/", from: "2026-12-01", to: "2026-12-31", lateUntil: "2027-01-15", session: 2027, note: "ZZ notice 7", appliedOn: null }];
+    await mountStaff(<IqacHome />, "IQAC", { "GET /api/v1/iqac/overview": () => json({ ...overview, councilDates }) }, { me: atCollege("IQAC", ["ACADEMICS", "IQAC"]) });
+    expect(await screen.findByText("ZZ the Bar Council's application for 2027-28")).toBeTruthy();
+    expect(screen.getByText("01/12/2026 to 31/12/2026 · with a late charge until 15/01/2027 · ZZ notice 7")).toBeTruthy();
   });
 
   it("shows the predicted CGPA, the band, the distance to the next and the cheapest metric, never as a promise", async () => {

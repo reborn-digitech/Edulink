@@ -44,6 +44,9 @@ import { requireApiUser } from "@/lib/tenancy";
 import { getT } from "@/lib/i18n/server";
 import { answerForm } from "@/lib/form-action";
 import { RuleRefusal } from "@/lib/rule-refusal";
+import { afterResponse } from "@/lib/after-response";
+import { isDateKey, zonedStartOfDay } from "@/lib/dates";
+import { schoolZone } from "@/lib/school-zone";
 import type { FieldMap, FormState } from "@/lib/form-state";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
 import type { ActiveContext } from "@/lib/session";
@@ -88,15 +91,16 @@ const rupees = (formData: FormData, name: string) => {
   const v = str(formData, name);
   return v === "" ? 0 : (parseRupees(v) ?? NaN);
 };
-/** A datetime-local field (the college's clock, IST) as an ISO instant. */
-const instant = (formData: FormData, name: string) => {
+/** A datetime-local field, on the college's own clock, as an ISO instant. */
+const instant = (formData: FormData, name: string, zone: string) => {
   const v = str(formData, name);
   if (!v) return null;
-  const d = new Date(`${v}${v.length === 16 ? ":00" : ""}+05:30`);
-  return Number.isNaN(d.getTime()) ? "bad" : d.toISOString();
+  const m = /^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})(?::\d{2})?$/.exec(v);
+  if (!m || !isDateKey(m[1]!) || Number(m[2]) > 23 || Number(m[3]) > 59) return "bad";
+  return new Date(zonedStartOfDay(m[1]!, zone).getTime() + (Number(m[2]) * 60 + Number(m[3])) * 60_000).toISOString();
 };
 
-type Done = TranslationKey | { key: TranslationKey; vars: Record<string, string | number> } | { text: string; stays?: boolean } | null;
+type Done = TranslationKey | { key: TranslationKey; vars: Record<string, string | number> } | { key: TranslationKey; note: { key: TranslationKey; vars: Record<string, string | number> } } | { text: string; stays?: boolean } | null;
 /** A form the action could not read: the box it is about when the action knows it, the schema's error as the cause when it came from one (lib/form-state.ts reads both). */
 class FormError extends Error {
   override name = "FormError";
@@ -123,9 +127,9 @@ function parsed<T>(result: { success: true; data: T } | { success: false; error?
   return result.data;
 }
 
-function sessionInput(formData: FormData) {
-  const opens = instant(formData, "formOpensAt");
-  const closes = instant(formData, "formClosesAt");
+function sessionInput(formData: FormData, zone: string) {
+  const opens = instant(formData, "formOpensAt", zone);
+  const closes = instant(formData, "formClosesAt", zone);
   if (opens === "bad" || closes === "bad") throw new FormError(opens === "bad" ? "formOpensAt" : "formClosesAt");
   const slabs = [1, 2, 3]
     .map((i) => ({ fromDateKey: str(formData, `slabFrom${i}`), paise: rupees(formData, `slabFee${i}`) }))
@@ -167,7 +171,7 @@ export async function createSessionAction(previous: FormState, formData: FormDat
     formData,
     async () => {
       const ctx = await requireApiUser();
-      const input = sessionInput(formData);
+      const input = sessionInput(formData, await schoolZone(ctx.schoolId));
       await createSession(ctx, input);
       return { key: "examCell.sessionCreated", vars: { name: input.name } };
     },
@@ -177,7 +181,7 @@ export async function createSessionAction(previous: FormState, formData: FormDat
 
 export async function updateSessionAction(previous: FormState, formData: FormData): Promise<FormState> {
   return run(previous, formData, async (ctx) => {
-    await updateSession(ctx, str(formData, "sessionId"), sessionInput(formData));
+    await updateSession(ctx, str(formData, "sessionId"), sessionInput(formData, await schoolZone(ctx.schoolId)));
     return "examCell.sessionSaved";
   });
 }
@@ -243,10 +247,12 @@ export async function takeLatePaperBackAction(previous: FormState, formData: For
 
 export async function saveScheduleAction(previous: FormState, formData: FormData): Promise<FormState> {
   return run(previous, formData, async (ctx) => {
-    const at = instant(formData, "at");
+    const at = instant(formData, "at", await schoolZone(ctx.schoolId));
     if (!at || at === "bad") throw new FormError();
     const r = await saveSchedule(ctx, str(formData, "sessionId"), parsed(examScheduleSaveSchema.safeParse({ courseId: str(formData, "courseId"), at, durationMin: num(formData, "durationMin") || 180 })));
-    return r.count ? "examCell.scheduleSavedUnseated" : "examCell.scheduleSaved";
+    const key = r.count ? "examCell.scheduleSavedUnseated" : "examCell.scheduleSaved";
+    // The move stands; whoever now has two duties at once is named, and that stays on the page.
+    return r.clashes ? { key, note: { key: "examCell.scheduleDutyClash", vars: { people: [...new Set(r.clashes.map((x) => x.name))].join(", ") } } } : key;
   });
 }
 
@@ -372,7 +378,7 @@ export async function unfairStepAction(previous: FormState, formData: FormData):
 
 export async function unfairStrikeAction(previous: FormState, formData: FormData): Promise<FormState> {
   return run(previous, formData, async (ctx) => {
-    await writeUnfair(ctx, str(formData, "malpracticeId"), parsed(unfairWriteSchema.safeParse({ act: "STRIKE", stepId: str(formData, "stepId"), reason: str(formData, "reason") })));
+    await writeUnfair(ctx, str(formData, "malpracticeId"), parsed(unfairWriteSchema.safeParse({ act: "STRIKE", stepId: str(formData, "stepId"), reason: str(formData, "reason"), otherStudent: str(formData, "otherStudent") === "yes" || undefined })));
     return "examCell.unfairStruck";
   });
 }
@@ -445,7 +451,7 @@ export async function importMarksAction(previous: FormState, formData: FormData)
 export async function seatNumbersAction(previous: FormState, formData: FormData): Promise<FormState> {
   return run(previous, formData, async (ctx) => {
     const input = parsed(examSeatNumbersSchema.safeParse({ text: str(formData, "text") }));
-    const r = await saveSeatNumbers(ctx, str(formData, "sessionId"), input.text);
+    const r = await saveSeatNumbers(ctx, str(formData, "sessionId"), input.text, { defer: afterResponse("exam.seatNumbers") });
     return { text: seatNumbersReport(await getT(), r), stays: r.refused.length > 0 };
   });
 }
@@ -600,14 +606,16 @@ export async function convocationAction(previous: FormState, formData: FormData)
   return run(previous, formData, async (ctx) => {
     const input = parsed(convocationBuildSchema.safeParse({ year: num(formData, "year"), finalize: str(formData, "finalize") === "1" }));
     const r = await buildConvocation(ctx, input);
-    return { key: "examCell.convocationBuilt", vars: { count: r.count ?? 0 } };
+    const left = r.leftOut?.map((x) => `${x.name} (${x.track}: ${x.earned}/${x.asked})`).join(", ");
+    return { key: "examCell.convocationBuilt", vars: { count: r.count ?? 0 }, ...(left ? { note: { key: "examCell.convocationLeftOut" as const, vars: { names: left } } } : {}) };
   });
 }
 
 export async function signatureAction(previous: FormState, formData: FormData): Promise<FormState> {
   return run(previous, formData, async (ctx) => {
     const file = formData.get("image");
-    if (!(file instanceof File) || file.size === 0 || file.type !== "image/png") throw new FormError();
+    if (!(file instanceof File) || file.size === 0) throw new FormError();
+    if (file.type !== "image/png") throw new RuleRefusal("examCell.refuseSignatureFile", 422, undefined, "image");
     const url = `data:image/png;base64,${Buffer.from(await file.arrayBuffer()).toString("base64")}`;
     await saveControllerSignature(ctx, url);
     return "examCell.signatureSaved";
@@ -663,7 +671,7 @@ export async function submitPaperAction(previous: FormState, formData: FormData)
       .map(([question, co, marks]) => ({ question: question!, co: co!, marks: Number(marks) }));
     await submitPaper(ctx, str(formData, "paperId"), { fileName: file.name.slice(0, 120), mime: "application/pdf", dataBase64: Buffer.from(await file.arrayBuffer()).toString("base64"), coMap });
     return "examCell.paperSubmitted";
-  });
+  }, { dataBase64: "file" });
 }
 
 /* ------------------------------------------------------- the student's own */

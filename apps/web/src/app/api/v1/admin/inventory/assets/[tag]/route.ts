@@ -9,7 +9,7 @@ type Params = { params: Promise<{ tag: string }> };
 /** GET /api/v1/admin/inventory/assets/{tag} — one asset and what has happened to it. */
 export async function GET(_request: Request, { params }: Params) {
   try {
-    const ctx = await requireApiRole("ADMIN", "PRINCIPAL", "ACCOUNTS");
+    const ctx = await requireApiRole("ADMIN", "PRINCIPAL", "ACCOUNTS", "IQAC");
     const { tag } = await params;
     return ok(assetDetailSchema.parse(await assetDetail(ctx, decodeURIComponent(tag))));
   } catch (error) {

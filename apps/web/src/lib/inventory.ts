@@ -74,6 +74,13 @@ type Tx = typeof db;
 /** The office, and at a college the accounts desk: who writes here. */
 const keeps = (role: string | null) => role === "ADMIN" || role === "ACCOUNTS";
 
+/** Who reads the asset register: the office's readers, and a college's quality coordinator, for equipment by laboratory (CAMPUS-14). */
+async function assetReader(ctx: ActiveContext): Promise<Office> {
+  if (ctx.role !== "IQAC" || !ctx.schoolId || !ctx.membershipId) return office(ctx, false);
+  await assertModuleOn(ctx.schoolId, "INVENTORY");
+  return ctx as Office;
+}
+
 async function office(ctx: ActiveContext, write: boolean): Promise<Office> {
   // At a college the ACCOUNTS desk keeps this with the office (4 Oct 2026); the principal reads.
   const roles: Role[] = write ? ["ADMIN", "ACCOUNTS"] : ["ADMIN", "PRINCIPAL", "ACCOUNTS"];
@@ -752,7 +759,7 @@ async function* assetBatches(schoolId: string, filter: AssetFilter, asOf: string
 }
 
 export async function listAssets(ctx: ActiveContext, { location, ...rest }: { status?: AssetStatus; location?: string; q?: string } = {}): Promise<{ assets: AssetView[]; total: number; asOf: string; costPaise: number; bookValuePaise: number; canEdit: boolean }> {
-  const caller = await office(ctx, false);
+  const caller = await assetReader(ctx);
   const tz = await zoneOf(caller.schoolId);
   const asOf = todayKey(tz);
   const filter: AssetFilter = { ...rest, ...(location ? { places: await namesForPlace(caller.schoolId, location) } : {}) };
@@ -777,7 +784,7 @@ async function assetByTag(schoolId: string, tag: string): Promise<AssetRow> {
 }
 
 export async function assetDetail(ctx: ActiveContext, tag: string): Promise<{ asset: AssetView; events: { id: string; kind: "CREATED" | "ASSIGNED" | "MOVED" | "REPAIR" | "REPAIRED" | "AUDITED" | "DISPOSED"; note: string; byName: string; at: string }[]; canEdit: boolean }> {
-  const caller = await office(ctx, false);
+  const caller = await assetReader(ctx);
   const tz = await zoneOf(caller.schoolId);
   const row = await assetByTag(caller.schoolId, tag);
   const events = await db.assetEvent.findMany({ where: { assetId: row.id }, orderBy: [{ at: "desc" }, { id: "desc" }], take: 200, select: { id: true, kind: true, note: true, byUserId: true, at: true } });

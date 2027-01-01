@@ -1,4 +1,4 @@
-import { isoToDisplayDate } from "@/lib/dates";
+import { isoToDisplayDate, safeTimeZone } from "@/lib/dates";
 import type { ReactNode } from "react";
 import { ExamIcon } from "@phosphor-icons/react/ssr";
 import { papersToRevalue, type MyExams } from "@edulink/contracts";
@@ -30,6 +30,7 @@ const askable = (parts: MyExams["results"][number]["result"]["courses"][number][
  */
 export function MyExamsView({ data, t, locale, back, ok, error, switcher, title }: { data: MyExams; t: Translate; locale: string; back: string; ok?: string; error?: string; switcher?: ReactNode; title: string }) {
   const act = data.canAct;
+  const zone = safeTimeZone(data.timeZone);
   const nothing = data.forms.length === 0 && data.results.length === 0 && !data.heldBack && data.tickets.length === 0;
   return (
     <div className="space-y-5">
@@ -40,7 +41,7 @@ export function MyExamsView({ data, t, locale, back, ok, error, switcher, title 
 
       {data.forms.map((f) => (
         <Card key={f.id}>
-          <CardHeader title={<span className="whitespace-normal">{t("examCell.formFor", { session: f.sessionName })}</span>} description={f.windowOpen ? (f.closesAt ? t("examCell.windowOpenUntil", { date: when(f.closesAt, locale) }) : t("examCell.windowOpenNow")) : t("examCell.windowShut")} action={<Badge tone={f.status === "APPROVED" ? "ok" : f.status === "REFUSED" ? "danger" : f.status === "SUBMITTED" ? "accent" : "neutral"}>{t(FORM_STATUS_KEY[f.status]!)}</Badge>} />
+          <CardHeader title={<span className="whitespace-normal">{t("examCell.formFor", { session: f.sessionName })}</span>} description={f.windowOpen ? (f.closesAt ? t("examCell.windowOpenUntil", { date: when(f.closesAt, locale, zone) }) : t("examCell.windowOpenNow")) : t("examCell.windowShut")} action={<Badge tone={f.status === "APPROVED" ? "ok" : f.status === "REFUSED" ? "danger" : f.status === "SUBMITTED" ? "accent" : "neutral"}>{t(FORM_STATUS_KEY[f.status]!)}</Badge>} />
           <CardBody className="space-y-2 text-sm">
             <p>{f.courses.length === 0 ? t("examCell.noPaperOnForm") : f.courses.map((c) => `${c.code} ${c.name}${c.kind === "BACKLOG" ? ` (${t(KIND_KEY.BACKLOG!)})` : ""}`).join(" · ")}</p>
             {f.courses.map((c) => (c.order ? <p key={c.courseId}>{t("examCell.byOrderLine", { course: c.code, number: c.order.number, date: isoToDisplayDate(c.order.day) })}</p> : null))}
@@ -113,7 +114,7 @@ export function MyExamsView({ data, t, locale, back, ok, error, switcher, title 
             ))}
             {data.seating.map((s) => (
               <p key={`${s.courseCode}-${s.at}`}>
-                {s.courseCode} {s.courseName} · {when(s.at, locale)} · {s.roomName} · {t("examCell.seatNo", { seat: s.seatNo })}
+                {s.courseCode} {s.courseName} · {when(s.at, locale, zone)} · {s.roomName} · {t("examCell.seatNo", { seat: s.seatNo })}
               </p>
             ))}
           </CardBody>
@@ -140,7 +141,7 @@ export function MyExamsView({ data, t, locale, back, ok, error, switcher, title 
           key={r.sessionId}
           result={r.result}
           t={t}
-          title={[r.sessionName, t("examCell.publishedOn", { date: day(r.publishedAt, locale) }), r.underCorrection.length ? t("examCell.underCorrection") : null].filter(Boolean).join(" · ")}
+          title={[r.sessionName, t("examCell.publishedOn", { date: day(r.publishedAt, locale, zone) }), r.underCorrection.length ? t("examCell.underCorrection") : null].filter(Boolean).join(" · ")}
           note={
             // A revaluation changed marks the published result does not carry yet (A3-journeys-11).
             r.underCorrection.length ? t("examCell.underCorrectionNote", { courses: r.result.courses.filter((c) => r.underCorrection.includes(c.courseId)).map((c) => c.code).join(", ") }) : undefined
@@ -173,7 +174,7 @@ export function MyExamsView({ data, t, locale, back, ok, error, switcher, title 
                 <a href={`/api/v1/exam-cell/documents/${d.id}/pdf`} className="font-medium text-accent-strong hover:underline">
                   {t(docKey(d))}
                 </a>{" "}
-                · {d.serial} · {day(d.issuedAt, locale)}
+                · {d.serial} · {day(d.issuedAt, locale, zone)}
               </p>
             ))}
           </CardBody>

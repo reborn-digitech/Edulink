@@ -19,6 +19,7 @@ import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { DateField, SelectField, TextAreaField, TextField } from "@/components/ui/field";
+import { FileField } from "@/components/ui/file-field";
 import { ModuleOff } from "@/components/module-off";
 import { Flash, INTERNSHIP_KIND_KEY, LINK, OUTCOME_KEY, ROUND_KIND_KEY, applicationBadge, internshipKindKey, internshipStatusKey, offerLine, packageRange, reasons, statusBadge } from "@/components/placement/parts";
 import { CancelInternship, CorrectInternship, InternshipDetailFields, InternshipFacts, OwnDiary } from "@/components/placement/internship-parts";
@@ -227,7 +228,7 @@ export default async function StudentPlacementPage({ searchParams }: { searchPar
                     {["APPROVED", "SUBMITTED", "EVALUATED", "CREDITED"].includes(i.status) ? <option value="CERTIFICATE">{t("placement.certificate")}</option> : null}
                     {i.needsDeclaration ? <option value="DECLARATION">{t("placement.declaration")}</option> : null}
                   </SelectField>
-                  <TextField label={t("placement.fieldFile")} name="file" type="file" accept="application/pdf,image/*" required />
+                  <FileField label={t("placement.fieldFile")} name="file" accept="application/pdf,image/*" required />
                   <Button type="submit" size="sm" variant="secondary">{t("placement.upload")}</Button>
                 </ActionForm>
               ) : null}

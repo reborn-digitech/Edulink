@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CalendarCheckIcon, ChartBarIcon, ChatsCircleIcon, ExamIcon, SealCheckIcon } from "@phosphor-icons/react/ssr";
-import { CONDONATION_GROUNDS } from "@edulink/contracts";
+import { CalendarCheckIcon, ChartBarIcon, ChatsCircleIcon, ExamIcon, ListChecksIcon, MedalIcon, SealCheckIcon } from "@phosphor-icons/react/ssr";
+import { exactKindOf, CONDONATION_GROUNDS } from "@edulink/contracts";
 import { Button } from "@/components/ui/button";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/states";
 import { PageHeader } from "@/components/ui/page-header";
-import { SelectField, TextAreaField, TextField } from "@/components/ui/field";
+import { SelectField, TextAreaField } from "@/components/ui/field";
+import { FileField } from "@/components/ui/file-field";
 import { ModuleOff } from "@/components/module-off";
 import { LINK, ModuleFlash, NUM, TD, TH } from "@/components/module-flash";
 import { AttendanceTable, CondonationBadge, GROUND_KEY, INTERNAL_KIND_KEY, WeekList, clock, lectureKindLabel } from "@/components/academics/parts";
+import { StudentHeads } from "@/components/academics/credit-heads";
+import { StudentTracks } from "@/components/academics/tracks";
 import { streamsOf } from "@/lib/streams";
 import { requireRole } from "@/lib/tenancy";
 import { institutionKindOf, isModuleOn } from "@/lib/modules";
@@ -22,6 +25,8 @@ import { getLocale, getT } from "@/lib/i18n/server";
 import { AbsenceNotesCard } from "../../parent/attendance/absence-notes";
 import { askCondonationAction } from "./actions";
 import { TableScroll } from "@/components/ui/table-scroll";
+import { MyUndertakingsCard } from "@/components/undertakings/state";
+import { myUndertakings } from "@/lib/ragging-undertakings";
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getT())("academics.studentTitle") };
@@ -38,7 +43,7 @@ export default async function StudentAcademicsPage({ searchParams }: { searchPar
   const [t, locale, streams] = await Promise.all([getT(), getLocale(), streamsOf(ctx.schoolId)]);
   const [on, kind] = await Promise.all([isModuleOn(ctx.schoolId, "ACADEMICS"), institutionKindOf(ctx.schoolId)]);
   if (!on) return <ModuleOff page module="ACADEMICS" t={t} college={isCollegeKind(kind)} />;
-  const [a, awayNotes, timezone] = await Promise.all([studentAcademics(ctx), listAbsenceNotes(ctx, ctx.membershipId ?? ""), zoneOf(ctx.schoolId ?? "")]);
+  const [a, awayNotes, timezone, undertakings] = await Promise.all([studentAcademics(ctx), listAbsenceNotes(ctx, ctx.membershipId ?? ""), zoneOf(ctx.schoolId ?? ""), isCollegeKind(kind) ? myUndertakings(ctx) : null]);
   const term = a.registration.term;
   const short = a.attendance.filter((x) => !x.eligible);
   return (
@@ -54,7 +59,7 @@ export default async function StudentAcademicsPage({ searchParams }: { searchPar
             <ul className="space-y-1 text-sm">
               {a.today.map((c) => (
                 <li key={c.slotId}>
-                  <span className="tabular-nums text-fg-muted">{clock(c.startMinute, c.endMinute)}</span> <span className="font-medium text-fg">{c.courseCode}</span> <span className="text-fg-muted">{[lectureKindLabel(c.kind, t, streams), c.labBatchName ? t("streamRecords.batchN", { name: c.labBatchName }) : null, c.roomName, c.facultyName].filter(Boolean).join(" · ")}</span>
+                  <span className="tabular-nums text-fg-muted">{clock(c.startMinute, c.endMinute)}</span> <span className="font-medium text-fg">{c.courseCode}</span> <span className="text-fg-muted">{[lectureKindLabel(exactKindOf(c), t, streams), c.labBatchName ? t("streamRecords.batchN", { name: c.labBatchName }) : null, c.roomName, c.facultyName].filter(Boolean).join(" · ")}</span>
                 </li>
               ))}
             </ul>
@@ -71,6 +76,7 @@ export default async function StudentAcademicsPage({ searchParams }: { searchPar
         </CardBody>
       </Card>
       <AbsenceNotesCard initial={awayNotes} self college />
+      {undertakings ? <MyUndertakingsCard t={t} locale={locale} mine={undertakings} /> : null}
       <Card>
         <CardHeader icon={<SealCheckIcon weight="duotone" className="size-5" />} title={t("academics.condonationsTitle")} description={t("academics.condonationAskBody")} />
         <CardBody className="space-y-4">
@@ -95,7 +101,7 @@ export default async function StudentAcademicsPage({ searchParams }: { searchPar
               <SelectField label={t("academics.fieldGround")} name="ground" defaultValue="MEDICAL">
                 {CONDONATION_GROUNDS.map((g) => <option key={g} value={g}>{t(GROUND_KEY[g]!)}</option>)}
               </SelectField>
-              <TextField label={t("academics.fieldDocument")} name="document" type="file" accept="image/*,application/pdf" />
+              <FileField label={t("academics.fieldDocument")} name="document" accept="image/*,application/pdf" />
               <TextAreaField className="sm:col-span-2" label={t("academics.fieldWhy")} name="note" required minLength={4} maxLength={600} rows={3} />
               <div className="self-end">
                 <Button type="submit">{t("academics.askCondonation")}</Button>
@@ -139,6 +145,22 @@ export default async function StudentAcademicsPage({ searchParams }: { searchPar
           )}
         </CardBody>
       </Card>
+      {a.creditHeads ? (
+        <Card>
+          <CardHeader icon={<ListChecksIcon weight="duotone" className="size-5" />} title={t("academics.headsMine")} description={t("academics.headsMineBody")} />
+          <CardBody>
+            <StudentHeads t={t} heads={a.creditHeads} />
+          </CardBody>
+        </Card>
+      ) : null}
+      {a.tracks ? (
+        <Card>
+          <CardHeader icon={<MedalIcon weight="duotone" className="size-5" />} title={t("academics.tracksMine")} description={t("academics.tracksMineBody")} />
+          <CardBody>
+            <StudentTracks t={t} tracks={a.tracks} />
+          </CardBody>
+        </Card>
+      ) : null}
       <Card>
         <CardHeader icon={<CalendarCheckIcon weight="duotone" className="size-5" />} title={t("academics.myWeek")} description={t("academics.myWeekBody")} />
         <CardBody>
@@ -147,7 +169,11 @@ export default async function StudentAcademicsPage({ searchParams }: { searchPar
       </Card>
       <Card>
         <CardHeader icon={<ChatsCircleIcon weight="duotone" className="size-5" />} title={t("academics.myMentor")} />
-        <CardBody className="text-sm">{a.mentor ? t("academics.mentorIs", { name: a.mentor.facultyName, group: a.mentor.groupName }) : <span className="text-fg-muted">{t("academics.noMentor")}</span>}</CardBody>
+        <CardBody className="text-sm">
+          {a.mentor ? t("academics.mentorIs", { name: a.mentor.facultyName, group: a.mentor.groupName }) : <span className="text-fg-muted">{t("academics.noMentor")}</span>}
+          {a.firstYear?.senior ? <p className="mt-2">{t("academics.mySenior", { name: a.firstYear.senior })}</p> : null}
+          {a.firstYear?.freshers.length ? <p className="mt-2">{t("academics.myFreshers", { names: a.firstYear.freshers.join(", ") })}</p> : null}
+        </CardBody>
       </Card>
     </div>
   );

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { schoolZone } from "@/lib/school-zone";
 import { requireRole } from "@/lib/tenancy";
 import { institutionKindOf, isModuleOn } from "@/lib/modules";
 import { isCollegeKind } from "@/lib/institution";
@@ -21,7 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
 /** One paper's seating, hall by hall, with what each hall has marked; anyone who found no seat, who may be given one; and the paper's blank answer books. */
 export default async function SeatingPage({ params }: { params: Promise<{ sessionId: string; scheduleId: string }> }) {
   const ctx = await requireRole("EXAM_CONTROLLER", "ADMIN", "PRINCIPAL");
-  const [t, locale, on, kind] = await Promise.all([getT(), getLocale(), isModuleOn(ctx.schoolId, "EXAMS"), institutionKindOf(ctx.schoolId)]);
+  const [t, locale, on, kind, zone] = await Promise.all([getT(), getLocale(), isModuleOn(ctx.schoolId, "EXAMS"), institutionKindOf(ctx.schoolId), schoolZone(ctx.schoolId)]);
   if (!on) return <CellOff t={t} college={isCollegeKind(kind)} />;
   const { sessionId, scheduleId } = await params;
   const [s, seating, paper] = await Promise.all([sessionView(ctx, sessionId), seatingView(ctx, scheduleId), paperHalls(ctx, scheduleId)]);
@@ -29,7 +30,7 @@ export default async function SeatingPage({ params }: { params: Promise<{ sessio
   return (
     <SessionFrame t={t} session={s} current="logistics" autonomous={s.autonomous}>
       <p className="text-sm text-fg-muted">
-        {seating.code} {seating.name} · {when(seating.at, locale)}
+        {seating.code} {seating.name} · {when(seating.at, locale, zone)}
       </p>
       {seating.rooms.map((r) => (
         <Card key={r.id}>

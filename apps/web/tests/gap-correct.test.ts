@@ -531,7 +531,7 @@ describe("the edges", () => {
     const s1 = c.students[0]!;
     const other = await db.courseOffering.create({ data: { schoolId: c.id, termId: c.term, courseId: c.c1 }, select: { id: true } });
     await db.internalLock.create({ data: { schoolId: c.id, offeringId: other.id, termId: c.term, outOf: 30, lockedAt: new Date(), lockedByUserId: c.p.hod.user.id, totalsJson: JSON.stringify([{ studentMembershipId: s1, totalHundredths: 2000 }]) } });
-    expect(await refusalOf(ask(c.p.teacher, two, s1, 21))).toMatchObject({ key: "academics.refuseCorrectionClass", vars: { class: `ZCA${c.suffix}` } });
+    expect(await refusalOf(ask(c.p.teacher, two, s1, 21))).toMatchObject({ key: "academics.refuseCorrectionClassShared", vars: { course: `ZCA${c.suffix}` } });
     await db.department.update({ where: { id: c.dept }, data: { hodMembershipId: null } });
     const { id } = await ask(c.p.teacher, two, c.students[1]!, 21);
     expect((await list(c.ctx("ctrl"))).items).toMatchObject([{ id, waitsFor: "EXAM_CONTROLLER", canDecide: true }]);

@@ -6,8 +6,9 @@ import { db } from "./db";
 import { AccessError } from "./access-error";
 import { RuleRefusal } from "./rule-refusal";
 import { audit } from "./audit";
-import { academicsCaller, headsDepartment, SEATED_NOW, tellNoLongerTeaching } from "./academics";
+import { academicsCaller, dropRoomPhoto, headsDepartment, SEATED_NOW, tellNoLongerTeaching } from "./academics";
 import { storesUseRoom } from "./inventory";
+import { deleteStoredFile } from "./storage";
 import type { ActiveContext } from "./session";
 
 type Tx = typeof db;
@@ -30,9 +31,9 @@ const TARGETS: Record<AcademicEntryKind | "COMPONENT", Target> = {
 };
 /** What is part of the entry itself, typed with it: it goes with it. */
 const PART_OF_IT = ["ProgrammeOutcome.programmeId", "CourseOutcomeMap.courseId"];
-/** Text that holds ids: a notice to a programme's students, a drive open to some programmes, an exam form's papers. */
+/** Text that holds ids: a notice to a programme's students, a drive open to some programmes, an exam form's papers, a course open to other programmes, a proposal to the fee authority. */
 const NAMED_IN: Partial<Record<AcademicEntryKind | "COMPONENT", [string, string][]>> = {
-  PROGRAMME: [["Post", "audienceTarget"], ["Drive", "eligibilityRule"]],
+  PROGRAMME: [["Post", "audienceTarget"], ["Drive", "eligibilityRule"], ["CourseOffering", "openToJson"], ["InductionPlan", "programmesJson"], ["FeeProposal", "coursesJson"], ["FeeProposal", "studentsJson"]],
   DIVISION: [["Post", "audienceTarget"]],
   COURSE: [["ExamForm", "coursesJson"]],
 };
@@ -106,10 +107,14 @@ export async function removeUnused(ctx: ActiveContext, input: z.infer<typeof aca
     else if (kind === "SCHEME") await tx.scheme.delete({ where: { id } });
     else if (kind === "COURSE") await tx.course.delete({ where: { id } });
     else if (kind === "TERM") await tx.academicTerm.delete({ where: { id } });
-    else await tx.room.delete({ where: { id } });
+    else {
+      const { photoFileId } = await tx.room.delete({ where: { id }, select: { photoFileId: true } });
+      return { name: row.name, photo: await dropRoomPhoto(tx, c.schoolId, photoFileId) };
+    }
     return { name: row.name };
   });
   if (!gone) return { changed: false };
+  if (gone.photo) await deleteStoredFile(gone.photo).catch(() => {});
   await audit({ schoolId: c.schoolId, actorUserId: c.userId, action: "academics.entry.remove", targetType: TARGETS[kind].model, targetId: id, meta: { kind, name: gone.name } });
   if (gone.teacher && gone.courseId) await tellNoLongerTeaching(c.schoolId, gone.teacher, { courseId: gone.courseId, divisionId: gone.divisionId }, "REMOVED");
   return { changed: true };

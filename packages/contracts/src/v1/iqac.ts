@@ -1,7 +1,10 @@
 import { z } from "zod";
 import { naacFrameworkSchema, naacFormulaIdSchema, NAAC_METRIC_KINDS, NAAC_WINDOWS } from "./naac";
 import { realDateKey } from "./calendar-keys";
-import { activityMoreSave, activityMoreView, activityPersonSchema } from "./activity-detail";
+import { complaintPersonSchema } from "./cases";
+import { councilWindowSchema } from "./council-window";
+import { activityMoreSave, activityMoreView, activityPersonSchema, listPagingSchema } from "./activity-detail";
+import { portalEntrySchema } from "./committee-reports";
 import { citationSourceSchema, researchDetailKindSchema, researchDetailSchema, researcherIdsSchema } from "./research";
 
 /**
@@ -45,7 +48,7 @@ export const CAPACITY_THEMES = ["SOFT_SKILLS", "LANGUAGE", "LIFE_SKILLS", "ICT"]
 export const capacityThemeSchema = z.enum(CAPACITY_THEMES);
 
 /** STUDENT_COUNCIL (risks batch 5A, 5 Oct 2026): the students' council, kept by the office on the council page (council-notices.ts) with its members' accounts, which posts council notices on the bulletin. */
-export const COMMITTEE_KINDS = ["GRIEVANCE", "ANTI_RAGGING", "ICC", "CDC", "GOVERNING_BODY", "IQAC", "ADVISORY", "OTHER", "STUDENT_COUNCIL"] as const;
+export const COMMITTEE_KINDS = ["GRIEVANCE", "ANTI_RAGGING", "ICC", "CDC", "GOVERNING_BODY", "IQAC", "ADVISORY", "OTHER", "STUDENT_COUNCIL", "ACADEMIC_COUNCIL", "BOARD_OF_STUDIES", "FINANCE", "SC_ST", "MINORITY", "WOMEN", "EQUAL_OPPORTUNITY", "STAFF_GRIEVANCE"] as const;
 export const committeeKindSchema = z.enum(COMMITTEE_KINDS);
 export type CommitteeKind = z.infer<typeof committeeKindSchema>;
 
@@ -61,7 +64,12 @@ export type CommitteeKind = z.infer<typeof committeeKindSchema>;
  */
 export const SURVEY_KINDS = ["SSS", "COURSE_FEEDBACK", "EXIT", "ALUMNI", "EMPLOYER", "PARENT", "TEACHER"] as const;
 export const surveyKindSchema = z.enum(SURVEY_KINDS);
-export type SurveyKind = z.infer<typeof surveyKindSchema>;
+/** Kinds added later: a phone in use refuses a kind it does not know in the old lists, so these travel beside them (`moreSurveys`). RAGGING is the first-years' own, opened from the anti-ragging register and not at the quality desk. */
+export const LATER_SURVEY_KINDS = ["RAGGING"] as const;
+/** The kinds the quality desk's lists and a person's old list hold. */
+export type DeskSurveyKind = z.infer<typeof surveyKindSchema>;
+export type LaterSurveyKind = (typeof LATER_SURVEY_KINDS)[number];
+export type SurveyKind = DeskSurveyKind | LaterSurveyKind;
 
 /** NAAC's SSS, twenty questions; the words are dictionary keys `iqac.sss.<code>`. */
 export const SSS_QUESTIONS = ["Q01", "Q02", "Q03", "Q04", "Q05", "Q06", "Q07", "Q08", "Q09", "Q10", "Q11", "Q12", "Q13", "Q14", "Q15", "Q16", "Q17", "Q18", "Q19", "Q20"] as const;
@@ -74,11 +82,16 @@ export const SURVEY_QUESTIONS: Record<SurveyKind, readonly string[]> = {
   EMPLOYER: ["KNOWLEDGE", "SKILLS", "ATTITUDE", "COMMUNICATION", "CURRICULUM"],
   PARENT: ["CURRICULUM", "FACULTY", "SAFETY", "COMMUNICATION", "INFRASTRUCTURE"],
   TEACHER: ["CURRICULUM", "SYLLABUS_LOAD", "RESOURCES", "AUTONOMY", "INFRASTRUCTURE"],
+  // Each is put so that 4 is the good answer, as in every other survey.
+  RAGGING: ["RAG_FREE", "RAG_NOT_SEEN", "RAG_SAFE", "RAG_KNOW_WHOM", "RAG_TRUST"],
 };
 export const SURVEY_SCALE = [4, 3, 2, 1, 0] as const;
 
 export const GRIEVANCE_KINDS = ["ACADEMIC", "EXAMINATION", "ADMISSION", "FEES", "HOSTEL", "HARASSMENT", "RAGGING", "DISCRIMINATION", "OTHER"] as const;
 export const grievanceKindSchema = z.enum(GRIEVANCE_KINDS);
+/** What a complaint may be about, as the form offers it (24 December 2026). An installed phone reads the list above and refuses any other word, so an answer gives a later kind as OTHER, with the kind itself in `kindExact`. */
+export const GRIEVANCE_KINDS_ALL = ["ACADEMIC", "EXAMINATION", "ADMISSION", "FEES", "REFUND", "PAPERS_WITHHELD", "HOSTEL", "HARASSMENT", "RAGGING", "DISCRIMINATION", "OTHER"] as const;
+export type GrievanceKindExact = (typeof GRIEVANCE_KINDS_ALL)[number];
 export const GRIEVANCE_STATUSES = ["OPEN", "ACKNOWLEDGED", "RESOLVED", "ESCALATED"] as const;
 export const grievanceStatusSchema = z.enum(GRIEVANCE_STATUSES);
 /**
@@ -90,6 +103,10 @@ export const grievanceStatusSchema = z.enum(GRIEVANCE_STATUSES);
  */
 export const GRIEVANCE_LIMIT_WORKING_DAYS = 15;
 export const OMBUDSPERSON_LIMIT_DAYS = 30;
+/** The student's days to appeal, from the day of the committee's decision (the same regulations). */
+export const GRIEVANCE_APPEAL_DAYS = 15;
+/** The college's days to put a complaint before the committee with its comments, from the day it was made (regulation 8). */
+export const GRIEVANCE_COMMENTS_DAYS = 15;
 /**
  * Two kinds of complaint have a law of their own, in calendar days: the inquiry into ragging ends within 7 days (UGC,
  * ragging regulations 2009, 9.1; Maharashtra Prohibition of Ragging Act 1999), and the Internal Committee's inquiry into
@@ -103,6 +120,56 @@ export const grievanceInquiryDays = (kind: string): number | null => (kind === "
 export const grievanceAppealTo = (kind: string): "OMBUDSPERSON" | "VICE_CHANCELLOR" | "EXECUTIVE_AUTHORITY" => (kind === "RAGGING" ? "VICE_CHANCELLOR" : kind === "HARASSMENT" ? "EXECUTIVE_AUTHORITY" : "OMBUDSPERSON");
 /** Whether the student may appeal now: once it is decided, and for an ordinary grievance also once its time is past. */
 export const grievanceMayAppeal = (g: { kind: string; status: string; overdue: boolean }): boolean => g.status === "RESOLVED" || (g.status !== "ESCALATED" && g.overdue && grievanceInquiryDays(g.kind) === null);
+const dateKey = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+/**
+ * A dated step of an ordinary complaint (24 December 2026). WITHDRAWN, ADDED and ANSWERED are the student's; ASKED and
+ * REPLY the college's, each reply kept; APPEAL whoever took it to the Ombudsperson; APPEAL_HEARING, APPEAL_ORDER and
+ * COMPLIED what the office types of what follows, as the Ombudsperson sits at the university and has no account here.
+ * COMMENTS are the college's to the committee; REPRESENTATIVE is who speaks for the student; HEARING_NOTICE, HEARING,
+ * REPORT and COPY_SENT are the committee's, and so may an ASKED be.
+ */
+export const GRIEVANCE_STEPS = ["WITHDRAWN", "ADDED", "ANSWERED", "ASKED", "REPLY", "COMMENTS", "REPRESENTATIVE", "HEARING_NOTICE", "HEARING", "REPORT", "COPY_SENT", "APPEAL", "APPEAL_HEARING", "APPEAL_ORDER", "COMPLIED"] as const;
+export type GrievanceStepCode = (typeof GRIEVANCE_STEPS)[number];
+/** `code` is plain text, so that a later code never breaks an installed phone. No name stands in a step: `side` says who wrote it. */
+export const grievanceStepSchema = z.object({
+  /** Null: a reply or an appeal from before the steps were kept. */
+  id: z.string().nullable(),
+  code: z.string(),
+  /** STUDENT, COLLEGE or COMMITTEE. */
+  side: z.string(),
+  /** The day it happened, and the day (and hour) it names: of a hearing, or by when to answer. All in the college's own time. */
+  on: dateKey,
+  forOn: dateKey.nullable(),
+  forTime: z.string().nullable(),
+  note: z.string(),
+  /** A paper of its own, for whoever may open it: GET /api/v1/voice/grievances/{id}/steps/{stepId}/paper. */
+  paper: z.boolean(),
+  /** The reply that decided the complaint. */
+  decision: z.boolean(),
+  /** Of a hearing and of the report: the members of the committee who sat. */
+  sat: z.array(z.string()).optional(),
+  /** Taken back: the day and the reason, and then neither its words nor its paper. */
+  struck: z.object({ on: dateKey, reason: z.string() }).nullable(),
+  canTakeBack: z.boolean(),
+});
+export type GrievanceStepView = z.infer<typeof grievanceStepSchema>;
+/** The appeal to the Ombudsperson: by when they aim to decide, and what the office has typed of the order. */
+export const grievanceAppealSchema = z.object({ dueOn: dateKey, late: z.boolean(), orderOn: dateKey.nullable(), compliedOn: dateKey.nullable() });
+export const ombudspersonSchema = z.object({ name: z.string(), contact: z.string(), university: z.string(), termFrom: dateKey.nullable(), termTo: dateKey.nullable() });
+export type Ombudsperson = z.infer<typeof ombudspersonSchema>;
+/** What the student's page and the desk both read of an ordinary complaint, beside the fields an older phone knows. */
+const grievanceSteps = {
+  steps: z.array(grievanceStepSchema).optional(),
+  /** The day it was withdrawn. An older phone reads such a complaint as decided. */
+  withdrawnOn: dateKey.nullable().optional(),
+  /** The question that waits for the student's answer. */
+  question: z.object({ text: z.string(), answerBy: dateKey.nullable() }).nullable().optional(),
+  appeal: grievanceAppealSchema.nullable().optional(),
+  /** What it is about, in the words of the longer list. */
+  kindExact: z.string().optional(),
+  /** Whether the grievance committee decides this one: the student has said whom it is about, and enough members whom it is not about can sit for a report. */
+  committeeSits: z.boolean().optional(),
+};
 
 export const FACULTY_QUALIFICATIONS = ["PHD", "MPHIL", "PG", "UG", "OTHER"] as const;
 export const facultyQualificationSchema = z.enum(FACULTY_QUALIFICATIONS);
@@ -114,6 +181,10 @@ export const facultyAppointmentSchema = z.enum(FACULTY_APPOINTMENTS);
 export const FACULTY_APPOINTMENTS_EXACT = [...FACULTY_APPOINTMENTS, "PART_TIME"] as const;
 export const facultyAppointmentExactSchema = z.enum(FACULTY_APPOINTMENTS_EXACT);
 export type FacultyAppointmentExact = z.infer<typeof facultyAppointmentExactSchema>;
+/** How a teacher came to the rank held now, by the national survey's own list (AISHE manual for colleges, 2025-26, page 20). CAS is the Career Advancement Scheme. */
+export const SELECTION_MODES = ["DIRECT", "CAS", "PROMOTION"] as const;
+export const selectionModeSchema = z.enum(SELECTION_MODES);
+export type SelectionMode = z.infer<typeof selectionModeSchema>;
 /** Why the college takes a teacher off a year's count, as a code; nothing medical is asked. */
 export const TEACHER_LEFT_OUT_REASONS = ["NOT_FULL_TIME", "ON_LEAVE_ALL_YEAR", "PART_OF_YEAR", "LISTED_ELSEWHERE"] as const;
 export const teacherLeftOutReasonSchema = z.enum(TEACHER_LEFT_OUT_REASONS);
@@ -213,7 +284,6 @@ export type IqacOptionSave = z.infer<typeof iqacOptionSaveSchema>;
 /* -------------------------------------------------------------------------- */
 
 const id = z.string().min(1).max(64);
-const dateKey = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 /** A day a caller sends (TA-071): one that exists, so "2031-13-01" cannot walk around the cycle's five-year cap or make a joining date NaN. */
 const dayIn = realDateKey;
 const fileRef = z.object({ fileId: z.string(), title: z.string() });
@@ -313,7 +383,9 @@ export const iqacPredictorSchema = z.object({
   /** The same figures typed a year at a time, and the ticks: each absent where the cycle holds none. */
   enteredByYear: z.array(z.object({ key: iqacEnteredInputSchema, year: z.number().int(), value: z.number().nullable() })).optional(),
   /** The financial years of the window that are over, by the year their April falls in, each with the bills recorded in it (₹ lakh): a help beside the audited amounts, which are typed. */
-  spendingYears: z.array(z.object({ year: z.number().int(), billsLakhs: z.number().nullable() })).optional(),
+  spendingYears: z.array(z.object({ year: z.number().int(), billsLakhs: z.number().nullable(),
+    /** What the accounts office typed for the year by head, added up (₹ lakh): offered, never counted until it is saved here. Absent where it typed nothing; `audited` false while the auditor's day is missing, and an amount is null while one of its heads is empty. */
+    accounts: z.object({ audited: z.boolean(), total: z.number().nullable(), infra: z.number().nullable(), maintenance: z.number().nullable() }).optional() })).optional(),
   options: z.array(z.object({ list: iqacOptionListSchema, code: z.string(), on: z.boolean(), fileId: z.string().nullable(), link: z.string().nullable() })).optional(),
   canEdit: z.boolean(),
 });
@@ -413,7 +485,9 @@ export const researchItemSchema = z.object({
   updatedAt: z.string().datetime().optional(),
 });
 export const researchRegisterSchema = z.object({
+  /** One page of the register, newest year first; the figures below are made from the whole of it. */
   items: z.array(researchItemSchema),
+  paging: listPagingSchema.optional(),
   /** Per teacher: every item by kind over the teachers of today, and the first and last year on the register (null with no item). */
   perTeacher: z.object({ teachers: z.number().int(), publications: z.number(), books: z.number(), fromYear: z.number().int().nullable().optional(), toYear: z.number().int().nullable().optional() }),
   scope: z.enum(["MINE", "DEPARTMENT", "COLLEGE"]),
@@ -456,6 +530,7 @@ export const activityChangeSchema = activitySaveSchema.extend({ version: z.strin
 export const activitySchema = z.object({ id: z.string(), kind: activityKindSchema, title: z.string(), at: dateKey, participants: z.number().int(), staffParticipants: z.number().int(), theme: capacityThemeSchema.nullable(), departmentId: z.string().nullable(), fileId: z.string().nullable(), agreementId: z.string().nullable().optional(), mark: activityMarkSchema.nullable().optional(), hours: z.number().nullable().optional(), awareness: z.string().nullable().optional(), /** Who took part, by name. */ people: z.array(activityPersonSchema).optional(), ...activityMoreView });
 export const activitiesSchema = z.object({
   items: z.array(activitySchema),
+  paging: listPagingSchema.optional(),
   canEdit: z.boolean(),
   /** What an activity may be recorded under: the college's agreements. Only for one who may add an activity. */
   agreements: z.array(z.object({ id: z.string(), title: z.string(), year: z.number().int(), endsOn: dateKey.nullable() })).optional(),
@@ -473,28 +548,80 @@ export const activitiesSchema = z.object({
 
 const committeeName = z.string().trim().min(3).max(200);
 const committeeNames = z.array(z.object({ name: z.string().trim().min(2).max(120), role: z.string().trim().max(120).default(""), membershipId: id.nullable().default(null) })).max(40);
-/** The internal committee and the anti-ragging committee may be saved without a member: theirs are picked one at a time (POST /api/v1/committees/{committeeId}/members). */
-export const committeeSaveSchema = z.object({ kind: committeeKindSchema, name: committeeName, members: committeeNames.default([]) }).refine((c) => c.members.length > 0 || c.kind === "ICC" || c.kind === "ANTI_RAGGING", { path: ["members"], message: "members" });
-export const committeeMeetingSaveSchema = z.object({ at: dayIn, minutesFileId: z.string().max(200).nullable().default(null), actionTaken: z.string().trim().max(4000).default("") });
+/** A committee may be saved without a member: they are picked one at a time (POST /api/v1/committees/{committeeId}/members). */
+export const committeeSaveSchema = z.object({ kind: committeeKindSchema, name: committeeName, members: committeeNames.default([]), /** The day of the order that made it. */ orderedOn: dayIn.nullable().optional() });
+/** CALLED: the members have its notice. CALLED_OFF: it will not be held. A meeting with neither was held. */
+export const MEETING_STATES = ["CALLED", "CALLED_OFF"] as const;
+/** What a meeting's record holds beside its day (24 Dec 2026). On a change, whatever is left out stays. */
+const meetingRecordIn = {
+  /** "15:30", the college's own time. */
+  time: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/).nullable().optional(),
+  place: z.string().trim().max(200).optional(),
+  agenda: z.array(z.string().trim().min(1).max(500)).max(40).optional(),
+  /** The members who came, by `memberId`; of the student council by `membershipId`. */
+  present: z.array(z.string().min(1).max(60)).max(100).optional(),
+  /** Others who came, by name: never counted for the quorum. */
+  others: z.array(z.string().trim().min(2).max(120)).max(60).optional(),
+  /** How many members the college's own order asks for. Left alone where a rule says it. */
+  quorumNeeded: z.number().int().min(1).max(200).nullable().optional(),
+  decisions: z.array(z.object({ text: z.string().trim().min(1).max(1000), who: z.string().trim().max(200).default(""), by: dayIn.nullable().default(null), doneOn: dayIn.nullable().default(null) })).max(60).optional(),
+};
+export const committeeMeetingSaveSchema = z.object({ at: dayIn, minutesFileId: z.string().max(200).nullable().default(null), actionTaken: z.string().trim().max(4000).default(""), /** Call a meeting to come: its members with an account here get the notice. */ call: z.boolean().optional(), ...meetingRecordIn });
 /** A committee's kind stays as it was made: it decides who may read its minutes. */
-export const committeeChangeSchema = z.object({ name: committeeName, /** The whole new list; left out, the members stay. Refused for the two committees whose members are picked one at a time. */ members: committeeNames.min(1).optional() });
+export const committeeChangeSchema = z.object({ name: committeeName, /** The whole new list; left out, the members stay. Refused for the two committees whose members are picked one at a time. */ members: committeeNames.min(1).optional(), /** Left out, the day of the order stays. */ orderedOn: dayIn.nullable().optional(), /** The committee's as it was read: with it, a change made by somebody else meanwhile is not overwritten (409). */ version: z.string().max(64).optional() });
 /** `minutesFileId` left out keeps the minutes already there. */
-export const committeeMeetingChangeSchema = z.object({ at: dayIn, minutesFileId: z.string().max(200).nullable().optional(), actionTaken: z.string().trim().max(4000).default("") });
+export const committeeMeetingChangeSchema = z.object({ at: dayIn, minutesFileId: z.string().max(200).nullable().optional(), actionTaken: z.string().trim().max(4000).default(""), /** A meeting that was called is now recorded as held, or called off. */ state: z.enum(["HELD", "CALLED_OFF"]).optional(), calledOffWhy: z.string().trim().max(500).optional(), /** As it was read: refused (409) where somebody has changed it since. */ version: z.string().max(64).optional(), ...meetingRecordIn });
+/** A meeting's record as it is read; every part of it is left out for whoever may not read what the committee decided. */
+const meetingRecordOut = {
+  time: z.string().optional(),
+  place: z.string().optional(),
+  agenda: z.array(z.string()).optional(),
+  present: z.array(z.object({ memberId: z.string(), name: z.string() })).optional(),
+  others: z.array(z.string()).optional(),
+  /** `came` counts the members whom the rule counts; the quorum is left out where nobody said how many must come. */
+  quorum: z.object({ needed: z.number().int(), came: z.number().int(), met: z.boolean() }).optional(),
+  decisions: z.array(z.object({ text: z.string(), who: z.string(), by: dateKey.nullable(), doneOn: dateKey.nullable() })).optional(),
+  noticeOn: dateKey.nullable().optional(),
+  version: z.string().optional(),
+  /** Who sits on the committee on the meeting's day, for whoever keeps its record. */
+  sat: z.array(z.object({ id: z.string(), name: z.string(), seat: z.string() })).optional(),
+};
 export const committeeSchema = z.object({
   id: z.string(),
   kind: committeeKindSchema,
   name: z.string(),
   /** `seat` is one of COMMITTEE_SEAT_CODES (./cases.ts), as a plain string; `account`: picked from the staff and not typed; `confirmed`: by the principal. */
-  members: z.array(z.object({ name: z.string(), role: z.string(), membershipId: z.string().nullable(), memberId: z.string().optional(), seat: z.string().optional(), /** The day the seat begins, where it has not begun yet. */ startsOn: dateKey.nullable().optional(), termEndsOn: dateKey.nullable().optional(), confirmed: z.boolean().optional(), account: z.boolean().optional() })),
-  meetings: z.array(z.object({ id: z.string(), at: dateKey, minutesFileId: z.string().nullable(), actionTaken: z.string() })),
+  members: z.array(z.object({ name: z.string(), role: z.string(), membershipId: z.string().nullable(), memberId: z.string().optional(), seat: z.string().optional(), /** The day the seat begins, where it has not begun yet. */ startsOn: dateKey.nullable().optional(), termEndsOn: dateKey.nullable().optional(), confirmed: z.boolean().optional(), account: z.boolean().optional(), /** The first day of the seat, as entered. */ since: dateKey.nullable().optional(), /** Sent back with a correction of this member. */ version: z.string().optional() })),
+  orderedOn: dateKey.nullable().optional(),
+  /** The first and the last day of a student council's year. */
+  termFrom: dateKey.optional(),
+  termTo: dateKey.optional(),
+  version: z.string().optional(),
+  /** Who sat on it and left, or whose last day is past: a committee that works no cases. `to` is null where only the leaving of the college is known. */
+  past: z.array(z.object({ memberId: z.string(), name: z.string(), seat: z.string(), role: z.string(), from: dateKey.nullable(), to: dateKey.nullable() })).optional(),
+  /** The meetings that were held: the newest fifty, the older ones with a decision still to be done, and with `?all=` this committee's id every one. */
+  meetings: z.array(z.object({ id: z.string(), at: dateKey, minutesFileId: z.string().nullable(), actionTaken: z.string(), ...meetingRecordOut })),
+  /** How many more were held than `meetings` gives. */
+  earlier: z.number().int().optional(),
+  /** Those called and not recorded as held yet, and those called off (MEETING_STATES). `notReached`: the members whom the notice does not reach here, as they have no account. `nobodyTold`: the notice had nobody to go to, and why (NO_MEMBER, NO_ACCOUNT, NO_OTHER); `noticeOn` is then null. */
+  called: z.array(z.object({ id: z.string(), at: dateKey, state: z.string(), calledOffWhy: z.string().optional(), notReached: z.array(z.string()).optional(), nobodyTold: z.string().optional(), ...meetingRecordOut })).optional(),
+  /** How many members must come, where a rule says it: so many, or half of those who sit. */
+  quorumRule: z.object({ least: z.number().int().optional(), half: z.boolean().optional() }).optional(),
   /** Whether the reader may record and change this committee's meetings. */
   canMinute: z.boolean().optional(),
   /** What was decided and the minutes are kept from this reader: only the days are here. */
   minutesShut: z.boolean().optional(),
-  /** ICC_WARNINGS (./cases.ts), for the office and the principal: whom it is about, or how many of how many. */
-  warnings: z.array(z.object({ code: z.string(), names: z.array(z.string()).optional(), n: z.number().int().optional(), of: z.number().int().optional() })).optional(),
+  /** ICC_WARNINGS, or for any other kind SEAT_WARNINGS (./cases.ts), for the office and the principal: whom it is about, how many of how many, the seats that are not filled, or the day of the last meeting (`on`). */
+  warnings: z.array(z.object({ code: z.string(), names: z.array(z.string()).optional(), n: z.number().int().optional(), of: z.number().int().optional(), on: dateKey.optional(), seats: z.array(z.object({ seat: z.string(), has: z.number().int(), needs: z.number().int(), /** The rule's own name for whom it means (iqac.ruledSeat), where the seat's word does not say it. */ called: z.string().optional() })).optional() })).optional(),
+  /** Whether a rule on who must sit on it is checked here, for the office and the principal. */
+  ruled: z.boolean().optional(),
+  /** The seats that the rule calls by a name of its own (iqac.ruledSeat), for the office and the principal. */
+  seatNames: z.record(z.string(), z.string()).optional(),
+  /** The internal committee's entry on the Government's portal, for whoever may write it. */
+  portal: portalEntrySchema.optional(),
 });
-export const committeesSchema = z.object({ items: z.array(committeeSchema), canEdit: z.boolean() });
+export const committeesQuerySchema = z.object({ /** A committee's id: every meeting it held, not the newest fifty alone. */ all: z.string().max(64).optional() });
+export const committeesSchema = z.object({ items: z.array(committeeSchema), canEdit: z.boolean(), /** The kinds the rules ask of this college and the list does not have, for the office and the principal. */ missingKinds: z.array(z.string()).optional() });
 
 /* Surveys -------------------------------------------------------------------- */
 
@@ -520,8 +647,24 @@ export const surveySchema = z.object({
   atrPublishedAt: z.string().datetime().nullable(),
   /** An exit survey's answers from students who are not in the last year: still inside `responses` while it is open, left out of it once it is closed. Absent where there are none. */
   leftOut: z.number().int().optional(),
+  /** Sent back as `seen` with a correction of the title and the days. */
+  version: z.string().optional(),
+  /** When everybody asked was told that it is open, and when they were reminded: once each. Never who has not answered. */
+  toldAt: z.string().datetime().nullable().optional(),
+  remindedAt: z.string().datetime().nullable().optional(),
 });
-export const surveysSchema = z.object({ items: z.array(surveySchema), canEdit: z.boolean() });
+export const surveysSchema = z.object({ items: z.array(surveySchema), canEdit: z.boolean(), /** How many older ones are not among the items; `page` in the address asks for them. */ notShown: z.number().int().optional() });
+export const surveysQuerySchema = z.object({ page: z.coerce.number().int().min(1).max(10_000).default(1) });
+/** Title and days are free until the first answer; after it only the last day moves. The kind and the course stay: a survey opened for the wrong one is removed. */
+export const surveyChangeSchema = z.object({ title: z.string().trim().min(3).max(200), opensOn: dayIn, closesOn: dayIn, /** The survey's `version` as it was read. */ seen: z.string().min(1).max(64) });
+/** Course feedback for every course of a term that the departments teach. Each survey is named by its course, then `title`. */
+export const termFeedbackSchema = z.object({ termId: id, departmentIds: z.array(id).min(1).max(200), title: z.string().trim().min(3).max(120), opensOn: dayIn, closesOn: dayIn });
+export const termFeedbackResultSchema = surveysSchema.extend({ opened: z.number().int(), /** Left out: feedback for them is open or about to open. */ alreadyOpen: z.number().int(), /** Left out: no student is registered. */ nobodyRegistered: z.number().int() });
+/** A lecturer's own course feedback, or for a head that of the department's teachers, the latest first. `mean` is null until the survey closes with five answers or more. */
+export const courseFeedbackSchema = z.object({
+  items: z.array(z.object({ id: z.string(), title: z.string(), courseCode: z.string(), courseName: z.string(), term: z.string(), division: z.string().nullable(), teacher: z.string(), opensOn: dateKey, closesOn: dateKey, status: z.enum(["UPCOMING", "OPEN", "CLOSED"]), responses: z.number().int(), mean: z.number().nullable() })),
+  notShown: z.number().int(),
+});
 export const surveyResultsSchema = z.object({
   survey: surveySchema,
   /** Aggregates only, never a respondent: mean (0–4) and the count of each answer per question. Hidden below five responses. */
@@ -538,26 +681,94 @@ export const actionTakenSaveSchema = z.object({ text: z.string().trim().min(10).
 
 export const voiceSchema = z.object({
   surveys: z.array(z.object({ id: z.string(), kind: surveyKindSchema, title: z.string(), closesOn: dateKey, answered: z.boolean(), questions: z.array(z.object({ code: z.string(), label: z.string() })) })),
-  grievances: z.array(z.object({ id: z.string(), kind: grievanceKindSchema, text: z.string(), status: grievanceStatusSchema, filedAt: z.string().datetime(), /** The day it was filed, in the college's own time. */ filedOn: dateKey.optional(), dueOn: dateKey, overdue: z.boolean(), response: z.string(), escalatedAt: z.string().datetime().nullable() })),
+  grievances: z.array(z.object({ id: z.string(), kind: grievanceKindSchema, text: z.string(), status: grievanceStatusSchema, filedAt: z.string().datetime(), /** The day it was filed, in the college's own time. */ filedOn: dateKey.optional(), dueOn: dateKey, overdue: z.boolean(), response: z.string(), escalatedAt: z.string().datetime().nullable(), ...grievanceSteps, /** Open: it can be withdrawn and added to. */ open: z.boolean().optional(), mayAppeal: z.boolean().optional(), /** The last day to appeal, once it is decided. */ appealBy: dateKey.nullable().optional(), /** Whom the student said it is about; `asked` false: they have not said yet, and the committee does not see it. */ about: z.object({ asked: z.boolean(), membershipIds: z.array(z.string()) }).optional() })),
   canFileGrievance: z.boolean(),
+  /** Whom the form asks about in an ordinary complaint: whoever could come to read it. */
+  aboutPeople: z.array(complaintPersonSchema).optional(),
+  /** To whom a student may appeal; null while the office has not typed it. */
+  ombudsperson: ombudspersonSchema.nullable().optional(),
+  /** Surveys of a kind the list above does not know (LATER_SURVEY_KINDS); answered at the same door. */
+  moreSurveys: z.array(z.object({ id: z.string(), kind: z.string(), title: z.string(), closesOn: dateKey, answered: z.boolean(), questions: z.array(z.object({ code: z.string(), label: z.string() })) })).optional(),
 });
 /** G-5: a signed link for one respondent of an employer's or a parent's survey, and what a signed-out respondent reads through it. */
 export const surveyLinkSchema = z.object({ token: z.string(), path: z.string() });
 export const publicSurveySchema = z.object({ title: z.string(), kind: surveyKindSchema, closesOn: dateKey, answered: z.boolean(), questions: z.array(z.object({ code: z.string(), label: z.string() })) });
-export const grievanceFileSchema = z.object({ kind: grievanceKindSchema, text: z.string().trim().min(10).max(4000), fileId: z.string().max(200).nullable().default(null), anonymousToStaff: z.boolean().default(false),
-  /** Harassment and ragging: when it (last) happened, and whom it is about — the committee's members, the principal and the office are offered; whoever is ticked is shut out before anybody is told. `noneOfThese` says that none of them was meant. */
+export const grievanceFileSchema = z.object({ kind: z.enum(GRIEVANCE_KINDS_ALL), text: z.string().trim().min(10).max(4000), fileId: z.string().max(200).nullable().default(null), anonymousToStaff: z.boolean().default(false),
+  /** Harassment and ragging: when it (last) happened. Every kind: whom it is about — the committee's members, the principal and the office are offered; whoever is ticked is shut out before anybody is told. `noneOfThese` says that none of them was meant. A typed name is taken for harassment and ragging alone. */
   incidentOn: realDateKey.nullable().optional(),
   about: z.array(z.object({ membershipId: id.nullable().default(null), name: z.string().trim().max(120).default("") })).max(20).optional(),
   noneOfThese: z.boolean().optional(),
 });
-export const grievanceActionSchema = z.object({ action: z.enum(["ACKNOWLEDGE", "RESOLVE", "ESCALATE"]), note: z.string().trim().min(2).max(4000) });
+/**
+ * The first three are the older ones; ACKNOWLEDGE sends a reply as often as it is pressed. ASK puts a question (`on`: by
+ * when to answer). COMMENTS are the college's to the committee that sits. APPEAL_HEARING, APPEAL_ORDER and COMPLIED need the day `on`. TAKE_BACK strikes the college's own step
+ * `stepId`, with the reason in `note`.
+ */
+export const GRIEVANCE_ACTIONS = ["ACKNOWLEDGE", "RESOLVE", "ESCALATE", "ASK", "APPEAL_HEARING", "APPEAL_ORDER", "COMPLIED", "COMMENTS", "TAKE_BACK"] as const;
+export const grievanceActionSchema = z.object({
+  action: z.enum(GRIEVANCE_ACTIONS),
+  note: z.string().trim().min(2).max(4000),
+  on: realDateKey.nullable().optional(),
+  time: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/).nullable().optional(),
+  fileId: z.string().max(200).nullable().optional(),
+  stepId: id.optional(),
+  /** The complaint as the sender read it: refused (409) where the student has written since. */
+  version: z.string().max(64).optional(),
+});
+export const grievanceWithdrawSchema = z.object({ note: z.string().trim().max(1000).default("") });
+/** `answer`: it answers the college's or the committee's question. `representative`: the words say who will speak for the student at a hearing. */
+export const grievanceAddSchema = z.object({ text: z.string().trim().min(2).max(4000), fileId: z.string().max(200).nullable().default(null), answer: z.boolean().default(false), representative: z.boolean().optional() });
+/** Whom an ordinary complaint is about: some of the people offered, or none of them. */
+export const grievanceAboutSchema = z.object({ membershipIds: z.array(id).max(20).default([]), noneOfThese: z.boolean().default(false) }).refine((a) => a.noneOfThese !== (a.membershipIds.length > 0), { path: ["about"], message: "about" });
+export const grievanceTakeBackSchema = z.object({ stepId: id, note: z.string().trim().max(1000).default("") });
+/** All three words empty takes the entry away. `version` as the form was drawn with. */
+export const ombudspersonSaveSchema = z.object({
+  name: z.string().trim().max(200),
+  contact: z.string().trim().max(400),
+  university: z.string().trim().max(200),
+  termFrom: realDateKey.nullable().default(null),
+  termTo: realDateKey.nullable().default(null),
+  version: z.string().max(64).optional(),
+});
+export const ombudspersonSavedSchema = z.object({ ombudsperson: ombudspersonSchema.nullable(), version: z.string() });
+/** What the office, the principal and the committee read of the committee's own work on an ordinary complaint. */
+const grievanceBenchFields = {
+  /** Nobody has decided it yet, and it is neither withdrawn nor on appeal. */
+  open: z.boolean().optional(),
+  /** False: the student has not said yet whom it is about, so the committee does not see it. */
+  aboutAsked: z.boolean().optional(),
+  /** Those it is about, from whom it is kept. */
+  closedTo: z.array(z.string()).optional(),
+  /** The college's comments to the committee, against their fifteen days. */
+  comments: z.object({ dueOn: dateKey, sentOn: dateKey.nullable(), late: z.boolean() }).optional(),
+};
 export const grievanceDeskSchema = z.object({
-  items: z.array(z.object({ id: z.string(), kind: grievanceKindSchema, text: z.string(), by: z.string(), status: grievanceStatusSchema, filedAt: z.string().datetime(), /** The day it was filed, in the college's own time. */ filedOn: dateKey.optional(), dueOn: dateKey, overdue: z.boolean(), response: z.string(), ombudspersonNote: z.string(), committee: committeeKindSchema, fileId: z.string().nullable(), /** Harassment and ragging: the case's own reference, and its next legal day. */ caseReference: z.string().nullable().optional(), nextOn: dateKey.nullable().optional(), /** False where whoever complained has no account here, and so is told nothing. */ hasAccount: z.boolean().optional() })),
-  summary: z.object({ month: z.string(), filed: z.number().int(), resolved: z.number().int(), withinLimit: z.number().int(), overdue: z.number().int(), escalated: z.number().int(), open: z.number().int() }),
+  items: z.array(z.object({ id: z.string(), kind: grievanceKindSchema, text: z.string(), by: z.string(), status: grievanceStatusSchema, filedAt: z.string().datetime(), /** The day it was filed, in the college's own time. */ filedOn: dateKey.optional(), dueOn: dateKey, overdue: z.boolean(), response: z.string(), ombudspersonNote: z.string(), committee: committeeKindSchema, fileId: z.string().nullable(), /** Harassment and ragging: the case's own reference, and its next legal day. */ caseReference: z.string().nullable().optional(), nextOn: dateKey.nullable().optional(), /** False where whoever complained has no account here, and so is told nothing. */ hasAccount: z.boolean().optional(), ...grievanceSteps, /** Sent back with an action. */ version: z.string().optional(), ...grievanceBenchFields })),
+  summary: z.object({ month: z.string(), filed: z.number().int(), resolved: z.number().int(), withinLimit: z.number().int(), overdue: z.number().int(), escalated: z.number().int(), open: z.number().int(), withdrawn: z.number().int().optional() }),
+  ombudsperson: ombudspersonSchema.nullable().optional(),
+  ombudspersonVersion: z.string().optional(),
   /** Ragging and harassment, counted apart: `summary` counts the ordinary grievances only. */
   apart: z.array(z.object({ kind: grievanceKindSchema, filed: z.number().int(), resolved: z.number().int(), withinLimit: z.number().int(), overdue: z.number().int(), escalated: z.number().int(), open: z.number().int() })).optional(),
   canAct: z.boolean(),
 });
+/** What a member of the grievance committee writes: a question (`on`: by when to answer), the notice of a hearing (`on` and `time`), a hearing held (`on`, `memberIds`), the report (`memberIds`), the day a copy went to a student who has left (`on`), or TAKE_BACK of the committee's own `stepId`. */
+export const GRIEVANCE_BENCH_ACTIONS = ["ASK", "HEARING_NOTICE", "HEARING", "REPORT", "COPY_SENT", "TAKE_BACK"] as const;
+export const grievanceBenchActionSchema = grievanceActionSchema.extend({ action: z.enum(GRIEVANCE_BENCH_ACTIONS), /** The members who sat, by their place on the committee's list. */ memberIds: z.array(id).max(40).optional() });
+/** The complaints that a sitting member of the grievance committee reads; `older`: decided ones not listed here. */
+export const grievanceBenchSchema = z.object({
+  items: z.array(
+    grievanceDeskSchema.shape.items.element.extend({
+      /** Who may be entered as having sat: the members in these days, less whoever the complaint is about. */
+      maySit: z.array(z.object({ memberId: z.string(), name: z.string(), seat: z.string() })),
+      /** The report is made and no copy is on record, as the student has left. */
+      copyOwed: z.boolean(),
+    }),
+  ),
+  /** How many must sit for a report, a student member not counted. */
+  needed: z.number().int(),
+  older: z.number().int(),
+});
+export type GrievanceBench = z.infer<typeof grievanceBenchSchema>;
 
 /* Faculty records ------------------------------------------------------------ */
 
@@ -581,6 +792,9 @@ export const facultyRecordSaveSchema = z.object({
   /** Whether the master's degree is an M.E. or M.Tech, and whether other duties lower the teaching hours: which duties is never asked. Null: not said; left out: as it stands. */
   masterInEngineering: z.boolean().nullable().optional(),
   loadRelief: z.boolean().nullable().optional(),
+  /** The subject of the highest degree, and how the teacher was selected. Left out, each stays, but a subject goes with the degree it was of. */
+  degreeSubject: z.string().trim().max(120).nullable().optional(),
+  selectionMode: selectionModeSchema.nullable().optional(),
 });
 export const facultyRecordSchema = z.object({
   membershipId: z.string(),
@@ -607,6 +821,8 @@ export const facultyRecordSchema = z.object({
   complete: z.boolean(),
   masterInEngineering: z.boolean().nullable().optional(),
   loadRelief: z.boolean().nullable().optional(),
+  degreeSubject: z.string().nullable().optional(),
+  selectionMode: selectionModeSchema.nullable().optional(),
   /** The teacher's public researcher numbers (ORCID, Scopus…). */
   researcherIds: researcherIdsSchema.optional(),
 });
@@ -678,6 +894,8 @@ export const aqarViewSchema = z.object({
   policyWords: z.number().int(),
   members: z.array(z.object({ name: z.string(), as: z.string() })),
   meetings: z.array(dateKey),
+  /** The day of the order that made the quality cell, from the committees page: the report prints it where no day is typed. */
+  orderedOn: dateKey.nullable().optional(),
   /** What the records count for the statement on the education policy, and the extended profile: the report's own lines, in the reader's language. */
   policyCounts: z.array(aqarLineOfReport),
   profile: z.array(aqarLineOfReport),
@@ -751,7 +969,7 @@ export const COUNTRY_CODES: readonly string[] = (
   "UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW"
 ).split(" ");
 /** The survey's blocks that this sheet fills beside its programmes, teachers and scholarships, in the form's own order. */
-export const AISHE_BLOCKS = ["ENROLMENT", "CORPS", "HOSTELS", "FOREIGN_STUDENTS", "RESULTS", "PLACEMENT", "DIGITAL", "POLICY", "RESEARCH", "INTERNS", "APPRENTICES", "FOREIGN_COLLABORATIONS"] as const;
+export const AISHE_BLOCKS = ["ENROLMENT", "CORPS", "HOSTELS", "FOREIGN_STUDENTS", "RESULTS", "PLACEMENT", "CELLS", "DIGITAL", "POLICY", "RESEARCH", "INTERNS", "APPRENTICES", "FOREIGN_COLLABORATIONS"] as const;
 export type AisheBlockCode = (typeof AISHE_BLOCKS)[number];
 /**
  * The questions the college answers itself. `needs`: asked only where that other one is not answered No. A question of a
@@ -763,6 +981,12 @@ export const AISHE_QUESTIONS: readonly { code: string; kind: "YES_NO" | "NUMBER"
   { code: "hostel", kind: "YES_NO", block: "HOSTELS", fromRecords: true },
   { code: "foreignStudents", kind: "YES_NO", block: "FOREIGN_STUDENTS", fromRecords: true },
   { code: "placementCell", kind: "YES_NO", block: "PLACEMENT" },
+  { code: "grievanceMechanism", kind: "YES_NO", block: "CELLS", fromRecords: true },
+  { code: "vigilanceCell", kind: "YES_NO", block: "CELLS" },
+  { code: "equalOpportunityCell", kind: "YES_NO", block: "CELLS", fromRecords: true },
+  { code: "harassmentCell", kind: "YES_NO", block: "CELLS", fromRecords: true },
+  { code: "antiRaggingCell", kind: "YES_NO", block: "CELLS", fromRecords: true },
+  { code: "qualityCell", kind: "YES_NO", block: "CELLS", fromRecords: true },
   { code: "digitalPayment", kind: "YES_NO", block: "DIGITAL" },
   { code: "digitalLibrary", kind: "YES_NO", block: "DIGITAL" },
   { code: "erp", kind: "YES_NO", block: "DIGITAL" },
@@ -822,7 +1046,12 @@ export const aisheAnswersSchema = z.object({
 export type AisheAnswers = z.infer<typeof aisheAnswersSchema>;
 export const aisheAnswersQuerySchema = z.object({ year: z.coerce.number().int().min(2000).max(2100).optional() });
 /** `policy` is joined to what stands, question by question, an empty answer taking one back. A list sent replaces the whole list, so it carries the `listsVersion` it was read with. */
-export const aisheAnswersSaveSchema = aisheAnswersSchema.extend({ year: z.number().int().min(2000).max(2100), listsVersion: z.string().max(64).optional() });
+export const aisheAnswersSaveSchema = aisheAnswersSchema
+  .extend({ year: z.number().int().min(2000).max(2100), listsVersion: z.string().max(64).optional() })
+  // An academic year runs into the next calendar year, so a partnership of that one is still the sheet's.
+  .superRefine((a, ctx) => (a.industryPartners ?? []).forEach((p, i) => {
+    if (p.since !== undefined && p.since > a.year + 1) ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["industryPartners", i, "since"], message: "aisheSurvey.refuseSinceLater" });
+  }));
 /** One line of the sheet, in English as the survey prints it. */
 export const aisheLineSchema = z.object({ field: z.string(), fact: z.string(), value: z.string() });
 export const aisheSurveySchema = z.object({
@@ -861,7 +1090,9 @@ export const iqacOverviewSchema = z.object({
   counts: z.object({ research: z.number().int(), activities: z.number().int(), committees: z.number().int(), openSurveys: z.number().int(), openGrievances: z.number().int(), overdueGrievances: z.number().int(), filings: z.number().int(), awaitingSignoff: z.number().int() }),
   /** Each row's open or next window; `filedThisYear`: the return that window is for is marked filed (22 Dec 2026; the name is the released phone's). */
   /** `noticed`: the dates are those of the regulator's notice, with the operator's `note` on it (23 Dec 2026). */
-  calendar: z.array(z.object({ code: z.string(), label: z.string(), from: dateKey, to: dateKey, filing: collegeFilingKindSchema, filedThisYear: z.boolean(), noticed: z.boolean().optional(), note: z.string().optional(), /** The day the college applied, where the register has it: the row then reads so and its reminders are silent. */ appliedOn: dateKey.nullable().optional() })),
+  calendar: z.array(z.object({ code: z.string(), label: z.string(), from: dateKey, to: dateKey, filing: collegeFilingKindSchema, filedThisYear: z.boolean(), noticed: z.boolean().optional(), note: z.string().optional(), /** The day the college applied, where the register has it: the row then reads so and its reminders are silent. */ appliedOn: dateKey.nullable().optional(), /** The last day with a late charge, by the council's notice. */ lateUntil: dateKey.optional() })),
+  /** The windows of the councils that keep no usual days, as their notices were entered (29 Dec 2026). Apart from `calendar`, whose rows each name a return. */
+  councilDates: z.array(councilWindowSchema).optional(),
   nirf: z.object({ partial: z.number(), coveredMarks: z.number(), parameters: z.array(z.object({ code: z.string(), name: z.string(), weight: z.number(), marks: z.number().nullable(), note: z.string() })), /** Absent from older servers. */ basis: rankingBasisSchema.optional() }),
   disclosurePublishedAt: z.string().datetime().nullable(),
 });
@@ -884,7 +1115,7 @@ export const filingFiledSchema = z.object({ fileId: z.string().max(200).nullable
 export const grievanceEscalateSchema = z.object({ note: z.string().trim().min(2).max(4000) });
 /** GET /api/v1/iqac/faculty-records/mine — a teacher's own record as the office keeps it; null until it does. */
 export const myFacultyProfileSchema = z
-  .object({ membershipId: z.string(), name: z.string(), role: z.string(), designation: z.string().nullable(), highestQualification: z.string().nullable(), netSetQualified: z.boolean(), apiScore: z.number(), fdps: z.number().int(), publications: z.number().int(), masterInEngineering: z.boolean().nullable().optional(), loadRelief: z.boolean().nullable().optional(), /** The teacher's public researcher numbers (ORCID, Scopus…). */ researcherIds: researcherIdsSchema.optional() })
+  .object({ membershipId: z.string(), name: z.string(), role: z.string(), designation: z.string().nullable(), highestQualification: z.string().nullable(), netSetQualified: z.boolean(), apiScore: z.number(), fdps: z.number().int(), publications: z.number().int(), masterInEngineering: z.boolean().nullable().optional(), loadRelief: z.boolean().nullable().optional(), degreeSubject: z.string().nullable().optional(), selectionMode: selectionModeSchema.nullable().optional(), /** The teacher's public researcher numbers (ORCID, Scopus…). */ researcherIds: researcherIdsSchema.optional() })
   .nullable();
 
 export type Voice = z.infer<typeof voiceSchema>;

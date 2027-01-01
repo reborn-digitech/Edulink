@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { TagIcon } from "@phosphor-icons/react/ssr";
+import { isCollegeKind } from "@edulink/contracts";
 import { requireRole } from "@/lib/tenancy";
+import { institutionKindOf } from "@/lib/modules";
 import { listHeads } from "@/lib/fees";
 import { getT } from "@/lib/i18n/server";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
@@ -16,6 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function FeeHeadsPage() {
   const t = await getT();
   const ctx = await requireRole("ADMIN", "ACCOUNTS");
+  const college = isCollegeKind((await institutionKindOf(ctx.schoolId)) ?? "SCHOOL");
   const heads = await listHeads(ctx.schoolId, { includeRetired: true });
 
   return (
@@ -24,7 +27,7 @@ export default async function FeeHeadsPage() {
       <Card>
         <CardHeader icon={<TagIcon weight="duotone" className="size-5" />} title={t("fees.headsTitle")} />
         <CardBody>
-          <HeadList heads={heads.map((h) => ({ id: h.id, name: h.name, code: h.code, kind: h.kind, sortOrder: h.sortOrder, retired: h.retiredAt !== null, inUse: h.inUse }))} />
+          <HeadList college={college} heads={heads.map((h) => ({ id: h.id, name: h.name, code: h.code, kind: h.kind, sortOrder: h.sortOrder, retired: h.retiredAt !== null, inUse: h.inUse }))} />
         </CardBody>
       </Card>
     </div>

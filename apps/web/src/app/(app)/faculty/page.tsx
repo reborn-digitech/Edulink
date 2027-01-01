@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BookOpenTextIcon, CalendarCheckIcon, ChatsCircleIcon, ReceiptIcon, SealCheckIcon } from "@phosphor-icons/react/ssr";
+import { BookOpenTextIcon, CalendarBlankIcon, CalendarCheckIcon, ChatsCircleIcon, ReceiptIcon, SealCheckIcon } from "@phosphor-icons/react/ssr";
+import { exactKindOf } from "@edulink/contracts";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardBody, CardHeader, StatTile } from "@/components/ui/card";
@@ -9,14 +10,16 @@ import { PageHeader } from "@/components/ui/page-header";
 import { ModuleOff } from "@/components/module-off";
 import { LINK, NUM, TD, TH } from "@/components/module-flash";
 import { ModuleFlash } from "@/components/module-flash";
-import { clock, lectureKindLabel } from "@/components/academics/parts";
+import { WeekList, clock, lectureKindLabel } from "@/components/academics/parts";
 import { loadHint } from "@/components/academics/load";
 import { streamsOf } from "@/lib/streams";
 import { requireRole } from "@/lib/tenancy";
 import { institutionKindOf, isModuleOn } from "@/lib/modules";
 import { isCollegeKind } from "@/lib/institution";
 import { facultyDaySteps, facultyHome } from "@/lib/academics-homes";
-import { zoneOf } from "@/lib/academics";
+import { guidedStudents } from "@/lib/academics-tracks";
+import { GuidedStudentsCard } from "@/components/academics/tracks";
+import { academicsTimetable, zoneOf } from "@/lib/academics";
 import { getLocale, getT } from "@/lib/i18n/server";
 import { formatDateKey, todayKey } from "@/lib/dates";
 import { componentsStateText, mentoringLinkText, weeksTaughtText } from "@/lib/count-copy";
@@ -44,9 +47,10 @@ export default async function FacultyHomePage({ searchParams }: { searchParams: 
   const [on, kind] = await Promise.all([isModuleOn(ctx.schoolId, "ACADEMICS"), institutionKindOf(ctx.schoolId)]);
   if (!on) return <ModuleOff page module="ACADEMICS" t={t} college={isCollegeKind(kind)} />;
   const params = await searchParams;
+  const guided = ctx.role === "FACULTY" && (await isModuleOn(ctx.schoolId, "PLACEMENT")) ? null : await guidedStudents(ctx);
   // ?day= an earlier day (TA-059): its lectures, to mark a register that was not marked on its own day.
   const asked = typeof params.day === "string" ? params.day : undefined;
-  const [home, zone] = await Promise.all([facultyHome(ctx, asked), zoneOf(ctx.schoolId)]);
+  const [home, zone, week] = await Promise.all([facultyHome(ctx, asked), zoneOf(ctx.schoolId), academicsTimetable(ctx, {})]);
   // Today's own page for ?day=<today> or later, and Next day from yesterday leads there (not to ?day=<today>).
   const steps = facultyDaySteps(asked, todayKey(zone));
   const earlierDay = steps.earlier;
@@ -55,6 +59,8 @@ export default async function FacultyHomePage({ searchParams }: { searchParams: 
     <div className="space-y-6">
       <PageHeader title={t("academics.facultyHomeTitle", { name: home.name })} description={[home.departmentName, home.term?.name].filter(Boolean).join(" · ") || t("academics.facultyHomeIntro")} />
       <ModuleFlash t={t} params={params} />
+      {/* A teacher reads this card on "Students' work"; a head's menu has no such page, nor has a teacher's with the placement module off. */}
+      {guided ? <GuidedStudentsCard t={t} students={guided.students} /> : null}
       {/* My duties (5 Oct 2026): the HOD's own card is on /hod. */}
       {ctx.role === "FACULTY" && <DutyCards ctx={ctx} t={t} />}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -83,7 +89,7 @@ export default async function FacultyHomePage({ searchParams }: { searchParams: 
           </nav>
           {home.today.closed && home.today.lectures.length === 0 ? (
             <EmptyState className="border-0 bg-transparent py-4" title={t(earlierDay ? "academics.closedOnDay" : "academics.closedToday")} description={earlierDay ? undefined : t("academics.closedTodayBody")} />
-          ) : home.today.lectures.length === 0 ? (
+          ) : home.today.lectures.length === 0 && home.today.notHeld?.length ? null : home.today.lectures.length === 0 ? (
             <EmptyState className="border-0 bg-transparent py-4" title={t(earlierDay ? "academics.noLecturesOnDay" : "academics.noLecturesToday")} description={earlierDay ? undefined : t("academics.noLecturesTodayBody")} />
           ) : (
             <ul className="divide-y divide-border text-sm">
@@ -91,7 +97,7 @@ export default async function FacultyHomePage({ searchParams }: { searchParams: 
                 <li key={l.lectureId} className="flex flex-wrap items-center justify-between gap-2 py-2">
                   <span>
                     <span className="tabular-nums text-fg-muted">{clock(l.startMinute, l.endMinute)}</span> <span className="font-medium text-fg">{l.courseCode}</span>{" "}
-                    <span className="text-fg-muted">{[lectureKindLabel(l.classKind ?? l.kind, t, streams), l.divisionName, l.roomName].filter(Boolean).join(" · ")}</span>
+                    <span className="text-fg-muted">{[lectureKindLabel(exactKindOf(l), t, streams), l.divisionName, l.labBatchName ? t("streamRecords.batchN", { name: l.labBatchName }) : null, l.roomName].filter(Boolean).join(" · ")}</span>
                     {l.substitute ? <> <Badge tone="info">{t("academics.standingIn")}</Badge></> : null}
                   </span>
                   <span className="flex items-center gap-2">
@@ -104,8 +110,32 @@ export default async function FacultyHomePage({ searchParams }: { searchParams: 
               ))}
             </ul>
           )}
+          {home.today.notHeld?.length ? (
+            <div className={home.today.lectures.length ? "mt-4 border-t border-border pt-3" : ""}>
+              <h3 className="text-sm font-semibold text-fg">{t("academics.notHeldTitle")}</h3>
+              <ul className="mt-1 divide-y divide-border text-sm">
+                {home.today.notHeld.map((l) => (
+                  <li key={l.lectureId} className="flex flex-wrap items-center justify-between gap-2 py-2">
+                    <span className="text-fg-muted">{[clock(l.startMinute, l.endMinute), l.courseCode, l.divisionName, l.labBatchName ? t("streamRecords.batchN", { name: l.labBatchName }) : null, l.cancelReason].filter(Boolean).join(" · ")}</span>
+                    <Button asChild size="sm" variant="secondary">
+                      <Link href={`/faculty/lectures/${l.lectureId}`}>{t("academics.openClass")}</Link>
+                    </Button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
         </CardBody>
       </Card>
+      {/* The whole week (ACAD-15): an hour taken of a colleague's course is in no list of courses below. */}
+      {week.cells.length ? (
+        <Card>
+          <CardHeader icon={<CalendarBlankIcon weight="duotone" className="size-5" />} title={t("academics.takenWeekTitle")} description={t("academics.takenWeekBody")} />
+          <CardBody>
+            <WeekList t={t} locale={locale} weekdays={week.weekdays} cells={week.cells.map((c) => ({ ...c, facultyName: null }))} streams={streams} />
+          </CardBody>
+        </Card>
+      ) : null}
       <Card>
         <CardHeader icon={<BookOpenTextIcon weight="duotone" className="size-5" />} title={t("academics.myOfferingsTitle")} description={t("academics.myOfferingsBody")} />
         <CardBody>
@@ -150,7 +180,7 @@ export default async function FacultyHomePage({ searchParams }: { searchParams: 
             <ul className="divide-y divide-border text-sm">
               {home.toModerate.map((m) => (
                 <li key={m.componentId} className="py-2">
-                  <Link className={LINK} href={`/faculty/offerings/${m.offeringId}?tab=marks`}>{`${m.courseCode} · ${m.name}`}</Link> <span className="text-fg-muted">{m.facultyName ?? ""}</span>
+                  <Link className={LINK} href={`/faculty/offerings/${m.offeringId}?tab=marks`}>{`${m.courseCode} · ${m.name}`}</Link> <span className="text-fg-muted">{[m.divisionName, m.facultyName].filter(Boolean).join(" · ")}</span>
                 </li>
               ))}
             </ul>

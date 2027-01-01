@@ -28,6 +28,7 @@ import { SubjectsPanel } from "./subjects-panel";
 import { ParentLinkPanel } from "./parent-link-panel";
 import { FamilyLinksPanel } from "./family-links-panel";
 import { BirthdatePanel } from "./birthdate-panel";
+import type { OpenTeaching } from "@/lib/open-teaching";
 import { LegalNamePanel } from "./legal-name-panel";
 import { FirstSignInPanel } from "./first-signin-panel";
 import { OfficeResetPanel } from "./office-reset-panel";
@@ -54,6 +55,7 @@ type Panel = "pause" | "left" | "staffLeaving" | "remove" | "subjects" | "parent
 export function DirectoryMenu({
   membershipId,
   name,
+  zone,
   isStudent,
   college = false,
   isSupport = false,
@@ -70,10 +72,14 @@ export function DirectoryMenu({
   hasLeft,
   staffLeaving = false,
   government = false,
+  guiding,
+  teaching,
   birthdateElsewhere = false,
 }: {
   membershipId: string;
   name: string;
+  /** The institution's time zone: the days the panels print are read by its clock. */
+  zone: string;
   isStudent: boolean;
   /** A college's row: a leaving is said in a college's words. */
   college?: boolean;
@@ -102,6 +108,9 @@ export function DirectoryMenu({
   staffLeaving?: boolean;
   /** The institution's management is the Government's: the rule on paying a leaver within two working days is not its. */
   government?: boolean;
+  /** What another teacher has to take over when this one leaves. */
+  guiding?: { internships: number; projects: number };
+  teaching?: OpenTeaching;
   /** True, at a school Shalaghar has checked, on a former pupil's row where the person is a student at another school or college now: the office where they study adds or changes their date of birth (clause (h)), and this menu offers no "Date of birth…". */
   birthdateElsewhere?: boolean;
 }) {
@@ -153,7 +162,7 @@ export function DirectoryMenu({
       toast({
         tone: "ok",
         title: t("people.backOnRoll", { name }),
-        description: t("people.backOnRollBody"),
+        description: result.guideGone ? `${t("people.backOnRollBody")} ${t("people.backOnRollGuide")}` : t("people.backOnRollBody"),
       });
       setOpen(false);
       router.refresh();
@@ -339,7 +348,7 @@ export function DirectoryMenu({
         <LeavingPanel membershipId={membershipId} name={name} college={college} onClose={() => setPanel(null)} />
       )}
       {panel === "staffLeaving" && (
-        <StaffLeavingPanel membershipId={membershipId} name={name} government={government} onClose={() => setPanel(null)} />
+        <StaffLeavingPanel membershipId={membershipId} name={name} government={government} guiding={guiding} teaching={teaching} onClose={() => setPanel(null)} />
       )}
       {panel === "remove" && (
         <RemovePanel membershipId={membershipId} name={name} onClose={() => setPanel(null)} />
@@ -362,16 +371,16 @@ export function DirectoryMenu({
         <StaffRecordPanel membershipId={membershipId} name={name} initial={staffRecord} onClose={() => setPanel(null)} />
       )}
       {panel === "firstSignin" && (
-        <FirstSignInPanel membershipId={membershipId} name={name} onClose={() => setPanel(null)} />
+        <FirstSignInPanel membershipId={membershipId} name={name} zone={zone} onClose={() => setPanel(null)} />
       )}
       {panel === "officeReset" && (
-        <OfficeResetPanel membershipId={membershipId} name={name} onClose={() => setPanel(null)} />
+        <OfficeResetPanel membershipId={membershipId} name={name} zone={zone} onClose={() => setPanel(null)} />
       )}
       {panel === "parent" && (
         <ParentLinkPanel membershipId={membershipId} name={name} onClose={() => setPanel(null)} />
       )}
       {panel === "family" && (
-        <FamilyLinksPanel membershipId={membershipId} name={name} onClose={() => setPanel(null)} />
+        <FamilyLinksPanel membershipId={membershipId} name={name} zone={zone} onClose={() => setPanel(null)} />
       )}
       {panel === "subjects" && (
         <SubjectsPanel

@@ -4,7 +4,7 @@ import { presetUnion, type AttainmentBasis, type CourseAttendance, type FacultyH
 /** The academics module's coded words on the phone, as the web's components/academics/parts.tsx has them. */
 export const MARK_KEY: Record<"PRESENT" | "ABSENT" | "LATE", TranslationKey> = { PRESENT: "academics.markPRESENT", ABSENT: "academics.markABSENT", LATE: "academics.markLATE" };
 export const KIND_KEY: Record<string, TranslationKey> = { CORE: "academics.kindCORE", ELECTIVE: "academics.kindELECTIVE", MINOR: "academics.kindMINOR", HONOURS: "academics.kindHONOURS", OPEN: "academics.kindOPEN" };
-export const LECTURE_KIND_KEY: Record<string, TranslationKey> = { LECTURE: "academics.lectureLECTURE", LAB: "academics.lectureLAB", TUTORIAL: "academics.lectureTUTORIAL", MOOT_COURT: "academics.lectureMOOT_COURT", TRAINING_DAY: "academics.lectureTRAINING_DAY" };
+export const LECTURE_KIND_KEY: Record<string, TranslationKey> = { LECTURE: "academics.lectureLECTURE", LAB: "academics.lectureLAB", TUTORIAL: "academics.lectureTUTORIAL", MOOT_COURT: "academics.lectureMOOT_COURT", TRAINING_DAY: "academics.lectureTRAINING_DAY", SEMINAR: "academics.lectureSEMINAR", TUTORIAL_TEST: "academics.lectureTUTORIAL_TEST", FIELD_VISIT: "academics.lectureFIELD_VISIT" };
 export const GROUND_KEY: Record<string, TranslationKey> = { MEDICAL: "academics.groundMEDICAL", SPORTS: "academics.groundSPORTS", NCC_NSS: "academics.groundNCC_NSS", CULTURAL: "academics.groundCULTURAL", BEREAVEMENT: "academics.groundBEREAVEMENT", OTHER: "academics.groundOTHER" };
 export const CONDONATION_KEY: Record<string, TranslationKey> = { ASKED: "academics.condASKED", HOD_APPROVED: "academics.condHOD_APPROVED", FORWARDED: "academics.condFORWARDED", PRINCIPAL_APPROVED: "academics.condPRINCIPAL_APPROVED", REFUSED: "academics.condREFUSED" };
 export const INTERNAL_KIND_KEY: Record<string, TranslationKey> = { UNIT_TEST: "academics.internalUNIT_TEST", ASSIGNMENT: "academics.internalASSIGNMENT", PRACTICAL: "academics.internalPRACTICAL", VIVA: "academics.internalVIVA", PROJECT: "academics.internalPROJECT" };
@@ -49,18 +49,18 @@ export function coverageText(t: T, c: { taught: number; planned: number; expecte
 }
 
 /** "may miss 3 more", "on the line", or "4 short": the web's projectionText. */
-export function projectionText(t: T, a: Pick<CourseAttendance, "canMiss" | "remaining" | "held">): string {
+export function projectionText(t: T, a: Pick<CourseAttendance, "canMiss" | "remaining" | "held">, condoned = false): string {
   if (a.held === 0 && a.remaining === 0) return t("academics.projectionNone");
   if (a.canMiss > 0) return t("academics.projectionMiss", { n: a.canMiss, remaining: a.remaining });
   if (a.canMiss === 0 && a.remaining === 0) return t("academics.projectionNoneLeft");
   if (a.canMiss === 0) return t("academics.projectionNoMore", { remaining: a.remaining });
-  return t("academics.projectionShort", { n: -a.canMiss });
+  return t(condoned ? "academics.projectionExcused" : "academics.projectionShort", { n: -a.canMiss });
 }
 
 /** A course's attendance in one line: attended of held, the standing and the projection; theory and practical each their own where the council judges them apart. */
 export function attendanceCaption(t: T, a: CourseAttendance): string {
-  const parts = a.parts?.map((p) => `${t(p.kind === "THEORY" ? "academics.partTHEORY" : "academics.partPRACTICAL")}: ${[p.held === 0 ? t("academics.notYet") : t("academics.attendedOf", { attended: p.attended, held: p.held }), p.percent === null ? "—" : `${p.percent}%`, projectionText(t, p)].join(", ")}`);
-  return (parts ? [...parts, standingText(t, a)] : [...(a.held === 0 ? [] : [t("academics.attendedOf", { attended: a.attended, held: a.held })]), standingText(t, a), projectionText(t, a)]).join(" · ");
+  const parts = a.parts?.map((p) => `${t(p.kind === "THEORY" ? "academics.partTHEORY" : "academics.partPRACTICAL")}: ${[p.held === 0 ? t("academics.notYet") : t("academics.attendedOf", { attended: p.attended, held: p.held }), p.percent === null ? "—" : `${p.percent}%`, projectionText(t, p, a.condoned)].join(", ")}`);
+  return (parts ? [...parts, standingText(t, a)] : [...(a.held === 0 ? [] : [t("academics.attendedOf", { attended: a.attended, held: a.held })]), standingText(t, a), projectionText(t, a, a.condoned)]).join(" · ");
 }
 
 /** The standing of one course: condoned, not yet marked, at or above the line, or under it. */

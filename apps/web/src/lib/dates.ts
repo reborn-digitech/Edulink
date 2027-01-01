@@ -340,6 +340,22 @@ export function indiaInstantOfLocalInput(value: string): string | null {
   return Number.isNaN(at.getTime()) ? null : at.toISOString();
 }
 
+/** The same box read on the college's own clock, whichever that is. */
+export function zoneInstantOfLocalInput(value: string, timeZone: string): string | null {
+  const wall = utcInstantOfLocalInput(value);
+  if (!wall) return null;
+  // The zone's distance from UTC at that wall time, asked twice so that the hour before a change of clocks is read right.
+  const off = (at: number) => {
+    const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone, hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", second: "numeric" }).formatToParts(at).map((x) => [x.type, Number(x.value)]));
+    return Date.UTC(p.year!, p.month! - 1, p.day!, p.hour!, p.minute!, p.second!) - Math.floor(at / 1000) * 1000;
+  };
+  const w = Date.parse(wall);
+  return new Date(w - off(w - off(w))).toISOString();
+}
+
+/** An instant as a DateTimeField's value, on the college's own clock: `YYYY-MM-DDTHH:mm`. */
+export const localInputOf = (at: Date, timeZone: string): string => `${dateKeyInZone(at, timeZone)}T${at.toLocaleTimeString("en-GB", { timeZone, hour: "2-digit", minute: "2-digit", hourCycle: "h23" })}`;
+
 /**
  * "in 5 days", "3 hours ago" — for due dates and activity feeds. A PHRASE, not
  * a date — so unlike every formatter above it takes the reader's locale: a
@@ -413,6 +429,12 @@ export function parseDateOnly(value: string): Date | null {
   const [y, m, d] = value.split("-").map(Number) as [number, number, number];
   return new Date(Date.UTC(y, m - 1, d));
 }
+
+/**
+ * A day somebody typed, kept in a column that holds moments and is read by the institution's clock (a leaving, a joining,
+ * a payment entered later): noon UTC, which is that day there too. Midnight UTC is still the evening before west of UTC.
+ */
+export const momentOfDay = (dateKey: string): Date => new Date(`${dateKey}T12:00:00.000Z`);
 
 /**
  * Compares a stored birthdate against one a user typed.

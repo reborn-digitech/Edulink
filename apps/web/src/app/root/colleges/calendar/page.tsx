@@ -23,7 +23,7 @@ export async function generateMetadata() {
  * (REGULATOR_DEADLINES in the contracts, which reads the IQAC desk's own
  * five rows): each window with the colleges it applies to. Read from the
  * School and SchoolModule rows only, so opening it is no visit to a college.
- * Each college's IQAC and office are reminded by accounts:tidy. A council's
+ * Each college's IQAC and office (for the fee proposal its accounts office) are reminded by accounts:tidy. A council's
  * moved dates are entered here, once for every college (COUNCIL-02).
  */
 export default async function CollegeCalendarPage({ searchParams }: { searchParams: Promise<{ test?: string }> }) {
@@ -52,7 +52,7 @@ export default async function CollegeCalendarPage({ searchParams }: { searchPara
                 <CardHeader
                   icon={<CalendarDotsIcon weight="duotone" className="size-5" />}
                   title={t(`operatorCollege.deadline.${item.code}`)}
-                  description={t("operatorCollege.window", { from: day(item.from), to: day(item.to) })}
+                  description={[t("operatorCollege.window", { from: day(item.from), to: day(item.to) }), item.lateUntil ? t("operatorCollege.lateUntil", { date: day(item.lateUntil) }) : ""].filter(Boolean).join(" · ")}
                   action={
                     item.openNow ? (
                       <Badge tone="ok" size="sm">

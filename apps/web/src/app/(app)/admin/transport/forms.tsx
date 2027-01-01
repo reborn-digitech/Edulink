@@ -5,7 +5,7 @@ import { useRouter } from "@/lib/navigation";
 import { ArrowDownIcon, ArrowUpIcon, PlusIcon, TrashIcon } from "@phosphor-icons/react";
 import type { BusView, TransportOverview, TransportRoute, TransportStopInput } from "@edulink/contracts";
 import { Button } from "@/components/ui/button";
-import { CheckboxField, SelectField, TextAreaField, TextField } from "@/components/ui/field";
+import { CheckboxField, DateField, SelectField, TextAreaField, TextField } from "@/components/ui/field";
 import { useToast } from "@/components/ui/toast";
 import { useT } from "@/lib/i18n";
 import { useEvents } from "@/lib/use-events";
@@ -244,7 +244,7 @@ export function AssignmentForm({ overview }: { overview: TransportOverview }) {
             </option>
           ))}
       </SelectField>
-      <TextField label={t("transport.fromDate")} type="date" value={from} onChange={(e) => setFrom(e.target.value)} required />
+      <DateField label={t("transport.fromDate")} value={from} onChange={(e) => setFrom(e.target.value)} required />
       <div className="flex items-end">
         <Button type="submit" loading={pending}>
           {t("transport.newAssignment")}

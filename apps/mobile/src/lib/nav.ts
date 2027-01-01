@@ -200,8 +200,9 @@ export type MenuGroup = "daily" | "school" | "running" | "teaching" | "people" |
  * college; and the teacher-review rounds with the Feedback page they fill. A guardian's /me names no school, so a
  * guardian's menu is at a college only when /me says that every child of theirs is at one (`childrenAtCollegesOnly`).
  * `caseDesk` (24 Dec 2026): Cases, for whoever holds a confirmed seat on a committee, and for the head (`casesShown`).
+ * `grievanceSeat`: the students' complaints, for whoever sits on the grievance committee (/me's `grievanceSeat`).
  */
-export type MenuItem = { labelKey: TranslationKey; icon: string; group: MenuGroup; module?: SchoolModuleCode; duty?: AnyDutyCode; streams?: readonly StreamCode[]; feature?: FeatureField; schoolOnly?: true; caseDesk?: true } & ({ screen: string; web?: undefined } | { web: string; screen?: undefined });
+export type MenuItem = { labelKey: TranslationKey; icon: string; group: MenuGroup; module?: SchoolModuleCode; duty?: AnyDutyCode; streams?: readonly StreamCode[]; feature?: FeatureField; schoolOnly?: true; caseDesk?: true; grievanceSeat?: true } & ({ screen: string; web?: undefined } | { web: string; screen?: undefined });
 
 /**
  * What every college staff role's More carries (4 Oct 2026): the account, and my own leave (GET/POST
@@ -232,12 +233,17 @@ const COUNCIL_NOTICES: MenuItem = { labelKey: "councilNotices.navTitle", icon: "
  * school's menu, as on the web.
  */
 const MY_POINTS: MenuItem = { labelKey: "approvalPoints.myTitle", icon: "clipboard", group: "me", screen: "/(app)/my-points", module: "ACADEMICS" };
+/** My own yearly appraisal at a college (26 Dec 2026), the web's /account/appraisal: a teacher's, a head of department's and a librarian's. */
+const MY_YEARLY: MenuItem = { labelKey: "appraisalRound.mineTitle", icon: "chartLine", group: "running", screen: "/(app)/yearly-appraisal", module: "ACADEMICS" };
+/** The college's privacy notice and what one asks it about one's own data (29 Dec 2026), the web's /account/privacy: for everybody at a college. */
+const MY_DATA: MenuItem = { labelKey: "dataPrivacy.title", icon: "shield", group: "me", screen: "/(app)/privacy", module: "ACADEMICS" };
 /**
  * The cases (24 Dec 2026), the web's /cases, and "Raise a complaint" with one's own cases, the web's /staff/voice: for
  * every staff role of a college, as anybody employed there may sit on a committee or complain. The first is shown by
  * `casesShown`; the office, which may open a case only while a committee has nobody, comes by a notice.
  */
 const CASES: MenuItem = { labelKey: "casePages.nav", icon: "gavel", group: "running", screen: "/(app)/cases", module: "ACADEMICS", caseDesk: true };
+const COMPLAINTS: MenuItem = { labelKey: "iqac.navBench", icon: "chat", group: "running", screen: "/(app)/iqac-bench", module: "IQAC", grievanceSeat: true };
 const COMPLAIN: MenuItem = { labelKey: "voiceCase.navTitle", icon: "chat", group: "me", screen: "/(app)/complaint", module: "ACADEMICS" };
 // End of the cases.
 /** The college's approvals register, read: the office's, the head's and the quality coordinator's. Letters are entered on the web. */
@@ -249,7 +255,9 @@ const COLLEGE_STAFF_MENU: MenuItem[] = [
   ...OWN_STAFF_ENTRIES,
   MY_LETTERS,
   MY_POINTS,
+  MY_DATA,
   CASES,
+  COMPLAINTS,
   COMPLAIN,
 ];
 
@@ -343,6 +351,8 @@ export const MENU: Record<RoleCode, MenuItem[]> = {
     // My courses, lectures, attendance, internal marks and registration (the college's academics, 4 Oct 2026).
     { labelKey: "academics.studentTitle", icon: "graduationCap", group: "daily", screen: "/(app)/academics", module: "ACADEMICS" },
     { labelKey: "academics.registrationTitle", icon: "clipboard", group: "daily", screen: "/(app)/registration", module: "ACADEMICS" },
+    // The technical council's activity points (29 Dec 2026): engineering programmes and diplomas.
+    { labelKey: "activityPoints.title", icon: "handHeart", group: "daily", screen: "/(app)/activity-points", module: "ACADEMICS", streams: ["ENGINEERING"] },
     // An architecture student's studios: stages, a submission note and the signed jury results (R-56, the studio half, 10 Oct 2026).
     { labelKey: "duties.studio.studentTitle", icon: "palette", group: "daily", screen: "/(app)/student-studios", module: "ACADEMICS", streams: ["ARCHITECTURE"] },
     // A college student's money net of scholarships, the scholarships and their own account (the college office, 4 Oct 2026; ACADEMICS stands for "a college").
@@ -353,6 +363,7 @@ export const MENU: Record<RoleCode, MenuItem[]> = {
     { labelKey: "iqac.navVoice", icon: "star", group: "school", screen: "/(app)/voice", module: "IQAC" },
     // The code of conduct they sign, and a notice about themselves (24 Dec 2026).
     { labelKey: "casePages.navConduct", icon: "bookOpen", group: "school", screen: "/(app)/conduct", module: "ACADEMICS" },
+    MY_DATA,
     // A college student's exams (the exam cell, 4 Oct 2026): the form, hall ticket, results, grade cards, backlogs, credits.
     { labelKey: "examCell.mineTitle", icon: "chartLine", group: "daily", screen: "/(app)/college-exams", module: "EXAMS" },
     // Placement (4 Oct 2026): drives, offers, internships, the aptitude bank.
@@ -400,6 +411,7 @@ export const MENU: Record<RoleCode, MenuItem[]> = {
     { labelKey: "iqac.navParentVoice", icon: "star", group: "school", screen: "/(app)/voice", module: "IQAC" },
     // A college child's money net of the scholarship (5 Oct 2026, the web's /parent/money): a minor's always, an adult's under the MONEY grant.
     { labelKey: "collegeOffice.childMoneyTitle", icon: "receipt", group: "school", screen: "/(app)/money", module: "ACADEMICS" },
+    MY_DATA,
   ],
   ADMIN: [
     { labelKey: "nav.classes", icon: "chalkboard", group: "teaching", screen: "/(app)/classes" },
@@ -426,6 +438,7 @@ export const MENU: Record<RoleCode, MenuItem[]> = {
     { labelKey: "alumni.directoryTitle", icon: "users", group: "people", screen: "/(app)/alumni-directory", module: "ALUMNI" },
     { labelKey: "collegeOffice.admissionsTitle", icon: "userPlus", group: "people", screen: "/(app)/office-admissions", module: "ADMISSIONS" },
     { labelKey: "iqac.navFacultyRecords", icon: "clipboard", group: "people", screen: "/(app)/faculty-records", module: "IQAC" },
+    { labelKey: "teacherCredential.nav", icon: "clipboard", group: "people", web: "/admin/faculty-records/credentials", module: "IQAC" },
     { labelKey: "nav.attendance", icon: "checks", group: "attendance", screen: "/(app)/attendance" },
     { labelKey: "nav.staffAttendance", icon: "checks", group: "attendance", screen: "/(app)/staff-attendance" },
     { labelKey: "nav.calendar", icon: "calendar", group: "attendance", screen: "/(app)/calendar" },
@@ -476,7 +489,9 @@ export const MENU: Record<RoleCode, MenuItem[]> = {
     // Things issued to me (the parity batch, 10 Oct 2026, R-4): the web's /account/items.
     { labelKey: "inventory.myTitle", icon: "archive", group: "me", screen: "/(app)/my-items", module: "INVENTORY" },
     MY_POINTS,
+    MY_DATA,
     { ...CASES, group: "modules" },
+    { ...COMPLAINTS, group: "modules" },
     COMPLAIN,
   ],
   PRINCIPAL: [
@@ -497,6 +512,9 @@ export const MENU: Record<RoleCode, MenuItem[]> = {
     { labelKey: "nav.pastYears", icon: "archive", group: "people", screen: "/(app)/archive" },
     { labelKey: "collegeOffice.admissionsTitle", icon: "userPlus", group: "people", screen: "/(app)/office-admissions", module: "ADMISSIONS" },
     { labelKey: "iqac.navFacultyRecords", icon: "clipboard", group: "people", screen: "/(app)/faculty-records", module: "IQAC" },
+    // The yearly appraisal of a college is opened and finished on the web (26 Dec 2026).
+    { labelKey: "appraisalRound.title", icon: "chartLine", group: "people", web: "/principal/appraisals", module: "ACADEMICS" },
+    { labelKey: "teacherCredential.nav", icon: "clipboard", group: "people", web: "/admin/faculty-records/credentials", module: "IQAC" },
     { labelKey: "nav.attendance", icon: "checks", group: "attendance", screen: "/(app)/attendance" },
     { labelKey: "nav.staffAttendance", icon: "checks", group: "attendance", screen: "/(app)/staff-attendance" },
     { labelKey: "nav.calendar", icon: "calendar", group: "attendance", screen: "/(app)/calendar" },
@@ -546,7 +564,9 @@ export const MENU: Record<RoleCode, MenuItem[]> = {
     // Things issued to me (the parity batch, 10 Oct 2026, R-4): the web's /account/items.
     { labelKey: "inventory.myTitle", icon: "archive", group: "me", screen: "/(app)/my-items", module: "INVENTORY" },
     MY_POINTS,
+    MY_DATA,
     { ...CASES, group: "modules" },
+    { ...COMPLAINTS, group: "modules" },
     COMPLAIN,
   ],
   EXPERT: [
@@ -559,15 +579,20 @@ export const MENU: Record<RoleCode, MenuItem[]> = {
     { labelKey: "nav.leave", icon: "calendar", group: "running", screen: "/(app)/leave" },
     ...OWN_STAFF_ENTRIES,
     MY_POINTS,
+    MY_DATA,
     CASES,
+    COMPLAINTS,
     COMPLAIN,
   ],
   LIBRARIAN: [
     { labelKey: "nav.account", icon: "user", group: "me", screen: "/(app)/account" },
     { labelKey: "nav.leave", icon: "calendar", group: "running", screen: "/(app)/leave" },
     ...OWN_STAFF_ENTRIES,
+    MY_YEARLY,
     MY_POINTS,
+    MY_DATA,
     CASES,
+    COMPLAINTS,
     COMPLAIN,
     // The desk is the home tab; the catalogue, fines and reports are the web's (the library module, 3 Oct 2026).
     { labelKey: "library.tabCatalogue", icon: "bookOpen", group: "daily", web: "/library/catalogue", module: "LIBRARY" },
@@ -582,7 +607,9 @@ export const MENU: Record<RoleCode, MenuItem[]> = {
     { labelKey: "nav.leave", icon: "calendar", group: "running", screen: "/(app)/leave" },
     ...OWN_STAFF_ENTRIES,
     MY_POINTS,
+    MY_DATA,
     CASES,
+    COMPLAINTS,
     COMPLAIN,
     // Roll call, leave and visitors are the home tab; rooms, the menu and incidents are the web's (the hostel module, 3 Oct 2026).
     { labelKey: "hostel.tabRooms", icon: "bed", group: "daily", web: "/hostel/rooms", module: "HOSTEL" },
@@ -606,6 +633,7 @@ export const MENU: Record<RoleCode, MenuItem[]> = {
     { labelKey: "certificateRequests.alumniTitle", icon: "fileText", group: "school", screen: "/(app)/certificates" },
     // The college's alumni additions (5 Oct 2026; the web's /alumni/college): ACADEMICS stands for "is a college", as on the web.
     { labelKey: "placement.navAlumni", icon: "handshake", group: "school", screen: "/(app)/alumni-college", module: "ACADEMICS" },
+    MY_DATA,
   ],
   // The college's staff keep their account and their leave here; the college's feed is their tab (4 Oct 2026).
   // The teachers' survey (the IQAC module, 4 Oct 2026).
@@ -616,6 +644,7 @@ export const MENU: Record<RoleCode, MenuItem[]> = {
     { labelKey: "iqac.navVoice", icon: "star", group: "running", screen: "/(app)/voice", module: "IQAC" },
     // What the head has shown me of my appraisals (A3-inventory-5, audit of 5 Oct 2026): the head may appraise a FACULTY or HOD member.
     { labelKey: "appraisal.myTitle", icon: "clipboard", group: "running", screen: "/(app)/my-appraisals" },
+    MY_YEARLY,
     // The college's academics (4 Oct 2026): the home tab is the day; mentoring is a tab of theirs.
     // Exam duties (the exam cell, 4 Oct 2026): invigilation, papers to set, bundles, remuneration.
     { labelKey: "examCell.dutiesTitle", icon: "clipboard", group: "daily", screen: "/(app)/exam-duties", module: "EXAMS" },
@@ -638,11 +667,13 @@ export const MENU: Record<RoleCode, MenuItem[]> = {
     { labelKey: "streamRecords.moots.title", icon: "trophy", group: "daily", screen: "/(app)/moot-courts", module: "ACADEMICS", streams: ["LAW"] },
     // Homework for the offerings I teach (and an HOD's department's), set, marked and posted into internal marks (R-48, risks batch 5 Oct 2026).
     { labelKey: "collegeWork.title", icon: "clipboard", group: "daily", screen: "/(app)/college-work", module: "ACADEMICS" },
+    { labelKey: "activityPoints.decideTitle", icon: "handHeart", group: "daily", screen: "/(app)/activity-points-desk", module: "ACADEMICS", streams: ["ENGINEERING"] },
     // An architecture college's studios and juries: marks for a jury I sit on, the chair's signature (R-56, the studio half, 10 Oct 2026).
     { labelKey: "duties.studio.facultyTitle", icon: "palette", group: "daily", screen: "/(app)/studios", module: "ACADEMICS", streams: ["ARCHITECTURE"] },
     // The parity batch (10 Oct 2026, R-4): the web's /faculty/supervision, /faculty/research and /faculty/profile.
     { labelKey: "placement.supervisionTitle", icon: "briefcase", group: "daily", screen: "/(app)/supervision", module: "PLACEMENT" },
     { labelKey: "iqac.navResearch", icon: "books", group: "running", screen: "/(app)/research", module: "IQAC" },
+    { labelKey: "surveyDesk.feedbackOwn", icon: "star", group: "running", screen: "/(app)/course-feedback", module: "IQAC" },
     { labelKey: "collegeDesks.profileNav", icon: "user", group: "me", screen: "/(app)/faculty-profile", module: "IQAC" },
   ],
   HOD: [
@@ -652,6 +683,9 @@ export const MENU: Record<RoleCode, MenuItem[]> = {
     { labelKey: "iqac.navVoice", icon: "star", group: "running", screen: "/(app)/voice", module: "IQAC" },
     // What the head has shown me of my appraisals (A3-inventory-5, audit of 5 Oct 2026): the head may appraise a FACULTY or HOD member.
     { labelKey: "appraisal.myTitle", icon: "clipboard", group: "running", screen: "/(app)/my-appraisals" },
+    MY_YEARLY,
+    // The department's yearly appraisals are read and settled on the web.
+    { labelKey: "appraisalRound.title", icon: "users", group: "running", web: "/hod/appraisals", module: "ACADEMICS" },
     // The college's academics (4 Oct 2026): the home tab is the department; an HOD's own teaching is a tab, mentoring is here.
     { labelKey: "academics.mentoringTitle", icon: "chat", group: "daily", screen: "/(app)/academics-mentoring", module: "ACADEMICS" },
     // The department's lectures to cover and who stands in (5 Oct 2026; the web's /hod board).
@@ -676,11 +710,13 @@ export const MENU: Record<RoleCode, MenuItem[]> = {
     { labelKey: "streamRecords.moots.title", icon: "trophy", group: "daily", screen: "/(app)/moot-courts", module: "ACADEMICS", streams: ["LAW"] },
     // Homework for the offerings I teach (and an HOD's department's), set, marked and posted into internal marks (R-48, risks batch 5 Oct 2026).
     { labelKey: "collegeWork.title", icon: "clipboard", group: "daily", screen: "/(app)/college-work", module: "ACADEMICS" },
+    { labelKey: "activityPoints.decideTitle", icon: "handHeart", group: "daily", screen: "/(app)/activity-points-desk", module: "ACADEMICS", streams: ["ENGINEERING"] },
     // An architecture college's studios and juries: marks for a jury I sit on, the chair's signature (R-56, the studio half, 10 Oct 2026).
     { labelKey: "duties.studio.facultyTitle", icon: "palette", group: "daily", screen: "/(app)/studios", module: "ACADEMICS", streams: ["ARCHITECTURE"] },
     // The parity batch (10 Oct 2026, R-4): the web's /hod/projects, /hod/research, /accounts/no-dues (the lab's line) and /faculty/profile.
     { labelKey: "placement.hodProjectsTitle", icon: "briefcase", group: "daily", screen: "/(app)/supervision", module: "PLACEMENT" },
     { labelKey: "iqac.navDeptResearch", icon: "books", group: "running", screen: "/(app)/research", module: "IQAC" },
+    { labelKey: "surveyDesk.feedbackHead", icon: "star", group: "running", screen: "/(app)/course-feedback", module: "IQAC" },
     { labelKey: "collegeOffice.navNoDues", icon: "checks", group: "running", screen: "/(app)/no-dues", module: "ACADEMICS" },
     { labelKey: "collegeDesks.profileNav", icon: "user", group: "me", screen: "/(app)/faculty-profile", module: "IQAC" },
   ],
@@ -733,7 +769,7 @@ export const MENU: Record<RoleCode, MenuItem[]> = {
     { labelKey: "inventory.title", icon: "archive", group: "running", screen: "/(app)/inventory", module: "INVENTORY" },
   ],
   RECRUITER: [{ labelKey: "nav.account", icon: "user", group: "me", screen: "/(app)/account" }],
-  SUPPORT: [{ labelKey: "nav.account", icon: "user", group: "me", screen: "/(app)/account" }], // owner-batch-item2a
+  SUPPORT: [{ labelKey: "nav.account", icon: "user", group: "me", screen: "/(app)/account" }, MY_DATA], // owner-batch-item2a
 };
 
 /**
@@ -894,6 +930,9 @@ export const HIDDEN_SCREENS = [
   "offering",
   "academics",
   "registration",
+  // Activity points (29 Dec 2026): a student's own, and those a teacher or a head decides.
+  "activity-points",
+  "activity-points-desk",
   // The placement module (4 Oct 2026): a student's placement, and one drive of a recruiter's company.
   "placement",
   "recruiter-drive",
@@ -943,9 +982,11 @@ export const HIDDEN_SCREENS = [
   "exam-session",
   "exam-after",
   "iqac-grievances",
+  "iqac-bench",
   "iqac-surveys",
   "iqac-filings",
   "research",
+  "course-feedback",
   "iqac-predictor",
   "faculty-records",
   "faculty-profile",
@@ -956,6 +997,9 @@ export const HIDDEN_SCREENS = [
   "approvals",
   "approval",
   "my-points",
+  "yearly-appraisal",
+  // The privacy notice and requests about one's own data (29 Dec 2026).
+  "privacy",
   "stream-records",
   "office-transport",
   "office-alumni",
@@ -981,10 +1025,10 @@ export const HIDDEN_SCREENS = [
  * The More sheet's entries for a role, grouped in the web's order with the person's own pages (`me`) first; an entry
  * whose module the school has off, or whose duty the person does not hold (5 Oct 2026), is left out; so is a school-only
  * entry while the active place is a college (TA-269). `kept` (18 Dec 2026): screens kept beside their feature, for what
- * is already the person's (menuScreensKeptOf). `seats` (24 Dec 2026): /me's `committeeSeats`, for the line of the cases.
+ * is already the person's (menuScreensKeptOf). `seats` (24 Dec 2026): /me's `committeeSeats`, for the line of the cases, and `grievanceSeat` for that of the complaints.
  */
-export function menuFor(role: RoleCode, modules?: readonly string[], duties: readonly string[] = [], streams: readonly string[] = [], features: readonly string[] = FEATURES_BEFORE_SWITCHES, college = false, kept: readonly string[] = [], seats?: readonly string[]): { group: MenuGroup; items: MenuItem[] }[] {
-  const shown = MENU[role].filter((item) => (!item.module || !modules || modules.includes(item.module)) && (!item.duty || duties.includes(item.duty)) && (!item.streams || streams.length === 0 || item.streams.some((s) => streams.includes(s))) && (featureShown(item, features) || (item.screen !== undefined && kept.includes(item.screen))) && !(college && item.schoolOnly) && (!item.caseDesk || casesShown(role, modules, seats)));
+export function menuFor(role: RoleCode, modules?: readonly string[], duties: readonly string[] = [], streams: readonly string[] = [], features: readonly string[] = FEATURES_BEFORE_SWITCHES, college = false, kept: readonly string[] = [], seats?: readonly string[], grievanceSeat = false): { group: MenuGroup; items: MenuItem[] }[] {
+  const shown = MENU[role].filter((item) => (!item.module || !modules || modules.includes(item.module)) && (!item.duty || duties.includes(item.duty)) && (!item.streams || streams.length === 0 || item.streams.some((s) => streams.includes(s))) && (featureShown(item, features) || (item.screen !== undefined && kept.includes(item.screen))) && !(college && item.schoolOnly) && (!item.caseDesk || casesShown(role, modules, seats)) && (!item.grievanceSeat || grievanceSeat));
   return [ME_MENU_GROUP, ...menuGroupsFor(role)].map((group) => ({ group, items: shown.filter((item) => item.group === group) })).filter((g) => g.items.length > 0);
 }
 

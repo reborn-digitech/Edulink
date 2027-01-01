@@ -78,7 +78,7 @@ export async function inviteCompanyRecruiterAction(input: { identifier: string; 
 
 /** What is wrong with a notice as typed, in words: the closing day, or a day that does not exist. */
 async function noticeRefused(issues: { path: (string | number)[]; message: string }[]): Promise<Result> {
-  return { ok: false, error: (await getT())(issues.some((i) => i.message === "range") ? "operatorCollege.noticeRange" : "operatorCollege.noticeCheck"), field: String(issues[0]?.path[0] ?? "") };
+  return { ok: false, error: (await getT())(issues.some((i) => i.message === "range") ? "operatorCollege.noticeRange" : issues.some((i) => i.message === "late") ? "operatorCollege.noticeLateRange" : "operatorCollege.noticeCheck"), field: String(issues[0]?.path[0] ?? "") };
 }
 
 /** The windows a council's notice may move, the nearest first, for the operator to confirm before it is saved. Writes nothing. */

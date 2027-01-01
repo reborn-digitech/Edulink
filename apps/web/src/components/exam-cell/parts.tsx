@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { PageHeader } from "@/components/ui/page-header";
 import { TabBar } from "@/components/ui/tabs";
 import { ModuleOff } from "@/components/module-off";
-import { formatInZone, isoToDisplayDate } from "@/lib/dates";
+import { dateKeyInZone, formatInZone, isoToDisplayDate, zonedStartOfDay } from "@/lib/dates";
 import { SURVEY_MIN_RESPONSES } from "@/lib/iqac-rules";
 import type { Translate, TranslationKey } from "@/lib/i18n/dictionary";
 import { isProductSentence } from "@/lib/i18n/product-sentence";
@@ -62,12 +62,19 @@ export const daysLine = (t: Translate, d: NonNullable<ExamSessionRow["resultDays
 export const missedText = (t: Translate, b: { missed?: { sessionName: string; reason?: MissedReason } }) => (b.missed ? (b.missed.reason ? t("examCell.missedLine", { session: b.missed.sessionName, reason: t(MISSED_REASON_KEY[b.missed.reason]) }) : t("examCell.missedLineOnly", { session: b.missed.sessionName })) : null);
 
 export const money = (paise: number, locale: string) => formatPaise(paise, locale as Locale);
-export const when = (iso: string | null, locale: string) => (iso ? formatInZone(new Date(iso), "Asia/Kolkata", { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" }, locale) : "—");
-export const day = (iso: string | null, locale: string) => (iso ? formatInZone(new Date(iso), "Asia/Kolkata", { day: "numeric", month: "short", year: "numeric" }, locale) : "—");
+/** An instant on the college's own clock (`schoolZone`), and its day there. */
+export const when = (iso: string | null, locale: string, zone: string) => (iso ? formatInZone(new Date(iso), zone, { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" }, locale) : "—");
+export const day = (iso: string | null, locale: string, zone: string) => (iso ? formatInZone(new Date(iso), zone, { day: "numeric", month: "short", year: "numeric" }, locale) : "—");
 /** Thousandths as marks: 45500 → "45.5". */
 export const marks = (milli: number | null | undefined) => (milli === null || milli === undefined ? "—" : String(Math.round(milli) / 1000));
-/** An instant as the value of a datetime-local field, on the college's clock (IST). */
-export const localInput = (iso: string | null) => (iso ? new Date(new Date(iso).getTime() + 330 * 60_000).toISOString().slice(0, 16) : "");
+/** An instant as the value of a datetime-local field, on the college's clock. */
+export const localInput = (iso: string | null, zone: string) => {
+  if (!iso) return "";
+  const at = new Date(iso);
+  const key = dateKeyInZone(at, zone);
+  const minutes = Math.floor((at.getTime() - zonedStartOfDay(key, zone).getTime()) / 60_000);
+  return `${key}T${String(Math.floor(minutes / 60)).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`;
+};
 
 /** What the last form said: done (green) or refused (red); only a sentence of the product's own, never the address's own words (TA-427). */
 export function Flash({ ok: okRaw, error: errorRaw }: { ok?: string; error?: string }) {

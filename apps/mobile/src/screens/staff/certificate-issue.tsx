@@ -2,17 +2,17 @@ import { useState } from "react";
 import { Pressable, View } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { certificateRequestSchema, certificateTemplatesViewSchema, issuedCertificateSchema, officeCertificateRequestsSchema, pupilRecordViewSchema, type BehaviourAnswer, type CertificateRequestView, type RaggingAnswer } from "@edulink/contracts";
+import { certificateRequestSchema, certificateTemplatesViewSchema, issuedCertificateSchema, missingOnPaper, officeCertificateRequestsSchema, pupilRecordViewSchema, type BehaviourAnswer, type CertificateRequestView, type RaggingAnswer } from "@edulink/contracts";
 import { LOCALES } from "@edulink/i18n";
 import { Button, Card, Empty, Failed, Field, Loading, Row, Screen, Text, useToast } from "@/components";
 import { api } from "@/lib/api";
 import { unwrap } from "@/lib/query";
 import { useLocale, useT } from "@/lib/i18n";
-import { useCollege } from "@/lib/institution";
+import { useCollege, useZone } from "@/lib/institution";
 import { useTheme } from "@/lib/theme";
-import { CERTIFICATE_KIND, certificateRequestStatus, Note, Pill, type CertificateKind } from "../family/shared";
+import { CERTIFICATE_KIND, certificateRequestStatus, formatDayOf, Note, Pill, type CertificateKind } from "../family/shared";
 import { dateProblem, fieldList } from "../shared/pupil-record";
-import { Chips, formatDateKey, must, openWeb, Refusal } from "./shared";
+import { Chips, must, openWeb, Refusal } from "./shared";
 
 const QUEUE_PATH = "/api/v1/office/certificate-requests";
 const QUEUE_KEY = ["office", "certificate-requests"];
@@ -127,6 +127,8 @@ function IssueForm({ routed, onIssued }: { routed: string | undefined; onIssued:
     setTried(false);
   };
   const d = record.data;
+  // The record's blanks that the chosen paper prints; which those are is known once a paper is chosen.
+  const missing = d && chosen ? missingOnPaper(d.missing, chosen) : [];
   const pending = (Boolean(membershipId) && record.isPending) || templates.isPending;
   const language = (code: string) => LOCALES.find((l) => l.code === code)?.native ?? code;
   return (
@@ -153,14 +155,6 @@ function IssueForm({ routed, onIssued }: { routed: string | undefined; onIssued:
                 </Text>
               </Note>
             ) : null}
-            {d.missing.length > 0 ? (
-              <Note tone="warn">
-                <Text variant="sm" tone="warn">
-                  {t("certificates.missingWarning", { fields: fieldList(t, d.missing) })}
-                </Text>
-                <Button label={t("certificates.fillRecord")} variant="secondary" onPress={() => router.push({ pathname: "/(app)/pupil-record", params: { membershipId } } as never)} />
-              </Note>
-            ) : null}
             <Chips<string>
               label={t("certificates.template")}
               value={templateId}
@@ -172,6 +166,14 @@ function IssueForm({ routed, onIssued }: { routed: string | undefined; onIssued:
               <Text variant="xs" tone="danger" accessibilityLiveRegion="polite">
                 {t("refusal.required")}
               </Text>
+            ) : null}
+            {missing.length > 0 ? (
+              <Note tone="warn">
+                <Text variant="sm" tone="warn">
+                  {t("certificates.missingWarning", { fields: fieldList(t, missing) })}
+                </Text>
+                <Button label={t("certificates.fillRecord")} variant="secondary" onPress={() => router.push({ pathname: "/(app)/pupil-record", params: { membershipId } } as never)} />
+              </Note>
             ) : null}
             <Field label={t("certificates.purpose")} hint={t("certificates.purposeHint")} value={purpose} onChangeText={setPurpose} maxLength={200} error={refusal?.issues.purpose} />
             <Field label={t("certificates.remark")} value={remark} onChangeText={setRemark} maxLength={400} multiline error={refusal?.issues.remark} />
@@ -267,6 +269,7 @@ function RequestQueue({ active, onIssue }: { active: string[]; onIssue: (r: Cert
   const toast = useToast();
   const qc = useQueryClient();
   const { locale } = useLocale();
+  const zone = useZone();
   const [declining, setDeclining] = useState<string | null>(null);
   const [reason, setReason] = useState("");
   const [refusal, setRefusal] = useState<Refusal | null>(null);
@@ -305,7 +308,7 @@ function RequestQueue({ active, onIssue }: { active: string[]; onIssue: (r: Cert
                   </Text>
                   <Text variant="sm">{`${kindLabel(t, r.kind)} · ${r.purpose}`}</Text>
                   <Text variant="xs" tone="subtle">
-                    {`${r.requestedByName} · ${t("certificateRequests.askedOn", { date: formatDateKey(r.createdAt.slice(0, 10), locale) })}`}
+                    {`${r.requestedByName} · ${t("certificateRequests.askedOn", { date: formatDayOf(r.createdAt, locale, zone) })}`}
                   </Text>
                 </View>
                 <Pill label={t(status.label)} tone={status.tone} />
@@ -317,7 +320,7 @@ function RequestQueue({ active, onIssue }: { active: string[]; onIssue: (r: Cert
               ) : null}
               {r.revokedAt ? (
                 <Text variant="xs" tone="danger">
-                  {t("certificateRequests.revokedOn", { date: formatDateKey(r.revokedAt.slice(0, 10), locale) })}
+                  {t("certificateRequests.revokedOn", { date: formatDayOf(r.revokedAt, locale, zone) })}
                 </Text>
               ) : null}
               {r.status === "ISSUED" && r.serial ? (

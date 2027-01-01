@@ -99,6 +99,7 @@ export default async function ExamSquadPage({ searchParams }: { searchParams: Pr
                   {v.note ? <span className="text-fg-muted">— {v.note}</span> : null}
                   {v.cases ? <span className="text-fg-muted">{t("duties.examSquad.casesOpened", { count: v.cases })}</span> : null}
                   {v.onCase ? <span className="text-fg-muted">{v.onCase.numbers.length ? t("duties.examSquad.visitOnCaseNumber", { numbers: v.onCase.numbers.join(", ") }) : t("duties.examSquad.visitOnCase")}</span> : null}
+                  {v.takenBack ? <span className="break-words text-fg-muted">{v.takenBack.reason ? t("duties.examSquad.visitTakenBackWhy", { reason: v.takenBack.reason }) : t("duties.examSquad.visitTakenBack")}</span> : null}
                   {v.seats?.length ? (
                     // The member did not say who: the controller opens the case from the visit, in its words and with its member as whoever reported it.
                     <ActionForm action={reportMalpracticeAction} className="flex w-full flex-wrap items-end gap-3">

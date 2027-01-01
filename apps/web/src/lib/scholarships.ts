@@ -19,7 +19,8 @@ import { audit } from "./audit";
 import { notify, notifyGuardians } from "./notify";
 import { readJson, writeJson } from "./json";
 import { toCsv } from "./csv";
-import { isDateKey } from "./dates";
+import { isDateKey, momentOfDay, todayKey } from "./dates";
+import { schoolZone } from "./school-zone";
 import { assertCollege, assertModuleOn } from "./modules";
 import { forSchool } from "./tenant-context";
 import { currentAcademicYear } from "./academic-year";
@@ -210,7 +211,7 @@ async function claimAsItStands(schoolId: string, claimId: string, target: string
  * office's payments table and the family's list show and the office refunds from the college's bank (decision 0003),
  * as an online payment that found nothing due is held (QA-03). Answers what was held.
  */
-async function postDisbursement(ctx: ActiveContext, d: { schoolId: string; userId: string }, c: { id: string; studentMembershipId: string; scheme: string; academicYear: string }, u: { amountPaise: number; reference: string; on: string; disbursedAt: Date }): Promise<number> {
+async function postDisbursement(ctx: ActiveContext, d: { schoolId: string; userId: string }, c: { id: string; studentMembershipId: string; scheme: string; academicYear: string }, u: { amountPaise: number; reference: string; on: string }): Promise<number> {
   const covered = (await demandsStatePays(d.schoolId, [c.studentMembershipId])).map((x) => ({ id: x.id, paise: x.byYear.get(c.academicYear) ?? 0 })).filter((x) => x.paise > 0);
   const room = covered.reduce((s, x) => s + x.paise, 0);
   const onLedger = room >= 100 ? Math.min(u.amountPaise, room) : 0;
@@ -219,12 +220,14 @@ async function postDisbursement(ctx: ActiveContext, d: { schoolId: string; userI
   if (onLedger > 0) await recordCounterPayment(ctx, { studentMembershipId: c.studentMembershipId, amountPaise: onLedger, method: "BANK", reference: u.reference, note, demandIds: covered.map((x) => x.id), clientId: `scholarship-${c.id}`, paidAtKey: u.on });
   const held = u.amountPaise - onLedger;
   if (held > 0) {
+    // As the counter keeps it: today is now, an earlier day that day.
+    const paidAt = u.on === todayKey(await schoolZone(d.schoolId)) ? new Date() : momentOfDay(u.on);
     const clientId = `scholarship-${c.id}-held`;
     try {
       await db.$tenantTransaction(async (raw) => {
         const tx = raw as typeof db;
         if (await tx.feePayment.findUnique({ where: { schoolId_clientId: { schoolId: d.schoolId, clientId } }, select: { id: true } })) return;
-        await tx.feePayment.create({ data: { schoolId: d.schoolId, studentMembershipId: c.studentMembershipId, amountPaise: held, method: "BANK", status: "UNALLOCATED", reference: u.reference.slice(0, 60), note, clientId, collectedByUserId: d.userId, paidAt: u.disbursedAt } });
+        await tx.feePayment.create({ data: { schoolId: d.schoolId, studentMembershipId: c.studentMembershipId, amountPaise: held, method: "BANK", status: "UNALLOCATED", reference: u.reference.slice(0, 60), note, clientId, collectedByUserId: d.userId, paidAt } });
       });
     } catch (error) {
       // The same disbursement held a moment ago by another press.
@@ -286,7 +289,7 @@ export async function updateClaim(ctx: ActiveContext, claimId: string, u: Update
       if (moved.count === 0) return claimAsItStands(d.schoolId, c.id, "DISBURSED");
       let heldPaise = 0;
       try {
-        heldPaise = await postDisbursement(ctx, d, c, { amountPaise: u.amountPaise, reference, on: u.on, disbursedAt });
+        heldPaise = await postDisbursement(ctx, d, c, { amountPaise: u.amountPaise, reference, on: u.on });
       } catch (error) {
         await db.scholarshipClaim.updateMany({ where: { id: c.id, schoolId: d.schoolId, status: "DISBURSED", disbursementRef: reference }, data: { status: "SANCTIONED", disbursedPaise: null, disbursedAt: null, disbursementRef: null } });
         throw error;

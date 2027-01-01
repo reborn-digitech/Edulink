@@ -10,7 +10,7 @@ import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ProfileForm } from "./form";
 import { BadgeGrid } from "./badges";
-import { getT } from "@/lib/i18n/server";
+import { getT, readerAtCollege } from "@/lib/i18n/server";
 import { mayEditOwnBirthdate, ownBirthdateAnswer } from "@/lib/birthdate";
 import { PageHeader } from "@/components/ui/page-header";
 import { mayUse } from "@/lib/platform-features";
@@ -204,7 +204,7 @@ export default async function StudentProfilePage() {
         <CardHeader
           icon={<DownloadSimpleIcon weight="duotone" className="size-5" />}
           title={t("exports.myDataTitle")}
-          description={t("exports.myDataBody")}
+          description={t((await readerAtCollege()) ? "exports.collegeDataBody" : "exports.myDataBody")}
         />
         <CardBody className="space-y-3">
           <div data-testid="family-export">

@@ -27,6 +27,7 @@ import { placementSummary } from "./placement-analytics";
 import { alumniCollegeAdmin } from "./placement-alumni";
 import { payrollSummary } from "./payroll";
 import { headApprovalCounts } from "./head-approvals";
+import { feesAboveWaiting } from "./fee-approval";
 import { correctionsForPrincipal } from "./internal-corrections";
 
 /**
@@ -118,6 +119,7 @@ export async function principalCollege(ctx: ActiveContext) {
         outstandingPaise: accounts.collection.reduce((a, c) => a + c.outstandingPaise, 0),
         defaulters: accounts.defaultersTotal,
         depositsInFees: accounts.depositsInFees,
+        universityInFees: accounts.universityInFees,
         receivablePaise: accounts.receivableAgeing.reduce((a, b) => a + b.receivablePaise, 0),
         scholarshipsDisbursedPaise: accounts.incomeExpense.scholarshipsDisbursedPaise,
       }
@@ -126,6 +128,7 @@ export async function principalCollege(ctx: ActiveContext) {
   const scholarships = claims && year ? { year: year.name, ...claims } : null;
 
   const heads = await headApprovalCounts(schoolId);
+  const feesAbove = await section("fees above the order", () => feesAboveWaiting(schoolId));
   const corrections = await section("internal corrections", () => correctionsForPrincipal(schoolId));
   const approvals: ApprovalLine[] = [
     { key: "leave", count: leave?.length ?? 0, href: "/principal/leave" },
@@ -178,6 +181,7 @@ export async function principalCollege(ctx: ActiveContext) {
     approvals,
     // Beside the list and not in it: an installed phone would draw nothing of a list with a key it does not know.
     correctionsWaiting: corrections ?? 0,
+    feesAboveWaiting: feesAbove ?? 0,
     results: resultTermId
       ? {
           termName: resultTerm?.name ?? "—",

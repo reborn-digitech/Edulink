@@ -19,8 +19,10 @@ export function LibraryTiles({ lt, t, locale }: { lt: Awaited<ReturnType<typeof 
   const past = k.titles === null;
   return (
     <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-5" data-testid="library-table">
-      <StatTile label={t("collegeOffice.ltTitles")} value={kept(k.titles)} />
-      <StatTile label={t("collegeOffice.ltPeriodicals")} value={kept(k.periodicals)} />
+      <StatTile label={t("collegeOffice.ltTitles")} value={kept(k.titles)} hint={k.copies === null ? undefined : k.copies === 1 ? t("library.ltVolumesOne", { n: 1 }) : t("library.ltVolumesMany", { n: k.copies })} />
+      <StatTile label={t("collegeOffice.ltPeriodicals")} value={kept(k.periodicals)} hint={past ? undefined : t("library.ltPeriodicalsHint")} />
+      <StatTile label={t("library.ltTheses")} value={kept(k.theses)} />
+      <StatTile label={t("library.ltBound")} value={kept(k.boundVolumes)} />
       <StatTile label={t("collegeOffice.ltEResources")} value={kept(k.eResources)} hint={k.eResourceClicks === null ? undefined : k.eResourceClicks === 1 ? t("collegeOffice.ltOpensOne", { n: 1 }) : t("collegeOffice.ltOpens", { n: k.eResourceClicks })} />
       <StatTile label={t("collegeOffice.ltIssues", { year: lt.academicYear })} value={k.issuesPerStudent === null && lt.issues === 0 ? kept(null) : lt.issues} hint={k.issuesPerStudent === null ? undefined : t("collegeOffice.ltPerStudent", { n: k.issuesPerStudent })} />
       <StatTile
@@ -28,6 +30,10 @@ export function LibraryTiles({ lt, t, locale }: { lt: Awaited<ReturnType<typeof 
         value={k.expenditurePaise === null ? <Words>{t("collegeOffice.sheetNotRecorded")}</Words> : money(k.expenditurePaise, locale)}
         hint={lt.unheadedPaise > 0 ? t("collegeOffice.ltUnheaded", { amount: money(lt.unheadedPaise, locale) }) : undefined}
       />
+      {/* 29 Dec 2026 (CAMPUS-04, -15, -29): beside the older five, each said to be not recorded where it is not. */}
+      <StatTile label={t("library.ltReceived", { year: lt.academicYear })} value={lt.copiesReceived ?? <Words>{t("collegeOffice.sheetNotRecorded")}</Words>} hint={lt.copiesReceived === null ? t("library.ltReceivedHint") : undefined} />
+      <StatTile label={t("library.ltReaders", { year: lt.academicYear })} value={lt.readingRoom?.readersADay ?? <Words>{t("collegeOffice.sheetNotRecorded")}</Words>} hint={lt.readingRoom?.days ? t("library.ltReadersHint", { visits: lt.readingRoom.visits, days: lt.readingRoom.days }) : undefined} />
+      <StatTile label={t("library.ltMembershipCost", { year: lt.academicYear })} value={lt.eResourceCostPaise === null ? <Words>{t("collegeOffice.sheetNotRecorded")}</Words> : money(lt.eResourceCostPaise, locale)} hint={t("library.ltMembershipHint")} />
     </div>
   );
 }

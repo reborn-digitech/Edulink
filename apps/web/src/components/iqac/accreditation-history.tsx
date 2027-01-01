@@ -8,6 +8,7 @@ import { ActionForm } from "@/components/ui/action-form";
 import { ConfirmSubmit } from "@/components/ui/confirm-submit";
 import { EmptyState } from "@/components/ui/states";
 import { CheckboxField, DateField, SelectField, TextField } from "@/components/ui/field";
+import { FileField } from "@/components/ui/file-field";
 import { FileLink } from "@/components/approval-points/point-card";
 import { day } from "@/components/iqac/parts";
 import { removeAccreditationAction, saveAccreditationAction } from "@/app/(app)/iqac/history/actions";
@@ -46,7 +47,7 @@ export function AccreditationHistoryView({ t, locale, history: h }: { t: Transla
                   {r.fileId ? <FileLink fileId={r.fileId} label={t("accreditationHistory.certificate")} /> : null}
                   {h.canWrite ? (
                     <details>
-                      <summary className="inline-flex min-h-11 cursor-pointer items-center text-accent-strong">{t("accreditationHistory.correct")}</summary>
+                      <summary className="min-h-11 cursor-pointer py-2.5 text-accent-strong">{t("accreditationHistory.correct")}</summary>
                       <div className="space-y-3 pt-2">
                         <RecordForm t={t} r={r} />
                         <ActionForm action={removeAccreditationAction}>
@@ -99,7 +100,7 @@ function RecordForm({ t, r }: { t: Translate; r?: AccreditationView }) {
       <TextField name="points" type="number" min={0} step="0.01" label={t("accreditationHistory.fieldPoints")} hint={t("accreditationHistory.fieldPointsHint")} defaultValue={r?.points ?? ""} />
       <DateField name="fromOn" label={t("accreditationHistory.fieldFrom")} defaultValue={r?.fromOn ?? ""} />
       <DateField name="toOn" label={t("accreditationHistory.fieldTo")} hint={t("accreditationHistory.fieldToHint")} defaultValue={r?.toOn ?? ""} />
-      <TextField name="certificate" type="file" label={t("accreditationHistory.fieldFile")} accept="application/pdf,image/*" hint={r?.fileId ? t("accreditationHistory.fieldFileAgain") : undefined} className="sm:col-span-2" />
+      <FileField name="certificate" label={t("accreditationHistory.fieldFile")} accept="application/pdf,image/*" hint={r?.fileId ? t("accreditationHistory.fieldFileAgain") : undefined} className="sm:col-span-2" />
       <div className="sm:col-span-2">
         <Button type="submit" variant={r ? "secondary" : "primary"}>{t(r ? "common.save" : "accreditationHistory.add")}</Button>
       </div>

@@ -20,8 +20,9 @@ export const hardestFirst = (holders: readonly Holder[]): Holder[] => [...holder
 /** The papers that hold a record: `at` is the day of an activity, or the year an entry of the research register counts in. */
 export type HoldersOf = (at: string | number, writtenAt: Date) => Holder[];
 
-export async function holdersOf(schoolId: string, client: Tx = db): Promise<HoldersOf> {
-  const papers = await client.collegeFiling.findMany({ where: { schoolId, kind: { in: ["AQAR", "SSR"] } }, orderBy: { generatedAt: "asc" }, select: { kind: true, year: true, status: true, generatedAt: true, signedOffAt: true, cycle: { select: { id: true, windowFrom: true, windowTo: true } } } });
+/** Every NAAC paper of the college with the days it is over, and whether the same paper was made again after it was signed. */
+async function papersOf(schoolId: string, client: Tx) {
+  const papers = await client.collegeFiling.findMany({ where: { schoolId, kind: { in: ["AQAR", "SSR"] } }, orderBy: { generatedAt: "asc" }, select: { id: true, kind: true, year: true, status: true, generatedAt: true, signedOffAt: true, cycle: { select: { id: true, windowFrom: true, windowTo: true } } } });
   // A self-study from before a paper kept its cycle, made with none named, was made from the newest one of its hour, or over its own year.
   const cycles = papers.some((p) => p.kind === "SSR" && !p.cycle) ? await client.accreditationCycle.findMany({ where: { schoolId }, orderBy: { createdAt: "desc" }, select: { id: true, windowFrom: true, windowTo: true, createdAt: true } }) : [];
   const made = papers.map((p) => {
@@ -29,11 +30,32 @@ export async function holdersOf(schoolId: string, client: Tx = db): Promise<Hold
     const own = academicYearWindow(p.year);
     return { ...p, paper: cycle ? cycle.id : `${p.kind} ${p.year}`, from: cycle?.windowFrom ?? own.from, to: cycle?.windowTo ?? own.to };
   });
-  const againSince = (p: (typeof made)[number]) => made.some((q) => q.paper === p.paper && q.generatedAt > p.generatedAt && q.generatedAt >= (p.signedOffAt ?? p.generatedAt));
-  const closing = made.flatMap((p) => {
+  return made.map((p) => ({ ...p, again: made.some((q) => q.paper === p.paper && q.generatedAt > p.generatedAt && q.generatedAt >= (p.signedOffAt ?? p.generatedAt)) }));
+}
+const closingOnly = (papers: Awaited<ReturnType<typeof papersOf>>) =>
+  papers.flatMap((p) => {
     const standing = STANDING[p.status];
-    return standing && !(standing === "SIGNED" && againSince(p)) ? [{ ...p, standing }] : [];
+    return standing && !(standing === "SIGNED" && p.again) ? [{ ...p, standing }] : [];
   });
+
+/** Whether a signed copy is no longer the one to file: the same paper was made again after the signature, so the records it held have been open since, or a later copy is signed too. */
+export async function outOfDate(schoolId: string, filingId: string, client: Tx = db): Promise<boolean> {
+  // NAAC's first letter (IIQA) holds no record of the registers, and is made again as a new copy of its year too.
+  const letter = await client.collegeFiling.findFirst({ where: { id: filingId, schoolId, kind: "IIQA" }, select: { year: true, generatedAt: true } });
+  if (letter) return (await client.collegeFiling.count({ where: { schoolId, kind: "IIQA", year: letter.year, generatedAt: { gt: letter.generatedAt } } })) > 0;
+  const papers = await papersOf(schoolId, client);
+  const p = papers.find((x) => x.id === filingId);
+  return Boolean(p && (p.again || papers.some((q) => q.paper === p.paper && q.generatedAt > p.generatedAt && (q.status === "SIGNED_OFF" || q.status === "FILED"))));
+}
+
+/** The yearly reports made on a cycle that stand closed, hardest first: `year` as printed, `from` and `to` the year's own days. */
+export async function yearlyReportsOn(schoolId: string, cycleId: string, client: Tx = db): Promise<{ standing: Standing; year: string; from: string; to: string }[]> {
+  const papers = closingOnly(await papersOf(schoolId, client)).filter((p) => p.kind === "AQAR" && p.cycle?.id === cycleId);
+  return papers.sort((a, b) => FIRST[a.standing] - FIRST[b.standing]).map((p) => ({ standing: p.standing, year: researchCountsIn(p.year), from: p.from, to: p.to }));
+}
+
+export async function holdersOf(schoolId: string, client: Tx = db): Promise<HoldersOf> {
+  const closing = closingOnly(await papersOf(schoolId, client));
   return (at, writtenAt) => {
     const holds = (p: (typeof closing)[number]) => (typeof at === "string" ? at >= p.from && at <= p.to : at >= academicYearOf(p.from) && at <= academicYearOf(p.to));
     return hardestFirst(closing.filter((p) => p.generatedAt >= writtenAt && holds(p)).map((p) => ({ kind: p.kind as Holder["kind"], standing: p.standing, to: p.to, year: researchCountsIn(p.year), years: `${researchCountsIn(academicYearOf(p.from))} – ${researchCountsIn(academicYearOf(p.to))}` })));

@@ -11,6 +11,7 @@ import { ModuleFlash } from "@/components/module-flash";
 import { requireRole } from "@/lib/tenancy";
 import { appointmentLettersView } from "@/lib/certificates";
 import { formatDate } from "@/lib/dates";
+import { schoolZone } from "@/lib/school-zone";
 import { getT } from "@/lib/i18n/server";
 import { ROLE_META, type Role } from "@/lib/constants";
 import { issueAppointmentAction } from "./actions";
@@ -31,7 +32,7 @@ export default async function AppointmentLettersPage({ searchParams }: { searchP
   const ctx = await requireRole("ADMIN", "PRINCIPAL");
   const t = await getT();
   const sp = await searchParams;
-  const view = await appointmentLettersView(ctx);
+  const [view, zone] = await Promise.all([appointmentLettersView(ctx), schoolZone(ctx.schoolId)]);
   return (
     <div className="space-y-6">
       <PageHeader title={t("appointmentLetters.title")} description={t("appointmentLetters.intro")} back={{ href: "/admin/certificates", label: t("certificates.title") }} />
@@ -70,7 +71,7 @@ export default async function AppointmentLettersPage({ searchParams }: { searchP
                   <Link href={`/certificates/${l.id}?from=/admin/certificates/appointments`} className="flex min-h-11 flex-wrap items-center justify-between gap-3 py-3 hover:bg-surface-muted/60">
                     <span className="min-w-0">
                       <span className="block font-semibold text-fg">{l.studentName}</span>
-                      <span className="block text-xs text-fg-muted">{`${l.serial} · ${formatDate(new Date(l.issuedAt), "Asia/Kolkata")}`}</span>
+                      <span className="block text-xs text-fg-muted">{`${l.serial} · ${formatDate(new Date(l.issuedAt), zone)}`}</span>
                     </span>
                     {l.revokedAt ? <Badge tone="danger" size="sm">{t("appointmentLetters.revoked")}</Badge> : null}
                   </Link>

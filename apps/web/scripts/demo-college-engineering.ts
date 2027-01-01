@@ -390,7 +390,8 @@ async function buildAcademics(college: College, people: People) {
       ...(["A", "B"] as const).filter((n) => labs[n]).map((n) => [labs[n]![0], labs[n]![1], "LAB", batches[divKey]![n] ?? null, rooms[LABS[c.programme]]!] as [number, number, string, string | null, string | null]),
     ];
     for (const [weekday, bell, kind, labBatchId, roomId] of wanted) {
-      const slot = await db.offeringSlot.upsert({ where: { offeringId_weekday_periodId: { offeringId: offering.id, weekday, periodId: bells[bell - 1]!.id } }, create: { schoolId: s, offeringId: offering.id, weekday, periodId: bells[bell - 1]!.id, kind, labBatchId, roomId }, update: {}, select: { id: true } });
+      const at = { offeringId: offering.id, weekday, periodId: bells[bell - 1]!.id };
+      const slot = (await db.offeringSlot.findFirst({ where: at, select: { id: true } })) ?? (await db.offeringSlot.create({ data: { schoolId: s, ...at, kind, labBatchId, roomId }, select: { id: true } }));
       slots.push({ id: slot.id, weekday, bell, batchId: labBatchId });
     }
     const roster = students.filter((st) => st.div === divKey);
@@ -908,7 +909,7 @@ async function buildCampus(college: College, people: People) {
     }
   }
   const rohan = student(2);
-  const card = await db.libraryMember.upsert({ where: { membershipId: rohan.id }, create: { schoolId: s, membershipId: rohan.id, kind: "PUPIL", cardNumber: "SIT-L0002" }, update: {}, select: { id: true } });
+  const card = await db.libraryMember.upsert({ where: { membershipId: rohan.id }, create: { schoolId: s, membershipId: rohan.id, kind: "STUDENT_COLLEGE", cardNumber: "SIT-L0002" }, update: { kind: "STUDENT_COLLEGE" }, select: { id: true } });
   const copy = await db.libraryCopy.findUniqueOrThrow({ where: { schoolId_accession: { schoolId: s, accession: "SIT-00001" } }, select: { id: true } });
   if (!(await db.libraryIssue.findFirst({ where: { schoolId: s, copyId: copy.id }, select: { id: true } }))) {
     await db.libraryIssue.create({ data: { schoolId: s, copyId: copy.id, memberId: card.id, issuedAt: T("2026-09-28T06:00:00Z"), dueOn: K("2026-10-12"), issuedByUserId: staff.librarian.userId } });

@@ -8,7 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import type { Translate } from "@/lib/i18n/dictionary";
 
 /** The NAAC section: on the predictor, the principal's accreditation page and the simulator's "show as insights". */
-export function NaacInsightsSection({ t, insights, role, locale, back, limit = 8, canRecompute = false, simulatorHref = "/iqac/simulator" }: { t: Translate; insights: NaacInsights; role: Who; locale: string; back: string; limit?: number; canRecompute?: boolean; simulatorHref?: string | null }) {
+export function NaacInsightsSection({ t, insights, role, locale, zone, back, limit = 8, canRecompute = false, simulatorHref = "/iqac/simulator" }: { t: Translate; insights: NaacInsights; role: Who; locale: string; zone: string; back: string; limit?: number; canRecompute?: boolean; simulatorHref?: string | null }) {
   return (
     <Card data-testid="insights-naac">
       <CardHeader
@@ -52,7 +52,7 @@ export function NaacInsightsSection({ t, insights, role, locale, back, limit = 8
             <StepList t={t} rows={insights.qualitative} role={role} limit={limit} />
           </section>
         ) : null}
-        <LastDone t={t} rows={insights.lastDone} locale={locale} sinceKey="insights.doneSince" recompute={canRecompute ? { cycleId: insights.cycle.id, back } : null} />
+        <LastDone t={t} rows={insights.lastDone} locale={locale} zone={zone} sinceKey="insights.doneSince" recompute={canRecompute ? { cycleId: insights.cycle.id, back } : null} />
         <InsightsNotAScore t={t} benchmarks={insights.benchmarks} />
       </CardBody>
     </Card>

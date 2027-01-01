@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { CalendarIcon, DoorIcon, UsersFourIcon } from "@phosphor-icons/react/ssr";
 import { ROOM_KINDS } from "@edulink/contracts";
 import { Button } from "@/components/ui/button";
@@ -8,6 +9,7 @@ import { EmptyState } from "@/components/ui/states";
 import { DateField, SelectField, TextField } from "@/components/ui/field";
 import { ActionForm } from "@/components/ui/action-form";
 import { ModuleOff } from "@/components/module-off";
+import { LINK } from "@/components/module-flash";
 import { OfficeTop, roomKindLabel } from "@/components/academics/parts";
 import { academicsStructure } from "@/lib/academics";
 import { getT } from "@/lib/i18n/server";
@@ -49,7 +51,7 @@ export default async function TermsPage({ searchParams }: { searchParams: Search
                 <li key={term.id} className="flex flex-wrap items-center gap-2 py-2">
                   <span className="font-semibold text-fg">{term.name}</span>
                   <span className="text-fg-muted">{t("academics.termLine", { year: term.academicYear, from: isoToDisplayDate(term.startsOn), to: isoToDisplayDate(term.endsOn) })}</span>
-                  <span className="text-fg-muted">{t("academics.windowLine", { from: isoToDisplayDate(term.registrationOpensOn), to: isoToDisplayDate(term.registrationClosesOn) })}</span>
+                  <span className="text-fg-muted">{t("academics.windowLine", { from: isoToDisplayDate(term.registrationOpensOn), to: isoToDisplayDate(term.registrationClosesOn) })}{term.withdrawBy ? ` · ${t("academics.withdrawByLine", { date: isoToDisplayDate(term.withdrawBy) })}` : ""}</span>
                   {(() => {
                     // A window still to come is not a closed one (A3-journeys-28).
                     const state = registrationWindow(term.registrationOpensOn, term.registrationClosesOn, today);
@@ -72,7 +74,8 @@ export default async function TermsPage({ searchParams }: { searchParams: Search
                 <DateField label={t("academics.fieldEndsOn")} name="endsOn" required defaultValue={term.endsOn} />
                 <DateField label={t("academics.fieldOpensOn")} name="registrationOpensOn" required defaultValue={term.registrationOpensOn} />
                 <DateField label={t("academics.fieldClosesOn")} name="registrationClosesOn" required defaultValue={term.registrationClosesOn} />
-                <div>
+                <DateField label={t("academics.fieldWithdrawBy")} name="withdrawBy" defaultValue={term.withdrawBy ?? undefined} hint={t("academics.fieldWithdrawByHint")} />
+                <div className="sm:col-span-3">
                   <Button type="submit">{t("common.save")}</Button>
                 </div>
               </ActionForm>
@@ -88,7 +91,8 @@ export default async function TermsPage({ searchParams }: { searchParams: Search
               <DateField label={t("academics.fieldEndsOn")} name="endsOn" required />
               <DateField label={t("academics.fieldOpensOn")} name="registrationOpensOn" required />
               <DateField label={t("academics.fieldClosesOn")} name="registrationClosesOn" required />
-              <div>
+              <DateField label={t("academics.fieldWithdrawBy")} name="withdrawBy" hint={t("academics.fieldWithdrawByHint")} />
+              <div className="sm:col-span-3">
                 <Button type="submit">{t("academics.addTerm")}</Button>
               </div>
             </ActionForm>
@@ -99,6 +103,9 @@ export default async function TermsPage({ searchParams }: { searchParams: Search
       <Card>
         <CardHeader icon={<DoorIcon weight="duotone" className="size-5" />} title={t("academics.roomsTitle")} description={t("academics.roomsBody")} />
         <CardBody className="space-y-4">
+          <p className="text-sm">
+            <Link className={LINK} href="/admin/academics/rooms">{t("collegeRooms.seeRooms")}</Link>
+          </p>
           {s.rooms.length === 0 ? (
             <EmptyState className="border-0 bg-transparent py-4" title={t("academics.roomsNone")} description={t("academics.roomsNoneBody")} />
           ) : (
@@ -114,6 +121,7 @@ export default async function TermsPage({ searchParams }: { searchParams: Search
             <EditBox t={t} name={room.name} back={PAGE}>
               <ActionForm action={saveRoomAction} className="grid gap-3 sm:grid-cols-4">
                 <input type="hidden" name="id" value={room.id} />
+                <input type="hidden" name="version" value={room.version} />
                 <TextField label={t("academics.fieldName")} name="name" required maxLength={60} defaultValue={room.name} />
                 <TextField label={t("academics.fieldCapacity")} name="capacity" type="number" min={1} max={2000} defaultValue={room.capacity} />
                 <SelectField label={t("academics.fieldRoomKind")} name="kind" defaultValue={room.kind}>

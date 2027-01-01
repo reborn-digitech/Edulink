@@ -12,7 +12,7 @@ export function grievanceDueOn(g: { kind: string; filedAt: Date; dueOn: string }
   return days === null ? g.dueOn : addDaysToKey(dateKeyInZone(g.filedAt, timezone), days);
 }
 
-export type ComplaintForTimes = { kind: string; status: string; filedAt: Date; dueOn: string; resolvedAt: Date | null };
+export type ComplaintForTimes = { kind: string; status: string; filedAt: Date; dueOn: string; resolvedAt: Date | null; /** When the student withdrew it, where they have. */ withdrawnAt?: Date | null };
 /** What a ragging or a harassment complaint's case says of its time: the steps that stand, and no word of them. */
 export type CaseForTimes = { receivedAt: Date; closedAt: Date | null; steps: readonly { code: string; at: Date }[] };
 export type ComplaintTimes = {
@@ -48,5 +48,7 @@ export function complaintTimes(g: ComplaintForTimes, c: CaseForTimes | null, now
     endedOn = inquiry?.doneOn ?? (settled ? dateKeyInZone(settled.at, timezone) : null);
   }
   const overrun = running && dueOn < today;
+  // Withdrawn inside its days, a complaint waits for nobody: it is neither in time nor late. Withdrawn after them, it had been late.
+  if (g.withdrawnAt) return { dueOn, waiting: false, late: false, inTime: overrun && dateKeyInZone(g.withdrawnAt, timezone) > dueOn ? false : null };
   return { dueOn, waiting, late: waiting && overrun, inTime: decidedOn !== null ? (endedOn ?? decidedOn) <= dueOn : overrun || (endedOn !== null && endedOn > dueOn) ? false : null };
 }

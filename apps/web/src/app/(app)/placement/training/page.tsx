@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ChalkboardTeacherIcon } from "@phosphor-icons/react/ssr";
-import { SOFT_SKILLS, TRAINING_DEFAULT_MIN_PERCENT } from "@edulink/contracts";
+import { SOFT_SKILLS, listPageQuerySchema, TRAINING_DEFAULT_MIN_PERCENT } from "@edulink/contracts";
 import { getT } from "@/lib/i18n/server";
 import { listTrainings } from "@/lib/soft-skills";
 import { momentFormatter } from "@/lib/school-zone";
@@ -13,6 +13,7 @@ import { ActionForm } from "@/components/ui/action-form";
 import { SelectField, TextAreaField, TextField } from "@/components/ui/field";
 import { CellFrame, LINK, TABLE, TD, TH, cellContext } from "@/components/placement/parts";
 import { SKILL_KEY, trainingBadge } from "@/components/placement/events";
+import { ListPager, addressOf } from "@/components/list-pager";
 import { createTrainingAction } from "./actions";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -25,15 +26,14 @@ export async function generateMetadata(): Promise<Metadata> {
  * the students on it and those who completed it, the count of students who
  * completed any, and for the TPO the form that makes one.
  */
-export default async function TrainingPage() {
+export default async function TrainingPage({ searchParams }: { searchParams?: Promise<{ page?: string }> } = {}) {
   const { ctx, t, on, college, canWrite } = await cellContext();
   if (!on) return <CellFrame t={t} on={false} college={college} current="training" title={t("softSkills.title")}>{null}</CellFrame>;
-  const [list, moment] = await Promise.all([listTrainings(ctx), momentFormatter(ctx.schoolId)]);
-  const open = list.trainings.filter((x) => x.status === "OPEN").length;
+  const [list, moment] = await Promise.all([listTrainings(ctx, undefined, listPageQuerySchema.safeParse({ page: (await searchParams)?.page || undefined }).data?.page), momentFormatter(ctx.schoolId)]);
   return (
     <CellFrame t={t} on college={college} current="training" title={t("softSkills.title")} description={t("softSkills.intro")}>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        <StatTile label={t("softSkills.tileTrainings")} value={list.trainings.length} hint={t("softSkills.tileOpen", { count: open })} />
+        <StatTile label={t("softSkills.tileTrainings")} value={list.paging.total} hint={t("softSkills.tileOpen", { count: list.open })} />
         <StatTile label={t("softSkills.tileCompleted")} value={list.studentsCompleted} tone="ok" hint={t("softSkills.tileCompletedHint")} />
       </div>
       <Card>
@@ -78,6 +78,9 @@ export default async function TrainingPage() {
               </table>
             </TableScroll>
           )}
+          <div className="px-5">
+            <ListPager t={t} paging={list.paging} href={(page) => addressOf("/placement/training", { page })} />
+          </div>
         </CardBody>
       </Card>
       {canWrite ? (

@@ -330,6 +330,68 @@ describe("the points I answer", () => {
   });
 });
 
+describe("the dates in my name (29 December 2026)", () => {
+  const DATES = "GET /api/v1/my-dates";
+  const DONE = "POST /api/v1/my-dates/d1/done";
+  const date = (over: Record<string, unknown> = {}) => ({ id: "d1", title: "ZZ fire drill report", body: "FIRE_SERVICE", dueOn: "2027-01-14", daysLeft: 7, note: "ZZ bring the register", doneOn: null, ...over });
+
+  it("stand below the points, with their day, and a press marks one done and opens it again", async () => {
+    let now = date();
+    const { calls } = await mountStaff(<MyPointsScreen />, "WARDEN", { [MINE]: () => json({ items: [] }), [DATES]: () => json({ items: [now] }), [DONE]: ({ init }) => json({ items: [(now = date({ doneOn: (JSON.parse(String(init.body)) as { done: boolean }).done ? "2027-01-07" : null }))] }) }, { me: atCollege("WARDEN") });
+    expect(await screen.findByText("Dates in my name")).toBeTruthy();
+    expect(screen.getByText(/^By 14\/01\/2027 · /)).toBeTruthy();
+    expect(screen.getByText("7 days left")).toBeTruthy();
+    expect(screen.getByText("ZZ bring the register")).toBeTruthy();
+    expect(screen.queryByText("Nothing for you to answer")).toBeNull();
+    await fireEvent.press(screen.getByRole("button", { name: "Mark done: ZZ fire drill report" }));
+    expect(await screen.findByText("Done on 07/01/2027")).toBeTruthy();
+    await fireEvent.press(screen.getByRole("button", { name: "Open again: ZZ fire drill report" }));
+    expect(await screen.findByText("7 days left")).toBeTruthy();
+    expect(calls().filter((c) => c.line === DONE).map((c) => c.body)).toEqual([{ done: true }, { done: false }]);
+  });
+
+  it("a refusal is said under the date, which stays as it was", async () => {
+    await mountStaff(<MyPointsScreen />, "DRIVER", { [MINE]: () => json({ items: [] }), [DATES]: () => json({ items: [date()] }), [DONE]: refused("ZZ not now", 403) }, { me: atCollege("DRIVER") });
+    await fireEvent.press(await screen.findByRole("button", { name: "Mark done: ZZ fire drill report" }));
+    expect(await screen.findByText("ZZ not now")).toBeTruthy();
+    expect(screen.getByText("7 days left")).toBeTruthy();
+  });
+
+  it("the register says whether the college may offer a degree with apprenticeship", async () => {
+    await mountStaff(<ApprovalsScreen />, "ADMIN", { [REGISTER]: () => json(register({ apprenticeship: { may: true, text: "ZZ the college may offer them" } })) }, { me: atCollege("ADMIN") });
+    expect(await screen.findByText("Degrees with apprenticeship")).toBeTruthy();
+    expect(screen.getByText("ZZ the college may offer them")).toBeTruthy();
+  });
+});
+
+describe("the goals and the audit findings in my name (29 December 2026)", () => {
+  const ACTIONS = "GET /api/v1/my-actions";
+  const REPORT = "POST /api/v1/my-actions/a1/report";
+  const action = (over: Record<string, unknown> = {}) => ({ id: "a1", source: "AUDIT", of: "ZZ academic audit", title: "ZZ no course files", targets: null, dueOn: "2027-01-14", daysLeft: 7, action: "", fileId: null, closedOn: null, ...over });
+
+  it("stand below the dates with the audit they come from, and what was done is sent against the words that were read", async () => {
+    let now = action();
+    const { calls } = await mountStaff(<MyPointsScreen />, "WARDEN", { [MINE]: () => json({ items: [] }), "GET /api/v1/my-dates": () => json({ items: [] }), [ACTIONS]: () => json({ items: [now, action({ id: "a2", source: "GOAL", of: null, title: "ZZ more placed", dueOn: null, daysLeft: null, action: "ZZ done", closedOn: "2027-01-02", targets: { unit: "%", start: { year: 2025, value: 42 }, years: [{ year: 2026, target: 50, reached: null }] } })] }), [REPORT]: ({ init }) => json({ items: [(now = action({ action: (JSON.parse(String(init.body)) as { action: string }).action }))] }) }, { me: atCollege("WARDEN") });
+    expect(await screen.findByText("Goals and audit findings in my name")).toBeTruthy();
+    expect(screen.getByText("Found by: ZZ academic audit · By 14/01/2027")).toBeTruthy();
+    expect(screen.getByText("Closed on 02/01/2027")).toBeTruthy();
+    expect(screen.getByText("2026-27: Target 50 %, what was reached is not recorded")).toBeTruthy();
+    expect(screen.queryByText("Nothing for you to answer")).toBeNull();
+    await fireEvent.changeText(screen.getByLabelText("What was done: ZZ no course files"), "ZZ files made");
+    await fireEvent.press(screen.getByRole("button", { name: "Save what was done: ZZ no course files" }));
+    expect(await screen.findByText("What was done is saved")).toBeTruthy();
+    expect(calls().filter((c) => c.line === REPORT).map((c) => c.body)).toEqual([{ action: "ZZ files made", lastAction: "" }]);
+  });
+
+  it("a refusal is said at the box, and what was typed stays", async () => {
+    await mountStaff(<MyPointsScreen />, "DRIVER", { [MINE]: () => json({ items: [] }), "GET /api/v1/my-dates": () => json({ items: [] }), [ACTIONS]: () => json({ items: [action()] }), [REPORT]: refused("ZZ closed by the desk", 409) }, { me: atCollege("DRIVER") });
+    await fireEvent.changeText(await screen.findByLabelText("What was done: ZZ no course files"), "ZZ files made");
+    await fireEvent.press(screen.getByRole("button", { name: "Save what was done: ZZ no course files" }));
+    expect(await screen.findByText("ZZ closed by the desk")).toBeTruthy();
+    expect(screen.getByLabelText("What was done: ZZ no course files").props.value).toBe("ZZ files made");
+  });
+});
+
 describe("the way there", () => {
   it("every staff role has My points under Me at a college, none at a school; the register is the three desks' alone", () => {
     for (const role of Object.keys(MENU) as RoleCode[]) {

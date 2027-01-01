@@ -10,7 +10,8 @@ export const surveys = factGroup("surveys", ["feedbackStakeholders", "feedbackPr
   const now = latestMoment(c);
   const today = dateKeyInZone(now, c.zone);
   const [asked, reports] = await Promise.all([
-    db.survey.findMany({ where: { schoolId: c.schoolId, opensOn: { lte: c.windowTo }, closesOn: { gte: c.windowFrom } }, select: { id: true, kind: true, title: true, closesOn: true, closedAt: true, _count: { select: { responses: { where: COUNTED_ANSWERS } } } } }),
+    // The first-years' survey on ragging is the anti-ragging committee's and asks nobody about the teaching (iqac.ts AT_THE_DESK).
+    db.survey.findMany({ where: { schoolId: c.schoolId, kind: { not: "RAGGING" }, opensOn: { lte: c.windowTo }, closesOn: { gte: c.windowFrom } }, select: { id: true, kind: true, title: true, closesOn: true, closedAt: true, _count: { select: { responses: { where: COUNTED_ANSWERS } } } } }),
     db.actionTakenReport.findMany({ where: { schoolId: c.schoolId }, select: { surveyId: true } }),
   ]);
   const answered = asked.filter((s) => s._count.responses > 0);

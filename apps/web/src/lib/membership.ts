@@ -338,6 +338,9 @@ export const GOES_WITH_THE_ROW: readonly string[] = [
   "CourseRegistration.studentMembershipId",
   "LabBatchMember.studentMembershipId",
   "MentoringMember.studentMembershipId",
+  // Who guides whom in the first year: an arrangement, as a mentoring group is. An undertaking against ragging still refuses.
+  "FresherMentor.seniorMembershipId",
+  "FresherMentor.fresherMembershipId",
   "StudentFeePlan.studentMembershipId",
   "FeeDemand.studentMembershipId",
   "LibraryMember.membershipId",
@@ -358,6 +361,12 @@ export const GOES_WITH_THE_ROW: readonly string[] = [
 
 /** Rows under a GOES_WITH_THE_ROW row that go with it too. */
 export const GOES_WITH_ITS_PARENT: readonly string[] = ["QuizResponse.attemptId"];
+
+/**
+ * Rows that stay when the pupil goes and lose their name: the database empties the column, so nothing cascades and nothing
+ * above counts them. A thing from the stores given to a student and not returned is a record, or nobody would hold it (26 Dec 2026).
+ */
+export const NAMED_AND_KEPT: readonly string[] = ["StockMovement.toMembershipId"];
 
 /** The four the removal counts and names on its own. */
 const COUNTED_APART = ["AttendanceRecord.studentMembershipId", "Grade.studentMembershipId", "Submission.studentMembershipId", "ReportCard.studentMembershipId"];
@@ -381,7 +390,10 @@ export function removalRecordProbes(): RecordProbe[] {
         .filter((f) => f.type === target && f.relationOnDelete === "Cascade" && f.relationFromFields?.length === 1 && f.relationToFields?.length === 1)
         .map((f) => ({ model: model.name, column: f.relationFromFields![0]!, references: f.relationToFields![0]! })),
     );
-  const probes: RecordProbe[] = [];
+  const probes: RecordProbe[] = NAMED_AND_KEPT.map((name) => {
+    const [model, column] = name.split(".") as [string, string];
+    return { name, count: (id: string) => Prisma.sql`(SELECT count(*) FROM ${ident(model)} WHERE ${ident(column)} = ${id})` };
+  });
   for (const { model, column } of cascadesFrom("Membership")) {
     const name = `${model}.${column}`;
     if (COUNTED_APART.includes(name)) continue;

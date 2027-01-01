@@ -9,6 +9,7 @@ import { bytesApi, shareBytes } from "@/lib/download";
 import { unwrap } from "@/lib/query";
 import { useLocale, useT } from "@/lib/i18n";
 import { useTheme } from "@/lib/theme";
+import { formatDate } from "@/lib/dates";
 import { Chips, formatInstant, Note, Pill } from "@/screens/family/shared";
 import { money } from "@/screens/shared/fees";
 import { EarningsCard, GetPaidCard, PaidGateList } from "@/screens/expert/earnings";
@@ -232,7 +233,7 @@ export function ProviderSessions() {
                     {s.title}
                   </Text>
                   <Text variant="xs" tone="muted">
-                    {[t(SESSION_KIND[s.kind]), s.rule.mode === "DATES" ? t("gigs.seriesRuleDATES", { count: s.rule.startsAt.length }) : t("gigs.seriesRuleWEEKLY", { days: s.rule.weekdays.map((day) => t(`gigs.weekday${day}` as never)).join(", "), time: s.rule.time, until: s.rule.until }), t("gigs.seriesLine", { sessions: s.sessions, remaining: s.remaining }), s.pricePaise > 0 ? t("gigs.seatPrice", { amount: money(s.pricePaise, locale) }) : null].filter(Boolean).join(" · ")}
+                    {[t(SESSION_KIND[s.kind]), s.rule.mode === "DATES" ? t("gigs.seriesRuleDATES", { count: s.rule.startsAt.length }) : t("gigs.seriesRuleWEEKLY", { days: s.rule.weekdays.map((day) => t(`gigs.weekday${day}` as never)).join(", "), time: s.rule.time, until: formatDate(s.rule.until) }), t("gigs.seriesLine", { sessions: s.sessions, remaining: s.remaining }), s.pricePaise > 0 ? t("gigs.seatPrice", { amount: money(s.pricePaise, locale) }) : null].filter(Boolean).join(" · ")}
                   </Text>
                   {s.cancelled ? <Pill label={t("gigs.seriesIsCancelled")} /> : null}
                   {!s.cancelled && s.remaining > 0 ? <ReasonThen label={t("gigs.seriesCancel")} about={s.title} busy={running(`/api/v1/gigs/series/${s.id}/cancel`)} onSubmit={(reason) => act.mutate({ path: `/api/v1/gigs/series/${s.id}/cancel`, body: { reason }, done: t("gigs.slotCancelled") })} /> : null}

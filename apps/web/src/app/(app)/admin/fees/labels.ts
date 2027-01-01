@@ -58,6 +58,7 @@ export const HEAD_KIND_KEY: Record<string, TranslationKey> = {
   HOSTEL: "collegeOffice.headHOSTEL",
   MESS: "collegeOffice.headMESS",
   CAUTION_DEPOSIT: "collegeOffice.headCAUTION_DEPOSIT",
+  UNIVERSITY: "collegeOffice.headUNIVERSITY",
 };
 
 export const CONCESSION_KIND_KEY: Record<string, TranslationKey> = {

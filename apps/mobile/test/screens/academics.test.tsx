@@ -60,6 +60,8 @@ describe("the academics helpers", () => {
     expect(projectionText(t as never, { canMiss: 3, remaining: 8, held: 12 })).toContain("projectionMiss");
     expect(projectionText(t as never, { canMiss: 0, remaining: 8, held: 12 })).toContain("projectionNoMore");
     expect(projectionText(t as never, { canMiss: -2, remaining: 8, held: 12 })).toContain("projectionShort");
+    // Excused already: nobody is told to ask for it.
+    expect(projectionText(t as never, { canMiss: -2, remaining: 8, held: 12 }, true)).toContain("projectionExcused");
     expect(projectionText(t as never, { canMiss: 0, remaining: 0, held: 12 })).toContain("projectionNoneLeft");
     expect(projectionText(t as never, { canMiss: 0, remaining: 0, held: 0 })).toContain("projectionNone");
     expect(standingText(t as never, { condoned: true, eligible: true, threshold: 75, percent: 60 })).toBe("academics.condoned");
@@ -125,6 +127,49 @@ describe("marking a lecture", () => {
     await mountStaff(<LectureScreen lectureId={LECTURE} />, "FACULTY", { [`GET /api/v1/academics/lectures/${LECTURE}`]: () => json({ ...sheet, canMark: false, frozen: true }) }, { me: meAs("FACULTY") });
     expect(await screen.findByText("Every student here has already sent their exam form. Attendance up to and including the day a form was sent stays as it is; later lectures can still be marked.")).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Save" })).toBeNull();
+  });
+
+  // The topic, and a class that was not held (29 December 2026).
+  const known = { ...sheet, cancelled: false, canCancel: true, canWriteTopic: true };
+  const marked = { lectureId: LECTURE, present: 2, absent: 0, late: 0, replay: false, noticesSent: 0 };
+
+  it("sends the topic and the kind with the marks, and shows both topics when somebody else's stays", async () => {
+    const { calls } = await mountStaff(<LectureScreen lectureId={LECTURE} />, "FACULTY", { [`GET /api/v1/academics/lectures/${LECTURE}`]: () => json(known), [`POST /api/v1/academics/lectures/${LECTURE}/attendance`]: () => json({ ...marked, topicKept: "Rotation" }) }, { me: meAs("FACULTY") });
+    const user = userEvent.setup();
+    await user.type(await screen.findByLabelText("Topic taught"), "Friction");
+    await user.press(screen.getByRole("radio", { name: "Seminar" }));
+    expect(screen.queryByRole("radio", { name: "Lab" })).toBeNull();
+    await user.press(screen.getByRole("button", { name: "Save" }));
+    expect(await screen.findByText(/it stays as they wrote it: "Rotation"\. You wrote: "Friction"/)).toBeTruthy();
+    expect((calls().find((c) => c.line.startsWith("POST"))?.body as { taught: unknown }).taught).toEqual({ topic: "Friction", classKind: "SEMINAR", was: { topic: null, classKind: "LECTURE" } });
+  });
+
+  it("asks an older server for nothing it does not know, and leaves an unchanged topic out", async () => {
+    const { calls } = await mountStaff(<LectureScreen lectureId={LECTURE} />, "FACULTY", { [`GET /api/v1/academics/lectures/${LECTURE}`]: () => json(sheet), [`POST /api/v1/academics/lectures/${LECTURE}/attendance`]: () => json(marked) }, { me: meAs("FACULTY") });
+    await userEvent.setup().press(await screen.findByRole("button", { name: "Save" }));
+    expect(screen.queryByLabelText("Topic taught")).toBeNull();
+    await screen.findByText("The lecture is marked.");
+    expect(calls().find((c) => c.line.startsWith("POST"))?.body).not.toHaveProperty("taught");
+  });
+
+  it("records a class as not held with its reason", async () => {
+    const { calls } = await mountStaff(<LectureScreen lectureId={LECTURE} />, "FACULTY", { [`GET /api/v1/academics/lectures/${LECTURE}`]: () => json(known), [`POST /api/v1/academics/lectures/${LECTURE}/cancel`]: () => json({ changed: true }) }, { me: meAs("FACULTY") });
+    const user = userEvent.setup();
+    await user.press(await screen.findByRole("button", { name: "Record as not held" }));
+    expect(calls().some((c) => c.line.startsWith("POST"))).toBe(false);
+    await user.type(screen.getByLabelText("Why it is not held"), "Sports day");
+    await user.press(screen.getByRole("button", { name: "Record as not held" }));
+    expect(await screen.findByText("The class is recorded as not held and counts for nobody.")).toBeTruthy();
+    expect(calls().find((c) => c.line.startsWith("POST"))?.body).toEqual({ reason: "Sports day" });
+  });
+
+  it("shows a class not held with its reason and no register, and puts it back", async () => {
+    const { calls } = await mountStaff(<LectureScreen lectureId={LECTURE} />, "FACULTY", { [`GET /api/v1/academics/lectures/${LECTURE}`]: () => json({ ...known, cancelled: true, canMark: false, canWriteTopic: false, lecture: { ...lectureRow, cancelReason: "Sports day" } }), [`POST /api/v1/academics/lectures/${LECTURE}/restore`]: () => json({ changed: true }) }, { me: meAs("FACULTY") });
+    expect(await screen.findByText("Reason: Sports day")).toBeTruthy();
+    expect(screen.queryByText("Register: 2 students")).toBeNull();
+    await userEvent.setup().press(screen.getByRole("button", { name: "Put the class back" }));
+    expect(await screen.findByText("The class is on the register again.")).toBeTruthy();
+    expect(calls().some((c) => c.line === `POST /api/v1/academics/lectures/${LECTURE}/restore`)).toBe(true);
   });
 });
 
@@ -290,6 +335,42 @@ describe("a student's academics", () => {
     await user.press(screen.getByRole("button", { name: "Save my registration" }));
     expect(await screen.findByText("Registration saved.")).toBeTruthy();
     expect(calls().find((c) => c.line.startsWith("POST"))?.body).toEqual({ termId: TERM, offeringIds: [id("zzoffering4")] });
+  });
+});
+
+describe("the anti-ragging undertakings of the year (29 Dec 2026)", () => {
+  const year = (extra: Record<string, unknown> = {}) => ({ year: 2026, studentOn: "2026-07-12", parentOn: null, how: "PORTAL", portalRef: "ZZ-AR-1", livesWhere: "HOSTEL", lodgingOn: null, missing: ["PARENT", "LODGING"], fromAdmission: false, fromHostel: true, ...extra });
+  it("shows a guardian what is recorded, what is missing and how to give it, and asks for the child on the screen", async () => {
+    const { calls } = await mountStaff(
+      <FamilyAcademicsScreen />,
+      "PARENT",
+      {
+        "GET /api/v1/academics/family": () => json({ children: [{ studentMembershipId: S2, name: "ZZ Ananya" }], childId: S2, allowed: true, attendance: [] }),
+        "GET /api/v1/college/undertakings/mine": () => json({ allowed: true, thisYear: 2026, years: [year(), year({ year: 2025, parentOn: "2025-07-12", lodgingOn: "2025-07-20", missing: [] })] }),
+      },
+      { me: { ...meAs("PARENT"), active: { schoolId: null, role: "PARENT", membershipId: null }, contexts: [{ schoolId: null, schoolName: null, role: "PARENT" }] } },
+    );
+    expect(await screen.findByText(/^2026-27\. What the college/)).toBeTruthy();
+    expect(screen.getByText("given on 12/07/2026")).toBeTruthy();
+    expect(screen.getAllByText("not recorded")).toHaveLength(2);
+    expect(screen.getByText(/together with your child/)).toBeTruthy();
+    expect(screen.getByText("2025-26: Complete")).toBeTruthy();
+    expect(calls().map((c) => c.line)).toContain(`GET /api/v1/college/undertakings/mine?studentMembershipId=${S2}`);
+  });
+
+  it("says why this year's is not asked of a student who only waits for the last semester's results", async () => {
+    await mountStaff(
+      <FamilyAcademicsScreen />,
+      "PARENT",
+      {
+        "GET /api/v1/academics/family": () => json({ children: [{ studentMembershipId: S2, name: "ZZ Ananya" }], childId: S2, allowed: true, attendance: [] }),
+        "GET /api/v1/college/undertakings/mine": () => json({ allowed: true, thisYear: 2026, years: [year({ studentOn: null, livesWhere: null, missing: [], awaitsResults: true })] }),
+      },
+      { me: { ...meAs("PARENT"), active: { schoolId: null, role: "PARENT", membershipId: null }, contexts: [{ schoolId: null, schoolName: null, role: "PARENT" }] } },
+    );
+    expect(await screen.findByText(/only its results are awaited/)).toBeTruthy();
+    expect(screen.queryByText("not recorded")).toBeNull();
+    expect(screen.queryByText(/together with your child/)).toBeNull();
   });
 });
 

@@ -8,6 +8,7 @@ import { useToast } from "@/components/ui/toast";
 import { setStaffRecordAction } from "./actions";
 import { actionError } from "@/lib/action-error";
 import { useT } from "@/lib/i18n";
+import { STAFF_GROUPS } from "@edulink/contracts";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
 import { formatDateKey } from "@/lib/dates";
 import { clockToMinute, minuteToClock } from "@/lib/staff-attendance-labels";
@@ -30,7 +31,8 @@ export type StaffRecordInitial = {
   appointmentType: string;
   appointedSubject: string;
   /** At a college alone: the person's own starting time, and what the returns read of them. */
-  college?: { checkInMinute: number | null; facultyRecord: { designation: string; joinedOn: string | null } | null };
+  /** `staffGroup`: the national survey's group, for somebody who does not teach; left out for a teacher. */
+  college?: { checkInMinute: number | null; staffGroup?: string | null; facultyRecord: { designation: string; joinedOn: string | null } | null };
 };
 type StaffRecordText = Exclude<keyof StaffRecordInitial, "college" | "designationStored">;
 
@@ -72,6 +74,7 @@ export function StaffRecordPanel({
   const [opened] = useState({ said: initial.designation, stored: initial.designationStored ?? initial.designation });
   const { college } = initial;
   const [start, setStart] = useState(college?.checkInMinute == null ? "" : minuteToClock(college.checkInMinute));
+  const [group, setGroup] = useState(college?.staffGroup ?? "");
   const [refused, setRefused] = useState<{ message: string; field?: string } | null>(null);
   /** The refusal at the field it names; one that names none stands at the top of the form. */
   const at = (field: StaffRecordText) => (refused?.field === field ? refused.message : undefined);
@@ -95,6 +98,7 @@ export function StaffRecordPanel({
         appointmentType: form.appointmentType || null,
         appointedSubject: form.appointedSubject || null,
         ...(college ? { checkInMinute: clockToMinute(start) } : {}),
+        ...(college?.staffGroup === undefined ? {} : { staffGroup: group || null }),
       });
       if (!result.ok) {
         setRefused({ message: actionError(t, result, "staff.notSaved"), field: result.field });
@@ -147,6 +151,16 @@ export function StaffRecordPanel({
         {coded("academicQualification", t("staff.filingAcademic"), ACADEMIC, "staff-academic")}
         {coded("professionalQualification", t("staff.filingProfessional"), college ? PROFESSIONAL.filter((o) => !EARLY_YEARS.includes(o.code) || o.code === initial.professionalQualification) : PROFESSIONAL, "staff-professional")}
         {coded("appointmentType", t("staff.filingAppointment"), APPOINTMENTS, "staff-appointment")}
+        {college?.staffGroup === undefined ? null : (
+          <SelectField label={t("teacherList.groupField")} hint={t("teacherList.groupHint")} value={group} onChange={(e) => setGroup(e.target.value)} data-testid="staff-group">
+            <option value="">{t("pupilRecord.notSaid")}</option>
+            {STAFF_GROUPS.map((g) => (
+              <option key={g} value={g}>
+                {t(`teacherList.group.${g}`)}
+              </option>
+            ))}
+          </SelectField>
+        )}
         {coded("appointedSubject", t("staff.filingAppointedSubject"), college ? [...APPOINTED_SUBJECTS, ...COLLEGE_SUBJECTS] : APPOINTED_SUBJECTS, "staff-appointed-subject")}
       </div>
 

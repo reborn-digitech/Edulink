@@ -269,6 +269,15 @@ describe("one pupil's ledger", () => {
     expect(screen.getByText(/Concession ₹500 · Scholarship awaited: ₹3,500$/)).toBeTruthy();
   });
 
+  it("a concession that waits for the principal, or was refused, is not shown as given", async () => {
+    mockRouter.params = { studentMembershipId: PUPIL };
+    const given = LEDGER.concessions[0]!;
+    const list = [given, { ...given, id: "cn2", reason: "ZZ waiting", approvalStatus: "PENDING" }, { ...given, id: "cn3", reason: "ZZ said no", approvalStatus: "REFUSED" }, { ...given, id: "cn4", reason: "ZZ gone", approvalStatus: "REFUSED", revokedAt: "2026-05-01T05:00:00.000Z" }];
+    await mountStaff(pupil(), "PRINCIPAL", { [`GET /api/v1/fees/pupils/${PUPIL}`]: () => json({ ...LEDGER, concessions: list }) });
+    expect(await screen.findByText(/ZZ waiting/)).toBeTruthy();
+    for (const label of ["Waits for the principal", "Refused by the principal"]) expect(screen.getAllByText(label)).toHaveLength(1);
+  });
+
   it("a concession given after a payment is said once, with its day, and what else was let off beside it (OFP-13)", async () => {
     mockRouter.params = { studentMembershipId: PUPIL };
     const paid = { ...LEDGER.demands[0]!, status: "PAID", overdue: false, outstandingPaise: 0, netPaise: 6_650_000, paidPaise: 6_850_000, credits: [{ onKey: "2026-12-23", amountPaise: 200_000 }] };

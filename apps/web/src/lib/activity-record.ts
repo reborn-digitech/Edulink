@@ -1,6 +1,6 @@
 import "server-only";
 import { createHash } from "node:crypto";
-import { academicYearOf, type ACTIVITY_PARTS, type ActivityDetailSave, type ActivityDetailView } from "@edulink/contracts";
+import { academicYearOf, type ACTIVITY_PARTS, type ActivityDetailSave, type ActivityDetailView, type AuditDetail } from "@edulink/contracts";
 import { db } from "./db";
 import { holdersOf, lockYears, type Holder, type Standing } from "./closed-records";
 import { readJson, readJsonArray } from "./json";
@@ -13,7 +13,8 @@ import { RuleRefusal } from "./rule-refusal";
 
 type Tx = typeof db;
 type Part = (typeof ACTIVITY_PARTS)[number];
-type Stored = ActivityDetailView & { parts?: Record<string, Part> };
+/** `audit` is the page of the plan's own (quality-plan.ts): the register's forms neither show nor send it. */
+type Stored = ActivityDetailView & { parts?: Record<string, Part>; audit?: AuditDetail };
 
 /** What is written: nothing empty, and nobody's part who is not among those who took part. Null where nothing is said. */
 export function detailToStore(detail: ActivityDetailSave, people: readonly string[]): string | null {
@@ -22,14 +23,17 @@ export function detailToStore(detail: ActivityDetailSave, people: readonly strin
   return said.length ? JSON.stringify(Object.fromEntries(said)) : null;
 }
 
-/** As it goes out, the parts apart: they are said beside each person. */
-export function readDetail(raw: string | null): { detail: ActivityDetailView; parts: Record<string, Part> } {
-  const { parts = {}, ...detail } = readJson<Stored>(raw, {});
-  return { detail, parts };
+/** As it goes out, the parts apart: they are said beside each person. An audit's own words stand on the page of the plan. */
+export function readDetail(raw: string | null): { detail: ActivityDetailView; parts: Record<string, Part>; audit: AuditDetail } {
+  const { parts = {}, audit = {}, ...detail } = readJson<Stored>(raw, {});
+  return { detail, parts, audit };
 }
 
-/** The detail of a corrected activity: what is sent, or what stood where nothing is, less whoever is no longer named. */
-export const detailAfter = (sent: ActivityDetailSave | undefined, before: string | null, people: readonly string[]) => detailToStore(sent ?? (readJson<Stored>(before, {}) as ActivityDetailSave), people);
+/** The detail of a corrected activity: what is sent, or what stood where nothing is, less whoever is no longer named. An audit's period, auditors and grade stay: no form of the register sends them. */
+export function detailAfter(sent: ActivityDetailSave | undefined, before: string | null, people: readonly string[]): string | null {
+  const was = readJson<Stored>(before, {});
+  return detailToStore({ ...(sent ?? (was as ActivityDetailSave)), ...(was.audit ? { audit: was.audit } : {}) }, people);
+}
 
 export const menAndWomen = (d: Pick<ActivityDetailSave, "men" | "women"> | undefined): number => (d?.men ?? 0) + (d?.women ?? 0);
 
@@ -91,11 +95,6 @@ export async function closingOf(schoolId: string): Promise<(a: { at: string; cre
     const [h] = holders(a.at, a.createdAt);
     return { closedBy: h ? closedBy(h) : null, closedAs: h?.standing ?? null };
   };
-}
-/** The same for a day alone. */
-export async function closedDays(schoolId: string, client: Tx = db): Promise<(day: string, writtenAt: Date) => ClosedBy | null> {
-  const holders = await holdersOf(schoolId, client);
-  return (day, writtenAt) => holders(day, writtenAt).map(closedBy)[0] ?? null;
 }
 
 const REFUSED = {

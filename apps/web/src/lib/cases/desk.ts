@@ -1,7 +1,7 @@
 import "server-only";
 import { COMPLAINT_CASE_KINDS, type CaseDetail, type CaseList, type CaseOrders } from "@edulink/contracts";
 import { AccessError } from "../access-error";
-import { committeeSeatsOf, officeStandsIn, type CaseCommittee } from "../committee-members";
+import { committeeSeatsOf, officeStandsIn, sitsOnGrievances, type CaseCommittee } from "../committee-members";
 import { addDaysToKey, todayKey } from "../dates";
 import { db } from "../db";
 import { isCollegeKind } from "../institution";
@@ -46,6 +46,7 @@ export async function caseLinesHidden(ctx: ActiveContext, now: Date = new Date()
   const shown = new Set<CaseLine>(["CONDUCT"]);
   if (person.role === "ADMIN" || person.role === "PRINCIPAL") shown.add("DISCIPLINE");
   if (lines.some((item) => item.caseDesk === "CASES") && (await casesLine(person, now))) shown.add("CASES");
+  if (lines.some((item) => item.caseDesk === "COMPLAINTS") && (await sitsOnGrievances(person))) shown.add("COMPLAINTS");
   return lines.filter((item) => !shown.has(item.caseDesk!)).map((item) => item.href);
 }
 

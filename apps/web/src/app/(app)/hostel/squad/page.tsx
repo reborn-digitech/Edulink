@@ -8,18 +8,18 @@ import { hostelTable, listSquadRounds, tableYears } from "@/lib/college-campus";
 import { getLocale, getT } from "@/lib/i18n/server";
 import { db } from "@/lib/db";
 import { liveAllotmentWhere } from "@/lib/hostel";
+import { roundPlaces } from "@/lib/squad-rounds";
 import { safeTimeZone, todayKey } from "@/lib/dates";
 import { PageHeader } from "@/components/ui/page-header";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { CheckboxField, SelectField, TextField } from "@/components/ui/field";
-import { DateTimeField } from "@/components/ui/date-time-field";
+import { SelectField, TextField } from "@/components/ui/field";
+import { RoundForm, RoundTable } from "@/components/duties/rounds";
 import { ModuleOff } from "@/components/module-off";
-import { Flash, Hidden, NotCollege, Table } from "@/components/college-office/parts";
+import { Flash, Hidden, NotCollege } from "@/components/college-office/parts";
 import { HostelTiles, YearChips } from "@/components/college-office/year-tables";
 import { BedConfirm } from "@/components/hostel/bed-confirm";
-import { roomChangeAction, squadRoundAction } from "../../accounts/actions";
+import { removeSquadRoundAction, roomChangeAction, squadRoundAction } from "../../accounts/actions";
 import { ActionForm } from "@/components/ui/action-form";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -32,7 +32,7 @@ export async function generateMetadata(): Promise<Metadata> {
  * anti-ragging squad's rounds, a boarder's move to another bed, and the
  * year's occupancy and discipline for criterion 5.
  */
-export default async function HostelSquadPage({ searchParams }: { searchParams: Promise<{ ok?: string; error?: string; year?: string }> }) {
+export default async function HostelSquadPage({ searchParams }: { searchParams: Promise<{ ok?: string; error?: string; year?: string; fix?: string }> }) {
   const ctx = await requireRole("WARDEN", "ADMIN", "PRINCIPAL");
   const moment = await momentFormatter(ctx.schoolId);
   const [t, locale, kind] = await Promise.all([getT(), getLocale(), institutionKindOf(ctx.schoolId)]);
@@ -43,15 +43,16 @@ export default async function HostelSquadPage({ searchParams }: { searchParams: 
   const school = await db.school.findUnique({ where: { id: ctx.schoolId }, select: { timezone: true } });
   const today = todayKey(safeTimeZone(school?.timezone));
   const years = await tableYears(ctx.schoolId);
-  const [rounds, ht, hostels, boarders, rooms] = await Promise.all([
+  const [rounds, ht, places, boarders, rooms] = await Promise.all([
     listSquadRounds(ctx),
     hostelTable(ctx.schoolId, years.find((y) => y === sp.year)),
-    db.hostel.findMany({ where: { schoolId: ctx.schoolId }, orderBy: { name: "asc" }, select: { id: true, name: true } }),
+    roundPlaces(ctx.schoolId),
     db.hostelAllotment.findMany({ where: { schoolId: ctx.schoolId, ...liveAllotmentWhere(today) }, select: { id: true, bed: true, room: { select: { number: true } }, student: { select: { user: { select: { name: true } } } } }, take: 500 }),
     db.hostelRoom.findMany({ where: { schoolId: ctx.schoolId }, orderBy: [{ hostelId: "asc" }, { number: "asc" }], select: { id: true, number: true, beds: true, hostel: { select: { name: true } } } }),
   ]);
   const write = ctx.role !== "PRINCIPAL";
   const back = "/hostel/squad";
+  const was = write && sp.fix ? rounds.items.find((r) => r.id === sp.fix && r.version) : undefined;
   return (
     <div className="space-y-6">
       <PageHeader title={t("collegeOffice.squadTitle")} description={t("collegeOffice.squadIntro")} />
@@ -64,37 +65,17 @@ export default async function HostelSquadPage({ searchParams }: { searchParams: 
           {rounds.items.length === 0 ? (
             <p className="text-sm text-fg-muted">{t("collegeOffice.squadNone")}</p>
           ) : (
-            <Table head={[t("collegeOffice.colWhen"), t("collegeOffice.colHostel"), t("collegeOffice.colMembers"), t("collegeOffice.note")]} testId="squad-rounds">
-              {rounds.items.map((r) => (
-                <tr key={r.id}>
-                  <td className="py-2 pr-3">{moment(r.at)}</td>
-                  <td className="py-2 pr-3">{r.hostelName}</td>
-                  <td className="py-2 pr-3">{r.members}</td>
-                  <td className="py-2 pr-3">
-                    {r.flagged ? <Badge tone="danger">{t("collegeOffice.flagged")}</Badge> : null} {r.note}
-                  </td>
-                </tr>
-              ))}
-            </Table>
+            <>
+              {(rounds.total ?? 0) > rounds.items.length ? <p className="text-sm text-fg-muted">{t("duties.antiRagging.roundsAll", { shown: rounds.items.length, total: rounds.total ?? 0 })}</p> : null}
+              {ctx.role === "ADMIN" || ctx.role === "PRINCIPAL" ? null : <p className="text-sm text-fg-muted">{t("duties.antiRagging.noteReaders")}</p>}
+              <RoundTable rounds={rounds.items} fix={write ? back : null} t={t} when={moment} />
+            </>
           )}
           {write ? (
-            <ActionForm action={squadRoundAction} className="grid gap-3 sm:grid-cols-2">
-              <Hidden fields={{ back }} />
-              <SelectField name="hostelId" required label={t("collegeOffice.colHostel")}>
-                {hostels.map((h) => (
-                  <option key={h.id} value={h.id}>
-                    {h.name}
-                  </option>
-                ))}
-              </SelectField>
-              <DateTimeField name="at" required label={t("collegeOffice.colWhen")} defaultTime="" />
-              <TextField name="members" required minLength={3} label={t("collegeOffice.colMembers")} />
-              <TextField name="note" label={t("collegeOffice.note")} />
-              <CheckboxField name="flagged" label={t("collegeOffice.flagRound")} />
-              <div className="sm:col-span-2">
-                <Button type="submit">{t("collegeOffice.logRound")}</Button>
-              </div>
-            </ActionForm>
+            <>
+              {was ? <h2 className="text-sm font-medium">{t("duties.antiRagging.correctTitle")}</h2> : null}
+              <RoundForm places={places} me="" was={was} back={back} zone={safeTimeZone(school?.timezone)} save={squadRoundAction} remove={removeSquadRoundAction} t={t} />
+            </>
           ) : null}
         </CardBody>
       </Card>

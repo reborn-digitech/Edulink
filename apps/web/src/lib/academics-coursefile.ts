@@ -8,7 +8,7 @@ import { audit } from "./audit";
 import { notify } from "./notify";
 import { readJson, writeJson } from "./json";
 import { isDateKey, todayKey } from "./dates";
-import { academicsCaller, departmentsOfMember, headsDepartment, nameOf, namesOf, readAttainmentRules, readCodes, readOutcomes, type Caller } from "./academics";
+import { academicsCaller, departmentsOfMember, divisionNames, headsDepartment, nameOf, namesOf, readAttainmentRules, readCodes, readOutcomes, type Caller } from "./academics";
 import { ATTAINMENT_TARGET_PERCENT, attainmentLevel, combinedLevel, coverage, marksLevel, poAttainment, termElapsed } from "./academics-rules";
 import { coursesOf, type CourseFacts } from "./exam-cell-academics";
 import type { ActiveContext } from "./session";
@@ -166,7 +166,7 @@ export async function attainmentForOffering(offeringId: string): Promise<Attainm
 }
 
 async function fileAccess(c: Caller, offeringId: string) {
-  const o = await db.courseOffering.findFirst({ where: { id: offeringId, schoolId: c.schoolId }, select: { id: true, termId: true, facultyMembershipId: true, course: { select: { code: true, name: true, outcomes: true, scheme: { select: { programme: { select: { departmentId: true } } } } } }, term: { select: { startsOn: true, endsOn: true } } } });
+  const o = await db.courseOffering.findFirst({ where: { id: offeringId, schoolId: c.schoolId }, select: { id: true, termId: true, divisionId: true, facultyMembershipId: true, course: { select: { code: true, name: true, outcomes: true, scheme: { select: { programme: { select: { departmentId: true } } } } } }, term: { select: { startsOn: true, endsOn: true } } } });
   if (!o) throw new AccessError("access.entryNotFound", "NOT_FOUND");
   const dept = o.course.scheme.programme.departmentId;
   const isFaculty = o.facultyMembershipId === c.membershipId;
@@ -191,13 +191,14 @@ export async function courseFileFor(c: Caller, offeringId: string): Promise<Cour
   const elapsed = termElapsed(o.term.startsOn, o.term.endsOn, todayKey((await db.school.findUniqueOrThrow({ where: { id: c.schoolId }, select: { timezone: true } })).timezone));
   const taught = plan.filter((w) => w.taughtOn).length;
   const cov = coverage(plan.length, taught, elapsed);
-  const [faculty, reviewer] = await Promise.all([namesOf([o.facultyMembershipId]), file?.reviewedByUserId ? db.user.findUnique({ where: { id: file.reviewedByUserId }, select: { name: true, preferredName: true } }) : Promise.resolve(null)]);
+  const [divisions, faculty, reviewer] = await Promise.all([divisionNames([o.divisionId]), namesOf([o.facultyMembershipId]), file?.reviewedByUserId ? db.user.findUnique({ where: { id: file.reviewedByUserId }, select: { name: true, preferredName: true } }) : Promise.resolve(null)]);
   // A student reads the plan and the resources; the question papers and model answers are the department's.
   const items = (file?.items ?? []).filter((i) => c.role !== "STUDENT" || !["QUESTION_PAPER", "MODEL_ANSWER"].includes(i.kind));
   return {
     offeringId,
     courseCode: o.course.code,
     courseName: o.course.name,
+    divisionName: divisions.get(o.divisionId ?? "") ?? null,
     facultyName: o.facultyMembershipId ? (faculty.get(o.facultyMembershipId) ?? null) : null,
     outcomes: readOutcomes(o.course.outcomes),
     plan,

@@ -117,6 +117,68 @@ export const memberDutiesSchema = z.object({
 export type MemberDuties = z.infer<typeof memberDutiesSchema>;
 
 /**
+ * WHERE AN ANTI-RAGGING ROUND WAS MADE, IF NOT AT A HOSTEL OF THE COLLEGE'S (29 December 2026): the rules of 2009 ask for
+ * surprise rounds of every place where students are. A round names a hostel or one of these, never both.
+ */
+export const SQUAD_PLACES = ["CAMPUS", "CANTEEN", "BUS_STOP", "PRIVATE_HOSTEL", "OTHER"] as const;
+export type SquadPlace = (typeof SQUAD_PLACES)[number];
+/** The places whose own name is asked for: which private hostel, which other place. */
+export const SQUAD_PLACES_NAMED: readonly SquadPlace[] = ["PRIVATE_HOSTEL", "OTHER"];
+/**
+ * What a round says beside its hostel. `place` goes out as plain text, so that a phone that is installed can read a place
+ * added later; `hostelName` is empty then. `note` for the office, the principal, the committee and whoever wrote it;
+ * `version` for whoever may correct the round.
+ */
+export const squadPlaceView = { hostelId: z.string().optional(), place: z.string().optional(), placeName: z.string().optional(), note: z.string().optional(), version: z.string().optional() };
+const roundPlace = { hostelId: z.string().min(1).max(64).optional(), place: z.enum(SQUAD_PLACES).optional(), placeName: z.string().trim().max(120).default("") };
+/** Exactly one of `hostelId` and `place`; the handler says which is missing. With `id` and `version`, the correction of a round. */
+export const squadRoundWrite = {
+  ...roundPlace,
+  id: z.string().min(1).max(64).optional(),
+  version: z.string().max(64).optional(),
+  at: z.string().datetime(),
+  members: z.string().trim().min(3).max(300),
+  note: z.string().trim().max(1000).default(""),
+  flagged: z.boolean().default(false),
+};
+export const antiRaggingRoundSaveSchema = z.object(squadRoundWrite);
+export type AntiRaggingRoundSave = z.infer<typeof antiRaggingRoundSaveSchema>;
+/** The rounds alone, for a member of the anti-ragging committee, whose seat opens no complaint here. */
+export const antiRaggingRoundSchema = z.object({ id: z.string(), hostelName: z.string(), at: z.string().datetime(), members: z.string(), flagged: z.boolean(), ...squadPlaceView });
+export const antiRaggingRoundsSchema = z.object({ items: z.array(antiRaggingRoundSchema), total: z.number().int().min(0) });
+
+/**
+ * SENIORS FOR FRESHERS (29 December 2026; the mentoring cell of the ragging rules of 2009). For one academic year each
+ * fresher, a student in their first year at the college, has one senior, and a senior a small group. No note is kept.
+ * `was` is the senior the page showed: a fresher whom somebody else has meanwhile given another senior is not taken over.
+ */
+const person = z.object({ membershipId: z.string(), name: z.string(), detail: z.string() });
+export const fresherMentorsSchema = z.object({
+  /** The academic year by its first calendar year. */
+  year: z.number().int(),
+  canWrite: z.boolean(),
+  /** Seniors with their freshers. `left`: the senior has left the college, and the freshers need another. */
+  groups: z.array(z.object({ senior: person.extend({ left: z.boolean() }), freshers: z.array(person) })),
+  /** Freshers with no senior who is still here: the first 200 of `withoutTotal`. */
+  without: z.array(person),
+  withoutTotal: z.number().int().min(0),
+  /** Students past their first year here who match `find`: the first 50 of `seniorsTotal`. */
+  seniors: z.array(person),
+  seniorsTotal: z.number().int().min(0),
+  programmes: z.array(z.object({ id: z.string(), name: z.string() })),
+  /** The freshers of the year who are here, with a senior or without. */
+  freshers: z.number().int().min(0),
+});
+export type FresherMentors = z.infer<typeof fresherMentorsSchema>;
+export const fresherMentorsQuerySchema = z.object({ year: z.coerce.number().int().min(2000).max(2100).optional(), programmeId: z.string().max(64).optional(), find: z.string().trim().max(80).optional() });
+export const fresherMentorSaveSchema = z.object({
+  /** Null takes the senior away. */
+  seniorMembershipId: z.string().min(1).max(64).nullable(),
+  freshers: z.array(z.object({ membershipId: z.string().min(1).max(64), was: z.string().max(64).nullable().optional() })).min(1).max(200),
+});
+export type FresherMentorSave = z.infer<typeof fresherMentorSaveSchema>;
+
+/**
  * GET /api/v1/duties/anti-ragging — THE ANTI-RAGGING REGISTER as a member of
  * the squad reads it (5 Oct 2026): the hostel squad's rounds (while the
  * college keeps a hostel in the app), the grievances that went to the
@@ -135,8 +197,13 @@ export const antiRaggingRegisterSchema = z.object({
       at: z.string().datetime(),
       members: z.string(),
       flagged: z.boolean(),
+      ...squadPlaceView,
     }),
   ),
+  /** Every round kept, whether listed above or not. */
+  roundsTotal: z.number().int().min(0).optional(),
+  /** Where the reader may log a round: the places, and the hostels while the college keeps them in the app. Absent for a reader who logs none, and from an older server. */
+  log: z.object({ hostels: z.array(z.object({ id: z.string(), name: z.string() })), places: z.array(z.string()), me: z.string() }).optional(),
   complaints: z.array(
     z.object({
       id: z.string(),

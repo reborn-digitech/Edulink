@@ -1,7 +1,14 @@
 import "server-only";
+import { createHash } from "node:crypto";
+import { parseRupees } from "@edulink/i18n";
 import {
+  libraryStockCheckSchema,
   normaliseIsbn,
+  LIBRARY_ALL_CATEGORIES,
   LIBRARY_CATEGORIES,
+  LIBRARY_COLLEGE_CATEGORIES,
+  LIBRARY_COPY_SOURCES,
+  type LibraryCopyUpdate,
   type LibraryCopyStatus,
   type LibraryFine,
   type LibraryImportResult,
@@ -22,17 +29,19 @@ import {
   type LibraryTitleView,
 } from "@edulink/contracts";
 import type { Prisma } from "@prisma/client";
+import type { Defer } from "./after-response";
 import { db } from "./db";
 import { AccessError, assertGuardianAccess } from "./tenancy";
-import { assertModuleOn } from "./modules";
+import { assertCollege, assertModuleOn, institutionKindOf } from "./modules";
 import { audit } from "./audit";
 import { notify, notifyGuardians } from "./notify";
 import { forSchool } from "./tenant-context";
-import { addDaysToKey, todayKey } from "./dates";
+import { addDaysToKey, isoToDisplayDate, todayKey } from "./dates";
 import { currentAcademicYear } from "./academic-year";
 import { dayToDate } from "./fees";
-import { parseCsv } from "./csv";
-import { writeJson } from "./json";
+import { parseCsv, parseIntakeDate } from "./csv";
+import { readJson, writeJson } from "./json";
+import { RuleRefusal } from "./access-error";
 import { getT } from "./i18n/server";
 import { isCollegeKind } from "./institution";
 import type { ActiveContext } from "./session";
@@ -71,19 +80,30 @@ import type { Role } from "./constants";
 
 const DESK: readonly Role[] = ["LIBRARIAN", "ADMIN"];
 const DESK_READ: readonly Role[] = ["LIBRARIAN", "ADMIN", "PRINCIPAL"];
+/** Who reads the library's figures, which name no borrower: the desk's readers, and a college's quality coordinator. */
+const FIGURES: readonly Role[] = [...DESK_READ, "IQAC"];
 /** The roles whose membership may borrow: the pupil and every member of staff. */
 const MEMBER_ROLES: readonly Role[] = ["STUDENT", "TEACHER", "ADMIN", "PRINCIPAL", "LIBRARIAN", "WARDEN", "DRIVER", "FACULTY", "HOD", "EXAM_CONTROLLER", "IQAC", "TPO", "ACCOUNTS"];
 const READER_ROLES: readonly Role[] = ["STUDENT", "TEACHER", "ADMIN", "PRINCIPAL", "LIBRARIAN", "FACULTY", "HOD"];
 const LENT = ["AVAILABLE", "ISSUED", "REPAIR"];
-/** A title the library holds: one copy at least, or a periodical, which is kept by the issues received (library-periodicals.ts). */
-export const HELD_TITLE = { OR: [{ category: "PERIODICAL" }, { copies: { some: { status: { in: LENT } } } }] };
+/**
+ * ONE RULE FOR ONE WORD, wherever a college's library is counted: its year, its stock, its reports and a council's return.
+ * Titles and volumes are books with a copy on the shelves. A journal, a thesis and a year's bound issues are kept beside
+ * them and counted apart; a journal counts while its subscription runs, whether or not an issue has come.
+ */
+const BESIDE_BOOKS = ["PERIODICAL", "THESIS", "BOUND_VOLUME"];
+export const BOOK_CATEGORY = { category: { notIn: BESIDE_BOOKS } } satisfies Prisma.LibraryTitleWhereInput;
+export const HELD = { status: { in: LENT } } satisfies Prisma.LibraryCopyWhereInput;
+export const HELD_BOOK = { ...BOOK_CATEGORY, copies: { some: HELD } } satisfies Prisma.LibraryTitleWhereInput;
+export const runningJournal = (today: string) =>
+  ({ category: "PERIODICAL", AND: [{ OR: [{ subscriptionUntil: null }, { subscriptionUntil: { gte: today } }] }, { OR: [{ subscriptionFrom: null }, { subscriptionFrom: { lte: today } }] }] }) satisfies Prisma.LibraryTitleWhereInput;
 /** A borrower who is still at the institution. */
 export const PRESENT_MEMBER = { membership: { status: "ACTIVE", leftAt: null } };
 /** How many loans or fines a page of the desk lists; the counts and the sums beside them are over all. */
 export const LIBRARY_PAGE = 500;
 
 type Tx = typeof db;
-type Desk = { schoolId: string; userId: string; role: Role; membershipId: string; timeZone: string };
+type Desk = { schoolId: string; userId: string; role: Role; membershipId: string; timeZone: string; college: boolean };
 
 export const LIBRARY_DEFAULTS = { pupilLimit: 2, pupilLoanDays: 14, staffLimit: 5, staffLoanDays: 30, maxRenewals: 2, finePerDayPaise: 100, fineHeadId: null as string | null, stockTakeStartedAt: null as Date | null, facultyLimit: 10, facultyLoanDays: 90, collegeStudentLimit: 4, collegeStudentLoanDays: 15, bookBankExtra: 2 };
 type Settings = typeof LIBRARY_DEFAULTS;
@@ -92,13 +112,51 @@ async function zoneOf(schoolId: string): Promise<string> {
   return (await db.school.findUnique({ where: { id: schoolId }, select: { timezone: true } }))?.timezone ?? "Asia/Kolkata";
 }
 
-/** The desk at the session's school, with the module on. `read` lets the head in. */
-async function deskOf(ctx: ActiveContext, mode: "write" | "read" = "write"): Promise<Desk> {
-  const roles = mode === "write" ? DESK : DESK_READ;
+/** The desk at the session's school, with the module on. `read` lets the head in, `figures` the quality coordinator too. */
+export async function deskOf(ctx: ActiveContext, mode: "write" | "read" | "figures" = "write"): Promise<Desk> {
+  const roles = mode === "write" ? DESK : mode === "read" ? DESK_READ : FIGURES;
   if (!ctx.schoolId || !ctx.membershipId || !ctx.role || !roles.includes(ctx.role)) throw new AccessError("access.wrongRoleForThisAction");
   await assertModuleOn(ctx.schoolId, "LIBRARY");
-  return { schoolId: ctx.schoolId, userId: ctx.user.id, role: ctx.role, membershipId: ctx.membershipId, timeZone: await zoneOf(ctx.schoolId) };
+  const school = await db.school.findUnique({ where: { id: ctx.schoolId }, select: { timezone: true, kind: true } });
+  return { schoolId: ctx.schoolId, userId: ctx.user.id, role: ctx.role, membershipId: ctx.membershipId, timeZone: school?.timezone ?? "Asia/Kolkata", college: isCollegeKind(school?.kind ?? "SCHOOL") };
 }
+
+/** Whether a form was drawn with what stands now: sent back with a save, so that an older page writes nothing over a newer one. */
+export const libraryVersion = (...facts: unknown[]): string => createHash("sha256").update(JSON.stringify(facts)).digest("hex").slice(0, 24);
+export function assertUnchanged(sent: string | undefined, now: string): void {
+  if (sent !== undefined && sent !== now) throw new RuleRefusal("library.refuseChanged", 409);
+}
+
+/* What a college's accession register says of a copy (29 Dec 2026; CAMPUS-04). A school keeps none of it. */
+type Facts = { receivedOn: string | null; pricePaise: number | null; supplier: string | null; billRef: string | null; source: string | null };
+type FactsInput = Pick<LibraryCopyUpdate, "receivedOn" | "pricePaise" | "supplier" | "billRef" | "source">;
+const FACT_KEYS = ["receivedOn", "pricePaise", "supplier", "billRef", "source"] as const;
+/** The facts to write, "" as not on record; a day that has not come is refused, and a school's desk that sends any. */
+async function factsToWrite(desk: Desk, input: FactsInput | undefined): Promise<Partial<Facts>> {
+  const sent = FACT_KEYS.filter((k) => input?.[k] !== undefined);
+  if (!sent.length) return {};
+  await assertCollege(desk.schoolId);
+  if (input!.receivedOn && input!.receivedOn > todayKey(desk.timeZone)) throw new RuleRefusal("library.refuseFutureDay", 422, undefined, "receivedOn");
+  return Object.fromEntries(sent.map((k) => [k, input![k] === "" ? null : input![k]]));
+}
+/** The department whose stock a book counts in, at this college. */
+async function departmentHere(schoolId: string, id: string | null | undefined): Promise<void> {
+  if (!id) return;
+  if (!(await db.department.findFirst({ where: { id, schoolId }, select: { id: true } }))) throw new RuleRefusal("library.refuseNoDepartment", 422, undefined, "departmentId");
+}
+const isCollegeCategory = (c: string) => (LIBRARY_COLLEGE_CATEGORIES as readonly string[]).includes(c);
+/** A title's columns from a form: a thesis, a bound volume, a law report, an edition and a department are a college's alone. */
+async function titleToWrite(desk: Desk, input: LibraryTitleSave) {
+  const { edition, departmentId, isbn, author, publisher, year, subject, language, category } = input;
+  const title = { isbn, title: input.title, author, publisher, year, subject, language, category };
+  if (!desk.college && (isCollegeCategory(title.category) || edition || departmentId)) await assertCollege(desk.schoolId);
+  await departmentHere(desk.schoolId, departmentId);
+  return { ...title, ...(edition !== undefined ? { edition: edition || null } : {}), ...(departmentId !== undefined ? { departmentId: departmentId || null } : {}) };
+}
+type TitleFacts = { isbn: string | null; title: string; author: string; publisher: string; year: number | null; subject: string; language: string; category: string; edition: string | null; departmentId: string | null };
+const titleVersion = (t: TitleFacts) => libraryVersion(t.isbn, t.title, t.author, t.publisher, t.year, t.subject, t.language, t.category, t.edition, t.departmentId);
+type CopyFacts = Facts & { accession: string; rack: string; status: string; withdrawnOn: string | null; withdrawnReason: string | null; missingSince: string | null };
+const copyVersion = (c: CopyFacts) => libraryVersion(c.accession, c.rack, c.status, c.receivedOn, c.pricePaise, c.supplier, c.billRef, c.source, c.withdrawnOn, c.withdrawnReason, c.missingSince);
 
 export async function librarySettings(schoolId: string): Promise<Settings> {
   const row = await db.librarySettings.findUnique({ where: { schoolId } });
@@ -254,7 +312,7 @@ export async function memberView(ctx: ActiveContext, membershipId: string): Prom
   return viewForPerson(desk.schoolId, desk.timeZone, person, { includeReturned: false });
 }
 
-async function viewForPerson(schoolId: string, timeZone: string, person: PersonRow, opts: { includeReturned: boolean }): Promise<LibraryMemberView> {
+async function viewForPerson(schoolId: string, timeZone: string, person: PersonRow, opts: { includeReturned: boolean; whole?: boolean }): Promise<LibraryMemberView> {
   const s = await librarySettings(schoolId);
   const member = await db.libraryMember.findUnique({ where: { membershipId: person.id }, select: { id: true, membershipId: true, kind: true, cardNumber: true } });
   const summary = await summaryOf(person, member, s);
@@ -262,8 +320,8 @@ async function viewForPerson(schoolId: string, timeZone: string, person: PersonR
   const today = todayKey(timeZone);
   const [open, returned, fines, reservations] = await Promise.all([
     db.libraryIssue.findMany({ where: { memberId: member.id, returnedAt: null }, orderBy: { dueOn: "asc" }, include: LOAN_INCLUDE }),
-    opts.includeReturned ? db.libraryIssue.findMany({ where: { memberId: member.id, returnedAt: { not: null } }, orderBy: { returnedAt: "desc" }, take: 10, include: LOAN_INCLUDE }) : Promise.resolve([]),
-    db.libraryFine.findMany({ where: { memberId: member.id }, orderBy: { createdAt: "desc" }, take: 50, select: FINE_SELECT }),
+    opts.includeReturned ? db.libraryIssue.findMany({ where: { memberId: member.id, returnedAt: { not: null } }, orderBy: { returnedAt: "desc" }, ...(opts.whole ? {} : { take: 10 }), include: LOAN_INCLUDE }) : Promise.resolve([]),
+    db.libraryFine.findMany({ where: { memberId: member.id }, orderBy: { createdAt: "desc" }, ...(opts.whole ? {} : { take: 50 }), select: FINE_SELECT }),
     db.libraryReservation.findMany({ where: { memberId: member.id, fulfilledAt: null, cancelledAt: null }, orderBy: { placedAt: "asc" }, include: RES_INCLUDE }),
   ]);
   const loans = await Promise.all([...open, ...returned].map((i) => loanOf(i, today, s)));
@@ -419,11 +477,11 @@ async function withAccessions(rows: ResRow[], queues: Map<string, string[]>): Pr
 }
 
 /** Counts for a page of titles: copies lent, on the shelf and free, and the queue. */
-async function titleRows(titles: { id: string; isbn: string | null; title: string; author: string; publisher: string; year: number | null; subject: string; language: string; category: string }[]): Promise<LibraryTitleRow[]> {
+async function titleRows(titles: ({ id: string } & TitleFacts)[], at: { college: boolean; canEdit: boolean }): Promise<LibraryTitleRow[]> {
   const ids = titles.map((t) => t.id);
   if (ids.length === 0) return [];
   const [copies, open] = await Promise.all([
-    db.libraryCopy.findMany({ where: { titleId: { in: ids } }, select: { id: true, titleId: true, status: true } }),
+    db.libraryCopy.findMany({ where: { titleId: { in: ids } }, select: { id: true, titleId: true, status: true, missingSince: true } }),
     db.libraryReservation.findMany({ where: { titleId: { in: ids }, fulfilledAt: null, cancelledAt: null }, select: { titleId: true, readyAt: true, readyCopyId: true } }),
   ]);
   const held = new Set(open.filter((r) => r.readyAt && r.readyCopyId).map((r) => r.readyCopyId!));
@@ -438,9 +496,11 @@ async function titleRows(titles: { id: string; isbn: string | null; title: strin
       year: t.year,
       subject: t.subject,
       language: t.language as LibraryTitleRow["language"],
-      category: t.category as LibraryTitleRow["category"],
+      // An installed phone knows the older categories alone: a college's own goes beside, in `kind`.
+      ...(isCollegeCategory(t.category) ? { category: "REFERENCE" as const, kind: t.category as LibraryTitleRow["kind"] } : { category: t.category as LibraryTitleRow["category"] }),
+      ...(at.college ? { edition: t.edition, departmentId: t.departmentId, ...(at.canEdit ? { version: titleVersion(t) } : {}) } : {}),
       copies: mine.filter((c) => LENT.includes(c.status)).length,
-      available: mine.filter((c) => c.status === "AVAILABLE" && !held.has(c.id)).length,
+      available: mine.filter((c) => c.status === "AVAILABLE" && !c.missingSince && !held.has(c.id)).length,
       waiting: open.filter((r) => r.titleId === t.id && !(r.readyAt && r.readyCopyId)).length,
     };
   });
@@ -450,7 +510,7 @@ async function titleRows(titles: { id: string; isbn: string | null; title: strin
 /* Who is reading: the desk, a member, or a guardian for a child               */
 /* -------------------------------------------------------------------------- */
 
-type Reader = { schoolId: string; timeZone: string; desk: boolean; canEdit: boolean; person: PersonRow | null; userId: string };
+type Reader = { schoolId: string; timeZone: string; college: boolean; desk: boolean; canEdit: boolean; person: PersonRow | null; userId: string };
 
 /** The school whose catalogue this person reads, and the membership they read it as. */
 async function readerOf(ctx: ActiveContext, childId?: string | null): Promise<Reader> {
@@ -462,13 +522,13 @@ async function readerOf(ctx: ActiveContext, childId?: string | null): Promise<Re
     await assertModuleOn(link.student.schoolId, "LIBRARY");
     const person = await db.membership.findFirst({ where: { id: child }, select: PERSON_SELECT });
     if (!person) throw new AccessError("access.notYourChild", "NOT_FOUND");
-    return { schoolId: link.student.schoolId, timeZone: link.student.school.timezone, desk: false, canEdit: false, person, userId: ctx.user.id };
+    return { schoolId: link.student.schoolId, timeZone: link.student.school.timezone, college: isCollegeKind((await institutionKindOf(link.student.schoolId)) ?? "SCHOOL"), desk: false, canEdit: false, person, userId: ctx.user.id };
   }
   if (!ctx.schoolId || !ctx.membershipId || !ctx.role || !READER_ROLES.includes(ctx.role)) throw new AccessError("access.wrongRoleForThisAction");
   await assertModuleOn(ctx.schoolId, "LIBRARY");
   const desk = DESK_READ.includes(ctx.role);
   const person = ctx.role === "LIBRARIAN" ? null : await db.membership.findFirst({ where: { id: ctx.membershipId, schoolId: ctx.schoolId }, select: PERSON_SELECT });
-  return { schoolId: ctx.schoolId, timeZone: await zoneOf(ctx.schoolId), desk, canEdit: DESK.includes(ctx.role), person, userId: ctx.user.id };
+  return { schoolId: ctx.schoolId, timeZone: await zoneOf(ctx.schoolId), college: isCollegeKind((await institutionKindOf(ctx.schoolId)) ?? "SCHOOL"), desk, canEdit: DESK.includes(ctx.role), person, userId: ctx.user.id };
 }
 
 /* -------------------------------------------------------------------------- */
@@ -486,14 +546,14 @@ export async function searchCatalogue(ctx: ActiveContext, query: { q?: string; c
   };
   const rows = await db.libraryTitle.findMany({ where, orderBy: [{ title: "asc" }, { id: "asc" }], take: query.limit + 1, ...(query.cursor ? { cursor: { id: query.cursor }, skip: 1 } : {}) });
   const page = rows.slice(0, query.limit);
-  return { items: await titleRows(page), nextCursor: rows.length > query.limit ? page[page.length - 1]!.id : null };
+  return { items: await titleRows(page, reader), nextCursor: rows.length > query.limit ? page[page.length - 1]!.id : null };
 }
 
 export async function titleView(ctx: ActiveContext, titleId: string, childId?: string | null): Promise<LibraryTitleView> {
   const reader = await readerOf(ctx, childId);
   const t = await db.libraryTitle.findFirst({ where: { id: titleId, schoolId: reader.schoolId } });
   if (!t) throw new AccessError("library.refuseNoTitle", "NOT_FOUND");
-  const [row] = await titleRows([t]);
+  const [row] = await titleRows([t], reader);
   const s = await librarySettings(reader.schoolId);
   const queueRows = await db.libraryReservation.findMany({ where: { titleId, fulfilledAt: null, cancelledAt: null }, orderBy: [{ placedAt: "asc" }, { id: "asc" }], include: RES_INCLUDE });
   let copies: LibraryTitleView["copies"] = [];
@@ -509,6 +569,7 @@ export async function titleView(ctx: ActiveContext, titleId: string, childId?: s
       borrowerName: c.issues[0] ? (c.issues[0].member.membership.user.preferredName ?? c.issues[0].member.membership.user.name) : null,
       dueOn: c.issues[0]?.dueOn ?? null,
       heldFor: heldBy.get(c.id) ?? null,
+      ...(reader.college ? { receivedOn: c.receivedOn, pricePaise: c.pricePaise, supplier: c.supplier, billRef: c.billRef, source: c.source as LibraryTitleView["copies"][number]["source"], withdrawnOn: c.withdrawnOn, withdrawnReason: c.withdrawnReason, missingSince: c.missingSince, version: copyVersion(c) } : {}),
     }));
   }
   const mine = reader.person ? queueRows.findIndex((r) => r.member.membership.id === reader.person!.id) : -1;
@@ -519,9 +580,12 @@ export async function titleView(ctx: ActiveContext, titleId: string, childId?: s
     queue: reader.desk ? queueRows.map((r) => ({ id: r.id, memberName: r.member.membership.user.preferredName ?? r.member.membership.user.name, placedAt: r.placedAt.toISOString(), ready: Boolean(r.readyAt && r.readyCopyId) })) : [],
     mine: own ? { id: own.id, placedAt: own.placedAt.toISOString(), ready: Boolean(own.readyAt && own.readyCopyId), position: mine + 1 } : null,
     canEdit: reader.canEdit,
-    canReserve: Boolean(reader.person) && !own && row!.copies > 0,
+    canReserve: Boolean(reader.person) && !own && row!.copies > 0 && (await copiesToWaitFor(titleId)) > 0,
   };
 }
+
+/** The copies a reader can wait for: one that a college's stock check did not find comes back to nobody. */
+const copiesToWaitFor = (titleId: string) => db.libraryCopy.count({ where: { titleId, status: { in: LENT }, missingSince: null } });
 
 async function assertAccessionFree(schoolId: string, accession: string, exceptCopyId?: string) {
   const taken = await db.libraryCopy.findUnique({ where: { schoolId_accession: { schoolId, accession } }, select: { id: true } });
@@ -535,11 +599,13 @@ export async function createTitle(ctx: ActiveContext, input: LibraryTitleCreate)
   const accessions = input.copies.map((c) => c.accession);
   if (new Set(accessions).size !== accessions.length) throw new AccessError("library.refuseAccessionTaken", "FORBIDDEN", { accession: accessions.find((a, i) => accessions.indexOf(a) !== i)! });
   for (const a of accessions) await assertAccessionFree(desk.schoolId, a);
-  const { copies, ...title } = input;
+  const { copies, facts, ...asked } = input;
+  const title = await titleToWrite(desk, asked);
+  const known = await factsToWrite(desk, facts);
   const created = await db.$tenantTransaction(async (raw) => {
     const tx = raw as Tx;
     const t = await tx.libraryTitle.create({ data: { schoolId: desk.schoolId, ...title }, select: { id: true } });
-    for (const c of copies) await tx.libraryCopy.create({ data: { schoolId: desk.schoolId, titleId: t.id, accession: c.accession, rack: c.rack } });
+    for (const c of copies) await tx.libraryCopy.create({ data: { schoolId: desk.schoolId, titleId: t.id, accession: c.accession, rack: c.rack, ...known } });
     return t;
   });
   await audit({ schoolId: desk.schoolId, actorUserId: desk.userId, action: "library.title.create", targetType: "LibraryTitle", targetId: created.id, meta: { copies: copies.length } });
@@ -554,33 +620,88 @@ export async function updateTitle(ctx: ActiveContext, titleId: string, input: Li
     const other = await db.libraryTitle.findUnique({ where: { schoolId_isbn: { schoolId: desk.schoolId, isbn: input.isbn } }, select: { id: true } });
     if (other && other.id !== titleId) throw new AccessError("library.refuseIsbnTaken");
   }
-  await db.libraryTitle.update({ where: { id: titleId }, data: input });
+  const data = await titleToWrite(desk, input);
+  await db.$tenantTransaction(async (raw) => {
+    const tx = raw as Tx;
+    await tx.$queryRaw`SELECT 1 FROM "LibraryTitle" WHERE "id" = ${titleId} FOR UPDATE`;
+    const now = await tx.libraryTitle.findFirst({ where: { id: titleId, schoolId: desk.schoolId } });
+    if (!now) throw new AccessError("library.refuseNoTitle", "NOT_FOUND");
+    // The same words again, as after a second press, have nothing to write, and are no older page.
+    if (titleVersion({ ...now, ...data }) !== titleVersion(now)) assertUnchanged(input.version, titleVersion(now));
+    await tx.libraryTitle.update({ where: { id: titleId }, data });
+  });
   await audit({ schoolId: desk.schoolId, actorUserId: desk.userId, action: "library.title.update", targetType: "LibraryTitle", targetId: titleId });
   return titleView(ctx, titleId);
 }
 
-export async function addCopy(ctx: ActiveContext, input: { titleId: string; accession: string; rack: string }): Promise<LibraryTitleView> {
+export async function addCopy(ctx: ActiveContext, input: { titleId: string; accession: string; rack: string } & FactsInput): Promise<LibraryTitleView> {
   const desk = await deskOf(ctx);
   const t = await db.libraryTitle.findFirst({ where: { id: input.titleId, schoolId: desk.schoolId }, select: { id: true } });
   if (!t) throw new AccessError("library.refuseNoTitle", "NOT_FOUND");
   await assertAccessionFree(desk.schoolId, input.accession);
-  const copy = await db.libraryCopy.create({ data: { schoolId: desk.schoolId, titleId: input.titleId, accession: input.accession, rack: input.rack }, select: { id: true } });
+  const facts = await factsToWrite(desk, input);
+  const copy = await db.libraryCopy.create({ data: { schoolId: desk.schoolId, titleId: input.titleId, accession: input.accession, rack: input.rack, ...facts }, select: { id: true } });
   const ready = await reholdInTx(input.titleId);
   await audit({ schoolId: desk.schoolId, actorUserId: desk.userId, action: "library.copy.add", targetType: "LibraryCopy", targetId: copy.id, meta: { titleId: input.titleId } });
   await tellReady(desk.schoolId, ready);
   return titleView(ctx, input.titleId);
 }
 
-/** A copy sent for repair, lost, withdrawn or back on the shelf, or moved to another rack. ISSUED is the loan's alone. */
-export async function updateCopy(ctx: ActiveContext, copyId: string, input: { status?: "AVAILABLE" | "LOST" | "WITHDRAWN" | "REPAIR"; rack?: string }): Promise<LibraryTitleView> {
+/**
+ * A copy sent for repair, lost, withdrawn or back on the shelf, or moved to another rack. ISSUED is the loan's alone.
+ *
+ * AT A COLLEGE the accession register's facts are corrected here too, on a copy out on loan as well. A copy withdrawn
+ * keeps its line, with the day and the reason; taken back, both are emptied. A copy the last stock check did not find
+ * is found again by `found`, or by being put on the shelf or sent for repair.
+ */
+export async function updateCopy(ctx: ActiveContext, copyId: string, input: LibraryCopyUpdate): Promise<LibraryTitleView> {
   const desk = await deskOf(ctx);
-  const copy = await db.libraryCopy.findFirst({ where: { id: copyId, schoolId: desk.schoolId }, select: { id: true, status: true, titleId: true } });
+  const copy = await db.libraryCopy.findFirst({ where: { id: copyId, schoolId: desk.schoolId }, select: { id: true, titleId: true } });
   if (!copy) throw new AccessError("library.refuseNoCopy", "NOT_FOUND");
-  if (input.status && copy.status === "ISSUED") throw new AccessError("library.refuseOnLoan");
-  await db.libraryCopy.update({ where: { id: copyId }, data: { ...(input.status ? { status: input.status } : {}), ...(input.rack !== undefined ? { rack: input.rack } : {}) } });
-  const ready = input.status ? await reholdInTx(copy.titleId) : [];
-  if (input.status && input.status !== copy.status) await audit({ schoolId: desk.schoolId, actorUserId: desk.userId, action: "library.copy.status", targetType: "LibraryCopy", targetId: copyId, meta: { from: copy.status, to: input.status } });
-  await tellReady(desk.schoolId, ready);
+  if (!desk.college && (input.accession !== undefined || input.withdrawnReason !== undefined || input.withdrawnOn !== undefined || input.found)) await assertCollege(desk.schoolId);
+  const facts = await factsToWrite(desk, input);
+  if (input.accession !== undefined) await assertAccessionFree(desk.schoolId, input.accession, copyId);
+  const today = todayKey(desk.timeZone);
+  const done = await db.$tenantTransaction(async (raw) => {
+    const tx = raw as Tx;
+    // An issue and a return take the same lock, so the copy cannot be lent between this read and the write.
+    await tx.$queryRaw`SELECT 1 FROM "LibraryTitle" WHERE "id" = ${copy.titleId} FOR UPDATE`;
+    const now = await tx.libraryCopy.findFirst({ where: { id: copyId, schoolId: desk.schoolId } });
+    if (!now) throw new AccessError("library.refuseNoCopy", "NOT_FOUND");
+    if (input.status && now.status === "ISSUED") throw new AccessError("library.refuseOnLoan");
+    const status = input.status ?? now.status;
+    // Today only in the save that withdraws it: a copy withdrawn before the register kept the day has none, and completing its line gives it none.
+    const withdrawnOn = status === "WITHDRAWN" ? (input.withdrawnOn ?? now.withdrawnOn ?? (now.status === "WITHDRAWN" ? null : today)) : null;
+    if (desk.college && withdrawnOn) {
+      const receivedOn = facts.receivedOn !== undefined ? facts.receivedOn : now.receivedOn;
+      if (withdrawnOn > today) throw new RuleRefusal("library.refuseWithdrawnFuture", 422, undefined, "withdrawnOn");
+      if (receivedOn && withdrawnOn < receivedOn) throw new RuleRefusal("library.refuseWithdrawnBefore", 422, { date: isoToDisplayDate(receivedOn) }, "withdrawnOn");
+    }
+    const found = input.found || input.status === "AVAILABLE" || input.status === "REPAIR";
+    const data = {
+      ...facts,
+      ...(input.status ? { status: input.status } : {}),
+      ...(input.rack !== undefined ? { rack: input.rack } : {}),
+      ...(input.accession !== undefined ? { accession: input.accession } : {}),
+      ...(desk.college && status === "WITHDRAWN" ? { withdrawnOn, ...(input.withdrawnReason !== undefined ? { withdrawnReason: input.withdrawnReason || null } : {}) } : {}),
+      ...(desk.college && status !== "WITHDRAWN" && now.withdrawnOn ? { withdrawnOn: null, withdrawnReason: null } : {}),
+      ...(found && now.missingSince ? { missingSince: null } : {}),
+      ...(input.found ? { seenAt: new Date() } : {}),
+    };
+    const changed = (Object.keys(data) as (keyof typeof data)[]).filter((k) => k !== "seenAt" && data[k] !== now[k as keyof typeof now]);
+    if (changed.length) assertUnchanged(input.version, copyVersion(now));
+    try {
+      await tx.libraryCopy.update({ where: { id: copyId }, data });
+    } catch (error) {
+      if ((error as { code?: string }).code === "P2002") throw new AccessError("library.refuseAccessionTaken", "FORBIDDEN", { accession: input.accession! });
+      throw error;
+    }
+    return { from: now.status, accession: now.accession, withdrawnOn, changed, ready: input.status || changed.includes("missingSince") ? await rehold(tx, copy.titleId) : [] };
+  });
+  if (input.status && input.status !== done.from) await audit({ schoolId: desk.schoolId, actorUserId: desk.userId, action: "library.copy.status", targetType: "LibraryCopy", targetId: copyId, meta: { from: done.from, to: input.status, ...(desk.college && done.withdrawnOn ? { withdrawnOn: done.withdrawnOn } : {}) } });
+  const corrected = done.changed.filter((k) => !["status", "rack"].includes(k) && !(k === "withdrawnOn" && done.changed.includes("status")));
+  if (corrected.length) await audit({ schoolId: desk.schoolId, actorUserId: desk.userId, action: "library.copy.correct", targetType: "LibraryCopy", targetId: copyId, meta: { fields: corrected.join(", "), ...(corrected.includes("accession") ? { from: done.accession, to: input.accession } : {}) } });
+  await tellReady(desk.schoolId, done.ready);
   return titleView(ctx, copy.titleId);
 }
 
@@ -623,7 +744,7 @@ export async function lookup(ctx: ActiveContext, code: string): Promise<LibraryL
   const isbn = normaliseIsbn(code);
   if (isbn) {
     const t = await db.libraryTitle.findUnique({ where: { schoolId_isbn: { schoolId: desk.schoolId, isbn } } });
-    if (t) return { kind: "TITLE", copy: null, member: null, title: (await titleRows([t]))[0]! };
+    if (t) return { kind: "TITLE", copy: null, member: null, title: (await titleRows([t], { college: desk.college, canEdit: false }))[0]! };
   }
   return { kind: "NONE", copy: null, member: null, title: null };
 }
@@ -640,31 +761,37 @@ type Ready = { reservationId: string; memberId: string; titleId: string };
  * let go, and every free copy on the shelf is held for the next person
  * waiting. Returns the reservations that have just become ready.
  */
-async function rehold(tx: Tx, titleId: string): Promise<Ready[]> {
-  await tx.$queryRaw`SELECT 1 FROM "LibraryTitle" WHERE "id" = ${titleId} FOR UPDATE`;
-  const open = await tx.libraryReservation.findMany({ where: { titleId, fulfilledAt: null, cancelledAt: null }, orderBy: [{ placedAt: "asc" }, { id: "asc" }], select: { id: true, memberId: true, readyAt: true, readyCopyId: true } });
+const rehold = (tx: Tx, titleId: string): Promise<Ready[]> => reholdAll(tx, [titleId]);
+
+/** The same for many titles at once, as a finished stock check asks it: their queues and shelves are read together, and the titles locked in one order. */
+async function reholdAll(tx: Tx, titleIds: readonly string[]): Promise<Ready[]> {
+  if (titleIds.length === 0) return [];
+  await tx.$queryRaw`SELECT 1 FROM "LibraryTitle" WHERE "id" = ANY(${[...titleIds]}) ORDER BY "id" FOR UPDATE`;
+  const open = await tx.libraryReservation.findMany({ where: { titleId: { in: [...titleIds] }, fulfilledAt: null, cancelledAt: null }, orderBy: [{ placedAt: "asc" }, { id: "asc" }], select: { id: true, titleId: true, memberId: true, readyAt: true, readyCopyId: true } });
   if (open.length === 0) return [];
-  const shelf = await tx.libraryCopy.findMany({ where: { titleId, status: "AVAILABLE" }, orderBy: { accession: "asc" }, select: { id: true } });
+  const shelf = await tx.libraryCopy.findMany({ where: { titleId: { in: [...new Set(open.map((r) => r.titleId))] }, status: "AVAILABLE", missingSince: null }, orderBy: { accession: "asc" }, select: { id: true, titleId: true } });
   const onShelf = new Set(shelf.map((c) => c.id));
   const held = new Set<string>();
+  const letGo: string[] = [];
   for (const r of open) {
     if (r.readyCopyId && onShelf.has(r.readyCopyId) && !held.has(r.readyCopyId)) held.add(r.readyCopyId);
     else if (r.readyCopyId || r.readyAt) {
-      await tx.libraryReservation.update({ where: { id: r.id }, data: { readyAt: null, readyCopyId: null } });
-      r.readyAt = null;
+      letGo.push(r.id);
       r.readyCopyId = null;
     }
   }
-  const free = shelf.filter((c) => !held.has(c.id));
-  const ready: Ready[] = [];
-  for (const r of open) {
-    if (r.readyCopyId) continue;
-    const copy = free.shift();
-    if (!copy) break;
-    await tx.libraryReservation.update({ where: { id: r.id }, data: { readyAt: new Date(), readyCopyId: copy.id } });
-    ready.push({ reservationId: r.id, memberId: r.memberId, titleId });
-  }
-  return ready;
+  if (letGo.length) await tx.libraryReservation.updateMany({ where: { id: { in: letGo } }, data: { readyAt: null, readyCopyId: null } });
+  const free = new Map<string, string[]>();
+  for (const c of shelf) if (!held.has(c.id)) free.set(c.titleId, [...(free.get(c.titleId) ?? []), c.id]);
+  const offered = open.flatMap((r) => {
+    const copy = r.readyCopyId ? undefined : free.get(r.titleId)?.shift();
+    return copy ? [{ copy, reservationId: r.id, memberId: r.memberId, titleId: r.titleId }] : [];
+  });
+  if (offered.length === 0) return [];
+  const ids = offered.map((o) => o.reservationId);
+  await tx.libraryReservation.updateMany({ where: { id: { in: ids } }, data: { readyAt: new Date() } });
+  await tx.$queryRaw`UPDATE "LibraryReservation" r SET "readyCopyId" = o.copy FROM unnest(${ids}::text[], ${offered.map((o) => o.copy)}::text[]) AS o(id, copy) WHERE r."id" = o.id`;
+  return offered.map((o) => ({ reservationId: o.reservationId, memberId: o.memberId, titleId: o.titleId }));
 }
 
 async function reholdInTx(titleId: string): Promise<Ready[]> {
@@ -714,7 +841,7 @@ export async function reserveTitle(ctx: ActiveContext, input: { titleId: string;
   }
   const title = await db.libraryTitle.findFirst({ where: { id: input.titleId, schoolId }, select: { id: true, title: true } });
   if (!title) throw new AccessError("library.refuseNoTitle", "NOT_FOUND");
-  const lending = await db.libraryCopy.count({ where: { titleId: title.id, status: { in: LENT } } });
+  const lending = await copiesToWaitFor(title.id);
   if (lending === 0) throw new AccessError("library.refuseNoCopies");
   const member = await memberOf(schoolId, person);
   const holding = await db.libraryIssue.count({ where: { memberId: member.id, returnedAt: null, copy: { titleId: title.id } } });
@@ -809,7 +936,7 @@ export async function issueCopy(ctx: ActiveContext, input: { accession: string; 
     if (holding >= limit) return { refused: "library.refuseLimit" as const, vars: { limit } as Record<string, string | number> };
     const hold = await tx.libraryReservation.findFirst({ where: { readyCopyId: copy.id, readyAt: { not: null }, fulfilledAt: null, cancelledAt: null }, select: { id: true, memberId: true, member: { select: { membership: { select: { user: { select: { name: true, preferredName: true } } } } } } } });
     if (hold && hold.memberId !== member.id) return { refused: "library.refuseHeld" as const, vars: { name: hold.member.membership.user.preferredName ?? hold.member.membership.user.name } as Record<string, string | number> };
-    const flipped = await tx.libraryCopy.updateMany({ where: { id: copy.id, status: "AVAILABLE" }, data: { status: "ISSUED" } });
+    const flipped = await tx.libraryCopy.updateMany({ where: { id: copy.id, status: "AVAILABLE" }, data: { status: "ISSUED", ...(desk.college ? { missingSince: null, seenAt: new Date() } : {}) } });
     if (flipped.count !== 1) return { refused: "library.refuseNotAvailable" as const, vars: {} as Record<string, string | number> };
     const issue = await tx.libraryIssue.create({ data: { schoolId: desk.schoolId, copyId: copy.id, memberId: member.id, dueOn, issuedByUserId: desk.userId }, select: { id: true } });
     // The member's own place in this title's queue is served by this loan, whichever copy it is.
@@ -855,7 +982,8 @@ export async function returnCopy(ctx: ActiveContext, input: { accession: string 
     const tx = raw as Tx;
     const closed = await tx.libraryIssue.updateMany({ where: { id: open.id, returnedAt: null }, data: { returnedAt: new Date(), returnedByUserId: desk.userId } });
     if (closed.count !== 1) return null;
-    await tx.libraryCopy.updateMany({ where: { id: copy.id, status: "ISSUED" }, data: { status: "AVAILABLE" } });
+    // At a college a book handed in was seen: by a stock check that is running, and after one that had not found it.
+    await tx.libraryCopy.updateMany({ where: { id: copy.id, status: "ISSUED" }, data: { status: "AVAILABLE", ...(desk.college ? { missingSince: null, seenAt: new Date() } : {}) } });
     let fineId: string | null = null;
     if (late.paise > 0) {
       const demandId = await chargeFine(tx, desk.schoolId, open.member.kind, open.member.membershipId, s, late.paise, t("library.fineLabel", { title: copy.title.title }), today);
@@ -969,7 +1097,12 @@ export async function remindDueTomorrow(now: Date = new Date(), only?: { schoolI
  * nor settled is read, a thousand at a time: the newest 500 may all be paid while older ones are not.
  */
 export async function listFines(ctx: ActiveContext, status: "DUE" | "ALL", page = 1): Promise<{ items: LibraryFine[]; total: number; duePaise: number }> {
-  const desk = await deskOf(ctx, "read");
+  return finesOfSchool((await deskOf(ctx, "read")).schoolId, status, page);
+}
+
+/** The same, once who may read is settled: the reports print its sum alone. */
+async function finesOfSchool(schoolId: string, status: "DUE" | "ALL", page = 1): Promise<{ items: LibraryFine[]; total: number; duePaise: number }> {
+  const desk = { schoolId };
   const orderBy = [{ createdAt: "desc" as const }, { id: "desc" as const }];
   const skip = (page - 1) * LIBRARY_PAGE;
   const items: LibraryFine[] = [];
@@ -1085,44 +1218,116 @@ export async function settleFine(ctx: ActiveContext, fineId: string): Promise<Li
 /* Stock-take                                                                  */
 /* -------------------------------------------------------------------------- */
 
-export async function stockTake(ctx: ActiveContext): Promise<LibraryStockTake> {
-  const desk = await deskOf(ctx, "read");
-  const s = await librarySettings(desk.schoolId);
-  const expected = { schoolId: desk.schoolId, status: { in: ["AVAILABLE", "REPAIR"] } };
-  const total = await db.libraryCopy.count({ where: expected });
-  if (!s.stockTakeStartedAt) return { startedAt: null, total, seen: 0, unseen: [] };
-  const [seen, unseen] = await Promise.all([
-    db.libraryCopy.count({ where: { ...expected, seenAt: { gte: s.stockTakeStartedAt } } }),
-    db.libraryCopy.findMany({ where: { ...expected, OR: [{ seenAt: null }, { seenAt: { lt: s.stockTakeStartedAt } }] }, orderBy: [{ rack: "asc" }, { accession: "asc" }], take: 200, select: { accession: true, rack: true, status: true, title: { select: { title: true } } } }),
-  ]);
-  return { startedAt: s.stockTakeStartedAt.toISOString(), total, seen, unseen: unseen.map((c) => ({ accession: c.accession, title: c.title.title, rack: c.rack, status: c.status as "AVAILABLE" })) };
+/** The copies a check looks for: on the shelf or being mended. At a college a copy added after it began is not one. */
+const lookedFor = (at: { schoolId: string; college: boolean }, started: Date | null) => ({ schoolId: at.schoolId, status: { in: ["AVAILABLE", "REPAIR"] }, ...(at.college && started ? { createdAt: { lt: started } } : {}) });
+const notSeen = (started: Date) => ({ OR: [{ seenAt: null }, { seenAt: { lt: started } }] });
+/** The last finished check of this college, or null: none, or one written in a way this cannot read. */
+function lastCheckOf(raw: string | null | undefined) {
+  const read = libraryStockCheckSchema.safeParse(readJson<unknown>(raw, null));
+  return read.success ? read.data : null;
 }
 
-export async function stockTakeAction(ctx: ActiveContext, action: "START" | "FINISH"): Promise<LibraryStockTake> {
+export async function stockTake(ctx: ActiveContext): Promise<LibraryStockTake> {
+  const desk = await deskOf(ctx, "figures");
+  const s = await librarySettings(desk.schoolId);
+  const expected = lookedFor(desk, s.stockTakeStartedAt);
+  const total = await db.libraryCopy.count({ where: expected });
+  let after: Pick<LibraryStockTake, "last" | "missing"> = {};
+  if (desk.college) {
+    const [row, missing] = await Promise.all([
+      db.librarySettings.findUnique({ where: { schoolId: desk.schoolId }, select: { lastStockCheckJson: true } }),
+      db.libraryCopy.count({ where: { schoolId: desk.schoolId, status: { in: LENT }, missingSince: { not: null } } }),
+    ]);
+    const last = lastCheckOf(row?.lastStockCheckJson);
+    after = { last: last && { startedAt: last.startedAt, finishedAt: last.finishedAt, copies: last.copies, seen: last.seen, lent: last.lent, missing: last.missing }, missing };
+  }
+  if (!s.stockTakeStartedAt) return { startedAt: null, total, seen: 0, unseen: [], ...after };
+  const [seen, unseen] = await Promise.all([
+    db.libraryCopy.count({ where: { ...expected, seenAt: { gte: s.stockTakeStartedAt } } }),
+    db.libraryCopy.findMany({ where: { ...expected, ...notSeen(s.stockTakeStartedAt) }, orderBy: [{ rack: "asc" }, { accession: "asc" }], take: 200, select: { accession: true, rack: true, status: true, title: { select: { title: true } } } }),
+  ]);
+  return { startedAt: s.stockTakeStartedAt.toISOString(), total, seen, unseen: unseen.map((c) => ({ accession: c.accession, title: c.title.title, rack: c.rack, status: c.status as "AVAILABLE" })), ...after };
+}
+
+/** `defer`: where the notices of a finished check run, the door's and the page's `afterResponse`; without one, inline. */
+export async function stockTakeAction(ctx: ActiveContext, action: "START" | "FINISH" | "REOPEN", defer?: Defer): Promise<LibraryStockTake> {
   const desk = await deskOf(ctx);
   const s = await librarySettings(desk.schoolId);
+  if (action === "REOPEN") return reopenCheck(ctx, desk);
   if (action === "START" && !s.stockTakeStartedAt) {
     await db.librarySettings.upsert({ where: { schoolId: desk.schoolId }, create: { schoolId: desk.schoolId, stockTakeStartedAt: new Date() }, update: { stockTakeStartedAt: new Date() } });
     await audit({ schoolId: desk.schoolId, actorUserId: desk.userId, action: "library.stocktake.start", targetType: "School", targetId: desk.schoolId });
   }
   if (action === "FINISH" && s.stockTakeStartedAt) {
     const summary = await stockTake(ctx);
-    await db.librarySettings.update({ where: { schoolId: desk.schoolId }, data: { stockTakeStartedAt: null } });
+    if (desk.college) await finishCheck(desk, defer);
+    else await db.librarySettings.update({ where: { schoolId: desk.schoolId }, data: { stockTakeStartedAt: null } });
     await audit({ schoolId: desk.schoolId, actorUserId: desk.userId, action: "library.stocktake.finish", targetType: "School", targetId: desk.schoolId, meta: { total: summary.total, seen: summary.seen } });
-    return { ...summary, startedAt: null };
+    if (!desk.college) return { ...summary, startedAt: null };
+    const { last, missing } = await stockTake(ctx);
+    return { ...summary, startedAt: null, last, missing };
   }
   return stockTake(ctx);
 }
 
-/** Marks a copy seen in the running stock-take; seeing it twice is the same. */
+/**
+ * THE END OF A COLLEGE'S CHECK, in one transaction: every copy neither seen nor lent carries the day it was found
+ * missing (one missing since an earlier check keeps that day), and what the check counted is kept. A copy missing is
+ * offered to nobody, so a place in the queue that was waiting on one goes back to waiting.
+ */
+async function finishCheck(desk: Desk, defer?: Defer): Promise<void> {
+  const titles = await db.$tenantTransaction(async (raw) => {
+    const tx = raw as Tx;
+    await tx.$queryRaw`SELECT 1 FROM "LibrarySettings" WHERE "schoolId" = ${desk.schoolId} FOR UPDATE`;
+    const started = (await tx.librarySettings.findUnique({ where: { schoolId: desk.schoolId }, select: { stockTakeStartedAt: true } }))?.stockTakeStartedAt;
+    if (!started) return [];
+    const now = new Date();
+    const looked = lookedFor(desk, started);
+    const unseen = { ...looked, ...notSeen(started) };
+    const [seen, missing, lent] = [await tx.libraryCopy.count({ where: { ...looked, seenAt: { gte: started } } }), await tx.libraryCopy.count({ where: unseen }), await tx.libraryCopy.count({ where: { schoolId: desk.schoolId, status: "ISSUED" } })];
+    await tx.libraryCopy.updateMany({ where: { ...unseen, missingSince: null }, data: { missingSince: todayKey(desk.timeZone, now) } });
+    await tx.librarySettings.update({ where: { schoolId: desk.schoolId }, data: { stockTakeStartedAt: null, lastStockCheckJson: writeJson({ startedAt: started.toISOString(), finishedAt: now.toISOString(), copies: seen + missing + lent, seen, lent, missing, byUserId: desk.userId }) } });
+    // Of the titles somebody has a copy held of, those whose held copy is missing now; the other queues stand as they are.
+    const held = await tx.libraryReservation.findMany({ where: { schoolId: desk.schoolId, fulfilledAt: null, cancelledAt: null, readyCopyId: { not: null } }, select: { titleId: true, readyCopyId: true } });
+    const gone = new Set((await tx.libraryCopy.findMany({ where: { id: { in: held.map((r) => r.readyCopyId!) }, missingSince: { not: null } }, select: { id: true } })).map((c) => c.id));
+    return [...new Set(held.filter((r) => gone.has(r.readyCopyId!)).map((r) => r.titleId))];
+  });
+  const ready = await db.$tenantTransaction(async (raw) => reholdAll(raw as Tx, titles), { timeout: 60_000 });
+  // Hundreds may have waited on copies nobody found: they are told eight at a time, and the page does not wait for it.
+  const tell = async () => {
+    for (let at = 0; at < ready.length; at += 8) await Promise.all(ready.slice(at, at + 8).map((r) => tellReady(desk.schoolId, [r])));
+  };
+  if (defer) defer(tell);
+  else await tell();
+}
+
+/** A check finished too early goes on where it was: what had been seen stays seen, and the copies it alone called missing are not missing. */
+async function reopenCheck(ctx: ActiveContext, desk: Desk): Promise<LibraryStockTake> {
+  await assertCollege(desk.schoolId);
+  await db.$tenantTransaction(async (raw) => {
+    const tx = raw as Tx;
+    await tx.$queryRaw`SELECT 1 FROM "LibrarySettings" WHERE "schoolId" = ${desk.schoolId} FOR UPDATE`;
+    const row = await tx.librarySettings.findUnique({ where: { schoolId: desk.schoolId }, select: { stockTakeStartedAt: true, lastStockCheckJson: true } });
+    if (row?.stockTakeStartedAt) return;
+    const last = lastCheckOf(row?.lastStockCheckJson);
+    if (!last) throw new RuleRefusal("library.refuseNoLastCheck", 409);
+    await tx.libraryCopy.updateMany({ where: { schoolId: desk.schoolId, missingSince: todayKey(desk.timeZone, new Date(last.finishedAt)) }, data: { missingSince: null } });
+    await tx.librarySettings.update({ where: { schoolId: desk.schoolId }, data: { stockTakeStartedAt: new Date(last.startedAt), lastStockCheckJson: null } });
+  });
+  await audit({ schoolId: desk.schoolId, actorUserId: desk.userId, action: "library.stocktake.reopen", targetType: "School", targetId: desk.schoolId });
+  return stockTake(ctx);
+}
+
+/** Marks a copy seen in the running stock-take; seeing it twice is the same. `marked` says why the count did not move for a copy it leaves out. */
 export async function stockTakeSeen(ctx: ActiveContext, accession: string): Promise<LibraryStockTake> {
   const desk = await deskOf(ctx);
   const s = await librarySettings(desk.schoolId);
   if (!s.stockTakeStartedAt) throw new AccessError("library.refuseNoStockTake");
-  const copy = await db.libraryCopy.findUnique({ where: { schoolId_accession: { schoolId: desk.schoolId, accession } }, select: { id: true, seenAt: true } });
+  const copy = await db.libraryCopy.findUnique({ where: { schoolId_accession: { schoolId: desk.schoolId, accession } }, select: { id: true, seenAt: true, status: true, createdAt: true } });
   if (!copy) throw new AccessError("library.refuseNoCopy", "NOT_FOUND");
-  if (!copy.seenAt || copy.seenAt < s.stockTakeStartedAt) await db.libraryCopy.update({ where: { id: copy.id }, data: { seenAt: new Date() } });
-  return stockTake(ctx);
+  if (!copy.seenAt || copy.seenAt < s.stockTakeStartedAt) await db.libraryCopy.update({ where: { id: copy.id }, data: { seenAt: new Date(), missingSince: null } });
+  const left = copy.status === "ISSUED" ? "LENT" : copy.status === "WITHDRAWN" || copy.status === "LOST" ? copy.status : desk.college && copy.createdAt >= s.stockTakeStartedAt ? "LATER" : null;
+  return { ...(await stockTake(ctx)), marked: { accession, notCounted: left } };
 }
 
 /* -------------------------------------------------------------------------- */
@@ -1130,21 +1335,21 @@ export async function stockTakeSeen(ctx: ActiveContext, accession: string): Prom
 /* -------------------------------------------------------------------------- */
 
 export async function libraryReports(ctx: ActiveContext, now: Date = new Date()): Promise<LibraryReports> {
-  const desk = await deskOf(ctx, "read");
+  const desk = await deskOf(ctx, "figures");
   const today = todayKey(desk.timeZone, now);
   const [ty, tm] = today.split("-").map(Number) as [number, number];
   const months = Array.from({ length: 12 }, (_, k) => new Date(Date.UTC(ty, tm - 1 - (11 - k), 1)).toISOString().slice(0, 7));
   const firstMonth = `${months[0]}-01`;
   // A college's figures go to accreditation, so they count what is held and who is here (as college-campus.ts libraryTable); a school's page counts its catalogue and every card, as before.
-  const college = isCollegeKind((await db.school.findUnique({ where: { id: desk.schoolId }, select: { kind: true } }))?.kind ?? "SCHOOL");
+  const { college } = desk;
   const [titles, copies, onLoan, overdue, members, issued, fines] = await Promise.all([
-    db.libraryTitle.count({ where: { schoolId: desk.schoolId, ...(college ? HELD_TITLE : {}) } }),
-    db.libraryCopy.count({ where: { schoolId: desk.schoolId, status: { in: LENT } } }),
+    db.libraryTitle.count({ where: { schoolId: desk.schoolId, ...(college ? HELD_BOOK : {}) } }),
+    db.libraryCopy.count({ where: { schoolId: desk.schoolId, ...HELD, ...(college ? { title: BOOK_CATEGORY } : {}) } }),
     db.libraryIssue.count({ where: { schoolId: desk.schoolId, returnedAt: null } }),
     db.libraryIssue.findMany({ where: { schoolId: desk.schoolId, returnedAt: null, dueOn: { lt: today } }, select: { member: { select: { membership: { select: { enrollments: { where: { status: "ACTIVE" }, select: { class: { select: { name: true } } }, take: 1 } } } } } } }),
     db.libraryMember.count({ where: { schoolId: desk.schoolId, ...(college ? PRESENT_MEMBER : {}) } }),
     db.libraryIssue.findMany({ where: { schoolId: desk.schoolId, issuedAt: { gte: new Date(`${firstMonth}T00:00:00Z`) } }, select: { issuedAt: true, copy: { select: { titleId: true, title: { select: { title: true } } } } } }),
-    listFines(ctx, "DUE"),
+    finesOfSchool(desk.schoolId, "DUE"),
   ]);
   const byMonth = new Map(months.map((m) => [m, 0]));
   const byTitle = new Map<string, { title: string; count: number }>();
@@ -1169,11 +1374,20 @@ export async function libraryReports(ctx: ActiveContext, now: Date = new Date())
 }
 
 /** A member's own library — a pupil's, a teacher's, or a guardian's child's: loans (with the last ten returned), dues and queue. */
-export async function myLibrary(ctx: ActiveContext, childId?: string | null): Promise<LibraryMine> {
+/** `whole` for the person's own copy of their data (person-export.ts): every loan and fine, not the page's latest. */
+export async function myLibrary(ctx: ActiveContext, childId?: string | null, whole = false): Promise<LibraryMine> {
   const reader = await readerOf(ctx, childId);
   if (!reader.person) throw new AccessError("access.wrongRoleForThisAction");
-  const view = await viewForPerson(reader.schoolId, reader.timeZone, reader.person, { includeReturned: true });
+  const view = await viewForPerson(reader.schoolId, reader.timeZone, reader.person, { includeReturned: true, whole });
   return { membershipId: reader.person.id, name: view.member.name, limit: view.member.limit, loans: view.loans, fines: view.fines, reservations: view.reservations };
+}
+
+/** What the library holds of a member of staff, whole, for their own copy of their data (staff-export.ts): any of them may borrow, though not every role has a page of its loans. */
+export async function libraryOfStaff(schoolId: string, membershipId: string): Promise<Pick<LibraryMine, "loans" | "fines" | "reservations">> {
+  await assertModuleOn(schoolId, "LIBRARY");
+  const person = await db.membership.findFirstOrThrow({ where: { id: membershipId, schoolId }, select: PERSON_SELECT });
+  const { loans, fines, reservations } = await viewForPerson(schoolId, await zoneOf(schoolId), person, { includeReturned: true, whole: true });
+  return { loans, fines, reservations };
 }
 
 /* -------------------------------------------------------------------------- */
@@ -1193,11 +1407,22 @@ const HEADERS: Record<string, string[]> = {
   accession: ["accession", "accession no", "accession number", "acc no", "accessions"],
   rack: ["rack", "shelf", "location"],
 };
+/** What a college's sheet may carry besides, for the accession register. */
+const COLLEGE_HEADERS: Record<string, string[]> = {
+  edition: ["edition", "edn"],
+  date: ["date", "accession date", "date of accession", "received on", "date received"],
+  price: ["price", "cost", "price (rs)", "price (rs.)", "price (inr)"],
+  supplier: ["supplier", "vendor", "bookseller"],
+  bill: ["bill", "bill no", "bill number", "bill no.", "invoice", "invoice no"],
+  source: ["source", "how it came"],
+  department: ["department", "dept"],
+};
+const SOURCE_WORDS: Record<string, string> = { PURCHASED: "PURCHASE", BOUGHT: "PURCHASE", GIFTED: "GIFT", DONATED: "GIFT", DONATION: "GIFT", BOOKBANK: "BOOK_BANK" };
 
 const LANGUAGE_WORDS: Record<string, string> = { en: "EN", english: "EN", hi: "HI", hindi: "HI", "हिंदी": "HI", mr: "MR", marathi: "MR", "मराठी": "MR", sa: "SA", sanskrit: "SA", ur: "UR", urdu: "UR" };
 
 function pick(row: Record<string, string>, field: string): string {
-  for (const h of HEADERS[field]!) if (row[h] !== undefined && row[h] !== "") return row[h]!.trim();
+  for (const h of (HEADERS[field] ?? COLLEGE_HEADERS[field])!) if (row[h] !== undefined && row[h] !== "") return row[h]!.trim();
   return "";
 }
 
@@ -1222,7 +1447,7 @@ export function accessionsOf(raw: string, copies: number): string[] | null {
  * The catalogue from a pasted sheet (CSV, or tab-separated as a spreadsheet
  * copies). A row with an ISBN the school holds, or the same title and author,
  * adds copies to that title; a row naming a taken accession keeps the title
- * and skips the copy. Running the same sheet twice adds nothing.
+ * and skips the copy (at a college its empty register facts are filled from the row). Running the same sheet twice adds nothing.
  */
 export async function importCatalogue(ctx: ActiveContext, text: string): Promise<LibraryImportResult> {
   const desk = await deskOf(ctx);
@@ -1233,6 +1458,30 @@ export async function importCatalogue(ctx: ActiveContext, text: string): Promise
   if (!HEADERS.title!.some((h) => parsed.headers.includes(h))) return { ...result, noHeader: true };
   /** TA-294: the titles that gained a copy, whose queues are served after the loop as addCopy serves one. */
   const gained = new Set<string>();
+  if (parsed.rows.length > 5000) result.linesLeft = parsed.rows.length - 5000;
+  // CAMPUS-04: a college's sheet carries the register's facts too. A cell that cannot be read is named, and the book taken without it.
+  const today = todayKey(desk.timeZone);
+  const departments = desk.college ? await db.department.findMany({ where: { schoolId: desk.schoolId }, select: { id: true, code: true, name: true } }) : [];
+  const notRead: NonNullable<LibraryImportResult["notRead"]> = [];
+  let completed = 0;
+  const readRow = (row: Record<string, string>, line: number) => {
+    const cell = (field: string) => (desk.college ? pick(row, field) : "");
+    const read = <T,>(field: string, name: (typeof notRead)[number]["field"], of: (v: string) => T | null): T | null => {
+      const v = cell(field);
+      const value = v ? of(v) : null;
+      if (v && value === null) notRead.push({ line, field: name, value: v.slice(0, 40) });
+      return value;
+    };
+    const same = (a: string, b: string) => a.toLowerCase() === b.toLowerCase();
+    const facts: Facts = {
+      receivedOn: read("date", "DATE", (v) => { const day = parseIntakeDate(v); return day && day <= today ? day : null; }),
+      pricePaise: read("price", "PRICE", (v) => { const paise = parseRupees(v.replace(/^(rs\.?|inr)\s*/i, "").replace(/\/-$/, "")); return paise !== null && paise <= 1_000_000_000 ? paise : null; }),
+      supplier: cell("supplier").slice(0, 120) || null,
+      billRef: cell("bill").slice(0, 60) || null,
+      source: read("source", "SOURCE", (v) => { const word = v.toUpperCase().replace(/[\s-]+/g, "_"); const code = SOURCE_WORDS[word] ?? word; return (LIBRARY_COPY_SOURCES as readonly string[]).includes(code) ? code : null; }),
+    };
+    return { facts, edition: cell("edition").slice(0, 60) || null, departmentId: read("department", "DEPARTMENT", (v) => departments.find((d) => same(d.code, v) || same(d.name, v))?.id ?? null) };
+  };
   for (let k = 0; k < Math.min(parsed.rows.length, 5000); k += 1) {
     const row = parsed.rows[k]!;
     const line = parsed.lineNumbers[k] ?? k + 2;
@@ -1274,24 +1523,42 @@ export async function importCatalogue(ctx: ActiveContext, text: string): Promise
       year,
       subject: pick(row, "subject").slice(0, 80),
       language: LANGUAGE_WORDS[pick(row, "language").toLowerCase()] ?? "OTHER",
-      category: (LIBRARY_CATEGORIES as readonly string[]).includes(category) ? category : "GENERAL",
+      category: ((desk.college ? LIBRARY_ALL_CATEGORIES : LIBRARY_CATEGORIES) as readonly string[]).includes(category) ? category : "GENERAL",
     };
-    let titleRow = isbn ? await db.libraryTitle.findUnique({ where: { schoolId_isbn: { schoolId: desk.schoolId, isbn } }, select: { id: true } }) : null;
-    if (!titleRow && !isbn) titleRow = await db.libraryTitle.findFirst({ where: { schoolId: desk.schoolId, title: { equals: title, mode: "insensitive" }, author: { equals: author, mode: "insensitive" } }, select: { id: true } });
-    if (titleRow) result.titlesMatched += 1;
-    else {
-      titleRow = await db.libraryTitle.create({ data: { schoolId: desk.schoolId, ...data }, select: { id: true } });
+    const { facts, edition, departmentId } = readRow(row, line);
+    const TITLE = { id: true, edition: true, departmentId: true } as const;
+    let titleRow = isbn ? await db.libraryTitle.findUnique({ where: { schoolId_isbn: { schoolId: desk.schoolId, isbn } }, select: TITLE }) : null;
+    if (!titleRow && !isbn) {
+      const named = { schoolId: desk.schoolId, title: { equals: title, mode: "insensitive" as const }, author: { equals: author, mode: "insensitive" as const } };
+      const orderBy = [{ createdAt: "asc" as const }, { id: "asc" as const }];
+      if (!edition) titleRow = await db.libraryTitle.findFirst({ where: named, orderBy, select: TITLE });
+      // Another edition is another title. One catalogued without an edition is this one where a copy named here is already under it, or it has none.
+      else titleRow = (await db.libraryTitle.findFirst({ where: { ...named, edition: { equals: edition, mode: "insensitive" } }, orderBy, select: TITLE })) ?? (await db.libraryTitle.findFirst({ where: { ...named, edition: null, OR: [{ copies: { some: { accession: { in: accessions } } } }, { copies: { none: {} } }] }, orderBy, select: TITLE }));
+    }
+    if (titleRow) {
+      result.titlesMatched += 1;
+      const blank = { ...(edition && !titleRow.edition ? { edition } : {}), ...(departmentId && !titleRow.departmentId ? { departmentId } : {}) };
+      if (Object.keys(blank).length) await db.libraryTitle.update({ where: { id: titleRow.id }, data: blank });
+    } else {
+      titleRow = await db.libraryTitle.create({ data: { schoolId: desk.schoolId, ...data, ...(desk.college ? { edition, departmentId } : {}) }, select: TITLE });
       result.titlesCreated += 1;
     }
     const rack = pick(row, "rack").slice(0, 40);
     for (const accession of accessions) {
-      const taken = await db.libraryCopy.findUnique({ where: { schoolId_accession: { schoolId: desk.schoolId, accession } }, select: { id: true } });
+      const taken = await db.libraryCopy.findUnique({ where: { schoolId_accession: { schoolId: desk.schoolId, accession } } });
       if (taken) {
+        // The same book again, with facts the register lacks: the empty ones are filled, and none is written over.
+        const blank = FACT_KEYS.filter((f) => facts[f] !== null && taken[f] === null);
+        if (taken.titleId === titleRow.id && blank.length) {
+          await db.libraryCopy.updateMany({ where: { id: taken.id, ...Object.fromEntries(blank.map((f) => [f, null])) }, data: Object.fromEntries(blank.map((f) => [f, facts[f]])) });
+          completed += 1;
+          continue;
+        }
         result.skipped.push({ line, reason: "ACCESSION_TAKEN" });
         continue;
       }
       try {
-        await db.libraryCopy.create({ data: { schoolId: desk.schoolId, titleId: titleRow.id, accession, rack } });
+        await db.libraryCopy.create({ data: { schoolId: desk.schoolId, titleId: titleRow.id, accession, rack, ...(desk.college ? facts : {}) } });
         result.copiesCreated += 1;
         gained.add(titleRow.id);
       } catch {
@@ -1299,7 +1566,8 @@ export async function importCatalogue(ctx: ActiveContext, text: string): Promise
       }
     }
   }
-  await audit({ schoolId: desk.schoolId, actorUserId: desk.userId, action: "library.import", targetType: "School", targetId: desk.schoolId, meta: { titlesCreated: result.titlesCreated, titlesMatched: result.titlesMatched, copiesCreated: result.copiesCreated, skipped: result.skipped.length } });
+  await audit({ schoolId: desk.schoolId, actorUserId: desk.userId, action: "library.import", targetType: "School", targetId: desk.schoolId, meta: { titlesCreated: result.titlesCreated, titlesMatched: result.titlesMatched, copiesCreated: result.copiesCreated, skipped: result.skipped.length, ...(completed ? { copiesCompleted: completed } : {}) } });
+  if (desk.college) Object.assign(result, { copiesCompleted: completed, notRead });
   // The readers waiting for a title that gained a copy are offered it now, in their order, and told.
   for (const titleId of gained) await tellReady(desk.schoolId, await reholdInTx(titleId));
   return result;

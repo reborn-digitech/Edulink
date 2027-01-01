@@ -591,7 +591,8 @@ export async function getPost(session: ActiveContext, postId: string) {
   // a guardian's own session carries no school — comparing the raw session's
   // schoolId with the post's, as the page and the phone once did, left the
   // people a circular is for without the button.
-  const canAck = post.requiresAck && post.status === "APPROVED" && post.schoolId !== null && session.schoolId === post.schoolId;
+  // A module role reads the feed only (acknowledgePost refuses it), so it is offered no button.
+  const canAck = post.requiresAck && post.status === "APPROVED" && post.schoolId !== null && session.schoolId === post.schoolId && !isModuleRole(session.role);
   // Which held comments THIS reader may decide — the same rule moderateComment
   // applies, worked out once here so the page and the phone draw the buttons
   // only where pressing one would be accepted.

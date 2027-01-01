@@ -2,6 +2,8 @@ import "server-only";
 import {
   APPROVAL_REMINDERS,
   approvalStanding,
+  COLLEGE_DATE_DESK_FROM_DAYS,
+  COLLEGE_DATE_REMINDER_DAYS,
   COLLEGE_KINDS,
   NAAC_GRADE_REMINDERS,
   NAAC_NOTICE,
@@ -17,11 +19,14 @@ import {
 } from "@edulink/contracts";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
 import { db } from "./db";
+import { eachCollege } from "./each-college";
 import { audit } from "./audit";
 import { notify } from "./notify";
 import { closedRoles } from "./approval-points";
+import { isModuleOn } from "./modules";
 import { noticeDate } from "./notice-dates";
 import { addDaysToKey, safeTimeZone, todayKey } from "./dates";
+import { planNotices } from "./quality-reminders";
 
 /**
  * WHAT IS CHASED IN THE APPROVALS REGISTER (24 December 2026, approvals-register.md): a paper that runs out, a point whose
@@ -39,6 +44,16 @@ import { addDaysToKey, safeTimeZone, todayKey } from "./dates";
 const APPLICATION_ROWS: Readonly<Partial<Record<string, { kind: ApprovalKind; body: ApprovalBody | null; yearlyOnly: boolean }>>> = {
   AICTE_EOA: { kind: "COUNCIL_YEARLY", body: "AICTE", yearlyOnly: false },
   AFFILIATION: { kind: "AFFILIATION_YEARLY", body: null, yearlyOnly: true },
+  // The other councils (29 Dec 2026): a new course is asked for by a paper of its own, so only the yearly one answers.
+  PCI_YEARLY: { kind: "COUNCIL_YEARLY", body: "PCI", yearlyOnly: true },
+  BCI_YEARLY: { kind: "COUNCIL_YEARLY", body: "BCI", yearlyOnly: true },
+  NCTE_YEARLY: { kind: "COUNCIL_YEARLY", body: "NCTE", yearlyOnly: true },
+  COA_YEARLY: { kind: "COUNCIL_YEARLY", body: "COA", yearlyOnly: true },
+  ICAR_YEARLY: { kind: "COUNCIL_YEARLY", body: "ICAR", yearlyOnly: true },
+  NMC_YEARLY: { kind: "COUNCIL_YEARLY", body: "NMC", yearlyOnly: true },
+  INC_YEARLY: { kind: "COUNCIL_YEARLY", body: "INC", yearlyOnly: true },
+  DCI_YEARLY: { kind: "COUNCIL_YEARLY", body: "DCI", yearlyOnly: true },
+  NBA_APPLICATION: { kind: "NBA_AWARD", body: "NBA", yearlyOnly: false },
 };
 export const asksForApplication = (code: string): boolean => APPLICATION_ROWS[code] !== undefined;
 
@@ -114,19 +129,20 @@ export function lettersToChase<L extends DatedLetter>(granted: readonly L[]): L[
 /* ---------------------------------------------------------------- the job */
 
 type Told = { userId: string; url: string };
-type Notice = { key: string; /** Told under this key, it is not told again under its own. */ orKey?: string; targetType: string; what: string; stage: number | "ended"; lastDay: string; to: Told[]; titleKey: TranslationKey; titleVars: Record<string, string>; bodyKey: TranslationKey; bodyVars?: Record<string, string> };
+export type Notice = { key: string; /** Told under this key, it is not told again under its own. */ orKey?: string; targetType: string; what: string; stage: number | "ended"; lastDay: string; to: Told[]; titleKey: TranslationKey; titleVars: Record<string, string>; bodyKey: TranslationKey; bodyVars?: Record<string, string> };
 
 const REGISTER = "/admin/approvals";
 const POINTS = "/admin/approvals/points";
 const MY_POINTS = "/staff/points";
+const DATES = "/iqac/dates";
 
-export type ApprovalRemindOutcome = { colleges: number; papers: number; points: number; people: number; perSchool: Record<string, Record<string, number>> };
+export type ApprovalRemindOutcome = { colleges: number; papers: number; points: number; /** The college's own dates, its goals and findings, and its two yearly reports (29 Dec 2026). */ dates: number; people: number; perSchool: Record<string, Record<string, number>>; /** Colleges at which the round broke off; the others were told. */ failed?: number };
 
 /**
  * The approvals:remind job, each morning: for each real college, by its own day, every paper that has reached a stage of
  * its kind (APPROVAL_REMINDERS), NAAC's grade by its last day in the college profile, and every point that is neither
  * marked sent nor closed: the person named from seven days before, the office too from three, and the principal for a
- * condition of the university. Each stage is told once: the memory is an `approval.remind` row in the college's log, whose
+ * condition of the university; and the college's own dates (29 Dec 2026), the person named and then the desk; and what quality-reminders.ts finds near of the plan, its audits' findings and the two yearly reports. Each stage is told once: the memory is an `approval.remind` row in the college's log, whose
  * target holds the last day as well, so that a corrected day is told afresh. The words never carry the text of a point.
  * Where there is nobody to tell, nothing is remembered. A scope narrows to a test's colleges, fixtures included.
  */
@@ -136,13 +152,13 @@ export async function remindApprovals(now: Date = new Date(), scope: { schoolIds
     orderBy: { id: "asc" },
     select: { id: true, name: true, timezone: true, naacGrade: true, naacValidUntil: true },
   });
-  const out: ApprovalRemindOutcome = { colleges: colleges.length, papers: 0, points: 0, people: 0, perSchool: {} };
-  for (const college of colleges) {
+  const out: ApprovalRemindOutcome = { colleges: colleges.length, papers: 0, points: 0, dates: 0, people: 0, perSchool: {} };
+  const failed = await eachCollege("approvals:remind", colleges, async (college) => {
     const today = todayKey(safeTimeZone(college.timezone), now);
     const due = await dueAt(college, today);
-    if (due.length === 0) continue;
+    if (due.length === 0) return;
     const told = new Set((await db.auditLog.findMany({ where: { schoolId: college.id, action: "approval.remind", targetId: { in: due.flatMap((n) => (n.orKey ? [n.key, n.orKey] : [n.key])) } }, select: { targetId: true } })).map((r) => r.targetId));
-    const counts = { papers: 0, points: 0, people: 0 };
+    const counts = { papers: 0, points: 0, dates: 0, people: 0 };
     for (const n of due) {
       if (told.has(n.key) || (n.orKey && told.has(n.orKey))) continue;
       const people = new Map(n.to.map((p) => [p.userId, p.url]));
@@ -158,25 +174,48 @@ export async function remindApprovals(now: Date = new Date(), scope: { schoolIds
           bodyVars: { college: college.name, date: noticeDate(n.lastDay, "plain"), ...n.bodyVars },
           url,
           meta: { event: "approval.remind", what: n.what, stage: n.stage },
-        }).catch((error) => console.error("[approvals:remind] notify", error instanceof Error ? error.message : error));
+        }).catch((error) => console.error("[approvals:remind] notify", error instanceof Error ? error.name : "unknown"));
       }
       await audit({ schoolId: college.id, actorUserId: null, action: "approval.remind", targetType: n.targetType, targetId: n.key, meta: { what: n.what, lastDay: n.lastDay, stage: n.stage, people: people.size } });
-      counts[n.targetType === "CollegeApprovalPoint" ? "points" : "papers"]++;
+      counts[n.targetType === "CollegeApprovalPoint" ? "points" : ["CollegeDate", "QualityAction", "FilingWorksheet"].includes(n.targetType) ? "dates" : "papers"]++;
       counts.people += people.size;
     }
-    if (counts.papers + counts.points === 0) continue;
-    out.perSchool[college.id] = counts;
+    const { dates, ...others } = counts;
+    if (counts.papers + counts.points + dates === 0) return;
+    out.perSchool[college.id] = dates ? counts : others;
+    out.dates += dates;
     out.papers += counts.papers;
     out.points += counts.points;
     out.people += counts.people;
-  }
-  return out;
+  });
+  return failed ? { ...out, failed } : out;
+}
+
+/** The last month a college may ask for more years of autonomy: the UGC's regulations of 2023, "at least three months" before it ends. */
+const AUTONOMY_ASK_MONTHS = 3;
+/** The same day so many months earlier, or the last of a shorter month. */
+export function monthsBefore(key: string, months: number): string {
+  const [y, m, d] = key.split("-").map(Number) as [number, number, number];
+  const last = new Date(Date.UTC(y, m - months, 0)).getUTCDate();
+  return new Date(Date.UTC(y, m - 1 - months, Math.min(d, last))).toISOString().slice(0, 10);
+}
+/** Autonomy is often entered with its first and last session and no day: it then ends with that session, on 31 May. Every other paper goes by its day alone. */
+const autonomyEnds = (l: { kind: string; validUntil: string | null; toSession: number | null }): string | null => l.validUntil ?? (l.kind === "AUTONOMY" && l.toSession !== null ? `${l.toSession + 1}-05-31` : null);
+
+/** The college's own dates that may have reached a stage; none while its quality cell, where they are written, is switched off. */
+async function collegeDatesNear(schoolId: string, today: string) {
+  if (!(await isModuleOn(schoolId, "IQAC"))) return [];
+  return db.collegeDate.findMany({
+    where: { schoolId, doneOn: null, dueOn: { gte: addDaysToKey(today, -LATE_DAYS), lte: addDaysToKey(today, Math.max(...COLLEGE_DATE_REMINDER_DAYS)) } },
+    orderBy: [{ dueOn: "asc" }, { id: "asc" }],
+    select: { id: true, title: true, dueOn: true, owner: { select: { userId: true, status: true, leftAt: true, role: true } } },
+  });
 }
 
 /** What has reached a stage at one college today, told before or not, with the people each is for: one line a person, the last one's page winning. */
 async function dueAt(college: { id: string; naacGrade: string | null; naacValidUntil: Date | null }, today: string): Promise<Notice[]> {
   const schoolId = college.id;
-  const [letters, points, desks, closed] = await Promise.all([
+  const [letters, points, desks, closed, dates, moreYears] = await Promise.all([
     db.collegeApproval.findMany({
       where: { schoolId, state: "GRANTED" },
       select: { id: true, kind: true, body: true, state: true, title: true, letterDate: true, fromSession: true, toSession: true, validUntil: true, appliedOn: true, seats: { select: { programmeId: true } } },
@@ -188,17 +227,22 @@ async function dueAt(college: { id: string; naacGrade: string | null; naacValidU
     }),
     db.membership.findMany({ where: { schoolId, role: { in: ["ADMIN", "IQAC", "PRINCIPAL"] }, status: "ACTIVE", leftAt: null }, select: { userId: true, role: true } }),
     closedRoles(db, schoolId),
+    collegeDatesNear(schoolId, today),
+    db.collegeApproval.findMany({ where: { schoolId, kind: "AUTONOMY", state: "APPLIED", appliedOn: { not: null } }, select: { appliedOn: true } }),
   ]);
   const desk = (roles: readonly string[], url: string): Told[] => desks.filter((d) => roles.includes(d.role)).map((d) => ({ userId: d.userId, url }));
   const out: Notice[] = [];
 
-  for (const l of lettersToChase(letters.map(({ seats, ...l }) => ({ ...l, courses: seats.map((s) => s.programmeId) })))) {
+  for (const l of lettersToChase(letters.map(({ seats, ...l }) => ({ ...l, validUntil: autonomyEnds(l), courses: seats.map((s) => s.programmeId) })))) {
     const kind = l.kind as ApprovalKind;
     const plan = APPROVAL_REMINDERS[kind];
     const stage = plan ? reminderStage(plan.daysBefore, l.validUntil!, today) : null;
     if (stage === null) continue;
+    // More years are asked for: the college has nothing left to do in time.
+    if (kind === "AUTONOMY" && moreYears.some((a) => a.appliedOn! > (l.letterDate ?? ""))) continue;
     // Two councils' letters, or two leases, are told apart by the council's name or the title.
     const which = (kind === "COUNCIL_FIRST" || kind === "COUNCIL_YEARLY") && l.body !== "OTHER" ? l.body : l.title.trim();
+    const ask = kind === "AUTONOMY" ? monthsBefore(l.validUntil!, AUTONOMY_ASK_MONTHS) : "";
     out.push({
       key: `${l.id}:${l.validUntil}:${stage}`,
       targetType: "CollegeApproval",
@@ -208,7 +252,11 @@ async function dueAt(college: { id: string; naacGrade: string | null; naacValidU
       to: desk(plan.to, REGISTER),
       titleKey: `approvalReminders.paper.${kind}` as const,
       titleVars: kind === "OTHER" ? { title: which } : { which: which ? ` (${which})` : "" },
-      bodyKey: stage === "ended" ? "approvalReminders.paperEnded" : "approvalReminders.paperSoon",
+      // The UGC takes the application for more years only until three months before the last day. A letter typed in after that day is not
+      // told to apply by a day that is past.
+      ...(kind === "AUTONOMY" && stage !== "ended"
+        ? { bodyKey: ask < today ? ("approvalReminders.autonomyLate" as const) : ("approvalReminders.autonomySoon" as const), bodyVars: { ask: noticeDate(ask, "plain") } }
+        : { bodyKey: stage === "ended" ? ("approvalReminders.paperEnded" as const) : ("approvalReminders.paperSoon" as const) }),
     });
   }
 
@@ -254,5 +302,26 @@ async function dueAt(college: { id: string; naacGrade: string | null; naacValidU
       bodyKey: condition ? (stage === "ended" ? "approvalReminders.conditionEnded" : "approvalReminders.conditionSoon") : stage === "ended" ? "approvalReminders.pointEnded" : "approvalReminders.pointSoon",
     });
   }
+
+  for (const d of dates) {
+    const stage = reminderStage(COLLEGE_DATE_REMINDER_DAYS, d.dueOn, today);
+    if (stage === null) continue;
+    const owner = d.owner && d.owner.status === "ACTIVE" && d.owner.leftAt === null && !closed.includes(d.owner.role) ? d.owner.userId : null;
+    const near = stage === "ended" || stage <= COLLEGE_DATE_DESK_FROM_DAYS;
+    const key = `${d.id}:${d.dueOn}:${stage}`;
+    out.push({
+      ...(owner === null ? { key: `${key}:nobody` } : { key, orKey: `${key}:nobody` }),
+      targetType: "CollegeDate",
+      what: "COLLEGE_DATE",
+      stage,
+      lastDay: d.dueOn,
+      to: [...(near || owner === null ? desk(["ADMIN", "IQAC"], DATES) : []), ...(owner ? [{ userId: owner, url: MY_POINTS }] : [])],
+      titleKey: "collegeDates.remindTitle",
+      titleVars: { title: d.title },
+      bodyKey: stage === "ended" ? "collegeDates.remindEnded" : owner === null ? "collegeDates.remindNobody" : "collegeDates.remindSoon",
+    });
+  }
+  // With the quality cell switched off nobody can open the plan or a report's page.
+  if (await isModuleOn(schoolId, "IQAC")) out.push(...(await planNotices(schoolId, today, { desk, closed })));
   return out;
 }

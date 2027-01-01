@@ -4,6 +4,7 @@ import type { Translate } from "@/lib/i18n/dictionary";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { DateField, SelectField, TextField } from "@/components/ui/field";
+import { FileField } from "@/components/ui/file-field";
 import { joinedAction, offerAction, offerKindAction, resultsAction } from "@/app/(app)/placement/actions";
 import { HIGH_OFFER_RATIO } from "@/lib/placement-rules";
 import { OFFER_KIND_KEY, OUTCOME_KEY, ROUND_KIND_KEY, TABLE, TD, TH, applicationBadge, lpa, offerLine } from "./parts";
@@ -203,7 +204,7 @@ export function OfferForm({ driveId, applications, back, t }: { driveId: string;
           </SelectField>
           <OfferKindField t={t} />
           <TextField label={t("placement.fieldPackage")} name="package" type="number" step="0.1" min="0" required hint={t("placement.fieldOfferPayHint")} />
-          <TextField label={t("placement.fieldLetter")} name="letter" type="file" accept="application/pdf,image/*" />
+          <FileField label={t("placement.fieldLetter")} name="letter" accept="application/pdf,image/*" />
           {/* A3-journeys-18: an offer far above the drive's top package is refused under the package until this is ticked. */}
           <ConfirmHigh t={t} />
           <Button type="submit" className="sm:col-span-2 sm:justify-self-start">

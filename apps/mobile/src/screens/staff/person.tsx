@@ -221,6 +221,24 @@ function PersonFound({ row }: { row: PersonRow & { government: boolean } }) {
           <Button label={t("people.recordIt")} variant="danger" busy={record.isPending} onPress={submit} />
         </Card>
       ) : null}
+      {isStaff && row.guiding ? (
+        <Card>
+          <Text variant="sm" tone="warn">
+            {[
+              t("people.guidingLine", row.guiding),
+              (left || leavingOn) && row.guiding.internships > 0 ? t("people.guidingNextInternships") : null,
+              (left || leavingOn) && row.guiding.projects > 0 ? t("people.guidingNextProjects") : null,
+            ].filter(Boolean).join(" ")}
+          </Text>
+        </Card>
+      ) : null}
+      {isStaff && row.teaching ? (
+        <Card>
+          <Text variant="sm" tone="warn">
+            {[t("people.teachingLine", row.teaching), ...(left || leavingOn ? [t("people.teachingNext")] : [])].join(" ")}
+          </Text>
+        </Card>
+      ) : null}
       {isStaff && !left && !leavingOn ? (
         <StaffLeaving
           membershipId={membershipId}

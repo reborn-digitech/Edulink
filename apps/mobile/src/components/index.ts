@@ -10,5 +10,6 @@ export { QuickActions } from "./quick-actions";
 export { SwitchRow } from "./switch-row";
 export { TabLabel } from "./tab-label";
 export { ShowMore } from "./show-more";
+export { PageTurner } from "./page-turner";
 export { Wordmark } from "./wordmark";
 export { LiveNotice } from "./live-notice";

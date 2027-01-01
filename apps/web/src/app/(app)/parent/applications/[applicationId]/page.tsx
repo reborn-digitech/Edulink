@@ -197,6 +197,7 @@ export default async function FamilyApplicationPage({
             missing={view.documentsMissing}
             canUpload={view.can.uploadDocuments}
             verifiedAt={view.documentsVerifiedAt}
+            zone={timezone}
           />
         </CardBody>
       </Card>

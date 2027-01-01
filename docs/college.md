@@ -125,8 +125,10 @@ logbooks, the teaching hospital — is built since 10 Oct 2026, R-56: tables `Cl
 `ClinicalPosting`, `LogbookEntry`, migration `20261010181454_clinical_desk`, `src/lib/clinical.ts`; fixtures ZZ
 Dhanvantari Nursing College, `scripts/zz-clinical.ts`, and the demo health and pharmacy colleges). ARCHITECTURE (COA): the COA return only (studios, submissions and juries are built since 10 Oct 2026, R-56: tables `Studio`, `StudioSubmission`, `StudioJury`, `StudioJuryMark`, migration `20261010181751_studio_desk`, `src/lib/studio.ts`; fixtures at ZZ Vidya College, which gains the ARCHITECTURE stream, `scripts/zz-studio.ts`, and the demo architecture college). AGRICULTURE
 (ICAR): the farm and field work, the ICAR return. The registrar's and principal's homes show the preset's
-sentence as a banner; `/iqac/documents` lists the councils as "not built yet". No yearly calendar window was
-added for PCI, BCI, NCTE or NBA (none has a fixed one to cite).
+sentence as a banner; `/iqac/documents` lists the councils as "not built yet". PCI, BCI, NCTE, COA, ICAR, NMC,
+INC, DCI and the NBA publish new dates for each session and have no fixed ones to cite, so since 29 December 2026 each has a
+`noticeOnly` row in `REGULATOR_DEADLINES`: it has a window only once the operator has entered its notice (`RegulatorNotice`,
+with `lateUntil`), and the colleges read it on `/iqac/dates`, beside the college's own dates (`CollegeDate`).
 
 ## Roles
 

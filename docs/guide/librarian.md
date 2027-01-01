@@ -2,7 +2,7 @@ Roles: LIBRARIAN
 
 # The librarian's guide (school and college)
 
-This guide is for the librarian of a school or college on Shalaghar: the person at the desk who lends and takes back books, keeps the catalogue, writes and waives fines, and counts the shelves. You start at `/library`, the "Library" desk. The bar carries "Library", "Catalogue", "Overdue" and "Reservations". The "More" menu holds "Fines", "Reading room" and "Global feed" under "Day to day", and "Stock-take", "Reports", "Account", "Leave" and "Staff attendance" under "Running things". At a college the menu adds "The college library" and "No-dues". The desk pages are in the menu only when the school has the Library module on; the home page says so when it is off. The principal reads these pages but cannot write on them. At a college the pages say "college" and "student" where this guide, quoting a school's pages, says "school" and "pupil".
+This guide is for the librarian of a school or college on Shalaghar: the person at the desk who lends and takes back books, keeps the catalogue, writes and waives fines, and counts the shelves. You start at `/library`, the "Library" desk. The bar carries "Library", "Catalogue", "Overdue" and "Reservations". The "More" menu holds "Fines", "Reading room" and "Global feed" under "Day to day", and "Stock-take", "Reports", "Account", "Leave" and "Staff attendance" under "Running things". At a college the menu adds "The college library" and "No-dues", and the library pages have two more tabs, "Accession register" and "Stock and minimums". The desk pages are in the menu only when the school has the Library module on; the home page says so when it is off. The principal reads these pages but cannot write on them, and at a college the IQAC coordinator reads the register, the stock, the reading room's year and the reports, with no borrower's name. At a college the pages say "college" and "student" where this guide, quoting a school's pages, says "school" and "pupil".
 
 ## How do I lend a book and take one back?
 
@@ -58,21 +58,25 @@ Open `/library/fines` ("Fines"). The header reads "Fines still due: {amount}." S
 Open `/library/stocktake` ("Stock-take"): "Start a stock-take, scan each book on the shelves, and read what has not been seen. Books out on loan are not looked for."
 
 1. Press "Start a stock-take"; the page reads "Stock-take running since {since}" with tiles "Copies to find", "Seen" and "Not seen yet".
-2. Scan or type each "Accession number" and press "Mark seen"; the toast reads "{accession} seen: {seen} of {total}."
-3. Read "Not seen yet" (each with "rack {rack}") and press "Finish the stock-take" when done: "The stock-take is finished: {seen} of {total} seen."
+2. Scan or type each "Accession number" and press "Mark seen"; the toast reads "{accession} seen: {seen} of {total}." A copy that stands as lent, withdrawn or lost is not counted, nor one added after the stock-take began: the page says which and what to do, for example "{accession} stands as lent, so it is not counted. Take it back at the desk: it then counts as seen."
+3. Read "Not seen yet" (each with "rack {rack}") and press "Finish the stock-take" when done: "The stock-take is finished: {seen} of {total} seen." At a college the copies not found are then marked missing: see "What happens to the books a stock-take does not find?" below.
 
 ## What do the reports and the reading room show?
 
-Open `/library/reports` ("Reports"): tiles "Books", "Copies", "On loan", "Overdue", "Borrowers" and "Fines due" (at a college "Books" counts the titles with a copy on the books and the periodicals, and "Borrowers" those still at the college), then "Loans each month" (the last twelve months), "Borrowed most" ("lent {count} times") and "Overdue by class". Open `/library/reading-room` ("Reading room"): "Sign readers in and out at the desk; the day's register is below." At a college, a reader who forgot to sign out on an earlier day is signed in as usual and the page says which day is still open: show that day, write the time under "Left at" and press "Sign out".
+Open `/library/reports` ("Reports"): tiles "Books", "Copies", "On loan", "Overdue", "Borrowers" and "Fines due" (at a college "Books" and "Copies" count books alone, not magazines, theses or bound volumes, and "Borrowers" those still at the college), then "Loans each month" (the last twelve months), "Borrowed most" ("lent {count} times") and "Overdue by class". Open `/library/reading-room` ("Reading room"): "Sign readers in and out at the desk; the day's register is below." At a college, a reader who forgot to sign out on an earlier day is signed in as usual and the page says which day is still open: show that day, write the time under "Left at" and press "Sign out".
 
 1. Under "Sign a reader in or out", type the "Library card or student code" and press "Sign in" or "Sign out"; "A reader already inside is not signed in twice."
 2. Pick a "Day" and press "Show the day" for an earlier register.
 
-Tiles count "Readers", "Students", "Staff", "Inside now", "Not signed out", "Average stay" and "Busiest hour"; the "Register for {day}" table has "Reader", "In", "Out", "Minutes" (a dash where a reader of an earlier day was never signed out) and a "Sign out" column with "Sign {name} out".
+Tiles count "Readers", "Students", "Staff", "Inside now", "Not signed out", "Average stay" and "Busiest hour"; the "Register for {day}" table has "Reader", "In", "Out", "Minutes" (a dash where a reader of an earlier day was never signed out) and a "Sign out" column with "Sign {name} out". At a college the page ends with "The year {year}": the visits, the days with a visit and the readers a day by month, without names, to download.
 
 ## How do I record that I am in, and apply for leave?
 
 Open `/account/attendance` ("Staff attendance"), the "My attendance" page, and press "I'm in" under "Today"; the toast reads "Checked in. Have a good day." or "Checked in — after {time}, so it is marked late." Open `/account/leave` ("Leave"): "Ask to be away. The office answers, and you see its answer here." Press "Apply for leave", set "First day away", "Last day away" and the "Kind of leave", write "Why" and press "Send to the office"; "Withdraw this request" takes back a waiting one. "Leave this year" shows your balance.
+
+## How do I write my yearly appraisal at a college?
+
+Open `/account/appraisal` ("My yearly appraisal") when the principal has opened one; you are told. Your days in the library come from the staff register. Name your seminars and other work, one to a line, and give the percentage of books in the database (or, without a database, of the catalogue that is up to date) and of books missing at the yearly check. If the books were not checked, leave that box empty. "Send it" sends it straight to the principal, and you read the result there when the principal has finished.
 
 ## How do I answer a point the office has named me on?
 
@@ -119,6 +123,12 @@ Your menu has no "Messages", so when Vidura cannot answer it offers no button to
 
 ## At a college
 
+### How do I decide students' complaints as a member of the grievance committee?
+
+The office adds you with a last day, and the principal confirms you. From then until your last day "Students' complaints" at `/iqac/grievances/committee` is in your menu, on the web and in the app. It lists the students' complaints but those of harassment and ragging. One that is about you is never listed, nor one whose student has not said yet whom it is about; where the student kept their name back you read "Name withheld".
+
+On a complaint you read the student's words and papers and the college's comments, which are due within fifteen days. Three days before the day of the decision, and once more when it is past, the members who can decide it are told. You can press "Ask the student a question" or "Fix a hearing", which tells the student, the office and the other members of the day. After the hearing use "Enter a hearing that was held" and tick the members who sat. "Make the committee's report" then decides the complaint, within fifteen working days of its filing; it needs at least three members who sat, a student member not counted. While fewer than three can sit on a complaint, the office and the principal decide it and the page tells you so. The student reads the report at once and may appeal within fifteen days. If the student has left the college, send them a copy and then use "Enter that the student has a copy".
+
 ### What does a seat on the Internal Complaints Committee or the anti-ragging committee open?
 
 The office adds a member with a last day and the principal confirms them; you are then told by a notice, which opens `/admin/committees` ("Committees and minutes"). That page shows you your own committee: its members, its meetings and their minutes. Record a meeting with "Date", the "Minutes" file and "Action taken", and press "Save the meeting"; "Change this meeting" puts one right; a new "Minutes" file takes the place of the old one, which is deleted for good, so the page asks first. Only the confirmed members write and read these; the principal also reads the anti-ragging committee's. Your seat closes the day after your last day, or the minute the office marks you as having left.
@@ -133,10 +143,30 @@ In the Shalaghar app on your phone, "More", "Cases" opens the same cases with a 
 
 ### How do I keep the e-resources and the ISBN list?
 
-Open `/library/college` ("The college library"): "E-resources and their use, a publisher's ISBN list, and this year's numbers for NAAC criterion 4." At a school the page says "For colleges". Tiles show "Titles", "Periodicals", "E-resources" ("opened {n} times"), "Loans in {year}" ("{n} per student") and "Library spend this year" (the lines of the purchase bills headed books, journals and e-resources; "Not recorded" until the office has given the year's bills their heads). Where the college keeps more than one academic year, press a year above the tiles: its loans are divided by that year's students, and what is only known for today reads "Not kept for past years".
+Open `/library/college` ("The college library"): "E-resources and their use, a publisher's ISBN list, and this year's numbers for NAAC criterion 4." At a school the page says "For colleges". Tiles show "Titles" with their volumes, which are books alone, as on "Stock and minimums"; "Periodicals", those whose subscription runs today; "Theses and dissertations" and "Bound volumes of journals"; "E-resources" ("opened {n} times"), "Loans in {year}" ("{n} per student") and "Library spend this year" (the lines of the purchase bills headed books, journals and e-resources; "Not recorded" until the office has given the year's bills their heads). Where the college keeps more than one academic year, press a year above the tiles: its loans are divided by that year's students, and what is only known for today reads "Not kept for past years".
 
 1. Under "E-resources", give the "E-resource" name, its "Link" (it must start with https://) and "Kind" ("N-LIST", "DELNET", "E-journal", "E-book", "Database" or "Other") and press "Add". Students and staff open each in a new tab, and the table counts "Opened".
 2. Under "A publisher's ISBN list", paste "One book a line" ("ISBN, title, author, publisher, year.") and press "Import": "{added} titles added, {already} already in the catalogue.", and names the ISBNs that fail their check digit. Copies are then added at the desk as the books arrive.
+
+3. On `/library/e-resources` press "Membership" beside a name to keep the college's "Membership number", its days and its cost, and "Save the membership". When it is renewed press "Renew the membership" and give the new days: the membership before stays listed with its cost, and "Take the last renewal back" undoes a mistake. Renewed ahead, it reads "runs until {until}, renewed until {renewed}" while the earlier days still run. Never write a password there.
+4. On the same page, "Add these people" takes student codes, library cards or e-mail addresses, and keeps whom you asked the provider to give access to. "Excel sheet" gives the list, also in files of 50. Somebody who has left stays on it marked "Has left: ask the provider to close the access"; close it there, then press "Take off". Only you and the office read these names.
+
+### How do I keep the accession register?
+
+Open `/library/register` ("Accession register"): every copy by its accession number, with its date, book, supplier, price and state. A copy lost or withdrawn keeps its line, with the day and the reason. Choose a state, a department or the days a copy was received and press "Show"; "Excel sheet", "CSV file" and "PDF file" give what is shown, and a long register comes in PDF files of 400 copies.
+
+1. In "Add a book" and "Add a copy" give the "Accession date", "Price in rupees", "How it came", "Supplier" and "Bill no.", and for the book its "Edition" and "Department". What you leave empty reads "Not on record", never as nothing.
+2. For copies already here, paste a sheet with the same accession numbers and the columns edition, date, price, supplier, bill, source and department under "Import from a spreadsheet": only empty details are filled, and the page names each line it could not read.
+3. To put one right, open the book and press "Correct this copy". The same form withdraws a copy, with the reason and the day ("Withdrawn on"): an earlier day may be given, but none before the copy was received; left empty as you withdraw it, it is today. A copy withdrawn before the register kept the day stays without one until you type it.
+4. "Kind of book" also offers "Thesis or dissertation", "Bound volume of a journal" and "Law report".
+
+### What happens to the books a stock-take does not find?
+
+"Finish the stock-take" marks every copy not seen, and not on loan, as "Missing" with the day, and "The last stock-take" keeps the count. Press "See every missing copy", then "Found" or "Mark as lost" on each line; a missing copy is not offered to a reader in the meantime. If you finished too early, press "Go on with this stock-take".
+
+### How do I compare the stock with what is asked?
+
+Open `/library/stock` ("Stock and minimums"): each department's titles, volumes and journals beside what AICTE asks and the college's own number, with what is short. AICTE's numbers are worked out only for the courses it approves, from the year each began; a course whose first year the office has not written, or whose first year is still ahead, is named and not counted. Another council's or the university's number goes in as the college's own: press "Set the college's own numbers". The seats of the reading room are asked for beside a number the platform does not hold, so "Held" there reads "Not on record".
 
 ### How do I clear the library's line of a no-dues?
 

@@ -17,14 +17,14 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /** Every loan past its due day, and one button that tells each borrower (and a pupil's guardians) — once a day. */
 export default async function LibraryOverduePage({ searchParams }: { searchParams: Promise<{ ok?: string; error?: string; page?: string }> }) {
-  const { ctx, t, locale, on, canWrite } = await deskContext();
+  const { ctx, t, locale, on, canWrite, viewer, timeZone } = await deskContext();
   const params = await searchParams;
   const { ok, error } = params;
   const page = Math.max(1, Math.min(10_000, Number.parseInt(typeof params.page === "string" ? params.page : "1", 10) || 1));
-  if (!on) return <DeskFrame t={t} on={false} current="overdue" title={t("library.tabOverdue")}>{null}</DeskFrame>;
+  if (!on) return <DeskFrame viewer={viewer} t={t} on={false} current="overdue" title={t("library.tabOverdue")}>{null}</DeskFrame>;
   const overdue = await overdueLoans(ctx, page);
   return (
-    <DeskFrame t={t} on current="overdue" title={t("library.tabOverdue")} description={t("library.overdueIntro")} ok={ok} error={error}>
+    <DeskFrame viewer={viewer} t={t} on current="overdue" title={t("library.tabOverdue")} description={t("library.overdueIntro")} ok={ok} error={error}>
       {canWrite && overdue.total > 0 ? (
         <Card>
           <CardHeader icon={<BellRingingIcon weight="duotone" className="size-5" />} title={t("library.noticesTitle")} description={t("library.noticesHint")} />
@@ -36,7 +36,7 @@ export default async function LibraryOverduePage({ searchParams }: { searchParam
           </CardBody>
         </Card>
       ) : null}
-      <LoanList loans={overdue.items} t={t} locale={locale} back="/library/overdue" title={t("library.overdueCount", { count: overdue.total })} desk={false} showMember />
+      <LoanList loans={overdue.items} t={t} locale={locale} zone={timeZone} back="/library/overdue" title={t("library.overdueCount", { count: overdue.total })} desk={false} showMember />
       <Pager
         page={page}
         pages={Math.ceil(overdue.total / LIBRARY_PAGE)}

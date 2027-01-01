@@ -348,6 +348,24 @@ CREATE POLICY "LeaveRequest_tenant_isolation" ON "LeaveRequest"
   USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
   WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
 
+-- LeaveRule
+ALTER TABLE "LeaveRule" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "LeaveRule" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "LeaveRule_tenant_isolation" ON "LeaveRule";
+DROP POLICY IF EXISTS "LeaveRule_readable" ON "LeaveRule";
+CREATE POLICY "LeaveRule_tenant_isolation" ON "LeaveRule"
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
+  WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
+
+-- LeaveCredit
+ALTER TABLE "LeaveCredit" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "LeaveCredit" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "LeaveCredit_tenant_isolation" ON "LeaveCredit";
+DROP POLICY IF EXISTS "LeaveCredit_readable" ON "LeaveCredit";
+CREATE POLICY "LeaveCredit_tenant_isolation" ON "LeaveCredit"
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
+  WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
+
 -- AttendanceCover
 ALTER TABLE "AttendanceCover" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE "AttendanceCover" FORCE ROW LEVEL SECURITY;
@@ -1312,6 +1330,33 @@ CREATE POLICY "FeeStructure_tenant_isolation" ON "FeeStructure"
   USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
   WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
 
+-- UniversityRemittance
+ALTER TABLE "UniversityRemittance" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "UniversityRemittance" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "UniversityRemittance_tenant_isolation" ON "UniversityRemittance";
+DROP POLICY IF EXISTS "UniversityRemittance_readable" ON "UniversityRemittance";
+CREATE POLICY "UniversityRemittance_tenant_isolation" ON "UniversityRemittance"
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
+  WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
+
+-- YearAccount
+ALTER TABLE "YearAccount" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "YearAccount" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "YearAccount_tenant_isolation" ON "YearAccount";
+DROP POLICY IF EXISTS "YearAccount_readable" ON "YearAccount";
+CREATE POLICY "YearAccount_tenant_isolation" ON "YearAccount"
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
+  WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
+
+-- FeeProposal
+ALTER TABLE "FeeProposal" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "FeeProposal" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "FeeProposal_tenant_isolation" ON "FeeProposal";
+DROP POLICY IF EXISTS "FeeProposal_readable" ON "FeeProposal";
+CREATE POLICY "FeeProposal_tenant_isolation" ON "FeeProposal"
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
+  WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
+
 -- FeeInstalment
 ALTER TABLE "FeeInstalment" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE "FeeInstalment" FORCE ROW LEVEL SECURITY;
@@ -1462,6 +1507,33 @@ ALTER TABLE "IncidentNote" FORCE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "IncidentNote_tenant_isolation" ON "IncidentNote";
 DROP POLICY IF EXISTS "IncidentNote_readable" ON "IncidentNote";
 CREATE POLICY "IncidentNote_tenant_isolation" ON "IncidentNote"
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
+  WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
+
+-- InsuranceCover
+ALTER TABLE "InsuranceCover" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "InsuranceCover" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "InsuranceCover_tenant_isolation" ON "InsuranceCover";
+DROP POLICY IF EXISTS "InsuranceCover_readable" ON "InsuranceCover";
+CREATE POLICY "InsuranceCover_tenant_isolation" ON "InsuranceCover"
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
+  WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
+
+-- InsuranceClaim
+ALTER TABLE "InsuranceClaim" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "InsuranceClaim" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "InsuranceClaim_tenant_isolation" ON "InsuranceClaim";
+DROP POLICY IF EXISTS "InsuranceClaim_readable" ON "InsuranceClaim";
+CREATE POLICY "InsuranceClaim_tenant_isolation" ON "InsuranceClaim"
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
+  WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
+
+-- Counsellor
+ALTER TABLE "Counsellor" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "Counsellor" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "Counsellor_tenant_isolation" ON "Counsellor";
+DROP POLICY IF EXISTS "Counsellor_readable" ON "Counsellor";
+CREATE POLICY "Counsellor_tenant_isolation" ON "Counsellor"
   USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
   WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
 
@@ -1698,6 +1770,33 @@ ALTER TABLE "StaffAppraisal" FORCE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "StaffAppraisal_tenant_isolation" ON "StaffAppraisal";
 DROP POLICY IF EXISTS "StaffAppraisal_readable" ON "StaffAppraisal";
 CREATE POLICY "StaffAppraisal_tenant_isolation" ON "StaffAppraisal"
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
+  WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
+
+-- StaffPost
+ALTER TABLE "StaffPost" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "StaffPost" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "StaffPost_tenant_isolation" ON "StaffPost";
+DROP POLICY IF EXISTS "StaffPost_readable" ON "StaffPost";
+CREATE POLICY "StaffPost_tenant_isolation" ON "StaffPost"
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
+  WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
+
+-- AppraisalRound
+ALTER TABLE "AppraisalRound" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "AppraisalRound" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "AppraisalRound_tenant_isolation" ON "AppraisalRound";
+DROP POLICY IF EXISTS "AppraisalRound_readable" ON "AppraisalRound";
+CREATE POLICY "AppraisalRound_tenant_isolation" ON "AppraisalRound"
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
+  WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
+
+-- AppraisalSheet
+ALTER TABLE "AppraisalSheet" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "AppraisalSheet" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "AppraisalSheet_tenant_isolation" ON "AppraisalSheet";
+DROP POLICY IF EXISTS "AppraisalSheet_readable" ON "AppraisalSheet";
+CREATE POLICY "AppraisalSheet_tenant_isolation" ON "AppraisalSheet"
   USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
   WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
 
@@ -2003,6 +2102,51 @@ CREATE POLICY "HostelVisitor_tenant_isolation" ON "HostelVisitor"
   USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
   WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
 
+-- GateEntry
+ALTER TABLE "GateEntry" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "GateEntry" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "GateEntry_tenant_isolation" ON "GateEntry";
+DROP POLICY IF EXISTS "GateEntry_readable" ON "GateEntry";
+CREATE POLICY "GateEntry_tenant_isolation" ON "GateEntry"
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
+  WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
+
+-- Camera
+ALTER TABLE "Camera" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "Camera" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "Camera_tenant_isolation" ON "Camera";
+DROP POLICY IF EXISTS "Camera_readable" ON "Camera";
+CREATE POLICY "Camera_tenant_isolation" ON "Camera"
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
+  WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
+
+-- Letter
+ALTER TABLE "Letter" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "Letter" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "Letter_tenant_isolation" ON "Letter";
+DROP POLICY IF EXISTS "Letter_readable" ON "Letter";
+CREATE POLICY "Letter_tenant_isolation" ON "Letter"
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
+  WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
+
+-- CourtCase
+ALTER TABLE "CourtCase" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "CourtCase" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "CourtCase_tenant_isolation" ON "CourtCase";
+DROP POLICY IF EXISTS "CourtCase_readable" ON "CourtCase";
+CREATE POLICY "CourtCase_tenant_isolation" ON "CourtCase"
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
+  WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
+
+-- InformationRequest
+ALTER TABLE "InformationRequest" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "InformationRequest" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "InformationRequest_tenant_isolation" ON "InformationRequest";
+DROP POLICY IF EXISTS "InformationRequest_readable" ON "InformationRequest";
+CREATE POLICY "InformationRequest_tenant_isolation" ON "InformationRequest"
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
+  WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
+
 -- InventoryCategory
 ALTER TABLE "InventoryCategory" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE "InventoryCategory" FORCE ROW LEVEL SECURITY;
@@ -2063,6 +2207,51 @@ ALTER TABLE "AssetEvent" FORCE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "AssetEvent_tenant_isolation" ON "AssetEvent";
 DROP POLICY IF EXISTS "AssetEvent_readable" ON "AssetEvent";
 CREATE POLICY "AssetEvent_tenant_isolation" ON "AssetEvent"
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
+  WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
+
+-- Laboratory
+ALTER TABLE "Laboratory" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "Laboratory" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "Laboratory_tenant_isolation" ON "Laboratory";
+DROP POLICY IF EXISTS "Laboratory_readable" ON "Laboratory";
+CREATE POLICY "Laboratory_tenant_isolation" ON "Laboratory"
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
+  WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
+
+-- LabRequirement
+ALTER TABLE "LabRequirement" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "LabRequirement" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "LabRequirement_tenant_isolation" ON "LabRequirement";
+DROP POLICY IF EXISTS "LabRequirement_readable" ON "LabRequirement";
+CREATE POLICY "LabRequirement_tenant_isolation" ON "LabRequirement"
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
+  WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
+
+-- EquipmentUse
+ALTER TABLE "EquipmentUse" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "EquipmentUse" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "EquipmentUse_tenant_isolation" ON "EquipmentUse";
+DROP POLICY IF EXISTS "EquipmentUse_readable" ON "EquipmentUse";
+CREATE POLICY "EquipmentUse_tenant_isolation" ON "EquipmentUse"
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
+  WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
+
+-- ServiceRequest
+ALTER TABLE "ServiceRequest" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "ServiceRequest" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "ServiceRequest_tenant_isolation" ON "ServiceRequest";
+DROP POLICY IF EXISTS "ServiceRequest_readable" ON "ServiceRequest";
+CREATE POLICY "ServiceRequest_tenant_isolation" ON "ServiceRequest"
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
+  WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
+
+-- MaintenanceContract
+ALTER TABLE "MaintenanceContract" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "MaintenanceContract" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "MaintenanceContract_tenant_isolation" ON "MaintenanceContract";
+DROP POLICY IF EXISTS "MaintenanceContract_readable" ON "MaintenanceContract";
+CREATE POLICY "MaintenanceContract_tenant_isolation" ON "MaintenanceContract"
   USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
   WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
 
@@ -2156,12 +2345,93 @@ CREATE POLICY "StaffAdvance_tenant_isolation" ON "StaffAdvance"
   USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
   WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
 
+-- GratuityNomination
+ALTER TABLE "GratuityNomination" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "GratuityNomination" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "GratuityNomination_tenant_isolation" ON "GratuityNomination";
+DROP POLICY IF EXISTS "GratuityNomination_readable" ON "GratuityNomination";
+CREATE POLICY "GratuityNomination_tenant_isolation" ON "GratuityNomination"
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
+  WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
+
+-- LabourAgency
+ALTER TABLE "LabourAgency" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "LabourAgency" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "LabourAgency_tenant_isolation" ON "LabourAgency";
+DROP POLICY IF EXISTS "LabourAgency_readable" ON "LabourAgency";
+CREATE POLICY "LabourAgency_tenant_isolation" ON "LabourAgency"
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
+  WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
+
+-- LabourAgencyMonth
+ALTER TABLE "LabourAgencyMonth" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "LabourAgencyMonth" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "LabourAgencyMonth_tenant_isolation" ON "LabourAgencyMonth";
+DROP POLICY IF EXISTS "LabourAgencyMonth_readable" ON "LabourAgencyMonth";
+CREATE POLICY "LabourAgencyMonth_tenant_isolation" ON "LabourAgencyMonth"
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
+  WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
+
+-- Engagement
+ALTER TABLE "Engagement" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "Engagement" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "Engagement_tenant_isolation" ON "Engagement";
+DROP POLICY IF EXISTS "Engagement_readable" ON "Engagement";
+CREATE POLICY "Engagement_tenant_isolation" ON "Engagement"
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
+  WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
+
+-- EngagementHours
+ALTER TABLE "EngagementHours" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "EngagementHours" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "EngagementHours_tenant_isolation" ON "EngagementHours";
+DROP POLICY IF EXISTS "EngagementHours_readable" ON "EngagementHours";
+CREATE POLICY "EngagementHours_tenant_isolation" ON "EngagementHours"
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
+  WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
+
+-- EngagementBill
+ALTER TABLE "EngagementBill" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "EngagementBill" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "EngagementBill_tenant_isolation" ON "EngagementBill";
+DROP POLICY IF EXISTS "EngagementBill_readable" ON "EngagementBill";
+CREATE POLICY "EngagementBill_tenant_isolation" ON "EngagementBill"
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
+  WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
+
 -- StudentConsent
 ALTER TABLE "StudentConsent" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE "StudentConsent" FORCE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "StudentConsent_tenant_isolation" ON "StudentConsent";
 DROP POLICY IF EXISTS "StudentConsent_readable" ON "StudentConsent";
 CREATE POLICY "StudentConsent_tenant_isolation" ON "StudentConsent"
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
+  WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
+
+-- DataRequest
+ALTER TABLE "DataRequest" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "DataRequest" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "DataRequest_tenant_isolation" ON "DataRequest";
+DROP POLICY IF EXISTS "DataRequest_readable" ON "DataRequest";
+CREATE POLICY "DataRequest_tenant_isolation" ON "DataRequest"
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
+  WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
+
+-- DataBreach
+ALTER TABLE "DataBreach" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "DataBreach" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "DataBreach_tenant_isolation" ON "DataBreach";
+DROP POLICY IF EXISTS "DataBreach_readable" ON "DataBreach";
+CREATE POLICY "DataBreach_tenant_isolation" ON "DataBreach"
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
+  WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
+
+-- NoticeSeen
+ALTER TABLE "NoticeSeen" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "NoticeSeen" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "NoticeSeen_tenant_isolation" ON "NoticeSeen";
+DROP POLICY IF EXISTS "NoticeSeen_readable" ON "NoticeSeen";
+CREATE POLICY "NoticeSeen_tenant_isolation" ON "NoticeSeen"
   USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
   WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
 
@@ -2201,6 +2471,15 @@ CREATE POLICY "CollegeApplication_tenant_isolation" ON "CollegeApplication"
   USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
   WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
 
+-- RaggingUndertaking
+ALTER TABLE "RaggingUndertaking" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "RaggingUndertaking" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "RaggingUndertaking_tenant_isolation" ON "RaggingUndertaking";
+DROP POLICY IF EXISTS "RaggingUndertaking_readable" ON "RaggingUndertaking";
+CREATE POLICY "RaggingUndertaking_tenant_isolation" ON "RaggingUndertaking"
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
+  WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
+
 -- ScholarshipClaim
 ALTER TABLE "ScholarshipClaim" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE "ScholarshipClaim" FORCE ROW LEVEL SECURITY;
@@ -2228,6 +2507,15 @@ CREATE POLICY "CollegeOfficeSettings_tenant_isolation" ON "CollegeOfficeSettings
   USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
   WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
 
+-- FileLayout
+ALTER TABLE "FileLayout" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "FileLayout" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "FileLayout_tenant_isolation" ON "FileLayout";
+DROP POLICY IF EXISTS "FileLayout_readable" ON "FileLayout";
+CREATE POLICY "FileLayout_tenant_isolation" ON "FileLayout"
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
+  WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
+
 -- ReadingRoomVisit
 ALTER TABLE "ReadingRoomVisit" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE "ReadingRoomVisit" FORCE ROW LEVEL SECURITY;
@@ -2252,6 +2540,24 @@ ALTER TABLE "HostelSquadRound" FORCE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "HostelSquadRound_tenant_isolation" ON "HostelSquadRound";
 DROP POLICY IF EXISTS "HostelSquadRound_readable" ON "HostelSquadRound";
 CREATE POLICY "HostelSquadRound_tenant_isolation" ON "HostelSquadRound"
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
+  WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
+
+-- FresherMentor
+ALTER TABLE "FresherMentor" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "FresherMentor" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "FresherMentor_tenant_isolation" ON "FresherMentor";
+DROP POLICY IF EXISTS "FresherMentor_readable" ON "FresherMentor";
+CREATE POLICY "FresherMentor_tenant_isolation" ON "FresherMentor"
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
+  WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
+
+-- SafetyEvent
+ALTER TABLE "SafetyEvent" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "SafetyEvent" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "SafetyEvent_tenant_isolation" ON "SafetyEvent";
+DROP POLICY IF EXISTS "SafetyEvent_readable" ON "SafetyEvent";
+CREATE POLICY "SafetyEvent_tenant_isolation" ON "SafetyEvent"
   USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
   WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
 
@@ -2360,6 +2666,24 @@ ALTER TABLE "StudentProgramme" FORCE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "StudentProgramme_tenant_isolation" ON "StudentProgramme";
 DROP POLICY IF EXISTS "StudentProgramme_readable" ON "StudentProgramme";
 CREATE POLICY "StudentProgramme_tenant_isolation" ON "StudentProgramme"
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
+  WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
+
+-- StudentTrack
+ALTER TABLE "StudentTrack" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "StudentTrack" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "StudentTrack_tenant_isolation" ON "StudentTrack";
+DROP POLICY IF EXISTS "StudentTrack_readable" ON "StudentTrack";
+CREATE POLICY "StudentTrack_tenant_isolation" ON "StudentTrack"
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
+  WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
+
+-- ActivityPoint
+ALTER TABLE "ActivityPoint" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "ActivityPoint" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "ActivityPoint_tenant_isolation" ON "ActivityPoint";
+DROP POLICY IF EXISTS "ActivityPoint_readable" ON "ActivityPoint";
+CREATE POLICY "ActivityPoint_tenant_isolation" ON "ActivityPoint"
   USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
   WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
 
@@ -2513,6 +2837,33 @@ ALTER TABLE "MentoringNote" FORCE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "MentoringNote_tenant_isolation" ON "MentoringNote";
 DROP POLICY IF EXISTS "MentoringNote_readable" ON "MentoringNote";
 CREATE POLICY "MentoringNote_tenant_isolation" ON "MentoringNote"
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
+  WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
+
+-- InductionPlan
+ALTER TABLE "InductionPlan" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "InductionPlan" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "InductionPlan_tenant_isolation" ON "InductionPlan";
+DROP POLICY IF EXISTS "InductionPlan_readable" ON "InductionPlan";
+CREATE POLICY "InductionPlan_tenant_isolation" ON "InductionPlan"
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
+  WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
+
+-- InductionMark
+ALTER TABLE "InductionMark" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "InductionMark" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "InductionMark_tenant_isolation" ON "InductionMark";
+DROP POLICY IF EXISTS "InductionMark_readable" ON "InductionMark";
+CREATE POLICY "InductionMark_tenant_isolation" ON "InductionMark"
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
+  WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
+
+-- OpeningStep
+ALTER TABLE "OpeningStep" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "OpeningStep" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "OpeningStep_tenant_isolation" ON "OpeningStep";
+DROP POLICY IF EXISTS "OpeningStep_readable" ON "OpeningStep";
+CREATE POLICY "OpeningStep_tenant_isolation" ON "OpeningStep"
   USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
   WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
 
@@ -2964,6 +3315,15 @@ CREATE POLICY "Offer_readable" ON "Offer"
               AND jsonb_exists(gd."poolSchoolIds"::jsonb, ga."schoolId")))
         );
 
+-- OutsideJob
+ALTER TABLE "OutsideJob" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "OutsideJob" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "OutsideJob_tenant_isolation" ON "OutsideJob";
+DROP POLICY IF EXISTS "OutsideJob_readable" ON "OutsideJob";
+CREATE POLICY "OutsideJob_tenant_isolation" ON "OutsideJob"
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
+  WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
+
 -- Internship
 ALTER TABLE "Internship" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE "Internship" FORCE ROW LEVEL SECURITY;
@@ -2982,12 +3342,48 @@ CREATE POLICY "Project_tenant_isolation" ON "Project"
   USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
   WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
 
+-- FieldAgency
+ALTER TABLE "FieldAgency" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "FieldAgency" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "FieldAgency_tenant_isolation" ON "FieldAgency";
+DROP POLICY IF EXISTS "FieldAgency_readable" ON "FieldAgency";
+CREATE POLICY "FieldAgency_tenant_isolation" ON "FieldAgency"
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
+  WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
+
+-- FieldPlacement
+ALTER TABLE "FieldPlacement" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "FieldPlacement" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "FieldPlacement_tenant_isolation" ON "FieldPlacement";
+DROP POLICY IF EXISTS "FieldPlacement_readable" ON "FieldPlacement";
+CREATE POLICY "FieldPlacement_tenant_isolation" ON "FieldPlacement"
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
+  WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
+
+-- FieldWeek
+ALTER TABLE "FieldWeek" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "FieldWeek" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "FieldWeek_tenant_isolation" ON "FieldWeek";
+DROP POLICY IF EXISTS "FieldWeek_readable" ON "FieldWeek";
+CREATE POLICY "FieldWeek_tenant_isolation" ON "FieldWeek"
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
+  WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
+
 -- PlacementSeason
 ALTER TABLE "PlacementSeason" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE "PlacementSeason" FORCE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "PlacementSeason_tenant_isolation" ON "PlacementSeason";
 DROP POLICY IF EXISTS "PlacementSeason_readable" ON "PlacementSeason";
 CREATE POLICY "PlacementSeason_tenant_isolation" ON "PlacementSeason"
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
+  WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
+
+-- PlacementBatchTotal
+ALTER TABLE "PlacementBatchTotal" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "PlacementBatchTotal" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "PlacementBatchTotal_tenant_isolation" ON "PlacementBatchTotal";
+DROP POLICY IF EXISTS "PlacementBatchTotal_readable" ON "PlacementBatchTotal";
+CREATE POLICY "PlacementBatchTotal_tenant_isolation" ON "PlacementBatchTotal"
   USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
   WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
 
@@ -3063,6 +3459,15 @@ CREATE POLICY "MetricScore_tenant_isolation" ON "MetricScore"
   USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
   WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
 
+-- MetricProof
+ALTER TABLE "MetricProof" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "MetricProof" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "MetricProof_tenant_isolation" ON "MetricProof";
+DROP POLICY IF EXISTS "MetricProof_readable" ON "MetricProof";
+CREATE POLICY "MetricProof_tenant_isolation" ON "MetricProof"
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
+  WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
+
 -- ResearchItem
 ALTER TABLE "ResearchItem" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE "ResearchItem" FORCE ROW LEVEL SECURITY;
@@ -3072,12 +3477,39 @@ CREATE POLICY "ResearchItem_tenant_isolation" ON "ResearchItem"
   USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
   WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
 
+-- ResearchMoney
+ALTER TABLE "ResearchMoney" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "ResearchMoney" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "ResearchMoney_tenant_isolation" ON "ResearchMoney";
+DROP POLICY IF EXISTS "ResearchMoney_readable" ON "ResearchMoney";
+CREATE POLICY "ResearchMoney_tenant_isolation" ON "ResearchMoney"
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
+  WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
+
 -- Activity
 ALTER TABLE "Activity" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE "Activity" FORCE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "Activity_tenant_isolation" ON "Activity";
 DROP POLICY IF EXISTS "Activity_readable" ON "Activity";
 CREATE POLICY "Activity_tenant_isolation" ON "Activity"
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
+  WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
+
+-- QualityAction
+ALTER TABLE "QualityAction" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "QualityAction" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "QualityAction_tenant_isolation" ON "QualityAction";
+DROP POLICY IF EXISTS "QualityAction_readable" ON "QualityAction";
+CREATE POLICY "QualityAction_tenant_isolation" ON "QualityAction"
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
+  WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
+
+-- StudentAchievement
+ALTER TABLE "StudentAchievement" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "StudentAchievement" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "StudentAchievement_tenant_isolation" ON "StudentAchievement";
+DROP POLICY IF EXISTS "StudentAchievement_readable" ON "StudentAchievement";
+CREATE POLICY "StudentAchievement_tenant_isolation" ON "StudentAchievement"
   USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
   WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
 
@@ -3096,6 +3528,15 @@ ALTER TABLE "CommitteeMeeting" FORCE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "CommitteeMeeting_tenant_isolation" ON "CommitteeMeeting";
 DROP POLICY IF EXISTS "CommitteeMeeting_readable" ON "CommitteeMeeting";
 CREATE POLICY "CommitteeMeeting_tenant_isolation" ON "CommitteeMeeting"
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
+  WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
+
+-- CommitteeReport
+ALTER TABLE "CommitteeReport" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "CommitteeReport" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "CommitteeReport_tenant_isolation" ON "CommitteeReport";
+DROP POLICY IF EXISTS "CommitteeReport_readable" ON "CommitteeReport";
+CREATE POLICY "CommitteeReport_tenant_isolation" ON "CommitteeReport"
   USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
   WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
 
@@ -3135,12 +3576,48 @@ CREATE POLICY "Grievance_tenant_isolation" ON "Grievance"
   USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
   WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
 
+-- GrievanceStep
+ALTER TABLE "GrievanceStep" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "GrievanceStep" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "GrievanceStep_tenant_isolation" ON "GrievanceStep";
+DROP POLICY IF EXISTS "GrievanceStep_readable" ON "GrievanceStep";
+CREATE POLICY "GrievanceStep_tenant_isolation" ON "GrievanceStep"
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
+  WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
+
 -- FacultyRecord
 ALTER TABLE "FacultyRecord" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE "FacultyRecord" FORCE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "FacultyRecord_tenant_isolation" ON "FacultyRecord";
 DROP POLICY IF EXISTS "FacultyRecord_readable" ON "FacultyRecord";
 CREATE POLICY "FacultyRecord_tenant_isolation" ON "FacultyRecord"
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
+  WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
+
+-- TeacherDegree
+ALTER TABLE "TeacherDegree" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "TeacherDegree" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "TeacherDegree_tenant_isolation" ON "TeacherDegree";
+DROP POLICY IF EXISTS "TeacherDegree_readable" ON "TeacherDegree";
+CREATE POLICY "TeacherDegree_tenant_isolation" ON "TeacherDegree"
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
+  WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
+
+-- TeacherPost
+ALTER TABLE "TeacherPost" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "TeacherPost" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "TeacherPost_tenant_isolation" ON "TeacherPost";
+DROP POLICY IF EXISTS "TeacherPost_readable" ON "TeacherPost";
+CREATE POLICY "TeacherPost_tenant_isolation" ON "TeacherPost"
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
+  WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
+
+-- TeacherCredential
+ALTER TABLE "TeacherCredential" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "TeacherCredential" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "TeacherCredential_tenant_isolation" ON "TeacherCredential";
+DROP POLICY IF EXISTS "TeacherCredential_readable" ON "TeacherCredential";
+CREATE POLICY "TeacherCredential_tenant_isolation" ON "TeacherCredential"
   USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
   WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
 
@@ -3209,6 +3686,26 @@ CREATE POLICY "DisclosurePage_readable" ON "DisclosurePage"
   FOR SELECT
   USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ','))
          OR ("publishedAt" IS NOT NULL)
+        );
+
+-- PublicPaper
+ALTER TABLE "PublicPaper" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "PublicPaper" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "PublicPaper_tenant_isolation" ON "PublicPaper";
+DROP POLICY IF EXISTS "PublicPaper_readable" ON "PublicPaper";
+CREATE POLICY "PublicPaper_tenant_isolation" ON "PublicPaper"
+  FOR ALL
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
+  WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
+
+  -- …and one row of this table belonging to ANOTHER school, by the
+  -- predicate below. See GLOBALLY_READABLE in scripts/gen-rls.ts for
+  -- what that predicate opens and why it is safe to open it.
+  -- It is in a SELECT-ONLY policy: readable, never writable.
+CREATE POLICY "PublicPaper_readable" ON "PublicPaper"
+  FOR SELECT
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ','))
+         OR ("takenDownAt" IS NULL)
         );
 
 -- LabBatch
@@ -3665,6 +4162,15 @@ ALTER TABLE "CollegeApprovalPoint" FORCE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "CollegeApprovalPoint_tenant_isolation" ON "CollegeApprovalPoint";
 DROP POLICY IF EXISTS "CollegeApprovalPoint_readable" ON "CollegeApprovalPoint";
 CREATE POLICY "CollegeApprovalPoint_tenant_isolation" ON "CollegeApprovalPoint"
+  USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
+  WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
+
+-- CollegeDate
+ALTER TABLE "CollegeDate" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "CollegeDate" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "CollegeDate_tenant_isolation" ON "CollegeDate";
+DROP POLICY IF EXISTS "CollegeDate_readable" ON "CollegeDate";
+CREATE POLICY "CollegeDate_tenant_isolation" ON "CollegeDate"
   USING ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')))
   WITH CHECK ("schoolId" = ANY (string_to_array(current_setting('app.school_ids', true), ',')));
 

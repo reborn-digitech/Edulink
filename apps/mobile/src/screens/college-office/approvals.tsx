@@ -63,6 +63,11 @@ export function ApprovalsScreen() {
           {query.isPending ? <Loading /> : null}
           {query.isError ? <Failed error={query.error} onRetry={() => void query.refetch()} /> : null}
           {a && view === "running" ? <Running a={a} /> : null}
+          {a?.apprenticeship && view === "running" ? (
+            <Card title={t("aicteSheet.apprenticeTitle")}>
+              <Text>{a.apprenticeship.text}</Text>
+            </Card>
+          ) : null}
           {a && view === "session" ? <Session a={a} /> : null}
         </>
       )}

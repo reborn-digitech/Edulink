@@ -270,7 +270,7 @@ function onlyParent(under: Partial<Record<ParentField, string | null>>): { field
   return named[0]!;
 }
 
-async function assertMayBeNamed(tx: Tx, schoolId: string, membershipId: string): Promise<void> {
+export async function assertMayBeNamed(tx: Tx, schoolId: string, membershipId: string): Promise<void> {
   // Held against a leaving written at the same moment, which takes the leaver's points from them (pointsOfLeaver).
   await tx.$queryRaw`SELECT id FROM "Membership" WHERE id = ${membershipId} AND "schoolId" = ${schoolId} FOR SHARE`;
   const m = await tx.membership.findFirst({ where: { id: membershipId, schoolId, ...HERE, user: { disabledAt: null } }, select: { role: true } });

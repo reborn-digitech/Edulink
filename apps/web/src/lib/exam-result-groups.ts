@@ -8,7 +8,7 @@ import { categoryWords, recordedCategory } from "./category-seat";
 import { analysisReader, LEAST_IN_GROUP } from "./exam-analysis-access";
 import { formCourses } from "./exam-cell";
 import { coursesOf, studentIdsOf, termOf } from "./exam-cell-academics";
-import { examAnalytics, publishedRows, resultsByMarks } from "./exam-cell-marks";
+import { coursesThatTell, examAnalytics, publishedRows, resultsByMarks } from "./exam-cell-marks";
 import { csvFileName, csvLine } from "./exam-cell-rules";
 import { resultsOfYears } from "./final-year-results";
 import { getT } from "./i18n/server";
@@ -35,9 +35,10 @@ const unshown = ({ key, label, appeared }: Count): ResultGroupRow => ({ key, lab
  * The groups of one table with the small ones' results left out, and as many more as it takes that no small one can be
  * worked out from the total and the rest: the next smallest is hidden too while the hidden ones together are fewer than
  * five, or while what they passed together says what a small one passed (all of them, none of them, or it is alone).
+ * `also`: rows of any size that are to be treated as a small one.
  */
-export function hideSmall(rows: readonly Count[]): ResultGroupRow[] {
-  const small = rows.filter((r) => r.appeared < LEAST_IN_GROUP);
+export function hideSmall(rows: readonly Count[], also: ReadonlySet<string> = new Set()): ResultGroupRow[] {
+  const small = rows.filter((r) => r.appeared < LEAST_IN_GROUP || also.has(r.key));
   const hidden = new Set(small);
   const sum = (of: "appeared" | "passed") => [...hidden].reduce((a, r) => a + r[of], 0);
   const told = () => {
@@ -47,6 +48,23 @@ export function hideSmall(rows: readonly Count[]): ResultGroupRow[] {
   const open = rows.filter((r) => !hidden.has(r)).sort((a, b) => a.appeared - b.appeared);
   while (told() && open.length > 0) hidden.add(open.shift()!);
   return rows.map((r) => (hidden.has(r) ? unshown(r) : shown(r)));
+}
+/**
+ * WHERE EVERYBODY PASSED, OR NOBODY DID, the line of all of them says it of each: a small group's result is read off the
+ * total however many rows are hidden. Then the total goes too, and with it every table that adds up to it.
+ */
+export const totalTells = (rows: readonly Count[], also: ReadonlySet<string> = new Set()): boolean => {
+  const passed = rows.reduce((a, r) => a + r.passed, 0);
+  return rows.some((r) => r.appeared < LEAST_IN_GROUP || also.has(r.key)) && (passed === 0 || passed === rows.reduce((a, r) => a + r.appeared, 0));
+};
+/** Whether a group of fewer than five, by programme, gender or category, is among these students. */
+export async function fewAmong(schoolId: string, students: readonly string[]): Promise<boolean> {
+  const where = { schoolId, studentMembershipId: { in: [...new Set(students)] } };
+  const [seats, records] = await Promise.all([db.studentProgramme.findMany({ where, select: { studentMembershipId: true, programmeId: true } }), db.pupilRecord.findMany({ where, select: { studentMembershipId: true, gender: true, category: true } })]);
+  const of = new Map(records.map((r) => [r.studentMembershipId, r]));
+  const seat = new Map(seats.map((s) => [s.studentMembershipId, s.programmeId]));
+  const keys: ((id: string) => string)[] = [(id) => seat.get(id) ?? "", (id) => genderKey(of.get(id)?.gender), (id) => recordedCategory(of.get(id)?.category) ?? NOT_RECORDED];
+  return keys.some((key) => counted([...where.studentMembershipId.in].map((id) => ({ key: key(id), passed: true })), (k) => k, byLabel).some((g) => g.appeared < LEAST_IN_GROUP));
 }
 const wholeOf = (rows: readonly Count[], label: string): ResultGroupRow => hideSmall([{ key: "ALL", label, appeared: rows.reduce((a, r) => a + r.appeared, 0), passed: rows.reduce((a, r) => a + r.passed, 0) }])[0]!;
 
@@ -120,6 +138,7 @@ const inOrder = (keys: readonly string[]) => (a: Count, b: Count) => keys.indexO
 
 const NOT_RECORDED = "NOT_RECORDED";
 const GENDER_KEY: Record<string, TranslationKey> = { F: "placement.genderF", M: "placement.genderM", T: "placement.genderT", [NOT_RECORDED]: "examCell.genderNotOnRecord" };
+const genderKey = (g: string | null | undefined) => (g && Object.hasOwn(GENDER_KEY, g) ? g : NOT_RECORDED);
 const CATEGORY_ORDER = [...SOCIAL_CATEGORIES, "NT", NOT_RECORDED];
 
 const programmeNames = async (schoolId: string, ids: readonly string[]) => new Map((ids.length ? await db.programme.findMany({ where: { schoolId, id: { in: [...new Set(ids)] } }, select: { id: true, code: true, name: true } }) : []).map((p) => [p.id, `${p.code} · ${p.name}`]));
@@ -154,8 +173,11 @@ function tellsOfFew({ sitters, rows }: Term): { few: Set<string>; programmes: Se
 type Asked = { termId: string | null; programmeId?: string };
 async function groupsOf(t: Translate, schoolId: string, read: Term, asked: Asked, { groups, small }: { groups: boolean; small: boolean }): Promise<ResultGroups> {
   const { sitters } = read;
-  const tells = small ? { few: new Set<string>(), programmes: new Set<string>(), whole: false } : tellsOfFew(read);
-  const papers = read.papers.filter((p) => !tells.few.has(p.courseId));
+  // Of a course not listed for its small class (coursesThatTell), who sat it.
+  const unlisted = small || !asked.termId ? new Set<string>() : await coursesThatTell(schoolId, asked.termId, read.rows.satRows);
+  const quietStudents = new Set(read.rows.satRows.filter((r) => unlisted.has(r.courseId)).map((r) => r.studentMembershipId));
+  const tells = { ...(small ? { few: new Set<string>(), programmes: new Set<string>(), whole: false } : tellsOfFew(read)), quiet: quietStudents };
+  const papers = read.papers.filter((p) => !tells.few.has(p.courseId) && !unlisted.has(p.courseId));
   const quiet = (rows: ResultGroupRow[], tell: (key: string) => boolean) => rows.map((r) => (tell(r.key) ? unshown({ ...r, passed: 0 }) : r));
   const term = asked.termId ? await termOf(schoolId, asked.termId) : null;
   const year = term ? Number(term.academicYear.slice(0, 4)) : NaN;
@@ -170,27 +192,29 @@ async function groupsOf(t: Translate, schoolId: string, read: Term, asked: Asked
   const finals = counted(finalists.map((s) => ({ key: s.programmeId, passed: s.passed })), programme, byLabel);
   const all = t("examCell.groupAll");
   const of = new Map(records.map((r) => [r.studentMembershipId, r]));
-  const genderOf = (s: Sitter) => {
-    const g = of.get(s.student)?.gender ?? "";
-    return Object.hasOwn(GENDER_KEY, g) ? g : NOT_RECORDED;
-  };
+  const byGender = groups ? counted(sitters.map((s) => ({ key: genderKey(of.get(s.student)?.gender), passed: s.passed })), (k) => t(GENDER_KEY[k]!), inOrder(["F", "M", "T", NOT_RECORDED])) : [];
+  const byCategory = groups ? counted(sitters.map((s) => ({ key: recordedCategory(of.get(s.student)?.category) ?? NOT_RECORDED, passed: s.passed })), (k) => categoryWords(t, k), inOrder(CATEGORY_ORDER)) : [];
+  // Read by the quality cell: a programme all of whose students passed says it of a small class of a course not listed.
+  const says = new Set(byProgramme.filter((p) => p.passed === p.appeared && sitters.some((s) => s.programmeId === p.key && tells.quiet.has(s.student))).map((p) => p.key));
+  const allTells = tells.whole || totalTells(byProgramme, says) || totalTells(byGender) || totalTells(byCategory);
   const graded = asked.programmeId ? papers.filter((p) => p.programmeId === asked.programmeId) : papers;
   const grades = new Map<string, { papers: number; points: number }>();
   for (const p of graded) grades.set(p.grade, { papers: (grades.get(p.grade)?.papers ?? 0) + 1, points: Math.max(grades.get(p.grade)?.points ?? 0, p.points) });
-  const [whole] = quiet([wholeOf(byProgramme, all)], () => tells.whole) as [ResultGroupRow];
-  const programmes = quiet(hideSmall(byProgramme), (key) => tells.programmes.has(key));
+  const [whole] = quiet([wholeOf(byProgramme, all)], () => allTells) as [ResultGroupRow];
+  const byProgrammeShown = hideSmall(byProgramme, says);
+  const programmes = quiet(byProgrammeShown, (key) => tells.programmes.has(key) || (allTells && !tells.whole));
   // The grades of a few students would say what the tables do not.
-  const few = (asked.programmeId ? hideSmall(byProgramme).find((p) => p.key === asked.programmeId) : wholeOf(byProgramme, all))?.passed === null;
+  const few = (asked.programmeId ? byProgrammeShown.find((p) => p.key === asked.programmeId) : wholeOf(byProgramme, all))?.passed === null || (allTells && !tells.whole);
   return {
     all: whole,
     byProgramme: programmes,
     ...(groups
       ? {
-          byGender: quiet(hideSmall(counted(sitters.map((s) => ({ key: genderOf(s), passed: s.passed })), (k) => t(GENDER_KEY[k]!), inOrder(["F", "M", "T", NOT_RECORDED]))), () => tells.whole),
-          byCategory: quiet(hideSmall(counted(sitters.map((s) => ({ key: recordedCategory(of.get(s.student)?.category) ?? NOT_RECORDED, passed: s.passed })), (k) => categoryWords(t, k), inOrder(CATEGORY_ORDER))), () => tells.whole),
+          byGender: quiet(hideSmall(byGender), () => allTells),
+          byCategory: quiet(hideSmall(byCategory), () => allTells),
         }
       : {}),
-    finalYear: finals.length ? { year: term!.academicYear, all: wholeOf(finals, all), byProgramme: hideSmall(finals) } : null,
+    finalYear: finals.length ? { year: term!.academicYear, all: quiet([wholeOf(finals, all)], () => totalTells(finals))[0]!, byProgramme: hideSmall(finals) } : null,
     grades: few ? [] : [...grades].sort((a, b) => b[1].points - a[1].points || a[0].localeCompare(b[0])).map(([grade, g]) => ({ grade, papers: g.papers, percent: Math.round((g.papers / graded.length) * 1000) / 10 })),
   };
 }

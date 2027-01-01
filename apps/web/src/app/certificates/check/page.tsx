@@ -35,6 +35,8 @@ export default async function CertificateCheckPage({ searchParams }: { searchPar
   const examKind = result && "examKind" in result ? result.examKind : null;
   // The answer speaks as the institution that issued the paper, whoever is checking it.
   const t = await getT(examKind ? "COLLEGE" : result && "place" in result ? result.place : undefined);
+  // Its days are the institution's own: a paper issued at two in the morning was not issued the day before.
+  const zone = (result && "timeZone" in result ? result.timeZone : null) ?? "Asia/Kolkata";
 
   return (
     <main id="main" className="flex min-h-safe flex-col justify-center bg-bg px-4 py-10 sm:px-8">
@@ -103,11 +105,11 @@ export default async function CertificateCheckPage({ searchParams }: { searchPar
                 <dt className="text-fg-muted">{t("certificates.serial")}</dt>
                 <dd className="font-mono text-fg">{result.serial}</dd>
                 <dt className="text-fg-muted">{t("tc.issuedOn")}</dt>
-                <dd className="text-fg">{[result.schoolName, result.issuedAt ? formatDate(new Date(result.issuedAt)) : null].filter(Boolean).join(" · ")}</dd>
+                <dd className="text-fg">{[result.schoolName, result.issuedAt ? formatDate(new Date(result.issuedAt), zone) : null].filter(Boolean).join(" · ")}</dd>
                 {result.revokedAt && (
                   <>
                     <dt className="text-fg-muted">{t("certificates.revoke")}</dt>
-                    <dd className="text-fg">{formatDate(new Date(result.revokedAt))}</dd>
+                    <dd className="text-fg">{formatDate(new Date(result.revokedAt), zone)}</dd>
                   </>
                 )}
               </dl>

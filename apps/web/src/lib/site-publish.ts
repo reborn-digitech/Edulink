@@ -187,7 +187,7 @@ export async function gatherSiteData(schoolId: string, config: SiteConfig, now: 
     const wantGallery = config.gallery.filter((g) => g.consent);
     const pictures = sitePictures(config);
     const postIds = [...new Set([...wantNews, ...wantGallery.map((g) => g.postId), ...pictures.flatMap((p) => (p.picture.postId ? [p.picture.postId] : []))])];
-    const [numbers, faculty, disclosure, posts, principal, events, classes, slots, departments, cycle, siteFiles] = await Promise.all([
+    const [numbers, faculty, disclosure, posts, principal, events, classes, slots, departments, cycle, siteFiles, papersUp] = await Promise.all([
       siteMetrics(schoolId, { board: config.board, foundedYear: config.foundedYear }, now),
       publicFaculty(school.slug, { photos: "always" }),
       db.disclosurePage.findFirst({ where: { schoolId, publishedAt: { not: null } }, select: { id: true } }),
@@ -203,6 +203,7 @@ export async function gatherSiteData(schoolId: string, config: SiteConfig, now: 
         : Promise.resolve([]),
       isModuleOn(schoolId, "ADMISSIONS").then((on) => (on ? db.admissionCycle.findFirst({ where: { schoolId, status: "OPEN" }, orderBy: { createdAt: "desc" }, select: { name: true, opensAt: true, closesAt: true, gradesJson: true } }) : null)),
       db.schoolSiteFile.findMany({ where: { schoolId }, select: { fileId: true, size: true, kind: true } }),
+      db.publicPaper.count({ where: { schoolId, takenDownAt: null } }),
     ]);
     const postById = new Map(posts.map((p) => [p.id, p]));
     const news: SiteNewsItem[] = wantNews.flatMap((id) => {
@@ -239,6 +240,7 @@ export async function gatherSiteData(schoolId: string, config: SiteConfig, now: 
       faculty: faculty.profiles.map((f) => ({ name: f.name, designation: f.designation, department: f.departmentName ?? "", photo: f.photoFileId ? { fileId: f.photoFileId, alt: f.name } : null })),
       appUrl: appUrl(),
       disclosurePublished: Boolean(disclosure),
+      papersUp: papersUp > 0,
       facultyPublished: faculty.profiles.length > 0,
       news,
       gallery,

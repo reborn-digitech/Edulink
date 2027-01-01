@@ -67,7 +67,7 @@ export default async function HodProjectsPage({ searchParams }: { searchParams: 
           </ActionForm>
         </CardBody>
       </Card>
-      <ProjectList projects={projects.projects} t={t} back={back} myMembershipId={ctx.membershipId} />
+      <ProjectList projects={projects.projects} t={t} back={back} myMembershipId={ctx.membershipId} guides={guides} />
       <InternshipStaffList internships={internships.internships} t={t} back={back} canDecide={internships.canDecide} supervisors={guides} rule={internships.rule} ruleKinds={internships.ruleKinds} uncapped={internships.uncapped} paging={internships} locale={locale} kinds={internshipKindsFor(streams)} open={open} />
     </div>
   );

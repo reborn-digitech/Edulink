@@ -10,6 +10,7 @@ import { unwrap } from "@/lib/query";
 import { usePrivateScreen } from "@/lib/private-screen";
 import { useLocale, useT } from "@/lib/i18n";
 import { useRole, useSession } from "@/lib/session";
+import { doctorLine } from "./doctor";
 import { useTheme } from "@/lib/theme";
 import { Chips, Notice } from "../staff/shared";
 import { ChildSwitcher, childQuery, param } from "../family/shared";
@@ -111,6 +112,7 @@ export function FamilyHostelScreen() {
           <Card title={a.hostelName}>
             <Text>{t("hostel.roomBed", { room: a.roomNumber, bed: a.bed })}</Text>
             {a.wardenName ? <Text variant="sm" tone="muted">{t("hostel.wardenIs", { name: a.wardenName })}</Text> : null}
+            {a.doctor ? <Text variant="sm">{doctorLine(a.doctor, t)}</Text> : null}
           </Card>
           <Card title={t("hostel.tonightTitle")}>
             <Text bold tone={d.tonight.status === "ABSENT" ? "danger" : "fg"}>

@@ -218,8 +218,9 @@ function StockTake() {
     mutationFn: async (a: string) => unwrap(await api().post("/api/v1/library/stocktake/seen", { accession: a })),
     onSuccess: (data, a) => {
       set(data);
-      const d = data as { seen: number; total: number };
-      setNotice({ tone: "ok", text: t("library.stockSeen", { accession: a, seen: d.seen, total: d.total }) });
+      const d = libraryStockTakeSchema.parse(data);
+      const left = d.marked?.notCounted;
+      setNotice(left ? { tone: "danger", text: t(`library.stockNotCounted_${left}`, { accession: a }) } : { tone: "ok", text: t("library.stockSeen", { accession: a, seen: d.seen, total: d.total }) });
       setAccession("");
     },
     onError: (e: Error) => setNotice({ tone: "danger", text: e.message }),
@@ -238,6 +239,8 @@ function StockTake() {
             <Button label={t("library.markSeen")} disabled={!accession.trim()} busy={seen.isPending} onPress={() => seen.mutate(accession.trim())} />
           </>
         ) : null}
+        {d.startedAt && d.missing !== undefined ? <Text variant="sm" tone="muted">{t("library.finishMarksMissing")}</Text> : null}
+        {!d.startedAt && d.missing ? <Text variant="sm">{t(d.missing === 1 ? "library.missingNowOne" : "library.missingNow", { count: d.missing })}</Text> : null}
         {d.startedAt && asking ? (
           <Confirm question={t("library.finishStockConfirm", { unseen: Math.max(0, d.total - d.seen) })} confirmLabel={t("library.finishStock")} cancelLabel={t("common.keep")} busy={action.isPending} onConfirm={() => action.mutate("FINISH")} onCancel={() => setAsking(false)} />
         ) : (
@@ -253,6 +256,7 @@ function StockTake() {
       ) : null}
       {d.startedAt && d.unseen.length > 0 ? (
         <Card title={t("library.notSeenYet")}>
+          {d.missing !== undefined && d.total - d.seen > d.unseen.length ? <Text variant="sm" tone="muted">{t("library.unseenMore", { shown: d.unseen.length, total: d.total - d.seen })}</Text> : null}
           {d.unseen.map((c) => (
             <Row key={c.accession} title={`${c.accession} · ${c.title}`} caption={c.rack ? t("library.rackShort", { rack: c.rack }) : undefined} />
           ))}

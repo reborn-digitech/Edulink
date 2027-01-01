@@ -1,8 +1,9 @@
-import type { AcademicsStructure, Offering } from "@edulink/contracts";
+import { NO_CLASS_ROOM_KINDS, type AcademicsStructure, type Offering } from "@edulink/contracts";
 import { ActionForm } from "@/components/ui/action-form";
 import { Button } from "@/components/ui/button";
 import { DateField, SelectField, TextField } from "@/components/ui/field";
 import { saveOfferingAction } from "@/app/(app)/admin/academics/actions";
+import { OfferingOpenFields } from "@/components/academics/offering-open";
 import { EditBox, RemoveEntry } from "@/components/academics/entry-edit";
 import type { Translate } from "@/lib/i18n/dictionary";
 
@@ -44,12 +45,13 @@ export function OfferingForm({ t, s, termId, departmentIds, offering, today }: {
       {offering ? <DateField label={t("academics.fieldTeacherFrom")} name="teacherFrom" defaultValue={today} max={today} hint={t("academics.fieldTeacherFromHint")} /> : null}
       <SelectField label={t("academics.fieldRoom")} name="roomId" defaultValue={offering?.roomId ?? ""}>
         <option value="">{t("academics.none")}</option>
-        {s.rooms.map((r) => <option key={r.id} value={r.id}>{`${r.name} (${r.capacity})`}</option>)}
+        {s.rooms.filter((r) => !NO_CLASS_ROOM_KINDS.includes(r.kind) || r.id === offering?.roomId).map((r) => <option key={r.id} value={r.id}>{`${r.name} (${r.capacity})`}</option>)}
       </SelectField>
       <TextField label={t("academics.fieldLectureHours")} name="lectureHours" type="number" min={0} max={20} defaultValue={offering?.lectureHours ?? 3} />
       <TextField label={t("academics.fieldTutorialHours")} name="tutorialHours" type="number" min={0} max={20} defaultValue={offering?.tutorialHours ?? 0} />
       <TextField label={t("academics.fieldPracticalHours")} name="practicalHours" type="number" min={0} max={20} defaultValue={offering?.practicalHours ?? 2} />
       <TextField label={t("academics.fieldCapacity")} name="capacity" type="number" min={1} max={2000} defaultValue={offering?.capacity ?? undefined} hint={t("academics.fieldCapacityHint")} />
+      <OfferingOpenFields t={t} s={s} offering={offering} />
       <div className="self-end">
         <Button type="submit">{offering ? t("common.save") : t("academics.addOffering")}</Button>
       </div>

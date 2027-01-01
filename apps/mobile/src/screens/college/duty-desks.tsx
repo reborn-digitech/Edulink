@@ -8,6 +8,7 @@ import {
   corpsDeskSchema,
   examSquadDeskSchema,
   labDeskSchema,
+  malpracticeReportedSchema,
   LESSON_GRADES,
   practicalSavedSchema,
   practicalSheetSchema,
@@ -28,7 +29,7 @@ import {
   type TeachingPracticeDesk,
 } from "@edulink/contracts";
 import type { TranslationKey } from "@edulink/i18n";
-import { Button, Card, Empty, Failed, Field, Loading, Row, Screen, Stat, SwitchRow, Text, useToast } from "@/components";
+import { Button, Card, Empty, Failed, Field, Loading, PageTurner, Row, Screen, Stat, SwitchRow, Text, useToast } from "@/components";
 import { api } from "@/lib/api";
 import { unwrap } from "@/lib/query";
 import { useLocale, useT } from "@/lib/i18n";
@@ -264,6 +265,7 @@ export function PracticalsScreen() {
   if (refused) return refused;
   const s = sheet.data;
   const offering = s?.offerings.find((o) => o.offeringId === s.offeringId) ?? null;
+  const writable = s?.writeFor ? s.students.filter((x) => s.writeFor!.includes(x.studentMembershipId)) : (s?.students ?? []);
   const experiments = s ? [...new Set(s.records.map((r) => r.experimentNo))].sort((a, b) => a - b) : [];
   const unsigned = s ? s.records.filter((r) => !r.signed) : [];
   return (
@@ -296,7 +298,7 @@ export function PracticalsScreen() {
           })}
         </Card>
       ) : null}
-      {s && offering && s.canWrite && s.students.length > 0 ? <ExperimentForm key={offering.offeringId} offeringId={offering.offeringId} students={s.students} records={s.records} nextNo={(experiments[experiments.length - 1] ?? 0) + 1} onSaved={() => sheet.refetch()} /> : null}
+      {s && offering && s.canWrite && writable.length > 0 ? <ExperimentForm key={offering.offeringId} offeringId={offering.offeringId} students={writable} records={s.records} nextNo={(experiments[experiments.length - 1] ?? 0) + 1} onSaved={() => sheet.refetch()} /> : null}
       {s && offering && s.canSign && unsigned.length > 0 ? (
         <Card title={t("streamRecords.practicals.signTitle")}>
           <Text variant="sm" tone="muted">
@@ -708,7 +710,8 @@ export function ResearchDeskScreen() {
   const t = useT();
   const { locale } = useLocale();
   const guard = useDeskGuard("RESEARCH_DEAN", "IQAC", ["ADMIN", "PRINCIPAL"]);
-  const desk = useQuery({ queryKey: ["duties", "research"], enabled: guard.holds && guard.on, queryFn: async () => researchDeskSchema.parse(unwrap(await api().get("/api/v1/duties/research"))) });
+  const [page, setPage] = useState(1);
+  const desk = useQuery({ queryKey: page === 1 ? ["duties", "research"] : ["duties", "research", page], enabled: guard.holds && guard.on, queryFn: async () => researchDeskSchema.parse(unwrap(await api().get(page === 1 ? "/api/v1/duties/research" : `/api/v1/duties/research?page=${page}`))) });
   const title = t("duties.research.title");
   const refused = refusal(guard, title, t);
   if (refused) return refused;
@@ -788,6 +791,7 @@ export function ResearchDeskScreen() {
             {d.items.map((i) => (
               <Row key={i.id} title={i.title} caption={[kind(i.detailKind ?? i.kind), String(i.year), i.facultyName, i.amountLakhs !== null ? t("duties.research.lakhsN", { lakhs: i.amountLakhs }) : null, i.retractedOn ? t("papers.retractedOn", { date: formatDateKey(i.retractedOn, locale) }) : null].filter(Boolean).join(" · ")} />
             ))}
+            <PageTurner paging={d.paging} onPage={setPage} />
           </Card>
         </>
       ) : null}
@@ -838,7 +842,10 @@ export function ExamSquadScreen() {
           <Card title={t("duties.examSquad.visitsTitle")}>
             {d.visits.length === 0 ? <Text tone="muted">{t("duties.examSquad.noVisits")}</Text> : null}
             {d.visits.map((v) => (
-              <Row key={v.id} icon="eye" title={t("duties.examSquad.visitLine", { course: v.courseCode, hall: v.hallName ?? "—", when: when(v.at, locale), by: v.byName })} caption={[v.flagged ? t("duties.examSquad.flagged") : t("duties.examSquad.clear"), v.members || null, v.note || null, v.cases ? t("duties.examSquad.casesOpened", { count: v.cases }) : null, v.onCase ? (v.onCase.numbers.length ? t("duties.examSquad.visitOnCaseNumber", { numbers: v.onCase.numbers.join(", ") }) : t("duties.examSquad.visitOnCase")) : null].filter(Boolean).join(" · ")} />
+              <View key={v.id}>
+                <Row icon="eye" title={t("duties.examSquad.visitLine", { course: v.courseCode, hall: v.hallName ?? "—", when: when(v.at, locale), by: v.byName })} caption={[v.flagged ? t("duties.examSquad.flagged") : t("duties.examSquad.clear"), v.members || null, v.note || null, v.cases ? t("duties.examSquad.casesOpened", { count: v.cases }) : null, v.onCase ? (v.onCase.numbers.length ? t("duties.examSquad.visitOnCaseNumber", { numbers: v.onCase.numbers.join(", ") }) : t("duties.examSquad.visitOnCase")) : null, v.takenBack ? (v.takenBack.reason ? t("duties.examSquad.visitTakenBackWhy", { reason: v.takenBack.reason }) : t("duties.examSquad.visitTakenBack")) : null].filter(Boolean).join(" · ")} />
+                {role === "EXAM_CONTROLLER" && v.sessionId && v.seats?.length ? <OpenCase visit={{ id: v.id, sessionId: v.sessionId, scheduleId: v.scheduleId }} seats={v.seats} onOpened={() => desk.refetch()} /> : null}
+              </View>
             ))}
           </Card>
           <Card title={t("duties.examSquad.casesTitle")}>
@@ -853,6 +860,28 @@ export function ExamSquadScreen() {
         </>
       ) : null}
     </Screen>
+  );
+}
+
+/** The member did not say who it was found on: the controller opens the case from the visit, in its words, as on the web, and goes on to its page. */
+function OpenCase({ visit, seats, onOpened }: { visit: { id: string; sessionId: string; scheduleId: string }; seats: { membershipId: string; seatNo: number; name: string }[]; onOpened: () => unknown }) {
+  const t = useT();
+  const [open, setOpen] = useState(false);
+  const [student, setStudent] = useState("");
+  const send = useWrite(
+    async () => malpracticeReportedSchema.parse(unwrap(await api().post(`/api/v1/exam-cell/sessions/${visit.sessionId}/malpractice`, { scheduleId: visit.scheduleId, studentMembershipId: student, squadVisitId: visit.id }))),
+    (made) => {
+      if (made.id) void openWeb(`/exam-cell/unfair-means/${made.id}`);
+      return null;
+    },
+    onOpened,
+  );
+  if (!open) return <Button label={t("duties.examSquad.openCase")} variant="secondary" onPress={() => setOpen(true)} />;
+  return (
+    <>
+      <Chips label={t("duties.examSquad.openCaseFor")} value={student} options={seats.map((s) => ({ value: s.membershipId, label: t("duties.examSquad.seatOf", { seat: s.seatNo, name: s.name }) }))} onChange={setStudent} disabled={send.isPending} />
+      <Button label={t("duties.examSquad.openCase")} busy={send.isPending} disabled={!student} onPress={() => send.mutate(undefined)} />
+    </>
   );
 }
 

@@ -8,6 +8,8 @@ import { audit } from "./audit";
 import { assertModuleOn } from "./modules";
 import { joiningDay } from "./joining-day";
 import { kindSent, onEntry } from "./research-items";
+import { schoolZone } from "./school-zone";
+import { forSchool } from "./tenant-context";
 import type { ActiveContext } from "./session";
 // website-three (17 Oct 2026)
 import { deleteStoredFile, storeFile, UploadError } from "./storage";
@@ -165,7 +167,7 @@ export async function setMyPublicPhoto(ctx: ActiveContext, file: File, consent: 
   try {
     stored = await storeFile(file, { maxBytes: FACULTY_PHOTO_MAX_BYTES });
   } catch (error) {
-    if (error instanceof UploadError) return { ok: false, errorKey: error.key, vars: error.vars };
+    if (error instanceof UploadError) return { ok: false, errorKey: error.key === "refusal.fileTypeUnsupported" ? "facultyPhoto.refuseNotPicture" : error.key, vars: error.vars };
     throw error;
   }
   if (stored.kind !== "image" || stored.mime === "image/gif") {
@@ -223,6 +225,12 @@ export async function takeDownProfileOf(schoolId: string, membershipId: string, 
   // website-three (17 Oct 2026): a page taken down leaves the live website's Faculty page (and its photo) at once.
   if (gone.count > 0) await refreshCollegeSite(schoolId);
   return true;
+}
+
+/** The college's clock, for the day a public page was published: the visitor has no session, so the college is bound for this one read. */
+export async function facultyPagesZone(slug: string): Promise<string> {
+  const page = await db.facultyPublicProfile.findFirst({ where: { schoolSlug: slug }, select: { schoolId: true } });
+  return page ? forSchool(page.schoolId, () => schoolZone(page.schoolId)) : "UTC";
 }
 
 /**

@@ -62,7 +62,7 @@ export function StepList<T extends { code: string; sentence: string; cta: Insigh
       </ol>
       {rest.length ? (
         <details className="mt-2">
-          <summary className="inline-flex min-h-11 cursor-pointer items-center text-sm text-accent-strong">{t("insights.moreRanked", { n: rest.length })}</summary>
+          <summary className="min-h-11 cursor-pointer py-2.5 text-sm text-accent-strong">{t("insights.moreRanked", { n: rest.length })}</summary>
           <ol>
             {rest.map((r) => (
               <Step key={r.code} t={t} sentence={r.sentence} cta={r.cta} role={role} />
@@ -74,9 +74,9 @@ export function StepList<T extends { code: string; sentence: string; cta: Insigh
   );
 }
 
-const when = (iso: string, locale: string) => new Intl.DateTimeFormat(locale === "en" ? "en-IN" : `${locale}-IN`, { day: "numeric", month: "short", hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" }).format(new Date(iso));
+const when = (iso: string, locale: string, zone: string) => new Intl.DateTimeFormat(locale === "en" ? "en-IN" : `${locale}-IN`, { day: "numeric", month: "short", hour: "numeric", minute: "2-digit", timeZone: zone }).format(new Date(iso));
 
-export function LastDone({ t, rows, locale, sinceKey, recompute }: { t: Translate; rows: NaacInsights["lastDone"]; locale: string; sinceKey: "insights.doneSince" | "insights.doneSinceFiling"; recompute?: { cycleId: string; back: string } | null }) {
+export function LastDone({ t, rows, locale, zone, sinceKey, recompute }: { t: Translate; rows: NaacInsights["lastDone"]; locale: string; zone: string; sinceKey: "insights.doneSince" | "insights.doneSinceFiling"; recompute?: { cycleId: string; back: string } | null }) {
   return (
     <section className="space-y-2" aria-labelledby="insights-done">
       <h3 id="insights-done" className="text-sm font-semibold text-fg">
@@ -88,7 +88,7 @@ export function LastDone({ t, rows, locale, sinceKey, recompute }: { t: Translat
         <ul className="space-y-1 text-sm">
           {rows.map((r) => (
             <li key={`${r.action}:${r.at}`} className="flex flex-wrap items-center gap-2">
-              <span>{t("insights.doneLine", { action: r.label, by: r.by ?? "—", at: when(r.at, locale) })}</span>
+              <span>{t("insights.doneLine", { action: r.label, by: r.by ?? "—", at: when(r.at, locale, zone) })}</span>
               <Badge tone={r.sinceCompute ? "warn" : "neutral"} className="max-w-full whitespace-normal">{t(r.sinceCompute ? sinceKey : "insights.doneCounted")}</Badge>
             </li>
           ))}

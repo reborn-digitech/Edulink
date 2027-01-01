@@ -5,7 +5,8 @@ import { formatDateKey } from "@/lib/dates";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ActionForm } from "@/components/ui/action-form";
-import { DateField, TextAreaField, TextField } from "@/components/ui/field";
+import { DateField, TextAreaField } from "@/components/ui/field";
+import { FileField } from "@/components/ui/file-field";
 import { FileLink, Typed } from "@/components/approval-points/point-card";
 import { PointsLink } from "@/components/iqac/filed-facts";
 import { afterVisitAction } from "@/app/(app)/iqac/visits/actions";
@@ -49,7 +50,7 @@ export function AfterVisit({ v, base, t, locale, today, points }: { v: VisitDeta
             <input type="hidden" name="reportOnWas" value={v.reportOn ?? ""} />
             <input type="hidden" name="outcomeWas" value={v.outcome ?? ""} />
             <DateField name="reportOn" label={t("peerVisit.reportOn")} defaultValue={v.reportOn ?? ""} min={v.fromDate} max={today} />
-            {v.reportHeld && !v.reportFileId ? null : <TextField name="report" type="file" label={t("peerVisit.reportFile")} accept="application/pdf,image/*" hint={v.reportFileId ? t("iqac.receiptReplace") : undefined} />}
+            {v.reportHeld && !v.reportFileId ? null : <FileField name="report" label={t("peerVisit.reportFile")} accept="application/pdf,image/*" hint={v.reportFileId ? t("iqac.receiptReplace") : undefined} />}
             <TextAreaField name="outcome" label={t("peerVisit.outcome")} hint={t("peerVisit.outcomeHint")} defaultValue={v.outcome ?? ""} maxLength={1000} className="sm:col-span-2" />
             <div className="sm:col-span-2">
               <Button type="submit" variant="secondary">{t("common.save")}</Button>

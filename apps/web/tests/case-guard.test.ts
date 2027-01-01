@@ -92,22 +92,24 @@ describe("a complaint", () => {
       return (ts.isStringLiteralLike(node) || ts.isTemplateHead(node) || ts.isTemplateMiddleOrTemplateTail(node)) && /"Grievance"/.test(node.text);
     });
     // caseOf names the table in a query's text to hold the complaint while its case is made, and reads its id alone.
+    // So does write of grievance-steps.ts, to hold an ordinary complaint while a step is written: it refuses harassment and ragging before it.
     // caseDetail hands a case to its reader, after openCase has written the opening down.
     // CASE is what party.ts reads of a person's own case for their own page: it is handed to nobody but the complainant and,
     // once their copy has gone out, the person complained of (ownOf); the desk asks for the words of ordinary grievances alone.
+    // readRows hands the ordinary ones, chosen without harassment and ragging, to a confirmed member of the grievance committee whom they are not about.
     // casesExport gives the complainant their own words, in their own download; the CASE of purge.ts is the deletion's, which asks whether there are any left.
-    expect(readers).toEqual(["lib/cases/export.ts casesExport", "lib/cases/party.ts CASE", "lib/cases/purge.ts CASE", "lib/cases/state.ts caseOf", "lib/cases/work.ts caseDetail", "lib/iqac.ts grievanceDesk", "lib/iqac.ts voiceOf"]);
+    expect(readers).toEqual(["lib/cases/export.ts casesExport", "lib/cases/party.ts CASE", "lib/cases/purge.ts CASE", "lib/cases/state.ts caseOf", "lib/cases/work.ts caseDetail", "lib/grievance-committee.ts readRows", "lib/grievance-steps.ts write", "lib/iqac.ts grievanceDesk", "lib/iqac.ts voiceOf"]);
   });
 
   it("is written by the voice page, the desk and the case's own state alone", () => {
     const writers = functionsWith(/grievance/, (node) => /^(create|update|upsert|delete)/.test(onGrievance(node) ?? ""));
-    // The three of iqac.ts write the ordinary grievances and leave harassment and ragging to a case: fileComplaint makes one of
+    // fileGrievance and the steps (grievance-steps.ts, through its one `set`) write the ordinary grievances and leave harassment and ragging to a case: fileComplaint makes one of
     // those in the transaction that makes its case and names its people, and settleComplaint alone changes one from then on.
     // enterCase makes the complaint that came on paper, in the transaction that makes its case, and never changes one;
     // giveAccount puts the account of whoever complained on such a complaint where their name alone was typed, and removePerson
     // takes a wrong one off it; neither writes anything else of it.
     // emptyCase takes its words and its person out, years after the case closed (purge.ts).
-    expect(writers).toEqual(["lib/cases/party.ts fileComplaint", "lib/cases/purge.ts emptyCase", "lib/cases/state.ts settleComplaint", "lib/cases/work.ts enterCase", "lib/cases/work.ts giveAccount", "lib/cases/work.ts removePerson", "lib/iqac.ts actOnGrievance", "lib/iqac.ts escalateMyGrievance", "lib/iqac.ts fileGrievance"]);
+    expect(writers).toEqual(["lib/cases/party.ts fileComplaint", "lib/cases/purge.ts emptyCase", "lib/cases/state.ts settleComplaint", "lib/cases/work.ts enterCase", "lib/cases/work.ts giveAccount", "lib/cases/work.ts removePerson", "lib/grievance-steps.ts set", "lib/iqac.ts fileGrievance"]);
   });
 });
 
@@ -124,8 +126,11 @@ it("every file door asks about a case before it hands over a link or a file", ()
   order("lib/files.ts", "await caseFileFor(fileId, session)", "db.school.findFirst");
   // The door of a published disclosure's letters is open to anybody and asks no session: publicLetterFile alone names its file.
   order("app/api/v1/public/disclosure/[slug]/letters/[letterId]/route.ts", "await publicLetterFile(slug, letterId)", "readStoredFile(fileId)");
+  // Nor does the door of a college's public papers: publicPaperFile alone names its file.
+  order("app/api/v1/public/papers/[paperId]/route.ts", "await publicPaperFile(paperId)", "readStoredFile(paper.fileId)");
+  order("lib/public-papers.ts", "caseFileFor(row.fileId, null))) !== \"NOT_A_CASE_FILE\") return null", "return { fileId: row.fileId");
   order("lib/iqac-filings.ts", "(await caseFileFor(fileId, null)) !== \"NOT_A_CASE_FILE\") return null", "purpose: APPROVAL_FILE_PURPOSE } })) === 1 ? fileId : null");
   // A page or door that hands over a stored file's bytes is one of these.
   const READERS = ["readStoredFile", "readStoredRange", "streamStoredRange", "readStoredVariant"];
-  expect(outside(/StoredFile|StoredRange|StoredVariant/, (code) => READERS.some((name) => code.names.has(name))).filter((path) => path.startsWith("app/"))).toEqual(["app/api/files/[fileId]/route.ts", "app/api/v1/public/disclosure/[slug]/letters/[letterId]/route.ts"]);
+  expect(outside(/StoredFile|StoredRange|StoredVariant/, (code) => READERS.some((name) => code.names.has(name))).filter((path) => path.startsWith("app/"))).toEqual(["app/api/files/[fileId]/route.ts", "app/api/v1/public/disclosure/[slug]/letters/[letterId]/route.ts", "app/api/v1/public/papers/[paperId]/route.ts"]);
 });

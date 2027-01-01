@@ -3,6 +3,7 @@ import { randomBytes } from "node:crypto";
 import type { CertificateIssueInput, CertificateKind, CertificateLayout, CertificateRow, CertificateTemplateSave, CertificateTemplatesView, IssuedCertificateView } from "./certificate-types";
 import { db } from "./db";
 import { institutionKindOf } from "./modules";
+import { schoolZone } from "./school-zone";
 import { forJoinCode, forSchool } from "./tenant-context";
 import { examDocumentByCode } from "./exam-document-check";
 import { consentApplies } from "./student-consent";
@@ -572,7 +573,7 @@ export async function verifyByCode(code: string) {
     // (A3-journeys-21): found by its code alone, named by `examKind`.
     const paper = await examDocumentByCode(clean);
     if (paper && paper.kind && paper.kind !== "HALL_TICKET") {
-      return { valid: paper.valid, kind: null, serial: paper.serial, title: null, schoolName: paper.schoolName, issuedAt: paper.issuedAt, revokedAt: paper.revokedAt, examKind: paper.kind, ...(paper.noDegree ? { noDegree: true as const } : {}) };
+      return { valid: paper.valid, kind: null, serial: paper.serial, title: null, schoolName: paper.schoolName, issuedAt: paper.issuedAt, revokedAt: paper.revokedAt, timeZone: paper.timeZone, examKind: paper.kind, ...(paper.noDegree ? { noDegree: true as const } : {}) };
     }
     return { valid: false, kind: null, serial: null, title: null, schoolName: null, issuedAt: null, revokedAt: null };
   }
@@ -582,14 +583,14 @@ export async function verifyByCode(code: string) {
   } catch {
     schoolName = null;
   }
-  // Signed out, no school's row can be read, so the kind of the place is read as the server, for the paper's words alone.
-  const place = await forSchool(cert.schoolId, () => institutionKindOf(cert.schoolId));
+  // Signed out, no school's row can be read, so the kind of the place and its zone are read as the server, for the paper's words and its days alone.
+  const [place, timeZone] = await forSchool(cert.schoolId, () => Promise.all([institutionKindOf(cert.schoolId), schoolZone(cert.schoolId)]));
   // The KIND'S name, never the filled title: a template's title may read
   // "Bonafide certificate of [[pupil.name]]", and the public check page is
   // for anyone holding the code — a landlord, a bank — who learns the paper
   // is real and nothing about the child. In the paper's own language.
   const kind = cert.kind as CertificateKind;
-  return { valid: !cert.revokedAt, kind, place, serial: cert.serial, title: kindLabel(kind, cert.locale, place), schoolName, issuedAt: cert.issuedAt.toISOString(), revokedAt: cert.revokedAt?.toISOString() ?? null };
+  return { valid: !cert.revokedAt, kind, place, serial: cert.serial, title: kindLabel(kind, cert.locale, place), schoolName, issuedAt: cert.issuedAt.toISOString(), revokedAt: cert.revokedAt?.toISOString() ?? null, timeZone };
 }
 
 const KIND_LABEL_KEY: Record<CertificateKind, TranslationKey> = {

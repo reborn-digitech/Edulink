@@ -169,9 +169,14 @@ export async function deleteAppraisal(ctx: ActiveContext, appraisalId: string): 
 /** What the head has shown me: my own entries marked visible, newest first. */
 export async function myAppraisals(ctx: ActiveContext): Promise<z.infer<typeof myAppraisalsSchema>> {
   const caller = member(ctx);
+  return { items: await notesShownTo(caller.schoolId, caller.membershipId) };
+}
+
+/** The entries a head has shown to this member of staff; their own copy of their data holds them in every role (staff-export.ts). */
+export async function notesShownTo(schoolId: string, staffMembershipId: string): Promise<Entry[]> {
   const [school, rows] = await Promise.all([
-    db.school.findUniqueOrThrow({ where: { id: caller.schoolId }, select: { timezone: true } }),
-    db.staffAppraisal.findMany({ where: { schoolId: caller.schoolId, staffMembershipId: caller.membershipId, visibleToStaff: true }, orderBy: [{ date: "desc" }, { createdAt: "desc" }], select: ENTRY_SELECT, take: 500 }),
+    db.school.findUniqueOrThrow({ where: { id: schoolId }, select: { timezone: true } }),
+    db.staffAppraisal.findMany({ where: { schoolId, staffMembershipId, visibleToStaff: true }, orderBy: [{ date: "desc" }, { createdAt: "desc" }], select: ENTRY_SELECT, take: 500 }),
   ]);
-  return { items: await toEntries(rows, school.timezone) };
+  return toEntries(rows, school.timezone);
 }

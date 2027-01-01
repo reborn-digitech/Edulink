@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { TextAreaField } from "@/components/ui/field";
+import { FileField } from "@/components/ui/file-field";
 import { EmptyState } from "@/components/ui/states";
 import { PageHeader } from "@/components/ui/page-header";
 import { ModuleOff } from "@/components/module-off";
@@ -15,7 +16,8 @@ import { requireRole } from "@/lib/tenancy";
 import { institutionKindOf, isModuleOn } from "@/lib/modules";
 import { isCollegeKind } from "@/lib/institution";
 import { studentStudios } from "@/lib/studio";
-import { formatDateKey } from "@/lib/dates";
+import { dateKeyInZone, formatDateKey } from "@/lib/dates";
+import { schoolZone } from "@/lib/school-zone";
 import { getLocale, getT } from "@/lib/i18n/server";
 import { studioSubmissionAction } from "./actions";
 
@@ -40,7 +42,7 @@ export default async function StudentStudiosPage({ searchParams }: { searchParam
   if (!isCollegeKind(await institutionKindOf(ctx.schoolId))) notFound();
   if (!(await isModuleOn(ctx.schoolId, "ACADEMICS"))) return <ModuleOff page module="ACADEMICS" t={t} college />;
   const params = await searchParams;
-  const d = await studentStudios(ctx);
+  const [d, zone] = await Promise.all([studentStudios(ctx), schoolZone(ctx.schoolId)]);
   const day = (k: string | null) => (k ? formatDateKey(k, { dateStyle: "medium" }, locale) : t("duties.studio.stateUNSET"));
   return (
     <div className="space-y-6">
@@ -77,7 +79,7 @@ export default async function StudentStudiosPage({ searchParams }: { searchParam
                         <>
                           {" · "}
                           <Badge tone={SUB_TONE[mine.state]}>{t(SUBMISSION_STATE_KEY[mine.state])}</Badge>
-                          {mine.submittedAt ? ` · ${t("duties.studio.submittedOn", { when: formatDateKey(mine.submittedAt.slice(0, 10), { dateStyle: "medium" }, locale) })}` : ""}
+                          {mine.submittedAt ? ` · ${t("duties.studio.submittedOn", { when: formatDateKey(dateKeyInZone(new Date(mine.submittedAt), zone), { dateStyle: "medium" }, locale) })}` : ""}
                         </>
                       ) : null}
                     </p>
@@ -92,11 +94,7 @@ export default async function StudentStudiosPage({ searchParams }: { searchParam
                         <input type="hidden" name="studioId" value={s.id} />
                         <input type="hidden" name="stage" value={stage} />
                         <TextAreaField name="note" label={t("duties.studio.fieldNote")} maxLength={1000} rows={3} defaultValue={mine?.note ?? ""} />
-                        <label className="block text-sm font-medium text-fg">
-                          {t("duties.studio.fieldFile")}
-                          <input type="file" name="file" className="mt-1 block min-h-11 w-full text-sm text-fg" />
-                        </label>
-                        <p className="text-sm text-fg-muted">{t("duties.studio.fileHint")}</p>
+                        <FileField label={t("duties.studio.fieldFile")} name="file" hint={t("duties.studio.fileHint")} />
                         <div className="flex flex-wrap gap-2">
                           <Button type="submit" name="intent" value="submit">{t("duties.studio.submit")}</Button>
                           {!mine || mine.state === "DRAFT" ? (

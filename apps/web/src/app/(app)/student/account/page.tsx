@@ -61,7 +61,7 @@ export default async function StudentAccountPage() {
         </CardBody>
       </Card>
       <Card>
-        <CardHeader icon={<DownloadSimpleIcon weight="duotone" className="size-5" />} title={t("exports.myDataTitle")} description={t("exports.myDataBody")} />
+        <CardHeader icon={<DownloadSimpleIcon weight="duotone" className="size-5" />} title={t("exports.myDataTitle")} description={t("exports.collegeDataBody")} />
         <CardBody>
           <Button asChild size="sm" variant="secondary">
             <a href={a.exportPath} download>

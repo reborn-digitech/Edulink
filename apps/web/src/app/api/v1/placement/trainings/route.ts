@@ -1,14 +1,16 @@
-import { trainingDetailSchema, trainingListSchema, trainingSaveSchema } from "@edulink/contracts";
+import { trainingDetailSchema, trainingListSchema, trainingSaveSchema, listPageQuerySchema } from "@edulink/contracts";
 import { requireApiRoles } from "@/lib/api-roles";
 import { createTraining, listTrainings } from "@/lib/soft-skills";
 import { moduleFailure } from "@/lib/rule-refusal";
 import { apiInvalid, ok, readJson } from "@/lib/api-v1";
 
 /** GET /api/v1/placement/trainings — The cell's soft-skills trainings and how many students completed one. */
-export async function GET() {
+export async function GET(request: Request) {
   try {
     const ctx = await requireApiRoles("TPO", "ADMIN", "PRINCIPAL");
-    return ok(trainingListSchema.parse(await listTrainings(ctx)));
+    const parsed = listPageQuerySchema.safeParse(Object.fromEntries(new URL(request.url).searchParams));
+    if (!parsed.success) return apiInvalid(parsed);
+    return ok(trainingListSchema.parse(await listTrainings(ctx, undefined, parsed.data.page)));
   } catch (error) {
     return moduleFailure(error, "api/v1/placement/trainings");
   }

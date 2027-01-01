@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowCounterClockwiseIcon, BankIcon, ChartBarIcon, FileCsvIcon, HandCoinsIcon, ListChecksIcon, PercentIcon, ReceiptIcon, StackIcon, UsersThreeIcon } from "@phosphor-icons/react/ssr";
+import { ArrowCounterClockwiseIcon, BankIcon, ChartBarIcon, FileCsvIcon, FileTextIcon, HandCoinsIcon, ListChecksIcon, PercentIcon, ReceiptIcon, StackIcon, UsersThreeIcon } from "@phosphor-icons/react/ssr";
 import { isCollegeKind } from "@edulink/contracts";
 import { requireRole } from "@/lib/tenancy";
 import { institutionKindOf, isModuleOn } from "@/lib/modules";
@@ -64,6 +64,9 @@ export default async function AccountsPage() {
     { href: "/accounts/no-dues", label: t("collegeOffice.navNoDues"), icon: <ListChecksIcon weight="duotone" className="size-5" />, show: true },
     { href: "/accounts/students", label: t("collegeOffice.navStudents"), icon: <UsersThreeIcon weight="duotone" className="size-5" />, show: true },
     { href: "/accounts/deposits", label: t("collegeOffice.navDeposits"), icon: <HandCoinsIcon weight="duotone" className="size-5" />, show: true },
+    { href: "/accounts/university", label: t("collegeOffice.navUniversity"), icon: <BankIcon weight="duotone" className="size-5" />, show: true },
+    { href: "/accounts/year", label: t("collegeOffice.navYear"), icon: <ChartBarIcon weight="duotone" className="size-5" />, show: true },
+    { href: "/accounts/fee-proposal", label: t("collegeOffice.navProposal"), icon: <FileTextIcon weight="duotone" className="size-5" />, show: true },
     { href: "/admin/fees", label: t("collegeOffice.navFeeLedger"), icon: <ReceiptIcon weight="duotone" className="size-5" />, show: true },
     { href: "/admin/payroll", label: t("collegeOffice.navPayroll"), icon: <BankIcon weight="duotone" className="size-5" />, show: payrollOn },
     { href: "/admin/inventory/purchases", label: t("collegeOffice.navPurchases"), icon: <ReceiptIcon weight="duotone" className="size-5" />, show: inventoryOn },
@@ -81,6 +84,7 @@ export default async function AccountsPage() {
         <StatTile label={t("collegeOffice.tileReceivable")} value={money(receivable, locale)} tone="accent" hint={o.pendingConcessions > 0 ? t(o.pendingConcessions === 1 ? "collegeOffice.tilePendingConcessionsOne" : "collegeOffice.tilePendingConcessions", { n: o.pendingConcessions }) : undefined} />
       </div>
       {o.depositsInFees.demandedPaise > 0 ? <p className="text-sm text-fg-muted" data-testid="deposits-in-fees">{t("collegeOffice.depositsInFees", { demanded: money(o.depositsInFees.demandedPaise, locale), collected: money(o.depositsInFees.collectedPaise, locale) })}</p> : null}
+      {o.universityInFees.demandedPaise > 0 ? <p className="text-sm text-fg-muted" data-testid="university-in-fees">{t("collegeOffice.universityInFees", { demanded: money(o.universityInFees.demandedPaise, locale), collected: money(o.universityInFees.collectedPaise, locale) })}</p> : null}
       <Card>
         <CardBody className="flex flex-wrap gap-2 pt-5">
           {links.filter((l) => l.show).map((l) => (
@@ -192,6 +196,8 @@ export default async function AccountsPage() {
           <StatTile label={t("collegeOffice.sheetSalaries")} value={money(o.incomeExpense.payrollGrossPaise, locale)} />
           <StatTile label={t("collegeOffice.sheetDepositsReceived")} value={money(o.incomeExpense.depositsReceivedPaise, locale)} hint={t("collegeOffice.depositsApart")} />
           <StatTile label={t("collegeOffice.sheetDepositsReturned")} value={money(o.incomeExpense.depositsReturnedPaise, locale)} />
+          <StatTile label={t("collegeOffice.sheetUniversityCollected")} value={money(o.incomeExpense.universityCollectedPaise, locale)} hint={t("collegeOffice.universityApart")} />
+          <StatTile label={t("collegeOffice.sheetUniversityPaidOn")} value={money(o.incomeExpense.universityPaidOnPaise, locale)} />
         </CardBody>
       </Card>
       <Card>

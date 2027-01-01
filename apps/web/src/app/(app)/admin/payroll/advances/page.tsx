@@ -25,7 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
  * stored). Staff ask from their own payslips page.
  */
 export default async function PayrollAdvances({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  const { ctx, t, locale, on } = await payrollGate(true);
+  const { ctx, t, locale, on, zone } = await payrollGate(true);
   if (!on) return <ModuleOff page module="PAYROLL" t={t} />;
   const params = await searchParams;
   const [{ advances }, { staff }] = await Promise.all([listAdvances(ctx), listSalaries(ctx)]);
@@ -49,7 +49,7 @@ export default async function PayrollAdvances({ searchParams }: { searchParams: 
                     <Badge tone={a.status === "REQUESTED" ? "accent" : a.status === "RECORDED" ? "ok" : "neutral"} size="sm">{t(`payroll.advance${a.status}`)}</Badge>
                   </div>
                   <p className="text-xs text-fg-muted">
-                    {formatInZone(new Date(a.createdAt), "Asia/Kolkata", { day: "numeric", month: "short", year: "numeric" }, locale)}
+                    {formatInZone(new Date(a.createdAt), zone, { day: "numeric", month: "short", year: "numeric" }, locale)}
                     {a.status === "RECORDED" ? ` · ${t("payroll.advanceProgress", { instalment: money(a.monthlyRecoveryPaise ?? 0), recovered: money(a.recoveredPaise), outstanding: money(a.outstandingPaise) })}` : ""}
                     {a.decisionNote ? ` · ${a.decisionNote}` : ""}
                   </p>

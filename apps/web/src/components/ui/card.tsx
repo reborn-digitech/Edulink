@@ -27,6 +27,7 @@ export function CardHeader({
   icon,
   className,
   id,
+  wrap = false,
 }: {
   title: ReactNode;
   description?: ReactNode;
@@ -35,6 +36,8 @@ export function CardHeader({
   className?: string;
   /** An anchor a link can open the card at. */
   id?: string;
+  /** For a title only the college's own words complete, a department's name or since when a check runs: it takes more lines, and is never cut. */
+  wrap?: boolean;
 }) {
   // The action wraps beneath the title on a narrow screen rather than
   // squeezing it to a word: a 311px pane once showed "Y…" for "Your lessons"
@@ -51,7 +54,7 @@ export function CardHeader({
           </span>
         )}
         <div className="min-w-0">
-          <h2 className="truncate text-base font-semibold text-fg">{title}</h2>
+          <h2 className={wrap ? "break-words text-base font-semibold text-fg" : "truncate text-base font-semibold text-fg"}>{title}</h2>
           {description && <p className="mt-0.5 text-sm text-fg-muted">{description}</p>}
         </div>
       </div>

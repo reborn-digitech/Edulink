@@ -178,7 +178,8 @@ describe("payroll takes them", () => {
 });
 
 describe("the role, given a login, reaches its own payslips and profile and nothing else", () => {
-  const PERSON = ["/api/v1/me", "/api/v1/account", "/api/v1/auth/", "/api/v1/events", "/api/v1/shared/notifications", "/api/v1/shared/inbox"];
+  // /api/v1/privacy: what a college holds about the person, and what they ask of it; on their own menu (29 December 2026).
+  const PERSON = ["/api/v1/me", "/api/v1/account", "/api/v1/auth/", "/api/v1/events", "/api/v1/shared/notifications", "/api/v1/shared/inbox", "/api/v1/privacy"];
   const PAYSLIPS = ["/api/v1/account/payslips", "/api/v1/account/payslips/statement", "/api/v1/account/payslips/{month}/pdf"];
 
   it("is named by the catalog only on the person's own doors and the three payslip doors", () => {

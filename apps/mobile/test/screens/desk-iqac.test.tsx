@@ -1,6 +1,7 @@
 import { Linking } from "react-native";
 import { fireEvent, screen, waitFor } from "@testing-library/react-native";
 import type { RoleCode } from "@edulink/contracts";
+import { GrievanceBenchScreen } from "@/screens/iqac/bench";
 import { GrievancesDeskScreen } from "@/screens/iqac/grievances";
 import { SurveysDeskScreen } from "@/screens/iqac/surveys";
 import { FilingsDeskScreen } from "@/screens/iqac/filings";
@@ -8,6 +9,8 @@ import { ResearchRegisterScreen } from "@/screens/iqac/research";
 import { PredictorScreen } from "@/screens/iqac/predictor";
 import { FacultyRecordsScreen } from "@/screens/iqac/faculty-records";
 import { FacultyProfileScreen } from "@/screens/iqac/faculty-profile";
+import { screenFor } from "@/lib/links";
+import { menuFor } from "@/lib/nav";
 import { json, me, mountStaff } from "./staff-harness";
 
 const mockRouter = { push: jest.fn(), replace: jest.fn(), back: jest.fn(), params: {} as Record<string, string> };
@@ -21,18 +24,18 @@ const desk = (canAct: boolean, items = [grievance("g1"), grievance("g2", { statu
 describe("the grievance line on the phone (the parity batch, 10 Oct 2026)", () => {
   it("the IQAC reads the month and each grievance, with no act", async () => {
     await mountStaff(<GrievancesDeskScreen />, "IQAC", { "GET /api/v1/iqac/grievances": () => json(desk(false)) }, { me: atCollege("IQAC") });
-    expect(await screen.findByText("Month 2026-10")).toBeTruthy();
+    expect(await screen.findByText("Month October 2026")).toBeTruthy();
     expect(screen.getByText("Open (1)")).toBeTruthy();
     expect(screen.getByText("Resolved (1)")).toBeTruthy();
-    expect(screen.getByText("The office and the principal act on a grievance; the desk reads and counts.")).toBeTruthy();
-    expect(screen.getByText("The committee's response: ZZ retotalled")).toBeTruthy();
+    expect(screen.getByText("The grievance committee, the office and the principal act on a grievance; the desk reads and counts.")).toBeTruthy();
+    expect(screen.getByText("The answer: ZZ retotalled")).toBeTruthy();
     expect(screen.queryByRole("button", { name: /Resolve/ })).toBeNull();
   });
 
   it("the office resolves one with a note", async () => {
     const { calls } = await mountStaff(<GrievancesDeskScreen />, "ADMIN", { "GET /api/v1/iqac/grievances": () => json(desk(true)), "POST /api/v1/iqac/grievances/g1": () => json({ ok: true }) }, { me: atCollege("ADMIN") });
     await fireEvent.press(await screen.findByRole("button", { name: "Resolve: Examinations or marks" }));
-    await fireEvent.changeText(screen.getByLabelText("What the evidence shows"), "ZZ retotalled, two marks added");
+    await fireEvent.changeText(screen.getByLabelText("Your reply or decision, for the student"), "ZZ retotalled, two marks added");
     await fireEvent.press(screen.getByRole("button", { name: "Resolve" }));
     await waitFor(() => expect(calls().find((c) => c.line === "POST /api/v1/iqac/grievances/g1")?.body).toEqual({ action: "RESOLVE", note: "ZZ retotalled, two marks added" }));
     expect(await screen.findByText("Done, and the student is told.")).toBeTruthy();
@@ -49,6 +52,65 @@ describe("the grievance line on the phone (the parity batch, 10 Oct 2026)", () =
     expect(screen.getByText(/within 24 hours/)).toBeTruthy();
     expect(screen.getByText(/Inquiry to end by/)).toBeTruthy();
     expect(screen.getByText("Ragging and harassment are counted apart, because they have time limits and an appeal of their own.")).toBeTruthy();
+  });
+});
+
+describe("a complaint's steps on the phone desk (24 Dec 2026)", () => {
+  const step = (id: string, over: Record<string, unknown> = {}) => ({ id, code: "REPLY", side: "COLLEGE", on: "2026-10-08", forOn: null, forTime: null, note: "ZZ first words", paper: false, decision: false, struck: null, canTakeBack: false, ...over });
+  const mountDesk = (item: Record<string, unknown>) => mountStaff(<GrievancesDeskScreen />, "ADMIN", { "GET /api/v1/iqac/grievances": () => json(desk(true, [grievance("g1", item)])), "POST /api/v1/iqac/grievances/g1": () => json({ ok: true }) }, { me: atCollege("ADMIN") });
+  const sent = (calls: () => { line: string; body?: unknown }[]) => calls().find((c) => c.line === "POST /api/v1/iqac/grievances/g1")?.body;
+
+  it("asks the student a question with its day, and sends back what it read", async () => {
+    const { calls } = await mountDesk({ status: "ACKNOWLEDGED", response: "ZZ first words", hasAccount: true, version: "v1", steps: [step("s1")], question: null, appeal: null, withdrawnOn: null });
+    expect(await screen.findByText("The college's reply \u00b7 08/10/2026")).toBeTruthy();
+    expect(screen.getAllByText(/ZZ first words/)).toHaveLength(1);
+    expect(screen.getByRole("button", { name: "Send a reply: Examinations or marks" })).toBeTruthy();
+    await fireEvent.press(screen.getByRole("button", { name: "Ask the student a question: Examinations or marks" }));
+    await fireEvent.changeText(screen.getByLabelText("Your question"), "ZZ Which paper?");
+    await fireEvent.changeText(screen.getByLabelText("Answer by (you may leave this empty)"), "12/10/2026");
+    await fireEvent.press(screen.getByRole("button", { name: "Ask the student a question" }));
+    await waitFor(() => expect(sent(calls)).toEqual({ action: "ASK", note: "ZZ Which paper?", on: "2026-10-12", version: "v1" }));
+  });
+
+  it("where the grievance committee sits the office sends it the college's comments, and does not decide", async () => {
+    const { calls } = await mountDesk({ status: "ACKNOWLEDGED", open: true, committeeSits: true, aboutAsked: true, closedTo: ["ZZ Prof"], comments: { dueOn: "2026-10-19", sentOn: null, late: false }, hasAccount: true, version: "v1", steps: [], question: null, appeal: null, withdrawnOn: null });
+    expect(await screen.findByText(/The grievance committee decides this one/)).toBeTruthy();
+    expect(screen.getByText("It is about ZZ Prof, and is not shown to them.")).toBeTruthy();
+    expect(screen.getByText("The college's comments must reach the committee by 19/10/2026.")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: /Resolve|Ombudsperson/ })).toBeNull();
+    await fireEvent.press(screen.getByRole("button", { name: "Send the college's comments to the committee: Examinations or marks" }));
+    await fireEvent.changeText(screen.getByLabelText("What the college says about the complaint"), "ZZ The marks were added twice.");
+    await fireEvent.press(screen.getByRole("button", { name: "Send the college's comments to the committee" }));
+    await waitFor(() => expect(sent(calls)).toEqual({ action: "COMMENTS", note: "ZZ The marks were added twice.", fileId: null, version: "v1" }));
+  });
+
+  it("types a hearing after an appeal, and only what comes next is offered", async () => {
+    const { calls } = await mountDesk({ status: "ESCALATED", version: "v2", steps: [step("s2", { code: "APPEAL", side: "STUDENT", note: "ZZ why" })], question: null, withdrawnOn: null, appeal: { dueOn: "2026-11-07", late: false, orderOn: null, compliedOn: null } });
+    expect(await screen.findByText("The Ombudsperson aims to decide by 07/11/2026, thirty days from the appeal.")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: /Resolve|carried out/ })).toBeNull();
+    await fireEvent.press(screen.getByRole("button", { name: "Enter a hearing: Examinations or marks" }));
+    await fireEvent.changeText(screen.getByLabelText("Where it is, and what the Ombudsperson's letter asks"), "ZZ Room 4");
+    // A hearing without its day is not sent.
+    expect(screen.getByRole("button", { name: "Enter a hearing" })).toBeDisabled();
+    await fireEvent.changeText(screen.getByLabelText("Day of the hearing"), "20/10/2026");
+    await fireEvent.changeText(screen.getByLabelText("Hour, if it is given"), "11:30");
+    await fireEvent.press(screen.getByRole("button", { name: "Enter a hearing" }));
+    await waitFor(() => expect(sent(calls)).toEqual({ action: "APPEAL_HEARING", note: "ZZ Room 4", on: "2026-10-20", time: "11:30", fileId: null, version: "v2" }));
+  });
+
+  it("takes a wrong decision back with a reason, and leaves a withdrawn complaint alone", async () => {
+    const { calls } = await mountDesk({ status: "RESOLVED", response: "ZZ first words", steps: [step("s3", { decision: true, canTakeBack: true })], question: null, appeal: null, withdrawnOn: null });
+    await fireEvent.press(await screen.findByRole("button", { name: "Take this back" }));
+    expect(screen.getByRole("button", { name: "Take it back" })).toBeDisabled();
+    await fireEvent.changeText(screen.getByLabelText("Why"), "ZZ wrong student");
+    await fireEvent.press(screen.getByRole("button", { name: "Take it back" }));
+    await waitFor(() => expect(sent(calls)).toEqual({ action: "TAKE_BACK", stepId: "s3", note: "ZZ wrong student" }));
+  });
+
+  it("says that a complaint is withdrawn, and offers nothing on it", async () => {
+    await mountDesk({ status: "RESOLVED", steps: [step("s4", { code: "WITHDRAWN", side: "STUDENT", note: "" })], question: null, appeal: null, withdrawnOn: "2026-10-08" });
+    expect(await screen.findByText("Withdrawn")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: /: Examinations or marks/ })).toBeNull();
   });
 });
 
@@ -380,7 +442,7 @@ describe("the predictor, the faculty records and a teacher's public page on the 
     const record = (id: string, name: string, complete = true) => ({ membershipId: id, name, role: "FACULTY", designation: "ASSISTANT_PROFESSOR", appointment: "REGULAR", highestQualification: "PHD", netSetQualified: true, experienceYears: 8, joinedOn: "2018-07-01", departmentId: null, apaarFacultyId: null, panLast4: "1234", apiScore: 310, experienceBeforeYears: 2, apiScoreInputs: { teaching: 100, research: 110, service: 100 }, fdps: 3, publications: 7, complete });
     await mountStaff(<FacultyRecordsScreen />, "IQAC", { "GET /api/v1/iqac/faculty-records": () => json({ items: [record("m1", "ZZ Dr Anita"), record("m2", "ZZ Dr Bhushan", false)], canEdit: false, ratio: { students: 420, fullTime: 21 } }) }, { me: atCollege("IQAC") });
     expect(await screen.findByText("420 students to 21 full-time teachers")).toBeTruthy();
-    expect(screen.getAllByText(/Assistant professor · Regular · Ph.D. · NET\/SET · 8 years · API 310 · Publications: 7 · FDPs: 3/).length).toBe(2);
+    expect(screen.getAllByText(/Assistant professor · Regular · Ph.D. · NET\/SET · 8 years · API 310 · Publications: 7 · FDPs of five days or more: 3/).length).toBe(2);
     expect(screen.queryByText(/1234/)).toBeNull();
     expect(screen.getByText("Incomplete")).toBeTruthy();
     await fireEvent.changeText(screen.getByLabelText("Search"), "bhushan");
@@ -408,5 +470,60 @@ describe("the predictor, the faculty records and a teacher's public page on the 
     await fireEvent.press(screen.getAllByRole("button", { name: "Take it down" })[0]!);
     await waitFor(() => expect(calls().filter((c) => c.line === "POST /api/v1/faculty/profile").length).toBe(2));
     expect(await screen.findByText("Your page is down.")).toBeTruthy();
+  });
+});
+
+describe("the grievance committee works a complaint on the phone (24 December 2026)", () => {
+  const LIST = "GET /api/v1/iqac/grievances/committee";
+  const SEND = "POST /api/v1/iqac/grievances/g1/committee";
+  const maySit = ["Prof", "Asha", "Ravi"].map((n, i) => ({ memberId: `m${i}`, name: `ZZ ${n}`, seat: i === 0 ? "CHAIR" : "TEACHER" }));
+  const mine = (over: Record<string, unknown> = {}) => ({ ...grievance("g1", { kind: "OTHER", kindExact: "REFUND", by: "Name withheld", open: true, committeeSits: true, hasAccount: true, version: "v1", steps: [], question: null, appeal: null, withdrawnOn: null }), maySit, copyOwed: false, ...over });
+  const list = (items: unknown[]) => ({ items, needed: 3, older: 0 });
+  const mount = (items: unknown[], next: unknown[] = items) => mountStaff(<GrievanceBenchScreen />, "FACULTY", { [LIST]: () => json(list(items)), [SEND]: () => json(list(next)) }, { me: { ...atCollege("FACULTY"), grievanceSeat: true } });
+
+  it("fixes a hearing with its hour, and makes the report with the members who sat", async () => {
+    const { calls } = await mount([mine()], [mine({ open: false, status: "RESOLVED" })]);
+    expect(await screen.findByText("Fees not given back")).toBeTruthy();
+    await fireEvent.press(screen.getByRole("button", { name: "Fix a hearing" }));
+    await fireEvent.changeText(screen.getByLabelText("Where it is, and what to bring"), "ZZ Room 4");
+    await fireEvent.changeText(screen.getByLabelText("Day of the hearing"), "20/10/2030");
+    // A notice without its hour is not sent.
+    expect(screen.getByRole("button", { name: "Send the notice" })).toBeDisabled();
+    await fireEvent.changeText(screen.getByLabelText("Hour"), "11:30");
+    await fireEvent.press(screen.getByRole("button", { name: "Send the notice" }));
+    await waitFor(() => expect(calls().find((c) => c.line === SEND)?.body).toEqual({ action: "HEARING_NOTICE", note: "ZZ Room 4", on: "2030-10-20", time: "11:30", fileId: null, version: "v1" }));
+    expect(await screen.findByText("Saved.")).toBeTruthy();
+    // Decided meanwhile: nothing more is offered.
+    expect(screen.queryByRole("button", { name: "Make the committee's report" })).toBeNull();
+  });
+
+  it("a report needs somebody ticked, and says how many must have sat", async () => {
+    const { calls } = await mount([mine()]);
+    await fireEvent.press(await screen.findByRole("button", { name: "Make the committee's report" }));
+    expect(screen.getByText("Fewest members who must have sat, a student member not counted: 3.")).toBeTruthy();
+    expect(screen.getByText(/No hearing is entered yet/)).toBeTruthy();
+    await fireEvent.changeText(screen.getByLabelText("What the committee found, what it decides, and why"), "ZZ Pay it back.");
+    expect(screen.getByRole("button", { name: "Send the report and decide" })).toBeDisabled();
+    for (const name of ["ZZ Prof", "ZZ Asha", "ZZ Ravi"]) await fireEvent.press(screen.getByRole("checkbox", { name: new RegExp(name) }));
+    await fireEvent.press(screen.getByRole("button", { name: "Send the report and decide" }));
+    await waitFor(() => expect(calls().find((c) => c.line === SEND)?.body).toEqual({ action: "REPORT", note: "ZZ Pay it back.", memberIds: ["m0", "m1", "m2"], fileId: null, version: "v1" }));
+  });
+
+  it("with too few members free it says who decides, and offers no report", async () => {
+    await mount([mine({ committeeSits: false })]);
+    expect(await screen.findByText(/Too few members can sit on this complaint for a report/)).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Enter a hearing that was held" })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Make the committee's report" })).toBeNull();
+  });
+
+  it("says when nothing waits, and when the seat has ended; the menu has it for a seat alone", async () => {
+    const none = await mount([]);
+    expect(await screen.findByText("No complaint is before you")).toBeTruthy();
+    await none.unmount();
+    await mountStaff(<GrievanceBenchScreen />, "FACULTY", { [LIST]: () => json({ error: "Nothing here", code: "NOT_FOUND" }, 404) }, { me: atCollege("FACULTY") });
+    expect(await screen.findByText("You do not sit on the grievance committee")).toBeTruthy();
+    const lines = (seat: boolean, modules = ["ACADEMICS", "IQAC"]) => menuFor("FACULTY", modules, [], [], undefined, true, [], [], seat).flatMap((g) => g.items.map((i) => i.labelKey));
+    expect([lines(true), lines(false), lines(true, ["ACADEMICS"])].map((x) => x.includes("iqac.navBench"))).toEqual([true, false, false]);
+    expect(screenFor("/iqac/grievances/committee")).toEqual({ pathname: "/(app)/iqac-bench" });
   });
 });

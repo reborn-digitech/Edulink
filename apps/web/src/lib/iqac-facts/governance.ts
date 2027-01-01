@@ -11,7 +11,7 @@ export const governance = factGroup("governance", ["auditOptions", "qaOptions", 
   const times = { gte: zonedStartOfDay(c.windowFrom, c.zone), lt: zonedStartOfDay(addDaysToKey(c.windowTo, 1), c.zone) };
   const first = { take: 1, select: { id: true } } as const;
   const [meetings, rankings, run] = await Promise.all([
-    db.committeeMeeting.findMany({ where: { schoolId: c.schoolId, at: days, committee: { kind: "IQAC" } }, select: { id: true, at: true, committee: { select: { name: true } } } }),
+    db.committeeMeeting.findMany({ where: { schoolId: c.schoolId, state: null, at: days, committee: { kind: "IQAC" } }, select: { id: true, at: true, committee: { select: { name: true } } } }),
     // The window's own years (DS-10, 6 Oct 2026): a NIRF filed for a later year never counts toward an earlier AQAR.
     // Taking part is filing it: a sheet that is only drafted here has not reached the ranking.
     db.collegeFiling.findMany({ where: { schoolId: c.schoolId, kind: "NIRF", status: "FILED", year: { gte: c.years[0]!, lte: c.years[c.years.length - 1]! } }, select: { id: true, year: true } }),
@@ -21,7 +21,7 @@ export const governance = factGroup("governance", ["auditOptions", "qaOptions", 
       select: {
         staffAttendance: { where: { dateKey: days }, ...first },
         leaveRequests: { where: { fromDateKey: days }, ...first },
-        lectures: { where: { dateKey: days, attendance: { some: {} } }, ...first },
+        lectures: { where: { dateKey: days, cancelledAt: null, attendance: { some: {} } }, ...first },
         feePayments: { where: { status: "PAID", paidAt: times }, ...first },
         payrollRuns: { where: { month: { gte: c.windowFrom.slice(0, 7), lte: c.windowTo.slice(0, 7) }, lockedAt: { not: null } }, ...first },
         collegeApplications: { where: { createdAt: times }, ...first },

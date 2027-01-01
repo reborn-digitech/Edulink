@@ -4,7 +4,7 @@ import { isCollegeKind, LIBRARY_ERESOURCE_KINDS } from "@edulink/contracts";
 import { requireRole } from "@/lib/tenancy";
 import { institutionKindOf, isModuleOn } from "@/lib/modules";
 import { listEResources } from "@/lib/college-campus";
-import { getT } from "@/lib/i18n/server";
+import { getLocale, getT } from "@/lib/i18n/server";
 import type { Translate } from "@/lib/i18n/dictionary";
 import { PageHeader } from "@/components/ui/page-header";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
@@ -15,7 +15,8 @@ import { SelectField, TextField } from "@/components/ui/field";
 import { ActionForm } from "@/components/ui/action-form";
 import { ModuleOff } from "@/components/module-off";
 import { NotCollege } from "@/components/college-office/parts";
-import { DeskFrame } from "@/components/library/desk";
+import { DeskFrame, viewerOf } from "@/components/library/desk";
+import { MembershipLine } from "@/components/library/eresource-membership";
 import { EResourceList, eResourceOpenHref } from "@/components/library/eresources";
 import { eResourceSaveAction } from "../actions";
 
@@ -25,7 +26,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /** The library's own people (owner-batch-item9): the desk adds and corrects; the head reads the list and its opens. */
-const DESK = ["LIBRARIAN", "ADMIN", "PRINCIPAL"] as const;
+const DESK = ["LIBRARIAN", "ADMIN", "PRINCIPAL", "IQAC"] as const;
 
 /**
  * A college's e-resources for its members (campaign 2026-10-04, G-3): a
@@ -45,12 +46,13 @@ export default async function EResourcesPage() {
   const ctx = await requireRole("STUDENT", "FACULTY", "HOD", ...DESK);
   const [t, kind] = await Promise.all([getT(), institutionKindOf(ctx.schoolId)]);
   if ((DESK as readonly string[]).includes(ctx.role)) {
+    const viewer = viewerOf(ctx.role, kind);
     const on = await isModuleOn(ctx.schoolId, "LIBRARY");
-    if (!on) return <DeskFrame t={t} on={false} current="eresources" title={t("collegeOffice.eResourcesTitle")}>{null}</DeskFrame>;
+    if (!on) return <DeskFrame viewer={viewer} t={t} on={false} current="eresources" title={t("collegeOffice.eResourcesTitle")}>{null}</DeskFrame>;
     const { items } = await listEResources(ctx);
     return (
-      <DeskFrame t={t} on current="eresources" title={t("collegeOffice.eResourcesTitle")} description={t("schoolForms.eresDeskIntro")}>
-        <EResourceDesk items={items} t={t} canWrite={ctx.role !== "PRINCIPAL"} />
+      <DeskFrame viewer={viewer} t={t} on current="eresources" title={t("collegeOffice.eResourcesTitle")} description={t(ctx.role === "LIBRARIAN" || ctx.role === "ADMIN" ? "schoolForms.eresDeskIntro" : "schoolForms.eresDeskIntroRead")}>
+        <EResourceDesk items={items} t={t} locale={await getLocale()} canWrite={ctx.role === "LIBRARIAN" || ctx.role === "ADMIN"} />
       </DeskFrame>
     );
   }
@@ -78,7 +80,7 @@ const KindOptions = ({ t }: { t: Translate }) => (
 );
 
 /** The desk's list: each e-resource with its kind, its link, how often it was opened, an open and (for the desk) a correction. */
-function EResourceDesk({ items, t, canWrite }: { items: readonly DeskItem[]; t: Translate; canWrite: boolean }) {
+function EResourceDesk({ items, t, locale, canWrite }: { items: readonly DeskItem[]; t: Translate; locale: string; canWrite: boolean }) {
   const back = "/library/e-resources";
   return (
     <>
@@ -105,6 +107,7 @@ function EResourceDesk({ items, t, canWrite }: { items: readonly DeskItem[]; t: 
                         {[t(`collegeOffice.ekind${e.kind}`), (e.clicks === 1 ? t("schoolForms.eresOpenedTimesOne", { n: 1 }) : t("schoolForms.eresOpenedTimes", { n: e.clicks }))].join(" · ")}
                       </p>
                       <p className="break-all text-xs text-fg-subtle">{e.url}</p>
+                      {e.membership ? <MembershipLine resource={e} t={t} locale={locale} /> : null}
                     </div>
                     {e.active ? (
                       <Button asChild variant="secondary" size="sm">
@@ -118,7 +121,7 @@ function EResourceDesk({ items, t, canWrite }: { items: readonly DeskItem[]; t: 
                   </div>
                   {canWrite ? (
                     <details>
-                      <summary className="inline-flex min-h-11 cursor-pointer items-center text-sm font-medium text-accent-strong hover:underline">
+                      <summary className="min-h-11 cursor-pointer py-2.5 text-sm font-medium text-accent-strong">
                         {t("schoolForms.eresCorrect")}
                         <span className="sr-only">: {e.name}</span>
                       </summary>

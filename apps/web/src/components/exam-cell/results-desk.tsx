@@ -35,7 +35,7 @@ export function ResultDaysCard({ t, sessionId, days, canWrite, back }: { t: Tran
   );
 }
 
-export function WithheldCard({ t, locale, session, held, back }: { t: Translate; locale: string; session: { id: string; status: string }; held: ExamWithheldView; back: string }) {
+export function WithheldCard({ t, locale, zone, session, held, back }: { t: Translate; locale: string; zone: string; session: { id: string; status: string }; held: ExamWithheldView; back: string }) {
   const label = (o: ExamWithheldView["others"][number]) => (o.waiting.length > 0 ? t("examCell.holdWaits", { name: who(o), courses: o.waiting.join(", ") }) : o.undecided ? t("examCell.holdCase", { name: who(o) }) : who(o));
   const mayHold = held.canWrite && session.status !== "DRAFT" && session.status !== "FORMS" && held.others.length + held.standing.length > 0;
   return (
@@ -47,7 +47,7 @@ export function WithheldCard({ t, locale, session, held, back }: { t: Translate;
           <div key={h.studentMembershipId} className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <p className="font-medium">{who(h)}</p>
-              <p className="text-fg-muted">{[t(HELD_REASON_KEY[h.reason]), t("examCell.heldSince", { date: day(h.heldAt, locale) }), h.note].filter(Boolean).join(" · ")}</p>
+              <p className="text-fg-muted">{[t(HELD_REASON_KEY[h.reason]), t("examCell.heldSince", { date: day(h.heldAt, locale, zone) }), h.note].filter(Boolean).join(" · ")}</p>
             </div>
             {held.canWrite ? (
               <ActionForm action={releaseResultAction}>
@@ -115,7 +115,7 @@ function WhosePapers({ t, papers, total }: { t: Translate; papers: MissedLine[];
   );
   return papers.length > WHOSE_SHOWN ? (
     <details>
-      <summary className="flex min-h-11 cursor-pointer items-center text-accent-strong">{t("examCell.missedWhose")}</summary>
+      <summary className="min-h-11 cursor-pointer py-2.5 text-accent-strong">{t("examCell.missedWhose")}</summary>
       {list}
     </details>
   ) : (

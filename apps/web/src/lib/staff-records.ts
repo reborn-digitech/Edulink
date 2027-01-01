@@ -1,4 +1,4 @@
-import { COLLEGE_APPOINTED_SUBJECTS, STAFF_APPOINTED_SUBJECTS, isCollegeKind } from "@edulink/contracts";
+import { COLLEGE_APPOINTED_SUBJECTS, STAFF_APPOINTED_SUBJECTS, STAFF_GROUPS, isCollegeKind } from "@edulink/contracts";
 import "server-only";
 import { PUPIL_CATEGORIES } from "@edulink/contracts";
 import { db } from "./db";
@@ -12,6 +12,8 @@ import { birthdateBeforeFloor } from "./birthdate-rules";
 import type { TranslationKey } from "./i18n/dictionary";
 import { closedDayKeys, listHolidays } from "./holidays";
 import { carryJoiningDay, joiningDay } from "./joining-day";
+import { lockTeacher, settleRecord } from "./teacher-history-record";
+import { TEACHERS_LIST_ROLES } from "./on-the-rolls";
 
 /**
  * Staff records, and the leave balance that falls out of them.
@@ -76,6 +78,8 @@ export type StaffRecordView = {
   appointedSubject: string | null;
   /** The person's own starting time at a college, minutes from midnight; null reads the college's. */
   checkInMinute?: number | null;
+  /** The national survey's group of somebody at a college who does not teach; absent for a teacher and at a school. */
+  staffGroup?: string | null;
 };
 
 export type StaffRecordInput = {
@@ -94,6 +98,8 @@ export type StaffRecordInput = {
   appointedSubject?: string | null;
   /** Left out, it stays as it stands: a phone in use sends none. */
   checkInMinute?: number | null;
+  /** Left out, it stays as it stands too. */
+  staffGroup?: string | null;
 };
 
 /** The portal's own codes, so a filing needs no translation: UDISE+ DCF 2024-25 §3.2. */
@@ -119,10 +125,10 @@ export type LeaveBalance = {
 };
 
 function empty(membershipId: string): StaffRecordView {
-  return { membershipId, staffNumber: null, designation: null, qualification: null, joinedOnKey: null, birthdateKey: null, serviceJoinedOnKey: null, leaveDaysPerYear: null, gender: null, socialCategory: null, academicQualification: null, professionalQualification: null, appointmentType: null, appointedSubject: null, checkInMinute: null };
+  return { membershipId, staffNumber: null, designation: null, qualification: null, joinedOnKey: null, birthdateKey: null, serviceJoinedOnKey: null, leaveDaysPerYear: null, gender: null, socialCategory: null, academicQualification: null, professionalQualification: null, appointmentType: null, appointedSubject: null, checkInMinute: null, staffGroup: null };
 }
 
-function view(row: { membershipId: string; staffNumber: string | null; designation: string | null; qualification: string | null; joinedOn: Date | null; birthdate: Date | null; serviceJoinedOn: Date | null; leaveDaysPerYear: number | null; gender: string | null; socialCategory: string | null; academicQualification: string | null; professionalQualification: string | null; appointmentType: string | null; appointedSubject: string | null; checkInMinute: number | null }): StaffRecordView {
+function view(row: { membershipId: string; staffNumber: string | null; designation: string | null; qualification: string | null; joinedOn: Date | null; birthdate: Date | null; serviceJoinedOn: Date | null; leaveDaysPerYear: number | null; gender: string | null; socialCategory: string | null; academicQualification: string | null; professionalQualification: string | null; appointmentType: string | null; appointedSubject: string | null; checkInMinute: number | null; staffGroup: string | null }): StaffRecordView {
   return {
     membershipId: row.membershipId,
     staffNumber: row.staffNumber,
@@ -139,6 +145,7 @@ function view(row: { membershipId: string; staffNumber: string | null; designati
     appointmentType: row.appointmentType,
     appointedSubject: row.appointedSubject,
     checkInMinute: row.checkInMinute,
+    staffGroup: row.staffGroup,
   };
 }
 
@@ -164,12 +171,13 @@ export async function staffRecordFor(ctx: ActiveContext, membershipId: string): 
   if (!own && !office) return null;
   const member = await db.membership.findFirst({
     where: { id: membershipId, schoolId: ctx.schoolId, role: { in: [...SCHOOL_STAFF_ROLES] } },
-    select: { id: true, school: { select: { kind: true } }, staffRecord: true, facultyRecord: { select: { designation: true, joinedOn: true } } },
+    select: { id: true, role: true, school: { select: { kind: true } }, staffRecord: true, facultyRecord: { select: { designation: true, joinedOn: true } } },
   });
   if (!member) return null;
   const record = member.staffRecord ? view(member.staffRecord) : empty(member.id);
   // A school has one starting time for everybody, so its answer is as it was.
   if (!isCollegeKind(member.school.kind)) delete record.checkInMinute;
+  if (!isCollegeKind(member.school.kind) || TEACHERS_LIST_ROLES.includes(member.role)) delete record.staffGroup;
   // A staff record with no joining day reads the faculty record's; with one of its own it shows its own, also where the two differ.
   return member.facultyRecord ? { ...record, joinedOnKey: record.joinedOnKey ?? joiningDay(member.facultyRecord.joinedOn, null), facultyRecord: member.facultyRecord } : record;
 }
@@ -219,6 +227,9 @@ export async function setStaffRecord(
   };
   const start = input.checkInMinute;
   if (start != null && (!college || !Number.isInteger(start) || start < 0 || start > 1439)) bad.hit = true;
+  // The survey's groups are of those who do not teach: a teacher stands in its list of teachers.
+  const staffGroup = input.staffGroup === undefined ? undefined : pick(input.staffGroup, STAFF_GROUPS, bad);
+  if (staffGroup && (!college || TEACHERS_LIST_ROLES.includes(member.role))) bad.hit = true;
   if (bad.hit) return { ok: false, errorKey: "staff.badCode" };
   const data = {
     ...coded,
@@ -230,11 +241,15 @@ export async function setStaffRecord(
     serviceJoinedOn: input.serviceJoinedOnKey ? new Date(`${input.serviceJoinedOnKey}T00:00:00.000Z`) : null,
     leaveDaysPerYear: days ?? null,
     ...(start === undefined ? {} : { checkInMinute: start }),
+    ...(staffGroup === undefined ? {} : { staffGroup }),
   };
   const carried = await db.$tenantTransaction(async (raw) => {
     const tx = raw as typeof db;
+    if (college) await lockTeacher(tx, schoolId, member.id);
     const both = await carryJoiningDay(tx, { schoolId, membershipId: member.id }, "STAFF", input.joinedOnKey || null);
     await tx.staffRecord.upsert({ where: { membershipId: member.id }, create: { schoolId, membershipId: member.id, ...data }, update: data });
+    // A college teacher's confirmed posts count up to the joining day, which may just have changed.
+    if (college) await settleRecord(tx, member.id);
     return both;
   });
   if (start !== undefined && start !== (member.staffRecord?.checkInMinute ?? null)) {

@@ -12,14 +12,17 @@ import { ModuleOff } from "@/components/module-off";
 import { OfficeTop } from "@/components/academics/parts";
 import { filterParams, seatFilterOf, StudentFinder } from "@/components/academics/student-finder";
 import { againText, AttendAgainCard } from "@/components/academics/attend-again";
+import { NotRegisteredCard } from "@/components/academics/not-registered";
+import { OutsideHeads } from "@/components/academics/outside-heads";
 import { RegistrationForm } from "@/components/academics/registration-form";
 import { academicsSettings, academicsStructure, listSeats } from "@/lib/academics";
-import { ATTEND_AGAIN_PAGE, attendAgainList, listLateRegistrations, registrationView } from "@/lib/academics-registration";
+import { outsideCourses } from "@/lib/academics-credits";
+import { ATTEND_AGAIN_PAGE, attendAgainList, listLateRegistrations, notRegistered, registrationView } from "@/lib/academics-registration";
 import { isoToDisplayDate } from "@/lib/dates";
 import type { Translate } from "@/lib/i18n/dictionary";
 import { getT } from "@/lib/i18n/server";
 import { academicsGate, one, type SearchParams } from "../shared";
-import { askLateAction, decideLateAction, registerOnBehalfAction } from "../actions";
+import { askLateAction, decideLateAction, registerOnBehalfAction, withdrawOnBehalfAction } from "../actions";
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getT())("academics.tabRegistration") };
@@ -35,7 +38,7 @@ function AttendAgainListCard({ t, list, canEdit }: { t: Translate; list: Awaited
   const to = from + list.items.length - 1;
   const pages = Math.ceil(list.total / ATTEND_AGAIN_PAGE);
   return (
-    <Card>
+    <Card id="again" className="scroll-mt-24">
       <CardHeader icon={<ArrowCounterClockwiseIcon weight="duotone" className="size-5" />} title={t("academics.againListTitle")} description={t("academics.againListBody")} />
       <CardBody>
         {list.items.length === 0 ? (
@@ -59,14 +62,14 @@ function AttendAgainListCard({ t, list, canEdit }: { t: Translate; list: Awaited
             ))}
           </ul>
         )}
-        <Pager page={list.page} pages={pages} from={from} to={to} total={list.total} hrefFor={(page) => `/admin/academics/registration?again=${page}`} labels={{ previous: t("people.previous"), next: t("people.next"), range: t("people.showingRange", { from, to, total: list.total }), pageOf: t("people.pageOf", { page: list.page, pages }) }} className="mt-4" />
+        <Pager page={list.page} pages={pages} from={from} to={to} total={list.total} hrefFor={(page) => `/admin/academics/registration?again=${page}#again`} labels={{ previous: t("people.previous"), next: t("people.next"), range: t("people.showingRange", { from, to, total: list.total }), pageOf: t("people.pageOf", { page: list.page, pages }) }} className="mt-4" />
       </CardBody>
     </Card>
   );
 }
 
 /**
- * Registration on a student's behalf, who has classes to attend again, and late registrations: the office asks, the
+ * Registration on a student's behalf, who has not registered, who has classes to attend again, and late registrations: the office asks, the
  * principal decides. The exam cell reads the second alone.
  */
 export default async function RegistrationAdminPage({ searchParams }: { searchParams: SearchParams }) {
@@ -89,7 +92,13 @@ export default async function RegistrationAdminPage({ searchParams }: { searchPa
   const [late, seats, settings, own] = await Promise.all([listLateRegistrations(ctx), listSeats(ctx, filter), academicsSettings(ctx.schoolId), canEdit && student ? listSeats(ctx, { studentMembershipId: student }) : null]);
   // The student chosen is in the choice, also where the list found holds others.
   const offered = [...(own?.seats ?? []).filter((x) => !seats.seats.some((r) => r.studentMembershipId === x.studentMembershipId)), ...seats.seats];
-  const view = canEdit && student ? await registrationView(ctx, { studentMembershipId: student }) : null;
+  const pageAsked = Number(one(params.missing));
+  const missingProgramme = s.programmes.find((p) => p.id === one(params.missingProgramme))?.id;
+  const [view, outside, missing] = await Promise.all([
+    canEdit && student ? registrationView(ctx, { studentMembershipId: student }) : null,
+    canEdit && student ? outsideCourses(ctx, student) : null,
+    notRegistered(ctx, { programmeId: missingProgramme, page: Number.isInteger(pageAsked) && pageAsked > 0 ? pageAsked : 1 }),
+  ]);
   return (
     <div className="space-y-6">
       <OfficeTop t={t} current="registration" params={params} />
@@ -113,10 +122,12 @@ export default async function RegistrationAdminPage({ searchParams }: { searchPa
               <Button type="submit" variant="secondary">{t("academics.show")}</Button>
             </form>
             <AttendAgainCard t={t} items={view?.attendAgain} />
-            {view ? <RegistrationForm t={t} view={view} action={registerOnBehalfAction} hidden={{ studentMembershipId: view.studentMembershipId }} /> : null}
+            {view ? <RegistrationForm t={t} view={view} action={registerOnBehalfAction} withdraw={withdrawOnBehalfAction} office hidden={{ studentMembershipId: view.studentMembershipId }} /> : null}
+            <OutsideHeads t={t} courses={outside} />
           </CardBody>
         </Card>
       ) : null}
+      <NotRegisteredCard t={t} list={missing} programmes={s.programmes} programmeId={missingProgramme} canEdit={canEdit} />
       {/* A college that bars the whole form has nobody here, and is told nothing of it. */}
       {settings.shortageBars === "SUBJECT" || again.total > 0 ? <AttendAgainListCard t={t} list={again} canEdit={canEdit} /> : null}
       <Card>

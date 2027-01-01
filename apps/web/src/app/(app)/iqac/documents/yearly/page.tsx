@@ -9,6 +9,7 @@ import { RuleRefusal } from "@/lib/rule-refusal";
 import { Button } from "@/components/ui/button";
 import { Card, CardBody } from "@/components/ui/card";
 import { TextField } from "@/components/ui/field";
+import { BESIDE_BOX } from "@/components/ui/field-class";
 import { PageHeader } from "@/components/ui/page-header";
 import { ModuleOff } from "@/components/module-off";
 import { AqarPartACards, AqarPolicyCard, AqarQuestionCards } from "@/components/iqac/aqar-part-a";
@@ -52,9 +53,9 @@ export default async function YearlyReportPage({ searchParams }: { searchParams:
       <DeskNav t={t} here="/iqac/documents" />
       <Card>
         <CardBody className="space-y-3 pt-5">
-          <form method="get" className="grid gap-3 sm:grid-cols-4 sm:items-end">
+          <form method="get" className="grid gap-3 sm:grid-cols-4 sm:items-start">
             <TextField name="year" type="number" min={2000} max={2100} required label={t("iqac.yearField")} hint={t("iqac.yearHint")} defaultValue={refusal ? asked : view.year} error={refusal} />
-            <Button type="submit" variant="secondary">{t("councilFilings.showButton")}</Button>
+            <Button type="submit" variant="secondary" className={BESIDE_BOX}>{t("councilFilings.showButton")}</Button>
           </form>
           <p className="text-sm font-medium tabular-nums">{t("iqac.aqarYearLine", { year: `${view.year}-${String((view.year + 1) % 100).padStart(2, "0")}` })}</p>
           {view.locked ? <p className="text-sm">{t(view.locked === "SIGNED_OFF" ? "iqac.aqarLockedSigned" : ctx.role === "PRINCIPAL" ? "iqac.aqarLockedYours" : "iqac.aqarLockedWaiting")}</p> : null}

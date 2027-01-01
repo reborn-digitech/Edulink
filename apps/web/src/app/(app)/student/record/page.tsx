@@ -13,6 +13,7 @@ import { RecordChangePanel } from "@/components/record-change-panel";
 import { PupilRecordPenChange } from "@/components/pupil-record-pen-change";
 import { CollegeNumbersCard } from "@/components/college-numbers";
 import { getLocale, getT } from "@/lib/i18n/server";
+import { schoolZone } from "@/lib/school-zone";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -24,7 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function StudentRecordPage() {
   const ctx = await requireRole("STUDENT");
   const t = await getT();
-  const [view, changes] = await Promise.all([pupilRecordFor(ctx, ctx.membershipId), familyRecordChanges(ctx, ctx.membershipId)]);
+  const [view, changes, zone] = await Promise.all([pupilRecordFor(ctx, ctx.membershipId), familyRecordChanges(ctx, ctx.membershipId), schoolZone(ctx.schoolId)]);
   const fieldLabel = (f: string) => t(`pupilRecord.${f}` as TranslationKey);
 
   return (
@@ -50,7 +51,7 @@ export default async function StudentRecordPage() {
             <ul className="divide-y divide-border">
               {changes.items.slice(0, 5).map((change) => (
                 <li key={change.id} className="py-3 first:pt-0 last:pb-0">
-                  <RecordChangePanel change={change} />
+                  <RecordChangePanel change={change} zone={zone} />
                 </li>
               ))}
             </ul>

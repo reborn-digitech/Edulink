@@ -66,7 +66,7 @@ export default async function ConductPage({ searchParams }: { searchParams: Prom
                   {v.fileId ? <FileLink fileId={v.fileId} label={t("conduct.openFile")} /> : null}
                   {v.text ? (
                     <details open={v.id === code.current?.id && !office}>
-                      <summary className="flex min-h-11 cursor-pointer items-center text-sm text-accent-strong underline">{t("conduct.readText")}</summary>
+                      <summary className="min-h-11 cursor-pointer py-2.5 text-sm text-accent-strong underline">{t("conduct.readText")}</summary>
                       <Typed>{v.text}</Typed>
                     </details>
                   ) : null}

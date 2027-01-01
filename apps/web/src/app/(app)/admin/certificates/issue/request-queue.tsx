@@ -32,7 +32,7 @@ import { formatPaise } from "@edulink/i18n";
  * set on a waiting request only; answered requests fold away under their own heading with no controls; and the
  * request the form above is issuing for is left out of the queue (`excludeId`).
  */
-export function RequestQueue({ items, excludeId }: { items: CertificateRequestView[]; pending?: number; excludeId?: string }) {
+export function RequestQueue({ items, zone, excludeId }: { items: CertificateRequestView[]; /** The school's, whose days these are. */ zone: string; pending?: number; excludeId?: string }) {
   const t = useT();
   const router = useRouter();
   const { toast } = useToast();
@@ -102,7 +102,7 @@ export function RequestQueue({ items, excludeId }: { items: CertificateRequestVi
               {item.purpose ? ` — ${item.purpose}` : ""}
             </p>
             <p className="mt-0.5 text-xs text-fg-muted">
-              {[item.requestedByName, t("certificateRequests.askedOn", { date: formatDate(new Date(item.createdAt)) }), item.status === "ISSUED" && item.serial ? t("certificateRequests.issuedAs", { serial: item.serial }) : null, item.revokedAt ? t("certificateRequests.revokedOn", { date: formatDate(new Date(item.revokedAt)) }) : null, item.status === "DECLINED" && item.declineReason ? t("certificateRequests.declinedBecause", { reason: item.declineReason }) : null, item.feePaise && (item.feePaid || (item.status !== "DECLINED" && item.status !== "CANCELLED")) ? t(item.feePaid ? "certificateRequests.feePaidLine" : "certificateRequests.feeDue", { amount: formatPaise(item.feePaise) }) : null]
+              {[item.requestedByName, t("certificateRequests.askedOn", { date: formatDate(new Date(item.createdAt), zone) }), item.status === "ISSUED" && item.serial ? t("certificateRequests.issuedAs", { serial: item.serial }) : null, item.revokedAt ? t("certificateRequests.revokedOn", { date: formatDate(new Date(item.revokedAt), zone) }) : null, item.status === "DECLINED" && item.declineReason ? t("certificateRequests.declinedBecause", { reason: item.declineReason }) : null, item.feePaise && (item.feePaid || (item.status !== "DECLINED" && item.status !== "CANCELLED")) ? t(item.feePaid ? "certificateRequests.feePaidLine" : "certificateRequests.feeDue", { amount: formatPaise(item.feePaise) }) : null]
                 .filter(Boolean)
                 .join(" · ")}
             </p>
@@ -206,7 +206,7 @@ export function RequestQueue({ items, excludeId }: { items: CertificateRequestVi
             )}
             {answered.length > 0 && (
               <details className="mt-3 border-t border-border pt-3" data-testid="request-answered">
-                <summary className="tap flex cursor-pointer items-center text-sm font-medium text-fg-muted">{t("certificateRequests.answeredTitle", { count: answered.length })}</summary>
+                <summary className="min-h-11 cursor-pointer py-2.5 text-sm font-medium text-fg-muted">{t("certificateRequests.answeredTitle", { count: answered.length })}</summary>
                 <ul className="divide-y divide-border">{answered.map(row)}</ul>
               </details>
             )}

@@ -9,9 +9,10 @@ import { parentMaySee } from "./student-consent";
 import { assertPaysOwnFees, ownFeesOf } from "./own-fees";
 import { forSchool } from "./tenant-context";
 import { currentAcademicYear } from "./academic-year";
-import { isDateKey, todayKey } from "./dates";
+import { dateKeyInZone, isDateKey, momentOfDay, todayKey } from "./dates";
 import { readJson, writeJson } from "./json";
 import { readReceiptSnapshot, type ReceiptSnapshot } from "./receipt-snapshot";
+import { receiptShares, SPLIT_PAYMENT, stillLacking } from "./fee-splits";
 import { parseCsv } from "./csv";
 import { createOrder, fetchOrderPayments, refundPayment, verifyCheckoutSignature, upiIntentLink, looksLikeUtr, GatewayError } from "./gateway";
 import { awaitedByDemand } from "./scholarship-awaited";
@@ -121,6 +122,21 @@ async function recomputeDemands(tx: Tx, demandIds: string[]): Promise<void> {
 }
 
 /**
+ * A COLLEGE'S TERM THAT ASKS SOMETHING ELSE THAN WHEN IT WAS FIRST PAID ON (a concession given since, a credit line) is
+ * shared by what each head still lacks after the earlier receipts, so that a term paid in full adds up on its receipts
+ * head by head. The terms' own locks are held (openDemands), so nobody pays or refunds between this read and the receipt.
+ */
+async function lackingOn(tx: Tx, schoolId: string, paymentId: string, demands: { id: string; linesJson: string }[], timezone: string): Promise<Map<string, number[]>> {
+  const earlier = await tx.feeAllocation.findMany({ where: { schoolId, demandId: { in: demands.map((d) => d.id) }, paymentId: { not: paymentId }, payment: { status: { in: ["PAID", "REFUNDED"] } } }, select: { id: true, demandId: true, amountPaise: true, payment: { select: SPLIT_PAYMENT } } });
+  return new Map(
+    demands.flatMap((d) => {
+      const lacks = stillLacking({ linesJson: d.linesJson, allocations: earlier.filter((a) => a.demandId === d.id) }, (at) => dateKeyInZone(at, timezone));
+      return lacks ? [[d.id, lacks] as const] : [];
+    }),
+  );
+}
+
+/**
  * Numbers the receipt. `SELECT … FOR UPDATE` on the year row serialises two
  * counters posting at once, so the serial the second one gets is the next
  * one, not the same one. Runs inside the payment's own transaction, so a
@@ -128,7 +144,7 @@ async function recomputeDemands(tx: Tx, demandIds: string[]): Promise<void> {
  */
 export async function issueReceipt(tx: Tx, schoolId: string, payment: { id: string; studentMembershipId: string; amountPaise: number; method: string; reference: string | null; gatewayMethod: string | null; paidAt: Date; note: string | null; collectedByUserId: string | null }, allocations: { demandId: string; amountPaise: number }[]): Promise<{ id: string; serial: string }> {
   const [school, pupil, found] = await Promise.all([
-    tx.school.findUniqueOrThrow({ where: { id: schoolId }, select: { kind: true, name: true, addressLine: true, city: true, contactPhone: true, feeBankNote: true, feeReceiptPrefix: true } }),
+    tx.school.findUniqueOrThrow({ where: { id: schoolId }, select: { kind: true, timezone: true, name: true, addressLine: true, city: true, contactPhone: true, feeBankNote: true, feeReceiptPrefix: true } }),
     tx.membership.findUniqueOrThrow({ where: { id: payment.studentMembershipId }, select: { studentCode: true, gradeLevel: true, pupilRecord: { select: { admissionNumber: true } }, user: { select: { name: true, preferredName: true } }, enrollments: { where: { status: "ACTIVE" }, select: { class: { select: { name: true } } }, take: 1 } } }),
     tx.feeDemand.findMany({ where: { id: { in: allocations.map((a) => a.demandId) } }, select: { id: true, label: true, academicYearId: true, linesJson: true, netPaise: true }, orderBy: [{ dueDate: "asc" }, { createdAt: "asc" }] }),
   ]);
@@ -158,18 +174,17 @@ export async function issueReceipt(tx: Tx, schoolId: string, payment: { id: stri
   // The head-by-head lines of what this payment settled, pro rata within a
   // partly paid demand so the receipt still adds up to the amount paid.
   const lines: ReceiptSnapshot["lines"] = [];
+  const lacking = isCollegeKind(school.kind) ? await lackingOn(tx, schoolId, payment.id, demands, school.timezone) : new Map<string, number[]>();
   for (const a of allocations) {
     const d = demands.find((x) => x.id === a.demandId)!;
     // A credit line asks nothing: left as a line of its own its share would be below zero, and the receipt's lines would
     // add up to more than was paid.
     const heads = foldCredits(readJson<DemandLine[]>(d.linesJson, []));
-    const net = heads.reduce((s, h) => s + h.grossPaise - h.concessionPaise, 0);
-    let remaining = a.amountPaise;
+    const lacks = lacking.get(d.id);
+    const parts = lacks ?? heads.map((h) => h.grossPaise - h.concessionPaise);
+    const shares = receiptShares(parts, a.amountPaise, lacks ? lacks.reduce((at, x, i) => (x > 0 ? i : at), 0) : undefined);
     heads.forEach((h, i) => {
-      const headNet = h.grossPaise - h.concessionPaise;
-      const share = i === heads.length - 1 ? remaining : net > 0 ? Math.min(remaining, Math.round((a.amountPaise * headNet) / net)) : 0;
-      remaining -= share;
-      if (share > 0) lines.push({ demandLabel: d.label, head: h.name, code: h.code, amountPaise: share });
+      if (shares[i]! > 0) lines.push({ demandLabel: d.label, head: h.name, code: h.code, amountPaise: shares[i]! });
     });
   }
   const snapshot: ReceiptSnapshot = {
@@ -270,7 +285,7 @@ export async function recordCounterPayment(ctx: ActiveContext, input: CounterPay
   const { timezone } = await db.school.findUniqueOrThrow({ where: { id: caller.schoolId }, select: { timezone: true } });
   const schoolToday = todayKey(timezone, now);
   if (key && (!isDateKey(key) || key > schoolToday)) throw new AccessError("fees.refuseDate");
-  const paidAt = !key || key === schoolToday ? now : new Date(`${key}T00:00:00.000Z`);
+  const paidAt = !key || key === schoolToday ? now : momentOfDay(key);
 
   const result = await db.$tenantTransaction(async (raw) => {
     const tx = raw as Tx;

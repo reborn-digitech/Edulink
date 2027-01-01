@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useLayoutEffect, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { KeyboardIcon } from "@phosphor-icons/react";
 import { transliterateWord, wordAt, type TypingLanguage } from "@/lib/transliterate";
 import { useT } from "@/lib/i18n";
+import { typingPlace, type TypingPlace } from "@/lib/typing-place";
 
 /**
  * "EN · हिंदी · मराठी": what the keyboard writes, on every text of the app.
@@ -114,6 +115,23 @@ function setLanguage(next: TypingLanguage) {
   store.subscribers.forEach((fn) => fn());
 }
 let engine: symbol | null = null;
+/** What a box kept free at its right end before the chip stood in it, as the page drew it. */
+const ownRoom = new WeakMap<Element, { style: string; px: number; before: number }>();
+/**
+ * Keeps so much of a box free at its right end, until the answer is called. The room is taken from the box and never
+ * added to it: one as wide as its words (an input beside its button) grew by the chip's room once it had the focus and
+ * shrank as the mouse went down on the button, which slid from under the pointer, and the press was lost.
+ */
+function keepRoom(box: Editable, px: number): () => void {
+  const { width } = box.getBoundingClientRect();
+  const own = box.style.width;
+  box.style.paddingRight = `${px}px`;
+  if (box.getBoundingClientRect().width > width) box.style.width = `${width}px`;
+  return () => {
+    box.style.paddingRight = ownRoom.get(box)?.style ?? "";
+    box.style.width = own;
+  };
+}
 
 export function TypingSwitch({ className }: { className?: string }) {
   const t = useT();
@@ -121,7 +139,7 @@ export function TypingSwitch({ className }: { className?: string }) {
   const [hint, setHint] = useState<{ text: string; left: number; top: number } | null>(null);
   const [owner, setOwner] = useState(false);
   /** The box with focus: where the chip is drawn, and whether the box chooses its own language. */
-  const [anchor, setAnchor] = useState<{ top: number; right: number; own: TypingLanguage | null; el: Editable } | null>(null);
+  const [anchor, setAnchor] = useState<(TypingPlace & { own: TypingLanguage | null; el: Editable }) | null>(null);
 
   useEffect(() => {
     const me = Symbol("typing");
@@ -174,10 +192,12 @@ export function TypingSwitch({ className }: { className?: string }) {
       setHint(null);
     };
     const onBlur = () => setHint(null);
-    // The chip sits above the box's top-right corner, or under it when the box is at the top of the window.
+    // The chip stands inside the box's right end (lib/typing-place.ts).
     const place = (el: Editable) => {
-      const box = el.getBoundingClientRect();
-      setAnchor({ top: box.top >= 40 ? box.top - 34 : box.bottom + 4, right: Math.max(8, window.innerWidth - box.right), own: ownLanguage(el), el });
+      const drawn = getComputedStyle(el);
+      if (!ownRoom.has(el)) ownRoom.set(el, { style: el.style.paddingRight, px: parseFloat(drawn.paddingRight) || 0, before: parseFloat(drawn.paddingLeft) || 0 });
+      const room = ownRoom.get(el)!;
+      setAnchor({ ...typingPlace(el.getBoundingClientRect(), document.documentElement.clientWidth || window.innerWidth, room.px, room.before > 24 ? room.before : 0), own: ownLanguage(el), el });
     };
     const onFocusIn = (event: FocusEvent) => {
       const el = editableOf(event.target);
@@ -223,6 +243,10 @@ export function TypingSwitch({ className }: { className?: string }) {
       if (engine === me) engine = null;
     };
   }, []);
+
+  // While the chip stands in a box, the box's own words stop before it; after that the box is as the page drew it.
+  const [held, keep] = [anchor?.el, anchor?.keep];
+  useLayoutEffect(() => (held && keep ? keepRoom(held, keep) : undefined), [held, keep]);
 
   const choose = (next: TypingLanguage) => {
     setLanguage(next);
@@ -271,8 +295,8 @@ export function TypingSwitch({ className }: { className?: string }) {
           data-language={language}
           data-own={anchor && shown !== language ? shown : ""}
         >
-          <KeyboardIcon className="size-4" aria-hidden="true" />
-          <span aria-hidden="true">{t("typing.label", { language: label })}</span>
+          {anchor?.short ? null : <KeyboardIcon className="size-4" aria-hidden="true" />}
+          <span aria-hidden="true">{anchor?.short ? label : t("typing.label", { language: label })}</span>
         </button>
       </span>
       {hint && (

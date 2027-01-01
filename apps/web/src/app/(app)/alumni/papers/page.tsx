@@ -9,6 +9,7 @@ import { FamilyCertificateList } from "@/components/certificates/family-list";
 import { CertificateRequestForm } from "@/components/certificates/request-form";
 import { CertificateRequestList } from "@/components/certificates/request-list";
 import { getT } from "@/lib/i18n/server";
+import { schoolZone } from "@/lib/school-zone";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
@@ -25,7 +26,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function AlumniPapersPage() {
   const ctx = await requireRole("ALUMNUS");
   const t = await getT();
-  const [{ items }, requests] = await Promise.all([familyCertificates(ctx), familyRequests(ctx)]);
+  const [{ items }, requests, zone] = await Promise.all([familyCertificates(ctx), familyRequests(ctx), schoolZone(ctx.schoolId)]);
 
   return (
     <div className="mx-auto max-w-3xl space-y-5">
@@ -33,7 +34,7 @@ export default async function AlumniPapersPage() {
       <Card>
         <CardHeader icon={<CertificateIcon weight="duotone" className="size-5" />} title={t("certificates.title")} />
         <CardBody>
-          <FamilyCertificateList items={items} showPupil={false} from="/alumni/papers" pdfOnly />
+          <FamilyCertificateList items={items} zone={zone} showPupil={false} from="/alumni/papers" pdfOnly />
         </CardBody>
       </Card>
       <Card>
@@ -45,7 +46,7 @@ export default async function AlumniPapersPage() {
       <Card>
         <CardHeader icon={<EnvelopeOpenIcon weight="duotone" className="size-5" />} title={t("certificateRequests.mine")} />
         <CardBody>
-          <CertificateRequestList items={requests.items} from="/alumni/papers" pdfOnly />
+          <CertificateRequestList items={requests.items} zone={zone} from="/alumni/papers" pdfOnly />
         </CardBody>
       </Card>
     </div>

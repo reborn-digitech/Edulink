@@ -126,6 +126,10 @@ const adminPersonSchema = z.object({
   staffRecord: z.object({ designation: z.string().nullable(), joinedOnKey: dateKey.nullable() }).nullable(),
   schoolRecord: z.object({ id, destination: z.string().nullable() }).nullable(),
   scheduledDeparture: z.object({ leaveOnKey: dateKey }).nullable(),
+  /** What a teacher still guides and another would have to take over: running internships, and projects with no final marks. Absent where there is none. */
+  guiding: z.object({ internships: z.number().int(), projects: z.number().int() }).optional(),
+  /** What still stands in a teacher's name in the terms not yet over: courses, laboratory batches, and other weekly hours given to them. Absent where there is none. */
+  teaching: z.object({ courses: z.number().int(), batches: z.number().int(), hours: z.number().int() }).optional(),
   pendingParentInvites: z.array(z.object({ email: z.string(), name: z.string().nullable() })),
 });
 
@@ -996,6 +1000,8 @@ export const staffRecordSaveSchema = z.object({
   appointedSubject: recordText(32),
   /** The person's own starting time at a college, minutes from midnight; null reads the college's. The one key that may be left out: it then stays as it stands. */
   checkInMinute: z.number().int().min(0).max(1439).nullable().optional(),
+  /** The national survey's group of a member of a college's staff who does not teach (STAFF_GROUPS). It too may be left out, and then stays. */
+  staffGroup: recordText(4).optional(),
 });
 export type StaffRecordSave = z.infer<typeof staffRecordSaveSchema>;
 

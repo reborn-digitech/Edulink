@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { listPagingSchema } from "./activity-detail";
 
 /**
  * PRE-PLACEMENT TALKS AND SOFT-SKILLS TRAINING (the risks batch, R-2, 5 October
@@ -190,6 +191,9 @@ export type TrainingSummary = z.infer<typeof trainingSummarySchema>;
 
 export const trainingListSchema = z.object({
   trainings: z.array(trainingSummarySchema),
+  paging: listPagingSchema.optional(),
+  /** How many of all the trainings are open to enrol in. */
+  open: z.number().int().optional(),
   /** Students who completed at least one training: the cell's figure. */
   studentsCompleted: z.number().int(),
   canEdit: z.boolean(),

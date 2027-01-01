@@ -1,7 +1,8 @@
 import { libraryCatalogueQuerySchema, libraryCatalogueSchema, libraryTitleCreateSchema, libraryTitleViewSchema } from "@edulink/contracts";
 import { requireApiRoles } from "@/lib/api-roles";
 import { createTitle, searchCatalogue } from "@/lib/library";
-import { apiFailure, apiInvalid, ok, readJson } from "@/lib/api-v1";
+import { apiInvalid, ok, readJson } from "@/lib/api-v1";
+import { moduleFailure } from "@/lib/rule-refusal";
 
 /** GET /api/v1/library/titles — The catalogue, searched by title, author, subject or ISBN. */
 export async function GET(request: Request) {
@@ -12,7 +13,7 @@ export async function GET(request: Request) {
     const q = parsed.data;
     return ok(libraryCatalogueSchema.parse(await searchCatalogue(ctx, q)));
   } catch (error) {
-    return apiFailure(error, "api/v1/library/titles");
+    return moduleFailure(error, "api/v1/library/titles");
   }
 }
 
@@ -25,6 +26,6 @@ export async function POST(request: Request) {
     const b = parsed.data;
     return ok(libraryTitleViewSchema.parse(await createTitle(ctx, b)));
   } catch (error) {
-    return apiFailure(error, "api/v1/library/titles");
+    return moduleFailure(error, "api/v1/library/titles");
   }
 }

@@ -10,6 +10,7 @@ import { lookupPen, type PenLookup } from "@/lib/pen";
 import { officePenChanges } from "@/lib/pen-changes";
 import { officeRecordChanges } from "@/lib/record-changes";
 import { formatDate } from "@/lib/dates";
+import { schoolZone } from "@/lib/school-zone";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardBody, CardHeader, StatTile } from "@/components/ui/card";
@@ -54,6 +55,7 @@ export default async function PupilRecordsPage({ searchParams }: { searchParams:
     }
   }
   const college = await isModuleOn(ctx.schoolId, "ACADEMICS");
+  const zone = await schoolZone(ctx.schoolId);
   const missingOnly = missing === "1";
   // ?missing=filing: the pupils the UDISE+ sheet cannot be filled for — a
   // different set from the certificate's, cut here from the same rows.
@@ -165,7 +167,7 @@ export default async function PupilRecordsPage({ searchParams }: { searchParams:
                       {item.className && <span className="text-xs text-fg-muted">{item.className}</span>}
                     </p>
                     <p className="mt-0.5 text-sm text-fg">{item.changes.map((c) => fieldLabel(c.field)).join(", ")}</p>
-                    <p className="mt-0.5 text-xs text-fg-muted">{t(item.byPupil ? "recordChanges.askedByPupil" : "recordChanges.askedBy", { name: item.requestedByName, date: formatDate(new Date(item.createdAt)) })}</p>
+                    <p className="mt-0.5 text-xs text-fg-muted">{t(item.byPupil ? "recordChanges.askedByPupil" : "recordChanges.askedBy", { name: item.requestedByName, date: formatDate(new Date(item.createdAt), zone) })}</p>
                   </div>
                   <Button asChild variant="secondary" size="sm">
                     <Link href={`/admin/records/${item.studentMembershipId}`}>{t("pupilRecord.openRecord")}</Link>
@@ -279,8 +281,8 @@ export default async function PupilRecordsPage({ searchParams }: { searchParams:
                     {filingOnly && row.missingForFiling.length > 0 && <p className="mt-0.5 text-xs text-fg-muted">{t("filings.missingFilingList", { fields: row.missingForFiling.map(fieldLabel).join(", ") })}</p>}
                     <p className="mt-0.5 text-xs text-fg-subtle">
                       {[
-                        row.familyFilledAt ? t("pupilRecord.filledOn", { date: formatDate(new Date(row.familyFilledAt)) }) : null,
-                        row.requestedAt ? t("pupilRecord.askedOn", { date: formatDate(new Date(row.requestedAt)) }) : t("pupilRecord.neverAsked"),
+                        row.familyFilledAt ? t("pupilRecord.filledOn", { date: formatDate(new Date(row.familyFilledAt), zone) }) : null,
+                        row.requestedAt ? t("pupilRecord.askedOn", { date: formatDate(new Date(row.requestedAt), zone) }) : t("pupilRecord.neverAsked"),
                       ]
                         .filter(Boolean)
                         .join(" · ")}

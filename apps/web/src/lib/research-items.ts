@@ -206,23 +206,28 @@ const surveyedAs = (e: Entry | null, year: number): string | null => {
   return e.year === year && SURVEYED.includes(e.kind) ? e.kind : null;
 };
 
+const extended = (was: Entry, is: Entry): boolean => was.endsOn !== null && is.endsOn !== null && is.endsOn > was.endsOn;
+
 /**
  * Refused while a yearly report or a self-study made since the entry was written down holds it (closed-records.ts), or once
  * the national survey that counts it is filed, as nobody signs the survey here. In the transaction that holds the register's
  * lock; it takes the years' own, as the sending of a report does. `to`: the entry as it would stand, null where it goes.
  * `under`: the activities of an agreement whose days change, as a report counts it in the years of the work done under it.
  * `lastDayAlone`: nothing else of an agreement changes, which every report whose years are over by both last days counts as
- * before: one that ends later is given its last day, as the survey of each year asks which agreements are in force.
+ * before: one that ends later is given its last day, as the survey of each year asks which agreements are in force. One
+ * that is extended, from a last day to a later one, takes nothing from what any report counted.
  * `sentOnly`: what else a report counts of an entry (whether it is retracted, its department): this may be written once the
  * paper is signed, but the principal signs what the register says.
+ * `moves`: a detail would take the entry from one count to another, which is closed as the counts themselves are.
  */
-export async function assertNotHeld(tx: ResearchTx, schoolId: string, item: Entry & { createdAt: Date }, to: Entry | null, opts: { under?: readonly { at: string; createdAt: Date }[]; lastDayAlone?: boolean; sentOnly?: boolean } = {}): Promise<void> {
+export async function assertNotHeld(tx: ResearchTx, schoolId: string, item: Entry & { createdAt: Date }, to: Entry | null, opts: { under?: readonly { at: string; createdAt: Date }[]; lastDayAlone?: boolean; sentOnly?: boolean; moves?: boolean } = {}): Promise<void> {
   const under = opts.under ?? [];
   await lockYears(tx, schoolId, [item.year, ...(to ? [to.year] : []), ...under.map((a) => academicYearOf(a.at))]);
   const holders = await holdersOf(schoolId, tx);
-  const [held] = hardestFirst([...holders(item.year, item.createdAt), ...under.flatMap((a) => holders(a.at, a.createdAt > item.createdAt ? a.createdAt : item.createdAt))]).filter((h) => (opts.lastDayAlone && to ? [item, to].some((e) => e.endsOn !== null && e.endsOn < h.to) : !opts.sentOnly || h.standing === "PRINCIPAL"));
+  const [held] = hardestFirst([...holders(item.year, item.createdAt), ...under.flatMap((a) => holders(a.at, a.createdAt > item.createdAt ? a.createdAt : item.createdAt))]).filter((h) => (opts.lastDayAlone && to ? !extended(item, to) && [item, to].some((e) => e.endsOn !== null && e.endsOn < h.to) : !opts.sentOnly || h.standing === "PRINCIPAL"));
+  if (held && opts.moves) throw new RuleRefusal(held.kind === "AQAR" ? "papers.refuseMovesYearly" : "papers.refuseMovesStudy", 409, heldBy(held), "detail.journal");
   if (held) throw new RuleRefusal(HELD[held.kind][held.standing], 409, heldBy(held));
-  if (opts.sentOnly) return;
+  if (opts.sentOnly || opts.moves) return;
   const [into] = to && to.year !== item.year ? holders(to.year, item.createdAt) : [];
   if (into) throw new RuleRefusal(into.kind === "AQAR" ? "papers.refuseIntoYearly" : "papers.refuseIntoStudy", 409, heldBy(into), "year");
   const surveys = await tx.collegeFiling.findMany({ where: { schoolId, kind: "AISHE", status: "FILED", generatedAt: { gte: item.createdAt } }, orderBy: { year: "asc" }, select: { year: true } });

@@ -173,12 +173,19 @@ row is still the lock, so a crontab and a runner firing the same minute is
 safe; `/root/jobs` shows whether each job has run. CI's `image` job starts
 the runner from the built image and asserts the schedule came up.
 
-Three jobs are new since 24 December 2026, all for colleges alone and in the app only: `exams:result-days` (08:20, a
+Four jobs are new since 24 December 2026, all for colleges alone and in the app only: `credentials:remind` (08:30, a
+teacher's council registration or university approval that ends), `exams:result-days` (08:20, a
 result not out 25, 30 and 45 days after the last paper), `cases:remind` (08:10, the legal days
-of a case and a committee member's term) and `approvals:remind` (08:40, papers that run out and the councils' points). Two
+of a case and a committee member's term) and `approvals:remind` (08:40, papers that run out, the councils' points and, since 29 December 2026, requests about personal data near their day, the days of a student's complaint, the college's own
+dates, goals and audit findings, a department's part of the annual report and the Development Committee's report). Two
 gained work: `retention:sweep` empties old cases, and ends as failed when one could not be emptied, everything else being
 swept; `accounts:tidy` also asks a college student who has turned 18 about a mentor who waited for a guardian's yes. A
 crontab made before this needs `npm run cron:install` again.
+
+Since 29 December 2026 `surveys:tell` (every hour at :35, sending only between 08:00 and 20:00 of the college's own day) tells
+everybody a survey asks that it is open, and reminds them once where it is open for three days or more. `committees:remind` (08:50) tells, in
+June alone, that the internal committee's yearly report is due by the 30th and not recorded as sent. A crontab made before
+them needs `npm run cron:install` too.
 
 ## The image
 

@@ -19,7 +19,9 @@ import type {
   MessMenuView,
   MessMeal,
 } from "@edulink/contracts";
+import { hostelMedicalSchema, type HostelMedical } from "@edulink/contracts";
 import { db } from "./db";
+import { readJson } from "./json";
 import { AccessError, assertGuardianAccess } from "./tenancy";
 import { RuleRefusal } from "./rule-refusal";
 import { assertModuleOn } from "./modules";
@@ -98,8 +100,8 @@ async function namesOf(userIds: (string | null | undefined)[]): Promise<Map<stri
   return new Map(users.map((u) => [u.id, u.name]));
 }
 
-const ALLOTMENT_INCLUDE = { student: { select: PUPIL_SELECT }, room: { select: { id: true, number: true, floor: true, hostelId: true, hostel: { select: { id: true, name: true, kind: true, wardenMembershipId: true } } } } } as const;
-type AllotmentRow = { id: string; membershipId: string; roomId: string; bed: number; fromDate: string; toDate: string | null; status: string; feeDemandId: string | null; student: Pupil; room: { id: string; number: string; floor: string; hostelId: string; hostel: { id: string; name: string; kind: string; wardenMembershipId: string | null } } };
+const ALLOTMENT_INCLUDE = { student: { select: PUPIL_SELECT }, room: { select: { id: true, number: true, floor: true, hostelId: true, hostel: { select: { id: true, name: true, kind: true, wardenMembershipId: true, medicalJson: true } } } } } as const;
+type AllotmentRow = { id: string; membershipId: string; roomId: string; bed: number; fromDate: string; toDate: string | null; status: string; feeDemandId: string | null; student: Pupil; room: { id: string; number: string; floor: string; hostelId: string; hostel: { id: string; name: string; kind: string; wardenMembershipId: string | null; medicalJson: string | null } } };
 
 /**
  * THE ONE READER OF A LIVE PLACE (A3-S-15, audit of 5 October 2026). A place
@@ -897,6 +899,7 @@ export async function hostelOverview(ctx: ActiveContext, now: Date = new Date())
     db.hostelVisitor.count({ where: { schoolId: staff.schoolId, inAt: { gte: zonedStartOfDay(today, staff.timeZone) } } }),
     db.hostelLeave.count({ where: { schoolId: staff.schoolId, status: "APPROVED", outAt: { not: null }, inAt: null } }),
   ]);
+  const doctors = new Map((await db.hostel.findMany({ where: { schoolId: staff.schoolId, medicalJson: { not: null } }, select: { id: true, medicalJson: true } })).map((h) => [h.id, hostelDoctor(h.medicalJson)]));
   const absentees: HostelOverview["absentees"] = [];
   for (const h of view.hostels) {
     const latest = await db.hostelRollCall.findFirst({ where: { hostelId: h.id }, orderBy: [{ dateKey: "desc" }, { takenAt: "desc" }], include: { entries: { where: { status: "ABSENT" }, include: { allotment: { include: ALLOTMENT_INCLUDE } } } } });
@@ -905,7 +908,7 @@ export async function hostelOverview(ctx: ActiveContext, now: Date = new Date())
   }
   return {
     dateKey: today,
-    hostels: view.hostels.map((h) => ({ id: h.id, name: h.name, beds: h.beds, occupied: h.occupied })),
+    hostels: view.hostels.map((h) => ({ id: h.id, name: h.name, beds: h.beds, occupied: h.occupied, ...(doctors.get(h.id) ? { doctor: doctors.get(h.id)! } : {}) })),
     leaveToday: leaveToday.items,
     outNow,
     pendingLeave: pending,
@@ -938,7 +941,14 @@ async function familyAllotment(ctx: ActiveContext, childId?: string | null): Pro
   return { schoolId: pupil.schoolId, timeZone, pupil, allotment };
 }
 
-export async function familyHostel(ctx: ActiveContext, childId?: string | null, now: Date = new Date()): Promise<FamilyHostel> {
+/** `whole` for the person's own copy of their data (person-export.ts): every leave they ever asked, not the page's latest twenty. */
+/** Whom a hostel calls when a boarder is ill, as the office wrote it (saveHostelRules); null where it wrote nothing. */
+export function hostelDoctor(raw: string | null): HostelMedical | null {
+  const read = hostelMedicalSchema.safeParse(readJson<unknown>(raw, null));
+  return read.success ? read.data : null;
+}
+
+export async function familyHostel(ctx: ActiveContext, childId?: string | null, now: Date = new Date(), whole = false): Promise<FamilyHostel> {
   const fam = await familyAllotment(ctx, childId);
   const today = todayKey(fam.timeZone, now);
   const a = fam.allotment;
@@ -959,14 +969,14 @@ export async function familyHostel(ctx: ActiveContext, childId?: string | null, 
     const order = ["BREAKFAST", "LUNCH", "SNACKS", "DINNER"];
     menuToday = (await db.messMenu.findMany({ where: { hostelId: a.room.hostelId, weekday } })).sort((x, y) => order.indexOf(x.meal) - order.indexOf(y.meal)).map((m) => ({ meal: m.meal as MessMeal, items: m.items }));
   }
-  const rows = await db.hostelLeave.findMany({ where: { membershipId: fam.pupil.id }, include: LEAVE_INCLUDE, orderBy: { fromAt: "desc" }, take: 20 });
+  const rows = await db.hostelLeave.findMany({ where: { membershipId: fam.pupil.id }, include: LEAVE_INCLUDE, orderBy: { fromAt: "desc" }, ...(whole ? {} : { take: 20 }) });
   leave = await leaveRows(rows);
   // The boarder's own session alone: their own ask waits for a guardian while they count as under eighteen
   // (requestLeave), and with no date of birth on record they are told so under it.
   const notOnRecord = ctx.role === "STUDENT" ? await birthdateNotOnRecord("hostel leave", fam.pupil.userId, fam.schoolId) : null;
   return {
     child: { membershipId: fam.pupil.id, name: nameOf(fam.pupil) },
-    allotment: a ? { hostelName: a.room.hostel.name, hostelKind: a.room.hostel.kind as "BOYS", roomNumber: a.room.number, floor: a.room.floor, bed: a.bed, fromDate: a.fromDate, wardenName } : null,
+    allotment: a ? { hostelName: a.room.hostel.name, hostelKind: a.room.hostel.kind as "BOYS", roomNumber: a.room.number, floor: a.room.floor, bed: a.bed, fromDate: a.fromDate, wardenName, ...(a.room.hostel.medicalJson ? { doctor: hostelDoctor(a.room.hostel.medicalJson) } : {}) } : null,
     tonight,
     leave,
     menuToday,

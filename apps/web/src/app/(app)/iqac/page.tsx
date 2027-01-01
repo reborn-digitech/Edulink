@@ -14,10 +14,12 @@ import { Card, CardBody, CardHeader, StatTile } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { CheckboxField, DateField } from "@/components/ui/field";
+import { BESIDE_BOX } from "@/components/ui/field-class";
 import { EmptyState } from "@/components/ui/states";
 import { ModuleOff } from "@/components/module-off";
 import { DeskNav, IqacFlash, NotAScore, day, keyed } from "@/components/iqac/parts";
 import { DisclosureCard } from "@/components/iqac/disclosure-card";
+import { CouncilWindows } from "@/components/iqac/college-dates";
 import { InsightsSummaryCard } from "@/components/iqac/insights";
 import { RankingLines } from "@/components/iqac/ranking-lines";
 import { yearsLine } from "@/components/iqac/predictor-cycle";
@@ -114,12 +116,11 @@ export default async function IqacHome({ searchParams }: { searchParams: Promise
               action={canEdit ? <Button asChild size="sm" variant="secondary"><a href="#open-cycle">{t("iqac.openCycle")}</a></Button> : undefined}
             />
             {canEdit ? (
-              <ActionForm id="open-cycle" action={openCycleAction} className="grid scroll-mt-20 gap-3 sm:grid-cols-3 sm:items-end">
-
+              <ActionForm id="open-cycle" action={openCycleAction} className="grid scroll-mt-20 gap-3 sm:grid-cols-3 sm:items-start">
                 <input type="hidden" name="back" value="/iqac" />
                 <DateField name="windowFrom" label={t("iqac.windowFrom")} required defaultValue={`${year - 5}-06-01`} />
                 <DateField name="windowTo" label={t("iqac.windowTo")} required defaultValue={`${year}-05-31`} />
-                <Button type="submit">{t("iqac.openCycle")}</Button>
+                <Button type="submit" className={BESIDE_BOX}>{t("iqac.openCycle")}</Button>
                 {last ? <CheckboxField name="fromCycleId" value={last.id} label={t("iqac.startFromLast", { from: day(last.windowFrom, locale), to: day(last.windowTo, locale) })} description={t("iqac.startFromLastHint")} className="sm:col-span-3" /> : null}
               </ActionForm>
             ) : null}
@@ -166,10 +167,18 @@ export default async function IqacHome({ searchParams }: { searchParams: Promise
                 <span className="text-fg-muted">{t("iqac.calendarDue", { from: day(c.from, locale), to: day(c.to, locale) })}</span>
                 {c.filedThisYear ? <Badge tone="ok">{t("iqac.calendarFiled")}</Badge> : null}
                 {c.appliedOn ? <Badge tone="ok">{t("iqac.calendarApplied", { date: day(c.appliedOn, locale) })}</Badge> : null}
-                {c.noticed ? <span className="w-full text-xs text-fg-muted">{[t("iqac.calendarNoticed"), c.note].filter(Boolean).join(" ")}</span> : null}
+                {c.noticed ? <span className="w-full text-xs text-fg-muted">{[t("iqac.calendarNoticed"), c.lateUntil ? t("collegeDates.lateUntilSentence", { date: day(c.lateUntil, locale) }) : "", c.note].filter(Boolean).join(" ")}</span> : null}
               </li>
             ))}
           </ul>
+          {o.councilDates?.length ? (
+            <div className="mt-3 border-t border-border pt-3">
+              <CouncilWindows t={t} locale={locale} windows={o.councilDates} />
+            </div>
+          ) : null}
+          <Link className="mt-2 inline-flex min-h-11 items-center text-sm text-accent-strong underline underline-offset-4" href="/iqac/dates">
+            {t("collegeDates.seeAll")}
+          </Link>
         </CardBody>
       </Card>
 

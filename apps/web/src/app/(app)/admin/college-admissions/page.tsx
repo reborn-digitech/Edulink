@@ -14,6 +14,7 @@ import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { DateField, SelectField, TextAreaField, TextField } from "@/components/ui/field";
+import { BESIDE_BOX } from "@/components/ui/field-class";
 import { EmptyState } from "@/components/ui/states";
 import { ModuleOff } from "@/components/module-off";
 import { APP_STATUS_KEY, CATEGORY_KEY, Flash, Hidden, NotCollege, QUOTA_KEY, ROUND_KIND_KEY, Table } from "@/components/college-office/parts";
@@ -318,7 +319,7 @@ export default async function CollegeAdmissionsPage({ searchParams }: { searchPa
                 <h3 className="text-sm font-semibold sm:col-span-3">{t("collegeOffice.roundDatesTitle")}</h3>
                 <DateField name="opensOn" required defaultValue={round.opensAt.slice(0, 10)} label={t("collegeOffice.opensOn")} />
                 <DateField name="closesOn" required defaultValue={round.closesAt.slice(0, 10)} label={t("collegeOffice.closesOn")} hint={t("collegeOffice.roundDatesHint")} />
-                <div className="flex items-end">
+                <div className={BESIDE_BOX}>
                   <Button type="submit" variant="secondary">{t("collegeOffice.roundDatesSave")}</Button>
                 </div>
               </ActionForm>
@@ -338,7 +339,7 @@ export default async function CollegeAdmissionsPage({ searchParams }: { searchPa
                     <RefundRuleOptions t={t} byCouncil={!round.programmeId} />
                   </SelectField>
                   <RefundDayFields t={t} now={refund} />
-                  <div className="flex items-end">
+                  <div className={BESIDE_BOX}>
                     <Button type="submit" variant="secondary">{t(refundConfirmed ? "collegeOffice.roundRefundSave" : "collegeOffice.roundRefundConfirm")}</Button>
                   </div>
                 </ActionForm>

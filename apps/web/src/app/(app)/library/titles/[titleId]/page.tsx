@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { BooksIcon, ClockCountdownIcon, PencilSimpleIcon } from "@phosphor-icons/react/ssr";
-import { LIBRARY_CATEGORIES, LIBRARY_DESK_STATUSES, LIBRARY_LANGUAGES } from "@edulink/contracts";
+import { LIBRARY_ALL_CATEGORIES, LIBRARY_CATEGORIES, LIBRARY_DESK_STATUSES, LIBRARY_LANGUAGES } from "@edulink/contracts";
 import { getT } from "@/lib/i18n/server";
 import { titleView } from "@/lib/library";
 import { periodicalView } from "@/lib/library-periodicals";
@@ -12,6 +12,8 @@ import { Button } from "@/components/ui/button";
 import { SelectField, TextField } from "@/components/ui/field";
 import { DeskFrame, deskContext } from "@/components/library/desk";
 import { CATEGORY_KEY, COPY_STATUS_KEY, LANGUAGE_KEY, day } from "@/components/library/parts";
+import { CollegeTitleFields, CopyFactFields, CopyRegisterLine, departmentsOf } from "@/components/library/register-fields";
+import { kindOf } from "@/lib/library-words";
 import { addCopyAction, copyStatusAction, updateTitleAction } from "../../actions";
 import { notFound } from "next/navigation";
 import { fieldClass } from "@/components/ui/field-class";
@@ -24,21 +26,24 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /** One title at the desk: its copies with who has each, the queue, and the forms to correct it and add a copy. */
 export default async function LibraryTitlePage({ params, searchParams }: { params: Promise<{ titleId: string }>; searchParams: Promise<{ ok?: string; error?: string }> }) {
-  const { ctx, t, locale, on, canWrite, timeZone } = await deskContext();
+  const { ctx, t, locale, on, canWrite, timeZone, viewer } = await deskContext();
   const { titleId } = await params;
   const { ok, error } = await searchParams;
   const backLink = { href: "/library/catalogue", label: t("library.tabCatalogue") };
-  if (!on) return <DeskFrame t={t} on={false} current={null} title={t("library.tabCatalogue")} back={backLink}>{null}</DeskFrame>;
+  if (!on) return <DeskFrame viewer={viewer} t={t} on={false} current={null} title={t("library.tabCatalogue")} back={backLink}>{null}</DeskFrame>;
   const view = await titleView(ctx, titleId).catch((e) => {
     if (e instanceof AccessError) notFound();
     throw e;
   });
   const b = view.title;
   const back = `/library/titles/${titleId}`;
+  const { college } = viewer;
+  const departments = college ? await departmentsOf(ctx.schoolId!) : [];
+  const department = departments.find((d) => d.id === b.departmentId)?.name;
   // A periodical's subscription and volumes (G4-21); a book has none.
   const periodical = b.category === "PERIODICAL" ? await periodicalView(ctx, titleId) : null;
   return (
-    <DeskFrame t={t} on current={null} title={b.title} description={[b.author, b.publisher, b.year, b.isbn].filter(Boolean).join(" · ")} ok={ok} error={error} back={backLink}>
+    <DeskFrame viewer={viewer} t={t} on current={null} title={b.title} description={[b.author, b.edition, b.publisher, b.year, b.isbn, department].filter(Boolean).join(" · ")} ok={ok} error={error} back={backLink}>
       <Card>
         <CardHeader icon={<BooksIcon weight="duotone" className="size-5" />} title={t("library.copiesTitle")} description={t("library.onShelf", { count: b.available, of: b.copies })} />
         <CardBody className="p-0">
@@ -50,13 +55,14 @@ export default async function LibraryTitlePage({ params, searchParams }: { param
                     {c.accession} {c.rack ? <span className="font-normal text-fg-muted">· {t("library.rackShort", { rack: c.rack })}</span> : null}
                   </p>
                   <p className="mt-0.5 text-xs text-fg-muted">
-                    {t(COPY_STATUS_KEY[c.status])}
+                    {c.missingSince && (c.status === "AVAILABLE" || c.status === "REPAIR") ? t("library.missingSince", { date: day(c.missingSince, locale) }) : t(COPY_STATUS_KEY[c.status])}
                     {c.borrowerName && c.dueOn ? ` · ${t("library.withDue", { name: c.borrowerName, date: day(c.dueOn, locale) })}` : ""}
                     {c.heldFor ? ` · ${t("library.heldFor", { name: c.heldFor })}` : ""}
                     {c.seen ? ` · ${t("library.seenInStock")}` : ""}
                   </p>
                 </div>
-                {canWrite && c.status !== "ISSUED" ? (
+                {college ? <CopyRegisterLine copy={c} t={t} locale={locale} back={back} canWrite={canWrite} /> : null}
+                {canWrite && !college && c.status !== "ISSUED" ? (
                   <ActionForm action={copyStatusAction} className="flex items-center gap-2">
                     <input type="hidden" name="copyId" value={c.id} />
                     <input type="hidden" name="back" value={back} />
@@ -84,6 +90,7 @@ export default async function LibraryTitlePage({ params, searchParams }: { param
               <input type="hidden" name="back" value={back} />
               <TextField name="accession" label={t("library.accession")} required maxLength={30} className="min-w-0 flex-1 basis-40" />
               <TextField name="rack" label={t("library.fieldRack")} maxLength={40} className="min-w-0 flex-1 basis-40" />
+              {college ? <div className="grid w-full gap-3 sm:grid-cols-3"><CopyFactFields t={t} /></div> : null}
               <Button type="submit" variant="secondary">
                 {t("library.addCopy")}
               </Button>
@@ -119,6 +126,7 @@ export default async function LibraryTitlePage({ params, searchParams }: { param
             <ActionForm action={updateTitleAction} className="grid gap-4 sm:grid-cols-2">
               <input type="hidden" name="titleId" value={titleId} />
               <input type="hidden" name="back" value={back} />
+              {b.version ? <input type="hidden" name="version" value={b.version} /> : null}
               <TextField name="title" label={t("library.fieldTitle")} required maxLength={200} defaultValue={b.title} />
               <TextField name="author" label={t("library.fieldAuthor")} maxLength={120} defaultValue={b.author} />
               <TextField name="isbn" label={t("library.fieldIsbn")} maxLength={20} defaultValue={b.isbn ?? ""} />
@@ -132,13 +140,14 @@ export default async function LibraryTitlePage({ params, searchParams }: { param
                   </option>
                 ))}
               </SelectField>
-              <SelectField name="category" label={t("library.fieldCategory")} defaultValue={b.category}>
-                {LIBRARY_CATEGORIES.map((c) => (
+              <SelectField name="category" label={t("library.fieldCategory")} defaultValue={kindOf(b)}>
+                {(college ? LIBRARY_ALL_CATEGORIES : LIBRARY_CATEGORIES).map((c) => (
                   <option key={c} value={c}>
                     {t(CATEGORY_KEY[c])}
                   </option>
                 ))}
               </SelectField>
+              {college ? <CollegeTitleFields t={t} departments={departments} edition={b.edition ?? ""} departmentId={b.departmentId ?? ""} /> : null}
               <div className="sm:col-span-2">
                 <Button type="submit" variant="secondary">
                   {t("library.saveTitle")}

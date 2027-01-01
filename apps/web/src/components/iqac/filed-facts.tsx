@@ -2,7 +2,9 @@ import Link from "next/link";
 import type { listFilings, PointCount } from "@/lib/iqac-filings";
 import type { Translate } from "@/lib/i18n/dictionary";
 import { Button } from "@/components/ui/button";
-import { DateField, TextField } from "@/components/ui/field";
+import { DateField } from "@/components/ui/field";
+import { FileField } from "@/components/ui/file-field";
+import { BESIDE_BOX } from "@/components/ui/field-class";
 import { ActionForm } from "@/components/ui/action-form";
 import { FileLink } from "@/components/approval-points/point-card";
 import { day } from "@/components/iqac/parts";
@@ -55,8 +57,8 @@ export function FiledForm({ t, filing: f, today, back }: { t: Translate; filing:
       <input type="hidden" name="approvedOnWas" value={f.approvedOn ?? ""} />
       <DateField name="filedOn" label={t("iqac.filedOnField")} defaultValue={f.filedOn ?? ""} max={today} required={!filed} hint={t("iqac.councilDaysHint")} />
       {filed ? <DateField name="approvedOn" label={t("iqac.approvedOnField")} defaultValue={f.approvedOn ?? ""} max={today} hint={t("iqac.approvedOnHint")} /> : null}
-      <TextField name="file" type="file" label={t("iqac.ackField")} accept="application/pdf,image/*" hint={f.receiptFileId ? t("iqac.receiptReplace") : undefined} />
-      <div className="flex items-end">
+      <FileField name="file" label={t("iqac.ackField")} accept="application/pdf,image/*" hint={f.receiptFileId ? t("iqac.receiptReplace") : undefined} />
+      <div className={filed ? BESIDE_BOX : undefined}>
         <Button type="submit" size="sm" variant="soft">
           {t(filed ? "common.save" : "iqac.filedButton")}
         </Button>

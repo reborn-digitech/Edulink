@@ -343,7 +343,7 @@ describe("a subject barred for attendance is attended again before it is sat", (
       expect(view.offerings.filter((o) => !o.again).map((o) => [o.offeringId, o.required])).toEqual(expect.arrayContaining([[fluidsClass, true], [designClass, true]]));
       expect(view.offerings).toHaveLength(4);
       expect(view.attendAgain).toMatchObject([{ courseId: th, thisTerm: "TAUGHT" }]);
-      const html = await drawn(RegistrationForm({ t, view, action: async () => {} }));
+      const html = await drawn(RegistrationForm({ t, view, action: async (before) => before }));
       expect(html).toContain("Classes to attend again");
       expect(html).toContain("Semester 1");
       // Who owes no class sees neither, nor a word of them.
@@ -351,7 +351,7 @@ describe("a subject barred for attendance is attended again before it is sat", (
         const other = await registrationView(c.ctx(who(n)), {});
         expect(other.offerings.map((o) => o.offeringId).sort()).toEqual([fluidsClass, designClass].sort());
         expect(Object.keys(other)).not.toEqual(expect.arrayContaining(["againCredits"]));
-        expect(await drawn(RegistrationForm({ t, view: other, action: async () => {} }))).not.toContain("attend again");
+        expect(await drawn(RegistrationForm({ t, view: other, action: async (before) => before }))).not.toContain("attend again");
       }
       expect(await refusalOf(saveRegistration(c.ctx(who("clear")), { termId: c.next, offeringIds: [thA] }))).toMatchObject({ key: "academics.refuseNotYourOffering" });
     });
@@ -379,7 +379,7 @@ describe("a subject barred for attendance is attended again before it is sat", (
       const view = await saveRegistration(c.ctx(who("asha")), { termId: c.next, offeringIds: [thA] });
       expect(chosen(view)).toEqual([thA, fluidsClass, designClass].sort());
       expect(view).toMatchObject({ chosenCredits: 22, againCredits: 4, maxCredits: 22, attendAgain: [{ thisTerm: "REGISTERED" }] });
-      expect(await drawn(RegistrationForm({ t, view, action: async () => {} }))).toContain("22 credits chosen; 16 to 22 allowed · 4 more for classes attended again");
+      expect(await drawn(RegistrationForm({ t, view, action: async (before) => before }))).toContain("22 credits chosen; 16 to 22 allowed · 4 more for classes attended again");
       // Pressed twice: nothing more, and nothing lost.
       expect(chosen(await saveRegistration(c.ctx(who("asha")), { termId: c.next, offeringIds: [thA] }))).toEqual(chosen(view));
     });

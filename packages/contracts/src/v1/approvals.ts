@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { realDateKey } from "./calendar-keys";
+import { NIRF_CATEGORIES } from "./college";
 
 /**
  * THE APPROVALS REGISTER OF A COLLEGE (24 December 2026): its letters, certificates and applications, the seats a letter
@@ -89,7 +90,9 @@ export const APPROVAL_REMINDERS: Record<ApprovalKind, ReminderPlan> = {
   STATE_PERMISSION: YEARLY,
   AFFILIATION_YEARLY: YEARLY,
   AFFILIATION_PERMANENT: YEARLY,
-  AUTONOMY: YEARLY,
+  // The UGC's regulations of 2023 on autonomous colleges ask for the extension at least three months before the last day, so
+  // the college hears nine months ahead, again at six, and at four while there is still time.
+  AUTONOMY: { daysBefore: [270, 180, 120], to: ["ADMIN", "IQAC", "PRINCIPAL"] },
   NBA_AWARD: LONG,
   FIRE_SAFETY: YEARLY,
   FIRE_MAINTENANCE: { daysBefore: [30, 7], to: ["ADMIN"] },
@@ -249,12 +252,20 @@ export const approvalSaveSchema = z
     seats: z.array(approvalSeatSaveSchema).max(200).default([]),
   })
   .refine((a) => a.kind !== "OTHER" || a.title.length >= 3, { path: ["title"], message: "title" })
-  .refine((a) => a.toSession === null || (a.fromSession !== null && a.toSession >= a.fromSession), { path: ["toSession"], message: "order" })
+  .refine((a) => a.toSession === null || (a.fromSession !== null && a.toSession >= a.fromSession), { path: ["toSession"], message: "approvals.refuseSessions" })
   .refine((a) => a.state !== "APPLIED" || a.appliedOn !== null, { path: ["appliedOn"], message: "appliedOn" })
-  .refine((a) => a.letterDate === null || a.validUntil === null || a.validUntil >= a.letterDate, { path: ["validUntil"], message: "order" })
+  .refine((a) => a.letterDate === null || a.validUntil === null || a.validUntil >= a.letterDate, { path: ["validUntil"], message: "teacherCredential.refuseOrder" })
   .refine((a) => new Set(a.seats.map((s) => s.programmeId)).size === a.seats.length, { path: ["seats"], message: "twice" });
 export type ApprovalSave = z.infer<typeof approvalSaveSchema>;
 export const approvalWithdrawSchema = z.object({ reason: words(400).min(4) });
+
+/**
+ * Whether the college may offer a degree with apprenticeship built in: the UGC's guidelines of 2025, paragraph 6, read in
+ * the UGC's own file. A place in the University category of the latest national ranking, or a valid NAAC grade, or a valid
+ * basic accreditation with the UGC's own criteria; no record here holds the last.
+ */
+export const apprenticeshipLineSchema = z.object({ may: z.boolean(), text: z.string() });
+export type ApprenticeshipLine = z.infer<typeof apprenticeshipLineSchema>;
 
 export const approvalSchema = z.object({
   id: z.string(),
@@ -320,6 +331,7 @@ export const approvalsSchema = z.object({
   /** The references typed in the college profile, which are no letter: each until a granted letter of its body is on file. */
   typed: z.object({ aicte: z.string().nullable(), ugc: z.string().nullable() }),
   canWrite: z.boolean(),
+  apprenticeship: apprenticeshipLineSchema.optional(),
 });
 export type Approvals = z.infer<typeof approvalsSchema>;
 export const approvalsQuerySchema = z.object({ session: z.coerce.number().int().min(1950).max(2100).optional(), kind: approvalKindSchema.optional(), body: approvalBodySchema.optional(), q: z.string().trim().max(80).optional() });
@@ -334,7 +346,7 @@ const oneParent = (p: { approvalId: string | null; filingId: string | null; visi
 export const pointsAddSchema = z
   .object({ ...parentIds, kind: pointKindSchema, texts: z.array(words(2000).min(3)).min(1).max(60), receivedOn: realDateKey, dueOn: realDateKey.nullable().default(null), ownerMembershipId: id.nullable().default(null) })
   .refine(oneParent, { path: ["approvalId"], message: "parent" })
-  .refine((p) => p.dueOn === null || p.dueOn >= p.receivedOn, { path: ["dueOn"], message: "order" });
+  .refine((p) => p.dueOn === null || p.dueOn >= p.receivedOn, { path: ["dueOn"], message: "approvalPoints.refuseOrder" });
 export type PointsAdd = z.infer<typeof pointsAddSchema>;
 /** What the office may put right while the point is open; what is left out stays. */
 export const pointChangeSchema = z.object({ text: words(2000).min(3).optional(), dueOn: realDateKey.nullable().optional(), ownerMembershipId: id.nullable().optional() });
@@ -391,6 +403,46 @@ export const aicteSheetQuerySchema = z.object({ session: z.coerce.number().int()
 export const aicteSheetExportQuerySchema = aicteSheetQuerySchema.extend({ format: z.enum(["pdf", "csv", "xlsx"]).default("pdf") });
 const dayOrNull = z.string().nullable();
 const count = z.number().int();
+
+/**
+ * WHAT THE COLLEGE TYPES FOR ONE SESSION'S SHEET (29 December 2026) and no record holds: a FilingWorksheet row a session.
+ * It stays out of the councils' WORKSHEET_KINDS. A charge and a penalty are records of what was paid elsewhere; nothing is
+ * paid here.
+ */
+export const AICTE_SHEET_KIND = "AICTE_SHEET";
+/** The national ranking's lists. UNIVERSITY is the one the UGC's apprenticeship guidelines name. */
+export const NATIONAL_RANK_CATEGORIES = ["UNIVERSITY", ...NIRF_CATEGORIES] as const;
+const howMany = z.number().int().min(0).max(10_000_000);
+const paise = z.number().int().min(1).max(1_000_000_000_00, "aicteSheet.refuseAmountOver");
+const paid = { amountPaise: paise, reference: words(120).default(""), paidOn: realDateKey.nullable().default(null) };
+/** Each part is saved by itself, and null empties it. */
+export const AICTE_TYPED_PARTS = {
+  books: z.object({ titles: howMany.optional(), volumes: howMany.optional(), journals: howMany.optional(), eJournals: howMany.optional() }),
+  charge: z.object(paid),
+  penalty: z.object({ ...paid, reason: words(600).min(3) }),
+  rank: z.object({ category: z.enum(NATIONAL_RANK_CATEGORIES), rank: z.number().int().min(1).max(10_000), year: z.number().int().min(2015).max(2100) }),
+  /** By the first calendar year of the academic year. */
+  admittedPercent: z.record(z.string().regex(/^\d{4}$/), z.number().min(0).max(200)),
+} as const;
+export type AicteTypedPart = keyof typeof AICTE_TYPED_PARTS;
+export const aicteTypedSchema = z.object(AICTE_TYPED_PARTS).partial();
+export type AicteTyped = z.infer<typeof aicteTypedSchema>;
+/** `version`: the part as the person had it before them (`typed.versions`); a part changed since is not written over. */
+const typedPart = <K extends AicteTypedPart>(part: K) => z.object({ session, version: z.string().max(64), part: z.literal(part), value: AICTE_TYPED_PARTS[part].nullable() });
+export const aicteTypedSaveSchema = z.discriminatedUnion("part", [typedPart("books"), typedPart("charge"), typedPart("penalty"), typedPart("rank"), typedPart("admittedPercent")]);
+export type AicteTypedSave = z.infer<typeof aicteTypedSaveSchema>;
+const aicteTypedViewSchema = aicteTypedSchema.extend({ versions: z.object({ books: z.string(), charge: z.string(), penalty: z.string(), rank: z.string(), admittedPercent: z.string() }) });
+
+/**
+ * THE APPROVAL FOR THREE YEARS: AICTE's Approval Process Handbook 2024-27, clause 2.1 a, printed pages 11 and 12, read in
+ * the council's own file. Any one is enough. The addendum for 2026-27 renames it "Multiple Year EOA" and changes no test.
+ * The handbook names a sixth, a place in the QS Asia ranking of 2024, which no record here holds.
+ */
+export const LONG_APPROVAL = { accreditedPercent: 30, naacScore: 3.01, admissionPercent: 80, admissionYears: 5 } as const;
+/** `code` is RANK, ACCREDITED, NAAC, AUTONOMY or ADMISSIONS. `met` null: something it needs is not on record. `text` is in the reader's language. */
+export const longApprovalTestSchema = z.object({ code: z.string(), met: z.boolean().nullable(), text: z.string() });
+export type LongApprovalTest = z.infer<typeof longApprovalTestSchema>;
+
 /**
  * THE COLLEGE'S OWN RECKONING FOR AICTE, for one session and worked out each time it is asked for: no form of the
  * council's. `seats` null: nobody has given a number. A percentage has one decimal.
@@ -470,6 +522,20 @@ export const aicteSheetSchema = z.object({
   /** What is short, in the reader's language; `pointId` is the open point it already is. */
   shortfalls: z.array(z.object({ code: z.string(), text: z.string(), pointId: z.string().nullable() })),
   canWrite: z.boolean(),
+  /** The parts added on 29 December 2026 are left out by older servers. The number the council gave this session's application, from the register. */
+  applicationNumber: z.string().nullable().optional(),
+  /** What the approved seats ask of the rooms as they stand today; null where no room is on record, or the table has no row. */
+  rooms: z
+    .object({
+      kinds: z.array(z.object({ kind: z.string(), asked: count, there: count, largeEnough: count, notMeasured: count, toMeasure: count, short: count })),
+      areas: z.array(z.object({ kind: z.string(), askedSqm: z.number(), measuredSqm: z.number(), notMeasured: count, shortSqm: z.number().nullable() })),
+    })
+    .nullable()
+    .optional(),
+  typed: aicteTypedViewSchema.optional(),
+  /** The tests of which one is enough for an approval for three years. Empty where no course is under AICTE. */
+  longApproval: z.array(longApprovalTestSchema).optional(),
+  apprenticeship: apprenticeshipLineSchema.optional(),
 });
 export type AicteSheet = z.infer<typeof aicteSheetSchema>;
 /** POST /api/v1/approvals/aicte: these shortfalls of the session as points under exactly one letter, return or visit; one already open there stays as it is. */

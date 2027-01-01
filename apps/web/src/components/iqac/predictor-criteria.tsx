@@ -4,7 +4,8 @@ import type { Translate } from "@/lib/i18n/dictionary";
 import { Card, CardBody } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { SelectField, TextAreaField, TextField } from "@/components/ui/field";
+import { SelectField, TextAreaField } from "@/components/ui/field";
+import { FileField } from "@/components/ui/file-field";
 import { ActionForm } from "@/components/ui/action-form";
 import { keyed } from "@/components/iqac/parts";
 import { scoreMetricAction } from "@/app/(app)/iqac/actions";
@@ -49,7 +50,7 @@ export function CriterionCard({ t, criterion: c, cycleId, canEdit, rows, back }:
 function MetricCard({ t, metric: m, cycleId, canEdit, rows, back }: Shared & { metric: IqacMetricView; canEdit: boolean }) {
   const tt = keyed(t);
   return (
-    <details id={`metric-${m.code.replace(/\./g, "-")}`} className="rounded-[var(--radius-md)] border border-border p-3" data-testid={`metric-${m.code}`}>
+    <details id={`metric-${m.code.replace(/\./g, "-")}`} className="group/line rounded-[var(--radius-md)] border border-border p-3" data-testid={`metric-${m.code}`}>
       <summary className="flex cursor-pointer flex-wrap items-baseline justify-between gap-2 text-sm">
         <span>
           <span className="font-mono text-fg-muted">{m.code}</span> {m.text}
@@ -57,6 +58,7 @@ function MetricCard({ t, metric: m, cycleId, canEdit, rows, back }: Shared & { m
         <span className="flex flex-wrap items-center gap-2">
           <Badge>{t(m.kind === "QN" ? "iqac.kindQN" : "iqac.kindQL")}</Badge>
           <Badge tone={m.score === null ? "neutral" : m.score >= 3 ? "ok" : m.score >= 1.5 ? "warn" : "danger"}>{m.score === null ? t("iqac.notScored") : `${m.score.toFixed(2)} / 4`}</Badge>
+          <CaretDownIcon weight="bold" className="size-4 shrink-0 text-fg-muted transition-transform group-open/line:rotate-180" aria-hidden />
         </span>
       </summary>
       <div className="mt-3 space-y-3 text-sm">
@@ -140,7 +142,7 @@ function ScoreMetricForm({ t, metric: m, cycleId, rows, back }: Shared & { metri
       </SelectField>
       <EvidenceRowField t={t} rows={rows} />
       <TextAreaField name="note" label={t("iqac.noteField")} defaultValue={m.note} className="sm:col-span-2" />
-      <TextField name="file" type="file" label={t("iqac.evidenceFileField")} accept="application/pdf,image/*" />
+      <FileField name="file" label={t("iqac.evidenceFileField")} accept="application/pdf,image/*" />
       <div className="sm:col-span-2">
         <Button type="submit">{t("iqac.scoreButton")}</Button>
       </div>

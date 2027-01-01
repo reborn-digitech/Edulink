@@ -137,13 +137,13 @@ export type FigureSet = {
   years: Set<string>;
 };
 
-const IN_INDIA = (iso: string): string | null => {
+const dayThere = (iso: string, zone: string): string | null => {
   const d = new Date(iso);
-  return Number.isNaN(d.getTime()) ? null : d.toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
+  return Number.isNaN(d.getTime()) ? null : d.toLocaleDateString("en-CA", { timeZone: zone });
 };
 
-/** The figures of the data the model was given and of the doors' own rows. Pure. */
-export function figureSet(texts: readonly string[], raws: readonly unknown[] = []): FigureSet {
+/** The figures of the data the model was given and of the doors' own rows, an instant read as its day in the school's `zone`. Pure. */
+export function figureSet(texts: readonly string[], raws: readonly unknown[] = [], zone = "Asia/Kolkata"): FigureSet {
   const numbers = new Set<number>();
   const days = new Set<string>();
   const monthDays = new Set<string>();
@@ -189,7 +189,7 @@ export function figureSet(texts: readonly string[], raws: readonly unknown[] = [
     }
     if (typeof value === "string") {
       if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(value)) {
-        for (const day of [IN_INDIA(value), value.slice(0, 10)]) {
+        for (const day of [dayThere(value, zone), value.slice(0, 10)]) {
           if (!day) continue;
           const [y, m, d] = day.split("-").map(Number) as [number, number, number];
           addDay(y, m, d);

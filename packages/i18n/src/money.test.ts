@@ -13,6 +13,12 @@ describe("money", () => {
     expect(formatPaise(125050, "hi")).toMatch(/1,250\.50/);
     expect(formatPaise(125050, "mr")).toMatch(/1,250\.50/);
   });
+  it("groups by lakhs and crores in every language", () => {
+    for (const locale of ["en", "hi", "mr"] as const) {
+      expect(formatPaise(145000000, locale), locale).toBe("₹14,50,000");
+      expect(formatPaise(140417518, locale), locale).toBe("₹14,04,175.18");
+    }
+  });
   it("parses what a person types into paise, and refuses the rest", () => {
     expect(parseRupees("1,250.50")).toBe(125050);
     expect(parseRupees("₹ 1250")).toBe(125000);

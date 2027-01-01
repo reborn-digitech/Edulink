@@ -9,13 +9,19 @@ import {
   committeeChangeSchema,
   committeeMeetingChangeSchema,
   committeeMeetingSaveSchema,
+  committeeMemberChangeSchema,
   committeeMemberPickSchema,
   committeeSaveSchema,
   grievanceAppealTo,
   facultyRecordSaveSchema,
   filingFiledSchema,
   grievanceActionSchema,
+  grievanceAddSchema,
+  grievanceBenchActionSchema,
   grievanceFileSchema,
+  grievanceTakeBackSchema,
+  grievanceWithdrawSchema,
+  ombudspersonSaveSchema,
   iqacCycleCreateSchema,
   iqacCycleDatesSchema,
   iqacCycleReopenSchema,
@@ -44,8 +50,15 @@ import { dropUnlessHeld, ticketForStored } from "@/lib/fresh-file";
 import { aboutOf, withOwnPaper } from "@/lib/cases/party-form";
 import { answered, isComplaintKind } from "@/lib/cases/party";
 import { db } from "@/lib/db";
+import { workAsCommittee } from "@/lib/grievance-committee";
+import { formatDateKey } from "@/lib/dates";
+import { getLocale } from "@/lib/i18n/server";
 import { makeSurveyLink,
   actOnGrievance,
+  addToMyGrievance,
+  saveOmbudsperson,
+  takeBackMyGrievanceStep,
+  withdrawMyGrievance,
   addActivity,
   addMeeting,
   addResearchItem,
@@ -58,8 +71,11 @@ import { makeSurveyLink,
   confirmMember,
   createSurvey,
   escalateMyGrievance,
+  sayWhomMyGrievanceIsAbout,
   fileGrievance,
+  changeCommitteeMember,
   memberLeft,
+  removeCommitteeMember,
   openCycle,
   moveCycle,
   pickMember,
@@ -107,6 +123,7 @@ function backOf(formData: FormData): string {
   return q ? `${path}?${q}` : path;
 }
 
+const DAY = { day: "numeric", month: "short", year: "numeric" } as const;
 const str = (f: FormData, name: string) => String(f.get(name) ?? "").trim();
 const numOrNull = (f: FormData, name: string) => {
   const v = str(f, name);
@@ -257,7 +274,11 @@ export async function saveInputsAction(previous: FormState, formData: FormData):
     // document they came with; where none changed, the document is a new one for all of them.
     const typed = [...formData.keys()].flatMap((name) => {
       const [, key, year] = /^yr_([A-Z_]+)_(\d{4})$/.exec(name) ?? [];
-      return key && year ? [{ key, year: Number(year), value: numOrNull(formData, name), changed: str(formData, name) !== str(formData, `was_${name}`) }] : [];
+      if (!key || !year) return [];
+      // "Take the accounts office's amounts" fills the boxes left empty in that year, and only those.
+      const offered = str(formData, `take_${year}`) === "1" && !str(formData, name) ? numOrNull(formData, `accounts_${key}_${year}`) : null;
+      const value = offered ?? numOrNull(formData, name);
+      return [{ key, year: Number(year), value, changed: offered !== null || str(formData, name) !== str(formData, `was_${name}`) }];
     });
     const byYear = (typed.some((y) => y.changed) ? typed.filter((y) => y.changed) : typed.filter((y) => y.value !== null)).map(({ key, year, value }) => ({ key, year, value }));
     // Under the file's own name: the metrics that read the figures link to it by that.
@@ -336,8 +357,10 @@ export async function disclosureAction(previous: FormState, formData: FormData):
 
 export async function createSurveyAction(previous: FormState, formData: FormData): Promise<FormState> {
   return run(previous, formData, async (ctx) => {
-    await createSurvey(ctx, parsed(surveySaveSchema.safeParse({ kind: str(formData, "kind"), title: str(formData, "title"), opensOn: str(formData, "opensOn"), closesOn: str(formData, "closesOn"), offeringId: str(formData, "offeringId") || null })));
-    return "iqac.created";
+    const input = parsed(surveySaveSchema.safeParse({ kind: str(formData, "kind"), title: str(formData, "title"), opensOn: str(formData, "opensOn"), closesOn: str(formData, "closesOn"), offeringId: str(formData, "offeringId") || null }));
+    await createSurvey(ctx, input);
+    const locale = await getLocale();
+    return { key: "surveyDesk.made", vars: { from: formatDateKey(input.opensOn, DAY, locale), to: formatDateKey(input.closesOn, DAY, locale) } };
   });
 }
 export async function closeSurveyAction(previous: FormState, formData: FormData): Promise<FormState> {
@@ -490,13 +513,13 @@ const membersOf = (formData: FormData) =>
 
 export async function saveCommitteeAction(previous: FormState, formData: FormData): Promise<FormState> {
   return run(previous, formData, async (ctx) => {
-    await saveCommittee(ctx, parsed(committeeSaveSchema.safeParse({ kind: str(formData, "kind"), name: str(formData, "name"), members: membersOf(formData) })));
+    await saveCommittee(ctx, parsed(committeeSaveSchema.safeParse({ kind: str(formData, "kind"), name: str(formData, "name"), members: membersOf(formData), orderedOn: str(formData, "orderedOn") || null })));
     return "iqac.savedCommittee";
   });
 }
 export async function changeCommitteeAction(previous: FormState, formData: FormData): Promise<FormState> {
   return run(previous, formData, async (ctx) => {
-    await changeCommittee(ctx, str(formData, "committeeId"), parsed(committeeChangeSchema.safeParse({ name: str(formData, "name"), ...(formData.has("members") ? { members: membersOf(formData) } : {}) })));
+    await changeCommittee(ctx, str(formData, "committeeId"), parsed(committeeChangeSchema.safeParse({ name: str(formData, "name"), ...(formData.has("members") ? { members: membersOf(formData) } : {}), ...(formData.has("orderedOn") ? { orderedOn: str(formData, "orderedOn") || null } : {}), ...(formData.has("version") ? { version: str(formData, "version") } : {}) })));
     return "iqac.savedCommittee";
   });
 }
@@ -506,21 +529,57 @@ export async function removeCommitteeAction(previous: FormState, formData: FormD
     return "iqac.committeeRemoved";
   });
 }
+const lines = (formData: FormData, name: string) => str(formData, name).split("\n").map((l) => l.trim()).filter(Boolean);
+/** What a meeting's form says beside its day: only the parts the form has, so that the others stay as they are. */
+const recordFields = (formData: FormData) => ({
+  ...(formData.has("time") ? { time: str(formData, "time") || null } : {}),
+  ...(formData.has("place") ? { place: str(formData, "place") } : {}),
+  ...(formData.has("agenda") ? { agenda: lines(formData, "agenda") } : {}),
+  ...(formData.has("attendance") ? { present: formData.getAll("present").map(String), others: lines(formData, "others") } : {}),
+  ...(formData.has("quorumNeeded") ? { quorumNeeded: numOrNull(formData, "quorumNeeded") } : {}),
+  ...(formData.has("decisionRows") ? { decisions: decisionsOf(formData).map(([, d]) => d) } : {}),
+});
+/** The rows of decisions that say anything, each with its place on the form. */
+const decisionsOf = (formData: FormData) =>
+  Array.from({ length: Math.min(80, Number(str(formData, "decisionRows")) || 0) }, (_, i) => [i, { text: str(formData, `decision${i}`), who: str(formData, `who${i}`), by: str(formData, `by${i}`) || null, doneOn: str(formData, `done${i}`) || null }] as const).filter(([, d]) => d.text || d.who || d.by || d.doneOn);
+/** A refusal about a decision stands at the box it was typed in. */
+const meetingFields = (formData: FormData): FieldMap => Object.fromEntries(decisionsOf(formData).flatMap(([row], i) => [[`decisions.${i}.text`, `decision${row}`], [`decisions.${i}.who`, `who${row}`], [`decisions.${i}.by`, `by${row}`], [`decisions.${i}.doneOn`, `done${row}`]]));
+export async function callMeetingAction(previous: FormState, formData: FormData): Promise<FormState> {
+  return run(previous, formData, async (ctx) => {
+    const input = parsed(committeeMeetingSaveSchema.safeParse({ at: str(formData, "at"), call: true, ...recordFields(formData) }));
+    const id = str(formData, "committeeId");
+    const made = (await addMeeting(ctx, id, input)).items.find((c) => c.id === id)?.called?.find((m) => m.state === "CALLED" && m.at === input.at && "time" in m && m.time === input.time);
+    return made && "nobodyTold" in made && made.nobodyTold ? "iqac.meetingCalledNobody" : "iqac.meetingCalled";
+  });
+}
+/** Change what was called, or call it off: the members are told of either. */
+export async function changeCallAction(previous: FormState, formData: FormData): Promise<FormState> {
+  return run(previous, formData, async (ctx) => {
+    const off = str(formData, "state") === "CALLED_OFF";
+    const [id, meetingId] = [str(formData, "committeeId"), str(formData, "meetingId")];
+    const { items } = await changeMeeting(ctx, id, meetingId, parsed(committeeMeetingChangeSchema.safeParse({ at: str(formData, "at"), version: str(formData, "version"), ...recordFields(formData), ...(off ? { state: "CALLED_OFF", calledOffWhy: str(formData, "calledOffWhy") } : {}) })));
+    if (!off) return "iqac.meetingSaved";
+    const m = items.find((c) => c.id === id)?.called?.find((x) => x.id === meetingId);
+    return m && "nobodyTold" in m && m.nobodyTold ? "iqac.meetingOffNobody" : "iqac.meetingOff";
+  });
+}
 export async function addMeetingAction(previous: FormState, formData: FormData): Promise<FormState> {
   return run(previous, formData, async (ctx) =>
     withMinutes(ctx, formData, async (fileId) => {
-      await addMeeting(ctx, str(formData, "committeeId"), parsed(committeeMeetingSaveSchema.safeParse({ at: str(formData, "at"), minutesFileId: fileId, actionTaken: str(formData, "actionTaken") })));
+      await addMeeting(ctx, str(formData, "committeeId"), parsed(committeeMeetingSaveSchema.safeParse({ at: str(formData, "at"), minutesFileId: fileId, actionTaken: str(formData, "actionTaken"), ...recordFields(formData) })));
       return "iqac.meetingAdded" as const;
     }),
+    meetingFields(formData),
   );
 }
 
 export async function changeMeetingAction(previous: FormState, formData: FormData): Promise<FormState> {
   return run(previous, formData, async (ctx) =>
     withMinutes(ctx, formData, async (fileId) => {
-      await changeMeeting(ctx, str(formData, "committeeId"), str(formData, "meetingId"), parsed(committeeMeetingChangeSchema.safeParse({ at: str(formData, "at"), ...(fileId ? { minutesFileId: fileId } : {}), actionTaken: str(formData, "actionTaken") })));
+      await changeMeeting(ctx, str(formData, "committeeId"), str(formData, "meetingId"), parsed(committeeMeetingChangeSchema.safeParse({ at: str(formData, "at"), ...(fileId ? { minutesFileId: fileId } : {}), actionTaken: str(formData, "actionTaken"), ...(formData.has("version") ? { version: str(formData, "version") } : {}), ...(str(formData, "state") === "HELD" ? { state: "HELD" } : {}), ...recordFields(formData) })));
       return "iqac.meetingSaved" as const;
     }),
+    meetingFields(formData),
   );
 }
 export async function removeMeetingAction(previous: FormState, formData: FormData): Promise<FormState> {
@@ -530,7 +589,7 @@ export async function removeMeetingAction(previous: FormState, formData: FormDat
   });
 }
 
-/** A member of the internal or the anti-ragging committee: a colleague chosen from the list, or anybody else by name. */
+/** A member of a committee: a colleague chosen from the list, or anybody else by name. */
 export async function pickMemberAction(previous: FormState, formData: FormData): Promise<FormState> {
   return run(previous, formData, async (ctx) => {
     await pickMember(ctx, str(formData, "committeeId"), parsed(committeeMemberPickSchema.safeParse({ membershipId: str(formData, "membershipId") || null, name: str(formData, "name"), seat: str(formData, "seat"), role: str(formData, "role"), joinedOn: str(formData, "joinedOn") || null, termEndsOn: str(formData, "termEndsOn") || null })));
@@ -549,6 +608,20 @@ export async function memberLeftAction(previous: FormState, formData: FormData):
     return "iqac.memberLeft";
   });
 }
+/** Put right, of a committee that works no cases. */
+export async function changeMemberAction(previous: FormState, formData: FormData): Promise<FormState> {
+  return run(previous, formData, async (ctx) => {
+    await changeCommitteeMember(ctx, str(formData, "committeeId"), str(formData, "memberId"), parsed(committeeMemberChangeSchema.safeParse({ name: str(formData, "name"), seat: str(formData, "seat"), role: str(formData, "role"), joinedOn: str(formData, "joinedOn") || null, termEndsOn: str(formData, "termEndsOn") || null, version: str(formData, "version") })));
+    return "iqac.memberChanged";
+  });
+}
+/** Entered by mistake. */
+export async function removeMemberAction(previous: FormState, formData: FormData): Promise<FormState> {
+  return run(previous, formData, async (ctx) => {
+    await removeCommitteeMember(ctx, str(formData, "committeeId"), str(formData, "memberId"));
+    return "iqac.memberRemoved";
+  });
+}
 
 /* Grievances ------------------------------------------------------------------- */
 
@@ -565,10 +638,10 @@ export async function fileGrievanceAction(previous: FormState, formData: FormDat
       await withOwnPaper(ctx, formData, async (fileId) => fileGrievance(ctx, parsed(grievanceFileSchema.safeParse({ ...input, fileId }))));
       return "voiceCase.filed" as const;
     }
-    return withFile(ctx, formData, "GRIEVANCE", kind, async (fileId) => {
-      await fileGrievance(ctx, parsed(grievanceFileSchema.safeParse({ ...typed, fileId, anonymousToStaff: formData.get("anonymousToStaff") === "on" })));
-      return "iqac.filedSimple" as const;
-    });
+    const about = aboutOf(formData);
+    answered(about);
+    await withOwnPaper(ctx, formData, async (fileId) => fileGrievance(ctx, parsed(grievanceFileSchema.safeParse({ ...typed, ...about, fileId, anonymousToStaff: formData.get("anonymousToStaff") === "on" }))));
+    return "iqac.filedSimple" as const;
   });
 }
 export async function escalateGrievanceAction(previous: FormState, formData: FormData): Promise<FormState> {
@@ -583,9 +656,56 @@ export async function escalateGrievanceAction(previous: FormState, formData: For
 export async function actGrievanceAction(previous: FormState, formData: FormData): Promise<FormState> {
   return run(previous, formData, async (ctx) => {
     const id = str(formData, "grievanceId");
-    const desk = await actOnGrievance(ctx, id, parsed(grievanceActionSchema.safeParse({ action: str(formData, "action"), note: str(formData, "note") })));
+    const desk = await withOwnPaper(ctx, formData, async (fileId) =>
+      actOnGrievance(ctx, id, parsed(grievanceActionSchema.safeParse({ action: str(formData, "action"), note: str(formData, "note"), on: str(formData, "on") || null, time: str(formData, "time") || null, fileId, stepId: str(formData, "stepId") || undefined, version: str(formData, "version") || undefined }))),
+    );
     // Nobody was told of a paper complaint whose writer has no account.
     return desk.items.find((g) => g.id === id)?.hasAccount === false ? "voiceCase.actedNotTold" : "iqac.acted";
+  });
+}
+
+/** What a member writes for the grievance committee. */
+export async function benchGrievanceAction(previous: FormState, formData: FormData): Promise<FormState> {
+  return run(previous, formData, async (ctx) => {
+    await withOwnPaper(ctx, formData, async (fileId) =>
+      workAsCommittee(ctx, str(formData, "grievanceId"), parsed(grievanceBenchActionSchema.safeParse({ action: str(formData, "action"), note: str(formData, "note"), on: str(formData, "on") || null, time: str(formData, "time") || null, fileId, stepId: str(formData, "stepId") || undefined, version: str(formData, "version") || undefined, memberIds: formData.getAll("memberIds").map(String) }))),
+    );
+    return "iqac.benchSaved";
+  });
+}
+/** Whom a complaint is about, said later or put right by the student. */
+export async function sayWhomGrievanceAction(previous: FormState, formData: FormData): Promise<FormState> {
+  return run(previous, formData, async (ctx) => {
+    const { membershipIds, noneOfThese } = answered(aboutOf(formData));
+    await sayWhomMyGrievanceIsAbout(ctx, str(formData, "grievanceId"), { membershipIds, noneOfThese });
+    return "voiceCase.askDone";
+  });
+}
+
+/** The student's own three: take the complaint back, add to it or answer, and take back a step. */
+export async function withdrawGrievanceAction(previous: FormState, formData: FormData): Promise<FormState> {
+  return run(previous, formData, async (ctx) => {
+    await withdrawMyGrievance(ctx, str(formData, "grievanceId"), parsed(grievanceWithdrawSchema.safeParse({ note: str(formData, "note") })).note);
+    return "iqac.withdrawnDone";
+  });
+}
+export async function addToGrievanceAction(previous: FormState, formData: FormData): Promise<FormState> {
+  return run(previous, formData, async (ctx) => {
+    await withOwnPaper(ctx, formData, async (fileId) => addToMyGrievance(ctx, str(formData, "grievanceId"), parsed(grievanceAddSchema.safeParse({ text: str(formData, "text"), fileId, answer: str(formData, "answer") === "1", representative: str(formData, "representative") === "1" }))));
+    return "iqac.addedDone";
+  });
+}
+export async function takeBackGrievanceStepAction(previous: FormState, formData: FormData): Promise<FormState> {
+  return run(previous, formData, async (ctx) => {
+    const { stepId, note } = parsed(grievanceTakeBackSchema.safeParse({ stepId: str(formData, "stepId"), note: str(formData, "note") }));
+    await takeBackMyGrievanceStep(ctx, str(formData, "grievanceId"), stepId, note);
+    return "iqac.takenBackDone";
+  });
+}
+export async function saveOmbudspersonAction(previous: FormState, formData: FormData): Promise<FormState> {
+  return run(previous, formData, async (ctx) => {
+    await saveOmbudsperson(ctx, parsed(ombudspersonSaveSchema.safeParse({ name: str(formData, "name"), contact: str(formData, "contact"), university: str(formData, "university"), termFrom: str(formData, "termFrom") || null, termTo: str(formData, "termTo") || null, version: str(formData, "version") || undefined })));
+    return "iqac.ombudspersonSaved";
   });
 }
 
@@ -613,6 +733,8 @@ export async function saveFacultyRecordAction(previous: FormState, formData: For
           apaarFacultyId: str(formData, "apaarFacultyId") || null,
           ...(formData.has("masterInEngineering") ? { masterInEngineering: str(formData, "masterInEngineering") ? str(formData, "masterInEngineering") === "YES" : null } : {}),
           ...(formData.has("loadRelief") ? { loadRelief: str(formData, "loadRelief") === "YES" } : {}),
+          ...(formData.has("degreeSubject") ? { degreeSubject: str(formData, "degreeSubject") || null } : {}),
+          ...(formData.has("selectionMode") ? { selectionMode: str(formData, "selectionMode") || null } : {}),
           ...(pan ? { pan } : {}),
           apiScoreInputs: { teaching: Number(str(formData, "apiTeaching") || "0"), research: Number(str(formData, "apiResearch") || "0"), service: Number(str(formData, "apiService") || "0") },
         }),

@@ -10,9 +10,12 @@ import { KIND_KEY, OfficeTop } from "@/components/academics/parts";
 import { LoadWords, TeachersNeeded, TeachersNotes } from "@/components/academics/load";
 import { ChangeLink } from "@/components/academics/entry-edit";
 import { OfferingEdit, OfferingForm } from "@/components/academics/offering-form";
+import { openWords } from "@/components/academics/offering-open";
 import { TermPicker } from "@/components/academics/term-picker";
 import { academicsStructure, listOfferings, zoneOf } from "@/lib/academics";
 import { todayKey } from "@/lib/dates";
+import { leftAmong } from "@/lib/open-teaching";
+import { schoolZone } from "@/lib/school-zone";
 import { getT } from "@/lib/i18n/server";
 import { academicsGate, one, type SearchParams } from "../shared";
 import { TableScroll } from "@/components/ui/table-scroll";
@@ -27,6 +30,7 @@ export default async function OfferingsPage({ searchParams }: { searchParams: Se
   if (!on) return <ModuleOff page module="ACADEMICS" t={t} college={college} />;
   const params = await searchParams;
   const [s, o] = await Promise.all([academicsStructure(ctx), listOfferings(ctx, { termId: one(params.termId) })]);
+  const left = await leftAmong(ctx.schoolId!, o.offerings.map((x) => x.facultyMembershipId));
   const edited = canEdit ? o.offerings.find((x) => x.id === one(params.edit)) : undefined;
   const back = `/admin/academics/offerings${o.termId ? `?termId=${o.termId}` : ""}`;
   return (
@@ -56,11 +60,11 @@ export default async function OfferingsPage({ searchParams }: { searchParams: Se
                   {o.offerings.map((x) => (
                     <tr key={x.id}>
                       <td className={TD}>
-                        <Link className={LINK} href={`/admin/academics/attendance?offeringId=${x.id}`}>{x.courseCode}</Link> <span className="text-fg-muted">{x.courseName}</span>{canEdit ? <span className="block"><ChangeLink t={t} href={`${back}&edit=${x.id}`} name={x.courseCode} /></span> : null}
+                        <Link className={LINK} href={`/admin/academics/attendance?offeringId=${x.id}`}>{x.courseCode}</Link> <span className="text-fg-muted">{x.courseName}</span>{x.openTo ? <span className="block text-fg-muted">{openWords(t, s, x)}</span> : null}{canEdit ? <span className="block"><ChangeLink t={t} href={`${back}&edit=${x.id}`} name={x.courseCode} /></span> : null}
                       </td>
                       <td className={TD}>{t(KIND_KEY[x.kind]!)}</td>
                       <td className={TD}>{x.divisionName ?? t("academics.sharedAcrossDivisions")}</td>
-                      <td className={TD}>{x.facultyName ?? <Badge tone="warn">{t("academics.unstaffed")}</Badge>}</td>
+                      <td className={TD}>{x.facultyName ?? <Badge tone="warn">{t("academics.unstaffed")}</Badge>}{x.facultyMembershipId && left.has(x.facultyMembershipId) ? <> <Badge tone="warn">{t("academics.trackStudentLeft")}</Badge></> : null}</td>
                       <td className={NUM}>{t("academics.hoursLtp", { l: x.lectureHours, t: x.tutorialHours, p: x.practicalHours })}</td>
                       <td className={NUM}>{x.capacity ? `${x.registered}/${x.capacity}` : x.registered}</td>
                     </tr>
@@ -92,7 +96,7 @@ export default async function OfferingsPage({ searchParams }: { searchParams: Se
                 </li>
               ))}
             </ul>
-            <TeachersNotes t={t} ratios={o.ratios} />
+            <TeachersNotes t={t} ratios={o.ratios} zone={await schoolZone(ctx.schoolId)} />
           </div>
         </CardBody>
       </Card>

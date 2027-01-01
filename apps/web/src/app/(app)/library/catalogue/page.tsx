@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { BarcodeIcon, PlusIcon, UploadSimpleIcon } from "@phosphor-icons/react/ssr";
-import { LIBRARY_CATEGORIES, LIBRARY_LANGUAGES } from "@edulink/contracts";
+import { LIBRARY_ALL_CATEGORIES, LIBRARY_CATEGORIES, LIBRARY_LANGUAGES } from "@edulink/contracts";
 import { getT } from "@/lib/i18n/server";
 import { searchCatalogue } from "@/lib/library";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { SelectField, TextAreaField, TextField } from "@/components/ui/field";
 import { DeskFrame, deskContext } from "@/components/library/desk";
 import { CATEGORY_KEY, CatalogueSearch, LANGUAGE_KEY } from "@/components/library/parts";
+import { CollegeTitleFields, CopyFactFields, departmentsOf } from "@/components/library/register-fields";
 import { createTitleAction, importAction, isbnListAction } from "../actions";
 import { ActionForm } from "@/components/ui/action-form";
 
@@ -18,13 +19,14 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /** The desk's catalogue: search, a new title with the copies in hand, and a pasted sheet. */
 export default async function LibraryCataloguePage({ searchParams }: { searchParams: Promise<{ q?: string; cursor?: string; ok?: string; error?: string }> }) {
-  const { ctx, t, on, canWrite } = await deskContext();
+  const { ctx, t, on, canWrite, viewer } = await deskContext();
   const { q = "", cursor, ok, error } = await searchParams;
-  if (!on) return <DeskFrame t={t} on={false} current="catalogue" title={t("library.tabCatalogue")}>{null}</DeskFrame>;
+  if (!on) return <DeskFrame viewer={viewer} t={t} on={false} current="catalogue" title={t("library.tabCatalogue")}>{null}</DeskFrame>;
   const page = await searchCatalogue(ctx, { q, cursor, limit: 30 });
+  const departments = viewer.college && canWrite ? await departmentsOf(ctx.schoolId!) : [];
   const back = `/library/catalogue${q ? `?q=${encodeURIComponent(q)}` : ""}`;
   return (
-    <DeskFrame t={t} on current="catalogue" title={t("library.tabCatalogue")} description={t("library.catalogueIntro")} ok={ok} error={error}>
+    <DeskFrame viewer={viewer} t={t} on current="catalogue" title={t("library.tabCatalogue")} description={t("library.catalogueIntro")} ok={ok} error={error}>
       <CatalogueSearch items={page.items} q={q} t={t} back={back} action="/library/catalogue" desk nextHref={page.nextCursor ? `/library/catalogue?q=${encodeURIComponent(q)}&cursor=${page.nextCursor}` : null} addHref={canWrite ? "#add-title" : undefined} />
       {canWrite ? (
         <>
@@ -48,14 +50,16 @@ export default async function LibraryCataloguePage({ searchParams }: { searchPar
                   ))}
                 </SelectField>
                 <SelectField name="category" label={t("library.fieldCategory")} defaultValue="GENERAL">
-                  {LIBRARY_CATEGORIES.map((c) => (
+                  {(viewer.college ? LIBRARY_ALL_CATEGORIES : LIBRARY_CATEGORIES).map((c) => (
                     <option key={c} value={c}>
                       {t(CATEGORY_KEY[c])}
                     </option>
                   ))}
                 </SelectField>
+                {viewer.college ? <CollegeTitleFields t={t} departments={departments} /> : null}
                 <TextField name="accessions" label={t("library.fieldAccessions")} hint={t("library.accessionsHint")} maxLength={600} />
                 <TextField name="rack" label={t("library.fieldRack")} maxLength={40} />
+                {viewer.college ? <CopyFactFields t={t} hint={t("library.factsHint")} /> : null}
                 <div className="sm:col-span-2">
                   <Button type="submit">{t("library.addTitleButton")}</Button>
                 </div>
@@ -63,7 +67,7 @@ export default async function LibraryCataloguePage({ searchParams }: { searchPar
             </CardBody>
           </Card>
           <Card>
-            <CardHeader icon={<UploadSimpleIcon weight="duotone" className="size-5" />} title={t("library.importTitle")} description={t("library.importHint")} />
+            <CardHeader icon={<UploadSimpleIcon weight="duotone" className="size-5" />} title={t("library.importTitle")} description={viewer.college ? `${t("library.importHint")} ${t("library.importCollegeHint")}` : t("library.importHint")} />
             <CardBody>
               <ActionForm action={importAction} className="space-y-3">
                 <input type="hidden" name="back" value="/library/catalogue" />

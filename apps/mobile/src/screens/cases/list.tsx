@@ -6,6 +6,7 @@ import { caseListSchema, type CaseRow } from "@edulink/contracts";
 import { Button, Card, Empty, Failed, Loading, Row, Screen, Text } from "@/components";
 import { api } from "@/lib/api";
 import { unwrap } from "@/lib/query";
+import { useSession } from "@/lib/session";
 import { useTheme } from "@/lib/theme";
 import { openWeb, param, Pill } from "../family/shared";
 import { CASE_QUERY, caseKey, dayWords, isLate, line, StatePill, stateWords, todayHere, Told, useSay, useWhere, type Say } from "./shared";
@@ -21,6 +22,9 @@ export function CasesScreen() {
   const th = useTheme();
   const router = useRouter();
   const where = useWhere();
+  const session = useSession();
+  // The committee is told of what a round of the squad found, and reads the rounds there.
+  const ragging = session.status === "signed-in" && (session.me.committeeSeats ?? []).includes("ANTI_RAGGING") && session.me.modules.includes("IQAC");
   const aside = param(useLocalSearchParams<{ aside?: string }>().aside) === "1";
   const [page, setPage] = useState(1);
   const query = useQuery({ ...CASE_QUERY, queryKey: caseKey(where, "list", page), queryFn: async () => caseListSchema.parse(unwrap(await api().get(`/api/v1/cases?page=${page}`))) });
@@ -45,6 +49,7 @@ export function CasesScreen() {
           {d.more ? <Button label={t("casePages.older")} variant="secondary" onPress={() => setPage(page + 1)} /> : null}
         </View>
       ) : null}
+      {ragging ? <Button label={t("duties.antiRagging.title")} variant="secondary" onPress={() => router.push("/(app)/anti-ragging" as never)} /> : null}
       {d && d.canEnter.length > 0 ? <Button label={t("casePages.enterLink")} variant="secondary" onPress={() => openWeb("/cases/new")} /> : null}
     </Screen>
   );

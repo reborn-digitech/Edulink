@@ -7,6 +7,7 @@ import ts from "typescript";
 const worker = require("../../scripts/contracts-exports.cjs") as {
   CACHE_KEY: string;
   CONTRACTS_FILE: RegExp;
+  OWN_FILE: RegExp;
   UPSTREAM: string;
   optionsFor: (filename: string, options: Record<string, unknown>) => Record<string, unknown> & { customTransformOptions?: Record<string, unknown> };
 };
@@ -35,7 +36,7 @@ function sources(dir: string): string[] {
   });
 }
 
-const parse = (file: string) => ts.createSourceFile(file, fs.readFileSync(file, "utf8"), ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
+const parse = (file: string) => ts.createSourceFile(file, fs.readFileSync(file, "utf8"), ts.ScriptTarget.Latest, true, file.endsWith("x") ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
 
 /** A file's imports and re-exports that carry a value at run time (a type-only one is erased), by specifier. */
 function valueImports(file: string): string[] {
@@ -60,6 +61,43 @@ function resolve(from: string, specifier: string): string {
   return found;
 }
 
+/** The ways round among files that import each other, each as "a → b → a": a walk that meets a file still on its own path has found one. */
+function cyclesIn(graph: Map<string, string[]>, root: string): string[] {
+  const done = new Set<string>();
+  const cycles: string[] = [];
+  const visit = (file: string, trail: string[]) => {
+    if (trail.includes(file)) {
+      cycles.push([...trail.slice(trail.indexOf(file)), file].map((f) => path.relative(root, f)).join(" → "));
+      return;
+    }
+    if (done.has(file)) return;
+    for (const next of graph.get(file) ?? []) visit(next, [...trail, file]);
+    done.add(file);
+  };
+  for (const file of graph.keys()) visit(file, []);
+  return cycles;
+}
+
+/** What each file exports that a later assignment could change, which only a live binding would carry. */
+function changeableIn(files: string[], root: string): string[] {
+  const changeable: string[] = [];
+  for (const file of files) {
+    const statements = parse(file).statements;
+    const lets = new Set<string>();
+    for (const node of statements) {
+      if (!ts.isVariableStatement(node) || (node.declarationList.flags & ts.NodeFlags.Const) !== 0) continue;
+      for (const d of node.declarationList.declarations) if (ts.isIdentifier(d.name)) lets.add(d.name.text);
+      if (node.modifiers?.some((m) => m.kind === ts.SyntaxKind.ExportKeyword)) changeable.push(`${path.relative(root, file)} ${node.declarationList.declarations.map((d) => d.name.getText()).join(", ")}`);
+    }
+    for (const node of statements) {
+      if (ts.isExportAssignment(node) && ts.isIdentifier(node.expression) && lets.has(node.expression.text)) changeable.push(`${path.relative(root, file)} default`);
+      if (!ts.isExportDeclaration(node) || node.moduleSpecifier || !node.exportClause || !ts.isNamedExports(node.exportClause)) continue;
+      for (const el of node.exportClause.elements) if (lets.has((el.propertyName ?? el.name).text)) changeable.push(`${path.relative(root, file)} ${el.name.text}`);
+    }
+  }
+  return changeable;
+}
+
 describe("the contracts package, bundled with plain exports", () => {
   const files = sources(CONTRACTS);
 
@@ -74,8 +112,9 @@ describe("the contracts package, bundled with plain exports", () => {
     }
     // What it was given is not changed for the next file.
     expect(given.customTransformOptions).toEqual({ environment: "client" });
-    for (const name of ["src/lib/nav.ts", "src/screens/staff/fees.tsx", "../../packages/i18n/src/en.ts", "../../packages/api-client/src/index.ts", "../../node_modules/.pnpm/zod@3.25.76/node_modules/zod/v3/types.js", "../../packages/contracts/src/index.test.ts"]) {
+    for (const name of ["../../packages/i18n/src/en.ts", "../../packages/api-client/src/index.ts", "../../node_modules/.pnpm/zod@3.25.76/node_modules/zod/v3/types.js", "../../packages/contracts/src/index.test.ts"]) {
       expect(worker.CONTRACTS_FILE.test(name)).toBe(false);
+      expect(worker.OWN_FILE.test(name)).toBe(false);
       expect(worker.optionsFor(name, given)).toBe(given);
     }
   });
@@ -113,20 +152,7 @@ describe("the contracts package, bundled with plain exports", () => {
   it("has no import cycle among its files, so each file it imports has finished running first", () => {
     const graph = new Map(files.map((file) => [file, valueImports(file).filter((specifier) => specifier.startsWith(".")).map((specifier) => resolve(file, specifier))]));
     expect([...graph.values()].flat().length).toBeGreaterThan(90);
-    // A depth-first walk that meets a file still on its own path has found a cycle.
-    const done = new Set<string>();
-    const cycles: string[] = [];
-    const visit = (file: string, trail: string[]) => {
-      if (trail.includes(file)) {
-        cycles.push([...trail.slice(trail.indexOf(file)), file].map((f) => path.relative(CONTRACTS, f)).join(" → "));
-        return;
-      }
-      if (done.has(file)) return;
-      for (const next of graph.get(file) ?? []) visit(next, [...trail, file]);
-      done.add(file);
-    };
-    for (const file of files) visit(file, []);
-    expect(cycles).toEqual([]);
+    expect(cyclesIn(graph, CONTRACTS)).toEqual([]);
   });
 
   it("holds only imports, exports and declarations at the top of a file, and no default export", () => {
@@ -165,20 +191,48 @@ describe("the contracts package, bundled with plain exports", () => {
   });
 
   it("exports nothing a later assignment could change, which only a live binding would carry", () => {
-    const changeable: string[] = [];
-    for (const file of files) {
-      const statements = parse(file).statements;
-      const lets = new Set<string>();
-      for (const node of statements) {
-        if (!ts.isVariableStatement(node) || (node.declarationList.flags & ts.NodeFlags.Const) !== 0) continue;
-        for (const d of node.declarationList.declarations) if (ts.isIdentifier(d.name)) lets.add(d.name.text);
-        if (node.modifiers?.some((m) => m.kind === ts.SyntaxKind.ExportKeyword)) changeable.push(`${path.relative(CONTRACTS, file)} ${node.declarationList.declarations.map((d) => d.name.getText()).join(", ")}`);
-      }
-      for (const node of statements) {
-        if (!ts.isExportDeclaration(node) || node.moduleSpecifier || !node.exportClause || !ts.isNamedExports(node.exportClause)) continue;
-        for (const el of node.exportClause.elements) if (lets.has((el.propertyName ?? el.name).text)) changeable.push(`${path.relative(CONTRACTS, file)} ${el.name.text}`);
-      }
+    expect(changeableIn(files, CONTRACTS)).toEqual([]);
+  });
+});
+
+/**
+ * The phone's own files the same way (29 Dec 2026): 23,900 uses of an import stood in the bundle as reads on a module, which
+ * minified code cannot shorten. What makes the plain form the same program is held here file by file.
+ */
+describe("the phone's own files, bundled with plain exports", () => {
+  const OWN = path.join(ROOT, "apps", "mobile", "src");
+  const files = sources(OWN);
+
+  /** The files a value import of the phone's own leads to, whichever the platform takes; a library's, a picture's or a font's to none. */
+  function own(from: string, specifier: string): string[] {
+    const base = specifier.startsWith("@/") ? path.join(OWN, specifier.slice(2)) : specifier.startsWith(".") ? path.resolve(path.dirname(from), specifier) : null;
+    if (!base || !base.startsWith(OWN)) return [];
+    const found = ["", ".native", ".ios", ".android", ".web"].flatMap((platform) => [`${base}${platform}.ts`, `${base}${platform}.tsx`]).concat(path.join(base, "index.ts"), path.join(base, "index.tsx")).filter((candidate) => fs.existsSync(candidate));
+    if (found.length === 0) throw new Error(`${path.relative(ROOT, from)} imports ${specifier}, which is not a file`);
+    return found;
+  }
+
+  it("hands each of them on with live bindings off, a route with brackets in its name too", () => {
+    const given = { dev: false, platform: "ios", customTransformOptions: { environment: "client" } };
+    for (const name of ["src/lib/nav.ts", "src/screens/staff/fees.tsx", "src/app/(app)/_layout.tsx", "src/lib/outbox-platform.native.ts", path.join(OWN, "components", "index.ts"), ...files.map((file) => path.relative(path.join(ROOT, "apps", "mobile"), file))]) {
+      expect(worker.OWN_FILE.test(name)).toBe(true);
+      expect(worker.optionsFor(name, given).customTransformOptions).toEqual({ environment: "client", liveBindings: "false" });
     }
-    expect(changeable).toEqual([]);
+    for (const name of ["../../node_modules/.pnpm/expo-router@6.0.0/node_modules/expo-router/src/index.tsx", "node_modules/expo-router/src/index.tsx", "../../packages/tokens/src/index.ts", "scripts/icon-weights.cjs", "i18n-subset/en.js"]) {
+      expect(worker.OWN_FILE.test(name)).toBe(false);
+      expect(worker.optionsFor(name, given)).toBe(given);
+    }
+  });
+
+  it("has no import cycle among them, so each file one imports has finished running first", () => {
+    const graph = new Map(files.map((file) => [file, valueImports(file).flatMap((specifier) => own(file, specifier))]));
+    expect([...graph.values()].flat().length).toBeGreaterThan(2000);
+    expect(cyclesIn(graph, OWN)).toEqual([]);
+    // The walk does find one: the shape the pair of i18n-words had.
+    expect(cyclesIn(new Map([["/a", ["/b"]], ["/b", ["/c"]], ["/c", ["/b"]]]), "/")).toEqual(["b → c → b"]);
+  });
+
+  it("exports nothing a later assignment could change", () => {
+    expect(changeableIn(files, OWN)).toEqual([]);
   });
 });

@@ -326,9 +326,15 @@ export type HostelBoarderHealth = z.infer<typeof hostelBoarderHealthSchema>;
 
 /* ---- the office's overview ------------------------------------------------- */
 
+/* ---- medical help (29 Dec 2026) --------------------------------------------- */
+
+/** Whom a hostel calls when a boarder is ill: the doctor or hospital, how far, when they come, the telephone. Never anything about a boarder's health. */
+export const hostelMedicalSchema = z.object({ provider: z.string().trim().min(2).max(160), distanceKm: z.number().min(0).max(500).nullable(), hours: z.string().trim().max(120), phone: z.string().trim().max(60) });
+export type HostelMedical = z.infer<typeof hostelMedicalSchema>;
+
 export const hostelOverviewSchema = z.object({
   dateKey,
-  hostels: z.array(z.object({ id: z.string(), name: z.string(), beds: z.number().int(), occupied: z.number().int() })),
+  hostels: z.array(z.object({ id: z.string(), name: z.string(), beds: z.number().int(), occupied: z.number().int(), doctor: hostelMedicalSchema.optional() })),
   /** Leave that covers today (approved), and who is out now. */
   leaveToday: z.array(hostelLeaveRowSchema),
   outNow: z.number().int(),
@@ -348,7 +354,7 @@ export const familyHostelQuerySchema = z.object({ childId: cuid.optional() });
 export const familyHostelSchema = z.object({
   child: z.object({ membershipId: z.string(), name: z.string() }),
   allotment: z
-    .object({ hostelName: z.string(), hostelKind: hostelKindSchema, roomNumber: z.string(), floor: z.string(), bed: z.number().int(), fromDate: dateKey, wardenName: z.string().nullable() })
+    .object({ hostelName: z.string(), hostelKind: hostelKindSchema, roomNumber: z.string(), floor: z.string(), bed: z.number().int(), fromDate: dateKey, wardenName: z.string().nullable(), doctor: hostelMedicalSchema.nullable().optional() })
     .nullable(),
   /** The latest roll call today: NOT_TAKEN before the warden has called it. */
   tonight: z.object({ dateKey, slot: hostelRollSlotSchema, status: z.enum(["PRESENT", "ON_LEAVE", "ABSENT", "NOT_TAKEN"]) }),
@@ -373,7 +379,7 @@ export const familyHostelLeaveCreateSchema = z
     destination: z.string().trim().min(1).max(120),
     reason: z.string().trim().max(300).default(""),
   })
-  .refine((v) => new Date(v.toAt).getTime() > new Date(v.fromAt).getTime(), { message: "order", path: ["toAt"] });
+  .refine((v) => new Date(v.toAt).getTime() > new Date(v.fromAt).getTime(), { message: "hostel.refuseLeaveDates", path: ["toAt"] });
 export type FamilyHostelLeaveCreate = z.infer<typeof familyHostelLeaveCreateSchema>;
 export const familyHostelConsentSchema = z.object({ approve: z.boolean() });
 

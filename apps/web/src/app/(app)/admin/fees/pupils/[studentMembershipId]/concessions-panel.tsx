@@ -13,7 +13,7 @@ import { useLocale, useT } from "@/lib/i18n";
 import { CONCESSION_KIND_KEY } from "../../labels";
 import { grantConcessionAction, revokeConcessionAction } from "./actions";
 
-export type ConcessionRow = { id: string; headId: string | null; headName: string | null; kind: string; value: number; reason: string; grantedBy: string; revoked: boolean; /** At a college: what the student would owe again on terms with money on them, if it were taken back. */ ifTakenBack?: { owedPaise: number; terms: string[] } | null };
+export type ConcessionRow = { id: string; headId: string | null; headName: string | null; kind: string; value: number; reason: string; grantedBy: string; revoked: boolean; /** PENDING and REFUSED are the principal's, at a college. */ standing: string; /** At a college: what the student would owe again on terms with money on them, if it were taken back. */ ifTakenBack?: { owedPaise: number; terms: string[] } | null };
 
 /**
  * Concessions: a percentage or a fixed amount, on one head or on every
@@ -85,8 +85,9 @@ export function ConcessionsPanel({ studentMembershipId, concessions, heads, offi
                 </span>
                 {office && !c.revoked && c.ifTakenBack ? <span className="mt-1 block text-xs text-warn">{t("fees.concessionTakeBackOwes", { terms: c.ifTakenBack.terms.join(", "), amount: formatPaise(c.ifTakenBack.owedPaise, locale) })}</span> : null}
               </span>
-              {c.revoked ? (
-                <Badge tone="neutral" size="sm">{t("fees.concessionRevoked")}</Badge>
+              {c.standing === "PENDING" && !c.revoked ? <Badge tone="warn" size="sm">{t("collegeOffice.waitsForPrincipal")}</Badge> : null}
+              {c.revoked || c.standing === "REFUSED" ? (
+                <Badge tone="neutral" size="sm">{t(c.revoked ? "fees.concessionRevoked" : "collegeOffice.refusedByPrincipal")}</Badge>
               ) : (
                 office && (
                   <Button size="sm" variant="ghost" onClick={() => revoke(c.id)} disabled={pending}>

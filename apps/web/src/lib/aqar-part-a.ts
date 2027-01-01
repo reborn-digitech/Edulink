@@ -16,12 +16,14 @@ import {
   type AqarPartA,
   type AqarView,
   type NaacListCode,
+  CLASS_ROOM_KINDS,
 } from "@edulink/contracts";
 import { readExitPoints } from "./academics";
 import { AccessError } from "./access-error";
 import { accreditationsOf } from "./accreditation-history";
 import { answerKey, AQAR_FORMS, isShare, type AqarCount, type AqarFormCode, type AqarRow } from "./aqar-form";
 import { audit } from "./audit";
+import { cellsOfYear, firstOrder, satIn, SEAT_DAYS } from "./cells-of-year";
 import { todayKey } from "./dates";
 import { db } from "./db";
 import { translator, type Translate, type TranslationKey } from "./i18n/dictionary";
@@ -59,7 +61,10 @@ function readStored(raw: string | null | undefined): Stored {
   return { partA, answers };
 }
 const rowKey = (schoolId: string, year: number) => ({ schoolId_kind_year_departmentId: { schoolId, kind: AQAR_PART_A_KIND, year, departmentId: "" } });
-const storedOf = async (schoolId: string, year: number) => readStored((await db.filingWorksheet.findUnique({ where: rowKey(schoolId, year), select: { itemsJson: true } }))?.itemsJson);
+const storedOf = async (schoolId: string, year: number, client: Pick<typeof db, "filingWorksheet"> = db) => readStored((await client.filingWorksheet.findUnique({ where: rowKey(schoolId, year), select: { itemsJson: true } }))?.itemsJson);
+
+/** The day the quality cell was set up, as typed in the report of the year; null where nothing is typed. */
+export const typedCellDay = async (schoolId: string, year: number, client: Pick<typeof db, "filingWorksheet"> = db): Promise<string | null> => (await storedOf(schoolId, year, client)).partA.establishedOn ?? null;
 
 /** Which of NAAC's forms the college fills: the autonomous one, and among the affiliated ones the postgraduate one where a postgraduate programme ran in the year. */
 async function formOf(schoolId: string, list: NaacListCode, kind: string, year: number): Promise<AqarFormCode> {
@@ -125,7 +130,7 @@ export async function aqarParts(s: AqarSource): Promise<{ before: FilingSection[
   // One given after the year is another report's.
   const entered = (await accreditationsOf(s.schoolId, s.w.to)).filter((x) => x.body === "NAAC");
   const cycles = entered.filter((x) => x.fromOn === null || x.fromOn <= s.w.to).reverse();
-  const profile = extendedProfile(s, form, rooms.reduce((a, r) => a + (r.kind === "CLASSROOM" || r.kind === "SEMINAR" ? r._count._all : 0), 0) || null);
+  const profile = extendedProfile(s, form, rooms.reduce((a, r) => a + ((CLASS_ROOM_KINDS as string[]).includes(r.kind) ? r._count._all : 0), 0) || null);
   const { questions, figures, printed } = answered(s, form, stored.answers, counts, onPaper);
   const members = cell.members.map((m) => ({ name: m.name, as: seatWords(inEnglish, m) }));
   const policyWords = policyWordsOf(partA);
@@ -140,13 +145,13 @@ export async function aqarParts(s: AqarSource): Promise<{ before: FilingSection[
     table: { head: [FILING_TEXT.number, FILING_TEXT.metric, FILING_TEXT.type, L.numbers, L.share], rows: questions.filter((q) => q.criterion === c.code).map((q) => [q.code, q.text, q.kind, q.numbers, cellOf(q)]), widths: [0.9, 4, 0.8, 3, 3.3] },
   }));
   return {
-    before: [...partASections(s, form, partA, { ...cell, members }, aishe, cycles, entered.length > 0), policySection(partA, policy.map((l) => lineIn(onPaper, l)), policyWords), { heading: L.extended, rows: profile.map((l): [string, string] => { const { label, value } = lineIn(onPaper, l); return [label, value]; }), paragraphs: [L.roomsNote] }],
+    before: [...partASections(s, form, partA, { ...cell, members }, aishe, cycles, entered.length > 0), policySection(partA, policy.map((l) => lineIn(onPaper, l))), { heading: L.extended, rows: profile.map((l): [string, string] => { const { label, value } = lineIn(onPaper, l); return [label, value]; }), paragraphs: [L.roomsNote] }],
     criteria,
     figures: { ...figures, iqacMeetings: cell.meetings.length, yearlyForm: FORM_MARK[form] },
     form,
     view: (t) => {
       const say = onPage(t);
-      return { ...(s.held ? {} : { noCycle: true }), partA, policyWords, members: cell.members.map((m) => ({ name: m.name, as: seatWords(t, m) })), meetings: cell.meetings, policyCounts: policy.map((l) => lineIn(say, l)), profile: profile.map((l) => lineIn(say, l)), questions: answered(s, form, stored.answers, counts, say).questions };
+      return { ...(s.held ? {} : { noCycle: true }), partA, policyWords, members: cell.members.map((m) => ({ name: m.name, as: seatWords(t, m) })), meetings: cell.meetings, orderedOn: cell.orderedOn, policyCounts: policy.map((l) => lineIn(say, l)), profile: profile.map((l) => lineIn(say, l)), questions: answered(s, form, stored.answers, counts, say).questions };
     },
   };
 }
@@ -168,16 +173,16 @@ function seatWords(t: Translate, m: Seated): string {
   return [m.seat === "MEMBER" && m.role ? "" : t(`iqac.committeeSeat.${m.seat}` as TranslationKey), role].filter(Boolean).join(", ");
 }
 
-/** The quality cell of the year: the members on its list, without those whose own days say they did not sit in the year, and the days it met. The list is replaced whole when it changes (committee-members.ts saveNames), so who sat on it earlier is not known, and the paper says so. */
-async function qualityCell({ schoolId, w }: AqarSource): Promise<{ members: Seated[]; meetings: string[] }> {
-  const cells = await db.committee.findMany({ where: { schoolId, kind: "IQAC" }, orderBy: [{ createdAt: "asc" }, { id: "asc" }], select: { membersJson: true, members: { orderBy: [{ createdAt: "asc" }, { id: "asc" }], select: { name: true, seat: true, role: true, joinedOn: true, termEndsOn: true, leftAt: true } }, meetings: { where: { at: { gte: w.from, lte: w.to } }, orderBy: { at: "asc" }, select: { at: true } } } });
-  const from = new Date(`${w.from}T00:00:00.000Z`);
-  const inYear = (m: (typeof cells)[number]["members"][number]) => (!m.joinedOn || m.joinedOn <= w.to) && (!m.termEndsOn || m.termEndsOn >= w.from) && (!m.leftAt || m.leftAt >= from);
+/** The quality cell of the year: the members on its list, without those whose own days say they did not sit in the year, and the days it met. Whoever left stays on record with the day (committee-members.ts saveNames); a name taken off before that was so is not known, and the paper says it. */
+async function qualityCell({ schoolId, w, zone }: AqarSource): Promise<{ members: Seated[]; meetings: string[]; /** The day of the order that made it, from the committees page. */ orderedOn: string | null }> {
+  const orderedOn = firstOrder(await cellsOfYear(schoolId, ["IQAC"], w, zone), w);
+  const cells = await db.committee.findMany({ where: { schoolId, kind: "IQAC" }, orderBy: [{ createdAt: "asc" }, { id: "asc" }], select: { membersJson: true, members: { orderBy: [{ createdAt: "asc" }, { id: "asc" }], select: { name: true, seat: true, role: true, ...SEAT_DAYS } }, meetings: { where: { state: null, at: { gte: w.from, lte: w.to } }, orderBy: { at: "asc" }, select: { at: true } } } });
   // A cell kept before its members had rows of their own has its old list.
-  const members = cells.flatMap((c) => (c.members.length ? c.members.filter(inYear) : readJsonArray<{ name: string; role?: string }>(c.membersJson).map((m) => ({ name: m.name, seat: "MEMBER", role: m.role ?? "" }))));
+  const members = cells.flatMap((c) => (c.members.length ? c.members.filter((m) => satIn(m, w, zone)) : readJsonArray<{ name: string; role?: string }>(c.membersJson).map((m) => ({ name: m.name, seat: "MEMBER", role: m.role ?? "" }))));
   return {
     members: members.map(({ name, seat, role }) => ({ name, seat, role })),
     meetings: cells.flatMap((c) => c.meetings.map((m) => m.at)).sort(),
+    orderedOn,
   };
 }
 
@@ -188,7 +193,7 @@ async function aisheLine({ schoolId, year, yearWord, dayWords }: AqarSource): Pr
   return filed.filedOn ? L.aisheFiledOn.replace("{year}", yearWord).replace("{day}", dayWords(filed.filedOn)) : L.aisheFiled.replace("{year}", yearWord);
 }
 
-function partASections({ p, dayWords }: AqarSource, form: AqarFormCode, a: AqarPartA, cell: { members: { name: string; as: string }[]; meetings: string[] }, aishe: string, cycles: AccreditationView[], later: boolean): FilingSection[] {
+function partASections({ p, dayWords }: AqarSource, form: AqarFormCode, a: AqarPartA, cell: { members: { name: string; as: string }[]; meetings: string[]; orderedOn: string | null }, aishe: string, cycles: AccreditationView[], later: boolean): FilingSection[] {
   const link = (item: keyof NonNullable<AqarPartA["links"]>) => a.links?.[item] ?? none;
   const valid = p.naacValidUntil?.toISOString().slice(0, 10);
   const listed = (heading: string, table: FilingSection["table"], empty: boolean, paragraphs?: string[]): FilingSection => (empty ? { heading, paragraphs: [none] } : { heading, table, ...(paragraphs ? { paragraphs } : {}) });
@@ -201,7 +206,8 @@ function partASections({ p, dayWords }: AqarSource, form: AqarFormCode, a: AqarP
         [L.calendar, link("4")],
         // Cycle by cycle in a table of its own, where the college has entered its cycles; the profile's grade is the one in force now, so it stands for this year only where none is entered.
         ...(cycles.length ? [] : [[L.accreditation, later ? L.accreditationLater : p.naacGrade ? [p.naacGrade, valid && dayWords(valid)].filter(Boolean).join(", ") : none] as [string, string]]),
-        [L.established, a.establishedOn ? dayWords(a.establishedOn) : none],
+        // The day typed here stands; with none, the order's own, which the national survey prints too.
+        [L.established, a.establishedOn || cell.orderedOn ? dayWords((a.establishedOn || cell.orderedOn)!) : none],
         [L.compositionLink, link("8")],
         [L.meetings, String(cell.meetings.length)],
         ...(cell.meetings.length ? [[L.meetingDays, cell.meetings.map(dayWords).join("; ")] as [string, string]] : []),
@@ -225,12 +231,12 @@ function partASections({ p, dayWords }: AqarSource, form: AqarFormCode, a: AqarP
 
 const policyWordsOf = (a: AqarPartA) => AQAR_POLICY_HEADS.reduce((n, head) => n + wordsIn(a.policy?.[head] ?? ""), 0);
 
-function policySection(a: AqarPartA, counts: Line[], words: number): FilingSection {
+function policySection(a: AqarPartA, counts: Line[]): FilingSection {
   const said = AQAR_POLICY_HEADS.flatMap((head) => [L.policyHeads[head], a.policy?.[head] || none]);
   return {
     heading: L.policy,
     rows: counts.map((l): [string, string] => [l.label, l.value]),
-    paragraphs: [...said, L.policyWords.replace("{n}", String(words)), L.policyNote],
+    paragraphs: [...said, L.policyNote],
     leads: AQAR_POLICY_HEADS.map((_, i) => i * 2),
   };
 }

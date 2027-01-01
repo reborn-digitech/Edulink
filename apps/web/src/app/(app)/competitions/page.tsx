@@ -8,6 +8,7 @@ import { EmptyState } from "@/components/ui/states";
 import { Button } from "@/components/ui/button";
 import { ConsentControls } from "./entry-controls";
 import { formatDate } from "@/lib/dates";
+import { PLATFORM_ZONE } from "@/lib/competition-forms";
 import { getT } from "@/lib/i18n/server";
 import { DataToolbar } from "@/components/ui/data-toolbar";
 import { PageHeader } from "@/components/ui/page-header";
@@ -77,12 +78,12 @@ export default async function CompetitionsPage({
                 ? ` · ${grade(competition.gradeLow)}${competition.gradeHigh && competition.gradeHigh !== competition.gradeLow ? `–${grade(competition.gradeHigh)}` : ""}`
                 : ""}
               {competition.registrationClosesAt
-                ? ` · ${t("competitions.closesShort", { date: formatDate(competition.registrationClosesAt) })}`
+                ? ` · ${t("competitions.closesShort", { date: formatDate(competition.registrationClosesAt, competition.timeZone) })}`
                 : ""}
             </p>
             {competition.source && (
               <p className="text-xs text-fg-subtle">
-                {t("competitionCrawl.publicSource", { organiser: competition.source.organiser, date: formatDate(competition.source.lastCheckedAt) })}
+                {t("competitionCrawl.publicSource", { organiser: competition.source.organiser, date: formatDate(competition.source.lastCheckedAt, PLATFORM_ZONE) })}
               </p>
             )}
           </Link>

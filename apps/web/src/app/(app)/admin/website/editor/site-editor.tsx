@@ -235,7 +235,7 @@ export function SiteEditor(props: EditorProps) {
   const shownName = (code: SitePage, own: string) => own.trim() || t(SITE_PAGE_TITLE[code]);
 
   /* ---- the chosen section ---- */
-  const common = { draft, setDraft, data, files, onFileAdded: (f: EditorFile) => setFiles((list) => [f, ...list]), posts: props.posts, problem };
+  const common = { draft, setDraft, data, zone: props.school.timezone, files, onFileAdded: (f: EditorFile) => setFiles((list) => [f, ...list]), posts: props.posts, problem };
   let body: ReactNode;
   if (section === "look") body = <LookSection {...common} fonts={props.fonts} logoColour={props.logoColour} hasLogo={Boolean(props.school.logoFileId)} />;
   else if (section === "about") body = <AboutSection {...common} schoolName={props.school.name} principalName={props.principalName} canName={props.canNamePrincipal} />;

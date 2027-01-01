@@ -4,6 +4,7 @@ import { AccessError } from "./tenancy";
 import { refuseAtACollege } from "./modules";
 import { audit } from "./audit";
 import { classCode } from "./codes";
+import { momentOfDay } from "./dates";
 import { notify, notifyGuardians } from "./notify";
 import { recordDeparture } from "./school-record";
 import { syncStandinGuardian } from "./standin-guardian";
@@ -314,7 +315,7 @@ export async function promoteSchool(
   }
 
   const now = new Date();
-  const leftOn = opts.lastDayKey ? new Date(`${opts.lastDayKey}T00:00:00.000Z`) : undefined;
+  const leftOn = opts.lastDayKey ? momentOfDay(opts.lastDayKey) : undefined;
 
   // LEAVERS ARE CHECKED BEFORE ANYTHING IS WRITTEN. The departure is recorded
   // after the transaction (a certificate must not roll back a school), so

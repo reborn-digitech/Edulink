@@ -85,6 +85,21 @@ describe("the flying squad names who it was found on", () => {
     expect(await screen.findByText("Something found · What was written stands on a case that was open already: UM/2026/001.")).toBeTruthy();
   });
 
+  it("lets the controller open a case from a visit that named nobody, and from none that was taken back", async () => {
+    const opened = jest.spyOn(Linking, "openURL").mockResolvedValue(true);
+    const seats = desk.papers[0]!.halls[0]!.seats;
+    const visit = { id: id("vis1"), scheduleId: id("sch1"), sessionId: id("ses1"), courseCode: "PHY101", hallName: "ZZ Hall 1", at, byName: "ZZ Ravi", members: "", flagged: true, note: "ZZ a voice", cases: 0, seats };
+    const back = { ...visit, id: id("vis2"), note: "", seats: undefined, takenBack: { reason: "ZZ it was a ruler" } };
+    const POST = `POST /api/v1/exam-cell/sessions/${id("ses1")}/malpractice`;
+    const { calls } = await mountStaff(<ExamSquadScreen />, "EXAM_CONTROLLER", { "GET /api/v1/duties/exam-squad": () => json({ ...desk, visits: [visit, back] }), [POST]: () => json({ ok: true, id: id("case2"), count: null }) }, { me: atCollege("EXAM_CONTROLLER") });
+    expect(await screen.findByText("Something found · What was written was taken back, so no case is opened from it. Reason: ZZ it was a ruler")).toBeTruthy();
+    await fireEvent.press(screen.getByRole("button", { name: "Open a case" }));
+    await fireEvent.press(screen.getByRole("radio", { name: "Seat 3: ZZ Bilal" }));
+    await fireEvent.press(screen.getByRole("button", { name: "Open a case" }));
+    await waitFor(() => expect(calls().find((c) => c.line === POST)?.body).toEqual({ scheduleId: id("sch1"), studentMembershipId: id("stu2"), squadVisitId: id("vis1") }));
+    await waitFor(() => expect(opened).toHaveBeenCalledWith(expect.stringContaining(`/exam-cell/unfair-means/${id("case2")}`)));
+  });
+
   it("takes the controller from a case to its page on the web", async () => {
     const opened = jest.spyOn(Linking, "openURL").mockResolvedValue(true);
     await mountStaff(<ExamSquadScreen />, "EXAM_CONTROLLER", { "GET /api/v1/duties/exam-squad": () => json(desk) }, { me: atCollege("EXAM_CONTROLLER") });

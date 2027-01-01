@@ -29,7 +29,7 @@ export const COMPLAINT_CASE_KINDS = ["HARASSMENT", "RAGGING"] as const satisfies
 /** The committee whose sitting members open a case of the kind; discipline has none. */
 export const CASE_COMMITTEE: Record<CaseKind, "ICC" | "ANTI_RAGGING" | null> = { HARASSMENT: "ICC", RAGGING: "ANTI_RAGGING", DISCIPLINE: null };
 
-export const CASE_RECEIVED_HOW = ["APP", "PAPER", "HELPLINE", "PARENT", "TEACHER", "SQUAD", "INCIDENT"] as const;
+export const CASE_RECEIVED_HOW = ["APP", "PAPER", "HELPLINE", "PARENT", "TEACHER", "SQUAD", "INCIDENT", "PORTAL"] as const;
 export const caseReceivedHowSchema = z.enum(CASE_RECEIVED_HOW);
 export type CaseReceivedHow = z.infer<typeof caseReceivedHowSchema>;
 
@@ -100,8 +100,11 @@ export type CaseReadSeat = (typeof CASE_READ_SEATS)[number];
 export const CASE_READ_WHAT = ["CASE", "PAPER", "PRINT"] as const;
 export type CaseReadWhat = (typeof CASE_READ_WHAT)[number];
 
-/** The seats of the two committees (reg. 4(1) on harassment; reg. 6.3 on ragging). A committee of any other kind has MEMBER alone. */
-export const COMMITTEE_SEAT_CODES = ["PRESIDING", "HEAD", "TEACHER", "NON_TEACHING", "STUDENT", "PARENT", "POLICE", "ADMINISTRATION", "PRESS", "OUTSIDE", "MEMBER"] as const;
+/** The seats of the two committees (reg. 4(1) on harassment; reg. 6.3 on ragging), then those that only the other committees have. */
+export const COMMITTEE_SEAT_CODES = [
+  "PRESIDING", "HEAD", "TEACHER", "NON_TEACHING", "STUDENT", "PARENT", "POLICE", "ADMINISTRATION", "PRESS", "OUTSIDE", "MEMBER",
+  "CHAIR", "SECRETARY", "COORDINATOR", "DEPARTMENT_HEAD", "CONTROLLER", "MANAGEMENT", "GOVERNMENT", "UNIVERSITY", "EXPERT", "INDUSTRY", "ALUMNUS",
+] as const;
 export const committeeSeatCodeSchema = z.enum(COMMITTEE_SEAT_CODES);
 export type CommitteeSeatCode = z.infer<typeof committeeSeatCodeSchema>;
 /** The seats each of the two offers (the same rules). An account is picked for one of COMMITTEE_ACCOUNT_SEATS; the rest are entered by name. */
@@ -115,6 +118,13 @@ export const COMMITTEE_ACCOUNT_SEATS: readonly CommitteeSeatCode[] = ["PRESIDING
  * and see the papers at the hearing. A support worker's account opens their payslips and profile alone, so theirs is a name too.
  */
 export const COMMITTEE_STAFF_ROLES = ["ADMIN", "PRINCIPAL", "HOD", "FACULTY", "EXAM_CONTROLLER", "IQAC", "TPO", "ACCOUNTS", "LIBRARIAN", "WARDEN", "DRIVER"] as const;
+/** The seats of a committee that works no cases, whatever its kind: the rules of one kind differ between a trust's, a Government and a university's college. */
+export const OTHER_COMMITTEE_SEATS: readonly CommitteeSeatCode[] = ["CHAIR", "SECRETARY", "COORDINATOR", "DEPARTMENT_HEAD", "TEACHER", "CONTROLLER", "NON_TEACHING", "STUDENT", "PARENT", "ALUMNUS", "MANAGEMENT", "GOVERNMENT", "UNIVERSITY", "EXPERT", "INDUSTRY", "OUTSIDE", "MEMBER"];
+/** Of these, the ones a colleague's account may hold; the rest are entered by name. */
+export const OTHER_COMMITTEE_ACCOUNT_SEATS: readonly CommitteeSeatCode[] = ["CHAIR", "SECRETARY", "COORDINATOR", "DEPARTMENT_HEAD", "TEACHER", "CONTROLLER", "NON_TEACHING", "MANAGEMENT", "MEMBER"];
+/** What the rules ask of any other committee and its list does not show. */
+export const SEAT_WARNINGS = ["SEATS", "PROFESSOR", "WOMAN", "WOMAN_TEACHER", "TERM", "MEETING_GAP", "MEETING_NONE", "MEETINGS_YEAR"] as const;
+export type SeatWarning = (typeof SEAT_WARNINGS)[number];
 /** What the rules ask of the internal committee and the list does not show: said to the office and the principal, never a refusal. */
 export const ICC_WARNINGS = ["PRESIDING", "HALF_WOMEN", "STAFF", "OUTSIDE", "TERM", "BARRED"] as const;
 export type IccWarning = (typeof ICC_WARNINGS)[number];
@@ -261,8 +271,13 @@ export function complaintState(steps: readonly StepForDays[], orders: readonly O
 export const committeeMemberPickSchema = z
   .object({ membershipId: id.nullable().default(null), /** Typed for an outsider, a parent or a student; with an account the account's own name is taken. */ name: words(120).default(""), seat: committeeSeatCodeSchema, role: words(120).default(""), joinedOn: realDateKey.nullable().default(null), termEndsOn: realDateKey.nullable().default(null) })
   .refine((m) => m.membershipId !== null || m.name.length >= 2, { path: ["name"], message: "name" })
-  .refine((m) => m.joinedOn === null || m.termEndsOn === null || m.termEndsOn >= m.joinedOn, { path: ["termEndsOn"], message: "order" });
+  .refine((m) => m.joinedOn === null || m.termEndsOn === null || m.termEndsOn >= m.joinedOn, { path: ["termEndsOn"], message: "refusal.lastBeforeFirst" });
 export type CommitteeMemberPick = z.infer<typeof committeeMemberPickSchema>;
+/** A correction of a member of a committee that works no cases: the seat, the words and the days. The name changes only where it was typed. */
+export const committeeMemberChangeSchema = z
+  .object({ name: words(120).default(""), seat: committeeSeatCodeSchema, role: words(120).default(""), joinedOn: realDateKey.nullable().default(null), termEndsOn: realDateKey.nullable().default(null), /** The member's as it was read (409 where somebody has changed it since). */ version: z.string().max(64) })
+  .refine((m) => m.joinedOn === null || m.termEndsOn === null || m.termEndsOn >= m.joinedOn, { path: ["termEndsOn"], message: "refusal.lastBeforeFirst" });
+export type CommitteeMemberChange = z.infer<typeof committeeMemberChangeSchema>;
 export const committeeMemberConfirmSchema = z.object({ confirm: z.literal(true) });
 /** Nothing but the press itself: why somebody left can be a case, and would stand in the college's log. */
 export const committeeMemberLeaveSchema = z.object({});
@@ -297,7 +312,7 @@ export const caseStepStrikeSchema = z.object({ reason: words(400).min(4) });
 export const caseFindingSaveSchema = z.object({ finding: caseFindingSchema.exclude(["NOT_RECORDED"]).nullable(), note: words(4000).default("") }).refine((f) => f.finding !== null || f.note.length >= 4, { path: ["note"], message: "reason" });
 export const caseOrderProposeSchema = z
   .object({ partyId: id.nullable().default(null), actionCode: caseActionSchema, fromOn: realDateKey.nullable().default(null), toOn: realDateKey.nullable().default(null), reasons: words(4000).default(""), note: words(1000).default("") })
-  .refine((o) => o.fromOn === null || o.toOn === null || o.toOn >= o.fromOn, { path: ["toOn"], message: "order" });
+  .refine((o) => o.fromOn === null || o.toOn === null || o.toOn >= o.fromOn, { path: ["toOn"], message: "refusal.lastBeforeFirst" });
 export type CaseOrderPropose = z.infer<typeof caseOrderProposeSchema>;
 export const caseOrderDecideSchema = z
   .object({

@@ -1,7 +1,7 @@
 import "server-only";
 import type { z } from "zod";
-import type { attendanceReportSchema, AttendancePart, ClassKind as ExactKind, Condonation, CourseAttendance, eligibilitySchema, LectureRow, LectureSheet, lecturesSchema, singleClassSaveSchema } from "@edulink/contracts";
-import { attendanceByKind, condoneRule, FIRST_DEGREE_LEVELS, SINGLE_CLASS_KINDS } from "@edulink/contracts";
+import type { attendanceReportSchema, AttendancePart, Condonation, CourseAttendance, eligibilitySchema, LectureRow, LectureSheet, lecturesSchema, LectureTaught, singleClassSaveSchema } from "@edulink/contracts";
+import { attendanceByKind, condoneRule, FIRST_DEGREE_LEVELS, LECTURE_KINDS, SINGLE_CLASS_KINDS, TAUGHT_AS_KINDS } from "@edulink/contracts";
 import { db } from "./db";
 import { AccessError } from "./access-error";
 import { absenceNotesOn } from "./absence-notes";
@@ -11,7 +11,9 @@ import { notify, notifyGuardians } from "./notify";
 import { dateKeyInZone, dateKeyRange, isDateKey, parseTeachingDays, todayKey, weekdayOfKey } from "./dates";
 import { academicsCaller, currentTerm, divisionNames, ensureLecturesForDay, headsDepartment, hodDepartments, nameOf, registeredStudying, studyingOn, type Caller } from "./academics";
 import { canMissMore, isEligible, percentOf } from "./academics-rules";
-import { taughtBy, taughtEver, teacherOfLecture } from "./lecture-teacher";
+import { earlierTeacherOn, hourTeacherOn, taughtBy, taughtEver, teacherOfLecture } from "./lecture-teacher";
+import { lockClassDay, refuseClassClash, refuseSingleOverlap, roomOfClass, unmarkedHoursStand } from "./lecture-clash";
+import { tellClass } from "./lecture-notices";
 import { batchMemberIds, holdsOn, memberOn } from "./stream-records";
 import { NOT_SENT } from "./exam-cell-rules";
 import type { ActiveContext } from "./session";
@@ -67,7 +69,7 @@ const NOTICE_EVERY_MS = 7 * 24 * 60 * 60 * 1000;
 type Programme = { regulator: string; level: string };
 type RegRow = { studentMembershipId: string; offeringId: string; courseId: string; name: string; courseCode: string; courseName: string; departmentId: string; threshold: number };
 
-/** Theory or practical: a tutorial counts with the lectures, and so do a moot court and a training day. */
+/** Theory or practical: a tutorial counts with the lectures, and so does every other class that is not a practical (a seminar, a test, a field visit, a moot court, a training day). */
 type ClassKind = AttendancePart["kind"];
 const KINDS: readonly ClassKind[] = ["THEORY", "PRACTICAL"];
 const classKind = (lectureKind: string): ClassKind => (lectureKind === "LAB" ? "PRACTICAL" : "THEORY");
@@ -79,25 +81,31 @@ const noTally = (): Tally => ({ THEORY: { held: 0, attended: 0, today: 0 }, PRAC
  * college is open (TA-493): never a day before the term starts, and today's lectures counted (a lecture of
  * today already marked for a student is in their `held`, and attendanceRows takes it off their remaining).
  * Answered per student: an hour of one batch is that batch's students' alone, so another batch's hours are
- * never theirs to miss.
+ * never theirs to miss. An hour recorded as not held is not to come, and an extra class added for a coming day is.
  */
 async function remainingBy(schoolId: string, offeringIds: string[], today: string, term: { startsOn: string; endsOn: string }, studentIds?: string[]): Promise<(offeringId: string, studentId: string) => Record<ClassKind, number>> {
   const from = today > term.startsOn ? today : term.startsOn;
   const to = term.endsOn;
   if (!offeringIds.length || from > to) return () => ({ THEORY: 0, PRACTICAL: 0 });
   const [slots, school, holidays] = await Promise.all([
-    db.offeringSlot.findMany({ where: { offeringId: { in: offeringIds } }, select: { offeringId: true, weekday: true, kind: true, labBatchId: true } }),
-    db.school.findUniqueOrThrow({ where: { id: schoolId }, select: { teachingDays: true } }),
+    db.offeringSlot.findMany({ where: { offeringId: { in: offeringIds } }, select: { id: true, offeringId: true, weekday: true, kind: true, labBatchId: true } }),
+    // With the college's days, its coming classes that the timetable does not say: read together, so that marking one absentee costs no read more.
+    db.school.findUniqueOrThrow({ where: { id: schoolId }, select: { teachingDays: true, lectures: { where: { offeringId: { in: offeringIds }, dateKey: { gte: from, lte: to }, OR: [{ slotId: null, cancelledAt: null }, { slotId: { not: null }, cancelledAt: { not: null } }] }, select: { offeringId: true, slotId: true, dateKey: true, kind: true, labBatchId: true } } } }),
     db.holiday.findMany({ where: { schoolId, startDateKey: { lte: to }, endDateKey: { gte: from } }, select: { startDateKey: true, endDateKey: true } }),
   ]);
+  const changed = school.lectures;
   const teaching = new Set(parseTeachingDays(school.teachingDays));
   const days = dateKeyRange(from, to, 400).filter((d) => teaching.has(weekdayOfKey(d)) && !holidays.some((h) => h.startDateKey <= d && h.endDateKey >= d));
-  const batchIds = [...new Set(slots.map((s) => s.labBatchId).filter((x): x is string => Boolean(x)))];
+  const batchIds = [...new Set([...slots, ...changed].map((s) => s.labBatchId).filter((x): x is string => Boolean(x)))];
   const members = batchIds.length ? await db.labBatchMember.findMany({ where: { batchId: { in: batchIds }, ...(studentIds ? { studentMembershipId: { in: studentIds } } : {}) }, select: { batchId: true, studentMembershipId: true, fromKey: true, untilKey: true } }) : [];
   const spansBy = new Map<string, { batchId: string; fromKey: string; untilKey: string | null }[]>();
   for (const x of members) spansBy.set(x.studentMembershipId, [...(spansBy.get(x.studentMembershipId) ?? []), x]);
   const slotsBy = new Map<string, typeof slots>();
   for (const s of slots) slotsBy.set(s.offeringId, [...(slotsBy.get(s.offeringId) ?? []), s]);
+  const extrasBy = new Map<string, typeof changed>();
+  for (const l of changed) if (!l.slotId) extrasBy.set(l.offeringId, [...(extrasBy.get(l.offeringId) ?? []), l]);
+  const notHeld = new Map<string, string[]>();
+  for (const l of changed) if (l.slotId && days.includes(l.dateKey)) notHeld.set(l.slotId, [...(notHeld.get(l.slotId) ?? []), l.dateKey]);
   // The days of a weekday while a membership holds, counted once for each span of days.
   const counted = new Map<string, number>();
   const daysOf = (weekday: number, span: { fromKey: string; untilKey: string | null }): number => {
@@ -112,8 +120,9 @@ async function remainingBy(schoolId: string, offeringIds: string[], today: strin
     const left: Record<ClassKind, number> = { THEORY: 0, PRACTICAL: 0 };
     for (const s of slotsBy.get(offeringId) ?? []) {
       const spans = s.labBatchId ? (spansBy.get(studentId) ?? []).filter((x) => x.batchId === s.labBatchId) : [{ fromKey: "", untilKey: null }];
-      for (const span of spans) left[classKind(s.kind)] += daysOf(s.weekday, span);
+      for (const span of spans) left[classKind(s.kind)] += daysOf(s.weekday, span) - (notHeld.get(s.id) ?? []).filter((d) => weekdayOfKey(d) === s.weekday && holdsOn(span, d)).length;
     }
+    for (const l of extrasBy.get(offeringId) ?? []) if (!l.labBatchId || (spansBy.get(studentId) ?? []).some((x) => x.batchId === l.labBatchId && holdsOn(x, l.dateKey))) left[classKind(l.kind)] += 1;
     return left;
   };
 }
@@ -367,9 +376,12 @@ export async function attendanceReport(ctx: ActiveContext, query: { termId?: str
 
 /* --------------------------------------------------------------- lectures */
 
-const LECTURE_SELECT = {
+export const LECTURE_SELECT = {
   id: true,
   offeringId: true,
+  slotId: true,
+  topic: true,
+  cancelReason: true,
   dateKey: true,
   startMinute: true,
   endMinute: true,
@@ -384,19 +396,20 @@ const LECTURE_SELECT = {
   // Its members as dated rows: a lecture counts the batch of its own day (S4B-0).
   labBatch: { select: { name: true, members: { select: { fromKey: true, untilKey: true } } } },
 } as const;
-type LectureFull = { id: string; offeringId: string; dateKey: string; startMinute: number; endMinute: number; kind: string; roomId: string | null; substituteMembershipId: string | null; offering: { divisionId: string | null; facultyMembershipId: string | null; roomId: string | null; course: { code: string; name: string; scheme: { programme: { departmentId: string } } }; _count: { registrations: number } }; _count: { attendance: number }; labBatchId?: string | null; labBatch?: { name: string; members: { fromKey: string; untilKey: string | null }[] } | null };
+type LectureFull = { id: string; offeringId: string; slotId: string | null; topic: string | null; cancelReason: string | null; dateKey: string; startMinute: number; endMinute: number; kind: string; roomId: string | null; substituteMembershipId: string | null; offering: { divisionId: string | null; facultyMembershipId: string | null; roomId: string | null; course: { code: string; name: string; scheme: { programme: { departmentId: string } } }; _count: { registrations: number } }; _count: { attendance: number }; labBatchId?: string | null; labBatch?: { name: string; members: { fromKey: string; untilKey: string | null }[] } | null };
 
-const isSingle = (kind: string): kind is (typeof SINGLE_CLASS_KINDS)[number] => (SINGLE_CLASS_KINDS as readonly string[]).includes(kind);
-/** A class's kind as every phone reads it, and its exact name where an installed one does not know it. */
-const kindOf = (kind: string): { kind: "LECTURE" | "LAB" | "TUTORIAL"; classKind?: ExactKind } => (isSingle(kind) ? { kind: "TUTORIAL", classKind: kind } : { kind: kind as "LECTURE" });
+export const isSingle = (kind: string): kind is (typeof SINGLE_CLASS_KINDS)[number] => (SINGLE_CLASS_KINDS as readonly string[]).includes(kind);
+/** A class's kind as every phone reads it, and its own name in the field from which that phone can read it (the contract's CLASS_KINDS). */
+export const kindOf = (kind: string): { kind: "LECTURE" | "LAB" | "TUTORIAL"; classKind?: (typeof SINGLE_CLASS_KINDS)[number]; exactKind?: string } =>
+  (LECTURE_KINDS as readonly string[]).includes(kind) ? { kind: kind as "LECTURE" } : isSingle(kind) ? { kind: "TUTORIAL", classKind: kind } : { kind: "TUTORIAL", exactKind: kind };
 
-async function lectureRows(lectures: LectureFull[], me: string): Promise<LectureRow[]> {
+export async function lectureRows(lectures: LectureFull[], me: string): Promise<LectureRow[]> {
   const divisions = await divisionNames(lectures.map((l) => l.offering.divisionId));
-  const roomIds = [...new Set(lectures.map((l) => l.roomId ?? l.offering.roomId).filter((x): x is string => Boolean(x)))];
+  const roomIds = [...new Set(lectures.map(roomOfClass).filter((x): x is string => Boolean(x)))];
   const rooms = new Map((roomIds.length ? await db.room.findMany({ where: { id: { in: roomIds } }, select: { id: true, name: true } }) : []).map((r) => [r.id, r.name]));
   return lectures.map((l) => {
-    const room = l.roomId ?? l.offering.roomId;
-    return { lectureId: l.id, offeringId: l.offeringId, dateKey: l.dateKey, startMinute: l.startMinute, endMinute: l.endMinute, ...kindOf(l.kind), courseCode: l.offering.course.code, courseName: l.offering.course.name, divisionName: l.offering.divisionId ? (divisions.get(l.offering.divisionId) ?? null) : null, roomName: room ? (rooms.get(room) ?? null) : null, registered: l.labBatch ? l.labBatch.members.filter((m) => holdsOn(m, l.dateKey)).length : l.offering._count.registrations, marked: l._count.attendance, substitute: l.substituteMembershipId === me, labBatchName: l.labBatch?.name ?? null };
+    const room = roomOfClass(l);
+    return { lectureId: l.id, offeringId: l.offeringId, dateKey: l.dateKey, startMinute: l.startMinute, endMinute: l.endMinute, ...kindOf(l.kind), courseCode: l.offering.course.code, courseName: l.offering.course.name, divisionName: l.offering.divisionId ? (divisions.get(l.offering.divisionId) ?? null) : null, roomName: room ? (rooms.get(room) ?? null) : null, registered: l.labBatch ? l.labBatch.members.filter((m) => holdsOn(m, l.dateKey)).length : l.offering._count.registrations, marked: l._count.attendance, substitute: l.substituteMembershipId === me, labBatchName: l.labBatch?.name ?? null, topic: l.topic, added: l.slotId === null, ...(l.cancelReason !== null ? { cancelReason: l.cancelReason } : {}) };
   });
 }
 
@@ -405,8 +418,10 @@ export async function lecturesFor(c: Caller, date?: string): Promise<z.infer<typ
   const dateKey = date && isDateKey(date) ? date : todayKey(c.timeZone);
   const mine = await db.courseOffering.findMany({ where: { schoolId: c.schoolId, ...taughtEver(c.membershipId) }, select: { id: true } });
   const { closed } = await ensureLecturesForDay(c.schoolId, dateKey, mine.map((m) => m.id));
-  const lectures = await db.lecture.findMany({ where: { schoolId: c.schoolId, dateKey, cancelledAt: null, OR: [{ AND: [taughtBy(c.membershipId)], substituteMembershipId: null }, { substituteMembershipId: c.membershipId }] }, select: LECTURE_SELECT, orderBy: { startMinute: "asc" } });
-  return { dateKey, closed, lectures: await lectureRows(lectures, c.membershipId) };
+  // Those not held are read too, each with its reason; one taken off as a mistake has none and is not shown.
+  const all = await db.lecture.findMany({ where: { schoolId: c.schoolId, dateKey, AND: [{ OR: [{ cancelledAt: null }, { cancelReason: { not: null } }] }], OR: [{ AND: [taughtBy(c.membershipId)], substituteMembershipId: null }, { substituteMembershipId: c.membershipId }] }, select: { ...LECTURE_SELECT, cancelledAt: true }, orderBy: [{ startMinute: "asc" }, { id: "asc" }] });
+  const notHeld = all.filter((l) => l.cancelledAt);
+  return { dateKey, closed, lectures: await lectureRows(all.filter((l) => !l.cancelledAt), c.membershipId), ...(notHeld.length ? { notHeld: await lectureRows(notHeld, c.membershipId) } : {}) };
 }
 
 export async function myLectures(ctx: ActiveContext, date?: string): Promise<z.infer<typeof lecturesSchema>> {
@@ -426,7 +441,7 @@ export async function myLectures(ctx: ActiveContext, date?: string): Promise<z.i
  * whole class): the closing is the form's own student's alone, whatever stage the session is at. Everybody else in
  * the lecture is marked and corrected as if no form had been sent, a lecture nobody had marked included.
  */
-async function closedStudents(tx: typeof db, c: Pick<Caller, "schoolId" | "timeZone">, termId: string, dateKey: string, students: readonly string[]): Promise<Map<string, string | null>> {
+export async function closedStudents(tx: typeof db, c: Pick<Caller, "schoolId" | "timeZone">, termId: string, dateKey: string, students: readonly string[]): Promise<Map<string, string | null>> {
   const forms = await tx.examForm.findMany({ where: { schoolId: c.schoolId, status: { notIn: [...NOT_SENT] }, session: { termId, kind: "REGULAR" }, studentMembershipId: { in: [...students] } }, select: { studentMembershipId: true, submittedAt: true } });
   const out = new Map<string, string | null>();
   for (const f of forms) {
@@ -468,7 +483,7 @@ function placeOf(r: ClassReg, dateKey: string, timeZone: string): { listed: bool
 }
 
 /** Who may mark a lecture: its faculty member (unless someone stands in), the one standing in, or the department's HOD. */
-async function lectureFor(c: Caller, lectureId: string, mode: "read" | "mark") {
+export async function lectureFor(c: Caller, lectureId: string, mode: "read" | "mark") {
   const lecture = await db.lecture.findFirst({ where: { id: lectureId, schoolId: c.schoolId }, select: { ...LECTURE_SELECT, cancelledAt: true, offering: { select: { ...LECTURE_SELECT.offering.select, termId: true, courseId: true } } } });
   if (!lecture) throw new AccessError("access.entryNotFound", "NOT_FOUND");
   const own = (lecture.substituteMembershipId ?? teacherOfLecture(lecture)) === c.membershipId;
@@ -480,49 +495,70 @@ async function lectureFor(c: Caller, lectureId: string, mode: "read" | "mark") {
 }
 
 /** Holds the students' forms of the term that are not sent yet until this transaction ends (markLecture says why). */
-async function holdForms(tx: typeof db, schoolId: string, termId: string, students: string[]): Promise<void> {
+export async function holdForms(tx: typeof db, schoolId: string, termId: string, students: string[]): Promise<void> {
   await tx.$queryRaw`SELECT "id" FROM "ExamForm" WHERE "schoolId" = ${schoolId} AND "status" = ANY(${[...NOT_SENT]}) AND "studentMembershipId" = ANY(${students}) AND "sessionId" IN (SELECT "id" FROM "ExamSession" WHERE "schoolId" = ${schoolId} AND "termId" = ${termId} AND "kind" = 'REGULAR') ORDER BY "id" FOR SHARE`;
 }
 
-/* ----------------------------------------- a law course's single classes */
+/* ------------------------------------------- the classes added by hand */
 
 /** The course a single class belongs to, for its teacher or the HOD; null where the reader is neither. */
-async function singleCourse(c: Caller, offeringId: string) {
-  const o = await db.courseOffering.findFirst({ where: { id: offeringId, schoolId: c.schoolId }, select: { id: true, facultyMembershipId: true, term: { select: { startsOn: true, endsOn: true } }, course: { select: { scheme: { select: { programme: { select: { departmentId: true, regulator: true } } } } } } } });
+export async function singleCourse(c: Caller, offeringId: string) {
+  const o = await db.courseOffering.findFirst({ where: { id: offeringId, schoolId: c.schoolId }, select: { id: true, divisionId: true, facultyMembershipId: true, teachersBeforeJson: true, term: { select: { startsOn: true, endsOn: true } }, course: { select: { scheme: { select: { programme: { select: { departmentId: true, regulator: true } } } } } } } });
   if (!o) throw new AccessError("access.entryNotFound", "NOT_FOUND");
   const programme = o.course.scheme.programme;
   const mine = o.facultyMembershipId === c.membershipId || (c.role === "HOD" && (await headsDepartment(c, programme.departmentId)));
-  return { id: o.id, term: o.term, law: programme.regulator === "BCI", mine };
+  return { id: o.id, divisionId: o.divisionId, teacher: o.facultyMembershipId, teachersBefore: o.teachersBeforeJson, term: o.term, law: programme.regulator === "BCI", mine };
 }
 
-/** The moot courts and training days on a course's register, for its attendance page; `canAdd` for its teacher and the HOD, and `law` false for any other course. */
-export async function singleClassesOf(ctx: ActiveContext, offeringId: string): Promise<{ law: boolean; canAdd: boolean; term: { startsOn: string; endsOn: string }; items: LectureRow[] }> {
+/** The classes added by hand to a course's register and those recorded as not held, for its attendance page; `canAdd` for its teacher and the HOD, with the rooms and lab batches to choose from. */
+export async function singleClassesOf(ctx: ActiveContext, offeringId: string): Promise<{ law: boolean; canAdd: boolean; term: { startsOn: string; endsOn: string }; items: LectureRow[]; notHeld: LectureRow[]; rooms: { id: string; name: string }[]; batches: { id: string; name: string }[] }> {
   const c = await academicsCaller(ctx, ["FACULTY", "HOD"]);
   const o = await singleCourse(c, offeringId);
-  const rows = o.law ? await db.lecture.findMany({ where: { schoolId: c.schoolId, offeringId: o.id, cancelledAt: null, kind: { in: [...SINGLE_CLASS_KINDS] } }, select: LECTURE_SELECT, orderBy: [{ dateKey: "desc" }, { startMinute: "asc" }] }) : [];
-  return { law: o.law, canAdd: o.law && o.mine, term: o.term, items: await lectureRows(rows, c.membershipId) };
+  const [rows, rooms, batches] = await Promise.all([
+    db.lecture.findMany({ where: { schoolId: c.schoolId, offeringId: o.id, OR: [{ slotId: null, cancelledAt: null }, { cancelledAt: { not: null }, cancelReason: { not: null } }] }, select: { ...LECTURE_SELECT, cancelledAt: true }, orderBy: [{ dateKey: "desc" }, { startMinute: "asc" }, { id: "asc" }] }),
+    o.mine ? db.room.findMany({ where: { schoolId: c.schoolId }, select: { id: true, name: true }, orderBy: { name: "asc" } }) : [],
+    o.mine && o.divisionId ? db.labBatch.findMany({ where: { schoolId: c.schoolId, divisionId: o.divisionId }, select: { id: true, name: true }, orderBy: { name: "asc" } }) : [],
+  ]);
+  return { law: o.law, canAdd: o.mine, term: o.term, items: await lectureRows(rows.filter((r) => !r.cancelledAt), c.membershipId), notHeld: await lectureRows(rows.filter((r) => r.cancelledAt), c.membershipId), rooms, batches };
 }
 
 /**
- * A moot court or a day of practical training put on a law course's register, to be marked like any lecture and
- * counted with the lectures (Rules of Legal Education 2008, rule 12). It stands on no weekly hour, and may fall on
- * a day the college is closed. Two at one hour are refused, so a form sent twice adds one class.
+ * A class of one day put on a course's register by hand, to be marked and counted like any other (ACAD-14): an extra
+ * lecture, tutorial or practical, a seminar, a tutorial test or a field visit; and, on a law course alone, a moot court
+ * or a day of practical training (Rules of Legal Education 2008, rule 12). It stands on no weekly hour, and may fall on
+ * a day the college is closed. Its teacher, room, division and students must be free at that time (refuseClassClash);
+ * a moot court or a training day takes the place of the day's hours, and asks only that the course has no other class
+ * marked then. Two at one hour are refused, so a form sent twice adds one class.
  */
 export async function addSingleClass(ctx: ActiveContext, input: z.infer<typeof singleClassSaveSchema>): Promise<{ id: string }> {
   const c = await academicsCaller(ctx, ["FACULTY", "HOD"]);
   const o = await singleCourse(c, input.offeringId);
   if (!o.mine) throw new AccessError("academics.refuseNotYours");
-  if (!o.law) throw new RuleRefusal("academics.refuseSingleNotLaw", 422, undefined, "offeringId");
+  if (isSingle(input.classKind) && !o.law) throw new RuleRefusal("academics.refuseSingleNotLaw", 422, undefined, "offeringId");
   if (input.dateKey < o.term.startsOn || input.dateKey > o.term.endsOn) throw new RuleRefusal("academics.refuseSingleOutsideTerm", 422, undefined, "dateKey");
+  const roomId = input.roomId ?? null;
+  if (roomId && !(await db.room.findFirst({ where: { id: roomId, schoolId: c.schoolId }, select: { id: true } }))) throw new RuleRefusal("academics.refuseUnknownRoom", 422, undefined, "roomId");
+  const labBatchId = input.labBatchId ?? null;
+  if (labBatchId && (input.classKind !== "LAB" || !o.divisionId || !(await db.labBatch.findFirst({ where: { id: labBatchId, schoolId: c.schoolId, divisionId: o.divisionId }, select: { id: true } })))) throw new RuleRefusal("streamRecords.refuseBatch", 422, undefined, "labBatchId");
+  // Whose class it is on a day before the course changed hands.
+  // A batch that has a teacher of its own on the timetable has them for its extra class too.
+  const ofBatch = labBatchId ? await db.offeringSlot.findMany({ where: { offeringId: o.id, labBatchId }, select: { facultyMembershipId: true, teachersBeforeJson: true, offering: { select: { teachersBeforeJson: true } } } }) : [];
+  const takers = new Set(ofBatch.map((s) => hourTeacherOn(s, input.dateKey)));
+  const facultyMembershipId = takers.size === 1 ? [...takers][0]! : earlierTeacherOn(o.teachersBefore, input.dateKey);
+  const entry = { schoolId: c.schoolId, offeringId: o.id, dateKey: input.dateKey, startMinute: input.startMinute, endMinute: input.endMinute, kind: input.classKind, roomId, labBatchId };
+  // The day's other classes, made from the timetable, so that the check reads them all.
+  if (!isSingle(input.classKind) && input.dateKey >= todayKey(c.timeZone)) await ensureLecturesForDay(c.schoolId, input.dateKey);
+  const unmarkedStand = await unmarkedHoursStand(c, input.dateKey);
   const id = await db.$tenantTransaction(async (raw) => {
     const tx = raw as typeof db;
-    await tx.$queryRaw`SELECT 1 FROM "CourseOffering" WHERE "id" = ${o.id} FOR UPDATE`;
+    await lockClassDay(tx, entry);
     // An hour of the weekly timetable stands aside until it is marked: only marked classes count.
-    const there = await tx.lecture.findFirst({ where: { offeringId: o.id, dateKey: input.dateKey, cancelledAt: null, startMinute: { lt: input.endMinute }, endMinute: { gt: input.startMinute }, OR: [{ kind: { in: [...SINGLE_CLASS_KINDS] } }, { attendance: { some: {} } }] }, select: { id: true } });
-    if (there) throw new RuleRefusal("academics.refuseSingleOverlap", 409, undefined, "startMinute");
-    return (await tx.lecture.create({ data: { schoolId: c.schoolId, offeringId: o.id, dateKey: input.dateKey, startMinute: input.startMinute, endMinute: input.endMinute, kind: input.classKind }, select: { id: true } })).id;
+    await refuseSingleOverlap(tx, entry);
+    if (!isSingle(input.classKind)) await refuseClassClash(tx, { ...entry, teacher: facultyMembershipId ?? o.teacher }, unmarkedStand);
+    return (await tx.lecture.create({ data: { ...entry, facultyMembershipId }, select: { id: true } })).id;
   });
   await audit({ schoolId: c.schoolId, actorUserId: c.userId, action: "academics.lecture.single", targetType: "Lecture", targetId: id, meta: { offeringId: o.id, dateKey: input.dateKey, kind: input.classKind } });
+  await tellClass(c, { id, ...entry }, "ADDED");
   return { id };
 }
 
@@ -530,7 +566,7 @@ export async function addSingleClass(ctx: ActiveContext, input: z.infer<typeof s
 export async function removeSingleClass(ctx: ActiveContext, lectureId: string): Promise<{ changed: boolean }> {
   const c = await academicsCaller(ctx, ["FACULTY", "HOD"]);
   const { lecture, canMark } = await lectureFor(c, lectureId, "mark");
-  if (!canMark || !isSingle(lecture.kind)) throw new RuleRefusal("academics.refuseNotSingle", 409);
+  if (!canMark || lecture.slotId !== null) throw new RuleRefusal("academics.refuseNotSingle", 409);
   const changed = await db.$tenantTransaction(async (raw) => {
     const tx = raw as typeof db;
     // The class first, so no mark is written between the reading of its marks and its going.
@@ -542,6 +578,7 @@ export async function removeSingleClass(ctx: ActiveContext, lectureId: string): 
     return true;
   });
   if (changed) await audit({ schoolId: c.schoolId, actorUserId: c.userId, action: "academics.lecture.singleRemove", targetType: "Lecture", targetId: lectureId, meta: { offeringId: lecture.offeringId, dateKey: lecture.dateKey, kind: lecture.kind } });
+  if (changed) await tellClass(c, lecture, "NOT_HELD");
   return { changed };
 }
 
@@ -578,7 +615,25 @@ export async function lectureSheet(ctx: ActiveContext, lectureId: string): Promi
     .sort((a, b) => (a.rollNumber ?? 9999) - (b.rollNumber ?? 9999) || a.name.localeCompare(b.name));
   const today = todayKey(c.timeZone);
   const frozen = entries.length > 0 && entries.every((e) => e.closed);
-  return { lecture: (await lectureRows([lecture], c.membershipId))[0]!, threshold: split ? (kind === "PRACTICAL" ? split.practical : split.theory) : programme.attendanceThreshold, canMark: canMark && lecture.dateKey <= today && !lecture.cancelledAt && !frozen, frozen, entries };
+  const cancelled = lecture.cancelledAt !== null;
+  return { lecture: (await lectureRows([lecture], c.membershipId))[0]!, cancelled, canCancel: canMark && (!cancelled || lecture.cancelReason !== null), canWriteTopic: canMark && !cancelled && lecture.dateKey <= today, threshold: split ? (kind === "PRACTICAL" ? split.practical : split.theory) : programme.attendanceThreshold, canMark: canMark && lecture.dateKey <= today && !lecture.cancelledAt && !frozen, frozen, entries };
+}
+
+/**
+ * What was taught, and as what kind of class, written over what the form was drawn with. Where somebody else has
+ * written another topic since, theirs stays and is answered (`topicKept`). A practical stays one and a theory hour
+ * stays theory, as each counts in a percentage of its own; a moot court and a training day stay what they are.
+ */
+export async function writeTaught(tx: Pick<typeof db, "lecture">, lectureId: string, taught: LectureTaught): Promise<{ changed: boolean; topicKept?: string }> {
+  const topic = taught.topic || null;
+  const { was } = taught;
+  if (topic === was.topic && taught.classKind === was.classKind) return { changed: false };
+  const theory = (k: string) => (TAUGHT_AS_KINDS as readonly string[]).includes(k);
+  if (taught.classKind !== was.classKind && !(theory(taught.classKind) && theory(was.classKind))) throw new RuleRefusal("academics.refuseTaughtKind", 422, undefined, "classKind");
+  const { count } = await tx.lecture.updateMany({ where: { id: lectureId, cancelledAt: null, topic: was.topic, kind: was.classKind }, data: { topic, kind: taught.classKind } });
+  if (count) return { changed: true };
+  const now = await tx.lecture.findUniqueOrThrow({ where: { id: lectureId }, select: { topic: true, kind: true } });
+  return now.topic === topic && now.kind === taught.classKind ? { changed: false } : { changed: false, topicKept: now.topic ?? "" };
 }
 
 /**
@@ -601,7 +656,7 @@ export async function lectureSheet(ctx: ActiveContext, lectureId: string): Promi
  * once, after the write; where each stood before is that figure with this
  * lecture's earlier mark put back. A batch of all-present reads no percentage.
  */
-export async function markLecture(ctx: ActiveContext, lectureId: string, input: { clientId: string; entries: { studentMembershipId: string; status: "PRESENT" | "ABSENT" | "LATE" }[] }): Promise<{ lectureId: string; present: number; absent: number; late: number; replay: boolean; noticesSent: number; closedKept?: number }> {
+export async function markLecture(ctx: ActiveContext, lectureId: string, input: { clientId: string; entries: { studentMembershipId: string; status: "PRESENT" | "ABSENT" | "LATE" }[]; taught?: LectureTaught }): Promise<{ lectureId: string; present: number; absent: number; late: number; replay: boolean; noticesSent: number; closedKept?: number; topicKept?: string }> {
   const c = await academicsCaller(ctx, ["FACULTY", "HOD"]);
   const { lecture } = await lectureFor(c, lectureId, "mark");
   // One mark per student; a student named twice keeps the last, as the one-by-one upserts did.
@@ -620,8 +675,10 @@ export async function markLecture(ctx: ActiveContext, lectureId: string, input: 
   const keptOf = (closed: Map<string, string | null>, prior: Map<string, string>) => sent.filter((s) => closed.has(s) && prior.get(s) !== statusOf.get(s));
   const written = await db.$tenantTransaction(async (raw) => {
     const tx = raw as Tx;
-    if (await tx.lectureAttendance.findFirst({ where: { lectureId, clientId: input.clientId }, select: { id: true } })) return { replay: true as const, tally: await counts(tx), prior: new Map<string, string>(), students: [] as string[], elsewhere: [] as string[], kept: keptOf(await closedNow(tx), await standing(tx)) };
-    if (lecture.cancelledAt) throw new RuleRefusal("academics.refuseCancelled", 409);
+    if (await tx.lectureAttendance.findFirst({ where: { lectureId, clientId: input.clientId }, select: { id: true } })) return { replay: true as const, tally: await counts(tx), prior: new Map<string, string>(), students: [] as string[], elsewhere: [] as string[], kept: keptOf(await closedNow(tx), await standing(tx)), topicKept: undefined };
+    // Held until the marks are in: a class being recorded as not held this moment is waited for, and then read so.
+    const [row] = await tx.$queryRaw<{ cancelledAt: Date | null }[]>`SELECT "cancelledAt" FROM "Lecture" WHERE "id" = ${lectureId} FOR NO KEY UPDATE`;
+    if (lecture.cancelledAt || row?.cancelledAt) throw new RuleRefusal("academics.refuseCancelled", 409);
     if (lecture.dateKey > todayKey(c.timeZone)) throw new RuleRefusal("academics.refuseFutureLecture", 409);
     const places = new Map((await tx.courseRegistration.findMany({ where: { offeringId: lecture.offeringId, student: studyingOn(lecture.dateKey), studentMembershipId: { in: sent } }, select: { studentMembershipId: true, status: true, registeredAt: true, student: { select: { courseRegistrations: onCourse(lecture) } } } })).map((r) => [r.studentMembershipId, placeOf(r, lecture.dateKey, c.timeZone)]));
     if (sent.some((s) => !places.get(s)?.may)) throw new RuleRefusal("academics.refuseNotRegistered", 422, undefined, "entries");
@@ -647,11 +704,12 @@ export async function markLecture(ctx: ActiveContext, lectureId: string, input: 
       const ids = toUpdate.filter((s) => statusOf.get(s) === status);
       if (ids.length) await tx.lectureAttendance.updateMany({ where: { lectureId, studentMembershipId: { in: ids } }, data: { status, markedByMembershipId: c.membershipId, markedAt, clientId: input.clientId } });
     }
-    return { replay: false as const, tally: await counts(tx), prior, students, elsewhere: students.map((s) => places.get(s)?.nowOn).filter((x): x is string => Boolean(x)), kept: keptOf(closed, prior) };
+    const topicKept = input.taught ? (await writeTaught(tx, lectureId, input.taught)).topicKept : undefined;
+    return { replay: false as const, tally: await counts(tx), topicKept, prior, students, elsewhere: students.map((s) => places.get(s)?.nowOn).filter((x): x is string => Boolean(x)), kept: keptOf(closed, prior) };
   });
   const { students } = written;
   const absentees = students.filter((s) => statusOf.get(s) === "ABSENT");
-  const closedKept = written.kept.length ? { closedKept: written.kept.length } : {};
+  const closedKept = { ...(written.kept.length ? { closedKept: written.kept.length } : {}), ...(written.topicKept !== undefined ? { topicKept: written.topicKept } : {}) };
   if (written.replay) return { lectureId, ...written.tally, replay: true, noticesSent: 0, ...closedKept };
   // A re-mark keeps what it replaced (TA-300): each changed student's id with the mark before and after, ids and codes only.
   const changes = students.filter((s) => written.prior.has(s) && written.prior.get(s) !== statusOf.get(s)).map((s) => ({ student: s, from: written.prior.get(s)!, to: statusOf.get(s)! }));

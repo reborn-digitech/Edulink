@@ -361,9 +361,9 @@ describe("the page, the doors and the papers", () => {
     }
     who.locale = "en";
   });
-  it("the register links to it only where AICTE is one of its councils", async () => {
+  it("the register's own bar links to it only where AICTE is one of its councils; every college's line on apprenticeship goes to where the rank is typed", async () => {
     const { default: Register } = await import("@/app/(app)/admin/approvals/page");
-    const seen = async (key: string) => { who.ctx = people[key]; return (await draw(await Register({ searchParams: Promise.resolve({}) }))).includes("/admin/approvals/aicte"); };
+    const seen = async (key: string) => { who.ctx = people[key]; return (await draw(await Register({ searchParams: Promise.resolve({}) }))).includes('"/admin/approvals/aicte"'); };
     expect([await seen("office"), await seen("plainOffice")]).toEqual([true, false]);
   });
   it("the doors answer the same sheet, and refuse other staff, a school and an empty body", async () => {
@@ -381,7 +381,7 @@ describe("the page, the doors and the papers", () => {
     const put = await door("office", "POST", "/api/v1/approvals/aicte", { session: 2026, codes: ["RANK:ASSOCIATE_PROFESSOR"], approvalId: ids.thisYear });
     expect(put.status).toBe(200);
     expect(aicteSheetSchema.parse(await put.json()).shortfalls.find((x) => x.code === "RANK:ASSOCIATE_PROFESSOR")!.pointId).toBeTruthy();
-    expect(ENDPOINTS.filter((e) => e.path.startsWith("/api/v1/approvals/aicte")).map((e) => `${e.method} ${e.path} ${(e.access as string[]).join()}`)).toEqual(["GET /api/v1/approvals/aicte ADMIN,IQAC,PRINCIPAL", "POST /api/v1/approvals/aicte ADMIN,IQAC", "GET /api/v1/approvals/aicte/export ADMIN,IQAC,PRINCIPAL"]);
+    expect(ENDPOINTS.filter((e) => e.path.startsWith("/api/v1/approvals/aicte")).map((e) => `${e.method} ${e.path} ${(e.access as string[]).join()}`)).toEqual(["GET /api/v1/approvals/aicte ADMIN,IQAC,PRINCIPAL", "POST /api/v1/approvals/aicte ADMIN,IQAC", "POST /api/v1/approvals/aicte/typed ADMIN,IQAC", "GET /api/v1/approvals/aicte/export ADMIN,IQAC,PRINCIPAL"]);
   });
   it("the PDF and the spreadsheet carry the page's figures, and the download is on the record", async () => {
     const pdf = await door("office", "GET", "/api/v1/approvals/aicte/export?session=2026");

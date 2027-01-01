@@ -7,6 +7,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import * as React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { formatDate } from "@/lib/dates";
 import { translator } from "@/lib/i18n/dictionary";
 
 // Vitest compiles the app's .tsx with the classic JSX runtime (React.createElement), which Next does not.
@@ -21,7 +22,8 @@ vi.mock("@/lib/exam-cell-after", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/exam-cell-after")>()),
   checkExamDocument: async (...args: unknown[]) => {
     seen.exam.push(args);
-    return { valid: true, kind: "GRADE_CARD", serial: "ZZ/GC/2026/0001", schoolName: "ZZ Vidya College", issuedAt: "2026-06-01T00:00:00.000Z", revokedAt: null };
+    if (args[1] === "ZZTICKET1") return { valid: false, kind: null, serial: null, schoolName: null, issuedAt: null, revokedAt: null };
+    return { valid: true, kind: "GRADE_CARD", serial: "ZZ/GC/2026/0001", schoolName: "ZZ Vidya College", issuedAt: "2026-06-01T20:00:00.000Z", revokedAt: null, timeZone: "Europe/London" };
   },
 }));
 vi.mock("@/lib/certificates", async (importOriginal) => ({
@@ -51,6 +53,17 @@ describe("checking a grade card by typing its code (A3-journeys-21)", () => {
     expect(seen.exam).toEqual([["", "ZZGC1234"]]);
     expect(typed).toContain(t("examCell.checkValid"));
     expect(typed).toContain(t("examCell.docGradeCard"));
+    // Already 2 June in Pune: the day is the college's own, as on the paper.
+    expect(typed).toContain(formatDate(new Date("2026-06-01T20:00:00Z"), "Europe/London"));
+  });
+
+  it("a code typed by hand that finds nothing may be a hall ticket's: the page says how one is checked, once", async () => {
+    const said = async (params: Record<string, string>) => (await render(ExamCheckPage({ searchParams: Promise.resolve(params) }))).split(t("examCell.checkTicketByScan")).length - 1;
+    expect(await said({})).toBe(1);
+    expect(await said({ code: "zzticket1" })).toBe(1);
+    // A paper that was found, and a ticket opened by its square code, need no such line.
+    expect(await said({ code: "zzgc1234" })).toBe(0);
+    expect(await said({ school: "zz-college-id", code: "zzticket1" })).toBe(0);
   });
 
   it("a hall ticket's QR keeps its college on the form", async () => {

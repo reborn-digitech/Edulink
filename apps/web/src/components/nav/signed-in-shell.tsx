@@ -23,6 +23,8 @@ import { mentoringKept } from "@/lib/mentorship-held";
 import { ASSISTANT_NOT_FOR } from "@/lib/nav";
 import { institutionKindsForFamily } from "@/lib/family-child";
 import { isCollegeKind, streamLabel } from "@/lib/institution";
+import { noticeWaits } from "@/lib/privacy-notice";
+import { NoticeLine } from "@/components/privacy/notice-line";
 
 /**
  * The signed-in chrome, for a session that HAS a role.
@@ -208,6 +210,9 @@ export async function SignedInShell({
     else hiddenHrefs.push("/parent/claims");
   }
 
+  // A college's privacy notice not opened yet (29 Dec 2026): one line above the page. A line that cannot be read for is no reason to lose the page.
+  const notice = await noticeWaits(session).catch(() => false);
+
   return (
     <AppShell
       user={{
@@ -226,6 +231,7 @@ export async function SignedInShell({
       badges={badges}
       vidura={vidura}
     >
+      {notice ? <NoticeLine /> : null}
       {children}
     </AppShell>
   );

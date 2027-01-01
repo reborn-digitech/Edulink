@@ -13,6 +13,8 @@ import { readingRoomDay } from "@/lib/reading-room";
 import { RuleRefusal } from "@/lib/rule-refusal";
 import { formatDateKey, formatInZone } from "@/lib/dates";
 import { getT } from "@/lib/i18n/server";
+import { ReadingRoomYearCard } from "@/components/library/reading-room-year";
+import { readingRoomYear, tableYears } from "@/lib/college-campus";
 import { readingRoomScanAction } from "./actions";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -27,9 +29,13 @@ export async function generateMetadata(): Promise<Metadata> {
  * stay and the busiest hour. Another day is read with ?day=.
  */
 export default async function ReadingRoomPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  const { ctx, t, locale, on, timeZone } = await deskContext();
-  if (!on) return <DeskFrame t={t} on={false} current="readingRoom" title={t("readingRoom.title")}>{null}</DeskFrame>;
+  const { ctx, t, locale, on, timeZone, viewer } = await deskContext(true);
+  if (!on) return <DeskFrame viewer={viewer} t={t} on={false} current="readingRoom" title={t("readingRoom.title")}>{null}</DeskFrame>;
   const sp = await searchParams;
+  // The year's counts, at a college; the quality coordinator reads them alone, as a day's page says who sat there.
+  const years = viewer.college ? await tableYears(ctx.schoolId!) : [];
+  const year = viewer.college ? await readingRoomYear(ctx, years.find((y) => y === sp.year)) : null;
+  if (viewer.figures) return <DeskFrame viewer={viewer} t={t} on current="readingRoom" title={t("readingRoom.title")} description={t("readingRoom.yearIntro")}>{year ? <ReadingRoomYearCard year={year} years={years} t={t} locale={locale} /> : null}</DeskFrame>;
   const asked = typeof sp.day === "string" && sp.day ? sp.day : undefined;
   let r;
   try {
@@ -41,7 +47,7 @@ export default async function ReadingRoomPage({ searchParams }: { searchParams: 
   }
   const time = (iso: string) => formatInZone(new Date(iso), timeZone, { timeStyle: "short" }, locale);
   return (
-    <DeskFrame t={t} on current="readingRoom" title={t("readingRoom.title")} description={t("readingRoom.intro")}>
+    <DeskFrame viewer={viewer} t={t} on current="readingRoom" title={t("readingRoom.title")} description={t("readingRoom.intro")}>
       <ModuleFlash t={t} params={sp} />
       {r.canRecord && r.today ? (
         <Card>
@@ -121,6 +127,7 @@ export default async function ReadingRoomPage({ searchParams }: { searchParams: 
           )}
         </CardBody>
       </Card>
+      {year ? <ReadingRoomYearCard year={year} years={years} t={t} locale={locale} /> : null}
     </DeskFrame>
   );
 }

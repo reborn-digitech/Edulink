@@ -6,6 +6,7 @@ import { aisheSurvey } from "@/lib/aishe-answers";
 import { blockKey, questionKey } from "@/lib/aishe-blocks";
 import { AccessError } from "@/lib/access-error";
 import { RuleRefusal } from "@/lib/rule-refusal";
+import { TEACHER_LIST_READERS } from "@/lib/teacher-list";
 import { institutionKindOf, isModuleOn } from "@/lib/modules";
 import { isCollegeKind } from "@/lib/institution";
 import { schoolZone } from "@/lib/school-zone";
@@ -18,6 +19,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ActionForm } from "@/components/ui/action-form";
 import { SelectField, TextField } from "@/components/ui/field";
+import { BESIDE_BOX } from "@/components/ui/field-class";
 import { TableScroll } from "@/components/ui/table-scroll";
 import { ModuleOff } from "@/components/module-off";
 import { day, DeskNav } from "@/components/iqac/parts";
@@ -73,15 +75,23 @@ export default async function SurveyPage({ searchParams }: { searchParams: Promi
         <>
           <Card>
             <CardBody className="space-y-3 pt-5">
-              <form method="get" action={HERE} className="grid gap-3 sm:grid-cols-4 sm:items-end">
+              <form method="get" action={HERE} className="grid items-start gap-3 sm:grid-cols-4">
                 <TextField name="year" type="number" min={2000} max={2100} required label={t("iqac.yearField")} hint={t("iqac.yearHint")} defaultValue={refusal ? asked : view.year} error={refusal ?? undefined} />
-                <Button type="submit" variant="secondary">{t("councilFilings.showButton")}</Button>
+                <Button type="submit" variant="secondary" className={BESIDE_BOX}>{t("councilFilings.showButton")}</Button>
               </form>
               <p className="font-medium tabular-nums">{t("aisheSurvey.summary", { complete: view.blocks.filter((b) => !b.missing.length).length, total: view.blocks.length, year: yearWords(view.year) })}</p>
               {ctx.role === "PRINCIPAL" ? <p className="text-sm">{t("aisheSurvey.readOnly")}</p> : null}
               {view.filed ? <p className="text-sm">{t("aisheSurvey.filedNote")}</p> : null}
               {view.sheet?.behind ? <p className="text-sm">{t("aisheSurvey.behindNote", { date: day(dateKeyInZone(new Date(view.sheet.generatedAt), zone), locale) })}</p> : null}
               <p className="text-sm text-fg-muted">{t("aisheSurvey.notHeld")}</p>
+              {/* The survey's block 6 asks for the teachers one by one: that file is made on the page of the figures side by side. */}
+              {(TEACHER_LIST_READERS as readonly string[]).includes(ctx.role) ? (
+                <Link className="inline-flex min-h-11 items-center text-sm text-accent-strong underline" href={`/iqac/documents/compare?year=${view.year}#teacher-list`}>
+                  {t("teacherList.title")}
+                </Link>
+              ) : (
+                <p className="text-sm text-fg-muted">{t("teacherList.officeOnly")}</p>
+              )}
             </CardBody>
           </Card>
           {view.warnings.length ? (
@@ -126,7 +136,7 @@ function Blocks({ t, view }: { t: Translate; view: AisheSurvey }) {
               ))}
               {b.lines.length ? (
                 <details>
-                  <summary className="inline-flex min-h-11 cursor-pointer items-center font-medium text-accent-strong">{t("aisheSurvey.showLines")}</summary>
+                  <summary className="min-h-11 cursor-pointer py-2.5 font-medium text-accent-strong">{t("aisheSurvey.showLines")}</summary>
                   {/* The sheet's own words, in English as the survey prints them. */}
                   <TableScroll label={t(blockKey(b.code))}>
                     <table className="w-full text-left" lang="en">

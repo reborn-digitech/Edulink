@@ -222,6 +222,14 @@ model School {
   /// duties, its homes' tiles — is the union of the streams' presets
   /// (lib/streams.ts).
   streamsJson           String    @default("[]")
+  /// WHAT THE RETURNS ASK OF THE INSTITUTION (26 Dec 2026), as college-profile.ts collegeIdentitySchema: who owns it, aid,
+  /// the institution's own minority or one-gender status, the UGC's recognition, council codes, place, area and the officer
+  /// for each return, all coded. Null: nothing said. A published profile's row is read by other colleges, so nothing
+  /// private stands here: no trust deed, no bank account, no person's own number.
+  identityJson          String?
+  /// The first day (YYYY-MM-DD) from which an affiliated college is autonomous; what is dated before it stays the
+  /// university's. Null: `kind` alone answers. Only the platform's operator writes it.
+  autonomousFrom        String?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -248,6 +256,8 @@ model School {
   competitionStandings CompetitionStanding[]
   timetableSlots       TimetableSlot[]
   leaveRequests        LeaveRequest[]
+  leaveRules           LeaveRule[]
+  leaveCredits         LeaveCredit[]
   reportCards          ReportCard[]
   reportCardItems      ReportCardItem[]
   assignments          Assignment[]
@@ -287,6 +297,9 @@ model School {
   scheduledDepartures  ScheduledDeparture[]
   feeHeads             FeeHead[]
   feeStructures        FeeStructure[]
+  universityRemittances UniversityRemittance[]
+  yearAccounts         YearAccount[]
+  feeProposals         FeeProposal[]
   feeInstalments       FeeInstalment[]
   feeLines             FeeLine[]
   studentFeePlans      StudentFeePlan[]
@@ -312,6 +325,10 @@ model School {
   healthChecks         HealthCheck[]
   incidents            Incident[]
   incidentNotes        IncidentNote[]
+  // college-wave-two, quality (26 Dec 2026): accident insurance and its claims, the named counsellors.
+  insuranceCovers      InsuranceCover[]
+  insuranceClaims      InsuranceClaim[]
+  counsellors          Counsellor[]
   staffAttendance      StaffAttendance[]
   syllabusUnits        SyllabusUnit[]
   syllabusProgress     SyllabusProgress[]
@@ -326,6 +343,9 @@ model School {
   absenceNotes         AbsenceNote[]
   healthCardReads      HealthCardRead[]
   staffAppraisals      StaffAppraisal[]
+  staffPosts           StaffPost[]
+  appraisalRounds      AppraisalRound[]
+  appraisalSheets      AppraisalSheet[]
   lessonPlanTemplates  LessonPlanTemplate[]
   /// The plan the operator put the school on, and since when; null is "no
   /// plan", and every cap then falls back to the school's own value.
@@ -420,6 +440,11 @@ model School {
   stockMovements         StockMovement[]
   assets                 Asset[]
   assetEvents            AssetEvent[]
+  laboratories           Laboratory[]
+  labRequirements        LabRequirement[]
+  equipmentUses          EquipmentUse[]
+  serviceRequests        ServiceRequest[]
+  maintenanceContracts   MaintenanceContract[]
   purchaseRecords        PurchaseRecord[]
   inventoryRequests      InventoryRequest[]
   payrollSettings        PayrollSettings?
@@ -430,6 +455,12 @@ model School {
   payslips               Payslip[]
   payrollExports         PayrollExport[]
   staffAdvances          StaffAdvance[]
+  gratuityNominations    GratuityNomination[]
+  labourAgencies         LabourAgency[]
+  labourAgencyMonths     LabourAgencyMonth[]
+  engagements            Engagement[]
+  engagementHours        EngagementHours[]
+  engagementBills        EngagementBill[]
   /// The transport module's rows (3 Oct 2026): routes and stops, buses, who drives which, who rides where, the day's trips.
   transportRoutes        TransportRoute[]
   transportStops         TransportStop[]
@@ -441,9 +472,18 @@ model School {
   tripBoardings          TripBoarding[]
   transportAlertPrefs    TransportAlertPref[]
   transportConsents      TransportConsent[]
+  // college-wave-two, quality (26 Dec 2026): the office's letters, court cases and information requests; the main gate and the cameras.
+  letters                Letter[]
+  courtCases             CourtCase[]
+  informationRequests    InformationRequest[]
+  gateEntries            GateEntry[]
+  cameras                Camera[]
   /// The alumni module's rows (3 Oct 2026): directory entries, the office's flags, notes to a batch.
   alumniProfiles         AlumniProfile[]
   alumniNotes            AlumniNote[]
+  /// JSON { name, registrationNumber, registeredOn, papers: [{ fileId, title, year }] }: the alumni association as it is
+  /// registered (26 Dec 2026). Its office bearers stand in a paper, never here by name. Null: none said.
+  alumniAssociationJson  String?
 
   /// The library and hostel modules' rows (3 Oct 2026).
   librarySettings       LibrarySettings?
@@ -468,16 +508,23 @@ model School {
   hostelVisitors        HostelVisitor[]
   /// What adult students at a college let their guardians see (4 Oct 2026).
   studentConsents       StudentConsent[]
+  dataRequests          DataRequest[]
+  dataBreaches          DataBreach[]
+  noticesSeen           NoticeSeen[]
   /// The college office (4 Oct 2026; college-admissions.ts, scholarships.ts, no-dues.ts).
   programmeEnrolments   ProgrammeEnrolment[]
   admissionRounds       AdmissionRound[]
   capAllotments         CapAllotment[]
   collegeApplications   CollegeApplication[]
+  raggingUndertakings   RaggingUndertaking[]
   scholarshipClaims     ScholarshipClaim[]
   noDuesClearances      NoDuesClearance[]
   collegeOfficeSettings CollegeOfficeSettings?
+  fileLayouts            FileLayout[]
   libraryEResources     LibraryEResource[]
   hostelSquadRounds     HostelSquadRound[]
+  fresherMentors        FresherMentor[]
+  safetyEvents          SafetyEvent[]
 
   // The college's academics (4 Oct 2026).
   academicsSettings      AcademicsSettings?
@@ -492,6 +539,8 @@ model School {
   rooms                  Room[]
   divisions              Division[]
   studentProgrammes      StudentProgramme[]
+  studentTracks          StudentTrack[]
+  activityPoints         ActivityPoint[]
   courseOfferings        CourseOffering[]
   offeringSlots          OfferingSlot[]
   courseRegistrations    CourseRegistration[]
@@ -507,6 +556,9 @@ model School {
   courseFileItems        CourseFileItem[]
   mentoringGroups        MentoringGroup[]
   mentoringMembers       MentoringMember[]
+  inductionPlans         InductionPlan[]
+  inductionMarks         InductionMark[]
+  openingSteps           OpeningStep[]
   mentoringNotes         MentoringNote[]
 
   /// The college exam cell (4 Oct 2026; lib/exam-cell*.ts).
@@ -526,6 +578,12 @@ model School {
   internships             Internship[]
   projects                Project[]
   placementSeasons        PlacementSeason[]
+  // college-wave-two, quality (26 Dec 2026): jobs found outside a drive, typed totals of earlier batches, field work with agencies.
+  outsideJobs             OutsideJob[]
+  placementBatchTotals    PlacementBatchTotal[]
+  fieldAgencies           FieldAgency[]
+  fieldPlacements         FieldPlacement[]
+  fieldWeeks              FieldWeek[]
   alumniGifts             AlumniGift[]
   alumniReferrals         AlumniReferral[]
   alumniCompanyLinks      AlumniCompanyLink[]
@@ -535,15 +593,25 @@ model School {
   /// IQAC (4 Oct 2026; lib/iqac.ts): the NAAC cycle, registers, surveys, grievances, faculty records, filings, the disclosure.
   accreditationCycles   AccreditationCycle[]
   metricScores          MetricScore[]
+  // college-wave-two, quality (26 Dec 2026): proof kept with a metric, a project's money by year, students' examinations and awards.
+  metricProofs          MetricProof[]
+  researchMoney         ResearchMoney[]
+  studentAchievements   StudentAchievement[]
   researchItems         ResearchItem[]
   activities            Activity[]
+  qualityActions        QualityAction[]
   committees            Committee[]
   committeeMeetings     CommitteeMeeting[]
+  committeeReports      CommitteeReport[]
   surveys               Survey[]
   surveyResponses       SurveyResponse[]
   actionTakenReports    ActionTakenReport[]
   grievances            Grievance[]
+  grievanceSteps        GrievanceStep[]
   facultyRecords        FacultyRecord[]
+  teacherDegrees        TeacherDegree[]
+  teacherPosts          TeacherPost[]
+  teacherCredentials    TeacherCredential[]
   collegeFilings        CollegeFiling[]
   /// The councils' worksheets behind the BCI, NCTE and NBA returns (5 Oct 2026, S1).
   filingWorksheets      FilingWorksheet[]
@@ -551,6 +619,7 @@ model School {
   iqacScenarios         IqacScenario[]
   iqacFiles             IqacFile[]
   disclosurePage        DisclosurePage?
+  publicPapers          PublicPaper[]
   // Stream records and the duties' desks (5 Oct 2026, S2).
   labBatches            LabBatch[]
   labBatchMembers       LabBatchMember[]
@@ -617,6 +686,7 @@ model School {
   collegeApprovals       CollegeApproval[]
   collegeApprovalSeats   CollegeApprovalSeat[]
   collegeApprovalPoints  CollegeApprovalPoint[]
+  collegeDates           CollegeDate[]
   committeeMembers       CommitteeMember[]
   caseFiles              CaseFile[]
   caseParties            CaseParty[]
@@ -786,6 +856,8 @@ model User {
   enquiryMessages      EnquiryMessage[]          @relation("EnquiryMessageAuthor")
   postAcks             PostAck[]
   postReads            PostRead[]
+  dataRequests         DataRequest[]
+  noticesSeen          NoticeSeen[]
   meetingBookings      MeetingBooking[]
   feePaymentsMade      FeePayment[]              @relation("FeePayer")
   feePaymentsTaken     FeePayment[]              @relation("FeeCollector")
@@ -891,6 +963,7 @@ model Membership {
   leaveRequests          LeaveRequest[]        @relation("LeaveApplicant")
   leaveNominations       LeaveRequest[]        @relation("LeaveNominee")
   leaveDecisions         LeaveRequest[]        @relation("LeaveDecider")
+  leaveCredits           LeaveCredit[]         @relation("LeaveCreditOf")
   reviewRoundsOpened     ReviewRound[]         @relation("ReviewRoundCreator")
   reviewedInRounds       ReviewRoundTeacher[]  @relation("ReviewedTeacher")
   reviewResponsesAbout   ReviewResponse[]      @relation("ReviewResponseTeacher")
@@ -947,12 +1020,20 @@ model Membership {
   absenceNotes           AbsenceNote[]         @relation("AbsenceNoteStudent")
   healthCardReads        HealthCardRead[]      @relation("HealthCardReadStudent")
   appraisals             StaffAppraisal[]      @relation("StaffAppraisalSubject")
+  appraisalSheets        AppraisalSheet[]      @relation("AppraisalSheetOf")
+  staffPost              StaffPost?            @relation("StaffPostHolder")
   stockReceived          StockMovement[]       @relation("StockMovementTo")
   assetsHeld             Asset[]               @relation("AssetCustodian")
+  laboratoriesKept       Laboratory[]          @relation("LaboratoryTechnician")
+  equipmentUses          EquipmentUse[]        @relation("EquipmentUseBy")
+  serviceRequestsAsked   ServiceRequest[]      @relation("ServiceRequestAsker")
+  serviceRequestsGiven   ServiceRequest[]      @relation("ServiceRequestAssignee")
   inventoryRequests      InventoryRequest[]    @relation("InventoryRequester")
   salaries               StaffSalary[]         @relation("StaffSalaryOf")
   payslips               Payslip[]             @relation("PayslipOf")
   salaryAdvances         StaffAdvance[]        @relation("StaffAdvanceOf")
+  gratuityNominations    GratuityNomination[]  @relation("GratuityNominationOf")
+  engagements            Engagement[]          @relation("EngagementOf")
   /// Transport (3 Oct 2026): the buses this DRIVER drives or attends, and the route and stop this pupil rides.
   busesDriven            BusAssignment[]       @relation("BusAssignmentDriver")
   busesAttended          BusAssignment[]       @relation("BusAssignmentAttendant")
@@ -1005,6 +1086,10 @@ model Membership {
   driveApplications       DriveApplication[]       @relation("DriveApplicationOf")
   roundResults            RoundResult[]            @relation("RoundResultOf")
   offers                  Offer[]                  @relation("OfferOf")
+  // college-wave-two, quality (26 Dec 2026): a student's jobs found outside a drive, examinations and awards, field work.
+  outsideJobs             OutsideJob[]             @relation("OutsideJobOf")
+  achievements            StudentAchievement[]     @relation("StudentAchievementOf")
+  fieldPlacements         FieldPlacement[]         @relation("FieldPlacementOf")
   internships             Internship[]             @relation("InternshipOf")
   guidedProjects          Project[]                @relation("ProjectGuide")
   alumniGifts             AlumniGift[]             @relation("AlumniGiftOf")
@@ -1015,11 +1100,20 @@ model Membership {
   /// IQAC (4 Oct 2026): a teacher's research items and faculty record, a student's grievances and course feedback.
   researchItems    ResearchItem[]            @relation("ResearchItemFaculty")
   facultyRecord    FacultyRecord?            @relation("FacultyRecordOf")
+  teacherDegrees     TeacherDegree[]     @relation("TeacherDegreeOf")
+  teacherPosts       TeacherPost[]       @relation("TeacherPostOf")
+  teacherCredentials TeacherCredential[] @relation("TeacherCredentialOf")
   grievances       Grievance[]               @relation("GrievanceBy")
   surveyResponses  SurveyResponse[]          @relation("SurveyResponseBy")
   // Stream records and the duties' desks (5 Oct 2026, S2).
   labBatchSeats    LabBatchMember[]          @relation("LabBatchMemberOf")
   practicalRecords PracticalRecord[]         @relation("PracticalRecordOf")
+  /// The courses' second wave (26 Dec 2026): minors, honours and the research year; activity points; the induction days.
+  studentTracks          StudentTrack[]          @relation("StudentTrackOf")
+  researchYearGuided     StudentTrack[]          @relation("StudentTrackGuide")
+  activityPoints         ActivityPoint[]         @relation("ActivityPointOf")
+  activityPointsToDecide ActivityPoint[]         @relation("ActivityPointTeacher")
+  inductionMarks         InductionMark[]         @relation("InductionMarkOf")
   practicePostings TeachingPracticePosting[] @relation("PracticePostingOf")
   corpsEnrolments  CorpsEnrolment[]          @relation("CorpsEnrolmentOf")
   // The studio desk (R-56, the studio half, 10 Oct 2026): the studios a teacher coordinates, a student's submissions, a student's jury marks.
@@ -1035,9 +1129,17 @@ model Membership {
   leavingSettlement    LeavingSettlement?        @relation("LeavingSettlementOf")
   // approvals-cases-marks-report (24 Dec 2026): the points a person is named on, their committee seats, the cases they are part of, the code they signed.
   approvalPoints       CollegeApprovalPoint[]    @relation("ApprovalPointOwner")
+  /// The college's own dates, a plan's goals and an audit's findings, and the opening steps a person is named for (26 Dec 2026).
+  collegeDates         CollegeDate[]             @relation("CollegeDateOwner")
+  qualityActions       QualityAction[]           @relation("QualityActionOwner")
+  openingSteps         OpeningStep[]             @relation("OpeningStepOwner")
   committeeSeats       CommitteeMember[]         @relation("CommitteeSeatOf")
   caseParts            CaseParty[]               @relation("CasePartyOf")
   conductDeclarations  ConductDeclaration[]      @relation("ConductDeclarationOf")
+  raggingUndertakings  RaggingUndertaking[]      @relation("RaggingUndertakingOf")
+  freshersGuided       FresherMentor[]           @relation("FresherMentorSenior")
+  fresherGuides        FresherMentor[]           @relation("FresherMentorFresher")
+  dataRequestsAbout    DataRequest[]             @relation("DataRequestAbout")
   // college-wave-one (25 Dec 2026): a result held back, a correction of a locked mark, the registration with the university.
   examWithheld           ExamWithheld[]          @relation("ExamWithheldStudent")
   internalCorrections    InternalCorrection[]    @relation("InternalCorrectionOf")
@@ -1453,6 +1555,13 @@ model LeaveRequest {
   decidedByMembershipId String?
   decidedAt             DateTime?
   decisionNote          String?
+  /// FIRST | SECOND: half of one day, when both dates are the same day. Null: whole days.
+  halfDay               String?
+  /// When the office saw the medical certificate, and who. The paper is never kept.
+  paperSeenAt           DateTime?
+  paperSeenByUserId     String?
+  /// The day the person joined again; null: not said, and the day after the last day is taken.
+  rejoinedOn            String?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -1466,6 +1575,56 @@ model LeaveRequest {
   @@index([teacherMembershipId])
   @@index([nominatedCoverMembershipId])
   @@index([decidedByMembershipId])
+}
+
+/// HOW MANY DAYS A COLLEGE GIVES of one kind of leave in a year (26 Dec 2026), in HALF DAYS. The row naming the most about a person
+/// counts. No row: the kind is not counted for them.
+model LeaveRule {
+  id              String   @id @default(cuid())
+  schoolId        String
+  /// A leave kind's code (packages/contracts).
+  kind            String
+  /// TEACHING | OTHER; "" for both.
+  staffKind       String   @default("")
+  /// A FACULTY_APPOINTMENTS_EXACT code; "" for every appointment.
+  appointment     String   @default("")
+  halfDaysAYear   Int
+  /// The most half days that go over to the next year; 0: none, null: no limit.
+  carryToHalfDays Int?     @default(0)
+  updatedByUserId String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  school School @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+
+  @@unique([schoolId, kind, staffKind, appointment])
+}
+
+/// ONE ENTRY IN A PERSON'S LEAVE BOOK (26 Dec 2026), in half days, minus for days taken off. The balance is the sum less the leave approved,
+/// worked out on read and never stored. An entry is not edited: a mistake is put right by a CORRECTION.
+model LeaveCredit {
+  id           String   @id @default(cuid())
+  schoolId     String
+  membershipId String
+  kind         String
+  /// The calendar year in which the leave year began.
+  year         Int
+  halfDays     Int
+  /// OPENING | YEARLY | CARRIED (brought in) | CARRIED_OUT (the same number, minus, in the year it left) | CORRECTION | ENCASHED
+  reason       String
+  note         String   @default("")
+  byUserId     String?
+  /// The page's own key, so that a correction or an encashment pressed twice is one; null for the yearly press.
+  requestKey   String?
+  createdAt    DateTime @default(now())
+
+  school     School     @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  membership Membership @relation("LeaveCreditOf", fields: [membershipId], references: [id], onDelete: Cascade)
+
+  /// A partial unique index by hand (college_wave_two_staff): OPENING, YEARLY, CARRIED and CARRIED_OUT once per person, kind and year.
+  @@unique([membershipId, requestKey])
+  @@index([schoolId, year])
+  @@index([membershipId, kind, year])
 }
 
 /// Somebody else may take this class's register, for these days.
@@ -2906,6 +3065,10 @@ model StaffRecord {
   contactPhone              String?
   /// The person's own starting time, minutes from midnight; null reads the college's (School.staffCheckInMinute).
   checkInMinute             Int?
+  /// The group the national survey counts other staff by (packages/contracts); null: not said, and for a teacher.
+  staffGroup                String?
+  /// The last day of a driver's driving licence (26 Dec 2026), YYYY-MM-DD. Never its number.
+  licenceTo                 String?
   updatedAt                 DateTime  @updatedAt
   createdAt                 DateTime  @default(now())
 
@@ -3035,6 +3198,7 @@ model AcademicYear {
   earnedBadges       EarnedBadge[]
   terms              Term[]
   feeStructures      FeeStructure[]
+  universityRemittances UniversityRemittance[]
   studentFeePlans    StudentFeePlan[]
   feeConcessions     FeeConcession[]
   feeDemands         FeeDemand[]
@@ -3846,20 +4010,25 @@ model QuizMastery {
 model PracticeAssignment {
   id       String @id @default(cuid())
   schoolId String
-  classId  String
+  /// The school class it is set to, or the college offering below: one of the two.
+  classId    String?
+  offeringId String?
   topicId  String
 
   /// 1-6, the rung the class is asked to reach.
   targetLevel Int
   note        String?
   dueAt       DateTime?
+  /// How many questions a college's set asks. Null: a school's, which is a chapter and a rung.
+  questions   Int?
 
   createdById String
   createdAt   DateTime  @default(now())
   archivedAt  DateTime?
 
   school    School     @relation(fields: [schoolId], references: [id], onDelete: Cascade)
-  class     Class      @relation(fields: [classId], references: [id], onDelete: Cascade)
+  class     Class?     @relation(fields: [classId], references: [id], onDelete: Cascade)
+  offering  CourseOffering? @relation(fields: [offeringId], references: [id], onDelete: Cascade)
   topic     QuizTopic  @relation(fields: [topicId], references: [id], onDelete: Cascade)
   createdBy Membership @relation("PracticeAssigner", fields: [createdById], references: [id], onDelete: Cascade)
 
@@ -3868,6 +4037,7 @@ model PracticeAssignment {
   @@index([schoolId, classId, archivedAt])
   @@index([createdById])
   @@index([classId])
+  @@index([offeringId])
 }
 
 /// ONE-TIME PRACTICE (decision 0008, 7 November 2026): a pupil WITHOUT the Student plan opens a set a teacher
@@ -4565,6 +4735,7 @@ model FeeHead {
   school      School          @relation(fields: [schoolId], references: [id], onDelete: Cascade)
   lines       FeeLine[]
   concessions FeeConcession[]
+  remittances UniversityRemittance[]
 
   @@unique([schoolId, code])
   @@index([schoolId, retiredAt])
@@ -4597,6 +4768,14 @@ model FeeStructure {
   category         String?
   approvalRef      String?
   lateFeeSlabsJson String    @default("[]")
+  /// THE AMOUNT THE AUTHORITY'S ORDER ALLOWS for a year (26 Dec 2026), its day, and the last session it holds for (the calendar year that
+  /// session began). Null: not typed, and the structure is only warned about.
+  approvedPaise     Int?
+  approvedOn        String?
+  approvedToSession Int?
+  /// The principal's own reason for a fee above the order; without it such a structure is not published.
+  excessReason      String?
+  excessByUserId    String?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -4610,6 +4789,92 @@ model FeeStructure {
 
   @@index([schoolId, academicYearId])
   @@index([academicYearId])
+}
+
+/// MONEY COLLECTED FOR THE UNIVERSITY AND PAID ON TO IT outside the app (26 Dec 2026; decision 0003): a note with its day and reference.
+/// It is not the college's income or spending. A wrong note is voided, never edited.
+model UniversityRemittance {
+  id              String    @id @default(cuid())
+  schoolId        String
+  academicYearId  String
+  headId          String
+  /// More than an Int holds at a large college.
+  amountPaise     BigInt
+  /// How many students it was paid for; null: not said.
+  students        Int?
+  paidOn          String
+  reference       String
+  note            String    @default("")
+  voidedAt        DateTime?
+  voidedByUserId  String?
+  voidReason      String?
+  createdByUserId String?
+  createdAt       DateTime  @default(now())
+
+  school School       @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  year   AcademicYear @relation(fields: [academicYearId], references: [id], onDelete: NoAction)
+  head   FeeHead      @relation(fields: [headId], references: [id], onDelete: NoAction)
+
+  /// A partial unique index by hand (college_wave_two_staff): one standing note per year, head, day and reference.
+  @@index([schoolId, academicYearId])
+  @@index([academicYearId])
+  @@index([headId])
+}
+
+/// A COLLEGE'S AUDITED INCOME AND SPENDING of one April to March (26 Dec 2026), as the auditor's paper has it. The books stay in the
+/// accountant's own program: no voucher and no balance sheet.
+model YearAccount {
+  id              String   @id @default(cuid())
+  schoolId        String
+  /// The calendar year of its April.
+  year            Int
+  auditorName     String?
+  auditedOn       String?
+  /// The auditor's paper: read by the accounts office, the office, the principal and the quality coordinator (lib/files.ts).
+  fileId          String?
+  /// JSON { [head]: { paise, note? } }, the heads coded in packages/contracts. A head without an entry was not typed; 0 is typed.
+  linesJson       String   @default("{}")
+  updatedByUserId String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  school School @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+
+  @@unique([schoolId, year])
+  @@index([fileId])
+}
+
+/// A COLLEGE'S PROPOSAL TO THE STATE'S FEE AUTHORITY for one session (26 Dec 2026), with its dates and figures. Never a student's name.
+model FeeProposal {
+  id                String   @id @default(cuid())
+  schoolId          String
+  /// The calendar year in which the session it asks a fee for begins.
+  year              Int
+  /// The State's code, as the college's own.
+  state             String
+  sentOn            String?
+  applicationNumber String?
+  /// Why it went after the usual last day.
+  lateCause         String?
+  interimOrderOn    String?
+  finalOrderOn      String?
+  reviewAskedOn     String?
+  /// The authority's interim order and its final one: read by the accounts office, the office and the principal (lib/files.ts).
+  interimFileId     String?
+  orderFileId       String?
+  /// JSON, the shapes on the builders' page: the cost sheet, the amounts by course, six years of student numbers.
+  linesJson         String   @default("{}")
+  coursesJson       String   @default("[]")
+  studentsJson      String   @default("[]")
+  updatedByUserId   String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  school School @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+
+  @@unique([schoolId, year])
+  @@index([interimFileId])
+  @@index([orderFileId])
 }
 
 /// "Term 1, due 15 June" — one due date within a structure.
@@ -4743,6 +5008,14 @@ model FeeDemand {
   /// twice. Unique per student, so two presses at once raise one; a CANCELLED charge gives its key up
   /// when the same charge is raised again. Null for everything else. One writer: college-fees.ts raiseOnce.
   raisedKey           String?
+  /// A CHARGE TAKEN BACK before anything was paid on it (26 Dec 2026): the reason, by whom and when. Status is CANCELLED.
+  cancelReason        String?
+  cancelledByUserId   String?
+  cancelledAt         DateTime?
+  /// A late fee somebody asked to let go: PENDING | APPROVED | REFUSED. Approved by another person than the one who asked; status is then WAIVED.
+  waiverStatus        String?
+  /// JSON { askedByUserId, askedAt, reason, decidedByUserId?, decidedAt?, note? }
+  waiverJson          String?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -5114,6 +5387,8 @@ model Incident {
   reportedBy Membership     @relation("IncidentReporter", fields: [reportedByMembershipId], references: [id], onDelete: Cascade)
   notes      IncidentNote[]
   caseFiles  CaseFile[]
+  /// The claims on the accident insurance, one for each policy that covers the student (26 Dec 2026).
+  claims     InsuranceClaim[]
 
   @@index([schoolId, status, occurredAt])
   @@index([schoolId, studentMembershipId, occurredAt])
@@ -5136,6 +5411,80 @@ model IncidentNote {
 
   @@index([incidentId, createdAt])
   @@index([schoolId])
+}
+
+/// THE COLLEGE'S ACCIDENT INSURANCE FOR ITS STUDENTS (26 Dec 2026): the policy, its period and whom it covers. The premium is
+/// never collected or passed on here, and no student's nominee, health or illness is kept.
+model InsuranceCover {
+  id              String   @id @default(cuid())
+  schoolId        String
+  insurer         String
+  policyNumber    String
+  /// The first and the last day covered, YYYY-MM-DD.
+  fromOn          String
+  toOn            String
+  /// JSON { scheme, whom, programmeIds, exceptMembershipIds, guardian, sumPaise }: who is covered, worked out from the roll.
+  coversJson      String   @default("{}")
+  /// The policy: an IqacFile of the college.
+  fileId          String?
+  createdByUserId String
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  school School           @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  claims InsuranceClaim[]
+
+  @@unique([schoolId, policyNumber, fromOn])
+}
+
+/// A CLAIM ON IT for an injury in the incident log, or the word that none is needed, which ends the reminders. It says how
+/// far the claim is and never what the injury was: that stays in the log.
+model InsuranceClaim {
+  id              String   @id @default(cuid())
+  schoolId        String
+  coverId         String
+  incidentId      String
+  /// NOT_NEEDED | TOLD | CLAIMED | SETTLED | REFUSED
+  status          String
+  /// The days, YYYY-MM-DD: the insurer told, the claim sent in, the insurer's answer.
+  toldOn          String?
+  claimedOn       String?
+  settledOn       String?
+  claimNumber     String   @default("")
+  createdByUserId String
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  school   School         @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  cover    InsuranceCover @relation(fields: [coverId], references: [id], onDelete: Cascade)
+  incident Incident       @relation(fields: [incidentId], references: [id], onDelete: Cascade)
+
+  /// One claim for an injury on each policy: a student under the State's cover and the college's own has two.
+  @@unique([incidentId, coverId])
+  @@index([schoolId, status])
+  @@index([coverId])
+}
+
+/// A COUNSELLOR THE COLLEGE HAS NAMED (26 Dec 2026): one of its staff, or an outside one. Never a student, a visit or a word
+/// said to them.
+model Counsellor {
+  id              String   @id @default(cuid())
+  schoolId        String
+  /// One of the two: a member of the staff, or the name of somebody outside with the telephone students may ring.
+  membershipId    String?
+  outsideName     String   @default("")
+  phone           String?
+  qualification   String
+  /// The first and the last day, YYYY-MM-DD; no last one: until ended.
+  sinceDay        String
+  endedDay        String?
+  createdByUserId String
+  createdAt       DateTime @default(now())
+
+  school School @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+
+  /// And, by hand in the migration, one standing row for a person: Counsellor_one_standing, Counsellor_one_standing_outside.
+  @@index([schoolId, endedDay])
 }
 
 /// The staff register: one row per staff member per day. Marked by the
@@ -5622,6 +5971,12 @@ model CertificateRequest {
   /// demand on the ledger of the student membership, paid outside the platform.
   feePaise            Int?
   feeDemandId         String?
+  /// A college's (26 Dec 2026): the number on the acknowledgement, unique in the college and never used again; and the last
+  /// day (YYYY-MM-DD) by the college's own time limit, fixed when it was asked. Null: no limit was set for that paper.
+  number              String?
+  dueOn               String?
+  /// JSON [{ level, on, reason, answeredOn, result, answer, byUserId }]: the student's appeals, two at most, in order.
+  appealsJson         String?
   createdAt           DateTime  @default(now())
   updatedAt           DateTime  @updatedAt
 
@@ -5629,6 +5984,7 @@ model CertificateRequest {
   student     Membership         @relation("CertificateRequestStudent", fields: [studentMembershipId], references: [id], onDelete: Cascade)
   certificate IssuedCertificate? @relation(fields: [certificateId], references: [id], onDelete: SetNull)
 
+  @@unique([schoolId, number])
   @@index([schoolId, status, createdAt])
   @@index([studentMembershipId, status])
 }
@@ -6460,6 +6816,101 @@ model StaffAppraisal {
   @@index([schoolId, staffMembershipId, date])
 }
 
+/// A POST THE STATE OR THE COLLEGE'S TRUST HAS SANCTIONED (26 Dec 2026): who holds it and since when it is vacant. `category` is the
+/// post's own, from the order, never its holder's.
+model StaffPost {
+  id                 String    @id @default(cuid())
+  schoolId           String
+  /// The college's own number for the post.
+  code               String
+  /// TEACHING | OTHER
+  staffKind          String
+  /// A FACULTY_DESIGNATIONS code for a teaching post; the post's name for the others.
+  designation        String
+  /// The survey's group of a post that does not teach, as StaffRecord.staffGroup.
+  staffGroup         String?
+  departmentId       String?
+  subject            String    @default("")
+  /// The category the post is reserved for (COLLEGE_CATEGORIES); null: not on record.
+  category           String?
+  /// GRANT_IN_AID | UNAIDED | GOVERNMENT | OTHER
+  funding            String?
+  orderNumber        String?
+  orderDay           String?
+  holderMembershipId String?   @unique
+  heldSince          String?
+  /// JSON { membershipId, name, from, until }[]: earlier holders, the latest last.
+  holdersBeforeJson  String?
+  /// The first day without a holder; null while it is held, or when the day is not known.
+  vacantSince        String?
+  /// RETIRED | RESIGNED | DIED | PROMOTED | TRANSFERRED | NEW_POST | OTHER
+  vacantReason       String?
+  abolishedOn        String?
+  updatedByUserId    String?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  school School      @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  holder Membership? @relation("StaffPostHolder", fields: [holderMembershipId], references: [id], onDelete: SetNull)
+
+  @@unique([schoolId, code])
+}
+
+/// A COLLEGE'S YEARLY ROUND OF APPRAISALS (26 Dec 2026), one for each form. Schools keep StaffAppraisal's note.
+model AppraisalRound {
+  id              String    @id @default(cuid())
+  schoolId        String
+  /// The calendar year in which the academic year appraised began.
+  year            Int
+  /// UGC_TEACHER | AICTE_TEACHER | LIBRARIAN
+  form            String
+  opensOn         String
+  closesOn        String
+  closedAt        DateTime?
+  createdByUserId String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  school School           @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  sheets AppraisalSheet[]
+
+  @@unique([schoolId, year, form])
+}
+
+/// ONE PERSON'S APPRAISAL IN A ROUND (26 Dec 2026), in three stages: their own, the head of department's, the principal's. Read by the
+/// person, those two and nobody else. Students' feedback is held only as an average of five answers or more, never an answer or a name.
+model AppraisalSheet {
+  id               String    @id @default(cuid())
+  schoolId         String
+  roundId          String
+  membershipId     String
+  /// SELF | HEAD | REVIEWER | DONE: whose turn it is.
+  stage            String    @default("SELF")
+  /// JSON, the shapes on the builders' page: what the person wrote, with the records' figures as they stood when it was sent.
+  selfJson         String    @default("{}")
+  headJson         String    @default("{}")
+  reviewerJson     String    @default("{}")
+  /// JSON: the grade or marks with their parts, as worked out when each stage was sent.
+  scoreJson        String    @default("{}")
+  sentAt           DateTime?
+  headAt           DateTime?
+  headByUserId     String?
+  reviewedAt       DateTime?
+  reviewedByUserId String?
+  /// Why it was sent back to the person; emptied when they send it again.
+  returnedReason   String?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  school     School         @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  round      AppraisalRound @relation(fields: [roundId], references: [id], onDelete: Cascade)
+  membership Membership     @relation("AppraisalSheetOf", fields: [membershipId], references: [id], onDelete: Cascade)
+
+  @@unique([roundId, membershipId])
+  @@index([schoolId, stage])
+  @@index([membershipId])
+}
+
 /// A LESSON PLAN KEPT TO USE AGAIN: the topic, notes and homework of a plan a
 /// teacher saved, for the school's teachers to copy into another class's
 /// chapter. Applying one COPIES the words into a new LessonPlan; nothing
@@ -6779,6 +7230,13 @@ model Bus {
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
+  /// The last days of its papers (26 Dec 2026), YYYY-MM-DD: insurance, fitness, permit, pollution, tax. Null: not said.
+  insuranceTo  String?
+  fitnessTo    String?
+  permitTo     String?
+  pollutionTo  String?
+  taxTo        String?
+
   school      School          @relation(fields: [schoolId], references: [id], onDelete: Cascade)
   assignments BusAssignment[]
 
@@ -6857,7 +7315,7 @@ model Trip {
   dateKey               String
   /// MORNING | EVENING
   direction             String
-  /// SCHEDULED | LIVE | ENDED
+  /// SCHEDULED | LIVE | ENDED | CANCELLED
   status                String    @default("SCHEDULED")
   startedAt             DateTime?
   startedByMembershipId String?
@@ -6869,6 +7327,16 @@ model Trip {
   missedNotifiedAt      DateTime?
   createdAt             DateTime  @default(now())
   updatedAt             DateTime  @updatedAt
+
+  /// Called off by the office before it set off (26 Dec 2026), status CANCELLED: when, why and by whom. The riders are told.
+  cancelledAt           DateTime?
+  cancelledReason       String?
+  cancelledByUserId     String?
+  /// Another driver for this day alone; null: the assignment's.
+  driverMembershipId    String?
+  /// Put on by the office for a day the college is closed: who did. Null: made from the assignment, and a row still waiting
+  /// on a closed day is then no trip of that day.
+  addedByUserId         String?
 
   school     School         @relation(fields: [schoolId], references: [id], onDelete: Cascade)
   assignment BusAssignment  @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
@@ -6926,7 +7394,8 @@ model TripBoarding {
   @@index([allotmentId])
 }
 
-/// A guardian's "tell me when the bus is near" for one child: on unless a row says off.
+/// A guardian's "tell me when the bus is near" for one child: on unless a row says off. A rider's own switch, an adult
+/// student's or a member of staff's, is the row with their own account in `userId`.
 model TransportAlertPref {
   id                  String   @id @default(cuid())
   schoolId            String
@@ -6986,6 +7455,10 @@ model LibrarySettings {
   fineHeadId             String?
   /// When the running stock-take began; null while none is running.
   stockTakeStartedAt     DateTime?
+  /// JSON, the shape on the builders' page: the last stock check as it was finished (the copies it did not find carry missingSince).
+  lastStockCheckJson     String?
+  /// JSON, the same: the numbers of titles, journals and seats the college holds itself to, where a council's own are not used.
+  minimumsJson           String?
   updatedByUserId        String?
   updatedAt              DateTime  @updatedAt
 
@@ -7012,6 +7485,9 @@ model LibraryTitle {
   frequency         String?
   subscriptionFrom  String?
   subscriptionUntil String?
+  edition           String?
+  /// The department whose stock it counts in; null: the whole college's.
+  departmentId      String?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -7059,6 +7535,17 @@ model LibraryCopy {
   status    String    @default("AVAILABLE")
   /// Seen during the running stock-take (seenAt ≥ LibrarySettings.stockTakeStartedAt).
   seenAt    DateTime?
+  /// What the accession register prints of this one book (26 Dec 2026); null: not on record.
+  receivedOn String?
+  pricePaise Int?
+  supplier   String?
+  billRef    String?
+  /// PURCHASE | GIFT | GRANT | BOOK_BANK | OTHER
+  source     String?
+  withdrawnOn     String?
+  withdrawnReason String?
+  /// The day a stock check was finished without finding it; emptied when the book is seen, lent or returned.
+  missingSince    String?
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt
 
@@ -7189,6 +7676,8 @@ model Hostel {
   curfewMinute       Int      @default(1290)
   nightOutAllowed    Boolean  @default(true)
   messMonthlyPaise   Int      @default(0)
+  /// JSON { provider, distanceKm, hours, phone }: the doctor or clinic the hostel calls. Never a boarder's health.
+  medicalJson        String?
   createdAt          DateTime @default(now())
   updatedAt          DateTime @updatedAt
 
@@ -7197,6 +7686,7 @@ model Hostel {
   rollCalls   HostelRollCall[]
   menu        MessMenu[]
   squadRounds HostelSquadRound[]
+  safetyEvents SafetyEvent[]
 
   @@unique([schoolId, name])
 }
@@ -7411,6 +7901,170 @@ model HostelVisitor {
   @@index([schoolId, inAt])
 }
 
+/// THE MAIN GATE (26 Dec 2026): a line for a visitor, a vehicle or goods, written by the guard and deleted after 90 days.
+/// Never a student's or a member of staff's coming and going.
+model GateEntry {
+  id         String    @id @default(cuid())
+  schoolId   String
+  /// The college's own day, YYYY-MM-DD, and the pass's number in it.
+  dayKey     String
+  passNumber Int
+  /// VISITOR | VEHICLE | GOODS
+  kind       String
+  name       String    @default("")
+  toSee      String    @default("")
+  vehicle    String    @default("")
+  goods      String    @default("")
+  /// When it came in and when it went out; one of the two at least. No `inAt`: goods or a vehicle that only went out.
+  inAt       DateTime?
+  outAt      DateTime?
+  byUserId   String
+
+  school School @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+
+  @@unique([schoolId, dayKey, passNumber])
+}
+
+/// A CAMERA THE COLLEGE HAS (26 Dec 2026): where it is, how long it keeps its pictures, who looks after it and since when it
+/// has not worked. Never a feed, a recording or an address on the network.
+model Camera {
+  id                   String    @id @default(cuid())
+  schoolId             String
+  place                String
+  keepsDays            Int?
+  inChargeMembershipId String?
+  /// YYYY-MM-DD; null: it works.
+  faultSince           String?
+  archivedAt           DateTime?
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+
+  school School @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+
+  @@unique([schoolId, place])
+}
+
+/// THE OFFICE'S LETTERS, IN AND OUT (26 Dec 2026), numbered for each year. A number given is never used again: a line
+/// written wrongly is struck with its reason. The papers of a court case or an information request are letters tied to it.
+model Letter {
+  id                   String   @id @default(cuid())
+  schoolId             String
+  /// IN | OUT
+  direction            String
+  /// The calendar year of the number, which starts again at 1 each January.
+  year                 Int
+  number               Int
+  /// The day it came or went, YYYY-MM-DD.
+  onDay                String
+  /// Who sent it, or to whom it went.
+  party                String
+  subject              String
+  /// The number the other side gave it.
+  theirNumber          String   @default("")
+  /// Whose desk it is on; one who has left: the office's.
+  deskMembershipId     String?
+  replyBy              String?
+  /// The day the matter was closed without a letter in answer.
+  closedOn             String?
+  /// The letter this one answers.
+  answersId            String?
+  courtCaseId          String?
+  informationRequestId String?
+  /// The paper (a stored file), opened by the office, the principal and the desk it is on.
+  fileId               String?
+  cancelledReason      String?
+  createdByUserId      String
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  school             School              @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  answers            Letter?             @relation("LetterAnswers", fields: [answersId], references: [id], onDelete: SetNull)
+  answeredBy         Letter[]            @relation("LetterAnswers")
+  courtCase          CourtCase?          @relation(fields: [courtCaseId], references: [id], onDelete: SetNull)
+  informationRequest InformationRequest? @relation(fields: [informationRequestId], references: [id], onDelete: SetNull)
+
+  @@unique([schoolId, direction, year, number])
+  @@index([schoolId, replyBy])
+  @@index([deskMembershipId])
+  @@index([answersId])
+  @@index([courtCaseId])
+  @@index([informationRequestId])
+  /// Every stored file opened asks whether it is a letter (lib/files.ts).
+  @@index([fileId])
+}
+
+/// A COURT OR TRIBUNAL CASE THE COLLEGE IS IN (26 Dec 2026): its number, lawyer, next day and what was ordered on each day.
+model CourtCase {
+  id              String   @id @default(cuid())
+  schoolId        String
+  court           String
+  number          String
+  subject         String
+  lawyer          String   @default("")
+  /// The next day in court, YYYY-MM-DD; the office is reminded of it.
+  nextOn          String?
+  /// JSON [{ on, order, byUserId, at }], the oldest first: the last order is the last of them.
+  hearingsJson    String   @default("[]")
+  closedOn        String?
+  createdByUserId String
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  school  School   @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  letters Letter[]
+
+  @@unique([schoolId, court, number])
+  @@index([schoolId, nextOn])
+}
+
+/// A REQUEST UNDER THE RIGHT TO INFORMATION ACT (26 Dec 2026), at a college that is a public authority: the days its clocks
+/// run by. Every day is YYYY-MM-DD. The fee is noted and never taken here.
+model InformationRequest {
+  id              String   @id @default(cuid())
+  schoolId        String
+  /// The calendar year it came in, and its number in it.
+  year            Int
+  number          Int
+  receivedOn      String
+  /// Life or liberty: an answer in 48 hours.
+  urgent          Boolean  @default(false)
+  applicant       String
+  subject         String
+  /// The fee that came with the request.
+  feePaise        Int?
+  /// A further fee for the copies, asked for and paid: the days between are not counted against the college.
+  furtherFeePaise Int?
+  feeAskedOn      String?
+  feePaidOn       String?
+  transferredOn   String?
+  transferredTo   String   @default("")
+  answeredOn      String?
+  /// GIVEN | PART | REFUSED
+  answer          String?
+  /// JSON string[]: the clauses of the Act a refusal stands on, "8(1)(j)". The yearly return counts them clause by clause.
+  refusedUnderJson String?
+  /// The first appeal, the order on it and what it said; the second appeal, to the Commission, the same way.
+  appealOn        String?
+  appealOrderOn   String?
+  /// UPHELD | CHANGED | SET_ASIDE | WITHDRAWN: what became of the college's answer.
+  appealResult    String?
+  secondAppealOn  String?
+  secondOrderOn   String?
+  secondResult    String?
+  /// The day it was closed without an answer: taken back by the applicant, or the further fee never paid. It still counts.
+  closedOn        String?
+  /// Entered by mistake: struck with this reason and counted nowhere. Its number is never given again.
+  cancelledReason String?
+  createdByUserId String
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  school  School   @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  letters Letter[]
+
+  @@unique([schoolId, year, number])
+}
+
 /// INVENTORY AND ASSETS (module INVENTORY, 3 October 2026; src/lib/inventory.ts).
 /// A category groups items and assets and carries the depreciation rate its
 /// assets take unless they carry their own, in basis points a year.
@@ -7443,6 +8097,8 @@ model Vendor {
   school    School           @relation(fields: [schoolId], references: [id], onDelete: Cascade)
   purchases PurchaseRecord[]
   assets    Asset[]
+  requests  ServiceRequest[]
+  contracts MaintenanceContract[]
 
   @@unique([schoolId, name])
 }
@@ -7457,6 +8113,8 @@ model InventoryItem {
   unit         String
   reorderLevel Int       @default(0)
   kind         String    @default("CONSUMABLE")
+  /// A chemical's class of danger (packages/contracts); null: none said.
+  hazardClass  String?
   archivedAt   DateTime?
   createdAt    DateTime  @default(now())
   updatedAt    DateTime  @updatedAt
@@ -7507,6 +8165,11 @@ model StockMovement {
   note             String   @default("")
   purchaseRecordId String?
   requestId        String?
+  /// The batch and last day of what came in, went out or moved (26 Dec 2026); a batch's stock at a place is the sum of its movements there.
+  batchNumber      String?
+  expiresOn        String?
+  /// The page's own key: a second press writes nothing. The rows one press writes (the two of a TRANSFER, a thing given back broken) carry the same one.
+  moveKey          String?
   byUserId         String?
   at               DateTime @default(now())
 
@@ -7516,6 +8179,8 @@ model StockMovement {
   purchase PurchaseRecord? @relation(fields: [purchaseRecordId], references: [id], onDelete: SetNull)
 
   @@index([schoolId, at])
+  @@unique([schoolId, moveKey, kind, itemId, location])
+  @@index([schoolId, expiresOn])
   @@index([itemId, location])
   @@index([toMembershipId])
 }
@@ -7545,6 +8210,18 @@ model Asset {
   depreciationRateBp    Int?
   lastAuditedAt         DateTime?
   disposedAt            DateTime?
+  /// What the engineering report's laboratory part asks of a machine (26 Dec 2026); null: not said.
+  make                  String?
+  model                 String?
+  serialNumber          String?
+  departmentId          String?
+  /// COLLEGE | GRANT | PROJECT | GIFT | OTHER
+  moneySource           String?
+  /// Of an instrument: the last calibration and the day the next one is due.
+  calibratedOn          String?
+  calibrationDueOn      String?
+  /// JSON { orderNumber, orderOn, buyer, paise }: the order it was disposed of under and what it brought. The money is taken outside the app.
+  disposalJson          String?
   createdAt             DateTime  @default(now())
   updatedAt             DateTime  @updatedAt
 
@@ -7554,9 +8231,12 @@ model Asset {
   vendor    Vendor?            @relation(fields: [vendorId], references: [id], onDelete: SetNull)
   custodian Membership?        @relation("AssetCustodian", fields: [custodianMembershipId], references: [id], onDelete: SetNull)
   events    AssetEvent[]
+  uses      EquipmentUse[]
+  requests  ServiceRequest[]
 
   @@unique([schoolId, tagNumber])
   @@index([custodianMembershipId])
+  @@index([schoolId, calibrationDueOn])
 }
 
 /// What happened to an asset: CREATED | ASSIGNED | MOVED | REPAIR | REPAIRED | AUDITED | DISPOSED.
@@ -7574,6 +8254,152 @@ model AssetEvent {
 
   @@index([assetId, at])
   @@index([schoolId])
+}
+
+/// WHAT A LABORATORY'S CARD SAYS (26 Dec 2026), one for each room of kind LAB that a department keeps. The technician is a member of
+/// staff, or a name typed where the college has not added them.
+model Laboratory {
+  id                      String   @id @default(cuid())
+  schoolId                String
+  roomId                  String   @unique
+  departmentId            String?
+  technicianMembershipId  String?
+  technicianName          String?
+  technicianQualification String?
+  hoursAWeek              Int?
+  /// JSON { [code]: { have, note? } }: the safety measures, coded in packages/contracts.
+  safetyJson              String   @default("{}")
+  updatedByUserId         String?
+  createdAt               DateTime @default(now())
+  updatedAt               DateTime @updatedAt
+
+  school     School      @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  technician Membership? @relation("LaboratoryTechnician", fields: [technicianMembershipId], references: [id], onDelete: SetNull)
+
+  @@index([schoolId])
+  @@index([technicianMembershipId])
+}
+
+/// WHAT A SYLLABUS SAYS A LABORATORY MUST HOLD OR LET STUDENTS DO (26 Dec 2026): one machine or one experiment, typed or pasted.
+model LabRequirement {
+  id              String   @id @default(cuid())
+  schoolId        String
+  roomId          String
+  /// "" for the whole laboratory.
+  courseId        String   @default("")
+  /// EQUIPMENT | EXPERIMENT
+  kind            String
+  /// The experiment's number in the list.
+  number          Int?
+  name            String
+  quantity        Int      @default(1)
+  /// Where the line comes from: the syllabus and its year.
+  source          String   @default("")
+  /// JSON { assetIds?, itemIds? }: the college's own assets and store items that meet it. One machine may meet the lines of several courses.
+  heldJson        String   @default("{}")
+  updatedByUserId String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  school School @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+
+  @@unique([roomId, courseId, kind, name])
+  @@index([schoolId, roomId])
+}
+
+/// One use of an instrument, for the log a visiting team reads.
+model EquipmentUse {
+  id           String   @id @default(cuid())
+  schoolId     String
+  assetId      String
+  dateKey      String
+  startMinute  Int
+  minutes      Int
+  membershipId String
+  purpose      String
+  byUserId     String?
+  createdAt    DateTime @default(now())
+
+  school School     @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  asset  Asset      @relation(fields: [assetId], references: [id], onDelete: Cascade)
+  user   Membership @relation("EquipmentUseBy", fields: [membershipId], references: [id], onDelete: Cascade)
+
+  @@unique([assetId, dateKey, startMinute])
+  @@index([schoolId, dateKey])
+  @@index([membershipId])
+}
+
+/// SOMETHING BROKEN, OR HELP ASKED WITH A COMPUTER (26 Dec 2026): raised by staff or a student, closed by the office. Read by the asker,
+/// the person given it, the office and the principal. Never a place for a complaint about a person.
+model ServiceRequest {
+  id                   String    @id @default(cuid())
+  schoolId             String
+  /// REPAIR | IT_HELP
+  kind                 String
+  roomId               String?
+  /// The place in words, where it is no room on the list.
+  place                String    @default("")
+  assetId              String?
+  text                 String
+  /// A photo of the thing (lib/files.ts).
+  fileId               String?
+  /// OPEN | ASSIGNED | DONE | DECLINED | WITHDRAWN
+  status               String    @default("OPEN")
+  assignedMembershipId String?
+  /// The firm that does it, where it is not a member of staff.
+  vendorId             String?
+  /// What was done, or why it was declined; the asker reads it.
+  outcome              String?
+  costPaise            Int?
+  doneOn               String?
+  askedByMembershipId  String
+  closedAt             DateTime?
+  closedByUserId       String?
+  /// The page's own key, so that a second press asks once.
+  requestKey           String?
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+
+  school   School      @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  asset    Asset?      @relation(fields: [assetId], references: [id], onDelete: SetNull)
+  vendor   Vendor?     @relation(fields: [vendorId], references: [id], onDelete: SetNull)
+  askedBy  Membership  @relation("ServiceRequestAsker", fields: [askedByMembershipId], references: [id], onDelete: Cascade)
+  assigned Membership? @relation("ServiceRequestAssignee", fields: [assignedMembershipId], references: [id], onDelete: SetNull)
+
+  @@unique([askedByMembershipId, requestKey])
+  @@index([schoolId, status])
+  @@index([assetId])
+  @@index([vendorId])
+  @@index([assignedMembershipId])
+  @@index([fileId])
+}
+
+/// A MAINTENANCE CONTRACT OR SOFTWARE LICENCE (26 Dec 2026), its firm and its last day. Never a password or a licence key.
+model MaintenanceContract {
+  id              String    @id @default(cuid())
+  schoolId        String
+  /// MAINTENANCE | SOFTWARE | OTHER
+  kind            String
+  title           String
+  vendorId        String?
+  number          String?
+  /// How many may use the software.
+  users           Int?
+  costPaise       Int?
+  fromDay         String
+  toDay           String
+  note            String    @default("")
+  endedAt         DateTime?
+  updatedByUserId String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  school School  @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  vendor Vendor? @relation(fields: [vendorId], references: [id], onDelete: SetNull)
+
+  @@unique([schoolId, title, fromDay])
+  @@index([schoolId, toDay])
+  @@index([vendorId])
 }
 
 /// A bill the school paid OUTSIDE THE APP (decision 0003): who, when, the
@@ -7642,6 +8468,9 @@ model PayrollSettings {
   employerName        String   @default("")
   pfEstablishmentCode String   @default("")
   esiEmployerCode     String   @default("")
+  /// The college's own ages of retirement, in years; null: not said, and nobody's retirement is worked out.
+  retirementAgeTeaching Int?
+  retirementAgeOther    Int?
   updatedByUserId     String?
   createdAt           DateTime @default(now())
   updatedAt           DateTime @updatedAt
@@ -7860,6 +8689,183 @@ model StaffAdvance {
   @@index([membershipId])
 }
 
+/// THE PAPER BY WHICH A PERSON NAMES WHO TAKES THEIR GRATUITY (26 Dec 2026): asked for, received, checked. The names stand on the signed
+/// paper alone: no nominee's name, relation or share is typed here.
+model GratuityNomination {
+  id              String    @id @default(cuid())
+  schoolId        String
+  membershipId    String
+  askedOn         String?
+  receivedOn      String?
+  checkedOn       String?
+  checkedByUserId String?
+  /// The signed paper: read by the person, the office, the accounts office and the principal (lib/files.ts).
+  fileId          String?
+  /// When a newer nomination took its place.
+  endedAt         DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  school     School     @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  membership Membership @relation("GratuityNominationOf", fields: [membershipId], references: [id], onDelete: Cascade)
+
+  /// A partial unique index by hand (college_wave_two_staff): one standing nomination per person.
+  @@index([schoolId])
+  @@index([membershipId])
+  @@index([fileId])
+}
+
+/// A FIRM THAT SENDS THE COLLEGE WORKERS (26 Dec 2026): guards, cleaners. How many come is held, never who they are.
+model LabourAgency {
+  id              String    @id @default(cuid())
+  schoolId        String
+  name            String
+  work            String
+  licenceNumber   String?
+  validUntil      String?
+  workers         Int?
+  endedAt         DateTime?
+  updatedByUserId String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  school School              @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  months LabourAgencyMonth[]
+
+  /// A partial unique index by hand (college_wave_two_staff): one standing agency of a name and work.
+  @@index([schoolId])
+}
+
+/// One month's proofs from an agency that its workers were paid and insured. The files may carry workers' names; nothing typed here does.
+model LabourAgencyMonth {
+  id                   String   @id @default(cuid())
+  schoolId             String
+  agencyId             String
+  /// YYYY-MM
+  monthKey             String
+  workers              Int?
+  /// Both read by the office, the accounts office and the principal (lib/files.ts).
+  wagesProofFileId     String?
+  insuranceProofFileId String?
+  updatedByUserId      String?
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  school School       @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  agency LabourAgency @relation(fields: [agencyId], references: [id], onDelete: Cascade)
+
+  @@unique([agencyId, monthKey])
+  @@index([schoolId, monthKey])
+  @@index([wagesProofFileId])
+  @@index([insuranceProofFileId])
+}
+
+/// THE TERMS ON WHICH SOMEBODY IS PAID BY THE HOUR, LECTURE OR MONTH (26 Dec 2026): a visiting or adjunct teacher, or a student who works
+/// for the college. Money is paid outside (decision 0003), and no bank account is held for it.
+model Engagement {
+  id                   String    @id @default(cuid())
+  schoolId             String
+  membershipId         String
+  /// VISITING | ADJUNCT | PROFESSOR_OF_PRACTICE | STUDENT_WORKER
+  kind                 String
+  fromKey              String
+  toKey                String
+  ratePaise            Int
+  /// HOUR | LECTURE | MONTH
+  per                  String
+  /// JSON { minutesAWeek?, minutesAMonth?, minutesInAll? }: the college's own limits.
+  limitsJson           String    @default("{}")
+  departmentId         String?
+  /// What the person does and where: a subject, or a student's place of work.
+  work                 String    @default("")
+  /// Of an adjunct or a professor of practice: the industry they come from and their years in it.
+  sector               String?
+  industryYears        Int?
+  /// COLLEGE | GRANT | UNIVERSITY | OTHER
+  fundedBy             String?
+  /// The university's part of each bill, in basis points; null: none.
+  universityShareBp    Int?
+  /// JSON { offeringIds?, kinds? }: which of the teacher's lectures it pays; null: all of them. For a teacher paid one rate for theory and
+  /// another for practicals.
+  coversJson           String?
+  /// The last day, inclusive, when it ended before toKey; null: it runs to toKey.
+  endedOn              String?
+  endedReason          String?
+  createdByUserId      String?
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+
+  school     School            @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  membership Membership        @relation("EngagementOf", fields: [membershipId], references: [id], onDelete: Cascade)
+  hours      EngagementHours[]
+  bills      EngagementBill[]
+
+  @@unique([membershipId, kind, fromKey, work])
+  @@index([schoolId, toKey])
+}
+
+/// One stretch of work under an engagement: a lecture held, or a student's signed day. Not changed once approved, except by taking the approval back.
+model EngagementHours {
+  id               String    @id @default(cuid())
+  schoolId         String
+  engagementId     String
+  dateKey          String
+  startMinute      Int
+  minutes          Int
+  /// The lecture it was read from, which is paid once, whatever the engagement; null for hours signed by hand, or when the lecture is gone.
+  lectureId        String?   @unique
+  note             String    @default("")
+  approvedByUserId String?
+  approvedAt       DateTime?
+  /// Why they were not approved; emptied when they are, or when the hours are signed again.
+  returnedReason   String?
+  /// The bill that asks for it; emptied when that bill is taken back.
+  billId           String?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  school     School          @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  engagement Engagement      @relation(fields: [engagementId], references: [id], onDelete: Cascade)
+  lecture    Lecture?        @relation("EngagementHoursLecture", fields: [lectureId], references: [id], onDelete: SetNull)
+  bill       EngagementBill? @relation(fields: [billId], references: [id], onDelete: SetNull)
+
+  @@unique([engagementId, dateKey, startMinute])
+  @@index([schoolId, dateKey])
+  @@index([billId])
+}
+
+/// One month's bill under an engagement, frozen when it is made: a record of what the college pays outside the app, never a payment.
+model EngagementBill {
+  id                   String    @id @default(cuid())
+  schoolId             String
+  engagementId         String
+  /// YYYY-MM
+  monthKey             String
+  minutes              Int
+  /// How many hours, lectures or months the rate was multiplied by, in hundredths.
+  unitsCenti           Int
+  ratePaise            Int
+  amountPaise          Int
+  universitySharePaise Int       @default(0)
+  /// The day the college paid it, and its own reference.
+  paidOn               String?
+  reference            String?
+  voidedAt             DateTime?
+  voidedByUserId       String?
+  voidReason           String?
+  createdByUserId      String?
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+
+  school     School            @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  engagement Engagement        @relation(fields: [engagementId], references: [id], onDelete: Cascade)
+  hours      EngagementHours[]
+
+  /// A partial unique index by hand (college_wave_two_staff): one standing bill per engagement and month.
+  @@index([schoolId, monthKey])
+  @@index([engagementId, monthKey])
+}
+
 /// WHAT AN ADULT STUDENT LETS A GUARDIAN SEE (4 October 2026). At a college a
 /// student who is not a minor decides, one grant at a time — ATTENDANCE,
 /// RESULTS, MONEY, HOSTEL_TRANSPORT, PLACEMENT, MESSAGES
@@ -7900,6 +8906,85 @@ model StudentConsent {
   @@unique([studentMembershipId, guardianshipId, grant])
   @@index([schoolId])
   @@index([guardianshipId])
+}
+
+/// A PERSON'S REQUEST ABOUT THEIR OWN DATA (26 Dec 2026; Digital Personal Data Protection Act 2023), with the days it was
+/// received, is due and was answered. The answer itself, and any data, are never kept here.
+model DataRequest {
+  id                String    @id @default(cuid())
+  schoolId          String
+  /// Who asked. Null for somebody with no account, whose name the office typed.
+  userId            String?
+  askedByName       String?
+  /// The student it is about, where a guardian asked. Cascade, so that "remove without history" counts it and refuses (lib/membership.ts).
+  aboutMembershipId String?
+  /// DATA_REQUEST_KINDS
+  kind              String
+  words             String    @default("")
+  receivedOn        String
+  dueOn             String
+  answeredOn        String?
+  /// OPEN | ANSWERED | REFUSED | WITHDRAWN
+  status            String    @default("OPEN")
+  /// What was answered, or why it was refused, in the office's words.
+  note              String    @default("")
+  /// Who entered it: the person, or the office for a request on paper.
+  byUserId          String
+  decidedByUserId   String?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  school School      @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  user   User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
+  about  Membership? @relation("DataRequestAbout", fields: [aboutMembershipId], references: [id], onDelete: Cascade)
+
+  @@index([schoolId, status, dueOn])
+  @@index([userId])
+  @@index([aboutMembershipId])
+}
+
+/// A BREACH OF PERSONAL DATA AT THE COLLEGE (26 Dec 2026): what happened in general words, how many people, and when the
+/// Data Protection Board and the people were told. Never the name of anybody it touched, and never the data.
+model DataBreach {
+  id              String    @id @default(cuid())
+  schoolId        String
+  foundAt         DateTime
+  what            String
+  /// Null: not known yet.
+  peopleCount     Int?
+  boardToldAt     DateTime?
+  /// The full report to the Board, which follows the first word.
+  boardReportAt   DateTime?
+  peopleToldAt    DateTime?
+  note            String    @default("")
+  /// Null: still being dealt with.
+  closedAt        DateTime?
+  byUserId        String
+  updatedByUserId String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  school School @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+
+  @@index([schoolId, foundAt])
+}
+
+/// WHICH VERSION OF THE PRIVACY NOTICE A PERSON SAW, at which college and in which language (26 Dec 2026). That it was
+/// shown, never a consent.
+model NoticeSeen {
+  id       String   @id @default(cuid())
+  schoolId String
+  userId   String
+  version  String
+  /// en | hi | mr
+  language String
+  seenAt   DateTime @default(now())
+
+  school School @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, schoolId, version])
+  @@index([schoolId, version])
 }
 
 /// A RECRUITER'S OWN ACCOUNT (4 October 2026): an outside account like the
@@ -7986,6 +9071,12 @@ model AdmissionRound {
   seatPlanJson    String?
   /// The refund rule and its announced days, as college-office.ts refundRulesSchema; null where the round names none.
   refundRulesJson String?
+  /// ENTRY_KINDS (contracts v1/academics.ts): the way into the course that this round gives. Null: the first year, as every round before 26 December 2026.
+  entryKind        String?
+  /// The year of study joined, 1 to 6; null: the first.
+  entryYearOfStudy Int?
+  /// JSON: the merit rule (weights, order of ties, each course's minimum) and the days the list was advertised, shown and published. Null: no merit list is drawn.
+  meritRuleJson    String?
   /// OPEN | CLOSED
   status          String   @default("OPEN")
   createdByUserId String?
@@ -8064,6 +9155,9 @@ model CollegeApplication {
   email                 String?
   capAllotmentId        String?
   meritRank             Int?
+  /// JSON: the qualifying examination, the marks of the subjects asked for, the entrance test with its score as printed, and
+  /// the interview. Null: not typed. Never a seat number of the test, a mark sheet's number or an identity number.
+  marksJson             String?
   /// JSON { caste: {fileId, status, note}, income: …, domicile: …, gap: …, migration: …, marksheets: … }; status PENDING | VERIFIED | REJECTED.
   documentsJson         String    @default("{}")
   /// The anti-ragging undertaking (UGC 2009), recorded here as given by the student and by a parent; the antiragging.in portal remains the legal record.
@@ -8085,6 +9179,8 @@ model CollegeApplication {
   admittedAt            DateTime?
   cancelledAt           DateTime?
   cancelReason          String?
+  /// JSON [{ at, byUserId, reason, was }]: each time a cancelled application was opened again, with what the cancelling had written.
+  reopenedJson          String?
   /// The refund the slab allowed, in paise, and the slab's code; recorded, never paid here.
   refundPaise           Int?
   refundSlab            String?
@@ -8108,6 +9204,8 @@ model CollegeApplication {
   supernumeraryAt       DateTime?
   supernumeraryByUserId String?
   supernumeraryReason   String?
+  /// EXTRA_SEAT_KINDS: which kind of seat above the intake it is. Null: approved before kinds were asked, or not an extra seat.
+  extraSeatKind         String?
   createdByUserId       String?
   createdAt             DateTime  @default(now())
   updatedAt             DateTime  @updatedAt
@@ -8120,6 +9218,37 @@ model CollegeApplication {
   @@unique([roundId, number])
   @@unique([roundId, capAllotmentId])
   @@index([schoolId, status])
+}
+
+/// ONE STUDENT'S ANTI-RAGGING UNDERTAKINGS OF ONE ACADEMIC YEAR (26 Dec 2026): the days the student's and the parent's
+/// were given, and where the student lives that year. Recorded, never signed here: the national portal or the paper is
+/// the undertaking. Holds no address and no parent's number.
+model RaggingUndertaking {
+  id                  String   @id @default(cuid())
+  schoolId            String
+  studentMembershipId String
+  /// The academic year by its first calendar year: 2026 for 2026-27.
+  year                Int
+  /// Days (YYYY-MM-DD). Null: not given yet.
+  studentOn           String?
+  parentOn            String?
+  /// PORTAL | PAPER
+  how                 String?
+  /// The national portal's own reference, as printed.
+  portalRef           String?
+  /// HOSTEL | HOME | LODGING
+  livesWhere          String?
+  /// The day of the further undertaking, by student and parent together, that a place in a hostel or in private lodging asks for (reg. 6.1). Null: not given, or none is asked.
+  lodgingOn           String?
+  byUserId            String
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  school  School     @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  student Membership @relation("RaggingUndertakingOf", fields: [studentMembershipId], references: [id], onDelete: Cascade)
+
+  @@unique([studentMembershipId, year])
+  @@index([schoolId, year])
 }
 
 /// A student's claim under one scholarship scheme for one academic year: the
@@ -8199,10 +9328,34 @@ model CollegeOfficeSettings {
   id                   String   @id @default(cuid())
   schoolId             String   @unique
   concessionLimitPaise Int      @default(500000)
+  /// JSON by kind of certificate { days, officer, firstAppeal, secondAppeal }: the working days in which the college gives it
+  /// and the posts that answer for it. Shown to everybody, so a post and never a person's own number. Null: no limits.
+  serviceLimitsJson    String?
+  /// JSON { name, contact, university, termFrom, termTo }: the Ombudsperson a student's appeal goes to, who sits at the university and has no account here. Null: not named.
+  ombudspersonJson     String?
   updatedByUserId      String?
   updatedAt            DateTime @updatedAt
 
   school School @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+}
+
+/// Which of our fields stands under which heading, and in which order, in a file that goes to or comes from another system
+/// (26 Dec 2026). A layout only: never a file, a person's data or a password.
+model FileLayout {
+  id              String   @id @default(cuid())
+  schoolId        String
+  /// FILE_LAYOUT_PURPOSES
+  purpose         String
+  name            String
+  /// JSON [{ field, heading }], in the file's order. field null: a column of theirs that the platform does not hold.
+  columnsJson     String
+  createdByUserId String
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  school School @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+
+  @@unique([schoolId, purpose, name])
 }
 
 /// An e-resource the library subscribes to (N-LIST, DELNET, an e-journal):
@@ -8237,6 +9390,15 @@ model LibraryEResource {
   /// NLIST | DELNET | EJOURNAL | EBOOK | DATABASE | OTHER
   kind      String   @default("OTHER")
   clicks    Int      @default(0)
+  /// The college's membership (26 Dec 2026): its number, the days it runs and its yearly cost. Never a password.
+  memberNumber String?
+  validFrom    String?
+  validUntil   String?
+  costPaise    Int?
+  /// JSON { membershipId, givenOn }[]: the people whose access the librarian asked the provider for.
+  usersJson    String?
+  /// JSON { memberNumber?, validFrom, validUntil, costPaise? }[]: the memberships before this one, so that a renewal keeps what earlier years cost.
+  termsBeforeJson String?
   active    Boolean  @default(true)
   createdAt DateTime @default(now())
   /// qb-C (31 Oct 2026, QB-12): the name as the desk compares it — trimmed, spaces collapsed, lower case
@@ -8254,7 +9416,12 @@ model LibraryEResource {
 model HostelSquadRound {
   id             String   @id @default(cuid())
   schoolId       String
-  hostelId       String
+  /// Null: a round of a place that is not a hostel (`place`).
+  hostelId       String?
+  /// SQUAD_PLACES. Null: a round of the hostel named by hostelId.
+  place          String?
+  /// Which one, for a private hostel or another place: its name, never a person's.
+  placeName      String?
   at             DateTime
   members        String
   note           String   @default("")
@@ -8264,10 +9431,71 @@ model HostelSquadRound {
   createdAt      DateTime @default(now())
 
   school School @relation(fields: [schoolId], references: [id], onDelete: Cascade)
-  hostel Hostel @relation(fields: [hostelId], references: [id], onDelete: Cascade)
+  hostel Hostel? @relation(fields: [hostelId], references: [id], onDelete: Cascade)
 
   @@index([schoolId, at])
   @@index([hostelId])
+}
+
+/// A SENIOR FOR A FRESHER (26 Dec 2026; UGC ragging regulations 2009): in one academic year each fresher has one senior,
+/// and a senior a small group. Holds no note on either.
+model FresherMentor {
+  id                  String   @id @default(cuid())
+  schoolId            String
+  /// The academic year by its first calendar year.
+  year                Int
+  seniorMembershipId  String
+  fresherMembershipId String
+  byUserId            String
+  createdAt           DateTime @default(now())
+
+  school  School     @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  senior  Membership @relation("FresherMentorSenior", fields: [seniorMembershipId], references: [id], onDelete: Cascade)
+  fresher Membership @relation("FresherMentorFresher", fields: [fresherMembershipId], references: [id], onDelete: Cascade)
+
+  @@unique([fresherMembershipId, year])
+  @@index([schoolId, year])
+  @@index([seniorMembershipId])
+}
+
+/// THE COLLEGE'S SAFETY REGISTER (26 Dec 2026): a fire, a theft, damage, an injury to staff or a visitor, a drill, a
+/// training, a risk assessment, a hostel check. Never a student's name (that is an Incident), never anybody's health,
+/// never ragging or harassment (those are cases). An entry is struck, never deleted.
+model SafetyEvent {
+  id             String    @id @default(cuid())
+  schoolId       String
+  /// SAFETY_EVENT_KINDS
+  kind           String
+  at             DateTime
+  place          String
+  /// For a hostel's check, or an event in a hostel.
+  hostelId       String?
+  what           String
+  /// What was done about it.
+  done           String    @default("")
+  policeToldAt   DateTime?
+  /// How many took part, for a drill or a training.
+  participants   Int?
+  /// JSON [{ item, where, note, rightOn }]: the faults a HOSTEL_CHECK found, and the day each was put right.
+  faultsJson     String?
+  /// The register's own paper: never an IqacFile, and opened only at the register's own door.
+  fileId         String?
+  /// The day nothing was left to do (YYYY-MM-DD). Null: still open.
+  closedOn       String?
+  byUserId       String
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  struckAt       DateTime?
+  struckByUserId String?
+  struckReason   String?
+
+  school School  @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  hostel Hostel? @relation(fields: [hostelId], references: [id], onDelete: SetNull)
+
+  @@index([schoolId, kind, at])
+  @@index([hostelId])
+  /// Every stored file opened asks whether it is the register's paper (lib/files.ts).
+  @@index([fileId])
 }
 
 // ---------------------------------------------------------------------------
@@ -8299,6 +9527,10 @@ model AcademicsSettings {
   menteesPerMentor   Int      @default(20)
   /// What a shortage of attendance in one subject bars: FORM (the whole examination form) or SUBJECT. Null reads as FORM.
   shortageBars       String?
+  /// How a day away on the college's own duty counts in attendance: ATTENDED or LEFT_OUT. Null: not chosen (the owner's question of 24 Dec 2026).
+  dutyCounts         String?
+  /// Whether the examiner of a bundle types the first entry of its marks. Null: the controller and the office alone (the owner's question of 24 Dec 2026).
+  examinerEnters     Boolean?
   updatedByUserId    String?
   updatedAt          DateTime @updatedAt
 
@@ -8319,6 +9551,8 @@ model Department {
   school     School              @relation(fields: [schoolId], references: [id], onDelete: Cascade)
   programmes Programme[]
   faculty    DepartmentFaculty[]
+  /// The rooms said to be the department's (26 Dec 2026).
+  rooms      Room[]
 
   @@unique([schoolId, code])
 }
@@ -8381,8 +9615,15 @@ model Programme {
   outcomes   ProgrammeOutcome[]
   divisions  Division[]
   seats      StudentProgramme[]
+  /// The tracks beside the ordinary degree, and the activity points claimed in it (26 Dec 2026).
+  tracks        StudentTrack[]
+  activityPoints ActivityPoint[]
   approvedSeats CollegeApprovalSeat[]
+  /// What the accreditation board asked of it with an award.
+  approvalPoints CollegeApprovalPoint[]
   nbaReports NbaReport[]
+  /// A batch's placement figures typed by the college, where the platform holds no records of it.
+  placementTotals PlacementBatchTotal[]
 
   @@unique([schoolId, code])
 }
@@ -8439,14 +9680,27 @@ model Course {
   outcomes String @default("[]")
   /// JSON marksPlanSchema: the course's own parts, heads and pass marks. Null: as the scheme, by today's arithmetic. Read only through coursesOf.
   marksPlan String?
+  /// The exact credits, in tenths (15 is one and a half, 0 a course without credits). Null: lecture, tutorial and practical together.
+  creditsTenths Int?
+  /// JSON { LECTURE: 30, LAB: 30 }: the hours prescribed for the whole course, by kind of class. Null: not said.
+  hoursJson String?
+  /// CREDIT_HEADS: the head of the university's or the council's credit table it counts under. Null: not said; nothing is refused.
+  creditHead String?
+  /// The course to be passed before this one may be taken.
+  neededCourseId String?
 
   school    School             @relation(fields: [schoolId], references: [id], onDelete: Cascade)
   scheme    Scheme             @relation(fields: [schemeId], references: [id], onDelete: Cascade)
   mapping   CourseOutcomeMap[]
   offerings CourseOffering[]
+  needed    Course?            @relation("CourseNeeded", fields: [neededCourseId], references: [id], onDelete: SetNull)
+  neededBy  Course[]           @relation("CourseNeeded")
+  /// Students' projects done for the course.
+  projects  Project[]
 
   @@unique([schemeId, code])
   @@index([schoolId, semester])
+  @@index([neededCourseId])
 }
 
 /// The articulation matrix: a course outcome against a programme outcome, graded 1–3.
@@ -8474,6 +9728,8 @@ model AcademicTerm {
   endsOn               String
   registrationOpensOn  String
   registrationClosesOn String
+  /// The last day (YYYY-MM-DD) a course may be given up after registration has closed. Null: none.
+  withdrawBy           String?
   createdAt            DateTime @default(now())
 
   school           School                  @relation(fields: [schoolId], references: [id], onDelete: Cascade)
@@ -8497,10 +9753,20 @@ model Room {
   capacity Int
   /// CLASSROOM | LAB | SEMINAR | OTHER (ROOM_KINDS)
   kind     String @default("CLASSROOM")
+  /// What the councils ask of a room; null: not said. The carpet area measured in square metres, where it is, whose it is,
+  /// whether a projector is fixed in it, and a photograph (an IqacFile of purpose ROOM, dated by its upload).
+  areaSqm      Float?
+  building     String?
+  floor        String?
+  departmentId String?
+  projector    Boolean?
+  photoFileId  String?
 
   school School @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  department Department? @relation(fields: [departmentId], references: [id], onDelete: SetNull)
 
   @@unique([schoolId, name])
+  @@index([departmentId])
 }
 
 /// A division: a Class row of the school's, named to a programme and a year of study.
@@ -8552,6 +9818,81 @@ model StudentProgramme {
   @@index([schoolId, programmeId])
 }
 
+/// A minor, honours or the research fourth year that a student takes beside the ordinary degree (26 Dec 2026). The courses
+/// taken for it are the registrations that name it (CourseRegistration.trackId). It says nothing about how a student was chosen.
+model StudentTrack {
+  id                  String   @id @default(cuid())
+  schoolId            String
+  studentMembershipId String
+  /// The degree it stands beside, so that a later degree here does not print it.
+  programmeId         String
+  /// TRACK_KINDS
+  kind                String
+  /// As the certificate prints it: the subject of the minor or the honours.
+  name                String
+  fromSemester        Int
+  /// The credits asked beyond the ordinary degree, or of the research year, in tenths.
+  creditsTenths       Int
+  /// ACTIVE | FINISHED | LEFT (TRACK_STATES)
+  status              String   @default("ACTIVE")
+  finishedOn          String?
+  /// The research year's guide. Null: none, or the guide's account is gone.
+  guideMembershipId   String?
+  createdByUserId     String
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  school        School               @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  student       Membership           @relation("StudentTrackOf", fields: [studentMembershipId], references: [id], onDelete: Cascade)
+  programme     Programme            @relation(fields: [programmeId], references: [id], onDelete: Cascade)
+  guide         Membership?          @relation("StudentTrackGuide", fields: [guideMembershipId], references: [id], onDelete: SetNull)
+  registrations CourseRegistration[]
+
+  @@unique([studentMembershipId, programmeId, kind, name])
+  @@index([schoolId, status])
+  @@index([programmeId])
+  @@index([guideMembershipId])
+}
+
+/// A student's claim for activity points under the technical council's list, and what the teacher gave (26 Dec 2026). The
+/// total is counted from the approved rows and kept nowhere. Never a mark, never part of an average.
+model ActivityPoint {
+  id                  String    @id @default(cuid())
+  schoolId            String
+  studentMembershipId String
+  /// The degree or the diploma the points are for.
+  programmeId         String
+  /// ACTIVITY_POINT_KINDS, the council's list.
+  kind                String
+  title               String
+  onDay               String
+  hours               Int?
+  asked               Int
+  given               Int?
+  /// The proof, the student's own upload.
+  fileId              String?
+  /// CLAIMED | APPROVED | REFUSED | WITHDRAWN (ACTIVITY_POINT_STATES)
+  status              String    @default("CLAIMED")
+  /// Whom the claim waits for: the student's mentor or the teacher named. Null: the office.
+  teacherMembershipId String?
+  decidedByUserId     String?
+  decidedAt           DateTime?
+  decisionNote        String?
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+
+  school    School      @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  student   Membership  @relation("ActivityPointOf", fields: [studentMembershipId], references: [id], onDelete: Cascade)
+  programme Programme   @relation(fields: [programmeId], references: [id], onDelete: Cascade)
+  teacher   Membership? @relation("ActivityPointTeacher", fields: [teacherMembershipId], references: [id], onDelete: SetNull)
+
+  @@unique([studentMembershipId, kind, onDay, title])
+  @@index([schoolId, status])
+  @@index([programmeId])
+  @@index([teacherMembershipId, status])
+  @@index([fileId])
+}
+
 /// A course taught in a term: to one division (divisionId) or shared across divisions (null: an elective), by one faculty member, with its weekly hours.
 model CourseOffering {
   id                  String  @id @default(cuid())
@@ -8568,6 +9909,10 @@ model CourseOffering {
   practicalHours      Int     @default(0)
   roomId              String?
   capacity            Int?
+  /// JSON { programmeIds, years, seats }: the students of other programmes who may register too, and how many of them. Null: nobody else.
+  openToJson          String?
+  /// The most marks one experiment's record carries, set for the whole class. Null: marked up to 100, and not added up.
+  practicalRecordMax  Int?
 
   school           School               @relation(fields: [schoolId], references: [id], onDelete: Cascade)
   term             AcademicTerm         @relation(fields: [termId], references: [id], onDelete: Cascade)
@@ -8583,8 +9928,12 @@ model CourseOffering {
   practicalRecords PracticalRecord[]
   /// Homework set to the offering (R-48, 5 Oct 2026).
   assignments      Assignment[]
+  /// Practice from the question bank set to the offering (26 Dec 2026).
+  practiceAssignments PracticeAssignment[]
   /// The studio desk (R-56, the studio half, 10 Oct 2026): the design studios kept on the offering.
   studios          Studio[]
+  /// Field work with agencies done for it (26 Dec 2026).
+  fieldPlacements  FieldPlacement[]
 
   @@unique([termId, courseId, divisionId])
   @@index([schoolId, termId])
@@ -8601,6 +9950,11 @@ model OfferingSlot {
   /// LECTURE | LAB | TUTORIAL (LECTURE_KINDS)
   kind       String  @default("LECTURE")
   roomId     String?
+  /// Who teaches this hour where it is not the course's own teacher: each laboratory batch may have its own (a Membership).
+  facultyMembershipId String?
+  /// JSON [{ membershipId, until }]: who taught this hour before and the last day of each (YYYY-MM-DD), the oldest first;
+  /// a membershipId of null is the course's own teacher. As CourseOffering.teachersBeforeJson. Null: it never changed.
+  teachersBeforeJson  String?
 
   school     School         @relation(fields: [schoolId], references: [id], onDelete: Cascade)
   offering   CourseOffering @relation(fields: [offeringId], references: [id], onDelete: Cascade)
@@ -8608,8 +9962,11 @@ model OfferingSlot {
   labBatchId String?
   labBatch   LabBatch?      @relation(fields: [labBatchId], references: [id], onDelete: SetNull)
 
-  @@unique([offeringId, weekday, periodId])
+  /// Two batches of one course may work at one hour. The database lets several rows without a batch stand at an hour, as it
+  /// counts no two nulls alike: one whole-class hour alone, and never beside a batch's, is kept under the offering's row lock.
+  @@unique([offeringId, weekday, periodId, labBatchId])
   @@index([schoolId, weekday, periodId])
+  @@index([facultyMembershipId])
 }
 
 /// A student on an offering for a term. Dropping keeps the row (status DROPPED), so attendance already marked keeps its owner.
@@ -8626,14 +9983,22 @@ model CourseRegistration {
   registeredAt        DateTime @default(now())
   byUserId            String?
   late                Boolean  @default(false)
+  /// Given up after registration had closed, by the term's last day for it; status is DROPPED and the row stays.
+  withdrawnAt         DateTime?
+  /// The minor, the honours or the research year it is taken for: its credits count there and not to the ordinary degree.
+  trackId             String?
+  /// CREDIT_HEADS: the head it counts under for this student where that is not the course's own (a course of another programme).
+  creditHead          String?
 
   school   School         @relation(fields: [schoolId], references: [id], onDelete: Cascade)
   student  Membership     @relation("CourseRegistrationOf", fields: [studentMembershipId], references: [id], onDelete: Cascade)
   offering CourseOffering @relation(fields: [offeringId], references: [id], onDelete: Cascade)
   term     AcademicTerm   @relation(fields: [termId], references: [id], onDelete: Cascade)
+  track    StudentTrack?  @relation(fields: [trackId], references: [id], onDelete: SetNull)
 
   @@unique([offeringId, studentMembershipId])
   @@index([schoolId, termId, studentMembershipId])
+  @@index([trackId])
 }
 
 /// A registration opened after the window: asked by the office, decided by the principal.
@@ -8672,13 +10037,18 @@ model Lecture {
   roomId                 String?
   substituteMembershipId String?
   /// Who the course's teacher was on that day (a Membership), written when the teacher of the offering is changed, or when a
-  /// past day is made late (CourseOffering.teachersBeforeJson); null: the offering's teacher of today. A substitute stays in
-  /// the column above.
+  /// past day is made late (CourseOffering.teachersBeforeJson), or the hour's own teacher (OfferingSlot.facultyMembershipId);
+  /// null: the offering's teacher of today. A substitute stays in the column above.
   facultyMembershipId    String?
   cancelledAt            DateTime?
+  /// Why it was not held, and what was taught in it, in the teacher's words. Never the reason of anybody's leave, never a student's name.
+  cancelReason           String?
+  topic                  String?
   createdAt              DateTime  @default(now())
 
   school     School              @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  /// A visiting teacher's hours read from this lecture (26 Dec 2026).
+  engagementHours EngagementHours? @relation("EngagementHoursLecture")
   offering   CourseOffering      @relation(fields: [offeringId], references: [id], onDelete: Cascade)
   attendance LectureAttendance[]
   /// Stream records (5 Oct 2026): a LAB lecture for one batch — its roster and marks are the batch's members only.
@@ -8942,6 +10312,80 @@ model MentoringNote {
   student Membership     @relation("MentoringNoteOn", fields: [studentMembershipId], references: [id], onDelete: Cascade)
 
   @@index([schoolId, studentMembershipId])
+}
+
+/// The induction programme of a year's new students (26 Dec 2026): its days as one list, shared by the programmes it is for.
+model InductionPlan {
+  id              String    @id @default(cuid())
+  schoolId        String
+  /// The first calendar year of the academic year.
+  year            Int
+  name            String
+  /// JSON string[]: the programmes it is for. An empty list: every programme.
+  programmesJson  String    @default("[]")
+  /// JSON [{ key, on, startMinute, endMinute, title, place, guideMembershipId, cancelled }]
+  sessionsJson    String    @default("[]")
+  /// The attendance its certificate asks. Null: any.
+  minPercent      Int?
+  /// Finished: the marks stand and the certificates may be drawn. Null: going on.
+  closedAt        DateTime?
+  createdByUserId String
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  school School          @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  marks  InductionMark[]
+
+  @@unique([schoolId, year, name])
+}
+
+/// Whether a new student was at one session of the induction programme. It never counts in the attendance of a course.
+model InductionMark {
+  id                  String   @id @default(cuid())
+  schoolId            String
+  planId              String
+  /// The key of the session in the plan's list.
+  sessionKey          String
+  studentMembershipId String
+  present             Boolean
+  markedByUserId      String
+  markedAt            DateTime @default(now())
+
+  school  School        @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  plan    InductionPlan @relation(fields: [planId], references: [id], onDelete: Cascade)
+  student Membership    @relation("InductionMarkOf", fields: [studentMembershipId], references: [id], onDelete: Cascade)
+
+  @@unique([planId, sessionKey, studentMembershipId])
+  @@index([schoolId, studentMembershipId])
+  @@index([studentMembershipId])
+}
+
+/// A step against ragging that the college takes at the start of a year, with its day, its person and its proof (26 Dec 2026).
+/// Never an incident, and never a student named in one: those are the case desk's.
+model OpeningStep {
+  id                String   @id @default(cuid())
+  schoolId          String
+  /// The first calendar year of the academic year.
+  year              Int
+  /// OPENING_STEPS
+  code              String
+  /// The day the college set for it. Null: the list's own.
+  dueOn             String?
+  ownerMembershipId String?
+  /// Null: not done yet. byUserId is who said that it was.
+  doneOn            String?
+  byUserId          String?
+  note              String   @default("")
+  /// The proof: an IqacFile of purpose OPENING.
+  fileId            String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  school School      @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  owner  Membership? @relation("OpeningStepOwner", fields: [ownerMembershipId], references: [id], onDelete: SetNull)
+
+  @@unique([schoolId, year, code])
+  @@index([ownerMembershipId])
 }
 
 // ---------------------------------------------------------------------------
@@ -9609,6 +11053,9 @@ model AssessmentAllocation {
   /// ALLOTTED | RETURNED
   status               String    @default("ALLOTTED")
   returnedAt           DateTime?
+  /// JSON [{ code, studentMembershipId }]: the papers in the bundle by code number, in order. The examiner is sent the codes
+  /// alone, never a student. Null: a bundle that is a name and a count.
+  papersJson           String?
   createdAt            DateTime  @default(now())
 
   session  ExamSession  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
@@ -9848,6 +11295,9 @@ model Drive {
   createdAt         DateTime  @default(now())
   updatedAt         DateTime  @updatedAt
 
+  /// How many places the company said it has; null: not said.
+  vacancies         Int?
+
   school       School             @relation(fields: [schoolId], references: [id], onDelete: Cascade)
   company      Company            @relation(fields: [companyId], references: [id], onDelete: Cascade)
   requirement  Requirement?       @relation(fields: [requirementId], references: [id], onDelete: SetNull)
@@ -9941,12 +11391,62 @@ model Offer {
   createdAt           DateTime  @default(now())
   updatedAt           DateTime  @updatedAt
 
+  /// TAKEN BACK by the cell or the company (26 Dec 2026), also after the student accepted: when, why and by whom. It counts
+  /// nowhere and bars the student from nothing. An offer made again on the drive is this same row, with these empty.
+  withdrawnAt         DateTime?
+  withdrawnReason     String?
+  withdrawnByUserId   String?
+  /// The day (YYYY-MM-DD) from which it was known that the student did not join; never beside `joinedAt`.
+  notJoinedOn         String?
+  /// The job as the letter names it, and the place of work; null: as the drive says.
+  role                String?
+  place               String?
+  /// Proof that the student joined (a stored file), opened by whoever opens the letter.
+  joiningProofFileId  String?
+
   school  School     @relation(fields: [schoolId], references: [id], onDelete: Cascade)
   drive   Drive      @relation(fields: [driveId], references: [id], onDelete: Cascade)
   student Membership @relation("OfferOf", fields: [studentMembershipId], references: [id], onDelete: Cascade)
 
   @@unique([driveId, studentMembershipId])
   @@index([schoolId, studentMembershipId])
+}
+
+/// A JOB FOUND WITHOUT A DRIVE (26 Dec 2026), also after leaving: a post won by examination, a job found alone. Recorded by
+/// the placement cell for a student or a former student; counted once for a student, and only with its proof.
+model OutsideJob {
+  id                  String   @id @default(cuid())
+  schoolId            String
+  studentMembershipId String
+  employer            String
+  /// How the employer is reached, an office's telephone or address: the accreditation's list asks for it.
+  employerContact     String   @default("")
+  role                String   @default("")
+  place               String   @default("")
+  /// Pay for a year in whole rupees, as Offer.packageRupees; null: not known, never read as nothing.
+  packageRupees       Int?
+  /// The day of joining, YYYY-MM-DD.
+  joinedOn            String?
+  /// SELF_FOUND | GOVERNMENT | REFERRED | OTHER
+  source              String
+  /// The proof (a stored file). Null: listed and not counted.
+  proofFileId         String?
+  recordedByUserId    String
+  /// Taken off as wrong: it counts nowhere. The row stays, so that a published season is seen to have changed since, and the
+  /// same job entered again is this row with both empty.
+  removedAt           DateTime?
+  removedByUserId     String?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  school  School     @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  student Membership @relation("OutsideJobOf", fields: [studentMembershipId], references: [id], onDelete: Cascade)
+
+  /// The same job typed twice is one row.
+  @@unique([studentMembershipId, employer, role])
+  @@index([schoolId])
+  /// Every stored file opened asks whether it is a job's proof (lib/files.ts).
+  @@index([proofFileId])
 }
 
 /// AN INTERNSHIP under the AICTE policy (AICTE_INTERNSHIP_BTECH in
@@ -10028,11 +11528,117 @@ model Project {
   createdAt            DateTime @default(now())
   updatedAt            DateTime @updatedAt
 
+  /// PROJECT | DISSERTATION | SEMINAR | FIELD_PROJECT; null: not said.
+  kind                 String?
+  /// The course it is done for.
+  courseId             String?
+  /// The days, YYYY-MM-DD: the plan approved, the report due, the report handed in.
+  approvedOn           String?
+  dueOn                String?
+  submittedOn          String?
+  /// The report (a stored file), opened by its students, its guide, the heads and the office.
+  reportFileId         String?
+  /// JSON { outsideSupervisor: { name, role, organisation }, sponsor, outcomes }: outcomes are codes of the course's own.
+  detailJson           String?
+  /// JSON [{ item, marks, outOf }], as Internship.itemMarksJson; `marks` stays the mark given.
+  itemMarksJson        String?
+
   school School     @relation(fields: [schoolId], references: [id], onDelete: Cascade)
   guide  Membership @relation("ProjectGuide", fields: [guideMembershipId], references: [id], onDelete: Cascade)
+  course Course?    @relation(fields: [courseId], references: [id], onDelete: SetNull)
 
   @@index([schoolId])
   @@index([guideMembershipId])
+  @@index([courseId])
+  /// Every stored file opened asks whether it is a project's report (lib/files.ts).
+  @@index([reportFileId])
+}
+
+/// FIELD WORK WITH AN AGENCY (26 Dec 2026; social work, and any course that has it). An agency the college places students
+/// with: archived, never removed. It has no login, and nothing here names a client of it.
+model FieldAgency {
+  id         String    @id @default(cuid())
+  schoolId   String
+  name       String
+  city       String    @default("")
+  /// Whom to ask there: an office or a role with its telephone or address.
+  contact    String    @default("")
+  archivedAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  school     School           @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  placements FieldPlacement[]
+
+  @@unique([schoolId, name, city])
+}
+
+/// One student with one agency for a time, on the offering of the course it is done for. The college's teacher confirms the
+/// hours; the agency's own supervisor is a role, never a name.
+model FieldPlacement {
+  id                  String   @id @default(cuid())
+  schoolId            String
+  offeringId          String
+  studentMembershipId String
+  agencyId            String
+  /// The teacher who confirms; null, or one who has left: the head of the department does.
+  teacherMembershipId String?
+  supervisorRole      String   @default("")
+  fromKey             String
+  toKey               String
+  /// JSON number[]: the days of the week, 1 (Monday) to 7, as School.teachingDays counts them. [] for a block of whole weeks.
+  daysJson            String   @default("[]")
+  /// The hours the syllabus asks for this placement; null: not said.
+  hoursAsked          Int?
+  /// The agency's certificate (a stored file).
+  certificateFileId   String?
+  createdByUserId     String
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  school   School         @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  offering CourseOffering @relation(fields: [offeringId], references: [id], onDelete: Cascade)
+  student  Membership     @relation("FieldPlacementOf", fields: [studentMembershipId], references: [id], onDelete: Cascade)
+  agency   FieldAgency    @relation(fields: [agencyId], references: [id], onDelete: Cascade)
+  weeks    FieldWeek[]
+
+  /// A class placed twice by one press is one row for a student.
+  @@unique([offeringId, studentMembershipId, agencyId, fromKey])
+  @@index([schoolId, fromKey])
+  @@index([studentMembershipId])
+  @@index([agencyId])
+  @@index([teacherMembershipId])
+  /// Every stored file opened asks whether it is a placement's certificate (lib/files.ts).
+  @@index([certificateFileId])
+}
+
+/// A week of it: the student's hours and report, and the teacher's word on them. Once confirmed the student cannot change
+/// it. The report names no client of the agency.
+model FieldWeek {
+  id                String    @id @default(cuid())
+  schoolId          String
+  placementId       String
+  /// The Monday, YYYY-MM-DD.
+  weekOf            String
+  /// As the student says, in hours as Activity.hours.
+  hours             Float     @default(0)
+  report            String    @default("")
+  /// The weekly meeting with the teacher: its day and a note of it.
+  meetingOn         String?
+  meetingNote       String    @default("")
+  /// What the teacher confirms, which may be fewer; only these hours are counted.
+  hoursConfirmed    Float?
+  confirmedByUserId String?
+  confirmedAt       DateTime?
+  /// Sent back to the student, with why; empty again once the student saves.
+  returnedNote      String?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  school    School         @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  placement FieldPlacement @relation(fields: [placementId], references: [id], onDelete: Cascade)
+
+  @@unique([placementId, weekOf])
+  @@index([schoolId, weekOf])
 }
 
 /// A SEASON'S TABLE AS THE CELL PUBLISHED IT (one row per batch, the year of
@@ -10059,6 +11665,35 @@ model PlacementSeason {
   @@unique([schoolId, batchYear])
 }
 
+/// A BATCH'S FIGURES TYPED BY THE COLLEGE (26 Dec 2026), for a programme and year of passing of which the platform holds no
+/// records: kept apart from what is worked out, printed as typed, and never read once records exist. Counts, never a name.
+model PlacementBatchTotal {
+  id              String   @id @default(cuid())
+  schoolId        String
+  programmeId     String
+  /// The year of passing, as PlacementSeason.batchYear.
+  batchYear       Int
+  /// Students admitted to the first year of that batch, which a management programme's index is worked out over; null: not known.
+  admitted        Int?
+  outgoing        Int
+  placed          Int
+  higherStudies   Int
+  entrepreneurs   Int?
+  /// Whole rupees a year, as PlacementSeason.medianSalaryRupees.
+  medianRupees    Int?
+  /// The paper behind them: an IqacFile of the college.
+  proofFileId     String
+  enteredByUserId String
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  school    School    @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  programme Programme @relation(fields: [programmeId], references: [id], onDelete: Cascade)
+
+  @@unique([programmeId, batchYear])
+  @@index([schoolId, batchYear])
+}
+
 /// A GIFT FROM AN ALUMNUS, RECORDED ONLY: the college issued its receipt
 /// outside the app (decision 0003); this is the governing body's line.
 model AlumniGift {
@@ -10073,6 +11708,9 @@ model AlumniGift {
   onKey               String
   recordedByUserId    String
   createdAt           DateTime @default(now())
+
+  /// Whether it came through the registered alumni association; null: not said, and counted in neither total.
+  throughAssociation  Boolean?
 
   school  School     @relation(fields: [schoolId], references: [id], onDelete: Cascade)
   alumnus Membership @relation("AlumniGiftOf", fields: [alumnusMembershipId], references: [id], onDelete: Cascade)
@@ -10090,6 +11728,9 @@ model AlumniReferral {
   companyName         String   @default("")
   note                String
   createdAt           DateTime @default(now())
+
+  /// What the cell did with it: TAKEN_UP | NOT_SUITABLE | CLOSED. Null: new.
+  state               String?
 
   school  School     @relation(fields: [schoolId], references: [id], onDelete: Cascade)
   alumnus Membership @relation("AlumniReferralOf", fields: [alumnusMembershipId], references: [id], onDelete: Cascade)
@@ -10130,6 +11771,12 @@ model AlumniMeet {
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
 
+  /// A meet called off: when and why. The row and its registrations stay; its calendar entry goes.
+  cancelledAt     DateTime?
+  cancelledReason String?
+  /// The minutes: an IqacFile of the college.
+  minutesFileId   String?
+
   school        School                   @relation(fields: [schoolId], references: [id], onDelete: Cascade)
   registrations AlumniMeetRegistration[]
 
@@ -10143,6 +11790,9 @@ model AlumniMeetRegistration {
   alumnusMembershipId String
   registeredAt        DateTime  @default(now())
   cancelledAt         DateTime?
+
+  /// Whether they came; null: not marked.
+  attended            Boolean?
 
   school  School     @relation(fields: [schoolId], references: [id], onDelete: Cascade)
   meet    AlumniMeet @relation(fields: [meetId], references: [id], onDelete: Cascade)
@@ -10192,6 +11842,7 @@ model AccreditationCycle {
 
   school    School          @relation(fields: [schoolId], references: [id], onDelete: Cascade)
   scores    MetricScore[]
+  proofs    MetricProof[]
   filings   CollegeFiling[]
   scenarios IqacScenario[]
 
@@ -10259,6 +11910,33 @@ model MetricScore {
   @@index([schoolId])
 }
 
+/// PROOF KEPT WITH A METRIC (26 Dec 2026), a counted one too: a file of the college or a link, the day and who gave it. It
+/// hangs on the cycle and not on a score, so working the figures out again leaves it, and a later proof stands beside the
+/// earlier ones. One given wrongly is taken off and stays on the row. Never the minutes of a confidential committee.
+model MetricProof {
+  id              String    @id @default(cuid())
+  schoolId        String
+  cycleId         String
+  /// The list the number belongs to (NAAC_LIST_CODES): 2.2.1 of the older list is another question than 2.2.1 of 2023.
+  framework       String
+  metricCode      String
+  title           String
+  /// One of the two: an IqacFile of the college, or an address.
+  fileId          String?
+  link            String?
+  byUserId        String
+  createdAt       DateTime  @default(now())
+  removedAt       DateTime?
+  removedByUserId String?
+
+  school School             @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  cycle  AccreditationCycle @relation(fields: [cycleId], references: [id], onDelete: Cascade)
+
+  @@unique([cycleId, framework, metricCode, fileId])
+  @@unique([cycleId, framework, metricCode, link])
+  @@index([schoolId])
+}
+
 /// The research register: a publication, patent, funded project, consultancy,
 /// book, conference paper, PhD scholar guided, award, MoU or seed grant. A
 /// faculty member enters their own; the HOD reads the department's, the IQAC
@@ -10297,9 +11975,45 @@ model ResearchItem {
   faculty Membership? @relation("ResearchItemFaculty", fields: [facultyMembershipId], references: [id], onDelete: SetNull)
   /// What was done under this agreement.
   activities Activity[] @relation("ActivityAgreement")
+  /// What came in and was spent, by financial year.
+  money      ResearchMoney[]
 
   @@index([schoolId, kind, year])
   @@index([facultyMembershipId])
+}
+
+/// A FUNDED PROJECT'S OR A CONSULTANCY'S MONEY BY FINANCIAL YEAR (26 Dec 2026): what came in, what was spent, what a
+/// utilisation certificate says. A record of what happened outside; no money moves here (decision 0003). An item with no
+/// row keeps its one amount.
+model ResearchMoney {
+  id                String   @id @default(cuid())
+  schoolId          String
+  researchItemId    String
+  /// RECEIVED | SPENT | UTILISED
+  kind              String
+  /// The first calendar year of the financial year: 2026 is April 2026 to March 2027.
+  year              Int
+  /// The day, YYYY-MM-DD, inside that year; "" where only the year is known.
+  onDay             String   @default("")
+  /// Whole paise, 64-bit: a grant may pass two crore rupees. Read through safePaise.
+  amountPaise       BigInt
+  /// Of a consultancy's receipt, the teacher's part; the rest is the college's. Null: not said.
+  teacherSharePaise BigInt?
+  /// The invoice's, the release letter's or the certificate's number.
+  reference         String   @default("")
+  note              String   @default("")
+  /// The paper: an IqacFile of purpose RESEARCH.
+  fileId            String?
+  createdByUserId   String
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  school School       @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  item   ResearchItem @relation(fields: [researchItemId], references: [id], onDelete: Cascade)
+
+  /// A line sent twice is one row; two alike receipts of one day are told apart by their numbers.
+  @@unique([researchItemId, kind, year, onDay, reference, amountPaise])
+  @@index([schoolId, year])
 }
 
 /// The activity register: FDPs, workshops, extension, NSS and NCC, cultural
@@ -10327,6 +12041,9 @@ model Activity {
   agreementId String?
   agreement   ResearchItem? @relation("ActivityAgreement", fields: [agreementId], references: [id], onDelete: SetNull)
 
+  /// The findings of an audit or a review, each with what was done about it (26 Dec 2026).
+  actions     QualityAction[]
+
   /// The last day (YYYY-MM-DD), where it ran for more than the one day above.
   endsOn      String?
   /// JSON: who organised it, the college's part, each teacher's part, place, partner, sponsor, budget, men and women,
@@ -10335,6 +12052,81 @@ model Activity {
 
   @@index([schoolId, kind, at])
   @@index([agreementId])
+}
+
+/// A goal of the college's plan, or a finding of an audit or a review, with the person, the day and what was done (26 Dec 2026).
+/// Never a finding about a named student or teacher.
+model QualityAction {
+  id                String   @id @default(cuid())
+  schoolId          String
+  /// GOAL | AUDIT | REVIEW (QUALITY_ACTION_SOURCES)
+  source            String
+  /// The audit or the review it came from. Null for a goal, and for a finding whose audit was taken off the register.
+  activityId        String?
+  /// A goal of the development plan: the plan's first calendar year. Null: a finding, or the quality cell's own target.
+  year              Int?
+  departmentId      String?
+  title             String
+  /// JSON { unit, start: { year, value }, years: [{ year, target, reached }] }: a goal's figures. Null for a finding.
+  targetsJson       String?
+  /// Any staff role. Empty once the person has left.
+  ownerMembershipId String?
+  dueOn             String?
+  /// What was done about it.
+  action            String   @default("")
+  closedOn          String?
+  /// The proof: an IqacFile of purpose ACTIVITY.
+  fileId            String?
+  createdByUserId   String
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  school   School      @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  activity Activity?   @relation(fields: [activityId], references: [id], onDelete: SetNull)
+  owner    Membership? @relation("QualityActionOwner", fields: [ownerMembershipId], references: [id], onDelete: SetNull)
+
+  @@index([schoolId, source, closedOn])
+  @@index([activityId])
+  @@index([ownerMembershipId])
+}
+
+/// AN EXAMINATION A STUDENT PASSED OUTSIDE THE COLLEGE, OR AN AWARD WON (26 Dec 2026), by name: the list the accreditation's
+/// data sheet asks for. A team's award is a row for each member, and counts once. Never an Aadhaar number, and never the
+/// category or a disability under which somebody qualified.
+model StudentAchievement {
+  id                  String   @id @default(cuid())
+  schoolId            String
+  studentMembershipId String
+  /// EXAMINATION | AWARD
+  kind                String
+  /// The examination, of a coded list; for an award SPORTS | CULTURAL | OTHER, as the council counts the first two alone.
+  code                String
+  /// The award's name, or the examination's where the code is OTHER.
+  title               String   @default("")
+  /// Where it was won, or the examination's session ("June 2026").
+  event               String   @default("")
+  /// An award's level: COLLEGE | INTER_COLLEGE | UNIVERSITY | STATE | NATIONAL | INTERNATIONAL.
+  level               String?
+  /// The first calendar year of the academic year it is counted in.
+  year                Int
+  onDay               String?
+  /// The same on every row of one team's award; null: won alone.
+  teamKey             String?
+  /// JSON { rollNumber, score, rank, team }: as the certificate prints them.
+  detailJson          String?
+  /// The certificate (a stored file); one team's rows may name one file.
+  fileId              String?
+  createdByUserId     String
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  school  School     @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  student Membership @relation("StudentAchievementOf", fields: [studentMembershipId], references: [id], onDelete: Cascade)
+
+  @@unique([studentMembershipId, kind, code, title, event, year])
+  @@index([schoolId, kind, year])
+  /// Every stored file opened asks whether it is a certificate of these (lib/files.ts).
+  @@index([fileId])
 }
 
 /// A statutory or institutional committee (grievance, anti-ragging, ICC,
@@ -10346,6 +12138,15 @@ model Committee {
   kind        String
   name        String
   membersJson String   @default("[]")
+  /// The day of the order that made it (YYYY-MM-DD). Null: not said.
+  orderedOn    String?
+  /// A STUDENT_COUNCIL's own year, first and last day (YYYY-MM-DD): a council is a row for each year, and a past one stays. Null: a council from before 26 December 2026, or another committee.
+  termFrom     String?
+  termTo       String?
+  /// JSON: how a STUDENT_COUNCIL was chosen: the day, the posts, the candidates and the votes counted. Never who voted for whom, and never the group a seat drawn by lot was for.
+  electionJson String?
+  /// JSON { registeredOn, officerName, officerMembershipId, updatedOn }: the ICC's entry on the Government's harassment portal. Never a complaint.
+  portalJson   String?
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
@@ -10365,6 +12166,12 @@ model CommitteeMeeting {
   at              String
   minutesFileId   String?
   actionTaken     String   @default("")
+  /// CALLED | CALLED_OFF. Null: the meeting was held, as every row before 26 December 2026; whoever counts meetings held asks for null.
+  state           String?
+  /// The day its notice went to the members (YYYY-MM-DD).
+  noticeOn        String?
+  /// JSON: hour, place, agenda, who came, whether the quorum was met, and each decision with who does it and by when. Of the ICC and the anti-ragging committee it is as closed as their minutes.
+  recordJson      String?
   createdByUserId String?
   createdAt       DateTime @default(now())
 
@@ -10374,6 +12181,33 @@ model CommitteeMeeting {
   @@index([committeeId, at])
   @@index([minutesFileId])
   @@index([schoolId])
+}
+
+/// A REPORT A COMMITTEE SENT OUTSIDE (26 Dec 2026): of which period, to whom, on which day, and the counts as they were
+/// sent. Counts alone: never a name, a reference or a word of a complaint. One row for each kind and period.
+model CommitteeReport {
+  id          String   @id @default(cuid())
+  schoolId    String
+  /// COMMITTEE_REPORT_KINDS
+  kind        String
+  /// First and last day of the period (YYYY-MM-DD).
+  periodFrom  String
+  periodTo    String
+  sentOn      String
+  sentTo      String
+  /// JSON: the counts as sent, which a later look at the cases may no longer give.
+  figuresJson String   @default("{}")
+  /// The acknowledgement or the copy sent: never an IqacFile, and opened only at the report's own door.
+  fileId      String?
+  byUserId    String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  school School @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+
+  @@unique([schoolId, kind, periodFrom])
+  /// Every stored file opened asks whether it is a report's paper (lib/files.ts).
+  @@index([fileId])
 }
 
 /// A survey the IQAC runs (SURVEY_KINDS). `salt` makes the respondent hash of
@@ -10390,6 +12224,9 @@ model Survey {
   questionsJson   String    @default("[]")
   salt            String    @default("")
   closedAt        DateTime?
+  /// When everybody asked was told that it is open, and when they were reminded, once each. Never who has not answered.
+  openedNoticeAt  DateTime?
+  remindedAt      DateTime?
   createdByUserId String?
   createdAt       DateTime  @default(now())
 
@@ -10459,6 +12296,8 @@ model Grievance {
   text             String
   fileId           String?
   anonymousToStaff Boolean   @default(false)
+  /// JSON string[]: the memberships the complaint is about, to whom it stays closed; [] when it is about nobody at the college. Null: never asked, so it is not open to the committee.
+  againstIdsJson   String?
   /// OPEN | ACKNOWLEDGED | RESOLVED | ESCALATED
   status           String    @default("OPEN")
   filedAt          DateTime  @default(now())
@@ -10474,9 +12313,44 @@ model Grievance {
   school School     @relation(fields: [schoolId], references: [id], onDelete: Cascade)
   by     Membership? @relation("GrievanceBy", fields: [byMembershipId], references: [id], onDelete: Cascade)
   caseFile CaseFile?
+  steps    GrievanceStep[]
 
   @@index([schoolId, status])
   @@index([byMembershipId])
+  @@index([fileId])
+}
+
+/// ONE DATED STEP OF AN ORDINARY COMPLAINT (26 Dec 2026): what the student added or answered, each reply, the committee's
+/// notice, hearing and report, the appeal and the Ombudsperson's order. A step is struck, never rewritten or deleted.
+/// Never of a HARASSMENT or RAGGING complaint: those have CaseStep, behind the case desk's lock.
+model GrievanceStep {
+  id             String    @id @default(cuid())
+  schoolId       String
+  grievanceId    String
+  /// GRIEVANCE_STEPS
+  code           String
+  /// When it happened, which may be before it was typed.
+  at             DateTime
+  /// The day and hour to come that the step names: the hearing of a notice, or by when a question asks for an answer. Null: it names none.
+  forAt          DateTime?
+  note           String    @default("")
+  /// The complaint's own paper: never an IqacFile, and opened only at the complaint's own door.
+  fileId         String?
+  /// JSON string[]: the CommitteeMember rows who sat, for a hearing or a report.
+  membersJson    String    @default("[]")
+  /// Who typed it. For a step of the student's own it is the student: withheld wherever `anonymousToStaff` withholds the name.
+  byUserId       String
+  createdAt      DateTime  @default(now())
+  struckAt       DateTime?
+  struckByUserId String?
+  struckReason   String?
+
+  school    School    @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  grievance Grievance @relation(fields: [grievanceId], references: [id], onDelete: Cascade)
+
+  @@index([schoolId])
+  @@index([grievanceId, at])
+  /// Every stored file opened asks whether it is a step's paper (lib/files.ts).
   @@index([fileId])
 }
 
@@ -10520,6 +12394,14 @@ model FacultyRecord {
 
   /// JSON { orcid, scopus, webOfScience, vidwan, googleScholar }: the teacher's public researcher numbers. Never a password.
   researcherIdsJson     String?
+  /// JSON string[]: the subjects the teacher may be given to teach. Typed names, never a syllabus code.
+  subjectsJson          String?
+  /// JSON { test, subject, year? }[]: the eligibility tests passed (NET, SET, SLET, GATE) and their subjects. netSetQualified stays the answer the returns read.
+  eligibilityJson       String?
+  /// The subject of the highest degree, as the national survey's teacher list prints it.
+  degreeSubject         String?
+  /// How the teacher was selected, by the survey's own list (packages/contracts). Null: not said.
+  selectionMode         String?
 
   school        School                @relation(fields: [schoolId], references: [id], onDelete: Cascade)
   membership    Membership            @relation("FacultyRecordOf", fields: [membershipId], references: [id], onDelete: Cascade)
@@ -10529,6 +12411,101 @@ model FacultyRecord {
   // website-three (17 Oct 2026)
   @@index([publicPhotoFileId])
   // end website-three
+}
+
+/// ONE DEGREE of a teacher (26 Dec 2026), typed by the teacher and confirmed by the office. An edit empties the confirmation.
+/// The highest one confirmed is copied to FacultyRecord.highestQualification, which the returns read. Never a marksheet, a scan or a roll number.
+model TeacherDegree {
+  id                String    @id @default(cuid())
+  schoolId          String
+  membershipId      String
+  /// PHD | MPHIL | PG | UG | OTHER (FACULTY_QUALIFICATIONS)
+  level             String
+  title             String
+  subject           String    @default("")
+  university        String    @default("")
+  year              Int
+  /// The class or division, as the certificate words it.
+  division          String?
+  confirmedByUserId String?
+  confirmedAt       DateTime?
+  /// What the office asked the teacher to put right; emptied by the teacher's next edit.
+  returnedReason    String?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  school     School     @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  membership Membership @relation("TeacherDegreeOf", fields: [membershipId], references: [id], onDelete: Cascade)
+
+  @@unique([membershipId, level, title, subject, year])
+  @@index([schoolId, membershipId])
+}
+
+/// ONE POST a teacher has held (26 Dec 2026), elsewhere or here: experience is added up from the confirmed ones, and a rank held here
+/// has its dates here. Never a salary or a reason for leaving.
+model TeacherPost {
+  id                String    @id @default(cuid())
+  schoolId          String
+  membershipId      String
+  /// "" for a rank held at this college.
+  employer          String    @default("")
+  /// The post's name; for kind HERE a FACULTY_DESIGNATIONS code.
+  post              String
+  /// HERE | TEACHING | RESEARCH | INDUSTRY | OTHER
+  kind              String
+  fromKey           String
+  /// The last day, inclusive; null while it is held.
+  toKey             String?
+  confirmedByUserId String?
+  confirmedAt       DateTime?
+  returnedReason    String?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  school     School     @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  membership Membership @relation("TeacherPostOf", fields: [membershipId], references: [id], onDelete: Cascade)
+
+  @@unique([membershipId, employer, post, fromKey])
+  @@index([schoolId, membershipId])
+}
+
+/// A COUNCIL'S REGISTRATION, AICTE's faculty number or a UNIVERSITY'S APPROVAL of a teacher (26 Dec 2026), written by the office and read
+/// by the teacher. A renewal ends the old row and opens a new one. Never an Aadhaar number (twelve digits are refused) nor an attendance identity.
+model TeacherCredential {
+  id              String    @id @default(cuid())
+  schoolId        String
+  membershipId    String
+  /// COUNCIL_REGISTRATION | AICTE_FACULTY_ID | UNIVERSITY_APPROVAL
+  kind            String
+  /// The council or university that gives it.
+  body            String
+  /// Null while it is proposed and not yet given.
+  number          String?
+  /// Of a university's approval: FULL | TEMPORARY | CLOCK_HOUR
+  approvalType    String?
+  subject         String    @default("")
+  issuedOn        String?
+  /// The last day it holds; null: no end is written on it.
+  validUntil      String?
+  proposalSentOn  String?
+  /// The days the teacher's joining and leaving were entered on the council's own site.
+  portalJoinedOn  String?
+  portalLeftOn    String?
+  /// The letter: read by the teacher, the office and the principal (lib/files.ts).
+  fileId          String?
+  endedAt         DateTime?
+  endedReason     String?
+  updatedByUserId String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  school     School     @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  membership Membership @relation("TeacherCredentialOf", fields: [membershipId], references: [id], onDelete: Cascade)
+
+  /// Two partial unique indexes by hand (college_wave_two_staff): one standing row per number, one open proposal per body and subject.
+  @@index([schoolId, validUntil])
+  @@index([membershipId])
+  @@index([fileId])
 }
 
 /// A FACULTY MEMBER'S PUBLIC PROFILE (5 Oct 2026; integration decision 10): the
@@ -10650,6 +12627,11 @@ model IqacFile {
   uploadedByMembershipId String?
   createdAt              DateTime @default(now())
 
+  /// Typed, for a photograph of a college event (26 Dec 2026): the day it was taken (YYYY-MM-DD) and where. The picture's
+  /// own place and time stay removed on upload (decision 0002).
+  takenOn                String?
+  place                  String?
+
   school School @relation(fields: [schoolId], references: [id], onDelete: Cascade)
 
   @@index([schoolId, purpose])
@@ -10670,6 +12652,33 @@ model DisclosurePage {
   updatedAt    DateTime  @updatedAt
 
   school School @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+}
+
+/// A PAPER ON THE COLLEGE'S PUBLIC SHELF (26 Dec 2026): a PDF the office put under a heading and a year for anybody to
+/// open. The row's id is the lasting link. Taken down, it is closed to everybody outside, and the row stays.
+model PublicPaper {
+  id                String    @id @default(cuid())
+  schoolId          String
+  /// The college's slug, copied, as a signed-out reader cannot read the college's own row.
+  schoolSlug        String
+  /// PUBLIC_PAPER_HEADINGS
+  heading           String
+  /// The academic year by its first calendar year.
+  year              Int
+  title             String
+  /// The shelf's own upload, never another record's file.
+  fileId            String    @unique
+  publishedAt       DateTime  @default(now())
+  takenDownAt       DateTime?
+  takenDownByUserId String?
+  byUserId          String
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  school School @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+
+  @@index([schoolId, heading, year])
+  @@index([schoolSlug])
 }
 
 /// A LAB BATCH (stream records, 5 Oct 2026): part of a division that does its
@@ -10847,11 +12856,17 @@ model CorpsEnrolment {
   createdByUserId     String?
   createdAt           DateTime @default(now())
 
+  /// The number the scheme or the corps gave; one student's alone in the unit.
+  enrolmentNumber     String?
+  /// JSON { wing, rank, certificates: [{ code, on, number }] }: a cadet's wing and rank, and the certificates received.
+  detailJson          String?
+
   school  School     @relation(fields: [schoolId], references: [id], onDelete: Cascade)
   student Membership @relation("CorpsEnrolmentOf", fields: [studentMembershipId], references: [id], onDelete: Cascade)
 
   @@unique([corps, studentMembershipId])
   @@index([schoolId, corps])
+  @@unique([schoolId, corps, enrolmentNumber])
 }
 
 /// THE EXAM FLYING SQUAD'S VISIT to a paper's halls (5 Oct 2026, the EXAM_SQUAD duty): when, which hall, who went, whether anything was found and a note. A case of unfair means stays the exam cell's to enter (Malpractice).
@@ -12294,6 +14309,8 @@ model RegulatorNotice {
   year            Int
   opensOn         String
   closesOn        String
+  /// The last day with a late charge, where the notice gives one.
+  lateUntil       String?
   note            String   @default("")
   updatedByUserId String?
   createdAt       DateTime @default(now())
@@ -12333,6 +14350,12 @@ model CollegeApproval {
   createdByUserId   String
   createdAt         DateTime @default(now())
   updatedAt         DateTime @updatedAt
+
+  /// The head's declaration on an application (26 Dec 2026): who made it and when. An edit of the application empties both.
+  declaredByMembershipId String?
+  declaredAt        DateTime?
+  /// JSON [{ name, paidOn, reference }]: the days its fees were paid. Dates only; nothing is paid here.
+  feesJson          String?
 
   school School @relation(fields: [schoolId], references: [id], onDelete: Cascade)
   seats  CollegeApprovalSeat[]
@@ -12385,10 +14408,18 @@ model CollegeApprovalPoint {
   createdAt         DateTime @default(now())
   updatedAt         DateTime @updatedAt
 
+  /// A point under an award (26 Dec 2026): the programme it is of, as one letter awards several and each has its own
+  /// compliance report; the criterion of the board's report, the board's grade on it, and the day the action in `reply` was taken.
+  programmeId       String?
+  criterion         String?
+  grade             String?
+  actionOn          String?
+
   school   School                 @relation(fields: [schoolId], references: [id], onDelete: Cascade)
   approval CollegeApproval?       @relation(fields: [approvalId], references: [id], onDelete: Cascade)
   filing   CollegeFiling?         @relation(fields: [filingId], references: [id], onDelete: Cascade)
   visit    PeerTeamVisit?         @relation(fields: [visitId], references: [id], onDelete: Cascade)
+  programme Programme?            @relation(fields: [programmeId], references: [id], onDelete: SetNull)
   owner    Membership?            @relation("ApprovalPointOwner", fields: [ownerMembershipId], references: [id], onDelete: SetNull)
   follows  CollegeApprovalPoint?  @relation("ApprovalPointAttempts", fields: [followsId], references: [id], onDelete: SetNull)
   later    CollegeApprovalPoint[] @relation("ApprovalPointAttempts")
@@ -12396,6 +14427,31 @@ model CollegeApprovalPoint {
   @@index([schoolId, dueOn])
   @@index([ownerMembershipId])
   @@index([approvalId])
+  @@index([programmeId])
+}
+
+/// A date of the college's own, beside those of the councils' calendar, with the person who sees to it (26 Dec 2026).
+model CollegeDate {
+  id                String   @id @default(cuid())
+  schoolId          String
+  title             String
+  /// Who asks for it, one of APPROVAL_BODIES. Null: the college itself.
+  body              String?
+  dueOn             String
+  /// Any staff role. Empty once the person has left: the office is told.
+  ownerMembershipId String?
+  note              String   @default("")
+  doneOn            String?
+  createdByUserId   String
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  school School      @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  owner  Membership? @relation("CollegeDateOwner", fields: [ownerMembershipId], references: [id], onDelete: SetNull)
+
+  @@unique([schoolId, title, dueOn])
+  @@index([schoolId, dueOn])
+  @@index([ownerMembershipId])
 }
 
 /// A MEMBER OF A COMMITTEE, in place of Committee.membersJson for every kind but STUDENT_COUNCIL. An account that is confirmed, begun, not ended and not left is what opens a harassment or a ragging case: a duty, not a role. Written only by lib/committee-members.ts: the office picks, the principal confirms.

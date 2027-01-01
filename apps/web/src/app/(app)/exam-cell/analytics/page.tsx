@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ExamAnalytics, PassRateRow } from "@edulink/contracts";
+import { schoolZone } from "@/lib/school-zone";
 import { requireRole } from "@/lib/tenancy";
 import { institutionKindOf, isModuleOn } from "@/lib/modules";
 import { isCollegeKind } from "@/lib/institution";
@@ -68,7 +69,7 @@ function firstYearText(t: Translate, f: ExamAnalytics["firstYear"]): string {
 /** Pass rates from published results: by course, faculty and division for a term, the trend over sessions, and the first-year figures NBA asks for; the students by programme, gender and category, the grades, and a programme's rank list. */
 export default async function AnalyticsPage({ searchParams }: { searchParams: Promise<{ term?: string; programme?: string; semester?: string; page?: string }> }) {
   const ctx = await requireRole(...ANALYSIS_READERS);
-  const [t, locale, on, kind] = await Promise.all([getT(), getLocale(), isModuleOn(ctx.schoolId, "EXAMS"), institutionKindOf(ctx.schoolId)]);
+  const [t, locale, on, kind, zone] = await Promise.all([getT(), getLocale(), isModuleOn(ctx.schoolId, "EXAMS"), institutionKindOf(ctx.schoolId), schoolZone(ctx.schoolId)]);
   if (!on) return <CellOff t={t} college={isCollegeKind(kind)} />;
   const { term, programme, semester, page } = await searchParams;
   const a = await examAnalytics(ctx, term);
@@ -135,7 +136,7 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
           {a.trend.length === 0 ? <p className="text-fg-muted">{few ?? t("examCell.noPublished")}</p> : null}
           {a.trend.map((x) => (
             <p key={x.sessionId}>
-              {x.sessionName} · {day(x.publishedAt, locale)} · {x.appeared === 0 ? t("examCell.noPublished") : t("examCell.trendLine", { rate: x.passRatePercent, appeared: x.appeared })}
+              {x.sessionName} · {day(x.publishedAt, locale, zone)} · {x.appeared === 0 ? t("examCell.noPublished") : t("examCell.trendLine", { rate: x.passRatePercent, appeared: x.appeared })}
             </p>
           ))}
         </CardBody>

@@ -37,6 +37,8 @@ export const unfairWriteSchema = z
     fileId: z.string().min(1).max(200).nullable().optional(),
     stepId: cuid.optional(),
     reason: z.string().trim().max(300).default(""),
+    /** With STRIKE of a squad's visit: its words are right and it was another student, so the visit is offered again on the squad's desk. */
+    otherStudent: z.boolean().optional(),
     offenceCode: z.string().max(40).optional(),
     note: z.string().trim().max(1000).optional(),
     hold: caseHoldSchema.nullable().optional(),
@@ -109,6 +111,8 @@ export const unfairCaseSchema = z.object({
       enteredAt: iso,
       struck: z.object({ at: iso, by: z.string(), reason: z.string() }).nullable(),
       mayStrike: z.boolean(),
+      /** The words of a flying squad's visit, entered on a case that was open already. */
+      fromVisit: z.boolean().optional(),
     }),
   ),
 });

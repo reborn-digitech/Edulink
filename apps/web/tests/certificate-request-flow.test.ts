@@ -35,7 +35,7 @@ describe("the issue page's handoff from a request", () => {
   });
 
   it("the request being issued is left out of the queue, and the banner leads back to it (10 October 2026)", () => {
-    expect(page).toMatch(/<RequestQueue items=\{queue\.items\} pending=\{queue\.pending\} excludeId=\{request\.id\} \/>/);
+    expect(page).toMatch(/<RequestQueue items=\{queue\.items\} pending=\{queue\.pending\} excludeId=\{request\.id\} zone=\{zone\} \/>/);
     expect(page).toMatch(/data-testid="back-to-queue"/);
     expect(queue).toMatch(/items\.filter\(\(item\) => item\.id !== excludeId\)/);
   });

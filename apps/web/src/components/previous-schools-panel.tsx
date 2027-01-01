@@ -4,7 +4,7 @@ import type { PreviousSchoolsView } from "@edulink/contracts";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { TableScroll } from "@/components/ui/table-scroll";
-import { formatDateKey } from "@/lib/dates";
+import { dateKeyInZone, formatDateKey } from "@/lib/dates";
 import { getLocale, getT } from "@/lib/i18n/server";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
 
@@ -20,7 +20,7 @@ const REASON_KEY: Record<string, TranslationKey> = { TRANSFERRED: "tc.reasonTran
  * every section; the certificate opens on the TC page the family already
  * uses. Drawn only from what the server's clauses opened (previous-schools.ts).
  */
-export async function PreviousSchoolsPanel({ view }: { view: PreviousSchoolsView }) {
+export async function PreviousSchoolsPanel({ view, zones }: { view: PreviousSchoolsView; /** previousSchoolZones: each school left, by its own clock. */ zones: Map<string, string> }) {
   const t = await getT();
   const locale = await getLocale();
   const day = (iso: string) => formatDateKey(iso.slice(0, 10), { day: "numeric", month: "short", year: "numeric" }, locale);
@@ -36,7 +36,7 @@ export async function PreviousSchoolsPanel({ view }: { view: PreviousSchoolsView
             <section key={s.recordId} className="space-y-3" data-testid="previous-school">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="text-base font-semibold text-fg">{s.schoolName}</h3>
-                <Badge tone="neutral" size="sm">{t("ownerDecisions.leftOnReason", { date: day(s.leftAt), reason: REASON_KEY[s.reason] ? t(REASON_KEY[s.reason]!) : s.reason })}</Badge>
+                <Badge tone="neutral" size="sm">{t("ownerDecisions.leftOnReason", { date: day(dateKeyInZone(new Date(s.leftAt), zones.get(s.recordId) ?? "UTC")), reason: REASON_KEY[s.reason] ? t(REASON_KEY[s.reason]!) : s.reason })}</Badge>
               </div>
               <div className="rounded-[var(--radius-md)] border border-border bg-surface-muted p-3 text-sm">
                 <p className="font-medium text-fg">

@@ -17,7 +17,7 @@ export async function GET(request: Request) {
   }
 }
 
-/** POST /api/v1/academics/timetable — One weekly hour of an offering; a clash of faculty, room, division or student, or a room too small, is refused 409. */
+/** POST /api/v1/academics/timetable — One weekly hour of an offering, or of one laboratory batch with a room and a teacher of its own; a clash of faculty, room, division or student, or a room too small, is refused 409. */
 export async function POST(request: Request) {
   try {
     const ctx = await requireApiRoles("ADMIN");

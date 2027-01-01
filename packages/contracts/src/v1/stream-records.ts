@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { realDateKey } from "./calendar-keys";
-import { activityMoreSave, activityMoreView } from "./activity-detail";
+import { activityMoreSave, activityMoreView, listPagingSchema } from "./activity-detail";
 import { nbaTileFiguresSchema } from "./nba-report";
 import type { StreamCode } from "./streams";
 
@@ -222,6 +222,8 @@ export const practicalSheetSchema = z.object({
   students: z.array(z.object({ studentMembershipId: cuid, name: z.string(), rollNumber: z.number().int().nullable(), batchName: z.string().nullable() })),
   records: z.array(practicalRecordRowSchema),
   canWrite: z.boolean(),
+  /** Whose entries the reader may write, where that is not every student listed: a lab in-charge reads the whole class and writes for the batch they take. */
+  writeFor: z.array(cuid).optional(),
   canSign: z.boolean(),
 });
 export type PracticalSheet = z.infer<typeof practicalSheetSchema>;
@@ -461,6 +463,8 @@ export type CorpsDesk = z.infer<typeof corpsDeskSchema>;
 
 /** GET /api/v1/duties/research — the research dean's read. */
 export const researchDeskSchema = z.object({
+  /** The page of the register that `items` holds; every figure is of the whole register. */
+  paging: listPagingSchema.optional(),
   items: z.array(z.object({ id: cuid, kind: z.string(), title: z.string(), indexing: z.string(), year: z.number().int(), amountLakhs: z.number().nullable(), /** Every teacher of the entry, the first of them first. */ facultyName: z.string().nullable(), /** The exact kind where it is one that came later; `kind` is then the nearest old one. */ detailKind: z.string().optional(), /** Retracted that day: listed, and in no count. */ retractedOn: dateKey.nullable().optional() })),
   perFaculty: z.array(
     z.object({
@@ -490,7 +494,7 @@ export type ResearchDesk = z.infer<typeof researchDeskSchema>;
 /** GET /api/v1/duties/exam-squad — the flying squad's desk. */
 export const examSquadDeskSchema = z.object({
   papers: z.array(z.object({ scheduleId: cuid, sessionName: z.string(), courseCode: z.string(), courseName: z.string(), at: iso, durationMin: z.number().int(), halls: z.array(z.object({ id: cuid, name: z.string(), /** Who sits there, for a paper of today or the two days before: a visit that found something names the student. */ seats: z.array(z.object({ membershipId: cuid, seatNo: z.number().int(), name: z.string() })).optional() })), visits: z.number().int() })),
-  visits: z.array(z.object({ id: cuid, scheduleId: cuid, sessionId: cuid.optional(), courseCode: z.string(), hallName: z.string().nullable(), at: iso, byName: z.string(), members: z.string(), flagged: z.boolean(), note: z.string(), /** Cases opened from it. */ cases: z.number().int().optional(), /** Its words stand on a case the student had open already: on which, for whoever reads cases, and no number for the others. */ onCase: z.object({ numbers: z.array(z.string()) }).optional(), /** For the exam controller, whom a case can be opened against: a visit that found something and named nobody. */ seats: z.array(z.object({ membershipId: cuid, seatNo: z.number().int(), name: z.string() })).optional() })),
+  visits: z.array(z.object({ id: cuid, scheduleId: cuid, sessionId: cuid.optional(), courseCode: z.string(), hallName: z.string().nullable(), at: iso, byName: z.string(), members: z.string(), flagged: z.boolean(), note: z.string(), /** Cases opened from it. */ cases: z.number().int().optional(), /** Its words stand on a case the student had open already: on which, for whoever reads cases, and no number for the others. */ onCase: z.object({ numbers: z.array(z.string()) }).optional(), /** Its words were taken back as wrong, so it opens no case; the reason for whoever reads cases, null for the others. */ takenBack: z.object({ reason: z.string().nullable() }).optional(), /** For the exam controller, whom a case can be opened against: a visit that found something and named nobody. */ seats: z.array(z.object({ membershipId: cuid, seatNo: z.number().int(), name: z.string() })).optional() })),
   cases: z.array(z.object({ id: cuid, number: z.string().nullable().optional(), courseCode: z.string(), sessionName: z.string(), reportedOn: dateKey, studentName: z.string(), decided: z.boolean(), decision: z.string().nullable() })),
 });
 export type ExamSquadDesk = z.infer<typeof examSquadDeskSchema>;

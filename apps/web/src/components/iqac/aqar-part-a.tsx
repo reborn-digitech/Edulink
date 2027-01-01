@@ -1,5 +1,6 @@
 import type { ReactElement, ReactNode } from "react";
 import { AQAR_ANSWER_WORDS, AQAR_CONTRIBUTIONS, AQAR_LINK_ITEMS, AQAR_POLICY_HEADS, AQAR_POLICY_WORDS, NAAC_CRITERIA, wordsIn, type AqarPartA, type AqarView } from "@edulink/contracts";
+import { CaretDownIcon } from "@phosphor-icons/react/ssr";
 import type { Translate } from "@/lib/i18n/dictionary";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -69,7 +70,10 @@ export function AqarPartACards({ t, locale, view }: Props) {
           <Part t={t} view={view} part="cell" of={{ links: a.links, establishedOn: a.establishedOn, cellFunds: a.cellFunds, approvedBy: a.approvedBy }}>
             <div className="grid gap-3 sm:grid-cols-2">
               {AQAR_LINK_ITEMS.map((item) => <Box key={item} t={t} canEdit={canEdit}><TextField name={`link.${item}`} type="url" maxLength={500} label={tt(`iqac.aqarLink.${item.replace(/\W/g, "_")}`)} defaultValue={a.links?.[item] ?? ""} /></Box>)}
-              <Box t={t} canEdit={canEdit}><DateField name="establishedOn" label={t("iqac.aqarEstablished")} defaultValue={a.establishedOn ?? ""} /></Box>
+              <div className="space-y-1">
+                <Box t={t} canEdit={canEdit} said={!a.establishedOn && view.orderedOn ? day(view.orderedOn, locale) : undefined}><DateField name="establishedOn" label={t("iqac.aqarEstablished")} defaultValue={a.establishedOn ?? ""} /></Box>
+                {view.orderedOn && view.orderedOn !== a.establishedOn ? <p className="text-sm text-fg-muted">{t(a.establishedOn ? "iqac.aqarOrderDiffers" : "iqac.aqarOrderPrinted", { date: day(view.orderedOn, locale) })}</p> : null}
+              </div>
               <Box t={t} canEdit={canEdit} said={t(!a.cellFunds ? "iqac.aqarNotSaid" : a.cellFunds.received ? "iqac.answerYes" : "iqac.answerNo")}>
                 <SelectField name="received" label={t("iqac.aqarCellFunds")} defaultValue={a.cellFunds ? (a.cellFunds.received ? "YES" : "NO") : ""}>
                   <option value="">{t("iqac.aqarNotSaid")}</option>
@@ -173,10 +177,13 @@ export function AqarQuestionCards({ t, view }: Props) {
             const asked = view.questions.filter((q) => q.criterion === c.code);
             const open = asked.filter((q) => !q.value).length;
             return (
-              <details key={c.code} className="rounded-[var(--radius-md)] border border-border p-3" data-testid={`aqar-criterion-${c.code}`}>
+              <details key={c.code} className="group/line rounded-[var(--radius-md)] border border-border p-3" data-testid={`aqar-criterion-${c.code}`}>
                 <summary className="flex min-h-11 cursor-pointer flex-wrap items-center justify-between gap-2 text-sm font-medium">
                   <span>{t("iqac.aqarCriterion", { code: c.code, name: tt(`iqac.aqarCriterionName.${c.code}`) })}</span>
-                  <Badge tone={open ? "warn" : "ok"}>{open ? t("iqac.aqarOpen", { n: open, of: asked.length }) : t("iqac.aqarAllAnswered")}</Badge>
+                  <span className="flex items-center gap-2">
+                    <Badge tone={open ? "warn" : "ok"}>{open ? t("iqac.aqarOpen", { n: open, of: asked.length }) : t("iqac.aqarAllAnswered")}</Badge>
+                    <CaretDownIcon weight="bold" className="size-4 shrink-0 text-fg-muted transition-transform group-open/line:rotate-180" aria-hidden />
+                  </span>
                 </summary>
                 {view.canEdit ? (
                   <ActionForm action={saveYearlyReportAction} className="mt-3 space-y-4">

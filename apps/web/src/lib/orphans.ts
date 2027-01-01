@@ -109,17 +109,37 @@ export const FILE_REFERENCES = [
   "collegeApplication.documentsJson",
   "scholarshipClaim.documentsJson",
   "purchaseRecord.billFileId",
+  // The staff's part of the second wave (26 Dec 2026).
+  "teacherCredential.fileId",
+  "gratuityNomination.fileId",
+  "labourAgencyMonth.wagesProofFileId",
+  "labourAgencyMonth.insuranceProofFileId",
+  "feeProposal.interimFileId",
+  "feeProposal.orderFileId",
+  "yearAccount.fileId",
+  "serviceRequest.fileId",
   "attendanceCondonation.documentFileId",
   "courseFileItem.fileId",
   "studioSubmission.fileId",
   "offer.letterFileId",
+  "offer.joiningProofFileId", // proof that the student joined (26 Dec 2026)
+  "outsideJob.proofFileId", // a job found without a drive (26 Dec 2026)
   "internship.reportFileId",
   "internship.parentDeclarationFileId",
   "internship.certificateFileId", // the host's certificate (25 Dec 2026)
+  "project.reportFileId", // a students' project (26 Dec 2026)
+  "fieldPlacement.certificateFileId", // the agency's certificate (26 Dec 2026)
+  "studentAchievement.fileId", // an examination passed or an award won (26 Dec 2026)
+  "letter.fileId", // the office's letters (26 Dec 2026)
   "iqacFile.fileId",
   "caseStep.fileId", // the case desk (24 Dec 2026)
   "malpracticeStep.fileId", // an unfair-means case (25 Dec 2026)
+  "grievanceStep.fileId", // an ordinary complaint's step (26 Dec 2026)
+  "safetyEvent.fileId", // the safety register (26 Dec 2026)
+  "committeeReport.fileId", // a report a committee sent (26 Dec 2026)
+  "publicPaper.fileId", // the public shelf, a paper taken down included (26 Dec 2026)
   "conductCode.fileId", // the code of conduct (24 Dec 2026)
+  "activityPoint.fileId", // the proof of a claim for activity points (26 Dec 2026)
   "assignment.attachments",
   "post.media",
 ] as const;
@@ -156,6 +176,16 @@ const READERS: Record<FileReference, () => Promise<Claimed>> = {
   "scholarshipClaim.documentsJson": async () => (await db.scholarshipClaim.findMany({ where: { documentsJson: { contains: '"fileId"' } }, select: { schoolId: true, documentsJson: true } })).flatMap((r) => fileIdsInJson(r.documentsJson).map((fileId) => ({ fileId, schoolId: r.schoolId }))),
   // A purchase record's scanned bill (the INVENTORY module).
   "purchaseRecord.billFileId": async () => (await db.purchaseRecord.findMany({ where: { billFileId: { not: null } }, select: { schoolId: true, billFileId: true } })).map((r) => ({ fileId: r.billFileId, schoolId: r.schoolId })),
+  // The staff's part of the second wave (26 Dec 2026): a teacher's registration or approval, a gratuity nomination, an agency's
+  // monthly proofs, the fee authority's order, the auditor's paper, a photo of something broken. None of them is an IqacFile.
+  "teacherCredential.fileId": async () => (await db.teacherCredential.findMany({ where: { fileId: { not: null } }, select: { schoolId: true, fileId: true } })).map((r) => ({ fileId: r.fileId, schoolId: r.schoolId })),
+  "gratuityNomination.fileId": async () => (await db.gratuityNomination.findMany({ where: { fileId: { not: null } }, select: { schoolId: true, fileId: true } })).map((r) => ({ fileId: r.fileId, schoolId: r.schoolId })),
+  "labourAgencyMonth.wagesProofFileId": async () => (await db.labourAgencyMonth.findMany({ where: { wagesProofFileId: { not: null } }, select: { schoolId: true, wagesProofFileId: true } })).map((r) => ({ fileId: r.wagesProofFileId, schoolId: r.schoolId })),
+  "labourAgencyMonth.insuranceProofFileId": async () => (await db.labourAgencyMonth.findMany({ where: { insuranceProofFileId: { not: null } }, select: { schoolId: true, insuranceProofFileId: true } })).map((r) => ({ fileId: r.insuranceProofFileId, schoolId: r.schoolId })),
+  "feeProposal.interimFileId": async () => (await db.feeProposal.findMany({ where: { interimFileId: { not: null } }, select: { schoolId: true, interimFileId: true } })).map((r) => ({ fileId: r.interimFileId, schoolId: r.schoolId })),
+  "feeProposal.orderFileId": async () => (await db.feeProposal.findMany({ where: { orderFileId: { not: null } }, select: { schoolId: true, orderFileId: true } })).map((r) => ({ fileId: r.orderFileId, schoolId: r.schoolId })),
+  "yearAccount.fileId": async () => (await db.yearAccount.findMany({ where: { fileId: { not: null } }, select: { schoolId: true, fileId: true } })).map((r) => ({ fileId: r.fileId, schoolId: r.schoolId })),
+  "serviceRequest.fileId": async () => (await db.serviceRequest.findMany({ where: { fileId: { not: null } }, select: { schoolId: true, fileId: true } })).map((r) => ({ fileId: r.fileId, schoolId: r.schoolId })),
   // A condonation's document and a course file's resources (the college's academics, 4 Oct 2026).
   "attendanceCondonation.documentFileId": async () => (await db.attendanceCondonation.findMany({ where: { documentFileId: { not: null } }, select: { schoolId: true, documentFileId: true } })).map((r) => ({ fileId: r.documentFileId, schoolId: r.schoolId })),
   "courseFileItem.fileId": async () => (await db.courseFileItem.findMany({ where: { fileId: { not: null } }, select: { schoolId: true, fileId: true } })).map((r) => ({ fileId: r.fileId, schoolId: r.schoolId })),
@@ -166,12 +196,24 @@ const READERS: Record<FileReference, () => Promise<Claimed>> = {
   "internship.reportFileId": async () => (await db.internship.findMany({ where: { reportFileId: { not: null } }, select: { schoolId: true, reportFileId: true } })).map((r) => ({ fileId: r.reportFileId, schoolId: r.schoolId })),
   "internship.parentDeclarationFileId": async () => (await db.internship.findMany({ where: { parentDeclarationFileId: { not: null } }, select: { schoolId: true, parentDeclarationFileId: true } })).map((r) => ({ fileId: r.parentDeclarationFileId, schoolId: r.schoolId })),
   "internship.certificateFileId": async () => (await db.internship.findMany({ where: { certificateFileId: { not: null } }, select: { schoolId: true, certificateFileId: true } })).map((r) => ({ fileId: r.certificateFileId, schoolId: r.schoolId })),
+  "offer.joiningProofFileId": async () => (await db.offer.findMany({ where: { joiningProofFileId: { not: null } }, select: { schoolId: true, joiningProofFileId: true } })).map((r) => ({ fileId: r.joiningProofFileId, schoolId: r.schoolId })),
+  "outsideJob.proofFileId": async () => (await db.outsideJob.findMany({ where: { proofFileId: { not: null } }, select: { schoolId: true, proofFileId: true } })).map((r) => ({ fileId: r.proofFileId, schoolId: r.schoolId })),
+  "project.reportFileId": async () => (await db.project.findMany({ where: { reportFileId: { not: null } }, select: { schoolId: true, reportFileId: true } })).map((r) => ({ fileId: r.reportFileId, schoolId: r.schoolId })),
+  "fieldPlacement.certificateFileId": async () => (await db.fieldPlacement.findMany({ where: { certificateFileId: { not: null } }, select: { schoolId: true, certificateFileId: true } })).map((r) => ({ fileId: r.certificateFileId, schoolId: r.schoolId })),
+  "studentAchievement.fileId": async () => (await db.studentAchievement.findMany({ where: { fileId: { not: null } }, select: { schoolId: true, fileId: true } })).map((r) => ({ fileId: r.fileId, schoolId: r.schoolId })),
+  "letter.fileId": async () => (await db.letter.findMany({ where: { fileId: { not: null } }, select: { schoolId: true, fileId: true } })).map((r) => ({ fileId: r.fileId, schoolId: r.schoolId })),
   "iqacFile.fileId": async () => (await db.iqacFile.findMany({ select: { schoolId: true, fileId: true } })).map((r) => ({ fileId: r.fileId, schoolId: r.schoolId })),
   // A paper on a step of a harassment, ragging or discipline case: never an IqacFile. Its table answers only inside the case desk's lock, on this connection too.
   "caseStep.fileId": async () => forCaseDesk(async () => (await db.caseStep.findMany({ where: { fileId: { not: null } }, select: { schoolId: true, fileId: true } })).map((r) => ({ fileId: r.fileId, schoolId: r.schoolId }))),
   // A paper on a step of an unfair-means case: never an IqacFile either.
   "malpracticeStep.fileId": async () => (await db.malpracticeStep.findMany({ where: { fileId: { not: null } }, select: { schoolId: true, fileId: true } })).map((r) => ({ fileId: r.fileId, schoolId: r.schoolId })),
+  // Papers opened at their own record's door alone (26 Dec 2026), never an IqacFile.
+  "grievanceStep.fileId": async () => (await db.grievanceStep.findMany({ where: { fileId: { not: null } }, select: { schoolId: true, fileId: true } })).map((r) => ({ fileId: r.fileId, schoolId: r.schoolId })),
+  "safetyEvent.fileId": async () => (await db.safetyEvent.findMany({ where: { fileId: { not: null } }, select: { schoolId: true, fileId: true } })).map((r) => ({ fileId: r.fileId, schoolId: r.schoolId })),
+  "committeeReport.fileId": async () => (await db.committeeReport.findMany({ where: { fileId: { not: null } }, select: { schoolId: true, fileId: true } })).map((r) => ({ fileId: r.fileId, schoolId: r.schoolId })),
+  "publicPaper.fileId": async () => (await db.publicPaper.findMany({ select: { schoolId: true, fileId: true } })).map((r) => ({ fileId: r.fileId, schoolId: r.schoolId })),
   "conductCode.fileId": async () => (await db.conductCode.findMany({ where: { fileId: { not: null } }, select: { schoolId: true, fileId: true } })).map((r) => ({ fileId: r.fileId, schoolId: r.schoolId })),
+  "activityPoint.fileId": async () => (await db.activityPoint.findMany({ where: { fileId: { not: null } }, select: { schoolId: true, fileId: true } })).map((r) => ({ fileId: r.fileId, schoolId: r.schoolId })),
   "assignment.attachments": async () => (await db.assignment.findMany({ select: { schoolId: true, attachments: true } })).flatMap((r) => readAttachments(r.attachments).map((a) => ({ fileId: a.fileId, schoolId: r.schoolId }))),
   "post.media": async () => (await db.post.findMany({ select: { schoolId: true, media: true } })).flatMap((r) => readMedia(r.media).map((m) => ({ fileId: m.fileId, schoolId: r.schoolId }))),
 };

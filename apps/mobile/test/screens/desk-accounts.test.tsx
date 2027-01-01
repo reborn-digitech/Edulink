@@ -34,6 +34,38 @@ describe("the fee structures on the phone (the parity batch, 10 Oct 2026)", () =
   });
 });
 
+describe("a fee above the amount the authority approved (MONEY-16)", () => {
+  const approval = { approvedPaise: 9_000_000, approvedOn: "2026-06-20", toSession: 2026, comparedPaise: 11_000_000, abovePaise: 2_000_000, ended: false, reason: null, waits: true, version: "v1" };
+  const structure = { id: "s1", name: "ZZ BTech year 1", programmeId: "p1", yearOfStudy: 1, category: "OPEN", approvalRef: "ZZ/FRA/16", published: false, totalPaise: 11_000_000, terms: [], lateFeeSlabs: [], students: 0, approval };
+  const open = (role: RoleCode, answer: () => ReturnType<typeof json> = () => json({ id: "s1", published: true })) =>
+    mountStaff(<FeeStructuresScreen />, role, { "GET /api/v1/accounts/fee-structures": () => json({ year: { id: "y1", name: "2026–27" }, structures: [structure] }), "POST /api/v1/accounts/fee-structures/s1/above": answer }, { me: atCollege(role) });
+
+  it("the principal reads by how much, writes the reason and it is published", async () => {
+    const { calls } = await open("PRINCIPAL");
+    expect(await screen.findByText("Approved ₹90,000 a year; tuition and development here ₹1,10,000.")).toBeTruthy();
+    expect(screen.getByText("₹20,000 above the order. Not published: it waits for the principal's reason.")).toBeTruthy();
+    await fireEvent.changeText(screen.getByLabelText("Why the fee is above the order"), "short");
+    await fireEvent.press(screen.getByRole("button", { name: "Save the reason and publish" }));
+    expect(await screen.findByText("Write the reason in at least ten letters.")).toBeTruthy();
+    await fireEvent.changeText(screen.getByLabelText("Why the fee is above the order"), "ZZ the revised order is awaited");
+    await fireEvent.press(screen.getByRole("button", { name: "Save the reason and publish" }));
+    await waitFor(() => expect(calls().find((c) => c.line === "POST /api/v1/accounts/fee-structures/s1/above")?.body).toEqual({ reason: "ZZ the revised order is awaited", version: "v1" }));
+    expect(await screen.findByText("The reason is saved, and the structure is published.")).toBeTruthy();
+  });
+
+  it("the accounts desk reads that it waits and has no box to write in", async () => {
+    await open("ACCOUNTS");
+    expect(await screen.findByText(/above the order/)).toBeTruthy();
+    expect(screen.queryByLabelText("Why the fee is above the order")).toBeNull();
+  });
+
+  it("one of another year is listed under its year's name, with the principal's box", async () => {
+    await mountStaff(<FeeStructuresScreen />, "PRINCIPAL", { "GET /api/v1/accounts/fee-structures": () => json({ year: { id: "y1", name: "2026–27" }, structures: [], waitingInOtherYears: [{ ...structure, yearName: "2027–28" }] }) }, { me: atCollege("PRINCIPAL") });
+    expect(await screen.findByText(/^2027–28 · /)).toBeTruthy();
+    expect(screen.getByLabelText("Why the fee is above the order")).toBeTruthy();
+  });
+});
+
 describe("one of a thing is said as one (OFP-19)", () => {
   it("one student on a structure and a late fee after one day", async () => {
     const structure = { id: "s1", name: "ZZ BSc year 1 open", programmeId: "p1", yearOfStudy: 1, category: "OPEN", approvalRef: null, published: true, totalPaise: 100, terms: [], lateFeeSlabs: [{ afterDays: 1, paise: 50_000 }], students: 1 };
@@ -217,6 +249,12 @@ describe("the accounts home and the look-up lead to the desk's own screens", () 
     const shown = await mountStaff(<AccountsHomeScreen />, "ACCOUNTS", { "GET /api/v1/accounts/overview": () => json(overview(2_000_000)) }, { me: atCollege("ACCOUNTS") });
     expect(await screen.findByText("Demanded and Collected include refundable deposits: ₹20,000 asked for and ₹10,000 of it paid.")).toBeTruthy();
     expect(shown.calls().length).toBeGreaterThan(0);
+  });
+
+  it("the home says how much of it is the university's money (EXTRA-M16)", async () => {
+    const overview = { year: { id: "y1", name: "2026–27" }, collection: [], defaulters: [], receivableAgeing: [], incomeExpense: { feesCollectedPaise: 0, scholarshipsDisbursedPaise: 0, purchasesPaise: 0, payrollGrossPaise: 0 }, universityInFees: { demandedPaise: 4_700_000, collectedPaise: 3_525_000 }, pendingConcessions: 0 };
+    await mountStaff(<AccountsHomeScreen />, "ACCOUNTS", { "GET /api/v1/accounts/overview": () => json(overview) }, { me: atCollege("ACCOUNTS") });
+    expect(await screen.findByText("Demanded and Collected include the university's money: ₹47,000 asked for and ₹35,250 of it paid.")).toBeTruthy();
   });
 
   it("a defaulter's day is named and written as a day, and one concession waits (OFP-15, OFP-19)", async () => {

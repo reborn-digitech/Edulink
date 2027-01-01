@@ -7,9 +7,10 @@ import type { TranslationKey } from "@edulink/i18n";
 import { Button, Card, Empty, Failed, Loading, Row, Screen } from "@/components";
 import { api } from "@/lib/api";
 import { unwrap } from "@/lib/query";
-import { useT } from "@/lib/i18n";
+import { useLocale, useT } from "@/lib/i18n";
 import { useRole, useSession } from "@/lib/session";
 import { Notice } from "../staff/shared";
+import { dayOf } from "./words";
 
 /**
  * A college's e-resources on the phone (campaign 2026-10-04, G-3), the web's
@@ -21,6 +22,7 @@ import { Notice } from "../staff/shared";
  */
 export function EResourcesScreen() {
   const t = useT();
+  const { locale } = useLocale();
   const router = useRouter();
   const session = useSession();
   const role = useRole();
@@ -47,6 +49,15 @@ export function EResourcesScreen() {
     );
   }
   const items = list.data?.items ?? [];
+  // The college's membership of it, which the desk's readers alone are sent (CAMPUS-29).
+  const standingOf = ({ membership: m }: (typeof items)[number]): string | null => {
+    const day = (k: string | null) => (k ? dayOf(k, locale) : "");
+    if (!m) return null;
+    if (m.runs) return m.runs.renewedUntil ? t("library.termRENEWED", { until: day(m.runs.until), renewed: day(m.runs.renewedUntil) }) : t("library.termAGAIN", { until: day(m.runs.until), from: day(m.runs.againFrom) });
+    if (m.standing === "ENDED") return t("library.termENDED", { until: day(m.validUntil) });
+    if (m.standing === "RUNNING") return t("library.termRUNNING", { until: day(m.validUntil) });
+    return m.standing === "COMING" ? t("library.termCOMING", { from: day(m.validFrom) }) : t("library.termNOT_SAID");
+  };
   return (
     <Screen title={t("collegeOffice.eResourcesTitle")} description={t("collegeOffice.eResourcesIntro")} refreshing={list.isRefetching} onRefresh={() => void list.refetch()}>
       {error ? <Notice text={error} tone="danger" /> : null}
@@ -60,7 +71,7 @@ export function EResourcesScreen() {
               key={e.id}
               icon="globe"
               title={e.name}
-              caption={desk ? `${t(`collegeOffice.ekind${e.kind}` as TranslationKey)} · ${t("deskParity.eResourceOpens", { count: e.clicks })}` : t(`collegeOffice.ekind${e.kind}` as TranslationKey)}
+              caption={desk ? [t(`collegeOffice.ekind${e.kind}` as TranslationKey), t("deskParity.eResourceOpens", { count: e.clicks }), standingOf(e)].filter(Boolean).join(" · ") : t(`collegeOffice.ekind${e.kind}` as TranslationKey)}
               right={<Button label={t("collegeOffice.eResourceOpen")} accessibilityLabel={t("collegeOffice.eResourceOpenLabel", { name: e.name })} variant="secondary" disabled={open.isPending} onPress={() => open.mutate(e.id)} />}
             />
           ))}

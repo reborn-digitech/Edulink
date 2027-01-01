@@ -145,4 +145,15 @@ describe("the TPO's soft-skills training", () => {
     await waitFor(() => expect(calls().some((c) => c.line === "POST /api/v1/placement/trainings/tr1/sessions/se1/attendance")).toBe(true));
     expect(calls().find((c) => c.line === "POST /api/v1/placement/trainings/tr1/sessions/se1/attendance")?.body).toEqual({ marks: [{ studentMembershipId: "m2", present: false }] });
   });
+
+  it("S24: the cell's list comes a page at a time, with the count, and the next page is asked for", async () => {
+    const one = { ...summary({ mine: null, canEnrol: false }), id: "tr1" };
+    const page = (n: number) => json({ trainings: [{ ...one, id: `tr${n}`, title: `ZZ Page ${n}` }], studentsCompleted: 1, canEdit: true, open: 40, paging: { page: n, pages: 2, from: n === 1 ? 1 : 51, to: n === 1 ? 50 : 51, total: 51 } });
+    const { calls } = await mountStaff(<SoftSkillsScreen />, "TPO", { "GET /api/v1/placement/trainings": ({ url }) => page(Number(url.searchParams.get("page") ?? 1)) }, { me: atCollege("TPO") });
+    expect(await screen.findByText("ZZ Page 1")).toBeTruthy();
+    expect(screen.getByText(/^1.50 of 51 · /)).toBeTruthy();
+    await fireEvent.press(screen.getByRole("button", { name: "Next" }));
+    expect(await screen.findByText("ZZ Page 2")).toBeTruthy();
+    expect(calls().map((c) => c.line)).toContain("GET /api/v1/placement/trainings?page=2");
+  });
 });

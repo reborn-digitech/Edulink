@@ -278,7 +278,7 @@ export default async function ReportPage({
         <p>
           {t("reportView.generatedOn", {
             school: report.school.name,
-            date: formatDate(report.generatedAt),
+            date: formatDate(report.generatedAt, report.school.timezone),
           })}
         </p>
         <p className="mt-0.5">

@@ -14,7 +14,7 @@ type Tx = typeof db;
  *
  * Read from two places: the locked total of the class a run reads (`locks`) with its agreed corrections taken back one by
  * one, which also knows a total that no file had brought yet, and those of the term's other class that the student has
- * left since, as the university may have been sent that one's list; and the versions of the mark that a correction replaced in
+ * left since, as the university may have been sent that one's list, also where the correction was agreed to in the new class; and the versions of the mark that a correction replaced in
  * this session, for a result that keeps to an earlier class. The caller holds the session's row, as whoever agrees to a
  * correction takes it first.
  */
@@ -23,7 +23,7 @@ export async function totalsBeforeCorrection(tx: Tx, at: { schoolId: string; ses
   const agreed = await tx.internalCorrection.findMany({
     where: { schoolId: at.schoolId, status: "AGREED", studentMembershipId: { in: [...studentIds] }, offering: { courseId: { in: [...courseIds] } } },
     orderBy: [{ decidedAt: "desc" }, { id: "desc" }],
-    select: { studentMembershipId: true, componentId: true, offeringId: true, fromTenths: true, decidedAt: true, offering: { select: { courseId: true } } },
+    select: { studentMembershipId: true, componentId: true, offeringId: true, fromTenths: true, decidedAt: true, offering: { select: { courseId: true, termId: true } } },
   });
   if (!agreed.length) return out;
   const students = [...new Set(agreed.map((x) => x.studentMembershipId))];
@@ -44,8 +44,17 @@ export async function totalsBeforeCorrection(tx: Tx, at: { schoolId: string; ses
   /** The student's total as a run reads it now, with the term of its class. */
   const standing = (key: SittingKey, studentMembershipId: string, courseId: string) => {
     const of = classes.find((k) => k.offering.courseId === courseId && locks.get(key)?.lockedAt.getTime() === k.lockedAt.getTime() && totalsIn.get(k.offeringId)!.some((x) => x.studentMembershipId === studentMembershipId));
-    return of && { termId: of.termId, milli: totalsIn.get(of.offeringId)!.find((x) => x.studentMembershipId === studentMembershipId)!.totalHundredths * 10 };
+    return of && { termId: of.termId, offeringId: of.offeringId, milli: totalsIn.get(of.offeringId)!.find((x) => x.studentMembershipId === studentMembershipId)!.totalHundredths * 10 };
   };
+  // Corrected in the class the student moved to: the total of the one they left is the former one.
+  for (const k of classes) {
+    for (const { studentMembershipId, totalHundredths } of totalsIn.get(k.offeringId)!) {
+      const key = sittingKey({ studentMembershipId, courseId: k.offering.courseId });
+      if (!agreed.some((x) => x.studentMembershipId === studentMembershipId && x.offering.courseId === k.offering.courseId && x.offering.termId === k.termId && x.offeringId !== k.offeringId && x.decidedAt! >= k.lockedAt)) continue;
+      const now = standing(key, studentMembershipId, k.offering.courseId);
+      if (now && now.termId === k.termId && now.offeringId !== k.offeringId) keep(key, totalHundredths * 10, now.milli);
+    }
+  }
   for (const k of classes.filter((x) => agreed.some((a) => a.offeringId === x.offeringId))) {
     const { courseId, components, course, registrations } = k.offering;
     const totals = totalsIn.get(k.offeringId)!;

@@ -136,14 +136,31 @@ export async function releaseResult(ctx: ActiveContext, sessionId: string, input
 }
 
 /**
+ * THE REASON A STUDENT IS TOLD, a code, or null: ask the exam cell. Until a notice or a hearing of the case has been put to
+ * them, nobody has told the student of an open case of unfair means, and this is not where they learn of it. A record that
+ * is being checked is said the same way, so that no reason given does not itself say which it is.
+ */
+export async function reasonsTold(schoolId: string, held: readonly { sessionId: string; studentMembershipId: string; reasonCode: string }[]): Promise<(h: { sessionId: string; studentMembershipId: string; reasonCode: string }) => WithheldReason | null> {
+  const open = held.filter((h) => h.reasonCode === "UNFAIR_MEANS_OPEN");
+  const { toldOfCase } = await import("./exam-unfair");
+  const told = open.length ? await toldOfCase(db, schoolId, open.map((h) => h.sessionId), open.map((h) => h.studentMembershipId)) : new Set<string>();
+  return (h) => {
+    const reason = withheldReasonSchema.parse(h.reasonCode);
+    if (reason === "RECORD_CHECK") return null;
+    return reason === "UNFAIR_MEANS_OPEN" && !told.has(`${h.sessionId}|${h.studentMembershipId}`) ? null : reason;
+  };
+}
+
+/**
  * The examinations whose results are out without this student's: it was held back, and stands so or was released and
  * waits for the corrected result. Nothing is said before the others' results are out. The reason, a code and never the
- * note, is the student's own to read.
+ * note, is the student's own to read, where it may be told (reasonsTold).
  */
 export async function myHeldResults(schoolId: string, studentMembershipId: string, own: boolean): Promise<NonNullable<MyExams["heldBack"]>> {
-  const rows = await db.examWithheld.findMany({ where: { schoolId, studentMembershipId, session: { runs: { some: { status: "PUBLISHED" } } } }, orderBy: { createdAt: "desc" }, distinct: ["sessionId"], select: { sessionId: true, reasonCode: true, releasedAt: true, session: { select: { name: true, runs: { where: { status: "PUBLISHED" }, select: { computedAt: true } } } } } });
+  const rows = await db.examWithheld.findMany({ where: { schoolId, studentMembershipId, session: { runs: { some: { status: "PUBLISHED" } } } }, orderBy: { createdAt: "desc" }, distinct: ["sessionId"], select: { sessionId: true, studentMembershipId: true, reasonCode: true, releasedAt: true, session: { select: { name: true, runs: { where: { status: "PUBLISHED" }, select: { computedAt: true } } } } } });
+  const told = await reasonsTold(schoolId, own ? rows : []);
   // Released before the published run was worked out: the result is in it.
   return rows
     .filter((r) => r.releasedAt === null || r.session.runs.every((run) => run.computedAt < r.releasedAt!))
-    .map((r) => ({ sessionId: r.sessionId, sessionName: r.session.name, reason: own && r.releasedAt === null ? withheldReasonSchema.parse(r.reasonCode) : null, released: r.releasedAt !== null }));
+    .map((r) => ({ sessionId: r.sessionId, sessionName: r.session.name, reason: own && r.releasedAt === null ? told(r) : null, released: r.releasedAt !== null }));
 }

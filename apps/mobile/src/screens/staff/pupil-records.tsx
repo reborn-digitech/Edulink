@@ -8,10 +8,9 @@ import { api } from "@/lib/api";
 import { unwrap } from "@/lib/query";
 import { useLocale, useT } from "@/lib/i18n";
 import { useTheme } from "@/lib/theme";
-import { Pill, Tabs } from "../family/shared";
+import { formatDayOf, Pill, Tabs } from "../family/shared";
 import { fieldList, useOfficeRecordChanges } from "../shared/pupil-record";
-import { formatDateKey } from "./shared";
-import { useCollege } from "@/lib/institution";
+import { useCollege, useZone } from "@/lib/institution";
 import { useSessionIfAny } from "@/lib/session";
 
 const PATH = "/api/v1/office/pupil-records";
@@ -43,6 +42,7 @@ export function PupilRecords() {
   const router = useRouter();
   const qc = useQueryClient();
   const { locale } = useLocale();
+  const zone = useZone();
   // At a checked school a third filter opens the list of every pupil whose record holds a PEN that is not on their account
   // (decision 0013), and the notice sent at the check opens the screen on it; the list is drawn at a checked school alone.
   const session = useSessionIfAny();
@@ -180,9 +180,9 @@ export function PupilRecords() {
             d.rows.map((row) => {
               const complete = row.missing.length === 0;
               const when = row.familyFilledAt
-                ? t("pupilRecord.filledOn", { date: formatDateKey(row.familyFilledAt.slice(0, 10), locale, { day: "numeric", month: "short", year: "numeric" }) })
+                ? t("pupilRecord.filledOn", { date: formatDayOf(row.familyFilledAt, locale, zone) })
                 : row.requestedAt
-                  ? t("pupilRecord.askedOn", { date: formatDateKey(row.requestedAt.slice(0, 10), locale, { day: "numeric", month: "short", year: "numeric" }) })
+                  ? t("pupilRecord.askedOn", { date: formatDayOf(row.requestedAt, locale, zone) })
                   : t("pupilRecord.neverAsked");
               return (
                 <Card key={row.studentMembershipId} title={row.studentName} action={complete ? <Pill label={t("pupilRecord.complete")} tone="ok" /> : <Pill label={t("pupilRecord.incomplete", { count: row.missing.length })} tone="warn" />}>

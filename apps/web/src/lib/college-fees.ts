@@ -1,4 +1,5 @@
 import "server-only";
+import type { Prisma } from "@prisma/client";
 import { SCHOLARSHIP_ELIGIBLE_HEAD_KINDS, scholarshipTerms, type CollegeCategory, type ScholarshipFacts, type ScholarshipHead, type ScholarshipScheme, type StudentLedger } from "@edulink/contracts";
 import { db } from "./db";
 import { AccessError } from "./access-error";
@@ -9,7 +10,8 @@ import { notify } from "./notify";
 import { readJson, writeJson } from "./json";
 import { todayKey } from "./dates";
 import { currentAcademicYear } from "./academic-year";
-import { anyTakenBack, assignPlansAs, CONCESSION_LIMIT_DEFAULT_PAISE, createStructure, creditOf, creditsOn, creditTerm, dateToDay, dayToDate, liveConcessions, owedIfTakenBack, publishStructure, regenerateDemands, type CreditTerm, type DemandLine, type KeptTerm } from "./fees";
+import { anyTakenBack, assignPlansAs, CONCESSION_LIMIT_DEFAULT_PAISE, createStructure, creditOf, creditsOn, creditTerm, dateToDay, dayToDate, liveConcessions, owedIfTakenBack, regenerateDemands, type CreditTerm, type DemandLine, type KeptTerm } from "./fees";
+import { approvalOf, checkedOrder, settleNewStructure, type FeeApproval, type FeeOrder } from "./fee-approval";
 import { campusDesk, collegeDesk, collegeStudent, MONEY_READ, MONEY_WRITE, nameOf, officeUserIds, scholarshipFactsOf, SCHOOL_MONEY_WRITE, standingOf, yearKeyOf } from "./college-office";
 import { feeWays } from "./fees-payments";
 import { assertGuardianAccess } from "./tenancy";
@@ -63,19 +65,20 @@ type Slab = { afterDays: number; paise: number };
 export async function listCollegeStructures(ctx: ActiveContext, academicYearId?: string) {
   const d = await collegeDesk(ctx, MONEY_READ);
   const year = academicYearId ? await db.academicYear.findFirst({ where: { id: academicYearId, schoolId: d.schoolId }, select: { id: true, name: true } }) : await currentAcademicYear(d.schoolId);
-  if (!year) return { structures: [], year: null };
-  const rows = await db.feeStructure.findMany({
-    where: { schoolId: d.schoolId, academicYearId: year.id, programmeId: { not: null }, archivedAt: null },
-    orderBy: [{ programmeId: "asc" }, { yearOfStudy: "asc" }, { category: "asc" }],
-    include: { instalments: { orderBy: { sortOrder: "asc" }, include: { lines: { select: { amountPaise: true } } } }, _count: { select: { plans: true } } },
-  });
-  return {
-    year: { id: year.id, name: year.name },
-    structures: rows.map((s) => {
+  const read = async (where: Prisma.FeeStructureWhereInput) => {
+    const rows = await db.feeStructure.findMany({
+      where: { schoolId: d.schoolId, programmeId: { not: null }, archivedAt: null, ...where },
+      orderBy: [{ year: { startDate: "desc" } }, { programmeId: "asc" }, { yearOfStudy: "asc" }, { category: "asc" }, { id: "asc" }],
+      include: { year: { select: { name: true, startDate: true } }, instalments: { orderBy: { sortOrder: "asc" }, include: { lines: { select: { amountPaise: true, head: { select: { kind: true } } } } } }, _count: { select: { plans: true } } },
+    });
+    return rows.map((s) => {
       const terms = s.instalments.map((i) => ({ label: i.label, dueDateKey: dateToDay(i.dueDate), totalPaise: i.lines.reduce((a, l) => a + l.amountPaise, 0) }));
-      return { id: s.id, name: s.name, programmeId: s.programmeId!, yearOfStudy: s.yearOfStudy ?? 1, category: s.category as CollegeCategory, approvalRef: s.approvalRef, published: Boolean(s.publishedAt), totalPaise: terms.reduce((a, t) => a + t.totalPaise, 0), terms, lateFeeSlabs: readJson<Slab[]>(s.lateFeeSlabsJson, []), students: s._count.plans };
-    }),
+      return { yearName: s.year.name, id: s.id, name: s.name, programmeId: s.programmeId!, yearOfStudy: s.yearOfStudy ?? 1, category: s.category as CollegeCategory, approvalRef: s.approvalRef, published: Boolean(s.publishedAt), totalPaise: terms.reduce((a, t) => a + t.totalPaise, 0), terms, lateFeeSlabs: readJson<Slab[]>(s.lateFeeSlabsJson, []), students: s._count.plans, approval: approvalOf(s) };
+    });
   };
+  // An order that comes after its year is over can show an excess there: it waits for the principal beside this year's.
+  const [structures, others] = await Promise.all([year ? read({ academicYearId: year.id }) : [], read({ ...(year ? { academicYearId: { not: year.id } } : {}), approvedPaise: { not: null }, excessReason: null })]);
+  return { year: year ? { id: year.id, name: year.name } : null, structures, waitingInOtherYears: others.filter((s) => s.approval.waits) };
 }
 
 /**
@@ -83,12 +86,13 @@ export async function listCollegeStructures(ctx: ActiveContext, academicYearId?:
  * category and academic year (a second for the same four is refused — a
  * change after publishing is a new year's structure or an archived one
  * replaced). Written through the fee module and published at once, since an
- * approved fee is not a draft.
+ * approved fee is not a draft; one whose tuition and development are above the
+ * amount of the authority's order waits for the principal's reason (fee-approval.ts).
  */
 export async function createCollegeStructure(
   ctx: ActiveContext,
-  input: { academicYearId?: string; programmeId: string; yearOfStudy: number; category: CollegeCategory; approvalRef: string; name: string; terms: { label: string; dueDateKey: string; lines: { headId: string; amountPaise: number }[] }[]; lateFeeSlabs: Slab[] },
-): Promise<{ id: string }> {
+  input: { academicYearId?: string; programmeId: string; yearOfStudy: number; category: CollegeCategory; name: string; terms: { label: string; dueDateKey: string; lines: { headId: string; amountPaise: number }[] }[]; lateFeeSlabs: Slab[] } & FeeOrder,
+): Promise<{ id: string; published: boolean; approval: FeeApproval }> {
   const d = await collegeDesk(ctx, MONEY_WRITE);
   const programme = await db.programme.findFirst({ where: { id: input.programmeId, schoolId: d.schoolId }, select: { id: true } });
   if (!programme) throw new AccessError("collegeOffice.refuseProgramme");
@@ -96,12 +100,12 @@ export async function createCollegeStructure(
   if (!year) throw new AccessError("fees.refuseNoYear");
   const clash = await db.feeStructure.findFirst({ where: { schoolId: d.schoolId, academicYearId: year.id, programmeId: input.programmeId, yearOfStudy: input.yearOfStudy, category: input.category, archivedAt: null }, select: { id: true } });
   if (clash) throw new AccessError("collegeOffice.refuseStructureExists");
+  const order = await checkedOrder(d.schoolId, input);
   const slabs = [...input.lateFeeSlabs].sort((a, b) => a.afterDays - b.afterDays);
   const id = await createStructure(ctx, { academicYearId: year.id, name: input.name, gradeLevel: null, instalments: input.terms });
-  await db.feeStructure.update({ where: { id }, data: { programmeId: input.programmeId, yearOfStudy: input.yearOfStudy, category: input.category, approvalRef: input.approvalRef.trim(), lateFeeSlabsJson: writeJson(slabs) } });
-  await publishStructure(ctx, id);
-  await audit({ schoolId: d.schoolId, actorUserId: d.userId, action: "college.fees.structure", targetType: "FeeStructure", targetId: id, meta: { programmeId: input.programmeId, yearOfStudy: input.yearOfStudy, category: input.category } });
-  return { id };
+  const approval = await settleNewStructure(d, id, year.id, { ...order, programmeId: input.programmeId, yearOfStudy: input.yearOfStudy, category: input.category, lateFeeSlabsJson: writeJson(slabs) });
+  await audit({ schoolId: d.schoolId, actorUserId: d.userId, action: "college.fees.structure", targetType: "FeeStructure", targetId: id, meta: { programmeId: input.programmeId, yearOfStudy: input.yearOfStudy, category: input.category, approvedPaise: order.approvedPaise, comparedPaise: approval.comparedPaise, published: !approval.waits } });
+  return { id, published: !approval.waits, approval };
 }
 
 /** The late fee a demand overdue by `days` carries under the structure's slabs: the highest slab reached. */

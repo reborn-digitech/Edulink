@@ -75,3 +75,9 @@ export const activityMoreView = {
 
 /** One academic year of a register or of a unit, by the year it begins in: 2025 for 2025-26. */
 export const activityYearQuerySchema = z.object({ year: z.coerce.number().int().min(2000).max(2100).optional() });
+/** A page of a long list; left out, the first. */
+export const listPageQuerySchema = z.object({ page: z.coerce.number().int().min(1).max(10_000).optional() });
+export const activityListQuerySchema = activityYearQuerySchema.extend(listPageQuerySchema.shape);
+/** Which rows a page holds, counted from 1 over the whole list. The figures beside such a list are always of all its rows. */
+export const listPagingSchema = z.object({ page: z.number().int(), pages: z.number().int(), from: z.number().int(), to: z.number().int(), total: z.number().int() });
+export type ListPaging = z.infer<typeof listPagingSchema>;

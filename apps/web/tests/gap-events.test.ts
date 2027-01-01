@@ -408,7 +408,8 @@ it("the register says how many older activities it does not show, and shows them
   const cell = await person(s, "Lister", "IQAC");
   await db.activity.createMany({ data: Array.from({ length: 503 }, (_, i) => ({ schoolId: s, kind: "EXTENSION", title: `ZZ ${i}`, at: i < 3 ? "2019-07-01" : "2026-08-01" })) });
   const all = await iqac.listActivities(as(cell));
-  expect([all.items.length, all.notShown, all.years]).toEqual([500, 3, [2026, 2019]]);
+  expect([all.items.length, all.notShown, all.years]).toEqual([50, 453, [2026, 2019]]);
+  expect(all.paging).toEqual({ page: 1, pages: 11, from: 1, to: 50, total: 503 });
   const old = await iqac.listActivities(as(cell), 2019);
   expect([old.items.length, old.notShown]).toEqual([3, 0]);
   await db.iqacFile.createMany({ data: Array.from({ length: 205 }, (_, i) => ({ schoolId: s, fileId: `${randomUUID()}.pdf`, title: `ZZ Paper ${i}`, purpose: "ACTIVITY", uploadedByUserId: cell.userId, createdAt: new Date(Date.UTC(2026, 7, 1, 0, 0, i)) })) });

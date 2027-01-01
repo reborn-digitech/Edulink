@@ -33,6 +33,7 @@ export function DocumentList({
   missing,
   canUpload,
   verifiedAt,
+  zone,
 }: {
   applicationId: string;
   documents: CycleDocument[];
@@ -40,6 +41,8 @@ export function DocumentList({
   missing: string[];
   canUpload: boolean;
   verifiedAt: string | null;
+  /** The institution's time zone: an upload past midnight there is that day's. */
+  zone: string;
 }) {
   const t = useT();
   const nameOf = (key: string) =>
@@ -54,7 +57,7 @@ export function DocumentList({
       {verifiedAt ? (
         <p className="text-sm font-medium text-ok">
           {t("admissions.verifiedOn", {
-            date: formatDate(new Date(verifiedAt)),
+            date: formatDate(new Date(verifiedAt), zone),
           })}
         </p>
       ) : missing.length > 0 ? (
@@ -79,6 +82,7 @@ export function DocumentList({
             doc={doc}
             file={attached.find((a) => a.key === doc.key) ?? null}
             canUpload={canUpload}
+            zone={zone}
           />
         ))}
         {orphaned.map((file) => (
@@ -88,6 +92,7 @@ export function DocumentList({
             doc={{ key: file.key, name: file.key, required: false }}
             file={file}
             canUpload={false}
+            zone={zone}
           />
         ))}
       </ul>
@@ -103,11 +108,13 @@ function DocumentRow({
   doc,
   file,
   canUpload,
+  zone,
 }: {
   applicationId: string;
   doc: CycleDocument;
   file: Attached | null;
   canUpload: boolean;
+  zone: string;
 }) {
   const t = useT();
   const router = useRouter();
@@ -158,7 +165,7 @@ function DocumentRow({
             <span>{formatBytes(file.size)}</span>
             <span>
               {t("admissions.uploadedOn", {
-                date: formatDate(new Date(file.uploadedAt)),
+                date: formatDate(new Date(file.uploadedAt), zone),
               })}
             </span>
             <a

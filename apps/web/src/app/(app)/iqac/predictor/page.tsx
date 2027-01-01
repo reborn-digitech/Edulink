@@ -1,3 +1,4 @@
+import { QUALITY_REVIEW_KIND } from "@edulink/contracts";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { requireRole } from "@/lib/tenancy";
@@ -23,6 +24,7 @@ import { EnteredFigures } from "@/components/iqac/entered-figures";
 import { EnteredOptions } from "@/components/iqac/entered-options";
 import { OpenHashTarget } from "@/components/ui/open-hash-target";
 import { naacInsights } from "@/lib/iqac-insights";
+import { schoolZone } from "@/lib/school-zone";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
@@ -70,8 +72,8 @@ export default async function PredictorPage({ searchParams }: { searchParams: Pr
   const [research, activities, meetings] = p.canEdit
     ? await Promise.all([
         db.researchItem.findMany({ where: { schoolId: ctx.schoolId, retractedOn: null }, orderBy: { createdAt: "desc" }, take: 30, select: { id: true, title: true } }),
-        db.activity.findMany({ where: { schoolId: ctx.schoolId }, orderBy: { at: "desc" }, take: 30, select: { id: true, title: true, at: true } }),
-        db.committeeMeeting.findMany({ where: { schoolId: ctx.schoolId }, orderBy: { at: "desc" }, take: 30, select: { id: true, at: true, committee: { select: { name: true } } } }),
+        db.activity.findMany({ where: { schoolId: ctx.schoolId, kind: { not: QUALITY_REVIEW_KIND } }, orderBy: { at: "desc" }, take: 30, select: { id: true, title: true, at: true } }),
+        db.committeeMeeting.findMany({ where: { schoolId: ctx.schoolId, state: null }, orderBy: { at: "desc" }, take: 30, select: { id: true, at: true, committee: { select: { name: true } } } }),
       ])
     : [[], [], []];
   const rows: EvidenceOption[] = [...research.map((r) => ({ v: `ResearchItem:${r.id}`, l: r.title })), ...activities.map((a) => ({ v: `Activity:${a.id}`, l: `${a.title} (${day(a.at, locale)})` })), ...meetings.map((m) => ({ v: `CommitteeMeeting:${m.id}`, l: `${m.committee.name} (${day(m.at, locale)})` }))];
@@ -88,7 +90,7 @@ export default async function PredictorPage({ searchParams }: { searchParams: Pr
       {p.cycle.status === "OPEN" ? null : settings}
 
       {/* Actionable insights (5 Oct 2026): the way to the next band, ranked, each with where the change is made. */}
-      {insights ? <NaacInsightsSection t={t} insights={insights} role={ctx.role} locale={locale} back={back} canRecompute={p.canEdit} simulatorHref={`/iqac/simulator?cycle=${cycleId}`} /> : null}
+      {insights ? <NaacInsightsSection t={t} insights={insights} role={ctx.role} locale={locale} zone={await schoolZone(ctx.schoolId)} back={back} canRecompute={p.canEdit} simulatorHref={`/iqac/simulator?cycle=${cycleId}`} /> : null}
 
       {p.records ? (
         <Card data-testid="own-manual-records">

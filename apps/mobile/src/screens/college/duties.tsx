@@ -1,16 +1,20 @@
+import { useState } from "react";
 import { View } from "react-native";
 import { useRouter } from "expo-router";
 import { useQuery } from "@tanstack/react-query";
-import { antiRaggingRegisterSchema, type DutyCode, type SchoolModuleCode } from "@edulink/contracts";
+import { antiRaggingRegisterSchema, antiRaggingRoundsSchema, type AntiRaggingRegister, type DutyCode, type SchoolModuleCode } from "@edulink/contracts";
 import type { TranslationKey } from "@edulink/i18n";
-import { Button, Card, Empty, Failed, Loading, Row, Screen, Stat, Text } from "@/components";
+import { Button, Card, Empty, Failed, Loading, Row, Screen, ShowMore, Stat, Text } from "@/components";
 import { api } from "@/lib/api";
 import { unwrap } from "@/lib/query";
 import { useT } from "@/lib/i18n";
+import { useZone } from "@/lib/institution";
 import { usePrivateScreen } from "@/lib/private-screen";
 import { useSession } from "@/lib/session";
 import { useTheme } from "@/lib/theme";
 import { formatDate } from "@/lib/dates";
+import { Notice } from "../staff/shared";
+import { RoundLog, roundWhere } from "./round-log";
 
 /**
  * A COLLEGE TEACHER'S DUTIES ON THE PHONE (5 Oct 2026). /api/v1/me's `duties`
@@ -76,7 +80,8 @@ const STATUS_KEY: Record<string, TranslationKey> = {
  * The anti-ragging register on the phone, the web's /duties/anti-ragging:
  * GET /api/v1/duties/anti-ragging, which the gate opens to a FACULTY or HOD
  * holding ANTI_RAGGING_SQUAD (and the office and the head). The squad's
- * rounds, the complaints by state and due day without their words, the
+ * rounds of every place, one logged where the person stands (29 Dec 2026;
+ * a correction is made on the web), the complaints by state and due day without their words, the
  * committee.
  */
 export function AntiRaggingScreen() {
@@ -87,11 +92,26 @@ export function AntiRaggingScreen() {
   const router = useRouter();
   const session = useSession();
   const me = session.status === "signed-in" ? session.me : null;
+  const zone = useZone();
   const holds = me?.active.role === "ADMIN" || me?.active.role === "PRINCIPAL" || (me?.duties ?? []).includes("ANTI_RAGGING_SQUAD");
+  // A member of the anti-ragging committee without the duty is told of a finding, and reads the rounds alone at their own door.
+  const seated = !holds && (me?.committeeSeats ?? []).includes("ANTI_RAGGING");
+  const [logging, setLogging] = useState(false);
+  const [notice, setNotice] = useState<{ tone: "ok" | "danger"; text: string } | null>(null);
   const on = (me?.modules ?? []).includes("IQAC");
   const register = useQuery({ queryKey: ["duties", "anti-ragging"], enabled: holds && on, queryFn: async () => antiRaggingRegisterSchema.parse(unwrap(await api().get("/api/v1/duties/anti-ragging"))) });
+  const seatRounds = useQuery({ queryKey: ["duties", "anti-ragging", "rounds"], enabled: seated && on, queryFn: async () => antiRaggingRoundsSchema.parse(unwrap(await api().get("/api/v1/duties/anti-ragging/rounds"))) });
   const home = <Button label={t("nav.more")} variant="secondary" onPress={() => router.push("/(app)/more" as never)} />;
-  if (!holds) {
+  const roundsCard = (rounds: AntiRaggingRegister["rounds"], total: number) => (
+    <Card title={t("duties.antiRagging.roundsTitle")}>
+      {rounds.length === 0 ? <Text tone="muted">{t("duties.antiRagging.roundsNoneBody")}</Text> : null}
+      {total > rounds.length ? <Text variant="sm" tone="muted">{t("duties.antiRagging.roundsAll", { shown: rounds.length, total })}</Text> : null}
+      <ShowMore items={rounds}>
+        {(page) => page.map((round) => <Row key={round.id} title={`${roundWhere(round, t)} · ${formatDate(round.at, zone)}`} caption={[round.members, round.flagged ? t("duties.antiRagging.flagged") : t("duties.antiRagging.nothingFound"), round.note].filter(Boolean).join(" · ")} />)}
+      </ShowMore>
+    </Card>
+  );
+  if (!holds && !seated) {
     return (
       <Screen title={t("duties.antiRagging.title")}>
         <Empty icon="shield" title={t("duties.antiRagging.title")} body={t("duties.refuseNoDuty")} action={home} />
@@ -102,6 +122,16 @@ export function AntiRaggingScreen() {
     return (
       <Screen title={t("duties.antiRagging.title")}>
         <Empty icon="puzzle" title={t("duties.antiRagging.title")} body={t("duties.moduleOff")} action={home} />
+      </Screen>
+    );
+  }
+  if (seated) {
+    return (
+      <Screen title={t("duties.antiRagging.title")} refreshing={seatRounds.isRefetching} onRefresh={() => void seatRounds.refetch()}>
+        {seatRounds.isPending ? <Loading /> : null}
+        {seatRounds.isError ? <Failed message={seatRounds.error.message} onRetry={() => void seatRounds.refetch()} /> : null}
+        {seatRounds.data?.items.length === 0 ? <Empty icon="shield" title={t("duties.antiRagging.roundsNone")} body={t("duties.antiRagging.roundsNoneBody")} action={home} /> : null}
+        {seatRounds.data?.items.length ? roundsCard(seatRounds.data.items, seatRounds.data.total) : null}
       </Screen>
     );
   }
@@ -118,18 +148,14 @@ export function AntiRaggingScreen() {
             <Stat label={t("duties.antiRagging.statOpen")} value={r.summary.open} tone={r.summary.open ? "warn" : "ok"} />
             <Stat label={t("duties.antiRagging.statOverdue")} value={r.summary.overdue} tone={r.summary.overdue ? "danger" : "ok"} />
           </View>
-          <Card title={t("duties.antiRagging.roundsTitle")}>
-            {!r.hostelOn ? <Text tone="muted">{t("duties.antiRagging.noHostel")}</Text> : null}
-            {r.hostelOn && r.rounds.length === 0 ? <Text tone="muted">{t("duties.antiRagging.roundsNoneBody")}</Text> : null}
-            {r.summary.rounds30 > r.rounds.length ? <Text variant="sm" tone="muted">{t("duties.antiRagging.roundsShown", { shown: r.rounds.length })}</Text> : null}
-            {r.rounds.map((round) => (
-              <Row key={round.id} title={`${round.hostelName} · ${formatDate(round.at)}`} caption={[round.members, round.flagged ? t("duties.antiRagging.flagged") : t("duties.antiRagging.nothingFound")].join(" · ")} />
-            ))}
-          </Card>
+          {notice ? <Notice text={notice.text} tone={notice.tone} /> : null}
+          {r.log && !logging ? <Button label={t("deskParity.squadLog")} onPress={() => setLogging(true)} /> : null}
+          {r.log && logging ? <RoundLog send={async (body) => unwrap(await api().post("/api/v1/duties/anti-ragging/rounds", body))} hostels={r.log.hostels} places={r.log.places} me={r.log.me} refresh={["duties", "anti-ragging"]} onDone={setNotice} onClose={() => setLogging(false)} /> : null}
+          {roundsCard(r.rounds, r.roundsTotal ?? r.rounds.length)}
           <Card title={t("duties.antiRagging.complaintsTitle")}>
             {r.complaints.length === 0 ? <Text tone="muted">{t("duties.antiRagging.complaintsNoneBody")}</Text> : null}
             {r.complaints.map((c) => (
-              <Row key={c.id} title={t("duties.antiRagging.complaintLine", { filed: c.filedOn, due: c.dueOn })} caption={[t(STATUS_KEY[c.status]!), c.overdue ? t("duties.antiRagging.overdue") : null].filter(Boolean).join(" · ")} />
+              <Row key={c.id} title={t("duties.antiRagging.complaintLine", { filed: formatDate(c.filedOn), due: formatDate(c.dueOn) })} caption={[t(STATUS_KEY[c.status]!), c.overdue ? t("duties.antiRagging.overdue") : null].filter(Boolean).join(" · ")} />
             ))}
           </Card>
           <Card title={t("duties.antiRagging.committeeTitle")}>

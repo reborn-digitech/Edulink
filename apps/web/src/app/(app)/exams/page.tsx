@@ -10,7 +10,8 @@ import { listContexts } from "@/lib/session";
 import { studentsGuardianMaySee } from "@/lib/student-consent";
 import { ExamMarksCards } from "@/components/exams/exam-marks";
 import { EXAM_KIND_KEY, EXAM_KINDS, type ExamKind } from "@/lib/constants";
-import { formatDateKey, todayKey } from "@/lib/dates";
+import { dateKeyInZone, formatDateKey, todayKey } from "@/lib/dates";
+import { schoolZone } from "@/lib/school-zone";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/states";
 import { TabBar } from "@/components/ui/tabs";
@@ -60,11 +61,11 @@ export default async function ExamsPage({
 
   /* Report cards: a pupil's own, or each child's — named per child only when
    * there is more than one. Staff get the classes whose cards they may build. */
-  let cards: { name: string | null; rows: CardRow[] }[] = [];
+  let cards: { name: string | null; zone: string; rows: CardRow[] }[] = [];
   // The adults at a college who have not let this guardian see their results: neither their marks nor their cards are here.
   let notShared: { id: string; name: string }[] = [];
   if (session.role === "STUDENT") {
-    cards = [{ name: null, rows: await myCards(session) }];
+    cards = [{ name: null, zone: await schoolZone(session.schoolId), rows: await myCards(session) }];
   } else if (session.role === "PARENT") {
     const { children } = await listContexts(session.user.id);
     const open = new Set(await studentsGuardianMaySee(children.map((c) => c.studentMembershipId), "RESULTS", session.user.id));
@@ -72,6 +73,7 @@ export default async function ExamsPage({
     cards = await Promise.all(
       children.filter((c) => open.has(c.studentMembershipId)).map(async (child) => ({
         name: children.length > 1 ? child.name : null,
+        zone: await schoolZone(child.schoolId),
         rows: (await cardsForChild(session, child.studentMembershipId)).filter((c) => c.status === "PUBLISHED"),
       })),
     );
@@ -296,7 +298,7 @@ export default async function ExamsPage({
                               <span className="block truncate text-sm font-medium text-fg">{card.title}</span>
                               {card.publishedAt && (
                                 <span className="block text-xs text-fg-muted">
-                                  {formatDateKey(card.publishedAt.toISOString().slice(0, 10), undefined, locale)}
+                                  {formatDateKey(dateKeyInZone(card.publishedAt, group.zone), undefined, locale)}
                                 </span>
                               )}
                             </span>

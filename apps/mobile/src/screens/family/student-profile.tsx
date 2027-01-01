@@ -15,6 +15,7 @@ import { useTheme } from "@/lib/theme";
 import { useRole, useSessionIfAny } from "@/lib/session";
 import { formatDateKey, formatInstant, Note, Pill } from "./shared";
 import { MyDataCard } from "./settings";
+import { useCollege } from "@/lib/institution";
 import { featuresOf } from "@/lib/nav";
 
 type Profile = z.infer<typeof familyStudentProfileSchema>;
@@ -36,6 +37,7 @@ export function StudentProfile() {
   usePrivateScreen();
   const t = useT();
   const role = useRole();
+  const college = useCollege();
   const router = useRouter();
   const query = useQuery({
     queryKey: ["family", "student", "profile"],
@@ -80,7 +82,7 @@ export function StudentProfile() {
             </Card>
           ) : null}
           <Badges profile={d} />
-          <MyDataCard body={t("exports.myDataBody")} items={[{ id: "me", label: t("exports.download"), path: "/api/v1/family/export", fileName: `relay-export-${d.preferredName ?? d.name}.json` }]} />
+          <MyDataCard body={t(college ? "exports.collegeDataBody" : "exports.myDataBody")} items={[{ id: "me", label: t("exports.download"), path: "/api/v1/family/export", fileName: `relay-export-${d.preferredName ?? d.name}` }]} />
         </>
       ) : null}
     </Screen>

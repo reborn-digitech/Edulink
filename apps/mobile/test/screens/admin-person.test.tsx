@@ -98,6 +98,46 @@ describe("a member of staff, from the directory", () => {
   });
 });
 
+describe("S22: what a member of a college's staff still guides", () => {
+  const GUIDE = { membershipId: "m2", name: "ZZ Guide", role: "FACULTY", left: "", leavingOn: "" };
+  const line = "Students they still guide: internships 2, projects 1.";
+  const cell = "The placement cell names another guide for each internship.";
+  const head = "The head of the department names another guide for each project, on the projects page.";
+  it("is counted beside the leaving form, and once a leaving is kept the screen says who names another", async () => {
+    const at = (p: typeof GUIDE) => mount(p, { "GET /api/v1/admin/people": () => directory([{ ...rowFor(p), guiding: { internships: 2, projects: 1 } }]) });
+    await at(GUIDE);
+    expect(await screen.findByText(line)).toBeTruthy();
+    await screen.unmount();
+    await at({ ...GUIDE, leavingOn: "2027-01-31" });
+    expect(await screen.findByText(`${line} ${cell} ${head}`)).toBeTruthy();
+    await screen.unmount();
+    // Of a kind there is none of, nobody is named.
+    await mount({ ...GUIDE, leavingOn: "2027-01-31" }, { "GET /api/v1/admin/people": () => directory([{ ...rowFor({ ...GUIDE, leavingOn: "2027-01-31" }), guiding: { internships: 0, projects: 1 } }]) });
+    expect(await screen.findByText(`Students they still guide: internships 0, projects 1. ${head}`)).toBeTruthy();
+    await screen.unmount();
+    await mount(GUIDE);
+    expect(await screen.findByText("Record ZZ Guide's leaving")).toBeTruthy();
+    expect(screen.queryByText(/still guide/)).toBeNull();
+  });
+});
+
+describe("A20: the classes still in the name of a teacher who leaves", () => {
+  const RAO = { membershipId: "m2", name: "ZZ Rao", role: "FACULTY", left: "", leavingOn: "" };
+  const line = "Classes still in their name: courses 2, laboratory batches 1, other weekly hours 0.";
+  it("are counted beside the leaving form, and once a leaving is kept the screen says where another teacher is named", async () => {
+    const at = (p: typeof RAO) => mount(p, { "GET /api/v1/admin/people": () => directory([{ ...rowFor(p), teaching: { courses: 2, batches: 1, hours: 0 } }]) });
+    await at(RAO);
+    expect(await screen.findByText(line)).toBeTruthy();
+    await screen.unmount();
+    await at({ ...RAO, leavingOn: "2027-01-31" });
+    expect(await screen.findByText(`${line} The office names another teacher: for a course under “Offerings and load”, for a batch or an hour under “Timetable”.`)).toBeTruthy();
+    await screen.unmount();
+    await mount(RAO);
+    expect(await screen.findByText("Record ZZ Rao's leaving")).toBeTruthy();
+    expect(screen.queryByText(/still in their name/)).toBeNull();
+  });
+});
+
 describe("TA-046: a member of staff's leaving", () => {
   const TEACHER = { membershipId: "m2", name: "ZZ Teacher", role: "TEACHER", left: "", leavingOn: "" };
   const STAFF_LEAVING = "/api/v1/admin/people/m2/staff-leaving";

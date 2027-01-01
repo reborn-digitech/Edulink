@@ -5,7 +5,7 @@ import type { LibraryFine, LibraryLoan, LibraryReservation, LibraryTitleRow } fr
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/states";
-import { formatDateKey } from "@/lib/dates";
+import { dateKeyInZone, formatDateKey } from "@/lib/dates";
 import type { Translate, TranslationKey } from "@/lib/i18n/dictionary";
 import { isProductSentence } from "@/lib/i18n/product-sentence";
 import { cancelReservationAction, renewAction, reserveAction, settleFineAction, waiveFineAction } from "@/app/(app)/library/actions";
@@ -22,9 +22,9 @@ import { ActionForm } from "@/components/ui/action-form";
 
 export const FINE_REASON_KEY: Record<LibraryFine["reason"], TranslationKey> = { OVERDUE: "library.reasonOVERDUE", DAMAGE: "library.reasonDAMAGE", LOST: "library.reasonLOST" };
 export const FINE_STATUS_KEY: Record<LibraryFine["status"], TranslationKey> = { DUE: "library.fineDUE", PAID: "library.finePAID", WAIVED: "library.fineWAIVED" };
-export const COPY_STATUS_KEY: Record<"AVAILABLE" | "ISSUED" | "LOST" | "WITHDRAWN" | "REPAIR", TranslationKey> = { AVAILABLE: "library.copyAVAILABLE", ISSUED: "library.copyISSUED", LOST: "library.copyLOST", WITHDRAWN: "library.copyWITHDRAWN", REPAIR: "library.copyREPAIR" };
 export const LANGUAGE_KEY: Record<LibraryTitleRow["language"], TranslationKey> = { EN: "library.langEN", HI: "library.langHI", MR: "library.langMR", SA: "library.langSA", UR: "library.langUR", OTHER: "library.langOTHER" };
-export const CATEGORY_KEY: Record<LibraryTitleRow["category"], TranslationKey> = { GENERAL: "library.catGENERAL", FICTION: "library.catFICTION", NON_FICTION: "library.catNON_FICTION", REFERENCE: "library.catREFERENCE", TEXTBOOK: "library.catTEXTBOOK", PERIODICAL: "library.catPERIODICAL", CHILDREN: "library.catCHILDREN" };
+
+export { CATEGORY_KEY, COPY_STATUS_KEY } from "@/lib/library-words";
 
 export const day = (key: string, locale: string) => formatDateKey(key, { day: "numeric", month: "short", year: "numeric" }, locale);
 export const money = (paise: number, locale: string) => formatPaise(paise, locale as Locale);
@@ -52,7 +52,7 @@ function Hidden({ fields }: { fields: Record<string, string | undefined> }) {
   );
 }
 
-export function LoanList({ loans, t, locale, back, title, desk, showMember }: { loans: LibraryLoan[]; t: Translate; locale: string; back: string; title: string; desk: boolean; showMember: boolean }) {
+export function LoanList({ loans, t, locale, zone, back, title, desk, showMember }: { loans: LibraryLoan[]; t: Translate; locale: string; zone: string; back: string; title: string; desk: boolean; showMember: boolean }) {
   return (
     <Card>
       <CardHeader icon={<BookOpenIcon weight="duotone" className="size-5" />} title={title} />
@@ -69,7 +69,7 @@ export function LoanList({ loans, t, locale, back, title, desk, showMember }: { 
                   </p>
                   <p className="mt-0.5 text-xs text-fg-muted">
                     {showMember ? `${l.memberName}${l.className ? ` (${l.className})` : ""} · ` : ""}
-                    {l.returnedAt ? t("library.returnedOn", { date: day(l.returnedAt.slice(0, 10), locale) }) : t("library.dueOn", { date: day(l.dueOn, locale) })}
+                    {l.returnedAt ? t("library.returnedOn", { date: day(dateKeyInZone(new Date(l.returnedAt), zone), locale) }) : t("library.dueOn", { date: day(l.dueOn, locale) })}
                     {l.overdueDays > 0 ? ` · ${(l.overdueDays === 1 ? t("library.daysLateOne", { days: 1 }) : t("library.daysLate", { days: l.overdueDays }))}` : ""}
                     {l.renewedCount > 0 ? ` · ${(l.renewedCount === 1 ? t("library.renewedTimesOne", { count: 1 }) : t("library.renewedTimes", { count: l.renewedCount }))}` : ""}
                   </p>

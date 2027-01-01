@@ -1,4 +1,4 @@
-import { examActionResultSchema, examScheduleSaveSchema } from "@edulink/contracts";
+import { examScheduleSavedSchema, examScheduleSaveSchema } from "@edulink/contracts";
 import { requireApiRoles } from "@/lib/api-roles";
 import { saveSchedule } from "@/lib/exam-cell";
 import { apiInvalid, ok, readJson } from "@/lib/api-v1";
@@ -14,7 +14,7 @@ export async function POST(request: Request, { params }: Params) {
     const parsed = examScheduleSaveSchema.safeParse(await readJson(request));
     if (!parsed.success) return apiInvalid(parsed);
     const b = parsed.data;
-    return ok(examActionResultSchema.parse(await saveSchedule(ctx, p.sessionId, b)));
+    return ok(examScheduleSavedSchema.parse(await saveSchedule(ctx, p.sessionId, b)));
   } catch (error) {
     return moduleFailure(error, "api/v1/exam-cell/sessions/[sessionId]/schedule");
   }

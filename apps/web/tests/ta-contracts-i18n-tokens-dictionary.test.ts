@@ -76,11 +76,13 @@ const COUNTED = /\{(?!(?:name|school|title|term|subject|service|role|module|host
  * their form for one, and then the two "{taken} of {seats} seats taken" lines of a one-to-one theirs: 397; 395 since 16 December 2026, when the free-offer rule's two counted sentences
  * (gigs.freeDutyFirst, gigs.gateDutyOwed) left the dictionary; 344 since 23 December 2026, when the lines of
  * the college desks, the duties' desks, the principal's page and the ratio of students to faculty became a label and its
- * number; 342 since 24 December 2026, when the mentor's line (academics.mentorLine) and notice (academics.notifyMentorBody) had their form for one. The cap
+ * number; 342 since 24 December 2026, when the mentor's line (academics.mentorLine) and notice (academics.notifyMentorBody) had their form for one; 338 since 30 December 2026, when the answers of
+ * a survey (iqac.responsesLine), the members of a committee (iqac.membersCount) and the students of a register
+ * (academics.registerTitle) had theirs. The cap
  * is the true count, not a margin: tests/ta-decision-332-counted-at-one.test.ts fails when it is not, so a sentence
  * given its form for one lowers it in the same change.
  */
-const COUNTED_WITHOUT_ONE_CEILING = 341;
+const COUNTED_WITHOUT_ONE_CEILING = 338;
 
 describe("TA-332: a counted English sentence reads correctly at one", () => {
   it("TA-332: the operator's due line, the teacher's pupils and the bulk removal each have a sentence for one", () => {

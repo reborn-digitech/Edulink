@@ -5,6 +5,7 @@ import { ConfirmSubmit } from "@/components/ui/confirm-submit";
 import { Badge } from "@/components/ui/badge";
 import { SelectField } from "@/components/ui/field";
 import { EmptyState } from "@/components/ui/states";
+import type { ListPaging } from "@edulink/contracts";
 import type { Translate } from "@/lib/i18n/dictionary";
 import type { Locale } from "@/lib/i18n/locales";
 import { checkResearchAction, removeActivityAction, removeResearchAction } from "@/app/(app)/iqac/actions";
@@ -12,6 +13,7 @@ import { ChangeLink, EditBox } from "@/components/academics/entry-edit";
 import { TableScroll } from "@/components/ui/table-scroll";
 import { ResearchForm, type ResearchEntry } from "./research-form";
 import { day, keyed } from "./parts";
+import { ListPager, addressOf } from "@/components/list-pager";
 import { ActionForm } from "@/components/ui/action-form";
 import { ActivityForm, ActivityMore, closedWords, daysLine, type RegisterActivity } from "./activity-form";
 
@@ -22,10 +24,13 @@ import { ActivityForm, ActivityMore, closedWords, daysLine, type RegisterActivit
  */
 
 type ResearchRow = ResearchEntry & { facultyName: string | null; fileId: string | null; mine: boolean; activities?: number; checkedOn?: string | null; canEdit?: boolean; canRemove?: boolean };
-type ResearchList = { items: ResearchRow[]; perTeacher: { teachers: number; publications: number; books: number; fromYear: number | null; toYear: number | null }; scope: string; /** Agreements with no activity under them, which NAAC does not count. */ agreementsNotCounted?: number; canCheck?: boolean; notChecked?: number; retracted?: number; patentYears?: { year: number; filed: number; published: number; granted: number }[]; citations?: { source: string; papers: number; count: number; hIndex: number }[] };
+/** Where the two registers of one page stand: the research page, the activities' page and their year. */
+export type RegisterPlace = { page?: number; list?: number; year?: number };
+type ResearchList = { items: ResearchRow[]; paging: ListPaging; perTeacher: { teachers: number; publications: number; books: number; fromYear: number | null; toYear: number | null }; scope: string; /** Agreements with no activity under them, which NAAC does not count. */ agreementsNotCounted?: number; canCheck?: boolean; notChecked?: number; retracted?: number; patentYears?: { year: number; filed: number; published: number; granted: number }[]; citations?: { source: string; papers: number; count: number; hIndex: number }[] };
 
-export function ResearchRegister({ t, back, register, teachers, me, edit, canAdd = true, locale, today }: { t: Translate; back: string; register: ResearchList; /** Everybody an entry may name. */ teachers: { id: string; name: string }[]; /** The caller's own membership, which a teacher's entry begins with. */ me: string; /** The entry being corrected, `?edit=`. */ edit?: string; canAdd?: boolean; locale: string; /** The college's own day, by which an agreement is in force or has ended. */ today: string }) {
+export function ResearchRegister({ t, back: path, place, register, teachers, me, edit, canAdd = true, locale, today }: { t: Translate; back: string; place: RegisterPlace; register: ResearchList; /** Everybody an entry may name. */ teachers: { id: string; name: string }[]; /** The caller's own membership, which a teacher's entry begins with. */ me: string; /** The entry being corrected, `?edit=`. */ edit?: string; canAdd?: boolean; locale: string; /** The college's own day, by which an agreement is in force or has ended. */ today: string }) {
   const tt = keyed(t);
+  const back = addressOf(path, place);
   const { items, perTeacher, scope, agreementsNotCounted = 0, canCheck = false } = register;
   const who = { teachers, me, desk: canCheck };
   const editing = canAdd ? items.find((i) => i.id === edit && i.canEdit) : undefined;
@@ -77,7 +82,7 @@ export function ResearchRegister({ t, back, register, teachers, me, edit, canAdd
         {items.length === 0 ? (
           <EmptyState title={t("iqac.noResearch")} />
         ) : (
-          <ul className="divide-y divide-border text-sm">
+          <ul id="research-list" className="scroll-mt-24 divide-y divide-border text-sm">
             {items.map((r) => (
               <li key={r.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
                 <span className="min-w-0">
@@ -109,7 +114,7 @@ export function ResearchRegister({ t, back, register, teachers, me, edit, canAdd
                       </Button>
                     </ActionForm>
                   ) : null}
-                  {canAdd && r.canEdit ? <ChangeLink t={t} href={`${back}?edit=${r.id}`} name={r.title} /> : null}
+                  {canAdd && r.canEdit ? <ChangeLink t={t} href={addressOf(path, { ...place, edit: r.id })} name={r.title} /> : null}
                   {canAdd && r.canRemove ? (
                     <ActionForm action={removeResearchAction}>
                       <input type="hidden" name="back" value={back} />
@@ -124,6 +129,7 @@ export function ResearchRegister({ t, back, register, teachers, me, edit, canAdd
             ))}
           </ul>
         )}
+        <ListPager t={t} paging={register.paging} href={(page) => `${addressOf(path, { ...place, page })}#research-list`} />
       </CardBody>
     </Card>
   );
@@ -174,9 +180,9 @@ function ResearchParticulars({ t, r, locale }: { t: Translate; r: ResearchRow; l
 }
 
 /** The activity register: the list by year, and one form, which takes a new activity or puts right the one `editing` names. */
-export function ActivityRegister({ t, back, items, canEdit, staff, agreements = [], coursesNotCounted = 0, trainingsNotCounted = 0, years = [], year, notShown = 0, editing, locale }: { t: Translate; back: string; items: RegisterActivity[]; canEdit: boolean; staff: { id: string; name: string }[]; agreements?: { id: string; title: string; year: number }[]; /** Courses NAAC does not count, as no run of 30 hours is on record. */ coursesNotCounted?: number; /** Faculty programmes said to have lasted fewer than five days. */ trainingsNotCounted?: number; years?: number[]; year?: number; notShown?: number; editing?: string; locale: Locale }) {
+export function ActivityRegister({ t, back, items, canEdit, staff, agreements = [], coursesNotCounted = 0, trainingsNotCounted = 0, years = [], year, place = {}, paging, editing, locale }: { t: Translate; back: string; items: RegisterActivity[]; canEdit: boolean; staff: { id: string; name: string }[]; agreements?: { id: string; title: string; year: number }[]; /** Courses NAAC does not count, as no run of 30 hours is on record. */ coursesNotCounted?: number; /** Faculty programmes said to have lasted fewer than five days. */ trainingsNotCounted?: number; years?: number[]; year?: number; place?: RegisterPlace; paging?: ListPaging; editing?: string; locale: Locale }) {
   const tt = keyed(t);
-  const here = year === undefined ? back : `${back}?year=${year}`;
+  const here = addressOf(back, place);
   /** An activity of the NSS or NCC unit holds its students' hours: it is corrected and removed on the unit's page. */
   const ofUnit = (a: RegisterActivity) => (a.kind === "NSS" || a.kind === "NCC") && typeof a.hours === "number";
   const mine = canEdit ? items.find((a) => a.id === editing && !ofUnit(a) && !a.closedBy) : undefined;
@@ -201,11 +207,10 @@ export function ActivityRegister({ t, back, items, canEdit, staff, agreements = 
         ) : null}
         {coursesNotCounted ? <p className="text-sm text-fg-muted">{t(coursesNotCounted === 1 ? "iqac.coursesNotCountedOne" : "iqac.coursesNotCounted", { n: coursesNotCounted })}</p> : null}
         {trainingsNotCounted ? <p className="text-sm text-fg-muted">{t("iqac.activityDetail.trainingsNotCounted", { n: trainingsNotCounted })}</p> : null}
-        {notShown ? <p className="text-sm text-fg-muted">{t("iqac.activityDetail.notShown", { n: notShown })}</p> : null}
         {items.length === 0 ? (
           <EmptyState title={t("iqac.noActivities")} />
         ) : (
-          <ul className="divide-y divide-border text-sm">
+          <ul id="activity-list" className="scroll-mt-24 divide-y divide-border text-sm">
             {items.map((a) => (
               <li key={a.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
                 <span>
@@ -228,7 +233,7 @@ export function ActivityRegister({ t, back, items, canEdit, staff, agreements = 
                   {canEdit && !a.closedBy && !ofUnit(a) ? (
                     <>
                       <Button asChild size="sm" variant="ghost">
-                        <Link href={`${back}?${year === undefined ? "" : `year=${year}&`}activity=${a.id}#activity-form`} aria-label={t("iqac.activityDetail.changeTitle", { title: a.title })}>
+                        <Link href={`${addressOf(back, { ...place, activity: a.id })}#activity-form`} aria-label={t("iqac.activityDetail.changeTitle", { title: a.title })}>
                           {t("iqac.activityDetail.change")}
                         </Link>
                       </Button>
@@ -247,6 +252,7 @@ export function ActivityRegister({ t, back, items, canEdit, staff, agreements = 
             ))}
           </ul>
         )}
+        <ListPager t={t} paging={paging} href={(list) => `${addressOf(back, { ...place, list })}#activity-list`} />
       </CardBody>
     </Card>
   );

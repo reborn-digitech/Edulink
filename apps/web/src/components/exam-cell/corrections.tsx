@@ -63,14 +63,14 @@ export function CorrectionCard({ t, sessionId, sheet, rows, back }: { t: Transla
 }
 
 /** The session's grace, and the form that proposes it for the open course: `sheet` is null for one who may only read. */
-export function GraceCard({ t, locale, sessionId, graces, sheet, back }: { t: Translate; locale: Locale; sessionId: string; graces: ExamSessionView["graces"]; sheet: ExamMarksSheet | null; back: string }) {
+export function GraceCard({ t, locale, zone, sessionId, graces, sheet, back }: { t: Translate; locale: Locale; zone: string; sessionId: string; graces: ExamSessionView["graces"]; sheet: ExamMarksSheet | null; back: string }) {
   return (
     <Card>
       <CardHeader title={t("examCell.graceTitle")} description={t("examCell.graceHint")} />
       <CardBody className="space-y-3">
         {graces.map((g) => (
           <p key={g.id} className="text-sm">
-            {t("examCell.graceLine", { student: g.studentName, marks: g.marks, course: g.partName ? `${g.courseCode} (${g.partName})` : g.courseCode })} · <Badge tone={g.status === "APPROVED" ? "ok" : g.status === "REFUSED" ? "danger" : "warn"}>{t(GRACE_STATUS_KEY[g.status]!)}</Badge> {g.decidedAt ? day(g.decidedAt, locale) : ""}
+            {t("examCell.graceLine", { student: g.studentName, marks: g.marks, course: g.partName ? `${g.courseCode} (${g.partName})` : g.courseCode })} · <Badge tone={g.status === "APPROVED" ? "ok" : g.status === "REFUSED" ? "danger" : "warn"}>{t(GRACE_STATUS_KEY[g.status]!)}</Badge> {g.decidedAt ? day(g.decidedAt, locale, zone) : ""}
           </p>
         ))}
         {sheet && examined(sheet) ? (

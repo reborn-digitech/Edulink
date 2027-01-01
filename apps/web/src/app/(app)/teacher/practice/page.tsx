@@ -18,6 +18,7 @@ import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/states";
 import { formatDate } from "@/lib/dates";
+import { schoolZone } from "@/lib/school-zone";
 import { getT } from "@/lib/i18n/server";
 import { setPractice, removePractice } from "./actions";
 import { PageHeader } from "@/components/ui/page-header";
@@ -74,6 +75,7 @@ export default async function TeacherPracticePage({
   }
 
   const selected = classes.find((c) => c.id === requested) ?? classes[0]!;
+  const zone = await schoolZone(ctx.schoolId);
   const language = normaliseLanguage(ctx.user.prefs.locale);
   const [heatmap, assignments, weekly, gaps] = await Promise.all([
     classPracticeHeatmap(ctx, selected.id, language),
@@ -287,7 +289,7 @@ export default async function TeacherPracticePage({
                     <p className="font-semibold text-fg">{a.topicName}</p>
                     <p className="text-xs text-fg-muted">
                       {t("practice.assignedTarget", { tier: a.targetTierName, level: a.targetLevel })}
-                      {a.dueAt ? ` · ${formatDate(a.dueAt)}` : ""}
+                      {a.dueAt ? ` · ${formatDate(a.dueAt, zone)}` : ""}
                       {a.note ? ` · ${a.note}` : ""}
                     </p>
                   </div>

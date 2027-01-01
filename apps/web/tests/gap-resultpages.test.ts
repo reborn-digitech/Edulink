@@ -22,6 +22,7 @@ vi.mock("@/lib/api-roles", async (original) => ({ ...(await original<object>()),
 
 import { examResultsSchema, marksPlanSchema, nbaSetUpSchema, proceeded, type CourseResultView, type GivenBy, type MarksPlan, type PartKind, type Resit } from "@edulink/contracts";
 import { hodHome } from "@/lib/academics-homes";
+import { creditTenthsOf } from "@/lib/academics-rules";
 import { examAnalytics, passRateByOffering, RESULT_EXPORT_COLUMNS, resultPartsCsv, resultsCsv, resultsForDepartment, resultsView, runResults } from "@/lib/exam-cell-marks";
 import { gradingTableOf, rulesOf } from "@/lib/exam-cell-rules";
 import type { Locale } from "@/lib/i18n/locales";
@@ -119,11 +120,13 @@ describe("the exam cell's results", () => {
   async function runOf(sessionId: string, status: string, rows: Row[], terms: { student: string; sgpa: number | null; status: string }[], termId = c.term): Promise<string> {
     const number = (await db.resultRun.count({ where: { sessionId } })) + 1;
     const made = await db.resultRun.create({ data: { schoolId: c.id, sessionId, number, status, computedAt: new Date(), computedByUserId: c.user.ctrl!, publishedAt: status === "DRAFT" ? null : new Date(), summaryJson: "{}" }, select: { id: true } });
+    // With the course's own credits, as a run is worked out: other ones read as changed since, and it is not published.
+    const credits = new Map((await db.course.findMany({ where: { schoolId: c.id, id: { in: rows.map((r) => r.courseId) } }, select: { id: true, creditsL: true, creditsT: true, creditsP: true, creditsTenths: true } })).map((x) => [x.id, creditTenthsOf(x)]));
     await db.courseResult.createMany({
       data: rows.map((r) => {
         const v = r.plan ? judged(r.plan, r.marks!) : null;
         const total = (r.total ?? 60) * 1000;
-        const base = { schoolId: c.id, runId: made.id, studentMembershipId: r.student, courseId: r.courseId, creditsTenths: 30, kind: r.kind ?? "REGULAR" };
+        const base = { schoolId: c.id, runId: made.id, studentMembershipId: r.student, courseId: r.courseId, creditsTenths: credits.get(r.courseId)!, kind: r.kind ?? "REGULAR" };
         return v
           ? { ...base, internalMilli: v.internalMilli, externalMilli: v.externalMilli, graceMilli: v.graceMilli, totalMilli: v.totalMilli, maxMilli: v.maxMilli, grade: v.grade, pointsTenths: v.pointsTenths, status: r.status ?? (v.passed ? "PASS" : v.absent ? "ABSENT" : "FAIL"), partsJson: JSON.stringify(v.parts) }
           : { ...base, internalMilli: 20_000, externalMilli: total - 20_000, totalMilli: total, maxMilli: 100_000, grade: total >= 40_000 ? "B" : "F", pointsTenths: total >= 40_000 ? 70 : 0, status: r.status ?? (total >= 40_000 ? "PASS" : "FAIL"), partsJson: null };

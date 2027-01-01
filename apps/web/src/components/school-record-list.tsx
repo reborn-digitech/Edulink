@@ -9,8 +9,8 @@ const REASON_KEY: Record<string, TranslationKey> = {
   LEFT: "ui.reasonLeft",
 };
 
-function when(date: Date): string {
-  return date.toLocaleDateString(undefined, { month: "short", year: "numeric" });
+function when(date: Date, timeZone: string): string {
+  return date.toLocaleDateString(undefined, { month: "short", year: "numeric", timeZone });
 }
 
 /**
@@ -58,7 +58,7 @@ export function SchoolRecordList({
             <span className="min-w-0 flex-1">
               <span className="block font-semibold text-fg">{record.schoolName}</span>
               <span className="block text-xs text-fg-muted">
-                {when(record.joinedAt)} – {when(record.leftAt)}
+                {when(record.joinedAt, record.timeZone)} – {when(record.leftAt, record.timeZone)}
                 {record.gradeLevel ? ` · ${t("ui.leftInGrade", { grade: record.gradeLevel })}` : ""}
               </span>
             </span>

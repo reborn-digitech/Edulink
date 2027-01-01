@@ -562,7 +562,8 @@ export async function archivePracticeAssignment(ctx: ActiveContext, id: string):
     where: { id, schoolId: ctx.schoolId ?? "" },
     select: { id: true, classId: true },
   });
-  if (!assignment) throw new AccessError("access.noSuchTopic", "NOT_FOUND");
+  // A set without a class is a college offering's (26 Dec 2026), which has no door yet.
+  if (!assignment?.classId) throw new AccessError("access.noSuchTopic", "NOT_FOUND");
   await assertClassAccess(requireScope(ctx), assignment.classId, { write: true });
   await db.practiceAssignment.update({ where: { id }, data: { archivedAt: new Date() } });
 }

@@ -77,10 +77,8 @@ describe("the gate", () => {
   walk(root);
 
   it("lets in each role that a page names as its reader, with the module on and the duty held", () => {
-    // Not yet: a teacher's and a head's own course feedback has a page of results and no way to it.
-    const known = ["FACULTY /iqac/surveys/x", "HOD /iqac/surveys/x"];
     const shut = pages.flatMap((p) => p.roles.filter((r) => !modulePagePermitted(r, p.route, SCHOOL_MODULES, [...DUTIES])).map((r) => `${r} ${p.route}`));
-    expect(shut).toEqual(known);
+    expect(shut).toEqual([]);
     // The rule reads the pages: a hall's own is among them, for each of its three limited roles.
     expect(pages.find((p) => p.route === "/faculty/exams/halls/x")!.roles).toEqual(["FACULTY", "HOD", "EXAM_CONTROLLER"]);
     expect(pages.flatMap((p) => p.roles).length).toBeGreaterThan(100);

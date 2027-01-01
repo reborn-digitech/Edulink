@@ -120,6 +120,24 @@ export const pupilRecordFieldSchema = z.enum([
   // and the higher secondary's stream and vocational course by the portal's codes.
   "alternatePhone", "freeUniform", "freeTextbook", "extracurricular", "stream", "vocationalCourse", "vocationalTradeId", "vocationalJobRoleId", "vocationalExamAppeared",
 ]);
+/** The details of a paper, as its template writes them ([[pupil.address]]), that each of these blanks of a record leaves short. */
+const PRINTED_AS: Partial<Record<PupilRecordField, readonly string[]>> = {
+  fatherName: ["pupil.fatherName", "pupil.parentage"],
+  motherName: ["pupil.motherName", "pupil.parentage"],
+  placeOfBirth: ["pupil.placeOfBirth"],
+  nationality: ["pupil.nationality"],
+  motherTongue: ["pupil.motherTongue"],
+  addressLine: ["pupil.address"],
+  city: ["pupil.address"],
+  admissionNumber: ["pupil.admissionNumber"],
+  admissionDate: ["pupil.admissionDate"],
+};
+/** Of a record's blanks, those the chosen template prints: whoever issues a bonafide that names no parent is warned of none. */
+export function missingOnPaper(missing: readonly PupilRecordField[], template: Pick<CertificateTemplateSave, "title" | "intro" | "rows" | "outro">): PupilRecordField[] {
+  const words = [template.title, template.intro, ...template.rows.map((r) => r.value), template.outro].join(" ");
+  const printed = new Set([...words.matchAll(/\[\[\s*([a-z]+\.[A-Za-z]+)\s*\]\]/g)].map((m) => m[1]!));
+  return missing.filter((field) => PRINTED_AS[field]?.some((detail) => printed.has(detail)) ?? true);
+}
 /** The higher secondary's stream as UDISE+ codes it: 1 Arts, 2 Science, 3 Commerce, 4 Vocational, 5 Other. */
 export const PUPIL_STREAMS = ["1", "2", "3", "4", "5"] as const;
 export const pupilStreamSchema = z.enum(PUPIL_STREAMS);

@@ -67,6 +67,14 @@ export async function collegesWithAicteProgramme(schoolIds: string[], when: Pris
   return new Set(rows.filter((p) => (p.stream ?? parseStreams(p.school.streamsJson).join()) !== "PHARMACY").map((p) => p.schoolId));
 }
 
+/** The councils of the programmes each of these colleges runs now (`Programme.regulator`), for the rows of the regulators' calendar that name one. */
+export async function councilsOfColleges(schoolIds: string[]): Promise<Map<string, string[]>> {
+  const rows = await db.programme.findMany({ where: { schoolId: { in: schoolIds }, archivedAt: null }, distinct: ["schoolId", "regulator"], select: { schoolId: true, regulator: true } });
+  const out = new Map<string, string[]>();
+  for (const r of rows) out.set(r.schoolId, [...(out.get(r.schoolId) ?? []), r.regulator]);
+  return out;
+}
+
 /** The union of these streams' presets (presetUnion in the contracts): the one reading every page and library shares. */
 export function streamPreset(streams: readonly StreamCode[]): StreamPreset {
   return presetUnion(streams);

@@ -77,7 +77,7 @@ export default async function AccreditationPage({ searchParams }: { searchParams
         <StatTile label={t("iqac.navGrievances")} value={o.counts.openGrievances} tone={o.counts.overdueGrievances ? "danger" : "neutral"} />
       </div>
       {/* Actionable insights (5 Oct 2026): what moves the college, and who makes each change. */}
-      {o.cycle && !o.cycle.ownManual ? <NaacInsightsSection t={t} insights={await naacInsights(ctx, { cycleId: o.cycle.id })} role={ctx.role} locale={locale} back={back} limit={5} /> : null}
+      {o.cycle && !o.cycle.ownManual ? <NaacInsightsSection t={t} insights={await naacInsights(ctx, { cycleId: o.cycle.id })} role={ctx.role} locale={locale} zone={zone} back={back} limit={5} /> : null}
       <Card>
         <CardHeader title={t("iqac.signoffTitle")} />
         <CardBody className="space-y-4">

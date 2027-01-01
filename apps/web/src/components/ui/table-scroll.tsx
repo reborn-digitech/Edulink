@@ -18,6 +18,9 @@ import { cn } from "@/lib/cn";
  * with no positioned ancestor its box is the page's, so it stood past the
  * right edge of a 390 px screen and the whole of /admin/academics scrolled
  * sideways by 67 px with the table itself neatly inside its scroller.
+ *
+ * On paper nothing scrolls, so nothing is clipped either: a column that does
+ * not fit still shows, instead of missing from a signed register unnoticed.
  */
 export function TableScroll({ className, label, ...props }: HTMLAttributes<HTMLDivElement> & { label?: string }) {
   return (
@@ -25,7 +28,7 @@ export function TableScroll({ className, label, ...props }: HTMLAttributes<HTMLD
       role={label ? "region" : "group"}
       aria-label={label}
       tabIndex={0}
-      className={cn("relative overflow-x-auto", className)}
+      className={cn("relative overflow-x-auto print:overflow-visible", className)}
       {...props}
     />
   );

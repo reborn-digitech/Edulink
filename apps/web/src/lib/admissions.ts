@@ -20,7 +20,7 @@ import { readJsonArray, writeJson, type Attachment } from "./json";
 import { discard } from "./uploads";
 import { studentCode } from "./codes";
 import { HANDLE_DOMAIN } from "./login-name";
-import { addDaysToKey, ageInYears, dateKeyInZone, formatDateKey, isDateKey, parseDateOnly, todayKey, zonedStartOfDay } from "./dates";
+import { addDaysToKey, ageInYears, dateKeyInZone, formatDateKey, isDateKey, momentOfDay, parseDateOnly, todayKey, zonedStartOfDay } from "./dates";
 import { schoolBirthdateProblem } from "./birthdate-rules";
 import { CONSENT_AGE, CONTACTABLE_ROLES, NAMED_CONTACT_ROLES, type Role } from "./constants";
 import { regenerateDemands } from "./fees";
@@ -1111,8 +1111,8 @@ export async function admit(ctx: ActiveContext, applicationId: string, input: { 
     // transaction, is answered as that asking answers it: the pupil is already on the roll, and nothing is written.
     if (prior && prior.leftAt === null && (prior.status === "ACTIVE" || prior.status === "PENDING")) throw new AccessError("admissions.refuseAlreadyOnRoll");
     const membership = prior
-      ? await tx.membership.update({ where: { id: prior.id }, data: { status: "ACTIVE", leftAt: null, suspendedAt: null, suspendedReason: null, studentCode: code, joinedAt: todayIso }, select: { id: true } })
-      : await tx.membership.create({ data: { userId: user.id, schoolId: caller.schoolId, role: "STUDENT", status: "ACTIVE", studentCode: code, joinedAt: todayIso }, select: { id: true } });
+      ? await tx.membership.update({ where: { id: prior.id }, data: { status: "ACTIVE", leftAt: null, suspendedAt: null, suspendedReason: null, studentCode: code, joinedAt: momentOfDay(admittedOn) }, select: { id: true } })
+      : await tx.membership.create({ data: { userId: user.id, schoolId: caller.schoolId, role: "STUDENT", status: "ACTIVE", studentCode: code, joinedAt: momentOfDay(admittedOn) }, select: { id: true } });
     if (prior) {
       // Back on the roll, so no longer an alumnus here (alumni-membership.ts).
       if (existingUserId) await closeAlumnus(tx as unknown as Parameters<typeof closeAlumnus>[0], existingUserId, caller.schoolId);

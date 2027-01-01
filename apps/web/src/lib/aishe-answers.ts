@@ -41,7 +41,7 @@ export async function readAisheAnswers(schoolId: string, year: number, client: t
 }
 
 /** The year asked, never one that has not begun; none asked: the last one that is over, which the survey now open is for. */
-async function yearOf(schoolId: string, asked?: number): Promise<number> {
+export async function yearOf(schoolId: string, asked?: number): Promise<number> {
   const today = todayKey(await collegeZone(schoolId));
   const now = Number(today.slice(0, 4)) - (Number(today.slice(5, 7)) < 6 ? 1 : 0);
   const year = asked ?? now - 1;

@@ -91,6 +91,16 @@ export default async function ApprovalsPage({ searchParams }: { searchParams: Pr
         </CardBody>
       </Card>
 
+      {a.apprenticeship ? (
+        <Card data-testid="approvals-apprenticeship">
+          <CardHeader title={t("aicteSheet.apprenticeTitle")} />
+          <CardBody className="space-y-1 text-sm">
+            <p className={a.apprenticeship.may ? "" : "text-warn"}>{a.apprenticeship.text}</p>
+            {a.canWrite ? <Link className={`${LINK} inline-flex min-h-11 items-center`} href={`${PAGE}/aicte#apprenticeship`}>{t("aicteSheet.rankLink")}</Link> : null}
+          </CardBody>
+        </Card>
+      ) : null}
+
       <Card data-testid="approvals-session">
         <CardHeader title={t("approvals.sessionTitle", { session: sessionLabel(a.session) })} description={t("approvals.sessionBody")} />
         <CardBody className="space-y-5">

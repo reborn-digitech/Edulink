@@ -47,9 +47,14 @@ import { remindCases } from "./cases/reminders";
 // end seats
 // approvals (24 Dec 2026): papers running out and points falling due, told each morning.
 import { remindApprovals } from "./approval-reminders";
+import { remindDataRequests } from "./data-requests";
+import { remindGrievances } from "./grievance-reminders";
+import { tellOfSurveys } from "./survey-notices";
+import { remindCommitteeReports } from "./committee-reports";
 // end approvals
 // results on time (24 Dec 2026): a result not out 25, 30 and 45 days after the last paper.
 import { remindResultDays } from "./exam-result-days";
+import { remindCredentials } from "./teacher-credentials";
 // end results on time
 import { translator, type TranslationKey } from "@/lib/i18n/dictionary";
 
@@ -111,6 +116,15 @@ export type JobName = "notifications:tidy" | "digest:weekly" | "files:reclaim" |
   // results on time (24 Dec 2026)
   | "exams:result-days"
   // end results on time
+  // teachers' credentials (24 Dec 2026)
+  | "credentials:remind"
+  // end teachers' credentials
+  // surveys (29 Dec 2026)
+  | "surveys:tell"
+  // end surveys
+  // committees' reports (29 Dec 2026)
+  | "committees:remind"
+  // end committees' reports
   ;
 
 /**
@@ -629,8 +643,13 @@ export const JOBS: Record<JobName, JobSpec> = {
     expectEveryMs: 2 * DAY,
     narrows: ["schoolIds"],
     run: async ({ now, scope }) => {
-      const { papers, points, people, perSchool } = await remindApprovals(now, scope?.schoolIds ? { schoolIds: scope.schoolIds } : {});
-      return { summary: { papers, points, people }, perSchool };
+      const { papers, points, dates, people, perSchool, failed = 0 } = await remindApprovals(now, scope?.schoolIds ? { schoolIds: scope.schoolIds } : {});
+      // A request about personal data near its day, to the same desks on the same morning (29 Dec 2026, data-requests.ts).
+      const asked = await remindDataRequests(now, scope?.schoolIds ? { schoolIds: scope.schoolIds } : {});
+      // The two days of a student's ordinary complaint (29 Dec 2026, grievance-reminders.ts).
+      const complaints = await remindGrievances(now, scope?.schoolIds ? { schoolIds: scope.schoolIds } : {});
+      const missed = failed + (asked.failed ?? 0) + (complaints.failed ?? 0);
+      return { summary: { papers, points, dates, people, dataRequests: asked.requests, complaints: complaints.reminders, ...(missed ? { failed: missed } : {}) }, perSchool };
     },
   },
   // end approvals
@@ -661,11 +680,60 @@ export const JOBS: Record<JobName, JobSpec> = {
     expectEveryMs: 2 * DAY,
     narrows: ["schoolIds"],
     run: async ({ now, scope }) => {
-      const { colleges, sessions, people, perSchool } = await remindResultDays(now, scope?.schoolIds ? { schoolIds: scope.schoolIds } : {});
-      return { summary: { colleges, sessions, people }, perSchool };
+      const { colleges, sessions, people, perSchool, failed } = await remindResultDays(now, scope?.schoolIds ? { schoolIds: scope.schoolIds } : {});
+      return { summary: { colleges, sessions, people, ...(failed ? { failed } : {}) }, perSchool };
     },
   },
   // end results on time
+  // teachers' credentials (24 Dec 2026)
+  "credentials:remind": {
+    name: "credentials:remind",
+    // 08:30 daily, clear of the other morning jobs: at each college with the quality cell on, a teacher's council
+    // registration or university approval that ends in 60 or 15 days, or has just ended, is told to the teacher and to
+    // the office, once at each stage (src/lib/teacher-credentials.ts remindCredentials). A morning missed is made up.
+    schedule: "30 8 * * *",
+    describeKey: "root.jobDescCredentialsRemind",
+    maxRunMs: HOUR,
+    expectEveryMs: 2 * DAY,
+    narrows: ["schoolIds"],
+    run: async ({ now, scope }) => {
+      const { colleges, rows, people, perSchool, failed } = await remindCredentials(now, scope?.schoolIds ? { schoolIds: scope.schoolIds } : {});
+      return { summary: { colleges, rows, people, ...(failed ? { failed } : {}) }, perSchool };
+    },
+  },
+  // end teachers' credentials
+  // surveys (29 Dec 2026)
+  "surveys:tell": {
+    name: "surveys:tell",
+    // Every hour at :35: at each college with the quality cell on, between 08:00 and 20:00 of its own day, everybody a
+    // survey asks is told once that it is open and, where it is open for three days or more, once more in its last days
+    // (src/lib/survey-notices.ts tellOfSurveys),
+    // in the app and by push. The hour also leaves the desk time to put a wrong title right before anybody reads it.
+    schedule: "35 * * * *",
+    describeKey: "root.jobDescSurveysTell",
+    maxRunMs: HOUR,
+    expectEveryMs: 3 * HOUR,
+    narrows: ["schoolIds"],
+    run: async ({ now, scope }) => {
+      const { colleges, opened, reminded, people, perSchool, failed } = await tellOfSurveys(now, scope?.schoolIds ? { schoolIds: scope.schoolIds } : {});
+      return { summary: { colleges, opened, reminded, people, ...(failed ? { failed } : {}) }, perSchool };
+    },
+  },
+  // end surveys
+  // committees' reports (29 Dec 2026)
+  "committees:remind": {
+    name: "committees:remind",
+    // 08:50 daily: in June, at each college where the internal committee's report for the year before is not recorded as
+    // sent, whoever records it is told that it is due by the 30th, once from the first and once in the last week
+    // (src/lib/committee-reports.ts remindCommitteeReports). In the other months it does nothing.
+    schedule: "50 8 * * *",
+    describeKey: "root.jobDescCommitteesRemind",
+    maxRunMs: HOUR,
+    expectEveryMs: 2 * DAY,
+    narrows: ["schoolIds"],
+    run: async ({ now, scope }) => ({ summary: await remindCommitteeReports(now, scope?.schoolIds ? { schoolIds: scope.schoolIds } : {}) }),
+  },
+  // end committees' reports
 };
 
 export const JOB_NAMES = Object.keys(JOBS) as JobName[];

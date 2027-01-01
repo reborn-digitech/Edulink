@@ -4,6 +4,7 @@ import { db } from "./db";
 import { cgpaHundredths, countingRows } from "./exam-cell-rules";
 import { attendedOf, percentOf } from "./academics-rules";
 import { recordedCategory } from "./category-seat";
+import { trackCoursesOf } from "./track-credits";
 
 type DivisionYear = { yearOfStudy: number; academicYear: string };
 /** The divisions the seats sit in, each a dated word on which year of the programme they study. */
@@ -59,7 +60,7 @@ export function finishedBefore(enrolment: { yearOfEntry: number }, durationYears
  *   cgpa          the exam cell's CourseResult rows of PUBLISHED result runs,
  *                 each course at its latest result (`cgpaHundredths`, the
  *                 exams module's own rule), on ten
- *   liveBacklogs  the exam cell's Backlog rows still OPEN; null (unknown) for
+ *   liveBacklogs  the exam cell's Backlog rows still OPEN, without those of a minor or honours (track-credits.ts); null (unknown) for
  *                 a student with no published result and no backlog row
  *   attendancePct the academics module's lecture register over the term in
  *                 progress (or the last one), every course together
@@ -84,7 +85,7 @@ export async function placementRecords(schoolId: string, studentMembershipIds: r
     ? ((await db.academicTerm.findFirst({ where: { schoolId, startsOn: { lte: today }, endsOn: { gte: today } }, select: { id: true } })) ??
       (await db.academicTerm.findFirst({ where: { schoolId, startsOn: { lte: today } }, orderBy: { startsOn: "desc" }, select: { id: true } })))
     : null;
-  const [results, backlogs, seats, records, enrolments, marks, members] = await Promise.all([
+  const [results, backlogs, seats, records, enrolments, marks, members, tracks] = await Promise.all([
     db.courseResult.findMany({
       where: { schoolId, studentMembershipId: { in: ids }, run: { status: "PUBLISHED" } },
       select: { studentMembershipId: true, courseId: true, creditsTenths: true, pointsTenths: true, status: true, run: { select: { sessionId: true, publishedAt: true, computedAt: true } } },
@@ -97,6 +98,7 @@ export async function placementRecords(schoolId: string, studentMembershipIds: r
       ? db.lectureAttendance.findMany({ where: { schoolId, studentMembershipId: { in: ids }, lecture: { cancelledAt: null, offering: { termId: term.id } } }, select: { studentMembershipId: true, status: true } })
       : Promise.resolve([] as { studentMembershipId: string; status: string }[]),
     db.membership.findMany({ where: { id: { in: ids } }, select: { id: true, userId: true, leftAt: true } }),
+    trackCoursesOf(schoolId, ids),
   ]);
   // A student who has left without a seat: the year of the ALUMNUS row at this college.
   const leftUsers = members.filter((m) => m.leftAt).map((m) => m.userId);
@@ -120,7 +122,7 @@ export async function placementRecords(schoolId: string, studentMembershipIds: r
   const backlogCount = new Map<string, number>();
   const owedBy = new Map<string, Set<string>>();
   for (const b of backlogs) {
-    if (b.status === "OPEN") backlogCount.set(b.studentMembershipId, (backlogCount.get(b.studentMembershipId) ?? 0) + 1);
+    if (b.status === "OPEN" && !tracks.get(b.studentMembershipId)!.beside.has(b.courseId)) backlogCount.set(b.studentMembershipId, (backlogCount.get(b.studentMembershipId) ?? 0) + 1);
     owedBy.set(b.studentMembershipId, (owedBy.get(b.studentMembershipId) ?? new Set<string>()).add(b.courseId));
   }
   const seatOf = new Map(seats.map((s) => [s.studentMembershipId, s]));
@@ -227,7 +229,7 @@ export async function batchStudents(schoolId: string, batchYear: number): Promis
 /**
  * The final results of a batch's students, from the exam cell's PUBLISHED result runs. `failed`: a course whose latest
  * result is not a pass, or a backlog not cleared. `passed`: a result of the programme's last semester and nothing
- * failed. `noResult`: neither, as where the university's results are not on the platform or are not out yet; whoever
+ * failed. A course of a minor or honours is in neither, as the degree is given without it. `noResult`: neither, as where the university's results are not on the platform or are not out yet; whoever
  * counts the passed says how many these are.
  */
 export async function finalResults(schoolId: string, studentMembershipIds: readonly string[]): Promise<{ passed: Set<string>; failed: Set<string>; noResult: Set<string> }> {
@@ -236,21 +238,24 @@ export async function finalResults(schoolId: string, studentMembershipIds: reado
   const failed = new Set<string>();
   const noResult = new Set<string>();
   if (ids.length === 0) return { passed, failed, noResult };
-  const [results, backlogs, seats] = await Promise.all([
+  const [everyResult, everyBacklog, seats, tracks] = await Promise.all([
     db.courseResult.findMany({ where: { schoolId, studentMembershipId: { in: ids }, run: { status: "PUBLISHED" } }, select: { studentMembershipId: true, courseId: true, status: true, run: { select: { sessionId: true, publishedAt: true, computedAt: true } } } }),
-    db.backlog.findMany({ where: { schoolId, studentMembershipId: { in: ids }, status: { not: "CLEARED" } }, select: { studentMembershipId: true } }),
-    db.studentProgramme.findMany({ where: { schoolId, studentMembershipId: { in: ids } }, select: { studentMembershipId: true, schemeId: true, programme: { select: { durationYears: true } } } }),
+    db.backlog.findMany({ where: { schoolId, studentMembershipId: { in: ids }, status: { not: "CLEARED" } }, select: { studentMembershipId: true, courseId: true } }),
+    db.studentProgramme.findMany({ where: { schoolId, studentMembershipId: { in: ids } }, select: { studentMembershipId: true, programmeId: true, schemeId: true, programme: { select: { durationYears: true } } } }),
+    trackCoursesOf(schoolId, ids),
   ]);
+  const ofDegree = (r: { studentMembershipId: string; courseId: string }) => !tracks.get(r.studentMembershipId)!.beside.has(r.courseId);
+  const [results, backlogs] = [everyResult.filter(ofDegree), everyBacklog.filter(ofDegree)];
   const sessionIds = [...new Set(results.map((r) => r.run.sessionId))];
   const courseIds = [...new Set(results.map((r) => r.courseId))];
   const [firstRuns, courses, lastOfScheme] = await Promise.all([
     // As in placementRecords: a session counts from when its results first came out, not from a corrected run (TA-065).
     sessionIds.length ? db.resultRun.groupBy({ by: ["sessionId"], where: { sessionId: { in: sessionIds }, publishedAt: { not: null } }, _min: { publishedAt: true } }) : [],
-    courseIds.length ? db.course.findMany({ where: { schoolId, id: { in: courseIds } }, select: { id: true, semester: true } }) : [],
+    courseIds.length ? db.course.findMany({ where: { schoolId, id: { in: courseIds } }, select: { id: true, semester: true, scheme: { select: { programmeId: true } } } }) : [],
     seats.length ? db.course.groupBy({ by: ["schemeId"], where: { schoolId, schemeId: { in: [...new Set(seats.map((s) => s.schemeId))] } }, _max: { semester: true } }) : [],
   ]);
   const firstOut = new Map(firstRuns.map((r) => [r.sessionId, r._min.publishedAt?.getTime() ?? 0]));
-  const semesterOf = new Map(courses.map((c) => [c.id, c.semester]));
+  const courseOf = new Map(courses.map((c) => [c.id, c]));
   const lastSemester = new Map(lastOfScheme.map((s) => [s.schemeId, s._max.semester ?? 0]));
   const latest = new Map<string, Map<string, { status: string; at: number }>>();
   for (const r of results) {
@@ -268,7 +273,7 @@ export async function finalResults(schoolId: string, studentMembershipIds: reado
     // A scheme whose courses are entered only for the early years has no last semester here yet.
     const complete = seat && last >= seat.programme.durationYears * 2 - 1;
     if (owing.has(id) || [...mine.values()].some((r) => r.status !== "PASS")) failed.add(id);
-    else if (complete && [...mine.keys()].some((courseId) => (semesterOf.get(courseId) ?? 0) >= last)) passed.add(id);
+    else if (complete && [...mine.keys()].some((courseId) => courseOf.get(courseId)?.scheme.programmeId === seat.programmeId && courseOf.get(courseId)!.semester >= last)) passed.add(id);
     else noResult.add(id);
   }
   return { passed, failed, noResult };

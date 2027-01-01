@@ -1,4 +1,4 @@
-import { activitiesSchema, activitySaveSchema, activityYearQuerySchema } from "@edulink/contracts";
+import { activitiesSchema, activitySaveSchema, activityListQuerySchema } from "@edulink/contracts";
 import { requireApiRoles } from "@/lib/api-roles";
 import { addActivity, listActivities } from "@/lib/iqac";
 import { apiInvalid, ok, readJson } from "@/lib/api-v1";
@@ -8,9 +8,9 @@ import { moduleFailure } from "@/lib/rule-refusal";
 export async function GET(request: Request) {
   try {
     const ctx = await requireApiRoles("IQAC", "ADMIN", "PRINCIPAL", "HOD");
-    const parsed = activityYearQuerySchema.safeParse(Object.fromEntries(new URL(request.url).searchParams));
+    const parsed = activityListQuerySchema.safeParse(Object.fromEntries(new URL(request.url).searchParams));
     if (!parsed.success) return apiInvalid(parsed);
-    return ok(activitiesSchema.parse(await listActivities(ctx, parsed.data.year)));
+    return ok(activitiesSchema.parse(await listActivities(ctx, parsed.data.year, parsed.data.page)));
   } catch (error) {
     return moduleFailure(error, "api/v1/iqac/activities");
   }

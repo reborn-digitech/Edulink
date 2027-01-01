@@ -6,8 +6,9 @@ import type { TranslationKey } from "@edulink/i18n";
 import { Button, Card, Text } from "@/components";
 import { PickError, pickAndUpload } from "@/lib/pick-file";
 import { useLocale, useT } from "@/lib/i18n";
+import { useZone } from "@/lib/institution";
 import { useTheme } from "@/lib/theme";
-import { formatDateKey, formatInstant, Pill } from "../family/shared";
+import { formatDateKey, formatDayOf, formatInstant, Pill } from "../family/shared";
 
 /**
  * What the office's application and the family's application share: the
@@ -136,6 +137,7 @@ export function DocumentsCard({
   const t = useT();
   const th = useTheme();
   const { locale } = useLocale();
+  const zone = useZone();
   const [busyKey, setBusyKey] = useState<string | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
   const attached = new Map(a.documents.map((d) => [d.key, d]));
@@ -160,7 +162,7 @@ export function DocumentsCard({
       </Text>
       {a.documentsVerifiedAt ? (
         <Text variant="sm" tone="ok" bold>
-          {t("admissions.verifiedOn", { date: formatDateKey(a.documentsVerifiedAt.slice(0, 10), locale) })}
+          {t("admissions.verifiedOn", { date: formatDayOf(a.documentsVerifiedAt, locale, zone) })}
         </Text>
       ) : null}
       {problem ? (

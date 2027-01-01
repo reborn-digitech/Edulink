@@ -38,6 +38,7 @@ export const NEVER_DOORS: { path: RegExp; why: string }[] = [
   // school's terms, bill and renewal are its dealings with the company, which the office's card shows in its own words.
   { path: /^\/api\/v1\/office\/subscription(?:\/|$)/, why: "the school's subscription, its bill and its renewal: the school's dealings with the company, which the office's card shows in its own careful sentences; a chat does not (21 Nov 2026)" },
   { path: /^\/api\/v1\/(?:me\/sessions|account\/totp)(?:\/|$)/, why: "the account's security, never read for a chat" },
+  { path: /^\/api\/v1\/library\/eresources\/\{resourceId\}\/users$/, why: "the names and e-mail addresses of the people a provider was asked to give access to: the library desk's page alone" },
   { path: /\/export(?:\/|$)/, why: "an export: a file, or a person's whole data (DPDP s.11)" },
   { path: /^\/api\/v1\/search(?:\/|$)/, why: "the search door would carry the question's words" },
   { path: /^\/api\/v1\/practice\/(?:next|revision\/question|worksheets\/sheet)(?:\/|$)/, why: "a question in a sitting or an answer key: the assessment rule" },
@@ -55,10 +56,15 @@ export const NEVER_DOORS: { path: RegExp; why: string }[] = [
   { path: /^\/api\/v1\/(?:family\/record|office\/pupil-records|office\/record-changes)(?:\/|$)/, why: "the pupil record (category, religion, income, previous schools) and its change requests: never handed to the model (decisions 0002, 0005)" },
   { path: /^\/api\/v1\/academics\/placing(?:\/|$)/, why: "each college student's social category, kind of seat and whom that seat was set aside for: never handed to the model (decisions 0002, 0005)" },
   { path: /^\/api\/v1\/admin\/records(?:\/|$)/, why: "each college student's national numbers, the credit bank's and the university's objections to their registration: never handed to the model (decisions 0002, 0005)" },
+  { path: /^\/api\/v1\/appraisal-rounds(?:\/|$)/, why: "a member of staff's yearly appraisal, read by them, their head of department and the principal alone: never handed to the model (decisions 0002, 0005)" },
+  { path: /^\/api\/v1\/staff\/posts\/by-category$/, why: "the posts filled by category, men and women, which in a small college tell the category of one teacher: never handed to the model (decisions 0002, 0005)" },
   // The same two decisions, for the words of a complaint, a report or a case (23 Dec 2026). tests/gap-leaks.test.ts reads the whole catalog for others.
   { path: /^\/api\/v1\/(?:iqac\/grievances|voice)(?:\/|$)/, why: "students' complaints, ragging and harassment among them, with their words and who complained: never handed to the model (decisions 0002, 0005)" },
+  { path: /^\/api\/v1\/office\/council(?:\/|$)/, why: "who stood for the student council and with how many votes, by name, and the students on the committees that work cases: never handed to the model (decisions 0002, 0005)" },
   { path: /^\/api\/v1\/iqac\/committees(?:\/|$)/, why: "the committees' meetings: what the ICC and the anti-ragging committee decided on a complaint, never handed to the model (decisions 0002, 0005)" },
   { path: /^\/api\/v1\/iqac\/teachers-counted(?:\/|$)/, why: "the year's teachers by name, with why the college leaves one out, a year on leave among the reasons: never handed to the model (decisions 0002, 0005)" },
+  { path: /^\/api\/v1\/iqac\/teacher-list(?:\/|$)/, why: "every teacher's birth date and social category, name by name: never handed to the model (decision 0002)" },
+  { path: /^\/api\/v1\/office\/safety-register(?:\/|$)/, why: "the safety register: thefts, a colleague or a visitor hurt, and a hostel's faults, in the words of whoever wrote them: never handed to the model (decisions 0002, 0005)" },
   { path: /^\/api\/v1\/admin\/safety(?:\/|$)/, why: "the safety centre: what was reported about whom and by whom, and the log of who did what, never handed to the model (decisions 0002, 0005)" },
   { path: /^\/api\/v1\/hostel\/(?:expulsions|squad-rounds)(?:\/|$)/, why: "a boarder's expulsion with the incident it rests on, and what an anti-ragging round found: safeguarding text, never handed to the model (decisions 0002, 0005)" },
   // The owner's word of 23 December 2026, "Close the private ones": what is private in part is taken out in summary.ts (TAKEN_OUT).
@@ -70,6 +76,9 @@ export const NEVER_DOORS: { path: RegExp; why: string }[] = [
   // approvals-cases (24 Dec 2026): each named, before the doors are there.
   { path: /^\/api\/v1\/cases(?:\/|$)/, why: "a case of harassment, ragging or discipline: its people, words and papers, never handed to the model (decisions 0002, 0005)" },
   { path: /^\/api\/v1\/conduct(?:\/|$)/, why: "the code of conduct and who has signed it, kept beside the case desk: never handed to the model (decisions 0002, 0005)" },
+  { path: /^\/api\/v1\/college\/undertakings(?:\/|$)/, why: "who has given the year's undertaking against ragging, and where each student lives: never handed to the model (decisions 0002, 0005)" },
+  { path: /^\/api\/v1\/privacy(?:\/|$)/, why: "what a person asked the college about their own data, and the answer: never handed to the model (decisions 0002, 0005)" },
+  { path: /^\/api\/v1\/college\/privacy(?:\/|$)/, why: "the register of requests about personal data and of data breaches: never handed to the model (decisions 0002, 0005)" },
   { path: /^\/api\/v1\/committees(?:\/|$)/, why: "the members of the two confidential committees, and who confirmed them: never handed to the model (decisions 0002, 0005)" },
   { path: /^\/api\/v1\/approvals(?:\/|$)/, why: "the councils' letters to the college with their conditions and show-cause notices: the college's own confidential papers, never handed to the model (decision 0005)" },
   { path: /^\/api\/v1\/my-points(?:\/|$)/, why: "a council's points put to a person by name, with their reply: never handed to the model (decisions 0002, 0005)" },
@@ -132,6 +141,8 @@ export type QuestionHints = {
   window?: TimeWindow | null;
   /** The school's today (YYYY-MM-DD in its zone), for a door's days ahead. */
   today?: string;
+  /** The school's zone, for the day an instant fell on; India's where none is given. */
+  zone?: string;
 };
 
 const MONTHS: Record<string, number> = {

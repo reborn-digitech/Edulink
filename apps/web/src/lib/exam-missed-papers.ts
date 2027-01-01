@@ -11,7 +11,7 @@ import { RuleRefusal } from "./rule-refusal";
 import type { ActiveContext } from "./session";
 import { readMissed } from "./attendance-bars";
 import { barredCourses, cellOf, debarredFrom, formCourses, papersToSit, sessionOf, takePassedPapersOff } from "./exam-cell";
-import { coursesOf, eligibilityOf, registrationsOf } from "./exam-cell-academics";
+import { coursesOf, courseStandings, eligibilityOf, passedIn, registrationsOf } from "./exam-cell-academics";
 import { heldNow, stillToCome } from "./exam-withheld";
 import { sessionsFirstPublished } from "./exam-first-published";
 import { sittingKey, type Sitting } from "./marks-plan";
@@ -43,7 +43,7 @@ type Papers = {
 /**
  * The papers of the session's term with no result, by who is registered. Left out: somebody no longer at the college, or
  * done with the programme; a paper that is on an approved form, here or in another regular session of the term; one
- * passed at any time, or sat in a later examination; one entered already; a student whose result is held back, whose
+ * passed at any time, by its code in another scheme too (generateForms leaves it off the form), or sat in a later examination; one entered already; a student whose result is held back, whose
  * papers wait with it.
  *
  * A PAPER IS THIS SESSION'S only where it stands on its date sheet or on somebody's approved form of it, however many
@@ -93,7 +93,9 @@ async function papersOf(s: OfSession, only?: ReadonlySet<string>): Promise<Paper
     ...old.filter((b) => readMissed(b.missedJson).some((m) => m.sessionId === s.id)).map(sittingKey),
   ]);
   const gone = new Set([...ended.map((e) => e.studentMembershipId), ...held]);
-  const all = [...regs].flatMap(([studentMembershipId, courses]) => (gone.has(studentMembershipId) ? [] : courses.map((courseId) => ({ studentMembershipId, courseId })))).filter((p) => !settled.has(sittingKey(p)));
+  const unsettled = [...regs].flatMap(([studentMembershipId, courses]) => (gone.has(studentMembershipId) ? [] : courses.map((courseId) => ({ studentMembershipId, courseId })))).filter((p) => !settled.has(sittingKey(p)));
+  const [standings, facts] = await Promise.all([courseStandings(s.schoolId, [...new Set(unsettled.map((p) => p.studentMembershipId))]), coursesOf(s.schoolId, [...new Set(unsettled.map((p) => p.courseId))])]);
+  const all = unsettled.filter((p) => passedIn(standings.get(p.studentMembershipId), { id: p.courseId, code: facts.get(p.courseId)?.code ?? "" }) === null);
   const missed = all.filter((p) => isHere(p) && !done.has(sittingKey(p)));
   return { waiting: missed.filter((p) => !takenBack.has(sittingKey(p))), back: missed.filter((p) => takenBack.has(sittingKey(p))), elsewhere: onSheet.size + papers.length > 0 ? all.filter((p) => !isHere(p)) : [] };
 }
@@ -110,6 +112,23 @@ export async function missedIn(schoolId: string, sessionIds: readonly string[], 
   if (ids.size === 0 || students?.length === 0) return [];
   const rows = await client.backlog.findMany({ where: { schoolId, missedJson: { not: null }, ...(students ? { studentMembershipId: { in: [...new Set(students)] } } : {}) }, select: { studentMembershipId: true, courseId: true, missedJson: true } });
   return rows.flatMap((b) => readMissed(b.missedJson).filter((m) => ids.has(m.sessionId)).map((m) => ({ studentMembershipId: b.studentMembershipId, courseId: b.courseId, sessionId: m.sessionId })));
+}
+
+/**
+ * WHOSE STORED RESULT IS OVERTAKEN: of these published runs, by "run|student", how many papers of the session stand opened
+ * as old ones that the run has no result of. Its stored line may still say PASS, until the corrected run is published, so
+ * whoever counts or prints that line asks here first.
+ */
+export async function openedSince(schoolId: string, runs: readonly { id: string; sessionId: string }[], students?: readonly string[]): Promise<Map<string, number>> {
+  const missed = await missedIn(schoolId, runs.map((r) => r.sessionId), students);
+  if (missed.length === 0) return new Map();
+  const runOf = new Map(runs.map((r) => [r.sessionId, r.id]));
+  const asked = missed.map((m) => ({ ...m, runId: runOf.get(m.sessionId)! }));
+  const rows = await db.courseResult.findMany({ where: { runId: { in: asked.map((m) => m.runId) }, studentMembershipId: { in: asked.map((m) => m.studentMembershipId) } }, select: { runId: true, studentMembershipId: true, courseId: true } });
+  const has = new Set(rows.map((r) => `${r.runId}|${sittingKey(r)}`));
+  const by = new Map<string, number>();
+  for (const m of asked) if (!has.has(`${m.runId}|${sittingKey(m)}`)) by.set(`${m.runId}|${m.studentMembershipId}`, (by.get(`${m.runId}|${m.studentMembershipId}`) ?? 0) + 1);
+  return by;
 }
 
 /**

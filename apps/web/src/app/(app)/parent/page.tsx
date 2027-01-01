@@ -52,6 +52,8 @@ import { isCollegeKind } from "@edulink/contracts";
 import { CollegeDayCards, CollegeDayTiles } from "@/components/academics/college-day";
 import { collegeDay, divisionNameOf } from "@/lib/family-college";
 import { streamsOf } from "@/lib/streams";
+import { undertakingsToGive } from "@/lib/ragging-undertakings";
+import { UndertakingAsks } from "@/components/undertakings/state";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
@@ -80,8 +82,11 @@ export default async function ParentDashboard({
   const chosen = pickChild(children, requestedChild) ?? children[0]!;
   const selectedId = chosen.studentMembershipId;
 
+  // Every child's at a college, whichever is on the page: the guardian's own undertaking against ragging, while it is missing.
+  const undertakings = <UndertakingAsks t={t} asks={await undertakingsToGive(session)} guardian />;
+
   // An adult at a college: the home says what they share, and nothing of a school day (adult-child.tsx).
-  if (chosen.guarded) return <AdultChildHome session={session} child={chosen} pupils={children} />;
+  if (chosen.guarded) return <AdultChildHome session={session} child={chosen} pupils={children} undertakings={undertakings} />;
 
   const link = await assertGuardianAccess(session.user.id, selectedId);
   const student = link.student;
@@ -98,6 +103,7 @@ export default async function ParentDashboard({
     return (
       <div className="space-y-6">
         {children.length > 1 && <ChildSwitcher pupils={children} selectedId={selectedId} />}
+        {undertakings}
         <ChildLeftPanel
           child={{
             studentMembershipId: selectedId,
@@ -234,6 +240,8 @@ export default async function ParentDashboard({
 
 
       <CompleteRecordCard missing={recordMissing} href={`/parent/record?child=${selectedId}`} />
+
+      {undertakings}
 
       <FamilySlipsCard slips={familySlips} t={t} />
 

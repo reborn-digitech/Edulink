@@ -82,7 +82,8 @@ export function refusalOf(error: unknown, t: Translate, fields: FieldMap = {}): 
   const key = error.key;
   if (error instanceof Error && typeof key === "string") {
     const vars = isObject(error.vars) ? (error.vars as Record<string, string | number>) : undefined;
-    const own = typeof error.field === "string" ? error.field : undefined;
+    // The library that stores files (AttachmentError) knows no form: what it refuses is the form's "file", which answerForm maps to the box the file came from.
+    const own = typeof error.field === "string" ? error.field : error.name === "AttachmentError" ? "file" : undefined;
     return { message: t(key as Parameters<Translate>[0], vars), field: resolve(fields, [key, own], own) };
   }
   const issues = zodIssues(error);

@@ -74,7 +74,7 @@ export default async function UnfairCasePage({ params }: { params: Promise<{ mal
             <span>{t(c.bySquad ? "examCell.unfairReportedSquad" : "examCell.unfairReportedLine", { date: isoToDisplayDate(c.reportedOn), name: c.reportedBy })}</span>
             <span>{t(c.decision ? "examCell.unfairDaysTook" : "examCell.unfairDaysOpen", { days: c.days })}</span>
           </div>
-          <p className="text-fg">{[c.courseCode, c.courseName, when(c.paperAt, locale), c.hall ? t("examCell.unfairHallLine", { room: c.hall.name, seat: c.hall.seatNo }) : null, c.hallTicket].filter(Boolean).join(" · ")}</p>
+          <p className="text-fg">{[c.courseCode, c.courseName, when(c.paperAt, locale, c.timeZone), c.hall ? t("examCell.unfairHallLine", { room: c.hall.name, seat: c.hall.seatNo }) : null, c.hallTicket].filter(Boolean).join(" · ")}</p>
           <p className="font-medium text-fg">{offenceText(t, c.offenceCode) ?? `${t("examCell.unfairOffence")}: ${t("examCell.unfairOffenceNone")}`}</p>
           <p className="whitespace-pre-line break-words text-fg">{c.emptied ? t("examCell.unfairEmptied") : c.note}</p>
           {c.mayFixReport ? (
@@ -118,6 +118,11 @@ export default async function UnfairCasePage({ params }: { params: Promise<{ mal
                         {id}
                         <input type="hidden" name="stepId" value={s.id} />
                         <TextField label={t("examCell.unfairStrikeReason")} name="reason" minLength={3} maxLength={300} required />
+                        {s.fromVisit ? (
+                          <label className="flex min-h-11 items-center gap-2 text-fg">
+                            <input type="checkbox" name="otherStudent" value="yes" /> {t("examCell.unfairOtherStudent")}
+                          </label>
+                        ) : null}
                         <Button type="submit" variant="secondary">
                           {t("examCell.unfairStrike")}
                         </Button>
@@ -160,7 +165,8 @@ export default async function UnfairCasePage({ params }: { params: Promise<{ mal
             {again && c.decidedOn ? <p className="text-fg">{[t(MALPRACTICE_KEY[c.decision!]!), isoToDisplayDate(c.decidedOn)].join(" · ")}</p> : null}
             {c.resultsBefore ? <p className="text-warn">{t("examCell.unfairResultsBefore")}</p> : null}
             {!c.decision && c.missing.length > 0 ? <p className="text-warn">{t("examCell.unfairMissing", { what: c.missing.map((k) => t(UNFAIR_STEP_KEY[k as keyof typeof UNFAIR_STEP_KEY])).join(", ") })}</p> : null}
-            {!c.mayDecide ? <p className="text-fg-muted">{t(c.nobodyDecides ? "examCell.refuseUnfairNobody" : "examCell.refuseUnfairOwn")}</p> : again ? <Fold title={t("examCell.unfairAgain")} intro={t("examCell.unfairAgainHint")}>{decide}</Fold> : decide}
+            {/* Who has to decide it is said while something is left to decide: a decision that stands waits for nobody. */}
+            {!c.mayDecide ? again ? null : <p className="text-fg-muted">{t(c.nobodyDecides ? "examCell.refuseUnfairNobody" : "examCell.refuseUnfairOwn")}</p> : again ? <Fold title={t("examCell.unfairAgain")} intro={t("examCell.unfairAgainHint")}>{decide}</Fold> : decide}
           </CardBody>
         </Card>
       ) : null}
@@ -194,7 +200,7 @@ export default async function UnfairCasePage({ params }: { params: Promise<{ mal
 function Fold({ title, intro, children }: { title: string; intro?: string; children: ReactNode }) {
   return (
     <details className="rounded-[var(--radius-md)] border border-border px-4">
-      <summary className="flex min-h-11 cursor-pointer items-center text-sm font-medium text-fg">{title}</summary>
+      <summary className="min-h-11 cursor-pointer py-2.5 text-sm font-medium text-fg">{title}</summary>
       <div className="space-y-4 pb-4 pt-2">
         {intro ? <p className="text-sm text-fg-muted">{intro}</p> : null}
         {children}

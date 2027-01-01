@@ -9,9 +9,10 @@ import { api, API_BASE } from "@/lib/api";
 import { bytesApi, shareBytes } from "@/lib/download";
 import { unwrap } from "@/lib/query";
 import { useLocale, useT } from "@/lib/i18n";
+import { useZone } from "@/lib/institution";
 import { useRole } from "@/lib/session";
 import { useTheme } from "@/lib/theme";
-import { formatDateKey, Note } from "../family/shared";
+import { formatDayOf, Note } from "../family/shared";
 import { must, Refusal } from "../staff/shared";
 
 /** Where the paper's foot sends a reader to check it — the web's /certificates/check, on the same host the app talks to. */
@@ -34,6 +35,7 @@ export function CertificateView() {
   const toast = useToast();
   const qc = useQueryClient();
   const { locale } = useLocale();
+  const zone = useZone();
   const [pdfBusy, setPdfBusy] = useState(false);
   const [pdfError, setPdfError] = useState<string | null>(null);
   const [revoking, setRevoking] = useState(false);
@@ -68,7 +70,7 @@ export function CertificateView() {
   }
   const share = () => {
     if (!c) return;
-    void Share.share({ title: `${c.title} · ${c.studentName}`, message: certificateText(c, t, locale) });
+    void Share.share({ title: `${c.title} · ${c.studentName}`, message: certificateText(c, t, locale, zone) });
   };
   const downloadPdf = async () => {
     if (!c) return;
@@ -98,7 +100,7 @@ export function CertificateView() {
           {c.revokedAt ? (
             <Note tone="danger">
               <Text variant="sm" bold tone="danger" accessibilityRole="alert">
-                {t("certificates.revokedBanner", { date: formatDateKey(c.revokedAt.slice(0, 10), locale), reason: c.revokedReason ?? "" })}
+                {t("certificates.revokedBanner", { date: formatDayOf(c.revokedAt, locale, zone), reason: c.revokedReason ?? "" })}
               </Text>
             </Note>
           ) : null}
@@ -126,7 +128,7 @@ export function CertificateView() {
             <View style={{ flexDirection: "row", justifyContent: "space-between", gap: th.space[2], flexWrap: "wrap" }}>
               <Text variant="xs" tone="muted">{`${t("certificates.serial")}: ${c.serial}`}</Text>
               <Text variant="xs" tone="muted">
-                {t("certificates.issuedOn", { date: formatDateKey(c.issuedAt.slice(0, 10), locale) })}
+                {t("certificates.issuedOn", { date: formatDayOf(c.issuedAt, locale, zone) })}
               </Text>
             </View>
             <Text variant="2xl" bold accessibilityRole="header" style={{ textAlign: "center" }}>
@@ -231,10 +233,10 @@ export function signerLines(c: IssuedCertificateView, t: Translate): Record<"LEF
 }
 
 /** The certificate as plain text for the share sheet — the same lines, top to bottom. */
-export function certificateText(c: IssuedCertificateView, t: Translate, locale: string): string {
+export function certificateText(c: IssuedCertificateView, t: Translate, locale: string, zone?: string): string {
   const lines = [c.school.name];
   if (c.layout.showAddress && addressOf(c)) lines.push(addressOf(c));
-  lines.push(`${t("certificates.serial")}: ${c.serial} · ${t("certificates.issuedOn", { date: formatDateKey(c.issuedAt.slice(0, 10), locale) })}`, "", c.title, "");
+  lines.push(`${t("certificates.serial")}: ${c.serial} · ${t("certificates.issuedOn", { date: formatDayOf(c.issuedAt, locale, zone) })}`, "", c.title, "");
   if (c.intro) lines.push(c.intro, "");
   lines.push(...c.rows.map((row, i) => `${i + 1}. ${row.label}: ${row.value || "—"}`));
   if (c.outro) lines.push("", c.outro);
@@ -246,6 +248,6 @@ export function certificateText(c: IssuedCertificateView, t: Translate, locale: 
   if (captions || signedBy) lines.push("", ...[captions, signedBy].filter(Boolean));
   if (c.layout.footerNote) lines.push("", c.layout.footerNote);
   lines.push("", t("certificates.verifyLine", { url: VERIFY_URL, code: c.code }));
-  if (c.revokedAt) lines.push("", t("certificates.revokedBanner", { date: formatDateKey(c.revokedAt.slice(0, 10), locale), reason: c.revokedReason ?? "" }));
+  if (c.revokedAt) lines.push("", t("certificates.revokedBanner", { date: formatDayOf(c.revokedAt, locale, zone), reason: c.revokedReason ?? "" }));
   return lines.join("\n");
 }

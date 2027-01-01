@@ -1,8 +1,10 @@
+import Link from "next/link";
 import type { IqacEnteredInput, IqacPredictor } from "@edulink/contracts";
 import type { Translate } from "@/lib/i18n/dictionary";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { TextField } from "@/components/ui/field";
+import { CheckboxField, TextField } from "@/components/ui/field";
+import { FileField } from "@/components/ui/file-field";
 import { ActionForm } from "@/components/ui/action-form";
 import { figuresTooLarge, spentTooLarge, type TooLarge } from "@/lib/iqac-facts/parts";
 import { greenAnswered } from "@/components/iqac/entered-options";
@@ -10,10 +12,10 @@ import { saveInputsAction } from "@/app/(app)/iqac/actions";
 
 /** What was spent: typed a financial year at a time, in a form of its own. */
 const SPENDING = [
-  ["NON_SALARY_EXPENDITURE_LAKHS", "iqac.spendingTotal"],
-  ["INFRA_EXPENDITURE_LAKHS", "iqac.spendingInfra"],
-  ["MAINTENANCE_EXPENDITURE_LAKHS", "iqac.spendingMaintenance"],
-] as const satisfies readonly (readonly [IqacEnteredInput, string])[];
+  ["NON_SALARY_EXPENDITURE_LAKHS", "iqac.spendingTotal", "total"],
+  ["INFRA_EXPENDITURE_LAKHS", "iqac.spendingInfra", "infra"],
+  ["MAINTENANCE_EXPENDITURE_LAKHS", "iqac.spendingMaintenance", "maintenance"],
+] as const satisfies readonly (readonly [IqacEnteredInput, string, string])[];
 
 type Shared = { t: Translate; predictor: IqacPredictor; back: string };
 
@@ -39,10 +41,10 @@ export function EnteredFigures({ t, predictor: p, back }: Shared) {
                 .map((e) => (
                   <div key={e.key}>
                     <input type="hidden" name={`was_in_${e.key}`} value={e.value ?? ""} />
-                    <TextField name={`in_${e.key}`} type="number" min={0} step="any" label={e.label} hint={wrong(t, tooLarge.find((x) => x.key === e.key))} defaultValue={e.value ?? ""} />
+                    <TextField name={`in_${e.key}`} type="number" min={0} step="any" label={e.label} hint={wrong(t, tooLarge.find((x) => x.key === e.key)) ?? (e.key === "SANCTIONED_POSTS" ? t("posts.typedHint") : undefined)} defaultValue={e.value ?? ""} />
                   </div>
                 ))}
-              <TextField name="file" type="file" label={t("iqac.enteredFileField")} accept="application/pdf,image/*" />
+              <FileField name="file" label={t("iqac.enteredFileField")} accept="application/pdf,image/*" />
               {p.canEdit ? (
                 <div className="sm:col-span-2">
                   <Button type="submit">{t("iqac.enteredButton")}</Button>
@@ -54,6 +56,30 @@ export function EnteredFigures({ t, predictor: p, back }: Shared) {
       </Card>
       <SpendingByYear t={t} predictor={p} back={back} />
     </>
+  );
+}
+
+type Offered = NonNullable<NonNullable<IqacPredictor["spendingYears"]>[number]["accounts"]>;
+/**
+ * What the accounts office typed for the year by head, added up. It is offered and never counted: one tick takes it into
+ * the boxes that are empty, and an amount typed there stands. Before the auditor's day is typed there is nothing to take.
+ */
+function FromAccounts({ t, year, accounts: a, canTake, empty }: { t: Translate; year: number; accounts: Offered; canTake: boolean; empty: (key: IqacEnteredInput) => boolean }) {
+  const amount = (lakhs: number | null) => (lakhs === null ? t("iqac.spendingAccountsPart") : `₹${lakhs}`);
+  const takes = SPENDING.filter(([key, , part]) => empty(key) && a[part] !== null);
+  return (
+    <div className="space-y-1">
+      <p className="text-sm text-fg-muted">
+        {t(a.audited ? "iqac.spendingAccounts" : "iqac.spendingAccountsNotAudited", { total: amount(a.total), infra: amount(a.infra), maintenance: amount(a.maintenance) })}{" "}
+        <Link className="text-accent-strong underline" href={`/accounts/year?year=${year}`}>{t("iqac.spendingAccountsOpen")}</Link>
+      </p>
+      {canTake && a.audited && takes.length ? (
+        <>
+          {takes.map(([key, , part]) => <input key={key} type="hidden" name={`accounts_${key}_${year}`} value={a[part]!} />)}
+          <CheckboxField name={`take_${year}`} value="1" label={t("iqac.spendingAccountsTake")} />
+        </>
+      ) : null}
+    </div>
   );
 }
 
@@ -92,13 +118,14 @@ function SpendingByYear({ t, predictor: p, back }: Shared) {
                     );
                   })}
                 </div>
+                {y.accounts ? <FromAccounts t={t} year={y.year} accounts={y.accounts} canTake={p.canEdit} empty={(key) => typed(key, y.year) === null} /> : null}
                 {y.billsLakhs !== null ? <p className="text-sm text-fg-muted">{t("iqac.spendingBills", { lakhs: y.billsLakhs })}</p> : null}
               </fieldset>
               );
             })}
             {p.canEdit ? (
               <>
-                <TextField name="file" type="file" label={t("iqac.spendingFile")} accept="application/pdf,image/*" />
+                <FileField name="file" label={t("iqac.spendingFile")} accept="application/pdf,image/*" />
                 <Button type="submit">{t("iqac.enteredButton")}</Button>
               </>
             ) : null}

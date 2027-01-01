@@ -8,10 +8,11 @@ import { api } from "@/lib/api";
 import { unwrap } from "@/lib/query";
 import { formatPaise } from "@edulink/i18n";
 import { useLocale, useT } from "@/lib/i18n";
+import { useZone } from "@/lib/institution";
 import { useRole } from "@/lib/session";
 import { useTheme } from "@/lib/theme";
 import { Chips, must, Refusal } from "../staff/shared";
-import { CERTIFICATE_KIND, certificateRequestStatus, ChildSwitcher, childQuery, firstChild, Confirm, formatDateKey, Pill, type CertificateKind } from "./shared";
+import { CERTIFICATE_KIND, certificateRequestStatus, ChildSwitcher, childQuery, firstChild, Confirm, formatDayOf, Pill, type CertificateKind } from "./shared";
 
 const REQUESTS = "/api/v1/family/certificate-requests";
 
@@ -39,6 +40,7 @@ export function FamilyCertificates() {
   const th = useTheme();
   const qc = useQueryClient();
   const { locale } = useLocale();
+  const zone = useZone();
   const [childId, setChildId] = useState<string | null>(null);
   const [kind, setKind] = useState<CertificateKind | "">("");
   const [purpose, setPurpose] = useState("");
@@ -112,7 +114,7 @@ export function FamilyCertificates() {
               <Row
                 key={c.id}
                 title={c.title}
-                caption={[pupilCount > 1 ? c.studentName : null, c.serial, t("certificates.issuedOn", { date: formatDateKey(c.issuedAt.slice(0, 10), locale) })].filter(Boolean).join(" · ")}
+                caption={[pupilCount > 1 ? c.studentName : null, c.serial, t("certificates.issuedOn", { date: formatDayOf(c.issuedAt, locale, zone) })].filter(Boolean).join(" · ")}
                 right={c.revokedAt ? <Pill label={t("fees.concessionRevoked")} tone="danger" /> : undefined}
                 onPress={() => router.push({ pathname: "/(app)/certificate", params: { id: c.id } } as never)}
               />
@@ -187,6 +189,7 @@ function RequestRow({ request: r, kindLabel, confirming, busy, onCancel, onConfi
   const th = useTheme();
   const router = useRouter();
   const { locale } = useLocale();
+  const zone = useZone();
   const status = certificateRequestStatus(r);
   return (
     <View style={{ gap: th.space[2], paddingVertical: th.space[2], borderTopWidth: 1, borderColor: th.border }}>
@@ -202,11 +205,11 @@ function RequestRow({ request: r, kindLabel, confirming, busy, onCancel, onConfi
         <Pill label={t(status.label)} tone={status.tone} />
       </View>
       <Text variant="xs" tone="subtle">
-        {t("certificateRequests.askedOn", { date: formatDateKey(r.createdAt.slice(0, 10), locale) })}
+        {t("certificateRequests.askedOn", { date: formatDayOf(r.createdAt, locale, zone) })}
       </Text>
       {r.revokedAt ? (
         <Text variant="sm" tone="danger">
-          {t("certificateRequests.revokedOn", { date: formatDateKey(r.revokedAt.slice(0, 10), locale) })}
+          {t("certificateRequests.revokedOn", { date: formatDayOf(r.revokedAt, locale, zone) })}
         </Text>
       ) : null}
       {typeof r.feePaise === "number" && r.feePaise > 0 && r.status !== "CANCELLED" && r.status !== "DECLINED" ? (

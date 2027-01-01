@@ -66,3 +66,22 @@ export const readingRoomDaySchema = z.object({
   askOutTime: z.boolean().optional(),
 });
 export type ReadingRoomDay = z.infer<typeof readingRoomDaySchema>;
+
+/** GET /api/v1/library/reading-room/year?year=2026-27 — a college's year in the reading room: counts, no names. */
+export const readingRoomYearQuerySchema = z.object({ year: z.string().regex(/^\d{4}-\d{2}$/).optional() });
+const useOf = { visits: count, /** Days with a visit on the register. */ days: count, /** Different readers on such a day, on average; null with no day. */ readersADay: z.number().nullable() };
+export const readingRoomYearSchema = z.object({
+  academicYear: z.string(),
+  ...useOf,
+  studentVisits: count,
+  staffVisits: count,
+  /** The day of the first visit ever recorded: nothing before it is known. Null while there is none. */
+  recordedFrom: dateKey.nullable(),
+  /** Students on the rolls and full-time teachers of the year, and the readers a day as a share of them, in percent; null where a number is not known. */
+  students: count.nullable(),
+  teachers: count.nullable(),
+  percentADay: z.number().nullable(),
+  months: z.array(z.object({ month: z.string().regex(/^\d{4}-\d{2}$/), ...useOf, studentVisits: count, staffVisits: count })),
+});
+export type ReadingRoomYear = z.infer<typeof readingRoomYearSchema>;
+export const readingRoomYearExportQuerySchema = readingRoomYearQuerySchema.extend({ format: z.enum(["csv", "xlsx"]).default("csv") });

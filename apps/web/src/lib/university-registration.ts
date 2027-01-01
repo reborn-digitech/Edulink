@@ -8,10 +8,12 @@ import { todayKey } from "./dates";
 import { db } from "./db";
 import { translator, type TranslationKey } from "./i18n/dictionary";
 import { getT } from "./i18n/server";
+import { holdsIdentityNumber } from "./identity-number";
 import { readJsonArray, writeJson } from "./json";
 import { notify } from "./notify";
 import { RuleRefusal } from "./rule-refusal";
 import type { ActiveContext } from "./session";
+import { PERSON, giveUpNumbers, samePerson, type NumberHolder } from "./number-moves";
 import { collegeNumbersOf, linesOf, listedStudents, lockNumbers, no, pageOf, placeOf, resultOf, sharedLines, studentHere, whoIs, type Asked, type ListedStudent, type ListQuery, type Refusal, type Tx } from "./student-numbers";
 
 /**
@@ -81,9 +83,6 @@ export async function universityList(ctx: ActiveContext, query: ListQuery & { sh
 
 /* ------------------------------------------------------------ what may be written */
 
-/** Twelve digits in a sentence are an identity number, and none is ever written here. */
-const IDENTITY = /(?<!\d)\d{4}[\s-]?\d{4}[\s-]?\d{4}(?!\d)/;
-
 /** Whether a registration can stand as it is written: its days in their order and none ahead, an objection answered before the next. */
 function problemOf(s: State, today: string): Refusal | null {
   const days = [s.sentOn, s.resultOn, ...s.objections.flatMap((o) => [o.on, o.repliedOn])].filter((d): d is string => Boolean(d));
@@ -95,7 +94,7 @@ function problemOf(s: State, today: string): Refusal | null {
     if (o.on < from || (o.repliedOn && o.repliedOn < o.on)) return no("collegeOffice.uniDayOrder", "objections");
     if (Boolean(o.repliedOn) !== Boolean(o.reply)) return no("collegeOffice.uniReplyBoth", "objections");
     if (!o.repliedOn && i < s.objections.length - 1) return no("collegeOffice.uniReplyFirst", "objections");
-    if (IDENTITY.test(o.text) || IDENTITY.test(o.reply)) return no("collegeOffice.uniNoIdentity", "objections");
+    if (holdsIdentityNumber(o.text) || holdsIdentityNumber(o.reply)) return no("collegeOffice.uniNoIdentity", "objections");
     from = o.repliedOn ?? o.on;
   }
   if (s.resultOn && s.resultOn < s.sentOn!) return no("collegeOffice.uniDayOrder", "resultOn");
@@ -133,7 +132,7 @@ const isRefusal = (x: State | Refusal): x is Refusal => "key" in x;
 /* ------------------------------------------------------------ the write */
 
 type Wanted = { studentMembershipId: string; line: number | null; step?: Parameters<typeof stepped>[1]; prn?: string };
-type Done = { userId: string; name: string; studentCode: string | null; left: boolean; was: State; next: State; prn: string | null; numbered: boolean; refusal?: Refusal };
+type Done = { userId: string; name: string; studentCode: string | null; left: boolean; was: State; next: State; prn: string | null; numbered: boolean; /** The person's own earlier records that give the number up. */ from: string[]; refusal?: Refusal };
 
 async function putRow(tx: Tx, c: { schoolId: string; userId: string }, id: string, s: State, earlier?: Earlier[]): Promise<void> {
   const kept = earlier ?? earlierOf((await tx.universityRegistration.findUnique({ where: { studentMembershipId: id }, select: { objectionsJson: true } }))?.objectionsJson);
@@ -161,13 +160,13 @@ export async function registrationMoves(tx: Tx, c: { schoolId: string; userId: s
 }
 
 /** Whose record or seat holds each of these numbers, whatever the capitals. */
-async function holdersOf(client: Tx, schoolId: string, numbers: readonly string[]): Promise<Map<string, { id: string; name: string }[]>> {
+async function holdersOf(client: Tx, schoolId: string, numbers: readonly string[]): Promise<Map<string, (NumberHolder & { id: string; name: string })[]>> {
   if (!numbers.length) return new Map();
   const where = { schoolId, prn: { in: [...numbers], mode: "insensitive" as const } };
-  const select = { studentMembershipId: true, prn: true, student: { select: { user: { select: { name: true, preferredName: true } } } } } as const;
+  const select = { studentMembershipId: true, prn: true, student: { select: { ...PERSON, user: { select: { name: true, preferredName: true, birthdate: true } } } } } as const;
   const [records, seats] = await Promise.all([client.pupilRecord.findMany({ where, select }), client.studentProgramme.findMany({ where, select })]);
-  const out = new Map<string, { id: string; name: string }[]>();
-  for (const r of [...records, ...seats]) out.set(r.prn!.toLowerCase(), [...(out.get(r.prn!.toLowerCase()) ?? []), { id: r.studentMembershipId, name: nameOf(r.student.user) }]);
+  const out = new Map<string, (NumberHolder & { id: string; name: string })[]>();
+  for (const r of [...records, ...seats]) out.set(r.prn!.toLowerCase(), [...(out.get(r.prn!.toLowerCase()) ?? []), { ...r.student, id: r.studentMembershipId, name: nameOf(r.student.user) }]);
   return out;
 }
 /** A spreadsheet that shortened a long number (2.02602E+15) has lost its last digits. */
@@ -175,7 +174,7 @@ const SHORTENED = /^\d+([.,]\d+)?E\+?\d+$/i;
 
 async function decide(client: Tx, schoolId: string, wanted: readonly Wanted[], today: string): Promise<Map<string, Done>> {
   const [students, holders] = await Promise.all([
-    client.membership.findMany({ where: { schoolId, role: "STUDENT", status: { not: "REMOVED" }, id: { in: wanted.map((w) => w.studentMembershipId) } }, select: { id: true, userId: true, leftAt: true, studentCode: true, user: { select: { name: true, preferredName: true } }, universityRegistration: true, pupilRecord: { select: { prn: true } }, academicSeat: { select: { prn: true } } } }),
+    client.membership.findMany({ where: { schoolId, role: "STUDENT", status: { not: "REMOVED" }, id: { in: wanted.map((w) => w.studentMembershipId) } }, select: { id: true, userId: true, leftAt: true, studentCode: true, user: { select: { name: true, preferredName: true, birthdate: true } }, universityRegistration: true, pupilRecord: { select: { prn: true } }, academicSeat: { select: { prn: true } } } }),
     holdersOf(client, schoolId, wanted.flatMap((w) => (w.prn ? [w.prn] : []))),
   ]);
   const of = new Map(students.map((s) => [s.id, s]));
@@ -185,16 +184,17 @@ async function decide(client: Tx, schoolId: string, wanted: readonly Wanted[], t
       if (!m) return [];
       const was = plainState(read(m.universityRegistration));
       const prn = m.pupilRecord?.prn || m.academicSeat?.prn || null;
-      const done: Done = { userId: m.userId, name: nameOf(m.user), studentCode: m.studentCode, left: m.leftAt !== null, was, next: was, prn, numbered: false };
+      const done: Done = { userId: m.userId, name: nameOf(m.user), studentCode: m.studentCode, left: m.leftAt !== null, was, next: was, prn, numbered: false, from: [] };
       const next = w.step ? stepped(was, w.step) : was;
       const problem = isRefusal(next) ? next : same(was, next) ? null : problemOf(next, today);
-      const holder = w.prn ? holders.get(w.prn.toLowerCase())?.find((h) => h.id !== m.id) : undefined;
+      const others = w.prn ? (holders.get(w.prn.toLowerCase()) ?? []).filter((h) => h.id !== m.id) : [];
+      const holder = others.find((h) => !samePerson(h, m));
       if (problem) done.refusal = problem;
       else if (holder) done.refusal = no("collegeOffice.uniNumberTaken", "prn", 409, { name: holder.name });
       else if (w.prn && prn && prn.toLowerCase() !== w.prn.toLowerCase()) done.refusal = no("collegeOffice.numbersOtherOnRecord", "prn", 409);
       else {
         done.next = next as State;
-        if (w.prn && !prn) Object.assign(done, { prn: w.prn, numbered: true });
+        if (w.prn && !prn) Object.assign(done, { prn: w.prn, numbered: true, from: [...new Set(others.map((h) => h.id))] });
       }
       return [[m.id, done]];
     }),
@@ -227,6 +227,7 @@ async function settle(c: { schoolId: string; userId: string; timeZone: string },
         const parts = d.refusal ? [] : said(d.was, d.next, d.numbered);
         if (!parts.length) continue;
         if (!same(d.was, d.next)) await putRow(tx, c, id, d.next);
+        for (const from of d.from) await giveUpNumbers(tx, c, from, id, ["prn"]);
         if (d.numbered) await putNumber(tx, c, id, d.prn);
         await audit({ schoolId: c.schoolId, actorUserId: c.userId, action: "university.registration", targetType: "Membership", targetId: id, meta: { changed: parts } }, tx);
       }
@@ -250,7 +251,7 @@ export async function stepUniversity(ctx: ActiveContext, input: UniversityStep):
   if ((input.step === "OBJECTION" || input.step === "REPLY") && (input.text ?? "").length < 3) throw new RuleRefusal(input.step === "REPLY" ? "collegeOffice.uniReplyText" : "collegeOffice.uniObjectionText", 422, undefined, "text");
   if (input.step === "RESULT" && !input.result) throw new RuleRefusal("collegeOffice.uniResultPick", 422, undefined, "result");
   if (input.on > todayKey(c.timeZone)) throw new RuleRefusal("collegeOffice.uniFuture", 422, undefined, "on");
-  if (input.text && IDENTITY.test(input.text)) throw new RuleRefusal("collegeOffice.uniNoIdentity", 422, undefined, "text");
+  if (input.text && holdsIdentityNumber(input.text)) throw new RuleRefusal("collegeOffice.uniNoIdentity", 422, undefined, "text");
   const wanted = [...new Set(input.studentMembershipIds)].map((studentMembershipId): Wanted => ({ studentMembershipId, line: null, step: input }));
   // Another college's student, and an id of nobody's, are the same answer, before anything is written.
   const here = await db.membership.count({ where: { schoolId: c.schoolId, role: "STUDENT", status: { not: "REMOVED" }, id: { in: wanted.map((w) => w.studentMembershipId) } } });
@@ -309,8 +310,10 @@ export async function saveUniversity(ctx: ActiveContext, studentMembershipId: st
     if (!same(stands, next) && (row?.updatedAt.toISOString() ?? null) !== input.updatedAt) throw new RuleRefusal("collegeOffice.uniChangedSince", 409);
     if (numbered && input.prnWas !== undefined && number !== (input.prnWas || null)) throw new RuleRefusal("collegeOffice.uniChangedSince", 409, undefined, "prn");
     if (numbered && typed) {
-      const holder = (await holdersOf(tx, c.schoolId, [typed])).get(typed.toLowerCase())?.find((h) => h.id !== studentMembershipId);
+      const others = ((await holdersOf(tx, c.schoolId, [typed])).get(typed.toLowerCase()) ?? []).filter((h) => h.id !== studentMembershipId);
+      const holder = others.find((h) => !samePerson(h, student));
       if (holder) throw new RuleRefusal("collegeOffice.uniNumberTaken", 409, { name: holder.name }, "prn");
+      for (const from of new Set(others.map((h) => h.id))) await giveUpNumbers(tx, c, from, studentMembershipId, ["prn"]);
     }
     if (!same(stands, next)) await putRow(tx, c, studentMembershipId, next);
     if (numbered) await putNumber(tx, c, studentMembershipId, typed);

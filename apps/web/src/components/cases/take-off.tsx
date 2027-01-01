@@ -8,7 +8,7 @@ import type { Translate } from "@/lib/i18n/dictionary";
 export function TakeOff({ action, caseId, partyId, t }: { action: (previous: FormState, form: FormData) => Promise<FormState>; caseId: string; partyId: string; t: Translate }) {
   return (
     <details className="basis-full">
-      <summary className="inline-flex min-h-11 cursor-pointer items-center text-fg-muted underline">{t("casePages.takeOff")}</summary>
+      <summary className="min-h-11 cursor-pointer py-2.5 text-fg-muted underline">{t("casePages.takeOff")}</summary>
       <ActionForm action={action} className="space-y-3 pb-2">
         <input type="hidden" name="caseId" value={caseId} />
         <input type="hidden" name="partyId" value={partyId} />

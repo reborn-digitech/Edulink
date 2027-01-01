@@ -101,7 +101,20 @@ describe("a guardian's settings", () => {
     await press(screen.getByRole("button", { name: "Download for ZZ Asha" }));
     await waitFor(() => expect(Sharing.shareAsync).toHaveBeenCalled());
     expect(calls(fetch, "/api/v1/family/export").map((c) => c.url.search)).toEqual([`?student=${ID.child}`]);
-    expect(Sharing.shareAsync).toHaveBeenCalledWith(expect.stringMatching(/relay-export-ZZ Asha\.json$/), expect.objectContaining({ mimeType: "application/json" }));
+    expect(Sharing.shareAsync).toHaveBeenCalledWith(expect.stringMatching(/relay-export-ZZ Asha-\d{4}-\d{2}-\d{2}\.json$/), expect.objectContaining({ mimeType: "application/json" }));
+  });
+
+  it("offers no copy of a child of eighteen at a college, and says who takes it", async () => {
+    const grown = (rows: object[]) => renderFamily(<ParentSettings />, ME_PARENT, { [PATH]: () => ({ ...SETTINGS, children: rows }) });
+    const both = await grown([child(ID.child, "ZZ Asha"), { ...child(ID.child2, "ZZ Bhavesh"), ownCopyOnly: true }]);
+    expect(await screen.findByText("ZZ Bhavesh is 18 or over: only they can take this copy, from their own page.")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Download for ZZ Asha" })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Download for ZZ Bhavesh" })).toBeNull();
+    await both.unmount();
+    await grown([{ ...child(ID.child2, "ZZ Bhavesh"), ownCopyOnly: true }]);
+    expect(await screen.findByText(/^ZZ Bhavesh is 18 or over/)).toBeTruthy();
+    // With no button there is nothing to count by the hour.
+    expect(screen.queryByText(/^A few downloads an hour/)).toBeNull();
   });
 });
 

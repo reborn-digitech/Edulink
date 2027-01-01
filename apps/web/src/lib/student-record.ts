@@ -2,6 +2,7 @@ import "server-only";
 import { db } from "./db";
 import { collegesAmong, gradeCardCounts } from "./school-record";
 import { forOwnSchools } from "./tenant-context";
+import { zonesOf } from "./school-zone";
 import type { ActiveContext } from "./session";
 import { ATTENDANCE_BADGE_IDS } from "./badges";
 import { studentsGuardianMaySee } from "./student-consent";
@@ -67,6 +68,8 @@ export type RecordSchool = {
   schoolId: string;
   schoolName: string;
   gradeLevel: string | null;
+  /** The school's own clock, by which the two days below are read. */
+  timeZone: string;
   joinedAt: Date;
   leftAt: Date | null;
   /** Still a pupil here. The record shows past and present in one list. */
@@ -289,6 +292,7 @@ export async function recordFor(
 
   const certificateBy = new Map(certificates.map((c) => [c.studentMembershipId, c]));
 
+  const zones = await zonesOf(ctx.user.id, schoolIds);
   const schools: RecordSchool[] = memberships.map((membership) => {
     const college = colleges.has(membership.schoolId);
     const rows = (college ? lectures : attendance).filter((a) => a.studentMembershipId === membership.id);
@@ -312,6 +316,7 @@ export async function recordFor(
       // child attended in 2024.
       schoolName: certificate?.schoolName ?? names.get(membership.schoolId) ?? "A school",
       gradeLevel: membership.gradeLevel,
+      timeZone: zones.get(membership.schoolId) ?? "UTC",
       joinedAt: membership.joinedAt,
       leftAt: membership.leftAt,
       current: membership.leftAt === null,

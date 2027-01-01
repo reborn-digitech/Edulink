@@ -6,7 +6,7 @@ import Link from "next/link";
 import { PAYMENT_MODES, type PaymentMode } from "@edulink/contracts";
 import { Button } from "@/components/ui/button";
 import { Card, CardBody } from "@/components/ui/card";
-import { SelectField, TextField } from "@/components/ui/field";
+import { DateField, SelectField, TextField } from "@/components/ui/field";
 import { useToast } from "@/components/ui/toast";
 import { actionError } from "@/lib/action-error";
 import { useT } from "@/lib/i18n";
@@ -101,7 +101,7 @@ export function SupportStaffForm({ today, payroll, structures }: { today: string
             ))}
           </datalist>
           <div className="grid gap-4 sm:grid-cols-2">
-            <TextField label={t("supportStaff.fieldJoinedOn")} type="date" value={joinedOnKey} max={today} onChange={(e) => setJoinedOnKey(e.target.value)} required error={errors.joinedOnKey} />
+            <DateField label={t("supportStaff.fieldJoinedOn")} value={joinedOnKey} max={today} onChange={(e) => setJoinedOnKey(e.target.value)} required error={errors.joinedOnKey} />
             <TextField label={t("supportStaff.fieldPhone")} hint={t("supportStaff.fieldPhoneHint")} type="tel" inputMode="tel" value={phone} onChange={(e) => setPhone(e.target.value)} maxLength={24} autoComplete="off" error={errors.phone} />
           </div>
 

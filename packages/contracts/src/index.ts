@@ -255,8 +255,10 @@ export * from "./v1/payroll";
 export * from "./v1/library";
 export * from "./v1/hostel";
 export * from "./v1/academics";
+export * from "./v1/activity-points";
 export * from "./v1/programme-facts";
 export * from "./v1/college-office";
+export * from "./v1/college-fee-proposal";
 export * from "./v1/college-exams";
 export * from "./v1/exam-hall";
 export * from "./v1/exam-unfair";
@@ -265,6 +267,9 @@ export * from "./v1/naac";
 export * from "./v1/activity-detail";
 export * from "./v1/iqac";
 export * from "./v1/research";
+export * from "./v1/teacher-history";
+export * from "./v1/teacher-credentials";
+export * from "./v1/teacher-list";
 export * from "./v1/iqac-filing-text";
 export * from "./v1/regulator-calendar";
 export * from "./v1/operator-college";
@@ -280,6 +285,11 @@ export * from "./v1/council-norms";
 export * from "./v1/nba-report";
 // approvals-cases-marks-report (24 Dec 2026): the approvals register, the case desk and the code of conduct, a course's own table of marks.
 export * from "./v1/approvals";
+// The college's own dates beside its councils' (29 Dec 2026).
+export * from "./v1/council-window";
+export * from "./v1/college-dates";
+// The development plan, the audits' findings and the two yearly reports (29 Dec 2026).
+export * from "./v1/quality-plan";
 export * from "./v1/cases";
 export * from "./v1/marks-plan";
 // end approvals-cases-marks-report
@@ -292,6 +302,9 @@ export * from "./v1/attendance-devices";
 export * from "./v1/tally";
 export * from "./v1/peer-visits";
 export * from "./v1/accreditation-history";
+export * from "./v1/public-papers";
+export * from "./v1/ragging-undertakings";
+export * from "./v1/privacy";
 // The risks batch's package 5A (5 Oct 2026): homework at a college (R-48), appointment letters, council notices, the reading room.
 export * from "./v1/college-homework";
 export * from "./v1/reading-room";
@@ -348,3 +361,14 @@ export * from "./v1/calendar-keys";
 // owner-batch-item2a (27 Oct 2026): support staff without a login, added by the office and paid on the payroll.
 export * from "./v1/support-staff";
 // end owner-batch-item2a
+// posts (26 Dec 2026): the register of a college's sanctioned posts.
+export * from "./v1/posts";
+// end posts
+// the yearly appraisal of a college in stages, and the staff welfare list (26 Dec 2026).
+export * from "./v1/appraisal-rounds";
+export * from "./v1/staff-welfare";
+// end the yearly appraisal
+// safety register (29 Dec 2026): a college's fires, thefts, damage, injuries, drills, trainings and hostel checks.
+export * from "./v1/safety-register";
+export * from "./v1/committee-reports";
+// end safety register

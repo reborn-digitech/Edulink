@@ -866,7 +866,7 @@ Nothing in this phase writes test data. Which scripts are safe here:
 
   **What.** `/root/jobs` an hour after 3.7, and again the next morning.
 
-  **Verify.** All 29 jobs listed (`JOBS` in `src/lib/jobs.ts`). The minutely `circulars:deliver` and
+  **Verify.** All 33 jobs listed (`JOBS` in `src/lib/jobs.ts`). The minutely `circulars:deliver` and
   `messages:send` and the quarter-hourly `jobs:watch` have recent runs. Next morning `retention:sweep` (04:00) has
   run, and the `health:digest` mail (07:00 IST) has reached the operator.
 

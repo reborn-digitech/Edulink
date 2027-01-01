@@ -22,6 +22,8 @@ const INDEXED: RegExp[] = [
   /^\/public\/disclosure\/[^/]+$/,
   // A college's faculty pages, published by each teacher for the college's website (5 Oct 2026).
   /^\/public\/faculty\/[^/]+$/,
+  // The papers a college's office put up for anybody (29 Dec 2026).
+  /^\/public\/papers\/[^/]+$/,
   /^\/certificates\/check$/,
 ];
 

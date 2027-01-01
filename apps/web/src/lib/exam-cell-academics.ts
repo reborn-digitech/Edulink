@@ -1,9 +1,10 @@
 import "server-only";
 import { db } from "./db";
-import { creditsOf } from "./academics-rules";
+import { creditTenthsOf } from "./academics-rules";
 import { eligibilityForTerm } from "./academics-attendance";
 import { partsGivenBy, partsMax, type MarksPlan } from "@edulink/contracts";
-import { examRulesSaved, gradingTableOf, rulesOf, type ExamRules, type GradeRow } from "./exam-cell-rules";
+import { countingRows, examRulesSaved, gradingTableOf, rulesOf, type ExamRules, type GradeRow } from "./exam-cell-rules";
+import { sessionsFirstPublished } from "./exam-first-published";
 import { readMarksPlan, type LockedMarks } from "./marks-plan";
 
 /**
@@ -46,7 +47,7 @@ export async function coursesOf(schoolId: string, courseIds: readonly string[], 
   if (ids.length === 0) return new Map();
   const rows = await client.course.findMany({
     where: { schoolId, id: { in: ids } },
-    select: { id: true, code: true, name: true, semester: true, creditsL: true, creditsT: true, creditsP: true, marksPlan: true, schemeId: true, scheme: { select: { name: true, programmeId: true, gradingTable: true, passingRules: true } } },
+    select: { id: true, code: true, name: true, semester: true, creditsL: true, creditsT: true, creditsP: true, creditsTenths: true, marksPlan: true, schemeId: true, scheme: { select: { name: true, programmeId: true, gradingTable: true, passingRules: true } } },
   });
   const schemes = new Map<string, { rules: ExamRules; table: GradeRow[]; rulesSaved: boolean }>();
   const out = new Map<string, CourseFacts>();
@@ -58,7 +59,7 @@ export async function coursesOf(schoolId: string, courseIds: readonly string[], 
     }
     const plan = readMarksPlan(r.marksPlan);
     const rules = plan ? { ...s.rules, internalMax: partsMax(partsGivenBy(plan, "COLLEGE")), externalMax: partsMax(partsGivenBy(plan, "EXAMINATION")) } : s.rules;
-    out.set(r.id, { id: r.id, code: r.code, name: r.name, semester: r.semester, creditsTenths: creditsOf(r) * 10, schemeId: r.schemeId, programmeId: r.scheme.programmeId, plan, rules, schemeRules: s.rules, table: s.table, schemeName: r.scheme.name,
+    out.set(r.id, { id: r.id, code: r.code, name: r.name, semester: r.semester, creditsTenths: creditTenthsOf(r), schemeId: r.schemeId, programmeId: r.scheme.programmeId, plan, rules, schemeRules: s.rules, table: s.table, schemeName: r.scheme.name,
       // A table that is there and cannot be read is not "as the scheme": the run is refused, not graded on other figures.
       rulesSaved: s.rulesSaved && (plan !== null || !r.marksPlan) });
   }
@@ -80,17 +81,49 @@ export async function registrationsOf(schoolId: string, termId: string, studentI
   return out;
 }
 
+/** A student's standing in each course with a published result: whether it is passed, and the term of the examination that says so. */
+export type CourseStandings = ReadonlyMap<string, { code: string; passed: boolean; termId: string }>;
+/** The published standing of many students at once: each course at its latest result that counts, as their average reads it (cgpaOf, exam-cell-after.ts). */
+export async function courseStandings(schoolId: string, studentIds: readonly string[]): Promise<Map<string, CourseStandings>> {
+  const out = new Map<string, Map<string, { code: string; passed: boolean; termId: string }>>();
+  if (!studentIds.length) return out;
+  const where = { schoolId, studentMembershipId: { in: [...studentIds] } };
+  const [results, backlogs] = await Promise.all([
+    db.courseResult.findMany({ where: { ...where, run: { status: "PUBLISHED" } }, select: { studentMembershipId: true, courseId: true, status: true, run: { select: { session: { select: { id: true, termId: true } } } } } }),
+    db.backlog.findMany({ where: { ...where, status: { not: "CLEARED" } }, select: { studentMembershipId: true, courseId: true } }),
+  ]);
+  const [first, courses] = await Promise.all([sessionsFirstPublished(results.map((r) => r.run.session.id)), db.course.findMany({ where: { schoolId, id: { in: [...new Set(results.map((r) => r.courseId))] } }, select: { id: true, code: true } })]);
+  const codeOf = new Map(courses.map((k) => [k.id, k.code]));
+  const rowsOf = new Map<string, { courseId: string; passed: boolean; at: number; termId: string }[]>();
+  for (const r of results) rowsOf.set(r.studentMembershipId, [...(rowsOf.get(r.studentMembershipId) ?? []), { courseId: r.courseId, passed: r.status === "PASS", at: first.get(r.run.session.id) ?? 0, termId: r.run.session.termId }]);
+  const owed = new Map<string, Set<string>>();
+  for (const b of backlogs) owed.set(b.studentMembershipId, (owed.get(b.studentMembershipId) ?? new Set<string>()).add(b.courseId));
+  for (const [student, rows] of rowsOf) {
+    const mine = new Map<string, { code: string; passed: boolean; termId: string }>();
+    for (const r of countingRows(rows, owed.get(student) ?? new Set()).sort((a, b) => a.at - b.at)) mine.set(r.courseId, { code: codeOf.get(r.courseId) ?? "", passed: r.passed, termId: r.termId });
+    out.set(student, mine);
+  }
+  return out;
+}
+/** The term a course was passed in, by itself or, where it has no result of its own, as the course of the same code in another scheme; null: it is not passed. */
+export function passedIn(standing: CourseStandings | undefined, course: { id: string; code: string }): string | null {
+  const own = standing?.get(course.id);
+  if (own) return own.passed ? own.termId : null;
+  const code = course.code.toUpperCase();
+  return [...(standing?.values() ?? [])].find((x) => x.passed && x.code.toUpperCase() === code)?.termId ?? null;
+}
+
 /** The term's courses with how many are registered on each (across its offerings). */
 export async function termCourses(schoolId: string, termId: string): Promise<{ courseId: string; code: string; name: string; creditsTenths: number; registered: number }[]> {
   const offerings = await db.courseOffering.findMany({
     where: { schoolId, termId },
-    select: { courseId: true, course: { select: { code: true, name: true, creditsL: true, creditsT: true, creditsP: true } }, _count: { select: { registrations: { where: { status: "REGISTERED" } } } } },
+    select: { courseId: true, course: { select: { code: true, name: true, creditsL: true, creditsT: true, creditsP: true, creditsTenths: true } }, _count: { select: { registrations: { where: { status: "REGISTERED" } } } } },
   });
   const by = new Map<string, { courseId: string; code: string; name: string; creditsTenths: number; registered: number }>();
   for (const o of offerings) {
     const had = by.get(o.courseId);
     if (had) had.registered += o._count.registrations;
-    else by.set(o.courseId, { courseId: o.courseId, code: o.course.code, name: o.course.name, creditsTenths: creditsOf(o.course) * 10, registered: o._count.registrations });
+    else by.set(o.courseId, { courseId: o.courseId, code: o.course.code, name: o.course.name, creditsTenths: creditTenthsOf(o.course), registered: o._count.registrations });
   }
   return [...by.values()].sort((a, b) => a.code.localeCompare(b.code));
 }

@@ -4,6 +4,7 @@ import { BellIcon, DownloadSimpleIcon, GearIcon, UsersIcon } from "@phosphor-ico
 import { requireParent } from "@/lib/tenancy";
 import { db } from "@/lib/db";
 import { listContexts, DEFAULT_PREFS, type UserPrefs } from "@/lib/session";
+import { consentAppliesMany } from "@/lib/student-consent";
 import { readJson } from "@/lib/json";
 import { formatPhone } from "@/lib/phone";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
@@ -50,6 +51,9 @@ export default async function ParentSettingsPage() {
 
   const prefs = readJson<UserPrefs>(user.prefs, DEFAULT_PREFS);
   const { children } = contexts;
+  // The copy's door is closed to a guardian of an adult at a college: that student takes it from their own page.
+  const adults = await consentAppliesMany(children.map((child) => child.studentMembershipId));
+  const copied = children.filter((child) => !adults.has(child.studentMembershipId));
 
   return (
     <div className="mx-auto max-w-2xl space-y-5">
@@ -127,16 +131,21 @@ export default async function ParentSettingsPage() {
           description={t("exports.childDataBody")}
         />
         <CardBody className="space-y-3">
-          <div className="flex flex-wrap gap-3" data-testid="family-export">
-            {children.map((child) => (
-              <Button key={child.guardianshipId} asChild size="sm" variant="secondary" icon={<DownloadSimpleIcon weight="bold" />}>
-                <a href={`/api/v1/family/export?student=${child.studentMembershipId}`} download>
-                  {t("exports.downloadFor", { name: child.name })}
-                </a>
-              </Button>
-            ))}
-          </div>
-          <p className="text-xs leading-relaxed text-fg-muted">{t("exports.fewPerHour")}</p>
+          {copied.length > 0 ? (
+            <>
+              <div className="flex flex-wrap gap-3" data-testid="family-export">
+                {copied.map((child) => (
+                  <Button key={child.guardianshipId} asChild size="sm" variant="secondary" icon={<DownloadSimpleIcon weight="bold" />}>
+                    <a href={`/api/v1/family/export?student=${child.studentMembershipId}`} download>
+                      {t("exports.downloadFor", { name: child.name })}
+                    </a>
+                  </Button>
+                ))}
+              </div>
+              <p className="text-xs leading-relaxed text-fg-muted">{t("exports.fewPerHour")}</p>
+            </>
+          ) : null}
+          {children.map((child) => (adults.has(child.studentMembershipId) ? <p key={child.guardianshipId} className="text-sm text-fg-muted">{t("exports.adultOwnCopy", { name: child.name })}</p> : null))}
         </CardBody>
       </Card>
 

@@ -1,4 +1,5 @@
 import { examSeatNumbersResultSchema, examSeatNumbersSchema } from "@edulink/contracts";
+import { afterResponse } from "@/lib/after-response";
 import { requireApiRoles } from "@/lib/api-roles";
 import { saveSeatNumbers } from "@/lib/exam-seat-numbers";
 import { apiInvalid, ok, readJson } from "@/lib/api-v1";
@@ -13,7 +14,7 @@ export async function POST(request: Request, { params }: Params) {
     const p = await params;
     const parsed = examSeatNumbersSchema.safeParse(await readJson(request));
     if (!parsed.success) return apiInvalid(parsed);
-    return ok(examSeatNumbersResultSchema.parse(await saveSeatNumbers(ctx, p.sessionId, parsed.data.text)));
+    return ok(examSeatNumbersResultSchema.parse(await saveSeatNumbers(ctx, p.sessionId, parsed.data.text, { defer: afterResponse("exam.seatNumbers") })));
   } catch (error) {
     return moduleFailure(error, "api/v1/exam-cell/sessions/[sessionId]/seat-numbers");
   }

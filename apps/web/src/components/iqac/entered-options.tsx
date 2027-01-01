@@ -1,9 +1,11 @@
 import { GREEN_FACILITIES, IQAC_OPTION_LISTS, NAAC_FRAMEWORKS, type IqacOptionList, type IqacPredictor, type NaacFormulaId, type NaacListCode } from "@edulink/contracts";
+import { CaretDownIcon } from "@phosphor-icons/react/ssr";
 import type { Translate } from "@/lib/i18n/dictionary";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { TextField } from "@/components/ui/field";
+import { FileField } from "@/components/ui/file-field";
 import { ActionForm } from "@/components/ui/action-form";
 import { keyed } from "@/components/iqac/parts";
 import { saveTickAction } from "@/app/(app)/iqac/actions";
@@ -51,10 +53,13 @@ export function EnteredOptions({ t, predictor: p, back }: { t: Translate; locale
         {lists.map((list) => {
           const codes = rowsOf(list);
           return (
-            <details key={list} className="rounded-[var(--radius-md)] border border-border p-3" data-testid={`ticks-${list}`}>
+            <details key={list} className="group/line rounded-[var(--radius-md)] border border-border p-3" data-testid={`ticks-${list}`}>
               <summary className="flex min-h-11 cursor-pointer flex-wrap items-center justify-between gap-2 text-sm font-medium">
                 {tt("iqac.tickList." + list)}
-                <Badge>{t("iqac.tickCount", { n: codes.filter((code) => ticks.get(`${list}.${code}`)?.on).length, total: codes.length })}</Badge>
+                <span className="flex items-center gap-2">
+                  <Badge>{t("iqac.tickCount", { n: codes.filter((code) => ticks.get(`${list}.${code}`)?.on).length, total: codes.length })}</Badge>
+                  <CaretDownIcon weight="bold" className="size-4 shrink-0 text-fg-muted transition-transform group-open/line:rotate-180" aria-hidden />
+                </span>
               </summary>
               <div className="mt-2 space-y-3 text-sm">
                 <p className="text-fg-muted">{hintOf(list)}</p>
@@ -100,7 +105,7 @@ function TickRow({ t, list, code, label, tick, cycleId, canEdit, back }: { t: Tr
           <input type="hidden" name="code" value={code} />
           <input type="hidden" name="on" value={on ? "0" : "1"} />
           {on ? null : <TextField name="link" type="url" inputMode="url" required={linkOnly} label={t("iqac.tickLinkField")} />}
-          {on || linkOnly ? null : <TextField name="file" type="file" label={t("iqac.tickFileField")} accept="application/pdf,image/*" />}
+          {on || linkOnly ? null : <FileField name="file" label={t("iqac.tickFileField")} accept="application/pdf,image/*" />}
           <div className="sm:col-span-2">
             <Button type="submit" size="sm" variant={on ? "ghost" : "secondary"} aria-label={[t(on ? "iqac.tickRemove" : "iqac.tickAdd"), label].join(": ")}>
               {t(on ? "iqac.tickRemove" : "iqac.tickAdd")}

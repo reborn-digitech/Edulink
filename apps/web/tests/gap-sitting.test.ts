@@ -172,7 +172,9 @@ describe("the office picks a member", () => {
     expect(await refusal(pick(ids.icc, seat("FACULTY", { seat: "OUTSIDE" })))).toBe("iqac.refuseSeat");
     expect(await refusal(pick(ids.ragging, seat(null, { name: "ZZ Inspector", seat: "POLICE" })))).toBe("taken");
     const other = (await owner.committee.create({ data: { schoolId: ids.college, kind: "CDC", name: "ZZ CDC" } })).id;
-    expect(await refusal(pick(other, seat("FACULTY")))).toBe("iqac.refuseMembersInList");
+    // A committee that works no cases has seats too, of its own, and a member who sits by their post has no last day.
+    expect(await refusal(pick(other, seat("FACULTY", { seat: "PRESIDING" })))).toBe("iqac.refuseSeat");
+    expect(await refusal(pick(other, seat("FACULTY", { seat: "TEACHER", termEndsOn: null })))).toBe("taken");
   });
 
   it("the office alone picks and marks as left, and another college's committee is not on its records", async () => {
@@ -393,17 +395,17 @@ describe("the list itself", () => {
     expect((await seen("PRINCIPAL", ids.ragging))!.members[0]).toMatchObject({ account: true, confirmed: false, termEndsOn: "2028-12-23" });
   });
 
-  it("a committee that works no cases is written as one list still; the two are not, and their name alone changes", async () => {
+  it("a committee that works no cases may be written as one list still; the two are not, and their name alone changes", async () => {
     const saved = await as("ADMIN", (x) => iqac.saveCommittee(x, { kind: "CDC", name: "ZZ CDC", members: [{ name: "ZZ One", role: "Chair", membershipId: null }, { name: "ZZ Two", role: "", membershipId: people.FACULTY.membership }] }));
     const cdc = saved.items.find((x) => x.kind === "CDC")!;
     const changed = await as("ADMIN", (x) => iqac.changeCommittee(x, cdc.id, { name: "ZZ CDC", members: [{ name: "ZZ Two", role: "Chair", membershipId: null }] }));
-    expect(changed.items.find((x) => x.id === cdc.id)!.members).toEqual([{ name: "ZZ Two", role: "Chair", membershipId: people.FACULTY.membership }]);
+    expect(changed.items.find((x) => x.id === cdc.id)!.members).toMatchObject([{ name: "ZZ Two", role: "Chair", membershipId: people.FACULTY.membership }]);
     await sit(ids.icc, "FACULTY");
     expect(await refusal(as("ADMIN", (x) => iqac.changeCommittee(x, ids.icc, { name: "ZZ New name", members: [{ name: "ZZ One", role: "", membershipId: null }] })))).toBe("iqac.refuseMembersOneByOne");
     await as("ADMIN", (x) => iqac.changeCommittee(x, ids.icc, { name: "ZZ New name" }));
     expect(await seen("ADMIN", ids.icc)).toMatchObject({ name: "ZZ New name", members: [{ name: "ZZ FACULTY", confirmed: true }] });
-    expect(c.committeeSaveSchema.safeParse({ kind: "CDC", name: "ZZ CDC", members: [] }).success).toBe(false);
-    expect(c.committeeSaveSchema.safeParse({ kind: "ICC", name: "ZZ ICC", members: [] }).success).toBe(true);
+    // Any may start with nobody: the members are added one at a time.
+    for (const kind of ["CDC", "ICC"]) expect(c.committeeSaveSchema.safeParse({ kind, name: "ZZ Name", members: [] }).success).toBe(true);
   });
 
   it("a committee with members, or the only one a complaint of its kind has, stays, and the refusal does not say which", async () => {
@@ -515,7 +517,7 @@ describe("the doors and the forms", () => {
     await asDoor("LIBRARIAN", "GET /api/v1/me");
     expect(((await (await meDoor()).json()) as c.Me).committeeSeats).toEqual(["ICC"]);
     await asDoor("LIBRARIAN", "GET /api/v1/iqac/committees");
-    expect(((await (await committeesDoor()).json()) as Awaited<ReturnType<typeof iqac.listCommittees>>).items.map((x) => x.id)).toEqual([ids.icc]);
+    expect(((await (await committeesDoor(new Request("http://localhost/api/v1/iqac/committees"))).json()) as Awaited<ReturnType<typeof iqac.listCommittees>>).items.map((x) => x.id)).toEqual([ids.icc]);
     await asDoor("FARADMIN", `POST /api/v1/committees/${ids.icc}/members/${id}/leave`);
     expect((await leaveDoor(post({}), at2(id))).status).toBe(404);
     await asDoor("ADMIN", `POST /api/v1/committees/${ids.icc}/members/${id}/leave`);

@@ -53,8 +53,17 @@ describe("the bottom bar at a phone's width is the phone app's (QA-65)", () => {
  * or the bar holds it. A new web entry with no place
  * fails this until it is given one or written here; one written here that gains a place fails until it is struck out.
  */
-// The cases have screens of their own on the phone (24 Dec 2026); these two pages of the office and the head do not.
-const DESK = { "/cases/discipline": "a matter of discipline is opened, worked and decided at a desk, with its papers: web only", "/cases/conduct": "the college's code of conduct is written and its paper signatures entered at a desk" };
+// The cases have screens of their own on the phone (24 Dec 2026); these pages of the office and the head do not.
+const DESK = {
+  // A college's (29 Dec 2026).
+  "/admin/public-papers": "PDFs are put up under a heading from the office's computer: web only",
+  "/admin/undertakings": "a course's undertakings are ticked and typed in long lists at a desk: web only",
+  "/admin/privacy": "requests about personal data and data breaches are entered and answered at a desk: web only",
+  "/admin/posts": "the register of sanctioned posts is entered from the orders, with its papers, at a desk: web only",
+  "/admin/safety-register": "the safety register is kept with its papers and drawn for an inspection at a desk: web only",
+  "/cases/discipline": "a matter of discipline is opened, worked and decided at a desk, with its papers: web only",
+  "/cases/conduct": "the college's code of conduct is written and its paper signatures entered at a desk",
+};
 const WEB_ONLY: Partial<Record<keyof typeof TABS, Record<string, string>>> = {
   ADMIN: {
     ...DESK,
@@ -77,6 +86,7 @@ const WEB_ONLY: Partial<Record<keyof typeof TABS, Record<string, string>>> = {
     "/hostel/leave": "a tab of the phone's hostel home (Leave)",
     "/hostel/night": "a tab of the phone's hostel home (Night)",
     "/hostel/visitors": "a tab of the phone's hostel home (Visitors)",
+    "/admin/safety-register": DESK["/admin/safety-register"],
   },
   FACULTY: {
     "/duties/clinical": "opened from the duty card on the phone's home (DUTY_SCREENS), for the duty's holder",
@@ -84,6 +94,7 @@ const WEB_ONLY: Partial<Record<keyof typeof TABS, Record<string, string>>> = {
   },
   HOD: {
     "/hod/visits": "the peer-team visit file is assembled and printed for a visit: web only",
+    "/hod/annual-report": "the department's part of the annual report is written in long texts, once a year, at a desk: web only",
     "/duties/clinical": "opened from the duty card on the phone's home (DUTY_SCREENS), for the duty's holder",
     "/duties/studio": "opened from the duty card on the phone's home (DUTY_SCREENS), for the duty's holder",
   },
@@ -91,10 +102,21 @@ const WEB_ONLY: Partial<Record<keyof typeof TABS, Record<string, string>>> = {
     "/iqac/visits": "the peer-team visit file is assembled and printed for a visit: web only",
     "/iqac/history": "the grades of every cycle with their certificates are entered once a cycle, from the letters, at a desk: web only",
     "/exam-cell/analytics": "the analysis of results is wide tables and their files: web only, for the exam cell too",
+    "/library/reports": "the accession register, the stock and the reading room's year are wide tables and their files, read for an accreditation: web only (the e-resources are on the phone)",
+    "/admin/inventory/assets": "the asset register is a wide table read for an accreditation: web only for the coordinator",
+    "/admin/posts": "the register of sanctioned posts is a wide table read for an accreditation: web only for the coordinator",
+    "/admin/academics/rooms": "every room with its measured area is a wide table read for an accreditation: web only for the coordinator",
+    "/iqac/committees": "the quality cell's meetings are called and minuted with their papers at a desk: web only",
+    "/iqac/dates": "the councils' windows and the college's own dates are entered from the notices at a desk: web only",
+    "/iqac/plan": "the development plan, the goals and what the audits found are long texts written at a desk: web only",
+    "/accounts/year": "the year's amounts by head are typed from the accounts in wide tables: web only, for the accounts office too",
   },
   ACCOUNTS: {
     "/admin/fees/tally": "the Tally export is a file for the accountant's computer",
     "/admin/college-admissions/refunds": "an admission refund is recorded against the bank's own statement: web only for now",
+    "/accounts/university": "what is paid on to the university is noted against the bank's own statement: web only",
+    "/accounts/year": "the year's amounts by head are typed from the accounts in wide tables: web only",
+    "/accounts/fee-proposal": "the fee proposal is typed from the audited accounts in wide tables and printed: web only",
   },
 };
 

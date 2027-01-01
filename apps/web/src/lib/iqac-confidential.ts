@@ -1,5 +1,6 @@
 import "server-only";
 import { db } from "./db";
+import { complaintsAbout } from "./grievance-bench";
 import { readJson } from "./json";
 
 /**
@@ -17,9 +18,9 @@ export const CONFIDENTIAL_COMMITTEES: ReadonlySet<string> = new Set(["ANTI_RAGGI
 /**
  * The purposes of a stored file (IqacFile.purpose) that is never evidence: a grievance's attachment (campaign S-9,
  * TA-305), and a paper of the approvals register (24 Dec 2026) — a council's letter, a reply to its points, a visit's
- * report. Neither is listed, offered, cited or named as evidence for a score, a return or a visit.
+ * report; and a room's photograph (29 Dec 2026), which goes when the room is photographed again. None is listed, offered, cited or named as evidence for a score, a return or a visit.
  */
-export const NOT_EVIDENCE: string[] = ["GRIEVANCE", "APPROVAL"];
+export const NOT_EVIDENCE: string[] = ["GRIEVANCE", "APPROVAL", "ROOM"];
 
 /** Of `fileIds` (every file when left out), those that are the minutes of a confidential committee's meeting at this college. */
 export async function confidentialMinutes(schoolId: string, fileIds?: string[]): Promise<Set<string>> {
@@ -41,14 +42,16 @@ export const CONFIDENTIAL_COMPLAINTS: ReadonlySet<string> = new Set(["HARASSMENT
  * (newCase in lib/cases/state.ts) is never shown: its minute beside the case's own would say what the reference does not.
  * The rows of a case of unfair means say who reported it, each step and who asked for it to be kept: the principal, who
  * reads the case, reads them, and the office, which reads only that there is one (decision 0002, row 43), does not.
+ * An ordinary complaint about the reader is left out of their page of the log too: its rows say who complained.
  */
-export async function confidentialComplaintRows(schoolId: string, rows: { id: string; targetType: string | null; targetId: string | null }[], role: string | null): Promise<Set<string>> {
+export async function confidentialComplaintRows(schoolId: string, rows: { id: string; targetType: string | null; targetId: string | null }[], role: string | null, reader?: { userId: string }): Promise<Set<string>> {
   const ofCases = rows.filter((r) => r.targetType === "CaseFile" || (r.targetType === "Malpractice" && role !== "PRINCIPAL")).map((r) => r.id);
   const about = rows.filter((r) => r.targetType === "Grievance");
   if (about.length === 0) return new Set(ofCases);
   const targets = [...new Set(about.map((r) => r.targetId).filter((x): x is string => !!x))];
   const stored = await db.grievance.findMany({ where: { schoolId, id: { in: targets } }, select: { id: true, kind: true } });
   const kindOf = new Map(stored.map((g) => [g.id, g.kind]));
+  const ofReader = reader ? await complaintsAbout({ schoolId, userId: reader.userId }, targets) : new Set<string>();
   const gone = targets.filter((id) => !kindOf.has(id));
   if (gone.length > 0) {
     const filed = await db.auditLog.findMany({ where: { schoolId, action: "iqac.grievance.file", targetType: "Grievance", targetId: { in: gone } }, select: { targetId: true, meta: true } });
@@ -59,7 +62,7 @@ export async function confidentialComplaintRows(schoolId: string, rows: { id: st
   }
   const mayShow = (r: { targetId: string | null }) => {
     const kind = kindOf.get(r.targetId ?? "");
-    return kind !== undefined && !CONFIDENTIAL_COMPLAINTS.has(kind);
+    return kind !== undefined && !CONFIDENTIAL_COMPLAINTS.has(kind) && !ofReader.has(r.targetId ?? "");
   };
   return new Set([...ofCases, ...about.filter((r) => !mayShow(r)).map((r) => r.id)]);
 }

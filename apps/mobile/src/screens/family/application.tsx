@@ -7,18 +7,18 @@ import { Button, Card, Empty, Failed, Loading, Screen, Text, useToast } from "@/
 import { api } from "@/lib/api";
 import { unwrap } from "@/lib/query";
 import { useLocale, useT } from "@/lib/i18n";
+import { useZone } from "@/lib/institution";
 import { useTheme } from "@/lib/theme";
 import { DetailsCard, DocumentsCard, Line, nextStepFor, slotLine, StagePill } from "../shared/application";
 import { must, Refusal } from "../staff/shared";
 import { MY_APPLICATIONS_KEY } from "./applications";
-import { Confirm, formatDateKey, Note, param } from "./shared";
+import { Confirm, formatDateKey, formatDayOf, Note, param } from "./shared";
 
-const day = (iso: string, locale: string) => formatDateKey(iso.slice(0, 10), locale);
 /**
  * The answer-by day (R-62, risks batch 5 Oct 2026): the server's `offerExpiresOn`, the school-zone day the office typed;
- * an older server's answer has only the instant, whose UTC day is right east of UTC (India) and a day late west of it.
+ * an older server's answer has only the instant, read by the school's clock.
  */
-const answerBy = (a: { offerExpiresOn?: string | null; offerExpiresAt: string | null }, locale: string) => (a.offerExpiresOn ? formatDateKey(a.offerExpiresOn, locale) : a.offerExpiresAt ? day(a.offerExpiresAt, locale) : null);
+const answerBy = (a: { offerExpiresOn?: string | null; offerExpiresAt: string | null }, locale: string, zone: string | undefined) => (a.offerExpiresOn ? formatDateKey(a.offerExpiresOn, locale) : a.offerExpiresAt ? formatDayOf(a.offerExpiresAt, locale, zone) : null);
 
 /**
  * One of the guardian's applications — the web's /parent/applications/[id]:
@@ -34,6 +34,7 @@ export function FamilyApplication() {
   const t = useT();
   const th = useTheme();
   const { locale } = useLocale();
+  const zone = useZone();
   const router = useRouter();
   const toast = useToast();
   const qc = useQueryClient();
@@ -97,7 +98,7 @@ export function FamilyApplication() {
           {a.status === "ADMITTED" ? (
             <Card title={t("admissions.statusAdmitted")}>
               <Text variant="sm" tone="ok" bold>
-                {a.admittedAt ? t("admissions.admittedOn", { date: day(a.admittedAt, locale) }) : t("admissions.nextAdmitted")}
+                {a.admittedAt ? t("admissions.admittedOn", { date: formatDayOf(a.admittedAt, locale, zone) }) : t("admissions.nextAdmitted")}
               </Text>
               {a.feeStructureName ? <Line label={t("admissions.feeStructure")} value={a.feeStructureName} /> : null}
               <Button label={t("nav.overview")} variant="secondary" onPress={() => router.push("/(app)" as never)} />
@@ -106,22 +107,22 @@ export function FamilyApplication() {
           {a.offeredAt ? (
             <Card title={t("admissions.offerTitle")}>
               <Text variant="sm" tone="muted">
-                {[t("admissions.offeredOn", { date: day(a.offeredAt, locale) }), a.feeStructureName].filter(Boolean).join(" · ")}
+                {[t("admissions.offeredOn", { date: formatDayOf(a.offeredAt, locale, zone) }), a.feeStructureName].filter(Boolean).join(" · ")}
               </Text>
               {a.offerNote ? <Line label={t("admissions.offerNote")} value={a.offerNote} /> : null}
-              {a.status === "OFFERED" && answerBy(a, locale) ? (
+              {a.status === "OFFERED" && answerBy(a, locale, zone) ? (
                 <Text variant="sm" tone="warn" bold>
-                  {t("admissions.respondBy", { date: answerBy(a, locale)! })}
+                  {t("admissions.respondBy", { date: answerBy(a, locale, zone)! })}
                 </Text>
               ) : null}
               {a.respondedAt && (a.status === "ACCEPTED" || a.status === "ADMITTED") ? (
                 <Text variant="sm" tone="ok" bold>
-                  {t("admissions.acceptedOn", { date: day(a.respondedAt, locale) })}
+                  {t("admissions.acceptedOn", { date: formatDayOf(a.respondedAt, locale, zone) })}
                 </Text>
               ) : null}
               {a.respondedAt && a.status === "DECLINED" ? (
                 <Text variant="sm" tone="danger" bold>
-                  {t("admissions.declinedOn", { date: day(a.respondedAt, locale) })}
+                  {t("admissions.declinedOn", { date: formatDayOf(a.respondedAt, locale, zone) })}
                 </Text>
               ) : null}
               {a.can.respond ? (
@@ -138,7 +139,7 @@ export function FamilyApplication() {
               {a.testedAt ? (
                 <>
                   <Text variant="sm" tone="ok" bold>
-                    {t("admissions.testedOn", { date: day(a.testedAt, locale) })}
+                    {t("admissions.testedOn", { date: formatDayOf(a.testedAt, locale, zone) })}
                   </Text>
                   <Line label={t("admissions.score")} value={a.testScore} />
                   {a.testNote ? <Line label={t("admissions.testNote")} value={a.testNote} /> : null}
@@ -173,13 +174,13 @@ export function FamilyApplication() {
           {a.decidedAt && a.decisionNote ? (
             <Card title={t("admissions.decideTitle")}>
               <Text variant="sm" tone="muted">
-                {`${t("admissions.decidedOn", { date: day(a.decidedAt, locale) })} · ${a.decisionNote}`}
+                {`${t("admissions.decidedOn", { date: formatDayOf(a.decidedAt, locale, zone) })} · ${a.decisionNote}`}
               </Text>
             </Card>
           ) : null}
           {a.status === "WITHDRAWN" && a.decidedAt ? (
             <Text variant="sm" tone="muted">
-              {t("admissions.withdrawnOn", { date: day(a.decidedAt, locale) })}
+              {t("admissions.withdrawnOn", { date: formatDayOf(a.decidedAt, locale, zone) })}
             </Text>
           ) : null}
           {a.can.withdraw ? (

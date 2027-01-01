@@ -42,7 +42,7 @@ const QUEUE_VIEW = { items: [request(REQ1, "PENDING"), request(REQ2, "PENDING", 
 
 const LAYOUT = { showLogo: true, showAddress: true, useBrandColour: false, signatureLeft: "Office", signatureRight: "Principal", footerNote: null, paper: "A4" };
 const template = (id: string, kind: string, name: string, locale: string, active = true) => ({ id, kind, name, locale, title: name, intro: "", rows: [], outro: "", layout: LAYOUT, serialPrefix: kind, active, issuedCount: 0, updatedAt: "2026-09-01T05:00:00.000Z" });
-const TEMPLATE_VIEW = { templates: [template(BONAFIDE, "BONAFIDE", "ZZ Bonafide", "en"), template(TC, "TC", "ZZ Transfer", "mr"), template(RETIRED, "STUDY", "ZZ Old study", "hi", false)], presets: [], placeholders: [] };
+const TEMPLATE_VIEW = { templates: [template(BONAFIDE, "BONAFIDE", "ZZ Bonafide", "en"), { ...template(TC, "TC", "ZZ Transfer", "mr"), rows: [{ label: "Father", value: "[[pupil.fatherName]]" }] }, template(RETIRED, "STUDY", "ZZ Old study", "hi", false)], presets: [], placeholders: [] };
 const VIEW = { studentMembershipId: ASHA, studentName: "ZZ Asha", className: "ZZ 5A", studentCode: "ZZ-001", birthdate: "2016-03-14", record: null, missing: ["fatherName"], missingForFiling: [], complete: false, canEdit: true, penEditable: true, penChange: null };
 const ISSUED = {
   id: CERT,
@@ -89,7 +89,7 @@ beforeEach(() => {
 });
 
 describe("issuing a certificate", () => {
-  it("loads the pupil and the active templates, each named with its language, and warns what the record has nothing for", async () => {
+  it("loads the pupil and the active templates, each named with its language, and warns what the chosen paper would leave blank", async () => {
     await mountStaff(compose(), "ADMIN", answers());
     // The queue and the form each load on their own.
     expect(screen.getAllByRole("progressbar").length).toBeGreaterThanOrEqual(1);
@@ -99,10 +99,18 @@ describe("issuing a certificate", () => {
     expect(screen.getByRole("radio", { name: "ZZ Transfer · मराठी" })).toBeTruthy();
     // A retired template is not offered.
     expect(screen.queryByRole("radio", { name: /ZZ Old study/ })).toBeNull();
-    expect(screen.getByText("The record has nothing for: Father's name. They will print as a dash; fill the record first or ask the family.")).toBeTruthy();
+    // Nothing is said before a paper is chosen, nor of one that prints no parent's name.
+    const warning = "The record has nothing for: Father's name. They will print as a dash; fill the record first or ask the family.";
+    expect(screen.queryByText(warning)).toBeNull();
+    await fireEvent.press(screen.getByRole("radio", { name: "ZZ Transfer · मराठी" }));
+    expect(screen.getByText(warning)).toBeTruthy();
+    await fireEvent.press(screen.getByRole("radio", { name: "ZZ Bonafide · English" }));
+    expect(screen.queryByText(warning)).toBeNull();
+    await fireEvent.press(screen.getByRole("radio", { name: "ZZ Transfer · मराठी" }));
     await fireEvent.press(screen.getByRole("button", { name: "Fill the record" }));
     expect(mockRouter.push).toHaveBeenCalledWith({ pathname: "/(app)/pupil-record", params: { membershipId: ASHA } });
     // The leaving date belongs to a transfer certificate, not a bonafide.
+    await fireEvent.press(screen.getByRole("radio", { name: "ZZ Bonafide · English" }));
     expect(screen.queryByLabelText("Date of leaving")).toBeNull();
   });
 

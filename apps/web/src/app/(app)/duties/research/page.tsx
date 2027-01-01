@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ArticleIcon, MedalIcon } from "@phosphor-icons/react/ssr";
-import type { ResearchKind } from "@edulink/contracts";
+import { listPageQuerySchema, type ResearchKind } from "@edulink/contracts";
+import { ListPager, addressOf } from "@/components/list-pager";
 import { Card, CardBody, CardHeader, StatTile } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/states";
 import { PageHeader } from "@/components/ui/page-header";
@@ -25,11 +26,11 @@ export async function generateMetadata(): Promise<Metadata> {
  * and the head (A3-S-11). A read: the teacher
  * adds their own research, the office keeps the faculty record.
  */
-export default async function ResearchDeskPage() {
+export default async function ResearchDeskPage({ searchParams }: { searchParams?: Promise<{ page?: string }> } = {}) {
   const { ctx, moduleOn } = await dutyPageContext("RESEARCH_DEAN", "IQAC");
   const [t, locale] = await Promise.all([getT(), getLocale()]);
   if (!moduleOn) return <ModuleOff page module="IQAC" t={t} college />;
-  const d = await researchDesk(ctx);
+  const d = await researchDesk(ctx, listPageQuerySchema.safeParse({ page: (await searchParams)?.page || undefined }).data?.page);
   // The API-score columns are the office's and the head's (A3-S-11): the duty's holder reads the counts only.
   const showApi = d.perFaculty.some((f) => f.apiScoreInputs !== null);
   return (
@@ -119,7 +120,7 @@ export default async function ResearchDeskPage() {
               }
             />
           ) : (
-            <ul className="divide-y divide-border text-sm">
+            <ul id="research-list" className="scroll-mt-24 divide-y divide-border text-sm">
               {d.items.map((i) => (
                 <li key={i.id} className="py-2">
                   <span className="font-medium text-fg">{i.title}</span>
@@ -128,6 +129,7 @@ export default async function ResearchDeskPage() {
               ))}
             </ul>
           )}
+          <ListPager t={t} paging={d.paging} href={(page) => `${addressOf("/duties/research", { page })}#research-list`} />
         </CardBody>
       </Card>
     </div>

@@ -42,6 +42,9 @@ export async function carryJoiningDay(tx: Tx, who: { schoolId: string; membershi
   return true;
 }
 
+/** A link to one teacher's card on the faculty records: `teacher` opens the page that holds it, as a browser never sends what follows the #. */
+export const facultyCard = (membershipId: string) => `/admin/faculty-records?teacher=${membershipId}#faculty-${membershipId}`;
+
 export type RecordsDiffer = { membershipId: string; name: string; designation: { staff: string; faculty: string } | null; joinedOn: { staff: string; faculty: string } | null };
 
 /**
@@ -69,6 +72,6 @@ export function recordsDifferLines(t: Translate, locale: string, teachers: reado
   const day = (d: string) => formatDateKey(d, { day: "numeric", month: "short", year: "numeric" }, locale);
   return teachers.map(({ membershipId, name, designation: d, joinedOn: j }) => {
     const words = { name, ...(d ? { staff: designationText(t, d.staff)!, faculty: designationText(t, d.faculty)! } : {}), ...(j ? { staffDay: day(j.staff), facultyDay: day(j.faculty) } : {}) };
-    return { text: t(d && j ? "iqac.recordsDifferBoth" : d ? "iqac.recordsDifferDesignation" : "iqac.recordsDifferJoined", words), href: mayOpen ? `/admin/faculty-records#faculty-${membershipId}` : null };
+    return { text: t(d && j ? "iqac.recordsDifferBoth" : d ? "iqac.recordsDifferDesignation" : "iqac.recordsDifferJoined", words), href: mayOpen ? facultyCard(membershipId) : null };
   });
 }

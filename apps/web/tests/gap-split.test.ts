@@ -123,7 +123,8 @@ describe("the groups of facts", () => {
     // Once more since the seats read the approval letters on file (lib/approval-seats.ts); once a year since the batch's
     // figures read its enrolments (lib/placement-record.ts); and twice, however many complaints there are, since a
     // complaint's time is read off its case: the cases, and their steps (lib/cases/totals.ts).
-    expect(asked.length, asked.join("\n")).toBeLessThanOrEqual(ASKED_BEFORE + 1 + 2 + 2);
+    // And once since the sanctioned posts are counted from their register (lib/staff-posts.ts).
+    expect(asked.length, asked.join("\n")).toBeLessThanOrEqual(ASKED_BEFORE + 1 + 2 + 2 + 1);
   }, 60_000);
 });
 

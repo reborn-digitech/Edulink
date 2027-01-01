@@ -1,6 +1,6 @@
 "use server";
 
-import { academicYearOf, corpsActivityChangeSchema, corpsActivitySaveSchema, corpsEnrolSchema, corpsLeaveSchema, examSquadVisitSaveSchema, labBreakageSaveSchema, lessonObservationSaveSchema, practicePostingCancelSchema, practicePostingSaveSchema, practiceSchoolSaveSchema } from "@edulink/contracts";
+import { academicYearOf, corpsActivityChangeSchema, corpsActivitySaveSchema, corpsEnrolSchema, corpsLeaveSchema, examSquadVisitSaveSchema, fresherMentorSaveSchema, labBreakageSaveSchema, raggingSurveysOpenSchema, lessonObservationSaveSchema, practicePostingCancelSchema, practicePostingSaveSchema, practiceSchoolSaveSchema } from "@edulink/contracts";
 import { requireApiUser } from "@/lib/tenancy";
 import { answerForm } from "@/lib/form-action";
 import type { FormState } from "@/lib/form-state";
@@ -9,6 +9,11 @@ import { sessionLabel } from "@/lib/approvals";
 import { RuleRefusal } from "@/lib/rule-refusal";
 import { recordLabBreakage, recordSquadVisit } from "@/lib/duty-desks";
 import { addLessonObservation, cancelPracticePosting, savePracticePosting, savePracticeSchool } from "@/lib/teaching-practice";
+import { removeAntiRaggingRound, saveAntiRaggingRound } from "@/lib/anti-ragging";
+import { saveFresherMentors } from "@/lib/fresher-mentors";
+import { openRaggingSurveys, removeRaggingSurvey } from "@/lib/ragging-surveys";
+import { schoolZone } from "@/lib/school-zone";
+import { roundOfForm } from "@/lib/squad-rounds";
 import { addCorpsActivity, enrolInCorps, leaveCorps, removeCorpsActivity, updateCorpsActivity } from "@/lib/corps";
 import { moreOf } from "@/lib/activity-form";
 
@@ -19,6 +24,49 @@ import { moreOf } from "@/lib/activity-form";
  * is the library's to decide (deskCaller: the duty, or the office). Only async
  * functions are exported.
  */
+
+/** A round of the anti-ragging squad, logged or corrected on its own page (29 Dec 2026). */
+export async function antiRaggingRoundAction(previous: FormState, form: FormData): Promise<FormState> {
+  return answerForm(previous, form, async () => {
+    const ctx = await requireApiUser();
+    const round = roundOfForm(form, await schoolZone(ctx.schoolId));
+    await saveAntiRaggingRound(ctx, round);
+    return round.id ? "duties.antiRagging.corrected" : "collegeOffice.squadLogged";
+  }, { revalidate: ["/duties/anti-ragging"] });
+}
+
+export async function removeAntiRaggingRoundAction(previous: FormState, form: FormData): Promise<FormState> {
+  return answerForm(previous, form, async () => {
+    await removeAntiRaggingRound(await requireApiUser(), field(form, "id"));
+    return "duties.antiRagging.removed";
+  }, { revalidate: ["/duties/anti-ragging"] });
+}
+
+/** Ticked freshers given a senior, or with the button `take` left without one. A tick carries the senior the page showed. */
+export async function fresherMentorsAction(previous: FormState, form: FormData): Promise<FormState> {
+  return answerForm(previous, form, async () => {
+    const senior = field(form, "seniorMembershipId");
+    const ticked = form.getAll("freshers").map((v) => String(v).split("|"));
+    if (ticked.length === 0) throw new RuleRefusal("duties.freshers.refuseFresher", 422, undefined, "freshers");
+    if (field(form, "do") !== "take" && !senior) throw new RuleRefusal("duties.freshers.refuseSenior", 422, undefined, "seniorMembershipId");
+    const { changed } = await saveFresherMentors(await requireApiUser(), fresherMentorSaveSchema.parse({ seniorMembershipId: field(form, "do") === "take" ? null : senior, freshers: ticked.map(([membershipId, was]) => ({ membershipId, was: was || null })) }));
+    return changed ? { key: "duties.freshers.saved", vars: { count: changed } } : "duties.freshers.nothingChanged";
+  }, { revalidate: ["/duties/anti-ragging/mentors"] });
+}
+
+export async function openRaggingSurveysAction(previous: FormState, form: FormData): Promise<FormState> {
+  return answerForm(previous, form, async () => {
+    const { opened } = await openRaggingSurveys(await requireApiUser(), raggingSurveysOpenSchema.parse({ firstDay: field(form, "firstDay"), title: field(form, "title") }));
+    return opened ? { key: "raggingSurvey.opened", vars: { count: opened } } : "raggingSurvey.openAlready";
+  }, { revalidate: ["/duties/anti-ragging/surveys"] });
+}
+
+export async function removeRaggingSurveyAction(previous: FormState, form: FormData): Promise<FormState> {
+  return answerForm(previous, form, async () => {
+    await removeRaggingSurvey(await requireApiUser(), field(form, "surveyId"), field(form, "rest") === "on");
+    return "raggingSurvey.removed";
+  }, { revalidate: ["/duties/anti-ragging/surveys"] });
+}
 
 export async function labBreakageAction(previous: FormState, form: FormData): Promise<FormState> {
   return answerForm(previous, form, async () => {

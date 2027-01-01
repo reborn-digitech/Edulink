@@ -3,6 +3,7 @@ import { ArrowsClockwiseIcon } from "@phosphor-icons/react/ssr";
 import { Button } from "@/components/ui/button";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { DateField } from "@/components/ui/field";
+import { BESIDE_BOX, BESIDE_BUTTON } from "@/components/ui/field-class";
 import { ModuleOff } from "@/components/module-off";
 import { OfficeTop } from "@/components/academics/parts";
 import { SubstitutionBoard } from "@/components/academics/substitution-board";
@@ -27,9 +28,9 @@ export default async function SubstitutionsPage({ searchParams }: { searchParams
       <Card>
         <CardHeader icon={<ArrowsClockwiseIcon weight="duotone" className="size-5" />} title={t("academics.boardTitle", { date: formatDateKey(board.dateKey, { weekday: "long", day: "numeric", month: "long" }, locale) })} description={t("academics.boardBody")} />
         <CardBody className="space-y-4">
-          <form method="get" className="flex items-end gap-2">
-            <DateField label={t("academics.fieldDate")} name="date" defaultValue={board.dateKey} />
-            <Button type="submit" variant="secondary">{t("academics.show")}</Button>
+          <form method="get" className="flex flex-wrap items-start gap-2">
+            <DateField label={t("academics.fieldDate")} name="date" defaultValue={board.dateKey} className={BESIDE_BUTTON} />
+            <Button type="submit" variant="secondary" className={BESIDE_BOX}>{t("academics.show")}</Button>
           </form>
           <SubstitutionBoard t={t} board={board} canAssign={canEdit} back={`/admin/academics/substitutions?date=${board.dateKey}`} />
         </CardBody>

@@ -140,6 +140,8 @@ export const meSchema = z.object({
    * then there is no Cases tab.
    */
   committeeSeats: z.array(z.string()).optional(),
+  /** A confirmed seat on the grievance committee: the students' complaints open (24 December 2026). */
+  grievanceSeat: z.boolean().optional(),
   /**
    * The platform features the operator has switched on (15 Oct 2026; v1/platform-features.ts), for this
    * person: the phone hides a feature's tabs, menu entries and screens by it. Optional: an answer from a

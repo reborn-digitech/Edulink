@@ -1711,6 +1711,16 @@ async function paidSurfaces(riversideAdmin: Actor, riversideTeacher: Actor, devS
     } else {
       skip("the faculty photo", "zz.faculty01 at ZZ Vidya has no photo (run zz:fixtures)");
     }
+    // One course's papers for its teacher (29 Dec 2026): the register, the shortage list and the internal marks, each drawn by the page itself.
+    const taught = vidyaCollege ? await db.courseOffering.findFirst({ where: { schoolId: vidyaCollege.id, facultyMembershipId: { not: null } }, orderBy: { id: "asc" }, select: { id: true, facultyMembershipId: true } }) : null;
+    const taughtBy = taught?.facultyMembershipId ? await db.membership.findFirst({ where: { id: taught.facultyMembershipId, role: "FACULTY", status: "ACTIVE", leftAt: null }, select: { user: { select: { email: true } } } }) : null;
+    if (vidyaCollege && taught && taughtBy?.user.email?.endsWith("@zz.test")) {
+      const teacherOfIt = await mint(taughtBy.user.email, "FACULTY", vidyaCollege.id, "zz-vidya-faculty-papers");
+      for (const sheet of ["", "?sheet=shortage", "?sheet=marks"]) await check(teacherOfIt, `/faculty/offerings/${taught.id}/print${sheet}`, 200, "a course's paper for its teacher");
+      await check(null, `/faculty/offerings/${taught.id}/print`, 307, "…and signed out it asks to sign in");
+    } else {
+      skip("a course's printed papers", "no course at ZZ Vidya with a ZZ teacher (run zz:fixtures)");
+    }
     // end website-three
 
     // A review link, made here as the office would make it (only its hash is stored) and closed again before the run ends.
@@ -3201,13 +3211,13 @@ async function main() {
       await zzWalker("zz-northgate-school", "ALUMNUS", "zz.alumni01@zz.test"),
       // The college at ZZ Vidya College (zz-college.ts), every module on.
       await zzWalker("zz-vidya-college", "FACULTY", "zz.faculty01@zz.test"),
-      await zzWalker("zz-vidya-college", "HOD", "zz.hod01@zz.test"),
+      await zzWalker("zz-vidya-college", "HOD", "zz.hod01@zz.test", { also: ["/hod/defaulters/print"] }),
       await zzWalker("zz-vidya-college", "EXAM_CONTROLLER", "zz.examctrl@zz.test"),
-      await zzWalker("zz-vidya-college", "IQAC", "zz.iqac@zz.test"),
+      await zzWalker("zz-vidya-college", "IQAC", "zz.iqac@zz.test", { also: ["/iqac/documents/compare", "/iqac/plan/annual", "/iqac/plan/committee"] }),
       await zzWalker("zz-vidya-college", "TPO", "zz.tpo@zz.test"),
-      // The deposits are opened from the desk's home, the office's two academics pages from a link; none is in a menu.
+      // What stands under `also` is opened from another page and is in no menu: the deposits from the desk's home, the rest from a link.
       await zzWalker("zz-vidya-college", "ACCOUNTS", "zz.accounts@zz.test", { also: ["/accounts/deposits"] }),
-      await zzWalker("zz-vidya-college", "ADMIN", "zz.cadmin@zz.test", { also: ["/admin/academics/placing", "/admin/academics/condonations/print"] }),
+      await zzWalker("zz-vidya-college", "ADMIN", "zz.cadmin@zz.test", { also: ["/admin/academics/placing", "/admin/academics/condonations/print", "/admin/academics/credits", "/admin/academics/credits/print", "/admin/academics/tracks", "/admin/academics/points", "/admin/academics/attendance/print", "/admin/academics/timetable/print", "/admin/posts/by-category", "/admin/posts/new", "/admin/safety-register/new", "/cases/report/sent", "/duties/anti-ragging/mentors", "/duties/anti-ragging/surveys"] }),
       // A college's head is sent from the school dashboard to the college's (principal/page.tsx), which is asked for too.
       await zzWalker("zz-vidya-college", "PRINCIPAL", "zz.cprincipal@zz.test", { expect: { "/principal": 307 }, also: ["/principal/college"] }),
       await zzWalker("zz-vidya-college", "STUDENT", "zz.cstudent02@zz.test"),

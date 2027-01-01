@@ -3,11 +3,20 @@ import { STAFF_LEAVING_REASONS, type StaffLeavingReason } from "@edulink/contrac
 import { db } from "./db";
 import { audit } from "./audit";
 import { AccessError } from "./tenancy";
-import { dateKeyInZone, isDateKey, todayKey } from "./dates";
+import { dateKeyInZone, isDateKey, momentOfDay, todayKey } from "./dates";
 import { isCollegeKind } from "./institution";
+import { schoolZone } from "./school-zone";
+import { notify } from "./notify";
 import { dayKeyOf } from "./joining-day";
 import { SCHOOL_STAFF_ROLES } from "./staff-records";
+import { guidedBy } from "./academics-tracks";
+import { claimsOfLeaver } from "./activity-points";
+import { tellToGuideInstead } from "./open-guiding";
+import { openTeaching, teachingOf, tellToTeachInstead, type OpenTeaching } from "./open-teaching";
 import { pointsOfLeaver, tellToNameAnother } from "./approval-points";
+import { emptyPostOf, tellVacant, type EmptiedPost } from "./staff-posts";
+import { datesOfLeaver, tellDatesToNameAnother } from "./college-dates";
+import { actionsOfLeaver, tellActionsToNameAnother } from "./quality-plan";
 import type { ActiveContext } from "./session";
 import type { TranslationKey } from "./i18n/dictionary";
 
@@ -49,7 +58,7 @@ export function offersStaffLeaving(role: string | null | undefined): boolean {
 export const isGovernmentInstitution = (managementType: string | null | undefined): boolean => managementType === "GOVT" || managementType === "CENTRAL_GOVT";
 
 /** The leaving day as an instant: noon UTC of the day, which reads as that day in every zone a school keeps. */
-export const leavingInstant = (dayKey: string) => new Date(`${dayKey}T12:00:00.000Z`);
+export const leavingInstant = (dayKey: string) => momentOfDay(dayKey);
 
 /** Whether this is a college's principal with no other active one beside them. */
 async function onlyHeadOfCollege(client: Pick<Tx, "school" | "membership">, schoolId: string, m: { id: string; role: string }): Promise<boolean> {
@@ -71,6 +80,16 @@ class Refused extends Error {
 export async function writeStaffLeaving(input: { schoolId: string; membershipId: string; lastDay: string; reason: StaffLeavingReason; actorUserId: string; via?: string }): Promise<StaffLeavingOutcome> {
   // A council's points that named them are nobody's now, and the office is told to name another (24 Dec 2026).
   let points = 0;
+  // So are the students' claims for activity points that waited for them; a research student they guide is the office's to give another (29 Dec 2026).
+  let claims = 0;
+  let guided = 0;
+  // The sanctioned post they held stands vacant from the next day (26 Dec 2026).
+  let post: EmptiedPost | null = null;
+  let dates = 0;
+  let actions = 0;
+  // The courses, batches and hours still in their name are the office's to give to another teacher (29 Dec 2026).
+  let teaching: OpenTeaching | undefined;
+  const today = todayKey(await schoolZone(input.schoolId));
   try {
     await db.$tenantTransaction(async (raw) => {
       const tx = raw as Tx;
@@ -89,14 +108,37 @@ export async function writeStaffLeaving(input: { schoolId: string; membershipId:
       if (written.count !== 1) throw new Refused("refusal.alreadyLeft");
       await tx.scheduledDeparture.deleteMany({ where: { membershipId: target.id, schoolId: input.schoolId } });
       points = await pointsOfLeaver(tx, input.schoolId, target.id);
-      await audit({ schoolId: input.schoolId, actorUserId: input.actorUserId, action: "staff.leave", targetType: "Membership", targetId: target.id, meta: { lastDay: input.lastDay, reason: input.reason, role: target.role, wasPaused: target.status === "SUSPENDED", ...(points ? { pointsToName: points } : {}), ...(input.via ? { via: input.via } : {}) } }, tx);
+      post = await emptyPostOf(tx, input.schoolId, target.id, input.lastDay, input.reason);
+      claims = await claimsOfLeaver(tx, input.schoolId, target.id);
+      guided = await guidedBy(tx, input.schoolId, target.id);
+      dates = await datesOfLeaver(tx, input.schoolId, target.id);
+      actions = await actionsOfLeaver(tx, input.schoolId, target.id);
+      teaching = (await openTeaching(input.schoolId, [target.id], { tx, today })).get(target.id);
+      await audit({ schoolId: input.schoolId, actorUserId: input.actorUserId, action: "staff.leave", targetType: "Membership", targetId: target.id, meta: { lastDay: input.lastDay, reason: input.reason, role: target.role, wasPaused: target.status === "SUSPENDED", ...(points ? { pointsToName: points } : {}), ...(claims ? { claimsToDecide: claims } : {}), ...(guided ? { researchStudents: guided } : {}), ...(dates ? { datesToName: dates } : {}), ...(actions ? { actionsToName: actions } : {}), ...(teaching ? { teachingToName: teachingOf(teaching) } : {}), ...(input.via ? { via: input.via } : {}) } }, tx);
     });
   } catch (error) {
     if (error instanceof Refused) return { ok: false, errorKey: error.key };
     throw error;
   }
   await tellToNameAnother(input.schoolId, points);
+  await tellVacant(input.schoolId, post);
+  await tellOfficeOfLeaver(input.schoolId, claims, guided);
+  await tellDatesToNameAnother(input.schoolId, dates);
+  await tellActionsToNameAnother(input.schoolId, actions);
+  await tellToTeachInstead(input.schoolId, input.membershipId, teaching);
+  // A day kept for later has told them already (recordStaffLeaving).
+  if (!input.via) await tellToGuideInstead(input.schoolId, input.membershipId);
   return { ok: true, leftOn: input.lastDay, scheduledFor: null };
+}
+
+/** What a teacher who has left leaves with the college office: claims to decide, and research students to give another guide. */
+async function tellOfficeOfLeaver(schoolId: string, claims: number, guided: number): Promise<void> {
+  if (claims + guided === 0) return;
+  const office = await db.membership.findMany({ where: { schoolId, role: "ADMIN", status: "ACTIVE", leftAt: null }, select: { userId: true } });
+  for (const userId of new Set(office.map((m) => m.userId))) {
+    if (claims) await notify({ userId, schoolId, kind: "SYSTEM", titleKey: "activityPoints.notifyLeaverTitle", bodyKey: claims === 1 ? "activityPoints.notifyLeaverBodyOne" : "activityPoints.notifyLeaverBody", bodyVars: { count: claims }, url: "/admin/academics/points" });
+    if (guided) await notify({ userId, schoolId, kind: "SYSTEM", titleKey: "academics.notifyGuideLeftTitle", bodyKey: guided === 1 ? "academics.notifyGuideLeftBodyOne" : "academics.notifyGuideLeftBody", bodyVars: { count: guided }, url: "/admin/academics/tracks?status=ACTIVE" });
+  }
 }
 
 /** The office records a member of staff's last working day: at once when it is past, kept until the morning after it otherwise. */
@@ -131,10 +173,12 @@ export async function recordStaffLeaving(ctx: ActiveContext, membershipId: strin
   }
   if (await onlyHeadOfCollege(db, schoolId, member)) return { ok: false, errorKey: "refusal.onlyHeadLeaves" };
   const data = { leaveOnKey: input.lastDay, reason, destination: null, note: null, conduct: null, scheduledByMembershipId: ctx.membershipId };
+  const keptBefore = (await db.scheduledDeparture.count({ where: { membershipId: member.id, schoolId } })) > 0;
   await db.$tenantTransaction(async (raw) => {
     const tx = raw as Tx;
     await tx.scheduledDeparture.upsert({ where: { membershipId: member.id }, create: { schoolId, membershipId: member.id, ...data }, update: data });
     await audit({ schoolId, actorUserId: ctx.user.id, action: "staff.leave.schedule", targetType: "Membership", targetId: member.id, meta: { lastDay: input.lastDay, reason, role: member.role } }, tx);
   });
+  if (!keptBefore) await tellToGuideInstead(schoolId, member.id);
   return { ok: true, leftOn: null, scheduledFor: input.lastDay };
 }

@@ -28,6 +28,7 @@ export function PracticalsPanel({ sheet, t, locale, base, today }: { sheet: Prac
   const offering = sheet.offerings.find((o) => o.offeringId === sheet.offeringId) ?? null;
   const experiments = [...new Set(sheet.records.map((r) => r.experimentNo))].sort((a, b) => a - b);
   const cell = new Map(sheet.records.map((r) => [`${r.studentMembershipId}|${r.experimentNo}`, r]));
+  const writable = sheet.writeFor ? sheet.students.filter((s) => sheet.writeFor!.includes(s.studentMembershipId)) : sheet.students;
   const unsigned = sheet.records.filter((r) => !r.signed);
   const nextNo = (experiments[experiments.length - 1] ?? 0) + 1;
   return (
@@ -103,7 +104,7 @@ export function PracticalsPanel({ sheet, t, locale, base, today }: { sheet: Prac
         </Card>
       ) : null}
 
-      {offering && sheet.canWrite && sheet.students.length > 0 ? (
+      {offering && sheet.canWrite && writable.length > 0 ? (
         <Card>
           <CardHeader title={t("streamRecords.practicals.addTitle")} description={t("streamRecords.practicals.addBody")} />
           <CardBody>
@@ -111,7 +112,7 @@ export function PracticalsPanel({ sheet, t, locale, base, today }: { sheet: Prac
             <ActionForm action={savePracticalsAction} className="space-y-4">
               <input type="hidden" name="offeringId" value={offering.offeringId} />
               <input type="hidden" name="back" value={base} />
-              <ExperimentFields students={sheet.students} records={sheet.records} nextNo={nextNo} today={today} locale={locale} />
+              <ExperimentFields students={writable} records={sheet.records} nextNo={nextNo} today={today} locale={locale} />
               <Button type="submit">{t("streamRecords.practicals.save")}</Button>
             </ActionForm>
           </CardBody>

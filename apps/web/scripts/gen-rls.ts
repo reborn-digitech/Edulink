@@ -676,6 +676,13 @@ const GLOBALLY_READABLE: Record<string, string> = {
    */
   DisclosurePage: `"publishedAt" IS NOT NULL`,
   /**
+   * A PAPER ON A COLLEGE'S PUBLIC SHELF (26 December 2026; a self-study report, a yearly quality report, an audited
+   * statement), which accreditors and applicants open signed out by a lasting link: readable by anyone until the office
+   * takes it down, and by nobody outside the college after. What crosses is the heading, the year, the title and the id of
+   * the PDF the office put there. Read only; the college writes its own rows.
+   */
+  PublicPaper: `"takenDownAt" IS NULL`,
+  /**
    * A FACULTY MEMBER'S PUBLIC PROFILE (5 October 2026), the page a teacher
    * chooses to publish and the college's published disclosure links: readable
    * by anyone, signed out, while it exists — a row is the publication, and

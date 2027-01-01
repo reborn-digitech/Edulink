@@ -1,7 +1,8 @@
 import { libraryMineQuerySchema, libraryTitleSaveSchema, libraryTitleViewSchema } from "@edulink/contracts";
 import { requireApiRoles } from "@/lib/api-roles";
 import { titleView, updateTitle } from "@/lib/library";
-import { apiFailure, apiInvalid, ok, readJson } from "@/lib/api-v1";
+import { apiInvalid, ok, readJson } from "@/lib/api-v1";
+import { moduleFailure } from "@/lib/rule-refusal";
 
 type Params = { params: Promise<{ titleId: string }> };
 
@@ -15,7 +16,7 @@ export async function GET(request: Request, { params }: Params) {
     const q = parsed.data;
     return ok(libraryTitleViewSchema.parse(await titleView(ctx, p.titleId, q.childId)));
   } catch (error) {
-    return apiFailure(error, "api/v1/library/titles/[titleId]");
+    return moduleFailure(error, "api/v1/library/titles/[titleId]");
   }
 }
 
@@ -29,6 +30,6 @@ export async function POST(request: Request, { params }: Params) {
     const b = parsed.data;
     return ok(libraryTitleViewSchema.parse(await updateTitle(ctx, p.titleId, b)));
   } catch (error) {
-    return apiFailure(error, "api/v1/library/titles/[titleId]");
+    return moduleFailure(error, "api/v1/library/titles/[titleId]");
   }
 }

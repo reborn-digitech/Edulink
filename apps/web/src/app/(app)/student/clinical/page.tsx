@@ -16,6 +16,8 @@ import { myClinical } from "@/lib/clinical";
 import { requireRole } from "@/lib/tenancy";
 import { institutionKindOf, isModuleOn } from "@/lib/modules";
 import { isCollegeKind } from "@/lib/institution";
+import { dateKeyInZone } from "@/lib/dates";
+import { schoolZone } from "@/lib/school-zone";
 import { getLocale, getT } from "@/lib/i18n/server";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
 import { logbookEntryAction, logbookSubmitAction } from "./actions";
@@ -41,7 +43,7 @@ export default async function StudentClinicalPage({ searchParams }: { searchPara
   const locale = await getLocale();
   if (!(await isModuleOn(ctx.schoolId, "ACADEMICS"))) return <ModuleOff page module="ACADEMICS" t={t} college />;
   const params = await searchParams;
-  const d = await myClinical(ctx);
+  const [d, zone] = await Promise.all([myClinical(ctx), schoolZone(ctx.schoolId)]);
   const clientId = `web-${randomUUID()}`;
   const open = d.postings.filter((p) => p.from <= d.today);
   const kindLabel = (k: string) => t(`duties.clinical.logKind.${k}` as TranslationKey);
@@ -91,7 +93,7 @@ export default async function StudentClinicalPage({ searchParams }: { searchPara
                     <Badge tone={TONE[logbookStateTone(e.state)]}>{t(`duties.clinical.state.${e.state}` as TranslationKey)}</Badge>
                   </p>
                   {e.note ? <p className="text-sm text-fg-muted">{e.note}</p> : null}
-                  {e.state === "SIGNED" && e.signedAt ? <p className="text-xs text-fg-muted">{t("duties.clinical.signedLine", { name: e.signedByName ?? "", day: day(e.signedAt.slice(0, 10), locale) })}{e.remark ? ` — ${e.remark}` : ""}</p> : null}
+                  {e.state === "SIGNED" && e.signedAt ? <p className="text-xs text-fg-muted">{t("duties.clinical.signedLine", { name: e.signedByName ?? "", day: day(dateKeyInZone(new Date(e.signedAt), zone), locale) })}{e.remark ? ` — ${e.remark}` : ""}</p> : null}
                   {e.state === "RETURNED" ? <p className="text-xs text-danger">{t("duties.clinical.returnedLine", { remark: e.remark })}</p> : null}
                   {e.state === "DRAFT" || e.state === "RETURNED" ? (
                     <details className="text-sm">

@@ -16,9 +16,10 @@ import { PupilRecordPenChange } from "@/components/pupil-record-pen-change";
 import { ChildSwitcher } from "../child-switcher";
 // R-70 (10 Oct 2026): the child's previous schools' papers, under the guardian clause.
 import { PreviousSchoolsPanel } from "@/components/previous-schools-panel";
-import { previousSchoolsFor } from "@/lib/previous-schools";
+import { previousSchoolZones, previousSchoolsFor } from "@/lib/previous-schools";
 import { CollegeNumbersCard } from "@/components/college-numbers";
 import { getLocale, getT } from "@/lib/i18n/server";
+import { placeZone } from "@/lib/school-zone";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -39,7 +40,7 @@ export default async function ParentRecordPage({ searchParams }: { searchParams:
 
   const { children } = await listContexts(session.user.id);
   const selectedId = requested && children.some((c) => c.studentMembershipId === requested) ? requested : children[0]!.studentMembershipId;
-  const [view, changes, previous] = await Promise.all([pupilRecordFor(session, selectedId), familyRecordChanges(session, selectedId), previousSchoolsFor(session, selectedId).catch(() => null)]);
+  const [view, changes, previous, zone] = await Promise.all([pupilRecordFor(session, selectedId), familyRecordChanges(session, selectedId), previousSchoolsFor(session, selectedId).catch(() => null), placeZone(selectedId)]);
   const fieldLabel = (f: string) => t(`pupilRecord.${f}` as TranslationKey);
 
   return (
@@ -72,7 +73,7 @@ export default async function ParentRecordPage({ searchParams }: { searchParams:
             <ul className="divide-y divide-border">
               {changes.items.slice(0, 5).map((change) => (
                 <li key={change.id} className="py-3 first:pt-0 last:pb-0">
-                  <RecordChangePanel change={change} />
+                  <RecordChangePanel change={change} zone={zone} />
                 </li>
               ))}
             </ul>
@@ -95,7 +96,7 @@ export default async function ParentRecordPage({ searchParams }: { searchParams:
       {/* A correction to the child's PEN the office has proposed: the guardian's word is one of the two it needs. */}
       <PupilRecordPenChange key={`pen-${selectedId}-${view.penChange?.id ?? "none"}`} view={view} role="PARENT" />
       {/* R-70 (10 Oct 2026): the schools the child has left, their leaving certificates and published report cards. */}
-      {previous && previous.schools.length > 0 && <PreviousSchoolsPanel view={previous} />}
+      {previous && previous.schools.length > 0 && <PreviousSchoolsPanel view={previous} zones={await previousSchoolZones(session, previous)} />}
     </div>
   );
 }

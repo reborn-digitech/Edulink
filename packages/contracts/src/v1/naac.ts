@@ -603,7 +603,10 @@ export type RegulatorWindow = {
   toMonth: number;
   fromDay?: number;
   toDay?: number;
-  noticed?: readonly { year: number; from: string; to: string; entered?: boolean; note?: string }[];
+  /** `lateUntil`: the last day with a late charge, where the notice gives one. */
+  noticed?: readonly { year: number; from: string; to: string; entered?: boolean; note?: string; lateUntil?: string | null }[];
+  /** No usual days are known (29 December 2026): the months say nothing, and a year has a window only by its notice. */
+  noticeOnly?: boolean;
 };
 
 const REGULATOR_CALENDAR_CODES = ["AQAR", "AISHE", "NIRF", "AICTE_EOA", "AFFILIATION"] as const;

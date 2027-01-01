@@ -7,7 +7,9 @@ import { PageHeader } from "@/components/ui/page-header";
 import { AttendanceTable } from "@/components/academics/parts";
 import { requireParent } from "@/lib/tenancy";
 import { familyAcademics } from "@/lib/academics-homes";
-import { getT } from "@/lib/i18n/server";
+import { getLocale, getT } from "@/lib/i18n/server";
+import { myUndertakings } from "@/lib/ragging-undertakings";
+import { MyUndertakingsCard } from "@/components/undertakings/state";
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getT())("academics.familyTitle") };
@@ -23,6 +25,7 @@ export default async function ParentAcademicsPage({ searchParams }: { searchPara
   const t = await getT();
   const { child } = await searchParams;
   const view = await familyAcademics(ctx, child);
+  const undertakings = view.childId && view.allowed ? await myUndertakings(ctx, view.childId) : null;
   return (
     <div className="space-y-6">
       <PageHeader title={t("academics.familyTitle")} description={t("academics.familyIntro")} />
@@ -47,6 +50,7 @@ export default async function ParentAcademicsPage({ searchParams }: { searchPara
           </CardBody>
         </Card>
       )}
+      {undertakings ? <MyUndertakingsCard t={t} locale={await getLocale()} mine={undertakings} child /> : null}
     </div>
   );
 }

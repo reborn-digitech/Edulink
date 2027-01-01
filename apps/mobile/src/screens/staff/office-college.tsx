@@ -3,10 +3,11 @@ import { useQuery } from "@tanstack/react-query";
 import { academicsStructureSchema, admissionRoundsSchema, alumniAdminSchema, hostelOverviewSchema, transportOverviewSchema } from "@edulink/contracts";
 import type { TranslationKey } from "@edulink/i18n";
 import { Button, Card, Empty, Failed, Loading, Row, Screen, Stat, Text } from "@/components";
+import { doctorLine } from "../hostel/doctor";
 import { api } from "@/lib/api";
 import { unwrap } from "@/lib/query";
 import { useLocale, useT } from "@/lib/i18n";
-import { formatDateRange } from "@/lib/dates";
+import { formatDate, formatDateRange } from "@/lib/dates";
 import { useTheme } from "@/lib/theme";
 import { formatInstant, Pill } from "../family/shared";
 import { ModuleOffScreen, useModuleOn } from "@/screens/shared/desk";
@@ -101,7 +102,7 @@ export function OfficeHostelScreen() {
               </Text>
             ) : null}
             {d.hostels.map((h) => (
-              <Row key={h.id} title={h.name} caption={t("hostel.occupancy", { occupied: h.occupied, beds: h.beds })} />
+              <Row key={h.id} title={h.name} caption={[t("hostel.occupancy", { occupied: h.occupied, beds: h.beds }), h.doctor ? doctorLine(h.doctor, t) : null].filter(Boolean).join(" · ")} />
             ))}
             <View style={{ flexDirection: "row", flexWrap: "wrap", gap: th.space[2] }}>
               <Stat label={t("deskParity.hostelOutNow")} value={d.outNow} />
@@ -116,7 +117,7 @@ export function OfficeHostelScreen() {
               </Text>
             ) : null}
             {d.absentees.map((a, i) => (
-              <Row key={`${a.name}-${i}`} title={a.name} caption={`${a.hostelName} · ${t("hostel.roomShort", { room: a.roomNumber })} · ${a.dateKey}`} />
+              <Row key={`${a.name}-${i}`} title={a.name} caption={`${a.hostelName} · ${t("hostel.roomShort", { room: a.roomNumber })} · ${formatDate(a.dateKey)}`} />
             ))}
           </Card>
           <Card title={t("hostel.leaveTodayTitle")}>

@@ -145,7 +145,12 @@ export function FeePupil() {
                   key={c.id}
                   title={`${c.headName ?? t("fees.allHeads")} · ${c.kind === "PERCENT" ? formatBps(c.value) : money(c.value, locale)}`}
                   caption={[c.reason, c.grantedBy, formatInstant(c.createdAt, locale, { day: "numeric", month: "short", year: "numeric" })].filter(Boolean).join(" · ")}
-                  right={c.revokedAt ? <Pill label={t("fees.concessionRevoked")} tone="muted" /> : <Pill label={c.kind === "PERCENT" ? t("fees.concessionPercent") : t("fees.concessionAmount")} tone="ok" />}
+                  right={
+                    c.revokedAt ? <Pill label={t("fees.concessionRevoked")} tone="muted" />
+                    : c.approvalStatus === "PENDING" ? <Pill label={t("collegeOffice.waitsForPrincipal")} tone="warn" />
+                    : c.approvalStatus === "REFUSED" ? <Pill label={t("collegeOffice.refusedByPrincipal")} tone="muted" />
+                    : <Pill label={c.kind === "PERCENT" ? t("fees.concessionPercent") : t("fees.concessionAmount")} tone="ok" />
+                  }
                 />
               ))}
             </Card>

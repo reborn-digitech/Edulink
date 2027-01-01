@@ -1,6 +1,6 @@
 import "server-only";
 import { createHash } from "node:crypto";
-import { partsGivenBy, proceeded, withheldReasonSchema, type CourseFigures, type ExamActionResult, type ExamAnalytics, type ExamMarksSheet, type ExamResults, type MarksPart, type MarksPlan, type PartMarks, type PartRate, type PassRateRow, type TermResultView } from "@edulink/contracts";
+import { partsGivenBy, proceeded, type CourseFigures, type ExamActionResult, type ExamAnalytics, type ExamMarksSheet, type ExamResults, type MarksPart, type MarksPlan, type PartMarks, type PartRate, type PassRateRow, type TermResultView } from "@edulink/contracts";
 import { db } from "./db";
 import { AccessError } from "./access-error";
 import { assertModuleOn } from "./modules";
@@ -15,10 +15,12 @@ import type { Translate } from "./i18n/dictionary";
 import { fromAnEarlierSemester, withoutEarlierClass } from "./attendance-bars";
 import { barredCourses, cellOf, formCourses, papersToSit, runPassRates, runView, sessionOf, statusAtLeast, takePassedPapersOff, tellPapersOff, type Cell } from "./exam-cell";
 import { sessionsFirstPublished, sessionsFirstWorkedOut } from "./exam-first-published";
-import { comingOut, missedIn, notEnteredIn, openMissed, papersMissed, tellMissed } from "./exam-missed-papers";
+import { byDegreePapers } from "./degree-standing";
+import { trackCoursesOf } from "./track-credits";
+import { comingOut, missedIn, notEnteredIn, openedSince, openMissed, papersMissed, tellMissed } from "./exam-missed-papers";
 import { analysisReader, LEAST_IN_GROUP } from "./exam-analysis-access";
 import { keepUniversity, NO_UNIVERSITY, type UniversityMarks, universityOf } from "./exam-university-marks";
-import { heldInRun, heldNow, heldSince, heldStamp, stillToCome } from "./exam-withheld";
+import { heldInRun, heldNow, heldSince, heldStamp, reasonsTold, stillToCome } from "./exam-withheld";
 import { hallMarksOf } from "./exam-hall";
 import { coursesOf, lockedInternalsFor, offeringsOfTerm, studentIdsOf, termsOf, type CourseFacts } from "./exam-cell-academics";
 import { classFor, csvFileName, csvLine, entriesAgree, failGradeOf, examRulesSaved, gradedBy, gradingTableOf, milliText, parseResultFile, passMarkMilli, rulesOf, sgpaHundredths, sgpaNumber, tenths, termStatusOf, toMilli, type ResultFileRow } from "./exam-cell-rules";
@@ -1372,14 +1374,16 @@ async function tellGrace(schoolId: string, g: { sessionId: string; courseId: str
   await notifyGuardians(g.studentMembershipId, (name) => ({ schoolId, kind: "GRADE", titleKey: "riskDecisions.notifGraceFamily", titleVars: { name, course: vars.course }, bodyKey: "riskDecisions.notifGraceStudentBody", bodyVars: vars, url: "/parent/results" }), "RESULTS");
 }
 
-/** With the first results, whoever's is held back: the student with the reason, a code; the family that it is held, and to ask the college. */
+/** With the first results, whoever's is held back: the student with the reason, a code, where they may be told it; the family that it is held, and to ask the college. */
 async function tellHeld(schoolId: string, session: { id: string; name: string }, students: ReadonlySet<string>): Promise<void> {
   if (students.size === 0) return;
-  const rows = await db.examWithheld.findMany({ where: { schoolId, sessionId: session.id, releasedAt: null, studentMembershipId: { in: [...students] } }, select: { studentMembershipId: true, reasonCode: true, student: { select: { userId: true, leftAt: true } } } });
+  const rows = await db.examWithheld.findMany({ where: { schoolId, sessionId: session.id, releasedAt: null, studentMembershipId: { in: [...students] } }, select: { sessionId: true, studentMembershipId: true, reasonCode: true, student: { select: { userId: true, leftAt: true } } } });
   const said = (error: unknown) => console.error("[exam-cell] held result notice failed", error instanceof Error ? error.name : "unknown");
   // Somebody who has left since is told nothing, nor is their family.
+  const told = await reasonsTold(schoolId, rows);
   for (const h of rows.filter((x) => x.student.leftAt === null)) {
-    await notify({ userId: h.student.userId, schoolId, kind: "SYSTEM", titleKey: "examCell.notifyHeld", titleVars: { session: session.name }, bodyKey: "examCell.notifyHeldBody", bodyVars: { reason: noticeWord(`examCell.held${withheldReasonSchema.parse(h.reasonCode)}`) }, url: "/student/exams" }).catch(said);
+    const reason = told(h);
+    await notify({ userId: h.student.userId, schoolId, kind: "SYSTEM", titleKey: "examCell.notifyHeld", titleVars: { session: session.name }, ...(reason ? { bodyKey: "examCell.notifyHeldBody" as const, bodyVars: { reason: noticeWord(`examCell.held${reason}`) } } : { bodyKey: "examCell.notifyHeldFamilyBody" as const }), url: "/student/exams" }).catch(said);
     await notifyGuardians(h.studentMembershipId, (name) => ({ schoolId, kind: "SYSTEM", titleKey: "examCell.notifyHeldFamily", titleVars: { name, session: session.name }, bodyKey: "examCell.notifyHeldFamilyBody", url: "/parent/results" }), "RESULTS").catch(said);
   }
 }
@@ -1448,6 +1452,8 @@ export async function publishRun(ctx: ActiveContext, sessionId: string, runId: s
     const students = termRows.map((r) => r.studentMembershipId);
     const ground = await groundOf(tx, s.schoolId, s.id, courseRows, students);
     if (stamp ? stamp !== groundStamp(ground, courseRows, students) : [...ground.courses.values()].some((k) => k.plan)) throw new RuleRefusal("examCell.refuseRunStale", 409);
+    // A course's credits put right since the run was computed (2 to 1.5) are in no stamp: the average would go out by the old ones, and stay.
+    if (courseRows.some((r) => (ground.courses.get(r.courseId)?.creditsTenths ?? r.creditsTenths) !== r.creditsTenths)) throw new RuleRefusal("examCell.refuseRunStale", 409);
     // A case opened since it was computed: that student's result would go out with nothing decided (TA-303).
     const undecided = await tx.malpractice.count({ where: { sessionId: s.id, decision: null, studentMembershipId: { in: students } } });
     if (undecided > 0) throw new RuleRefusal("examCell.refuseMalpracticeUndecided", 409, { count: undecided });
@@ -1663,9 +1669,11 @@ export async function resultsCsv(ctx: ActiveContext, sessionId: string, runId?: 
   const ids = await studentIdsOf(cell.schoolId, [...view.rows, ...(view.heldBack ?? [])].map((r) => r.studentMembershipId));
   const tickets = new Map((await db.hallTicket.findMany({ where: { sessionId: s.id }, select: { studentMembershipId: true, number: true, universitySeatNo: true } })).map((t) => [t.studentMembershipId, t.universitySeatNo ?? t.number]));
   const lines = [csvLine([...RESULT_EXPORT_COLUMNS])];
+  // A paper opened again after the run was worked out: the term's line says that it is being corrected, and no pass and no class.
+  const waits = (r: TermResultView) => r.status === "PASS" && Boolean(r.notEntered?.length);
   for (const r of view.rows)
     for (const c of r.courses)
-      lines.push(csvLine([ids.get(r.studentMembershipId)?.prn ?? "", tickets.get(r.studentMembershipId) ?? r.code ?? "", r.name, c.code, milliText(c.internalMilli), c.status === "ABSENT" ? "AB" : milliText(c.externalMilli), milliText(c.graceMilli), milliText(c.totalMilli), milliText(c.maxMilli), c.grade, c.points, c.credits, c.status, r.sgpa === null ? "" : r.sgpa.toFixed(2), r.status, r.cls ?? ""]));
+      lines.push(csvLine([ids.get(r.studentMembershipId)?.prn ?? "", tickets.get(r.studentMembershipId) ?? r.code ?? "", r.name, c.code, milliText(c.internalMilli), c.status === "ABSENT" ? "AB" : milliText(c.externalMilli), milliText(c.graceMilli), milliText(c.totalMilli), milliText(c.maxMilli), c.grade, c.points, c.credits, c.status, r.sgpa === null ? "" : r.sgpa.toFixed(2), waits(r) ? "UNDER_CORRECTION" : r.status, waits(r) ? "" : (r.cls ?? "")]));
   // A result held back is a line without marks or a course, so the student is not missing without a word.
   for (const h of view.heldBack ?? []) lines.push(csvLine([ids.get(h.studentMembershipId)?.prn ?? "", tickets.get(h.studentMembershipId) ?? h.code ?? "", h.name, ...RESULT_EXPORT_COLUMNS.slice(3).map((c) => (c === "TERM_RESULT" ? "WITHHELD" : ""))]));
   await audit({ schoolId: cell.schoolId, actorUserId: cell.userId, action: "exam.result.export", targetType: "ExamSession", targetId: s.id, meta: { runId: view.run?.id ?? null, rows: view.rows.length } });
@@ -1722,11 +1730,16 @@ function partRates(rows: readonly { partsJson: string | null }[]): { parts?: Par
 
 const publishedRuns = (schoolId: string, termId?: string) => db.resultRun.findMany({ where: { schoolId, status: "PUBLISHED", ...(termId ? { session: { termId } } : {}) }, select: { id: true, publishedAt: true, session: { select: { id: true, name: true, termId: true, kind: true } } }, orderBy: { publishedAt: "asc" } });
 
-/** The course rows of every PUBLISHED run of the term's sessions (or of every session), with the term of each. */
+/** The course rows of every PUBLISHED run of the term's sessions (or of every session), with the term of each. A term with a paper opened again since is not passed and has no class, whatever its stored line says, as on the student's own page. */
 export async function publishedRows(schoolId: string, termId?: string) {
   const runs = await publishedRuns(schoolId, termId);
   const runIds = runs.map((r) => r.id);
-  const [courseRows, termRows] = runIds.length ? await Promise.all([db.courseResult.findMany({ where: { runId: { in: runIds } } }), db.termResult.findMany({ where: { runId: { in: runIds } } })]) : [[], []];
+  const [courseRows, stored, since] = runIds.length ? await Promise.all([db.courseResult.findMany({ where: { runId: { in: runIds } } }), db.termResult.findMany({ where: { runId: { in: runIds } } }), openedSince(schoolId, runs.map((r) => ({ id: r.id, sessionId: r.session.id })))]) : [[], [], new Map<string, number>()];
+  const schemes = since.size ? await ownSchemesOf(schoolId, [...since.keys()].map((k) => k.slice(k.indexOf("|") + 1))) : null;
+  const termRows = stored.map((t) => {
+    const opened = t.status === "PASS" ? since.get(`${t.runId}|${t.studentMembershipId}`) : undefined;
+    return opened ? { ...t, status: termStatusOf(opened, schemes?.get(t.studentMembershipId)?.rules.atktLimit ?? 0), cls: null } : t;
+  });
   // A PASS RATE IS OF THE STUDENTS WHO SAT THE PAPER, AT THEIR FIRST ATTEMPT (NBA-09, 22 December 2026): an absent student has
   // not appeared, and an old paper, on a regular form or in a supplementary session, is not a first attempt.
   const regularRuns = new Set(runs.filter((r) => r.session.kind !== "SUPPLEMENTARY").map((r) => r.id));
@@ -1749,7 +1762,8 @@ export type YearOfStudy = { appeared: number; wentOn: number | null; passedAll: 
  *
  * The year is the TERM's, never the day of publication (May's result comes out in July), and the year of study is the
  * papers', so that a student who joined later or repeats the year stands where they sat. A subject of an earlier
- * semester whose classes a student attends again after a bar is sat as one of the term's own, and moves nobody.
+ * semester whose classes a student attends again after a bar is sat as one of the term's own, and moves nobody. A paper of a
+ * minor or honours holds nobody back (`byDegreePapers`).
  *
  * `programmeOf`, by course, where the figures are of several programmes: each of them whose students appeared has its
  * last semester's results out before anybody is said to have gone on, or those still waiting would count as left behind.
@@ -1759,7 +1773,8 @@ export async function yearsOfStudy(schoolId: string, terms: readonly { id: strin
   const by = new Map<string, Sat>();
   // One term at a time: a college's rows of three years are never held together.
   for (const term of terms) {
-    const { satRows, firstTerms } = await publishedRows(schoolId, term.id);
+    const { satRows, firstTerms: stored } = await publishedRows(schoolId, term.id);
+    const firstTerms = await byDegreePapers(schoolId, among ? stored.filter((t) => among.has(t.studentMembershipId)) : stored);
     const papers = new Map<string, { semester: number; courseId: string }[]>();
     const asked = satRows.flatMap((r) => {
       const semester = semesterOf.get(r.courseId);
@@ -1816,7 +1831,7 @@ export async function passRateByOffering(schoolId: string, termId: string): Prom
  * A DEPARTMENT'S RESULTS for a term (the HOD's "results and outcomes"):
  * pass rate overall and by course, the toppers by SGPA (of a regular session,
  * and only those who passed everything in it), and the backlogs its students
- * carry. Plain client; the caller binds the HOD to the department.
+ * carry in their degree, a minor's or honours' left out. Plain client; the caller binds the HOD to the department.
  * The figures are the main examination's; the papers sat again in a repeat
  * session of the term are counted apart in `repeat` (null when none was sat).
  */
@@ -1842,7 +1857,9 @@ export async function resultsForDepartment(schoolId: string, departmentId: strin
   const best = firstTerms.filter((t) => students.has(t.studentMembershipId) && t.status === "PASS" && t.sgpaHundredths !== null).sort((a, b) => (b.sgpaHundredths ?? 0) - (a.sgpaHundredths ?? 0));
   const terms = best.filter((t, i) => best.findIndex((x) => x.studentMembershipId === t.studentMembershipId) === i).slice(0, 5);
   const names = new Map((terms.length ? await db.membership.findMany({ where: { id: { in: terms.map((t) => t.studentMembershipId) } }, select: { id: true, user: { select: { name: true } } } }) : []).map((m) => [m.id, m.user.name]));
-  const openBacklogs = students.size ? await db.backlog.count({ where: { schoolId, status: "OPEN", studentMembershipId: { in: [...students] } } }) : 0;
+  const open = students.size ? await db.backlog.findMany({ where: { schoolId, status: "OPEN", studentMembershipId: { in: [...students] } }, select: { studentMembershipId: true, courseId: true } }) : [];
+  const tracks = await trackCoursesOf(schoolId, [...new Set(open.map((b) => b.studentMembershipId))]);
+  const openBacklogs = open.filter((b) => !tracks.get(b.studentMembershipId)!.beside.has(b.courseId)).length;
   const all = rate("all", "all", rows.length, rows.filter((r) => r.status === "PASS").length);
   return { appeared: all.appeared, passed: all.passed, passRatePercent: all.passRatePercent, byCourse, toppers: terms.map((t) => ({ studentMembershipId: t.studentMembershipId, name: names.get(t.studentMembershipId) ?? "—", sgpa: sgpaNumber(t.sgpaHundredths)! })), openBacklogs, repeat: again.length ? { appeared: again.length, passed: again.filter((r) => r.status === "PASS").length } : null };
 }
@@ -1850,21 +1867,45 @@ export async function resultsForDepartment(schoolId: string, departmentId: strin
 /**
  * The main sessions whose point on the list over sessions tells the result of a course left out as too small: more
  * students there did not pass everything than the courses shown have papers not passed, so the others are the small one's.
+ * And one where everybody passed, or nobody did, with a group of fewer than five among them: the page hides that group's result.
  */
-async function sessionsThatTell(runs: Awaited<ReturnType<typeof publishedRuns>>, rates: Awaited<ReturnType<typeof runPassRates>>): Promise<Set<string>> {
+async function sessionsThatTell(schoolId: string, runs: Awaited<ReturnType<typeof publishedRuns>>, rates: Awaited<ReturnType<typeof runPassRates>>): Promise<Set<string>> {
   const main = runs.filter((r) => r.session.kind !== "SUPPLEMENTARY");
   const rows = main.length ? await db.courseResult.groupBy({ by: ["runId", "courseId", "status"], where: { runId: { in: main.map((r) => r.id) }, kind: "REGULAR" }, _count: true }) : [];
   const termOfRun = new Map(main.map((r) => [r.id, r.session.termId]));
   const sat = new Map<string, number>();
   const at = (r: { runId: string; courseId: string }) => `${termOfRun.get(r.runId)}|${r.courseId}`;
   for (const r of rows) if (r.status !== "ABSENT") sat.set(at(r), (sat.get(at(r)) ?? 0) + r._count);
+  const alike = main.filter((r) => [0, 100].includes(rates.get(r.id)!.passRatePercent) && rates.get(r.id)!.appeared >= LEAST_IN_GROUP);
+  const there = alike.length ? await db.courseResult.groupBy({ by: ["runId", "studentMembershipId"], where: { runId: { in: alike.map((r) => r.id) }, kind: "REGULAR", status: { not: "ABSENT" } } }) : [];
+  const { fewAmong } = await import("./exam-result-groups");
+  const telling = new Set((await Promise.all(alike.map(async (r) => ((await fewAmong(schoolId, there.filter((x) => x.runId === r.id).map((x) => x.studentMembershipId))) ? [r.id] : [])))).flat());
   return new Set(main.filter((run) => {
+    if (telling.has(run.id)) return true;
     const mine = rows.filter((r) => r.runId === run.id);
     const few = mine.some((r) => r.status !== "ABSENT" && sat.get(at(r))! < LEAST_IN_GROUP);
     const { appeared, passRatePercent } = rates.get(run.id)!;
     const notPassed = appeared - Math.round((passRatePercent * appeared) / 100);
     return few && appeared >= LEAST_IN_GROUP && notPassed > mine.filter((r) => r.status !== "PASS" && (sat.get(at(r)) ?? 0) >= LEAST_IN_GROUP).reduce((n, r) => n + r._count, 0);
   }).map((r) => r.id));
+}
+
+type Offerings = Awaited<ReturnType<typeof offeringsOfTerm>>;
+/** One course's sitters by class, and those of no class: what a reader could subtract from the course's own line. */
+async function classesOf(rows: readonly { courseId: string; studentMembershipId: string; status: string }[], offerings: Offerings, courseId: string) {
+  const counted = (key: string, xs: readonly { status: string }[]) => ({ key, label: "", appeared: xs.length, passed: xs.filter((r) => r.status === "PASS").length });
+  const all = rows.filter((r) => r.courseId === courseId);
+  const mine = offerings.filter((o) => o.courseId === courseId).map((o) => ({ id: o.offeringId, rows: all.filter((r) => o.students.includes(r.studentMembershipId)) })).filter((p) => p.rows.length > 0);
+  const rest = all.filter((r) => !mine.some((p) => p.rows.includes(r)));
+  return [...mine.map((p) => counted(p.id, p.rows)), ...(rest.length ? [counted("REST", rest)] : [])];
+}
+/** The courses, of five sitters and more, whose own rate says how a class of fewer than five did, as everybody passed or nobody did. The quality cell's list leaves them out. */
+export async function coursesThatTell(schoolId: string, termId: string, satRows: readonly { courseId: string; studentMembershipId: string; status: string }[], given?: Offerings): Promise<Set<string>> {
+  const { totalTells } = await import("./exam-result-groups");
+  const offerings = given ?? (await offeringsOfTerm(schoolId, termId));
+  const out = new Set<string>();
+  for (const id of new Set(satRows.map((r) => r.courseId))) if (satRows.filter((r) => r.courseId === id).length >= LEAST_IN_GROUP && totalTells(await classesOf(satRows, offerings, id))) out.add(id);
+  return out;
 }
 
 /** GET /api/v1/exam-cell/analytics — pass rate by course, faculty and division, the trend over sessions, the first-year figures. */
@@ -1885,14 +1926,22 @@ export async function examAnalytics(ctx: ActiveContext, termId?: string): Promis
   // THE QUALITY CELL IS GIVEN NO RESULT OF A FEW, NOR WHAT TELLS IT BY SUBTRACTION. A teacher's or a division's row counts the
   // papers of a course that is shown, and where a part of such a course is small, as much of the rest is left out with it.
   const untold = new Set<(typeof parts)[number]>();
+  const unlisted = cell.small || !chosen ? new Set<string>() : await coursesThatTell(cell.schoolId, chosen, satRows, offerings);
   if (!cell.small) {
-    const { hideSmall } = await import("./exam-result-groups");
-    const counted = (key: string, rows: readonly { status: string }[]) => ({ key, label: "", appeared: rows.length, passed: rows.filter((r) => r.status === "PASS").length });
+    const { fewAmong, hideSmall } = await import("./exam-result-groups");
+    // Every paper of every course passed says that everybody did, a small group too: the course with the fewest sitters is left out.
+    const listed = byCourse.filter((x) => x.appeared >= LEAST_IN_GROUP && !unlisted.has(x.key)).sort((a, b) => a.appeared - b.appeared || a.label.localeCompare(b.label));
+    if (!unlisted.size && listed.length > 0 && byCourse.length === listed.length && firstRows.every((r) => r.status === "PASS") && (await fewAmong(cell.schoolId, satRows.map((r) => r.studentMembershipId)))) unlisted.add(listed[0]!.key);
     for (const course of byCourse) {
-      const mine = parts.filter((p) => p.o.courseId === course.key && p.rows.length > 0);
-      const rest = satRows.filter((r) => r.courseId === course.key && !mine.some((p) => p.rows.includes(r)));
-      const told = hideSmall([...mine.map((p, i) => counted(String(i), p.rows)), ...(rest.length ? [counted("REST", rest)] : [])]);
-      mine.forEach((p, i) => (course.appeared < LEAST_IN_GROUP || told[i]!.passed === null) && untold.add(p));
+      const told = new Map(hideSmall(await classesOf(satRows, offerings, course.key)).map((x) => [x.key, x]));
+      const small = [...told.values()].some((x) => x.appeared < LEAST_IN_GROUP);
+      // Nor the rate of one part of the course which everybody there passed, or nobody.
+      if (small && course.parts) {
+        const parts = course.parts.filter((p) => p.passed > 0 && p.passed < p.appeared);
+        if (parts.length) course.parts = parts;
+        else delete course.parts;
+      }
+      for (const p of parts) if (p.o.courseId === course.key && p.rows.length > 0 && (course.appeared < LEAST_IN_GROUP || unlisted.has(course.key) || told.get(p.o.offeringId)!.passed === null)) untold.add(p);
     }
   }
   let smallLeftOut = 0;
@@ -1921,7 +1970,7 @@ export async function examAnalytics(ctx: ActiveContext, termId?: string): Promis
   };
   // A supplementary session is a point of its own under its own name: those who sat it. A regular session's is its first-time students.
   const rates = await runPassRates(all.map((r) => ({ id: r.id, kind: r.session.kind })));
-  const tells = cell.small ? new Set<string>() : await sessionsThatTell(all, rates);
+  const tells = cell.small ? new Set<string>() : await sessionsThatTell(cell.schoolId, all, rates);
   const trend = all.map((r) => ({ sessionId: r.session.id, sessionName: r.session.name, publishedAt: r.publishedAt?.toISOString() ?? null, ...rates.get(r.id)! })).filter((x, i) => !tells.has(all[i]!.id));
   smallLeftOut += tells.size;
   // NBA's first-year figures are the academic year's and not the term's: whether a student went on is said by the year's
@@ -1946,10 +1995,11 @@ export async function examAnalytics(ctx: ActiveContext, termId?: string): Promis
     smallLeftOut += rows.length - kept.length;
     return kept;
   };
+  smallLeftOut += unlisted.size;
   return {
     termId: chosen,
     terms: terms.map((t) => ({ id: t.id, name: t.name })),
-    byCourse: readable(byCourse).sort((a, b) => a.label.localeCompare(b.label)),
+    byCourse: readable(byCourse.filter((x) => !unlisted.has(x.key))).sort((a, b) => a.label.localeCompare(b.label)),
     byFaculty: readable(group((o) => o.facultyMembershipId, (o) => o.facultyName)),
     byDivision: readable(group((o) => o.divisionId, (o) => o.divisionName)),
     trend: readable(trend),

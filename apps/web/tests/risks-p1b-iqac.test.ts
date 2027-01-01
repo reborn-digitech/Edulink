@@ -81,7 +81,8 @@ afterAll(async () => {
 describe("G4-3: no key, no anonymous survey", () => {
   it("refuses to open an anonymous survey without FEES_SECRET_KEY, and opens it with the key", async () => {
     const iqac = await as("iqac", "IQAC");
-    const input = { kind: "SSS" as const, title: "ZZ P1B Satisfaction", opensOn: "2026-10-01", closesOn: "2026-10-31", offeringId: null, termId: null };
+    // A last day still to come: one already over is refused (29 Dec 2026).
+    const input = { kind: "SSS" as const, title: "ZZ P1B Satisfaction", opensOn: "2026-10-01", closesOn: "2099-10-31", offeringId: null, termId: null };
     const key = process.env.FEES_SECRET_KEY;
     expect(key, "the test environment sets the key").toBeTruthy();
     delete process.env.FEES_SECRET_KEY;

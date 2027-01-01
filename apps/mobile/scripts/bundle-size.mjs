@@ -94,6 +94,18 @@
  * devtools client expo-sqlite asks for in development (15 KB). 5.52 MB
  * Android, 5.53 MB iOS (1.54 MB gzipped each). bundle-verify.cjs now also
  * holds the bundled contracts index to the names the cut keeps, no other.
+ *
+ * On 29 Dec 2026 eleven parts of the colleges' second wave, joined, measured
+ * 6.11 MB iOS and 6.10 MB Android, over the ceiling: their screens and
+ * sentences, 0.22 MB, with no new dependency. The phone's own files now get
+ * plain exports in place of the live-binding getters, as the contracts have had
+ * since 14 November (scripts/contracts-exports.cjs; none of them exports a
+ * binding it changes and none imports itself in a circle, which
+ * test/lib/contracts-exports.test.ts holds): 5.93 MB iOS, 5.92 MB Android
+ * (1.74 MB gzipped each). What a next cut could take, measured and not taken:
+ * the libraries' own exports the same way (5.69 MB in all, but their circles are
+ * not ours to hold), and the sentences' key names, 245 KB where the code names
+ * them and 162 KB in the dictionary's table, by short names given at build time.
  */
 import { execSync } from "node:child_process";
 import { mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";

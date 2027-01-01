@@ -260,7 +260,7 @@ describe("stored files", () => {
   });
 
   it("neither a complaint's attachment nor a council's letter is evidence: not listed, not cited, not put before a visiting team", async () => {
-    expect(NOT_EVIDENCE).toEqual(["GRIEVANCE", "APPROVAL"]);
+    expect(NOT_EVIDENCE).toEqual(["GRIEVANCE", "APPROVAL", "ROOM"]);
     const [letter, minutes] = [await stored("APPROVAL", "ADMIN", "ZZ show-cause notice"), await stored("EVIDENCE", "ADMIN", "ZZ evidence")];
     await as("IQAC", async () => {
       const listed = (await iqac.listEvidence(ctx("IQAC"))).items.map((f) => f.title);

@@ -102,6 +102,12 @@ const SKIP_EXACT = new Set([
   "approvals:remind",
   // results on time (24 Dec 2026): a job's name, a code the crontab and /root/jobs key on (its words are root.jobDescResultDays).
   "exams:result-days",
+  // teachers' credentials (24 Dec 2026): a job's name, a code the crontab and /root/jobs key on (its words are root.jobDescCredentialsRemind).
+  "credentials:remind",
+  // surveys (29 Dec 2026): a job's name, a code the crontab and /root/jobs key on (its words are root.jobDescSurveysTell).
+  "surveys:tell",
+  // the committees' reports (29 Dec 2026): a job's name, a code the crontab and /root/jobs key on (its words are root.jobDescCommitteesRemind).
+  "committees:remind",
   // The class on a college's sample certificate: a degree's short name, as every certificate prints it.
   "FY B.Com. · A",
 ]);

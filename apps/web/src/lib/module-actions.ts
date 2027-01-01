@@ -49,7 +49,7 @@ export const field = (form: FormData, name: string): string => String(form.get(n
 export function rupeesField(form: FormData, name: string): number | null {
   const raw = field(form, name).replace(/[₹,\s]/g, "");
   if (!raw) return null;
-  if (!/^\d+(\.\d{1,2})?$/.test(raw)) throw new RuleRefusal("common.checkTheForm", 422, undefined, name);
+  if (!/^\d+(\.\d{1,2})?$/.test(raw)) throw new RuleRefusal("common.refuseRupees", 422, undefined, name);
   return Math.round(Number(raw) * 100);
 }
 export const intField = (form: FormData, name: string): number => Number.parseInt(field(form, name) || "0", 10) || 0;

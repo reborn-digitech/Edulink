@@ -26,7 +26,7 @@ export default async function TallyPage() {
   const t = await getT();
   const choices = await tallyChoices(ctx);
   const from = `${choices.today.slice(0, 7)}-01`;
-  const ledgers = Object.entries(TALLY_LEDGERS).filter(([k]) => k !== "feesPrefix" && (choices.college || k !== "heldForStudents")).map(([, v]) => v);
+  const ledgers = Object.entries(TALLY_LEDGERS).filter(([k]) => k !== "feesPrefix" && k !== "universityPrefix" && (choices.college || k !== "heldForStudents")).map(([, v]) => v);
   const format = (
     <SelectField name="format" label={t("tally.fieldFormat")} defaultValue="XML">
       <option value="XML">{t("tally.formatXML")}</option>
@@ -79,7 +79,11 @@ export default async function TallyPage() {
               <li key={l} className="font-mono">{l}</li>
             ))}
             <li className="font-mono">{`${TALLY_LEDGERS.feesPrefix}…`}</li>
+            {choices.universityHeads.map((name, i) => (
+              <li key={i} className="font-mono">{`${TALLY_LEDGERS.universityPrefix}${name}`}</li>
+            ))}
           </ul>
+          {choices.universityHeads.length > 0 && <p className="text-fg-muted">{t("tally.universityHint")}</p>}
           <p className="text-fg-muted">{t("tally.importHint")}</p>
         </CardBody>
       </Card>

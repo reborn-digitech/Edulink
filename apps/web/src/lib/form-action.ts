@@ -25,6 +25,12 @@ export type FormDone =
   /** Done with nothing to say: the page is refreshed and the form starts clean. */
   | null;
 
+/** The box of the one file a form sent: what the store of files refuses, whatever that box is called. Of two files it is not known which. */
+function fileBox(form: FormData): FieldMap {
+  const boxes = [...new Set([...form.entries()].filter(([, v]) => v instanceof File && v.name !== "").map(([name]) => name))];
+  return boxes.length === 1 ? { file: boxes[0]! } : {};
+}
+
 export async function answerForm(
   previous: FormState,
   form: FormData,
@@ -36,7 +42,7 @@ export async function answerForm(
   try {
     done = await work();
   } catch (error) {
-    const refusal = refusalOf(error, t, opts.fields);
+    const refusal = refusalOf(error, t, { ...fileBox(form), ...opts.fields });
     if (!refusal) {
       // Next's own interrupts (a redirect from a session check, notFound) pass through.
       const digest = (error as { digest?: unknown } | null)?.digest;

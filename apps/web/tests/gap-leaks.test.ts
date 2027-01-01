@@ -210,7 +210,7 @@ const REVIEWED: Record<string, string[]> = {
   ],
   "who mentors whom, or how many, with no word of what was said": [
     "/staff/experts", "/shared/expert/profile", "/community/mentoring/options", "/alumni/home", "/alumni/directory", "/admin/alumni", "/alumni/college", "/admin/alumni/college", "/academics/structure", "/academics/offerings", "/academics/faculty-home",
-    "/academics/hod-home", "/shared/mentoring",
+    "/academics/hod-home", "/shared/mentoring", "/student/points",
   ],
   "counts alone": ["/principal/trends", "/principal/college", "/iqac/overview", "/hostel/college-table", "/admin/assistant/usage", "/placement/summary", "/placement/analytics", "/college/admissions/rounds/{roundId}/vacancy"],
   "a person's caste category, taken out before the model reads the rest (summary.ts)": [
@@ -220,7 +220,9 @@ const REVIEWED: Record<string, string[]> = {
   "one private fact beside others, taken out before the model reads the rest (summary.ts; the case on every door's private facts below)": [
     "/academics/lectures/{lectureId}", "/staff/attendance/register", "/family/students/{membershipId}/absence-notes", "/academics/condonations", "/academics/mine", "/exam-cell/sessions/{sessionId}", "/admin/people",
     "/admin/payroll/salaries", "/admin/payroll/runs/{month}", "/expert/payout",
+    "/staff/posts", "/staff/posts/{postId}", "/family/student/overview",
   ],
+  "the college's own income and spending by head, added up, with no person in it": ["/accounts/year"],
 };
 
 describe("LEAK-01: every door of the catalog", () => {
@@ -281,14 +283,20 @@ const readOf = (door: string) => {
 
 /** What the model never reads on a door it does read, and one thing it still reads there. */
 const PRIVATE: Record<string, { never: string[]; still: string }> = {
+  "/student/points": { never: ["items.decisionNote"], still: "items.status" },
+  "/academics/points": { never: ["items.decisionNote"], still: "items.status" },
   "/academics/internal/corrections": { never: ["items.reason", "items.decisionNote"], still: "items.status" },
-  "/academics/lectures/{lectureId}": { never: ["entries.absenceNote.reason", "entries.absenceNote.text"], still: "entries.status" },
+  "/academics/lectures/{lectureId}": { never: ["entries.absenceNote.reason", "entries.absenceNote.text", "lecture.cancelReason"], still: "entries.status" },
+  "/academics/lectures": { never: ["notHeld.cancelReason"], still: "notHeld.courseCode" },
+  "/academics/faculty-home": { never: ["today.notHeld.cancelReason"], still: "today.notHeld.courseCode" },
   "/staff/attendance/register": { never: ["roster.note", "roster.absenceNote.reason", "roster.absenceNote.text"], still: "roster.status" },
+  "/staff/posts": { never: ["posts.vacantReason", "keyVacant.vacantReason"], still: "posts.state" },
+  "/staff/posts/{postId}": { never: ["category", "vacantReason"], still: "state" },
   "/staff/attendance/me": { never: ["days.note"], still: "days.status" },
   "/office/staff-attendance": { never: ["rows.note"], still: "rows.status" },
   "/family/attendance": { never: ["days.note", "summary.recent.note"], still: "days.status" },
-  "/family/overview": { never: ["todayRecord.note", "attendance.recent.note"], still: "todayRecord.status" },
-  "/family/student/overview": { never: ["attendance.recent.note"], still: "attendance.recent.status" },
+  "/family/overview": { never: ["todayRecord.note", "attendance.recent.note", "undertakings.name", "undertakings.missing"], still: "todayRecord.status" },
+  "/family/student/overview": { never: ["attendance.recent.note", "undertakings.name", "undertakings.missing"], still: "attendance.recent.status" },
   "/family/students/{membershipId}/absence-notes": { never: ["notes.reason", "notes.text"], still: "notes.dateKey" },
   "/admin/leave": { never: ["pending.reason", "pending.kind", "pending.decisionNote", "decided.kind", "decided.decisionNote"], still: "pending.fromDateKey" },
   "/admin/calendar": { never: ["leave.reason", "leave.kind", "leave.decisionNote"], still: "entries.kind" },
@@ -306,6 +314,8 @@ const PRIVATE: Record<string, { never: string[]; still: string }> = {
   "/exam-cell/sessions/{sessionId}/missed-papers": { never: ["opened.reason"], still: "opened.courseCode" },
   "/exam-cell/after": { never: ["backlogs.missed.reason", "credits.apaarId"], still: "backlogs.missed.sessionName" },
   "/exam-cell/mine": { never: ["backlogs.missed.reason", "heldBack.reason"], still: "heldBack.sessionName" },
+  "/iqac/faculty-records/credentials": { never: ["items.rows.number", "left.rows.number"], still: "items.rows.state" },
+  "/iqac/faculty-records/history": { never: ["items.degrees.returnedReason", "items.posts.returnedReason"], still: "items.degrees.state" },
   "/iqac/research": { never: ["items.detail.retractedReason"], still: "items.retractedOn" },
   "/admin/people": { never: ["members.suspendedReason"], still: "members.status" },
   "/admin/alumni": { never: ["alumni.muteReason"], still: "alumni.lastClass" },
@@ -408,7 +418,7 @@ describe("LEAK-03: the private facts the owner closed on 23 December 2026", () =
       const t = translator(code);
       const read = (title: string) => summariseDoor({ items: [{ kind: "SYSTEM", title, body: "", read: false, createdAt: "2027-01-04T06:00:00.000Z" }] }, { door: "/api/v1/shared/notifications", hints: none, question: "", firstNumber: 1 }).text;
       expect(read(t("notifTitle.leaveApproved")), code).toContain(t("notifTitle.leaveApproved"));
-      for (const title of [t("examCell.notifyMalpractice"), t("examCell.notifyUnfairWaits", { number: "UM/2027/004" }), t("examCell.notifyUnfairWritten", { number: "UM/2027/004" }), t("examCell.notifyUnfairHearingOff"), t("examCell.notifyUnfairNobody"), t("duties.examSquad.notifyFlagged", { course: "ZZ101" }), t("iqac.notifyCaseTitle"), t("caseWork.notifyTitle"), t("iqac.notifyComplaintAppealed"), t("notifTitle.incidentIllness", { name: "ZZ Asha" }), t("assistantService.counsellorTitle")]) {
+      for (const title of [t("examCell.notifyMalpractice"), t("examCell.notifyUnfairWaits", { number: "UM/2027/004" }), t("examCell.notifyUnfairWritten", { number: "UM/2027/004" }), t("examCell.notifyUnfairHearingOff"), t("examCell.notifyUnfairNoticeOff"), t("examCell.notifyUnfairNobody"), t("duties.examSquad.notifyFlagged", { course: "ZZ101" }), t("iqac.notifyCaseTitle"), t("caseWork.notifyTitle"), t("iqac.notifyComplaintAppealed"), t("notifTitle.incidentIllness", { name: "ZZ Asha" }), t("assistantService.counsellorTitle")]) {
         expect(read(title), title).not.toContain(title);
         expect(read(title), title).toContain("4 January 2027");
       }

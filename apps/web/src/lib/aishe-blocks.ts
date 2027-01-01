@@ -2,6 +2,7 @@ import "server-only";
 import { AISHE_BLOCKS, AISHE_QUESTIONS, FILING_TEXT as L, HOSTEL_KINDS, type AisheAnswers, type AisheBlockCode } from "@edulink/contracts";
 import { batchName, byCategory, bySex, dayWords, offersNotCounted, SEX_HEAD, yearLabel } from "./iqac-filings";
 import { recordedCategory, type RecordedCategory } from "./category-seat";
+import { cellsOfYear, firstOrder } from "./cells-of-year";
 import { corpsLeftOn } from "./stream-summaries";
 import { dateKeyInZone, todayKey } from "./dates";
 import { db } from "./db";
@@ -19,7 +20,7 @@ import { onRolls, rollOf, yearOfStudyIn, yearSpan, type RollStudent, type Span }
  * Religion and disability are not held here, so no count of them is made (the owner's decision).
  */
 export type SurveyLine = { field: string; fact: string; value: string };
-/** What is lacking, as a sentence of the dictionary: the page says it in the reader's language and the sheet in English. `ask`: the block of the page's form that answers it, `list` where that is the block's own list. `date`: a day the sentence names, which each reader has in words of their own language. */
+/** What is lacking, as a sentence of the dictionary: the page says it in the reader's language and the sheet in English. `ask`: the block of the page's form that answers it, `list` where that is the block's own list. `date` and `other`: days the sentence names, which each reader has in words of their own language. */
 export type SurveyGap = { key: TranslationKey; vars?: Record<string, string | number>; date?: string; ask?: AisheBlockCode; list?: true };
 export type SurveyBlock = { code: AisheBlockCode; lines: SurveyLine[]; missing: SurveyGap[] };
 export type SurveyBlocks = { blocks: SurveyBlock[]; warnings: SurveyGap[] };
@@ -41,7 +42,7 @@ export async function aisheBlocks(input: SurveyInput): Promise<SurveyBlocks> {
   const [people, roll] = await Promise.all([db.pupilRecord.findMany({ where: { schoolId: input.schoolId }, select: { studentMembershipId: true, gender: true, category: true } }), rollOf(input.schoolId, input.zone)]);
   const records = new Map(people.map((r) => [r.studentMembershipId, r]));
   const c: Ctx = { ...input, roll, of: (id) => ({ gender: records.get(id)?.gender ?? null, category: recordedCategory(records.get(id)?.category) }) };
-  const built = await Promise.all([enrolment(c), corps(c), hostels(c), foreignStudents(c), results(c), placement(c), questionsAlone(c, "DIGITAL"), questionsAlone(c, "POLICY"), research(c), interns(c), apprentices(c), foreignCollaborations(c)]);
+  const built = await Promise.all([enrolment(c), corps(c), hostels(c), foreignStudents(c), results(c), placement(c), cells(c), questionsAlone(c, "DIGITAL"), questionsAlone(c, "POLICY"), research(c), interns(c), apprentices(c), foreignCollaborations(c)]);
   return { blocks: [...built].sort((a, b) => AISHE_BLOCKS.indexOf(a.code) - AISHE_BLOCKS.indexOf(b.code)), warnings: formChecks(input.programmes) };
 }
 
@@ -79,6 +80,40 @@ function whether(c: Ctx, question: string, has: boolean, none: TranslationKey, a
   const words = english(questionKey(question));
   if (has) return { line: line(words, "", L.surveyYes), missing: answer === "NO" ? [{ key: "aisheSurvey.missContradiction", ask }] : [] };
   return { line: line(words, "", said(answer)), missing: answer === "NO" ? [] : answer === "YES" ? [{ key: none, ask, ...(listed ? { list: true as const } : {}) }] : [{ key: "aisheSurvey.missAnswers", vars: { count: 1 }, ask }] };
+}
+
+/** The committees the form asks about, by the kind the register keeps them under. */
+const CELLS: Record<string, string> = { grievanceMechanism: "GRIEVANCE", equalOpportunityCell: "EQUAL_OPPORTUNITY", harassmentCell: "ICC", antiRaggingCell: "ANTI_RAGGING", qualityCell: "IQAC" };
+
+/**
+ * The cells and committees, from the college's own register: those that had members in the session (cells-of-year.ts, as
+ * the yearly report counts them). Where nothing says since when one stood, it counts, and the day of its order is asked for. The vigilance cell has no kind in the register and is answered.
+ */
+async function cells(c: Ctx): Promise<SurveyBlock> {
+  // Taken here and not at the top: that file reads the reports, and the reports load this one.
+  const { typedCellDay } = await import("./aqar-part-a");
+  const [standing, reported] = await Promise.all([cellsOfYear(c.schoolId, Object.values(CELLS), c.session, c.zone), typedCellDay(c.schoolId, c.year)]);
+  const asked = Object.entries(CELLS).map(([question, kind]) => whether(c, question, standing.some((r) => r.kind === kind), "aisheSurvey.missCell", "CELLS"));
+  // The form asks the quality cell's own day.
+  const quality = standing.filter((r) => r.kind === "IQAC");
+  // The day typed for the year's own yearly report comes first there too, so that both papers print one day.
+  const since = reported ?? firstOrder(quality, c.session);
+  const undated = standing.some((r) => r.kind !== "IQAC" && !standing.some((s) => s.kind === r.kind && s.known));
+  const typed = questions(c, "CELLS");
+  const open = [...asked.flatMap((q) => q.missing), ...typed.missing];
+  const unanswered = open.filter((g) => g.key === "aisheSurvey.missAnswers").length;
+  // One sentence of each sort, however many of the questions it stands for.
+  const others = (["aisheSurvey.missContradiction", "aisheSurvey.missCell"] as const).filter((key) => open.some((g) => g.key === key));
+  return {
+    code: "CELLS",
+    lines: [...asked.map((q) => q.line), ...(quality.length ? [line(english("iqac.committeeKind.IQAC"), L.surveyCellDay, since ? dayWords(since) : L.notRecorded)] : []), ...typed.lines],
+    missing: [
+      ...(unanswered ? [{ key: "aisheSurvey.missAnswers", vars: { count: unanswered }, ask: "CELLS" } as const] : []),
+      ...others.map((key) => ({ key, ask: "CELLS" }) as const),
+      ...(undated ? [{ key: "aisheSurvey.missCellDay" } as const] : []),
+      ...(quality.length && !since ? [{ key: "aisheSurvey.missCellBegan" } as const] : []),
+    ],
+  };
 }
 
 /* The students ----------------------------------------------------------------- */

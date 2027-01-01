@@ -5,11 +5,12 @@ import { AccessError, assertAssignmentAccess, assertGuardianAccess } from "@/lib
 import type { CollegeDay, StudentConsentGrant } from "@edulink/contracts";
 import { getSession, listContexts, DEFAULT_PREFS, type ActiveContext, type UserPrefs } from "@/lib/session";
 import { NotForThisKindError } from "@/lib/access-error";
-import { studentsGuardianMaySee } from "@/lib/student-consent";
+import { consentAppliesMany, studentsGuardianMaySee } from "@/lib/student-consent";
 import { assertPaysOwnFees } from "@/lib/own-fees";
 import { familyChildren, institutionKindsForFamily, pickChild } from "@/lib/family-child";
 import { collegeDay, collegeWeekGrid, divisionNameOf, familyLectureAttendance, lectureTitle } from "@/lib/family-college";
 import { isCollegeKind } from "@edulink/contracts";
+import { undertakingsToGive } from "@/lib/ragging-undertakings";
 import { getAttendanceSummary, currentStreakFor } from "@/lib/attendance";
 import { examMarksFor, dateSheetsFor } from "@/lib/exams";
 import { studentWeek, childWeek, weekStartKey, type WeekGrid } from "@/lib/timetable";
@@ -251,7 +252,8 @@ export async function studentOverview(ctx: StudentCtx) {
   });
   const today = todayKey(membership.school.timezone);
   const college = isCollegeKind(membership.school.kind) ? await collegeDay({ schoolId: ctx.schoolId, userId: ctx.user.id, membershipId: ctx.membershipId, timeZone: membership.school.timezone }) : null;
-  const [welcome, attendance, streak, todayRecord, upcoming, examMarks, week] = await Promise.all([
+  const [undertakings, welcome, attendance, streak, todayRecord, upcoming, examMarks, week] = await Promise.all([
+    college ? undertakingsToGive(ctx) : [],
     welcomeFor(ctx),
     getAttendanceSummary(ctx.schoolId, ctx.membershipId, addDaysToKey(today, -28), today),
     currentStreakFor(ctx.schoolId, ctx.membershipId, today),
@@ -273,6 +275,7 @@ export async function studentOverview(ctx: StudentCtx) {
     streak: streak,
     attendance: summaryOut(attendance),
     ...(college ? collegeOut(college) : lessonsOn(week, today)),
+    ...(undertakings.length ? { undertakings } : {}),
     upcoming,
     examMarks,
   };
@@ -566,6 +569,12 @@ export async function studentPractice(ctx: StudentCtx) {
 
 /** /parent — the guardian's dashboard for one child. A child who has left gets the header and nothing else. */
 export async function parentOverview(ctx: ActiveContext, childId?: string | null) {
+  // Every child's, whichever is on the screen, one who has left among them.
+  const [view, undertakings] = await Promise.all([childOverview(ctx, childId), undertakingsToGive(ctx)]);
+  return { ...view, ...(undertakings.length ? { undertakings } : {}) };
+}
+
+async function childOverview(ctx: ActiveContext, childId?: string | null) {
   const adult = await adultChildOverview(ctx, childId);
   if (adult) return adult;
   const { children, selectedId, link } = await selectChild(ctx, childId);
@@ -792,7 +801,8 @@ async function readPrefs(userId: string): Promise<UserPrefs> {
 /** /parent/settings — the channels a guardian is reached on, and the children they hear about. */
 export async function familySettings(ctx: ActiveContext) {
   const [prefs, contexts] = await Promise.all([readPrefs(ctx.user.id), listContexts(ctx.user.id)]);
-  return { channels: prefs.channels, quietHours: prefs.quietHours, children: childRows(contexts.children) };
+  const adults = await consentAppliesMany(contexts.children.map((c) => c.studentMembershipId));
+  return { channels: prefs.channels, quietHours: prefs.quietHours, children: childRows(contexts.children).map((c) => (adults.has(c.studentMembershipId) ? { ...c, ownCopyOnly: true } : c)) };
 }
 
 /**

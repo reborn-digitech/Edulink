@@ -21,7 +21,7 @@ import { acknowledge, pin, review, report } from "./actions";
 import { publish as publishGlobal } from "./global/actions";
 import { useLocale, useT } from "@/lib/i18n";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
-import { ROLE_META, type PostCategory, type ReactionKind, type Role } from "@/lib/constants";
+import { isModuleRole, ROLE_META, type PostCategory, type ReactionKind, type Role } from "@/lib/constants";
 import { CATEGORY_KEYS } from "./categories";
 import { fontStack } from "@/lib/fonts";
 import { PostMedia } from "./media";
@@ -312,8 +312,8 @@ export function PostCard({ post, viewerRole, links = { profiles: true, globalFee
         </div>
       )}
 
-      {/* ---- seen and understood ---- */}
-      {post.requiresAck && post.status === "APPROVED" && (
+      {/* ---- seen and understood: a module role reads the feed and answers nothing (acknowledgePost) ---- */}
+      {post.requiresAck && post.status === "APPROVED" && !isModuleRole(viewerRole) && (
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border bg-accent-soft/40 px-3.5 py-2.5">
           {acked ? (
             <p className="inline-flex items-center gap-1.5 text-sm font-medium text-ok">

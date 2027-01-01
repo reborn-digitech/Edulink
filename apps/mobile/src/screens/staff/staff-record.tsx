@@ -13,8 +13,8 @@ import { useCollege } from "@/lib/institution";
 import { designationText } from "@/lib/role-label";
 import { Chips, formatDateKey, must, Refusal } from "./shared";
 
-/** What this form asks. The start of a person's day at a college is set on the web alone, so it is not sent from here and stays as it is. */
-type StaffField = Exclude<keyof StaffRecordSave, "checkInMinute">;
+/** What this form asks. The start of a person's day at a college and the national survey's group are set on the web alone, so they are not sent from here and stay as they are. */
+type StaffField = Exclude<keyof StaffRecordSave, "checkInMinute" | "staffGroup">;
 /** The form as it is typed: every field a string, a blank for "not said". */
 export type StaffForm = Record<StaffField, string>;
 const TEXT_FIELDS = ["staffNumber", "designation", "qualification"] as const;

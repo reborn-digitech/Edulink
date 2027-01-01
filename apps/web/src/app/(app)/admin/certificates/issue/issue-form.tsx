@@ -46,7 +46,7 @@ export function IssueForm({
   /** An order for ragging stands against this student. It is said beside the question and answers it for nobody. */
   raggingOrder?: boolean;
   /** The paper says the programme was passed and some terms have no result here: the credits that are, or the courses where the scheme goes by them, and the office's word for the rest. */
-  earlierTerms?: { earned: number; needed: number | "—"; courses: { passed: number; needed: number } | null } | null;
+  earlierTerms?: { earned: number; needed: number | "—"; courses: { passed: number; needed: number } | null; /** With the credits earned, the heads that are short. */ heads?: string } | null;
 }) {
   const t = useT();
   const router = useRouter();
@@ -101,7 +101,7 @@ export function IssueForm({
       return;
     }
     if (earlierTerms && !termsChecked) {
-      setError(earlierTerms.courses ? t("certificates.refuseEarlierTermsCourses", earlierTerms.courses) : t("certificates.refuseEarlierTerms", { earned: earlierTerms.earned, needed: earlierTerms.needed }));
+      setError(earlierTerms.courses ? t("certificates.refuseEarlierTermsCourses", earlierTerms.courses) : earlierTerms.heads ? t("certificates.refuseEarlierTermsHeads", { heads: earlierTerms.heads }) : t("certificates.refuseEarlierTerms", { earned: earlierTerms.earned, needed: earlierTerms.needed }));
       return;
     }
     startTransition(async () => {
@@ -134,7 +134,7 @@ export function IssueForm({
         </p>
       )}
       <div className="grid gap-3 sm:grid-cols-2">
-        <SelectField label={t("certificates.pupil")} required value={selectedId} onChange={(e) => relocate({ membershipId: e.target.value })} data-testid="issue-pupil">
+        <SelectField className="sm:col-span-2" label={t("certificates.pupil")} required value={selectedId} onChange={(e) => relocate({ membershipId: e.target.value })} data-testid="issue-pupil">
           <option value="">—</option>
           {pupils.map((p) => (
             <option key={p.id} value={p.id}>
@@ -178,7 +178,7 @@ export function IssueForm({
             <input type="checkbox" className="mt-1 size-4 shrink-0" checked={termsChecked} onChange={(e) => setCheckedFor(e.target.checked ? about : null)} data-testid="issue-earlier-terms" />
             <span>{t("certificates.earlierTermsChecked")}</span>
           </label>
-          <p className="text-xs text-fg-muted">{earlierTerms.courses ? t("certificates.earlierTermsHintCourses", earlierTerms.courses) : t("certificates.earlierTermsHint", { earned: earlierTerms.earned, needed: earlierTerms.needed })}</p>
+          <p className="text-xs text-fg-muted">{earlierTerms.courses ? t("certificates.earlierTermsHintCourses", earlierTerms.courses) : earlierTerms.heads ? t("certificates.earlierTermsHintHeads", { heads: earlierTerms.heads }) : t("certificates.earlierTermsHint", { earned: earlierTerms.earned, needed: earlierTerms.needed })}</p>
         </div>
       )}
       <div className="flex flex-wrap items-center gap-2">

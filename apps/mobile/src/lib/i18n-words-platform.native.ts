@@ -7,7 +7,7 @@
  */
 import { File, Paths } from "expo-file-system";
 import type { Locale } from "@edulink/i18n";
-import { parseKept, type WordsCache } from "./i18n-words";
+import { parseKept, type WordsCache } from "./i18n-words-kept";
 
 const file = (locale: Locale) => new File(Paths.document, `edulink-words-${locale}.json`);
 

@@ -7,9 +7,12 @@ import {
   condonationDecideSchema,
   courseMappingSaveSchema,
   courseSaveSchema,
+  creditHeadsSaveSchema,
   departmentSaveSchema,
   divisionSaveSchema,
   lateRegistrationAskSchema,
+  registrationHeadSaveSchema,
+  registrationWithdrawSchema,
   offeringSaveSchema,
   programmeOutcomesSaveSchema,
   programmeSaveSchema,
@@ -23,7 +26,15 @@ import {
   seatSaveSchema,
   termSaveSchema,
   timetableSlotSaveSchema,
+  trackCourseSaveSchema,
+  trackSaveSchema,
+  trackStateSaveSchema,
+  weekCopySchema,
+  weekSheetSchema,
+  type WeekCopied,
+  type WeekSheetResult,
 } from "@edulink/contracts";
+import { revalidatePath } from "next/cache";
 import { requireApiUser } from "@/lib/tenancy";
 import { field, intField, runAction } from "@/lib/module-actions";
 import { RuleRefusal } from "@/lib/rule-refusal";
@@ -31,7 +42,14 @@ import { answerForm } from "@/lib/form-action";
 import { getT } from "@/lib/i18n/server";
 import { PLAN_FIELDS, planFromForm } from "@/lib/marks-plan-posted";
 import type { FieldMap, FormState } from "@/lib/form-state";
+import { refusalOf } from "@/lib/form-state";
+import { scrubbedError } from "@/lib/metrics";
+import { copyWeek, weekSheet } from "@/lib/academics-week";
 import { AccessError } from "@/lib/access-error";
+import { saveTrack, setTrackCourse, setTrackState } from "@/lib/academics-tracks";
+import { answerRegistration, registrationPosted } from "@/lib/registration-posted";
+import { dropUnlessHeld, ticketForStored } from "@/lib/fresh-file";
+import { AttachmentError, storeAttachments } from "@/lib/uploads";
 import {
   academicsStructure,
   assertExitCreditsRise,
@@ -56,8 +74,9 @@ import {
   setLectureSubstitute,
   typedIntake,
 } from "@/lib/academics";
+import { saveCourseHeads, setRegistrationHead } from "@/lib/academics-credits";
 import { closeProgramme, removeUnused } from "@/lib/academics-remove";
-import { askLateRegistration, decideLateRegistration, saveRegistration } from "@/lib/academics-registration";
+import { askLateRegistration, decideLateRegistration, saveRegistration, withdrawCourse } from "@/lib/academics-registration";
 import { decideCondonation } from "@/lib/academics-attendance";
 
 /**
@@ -319,11 +338,38 @@ export async function saveAttainmentRulesAction(previous: FormState, form: FormD
   }, { revalidate: ["/admin/academics/programmes"] });
 }
 
+/** Credits as typed, in tenths; a second decimal stays in the figure, for the schema to refuse. */
+function tenthsOf(typed: string): number {
+  const tenths = Number(typed) * 10;
+  return Math.abs(tenths - Math.round(tenths)) < 1e-6 ? Math.round(tenths) : tenths;
+}
+const HOURS_OF = ["LECTURE", "TUTORIAL", "LAB"] as const;
+/** The exact credits in tenths and the prescribed hours of the course's form; an empty box is none, and a shut one, under the tick that the course carries no credit, says the same. More than one decimal is left for the schema to refuse. */
+function creditsAndHours(form: FormData) {
+  const exact = field(form, "creditsExact");
+  const hours = Object.fromEntries(HOURS_OF.flatMap((k) => (field(form, `hours${k}`) ? [[k, Number(field(form, `hours${k}`))]] : [])));
+  return { creditsTenths: exact ? tenthsOf(exact) : null, hours: Object.keys(hours).length ? hours : null };
+}
+
 export async function saveCourseAction(previous: FormState, form: FormData): Promise<FormState> {
   return answerForm(previous, form, async () => {
-    await saveCourse(await requireApiUser(), courseSaveSchema.parse({ id: field(form, "id") || undefined, schemeId: field(form, "schemeId"), code: field(form, "code"), name: field(form, "name"), semester: intField(form, "semester"), creditsL: intField(form, "creditsL"), creditsT: intField(form, "creditsT"), creditsP: intField(form, "creditsP"), kind: field(form, "kind"), outcomes: await outcomesOf(field(form, "outcomes")), noCredit: field(form, "noCredit") ? true : undefined }));
+    await saveCourse(await requireApiUser(), courseSaveSchema.parse({ id: field(form, "id") || undefined, schemeId: field(form, "schemeId"), code: field(form, "code"), name: field(form, "name"), semester: intField(form, "semester"), creditsL: intField(form, "creditsL"), creditsT: intField(form, "creditsT"), creditsP: intField(form, "creditsP"), kind: field(form, "kind"), outcomes: await outcomesOf(field(form, "outcomes")), noCredit: field(form, "noCredit") ? true : undefined, neededCourseId: orNull(field(form, "neededCourseId")), ...creditsAndHours(form), version: field(form, "version") || undefined }));
     return "academics.saved";
-  }, { revalidate: ["/admin/academics/programmes"] });
+  }, { revalidate: ["/admin/academics/programmes"], fields: { creditsTenths: "creditsExact", ...Object.fromEntries(HOURS_OF.map((k) => [`hours.${k}`, `hours${k}`])) } });
+}
+
+/** The credit head of every course of a scheme shown, and the least credits under each head; a head left empty asks none. */
+export async function saveCourseHeadsAction(previous: FormState, form: FormData): Promise<FormState> {
+  const [heads, least] = ["head-", "least-"].map((start) => [...form.keys()].filter((k) => k.startsWith(start)).map((k) => k.slice(start.length)));
+  return answerForm(previous, form, async () => {
+    await saveCourseHeads(await requireApiUser(), creditHeadsSaveSchema.parse({
+      schemeId: field(form, "schemeId"),
+      courses: heads!.map((courseId) => ({ courseId, head: orNull(field(form, `head-${courseId}`)) })),
+      least: Object.fromEntries(least!.flatMap((h) => { const typed = field(form, `least-${h}`); return typed && Number(typed) !== 0 ? [[h, tenthsOf(typed)]] : []; })),
+      version: field(form, "version") || undefined,
+    }));
+    return "academics.saved";
+  }, { revalidate: ["/admin/academics/credits"], fields: Object.fromEntries(least!.map((h) => [`least.${h}`, `least-${h}`])) });
 }
 
 /** A course's own table of marks, or its way back to the scheme's (EXAM-01), and the other courses ticked to take the same. Everything else the course holds is sent back as it is. */
@@ -357,16 +403,53 @@ export async function saveMappingAction(previous: FormState, form: FormData): Pr
 /** The term form answers in place (A3-journeys-27): a refusal keeps the dates typed and sits under the field it is about. */
 export async function saveTermAction(previous: FormState, form: FormData): Promise<FormState> {
   return answerForm(previous, form, async () => {
-    await saveTerm(await requireApiUser(), termSaveSchema.parse({ id: field(form, "id") || undefined, name: field(form, "name"), academicYear: field(form, "academicYear"), startsOn: field(form, "startsOn"), endsOn: field(form, "endsOn"), registrationOpensOn: field(form, "registrationOpensOn"), registrationClosesOn: field(form, "registrationClosesOn") }));
+    await saveTerm(await requireApiUser(), termSaveSchema.parse({ id: field(form, "id") || undefined, name: field(form, "name"), academicYear: field(form, "academicYear"), startsOn: field(form, "startsOn"), endsOn: field(form, "endsOn"), registrationOpensOn: field(form, "registrationOpensOn"), registrationClosesOn: field(form, "registrationClosesOn"), withdrawBy: orNull(field(form, "withdrawBy")) }));
     return "academics.saved";
   }, { revalidate: ["/admin/academics/terms"], fields: NAME_TAKEN });
 }
 
 export async function saveRoomAction(previous: FormState, form: FormData): Promise<FormState> {
   return answerForm(previous, form, async () => {
-    await saveRoom(await requireApiUser(), roomSaveSchema.parse({ id: field(form, "id") || undefined, name: field(form, "name"), capacity: intField(form, "capacity"), kind: field(form, "kind") || "CLASSROOM" }));
+    await saveRoom(await requireApiUser(), roomSaveSchema.parse({ id: field(form, "id") || undefined, name: field(form, "name"), capacity: intField(form, "capacity"), kind: field(form, "kind") || "CLASSROOM", version: field(form, "version") || undefined }));
     return "academics.saved";
-  }, { revalidate: ["/admin/academics/terms"], fields: NAME_TAKEN });
+  }, { revalidate: ["/admin/academics/terms", "/admin/academics/rooms"], fields: NAME_TAKEN });
+}
+
+/** The store names every kind it keeps; a room's photograph is a picture. */
+const notAPicture = (error: unknown): never => {
+  if (error instanceof AttachmentError) throw new RuleRefusal(error.key === "refusal.fileTypeUnsupported" ? "academics.refuseRoomPhoto" : error.key, 422, error.vars, "photoFileId");
+  throw error;
+};
+
+/** The room with its area, its place and its photograph. What was typed is checked before the picture is stored, and a refusal throws the stored one away. */
+export async function saveRoomFactsAction(previous: FormState, form: FormData): Promise<FormState> {
+  return answerForm(previous, form, async () => {
+    const ctx = await requireApiUser();
+    const area = field(form, "areaSqm");
+    const projector = field(form, "projector");
+    const input = roomSaveSchema.parse({
+      id: field(form, "id") || undefined,
+      name: field(form, "name"),
+      capacity: intField(form, "capacity"),
+      kind: field(form, "kind") || "CLASSROOM",
+      areaSqm: area ? Number(area) : null,
+      building: orNull(field(form, "building")),
+      floor: orNull(field(form, "floor")),
+      departmentId: orNull(field(form, "departmentId")),
+      projector: projector ? projector === "yes" : null,
+      version: field(form, "version") || undefined,
+      ...(form.get("dropPhoto") ? { photoFileId: null } : {}),
+    });
+    const file = form.get("photo");
+    const [stored] = file instanceof File && file.size > 0 ? await storeAttachments([file], { max: 1 }).catch(notAPicture) : [];
+    try {
+      await saveRoom(ctx, stored ? { ...input, photoFileId: await ticketForStored(ctx.user.id, stored) } : input);
+    } catch (error) {
+      if (stored) await dropUnlessHeld(stored);
+      throw error;
+    }
+    return "academics.saved";
+  }, { revalidate: ["/admin/academics/rooms", "/admin/academics/terms"], fields: { ...NAME_TAKEN, photoFileId: "photo" } });
 }
 
 export async function createDivisionAction(previous: FormState, form: FormData): Promise<FormState> {
@@ -410,18 +493,49 @@ export async function saveSeatEntriesAction(previous: FormState, form: FormData)
   }, { revalidate: ["/admin/academics/students"] });
 }
 
+/** Who else may choose the course: the tick opens it, whatever is ticked or typed under it otherwise. */
+const openToOf = (form: FormData) => (field(form, "openToOthers") ? { programmeIds: form.getAll("openProgramme").map(String), years: form.getAll("openYear").map(Number), seats: intOrNull(form, "openSeats") } : null);
+
 export async function saveOfferingAction(previous: FormState, form: FormData): Promise<FormState> {
   return answerForm(previous, form, async () => {
-    await saveOffering(await requireApiUser(), offeringSaveSchema.parse({ id: field(form, "id") || undefined, termId: field(form, "termId"), courseId: field(form, "courseId"), divisionId: orNull(field(form, "divisionId")), facultyMembershipId: orNull(field(form, "facultyMembershipId")), lectureHours: intField(form, "lectureHours"), tutorialHours: intField(form, "tutorialHours"), practicalHours: intField(form, "practicalHours"), roomId: orNull(field(form, "roomId")), capacity: intOrNull(form, "capacity"), teacherFrom: field(form, "teacherFrom") || undefined }));
+    await saveOffering(await requireApiUser(), offeringSaveSchema.parse({ id: field(form, "id") || undefined, termId: field(form, "termId"), courseId: field(form, "courseId"), divisionId: orNull(field(form, "divisionId")), facultyMembershipId: orNull(field(form, "facultyMembershipId")), lectureHours: intField(form, "lectureHours"), tutorialHours: intField(form, "tutorialHours"), practicalHours: intField(form, "practicalHours"), roomId: orNull(field(form, "roomId")), capacity: intOrNull(form, "capacity"), teacherFrom: field(form, "teacherFrom") || undefined, openTo: openToOf(form) }));
     return "academics.saved";
-  }, { revalidate: ["/admin/academics/offerings", "/hod"], fields: { "academics.refuseCodeTaken": "courseId" } });
+  }, { revalidate: ["/admin/academics/offerings", "/hod"], fields: { "academics.refuseCodeTaken": "courseId", "openTo.seats": "openSeats" } });
 }
 
-export async function saveSlotAction(form: FormData): Promise<void> {
-  await runAction(`/admin/academics/timetable?termId=${encodeURIComponent(field(form, "termId"))}`, async () => {
-    await saveTimetableSlot(await requireApiUser(), timetableSlotSaveSchema.parse({ offeringId: field(form, "offeringId"), weekday: intField(form, "weekday"), periodId: field(form, "periodId"), kind: field(form, "kind") || "LECTURE", roomId: orNull(field(form, "roomId")), labBatchId: orNull(field(form, "labBatchId")) }));
+export async function saveSlotAction(previous: FormState, form: FormData): Promise<FormState> {
+  return answerForm(previous, form, async () => {
+    await saveTimetableSlot(await requireApiUser(), timetableSlotSaveSchema.parse({ offeringId: field(form, "offeringId"), weekday: intField(form, "weekday"), periodId: field(form, "periodId"), kind: field(form, "kind") || "LECTURE", roomId: orNull(field(form, "roomId")), labBatchId: orNull(field(form, "labBatchId")), facultyMembershipId: orNull(field(form, "facultyMembershipId")) }));
     return "academics.slotSaved";
-  });
+  }, { revalidate: ["/admin/academics/timetable"] });
+}
+
+/** What a week written at once answers its page with: every hour that did not fit, which a passing message could not hold. */
+type WeekAnswer<T> = { ok: true; result: T } | { ok: false; message: string };
+async function weekAnswer<T>(work: () => Promise<T>): Promise<WeekAnswer<T>> {
+  try {
+    const result = await work();
+    revalidatePath("/admin/academics/timetable");
+    return { ok: true, result };
+  } catch (error) {
+    const t = await getT();
+    const refusal = refusalOf(error, t);
+    if (refusal) return { ok: false, message: refusal.message };
+    const digest = (error as { digest?: unknown } | null)?.digest;
+    if (typeof digest === "string" && digest.startsWith("NEXT_")) throw error;
+    console.error("[weekAnswer]", scrubbedError(error));
+    return { ok: false, message: t("common.somethingWrong") };
+  }
+}
+
+/** Another term's week into this one. */
+export async function copyWeekAction(input: { fromTermId: string; toTermId: string }): Promise<WeekAnswer<WeekCopied>> {
+  return weekAnswer(async () => copyWeek(await requireApiUser(), weekCopySchema.parse(input)));
+}
+
+/** A pasted sheet, checked line by line, and with `save` the lines that fit written. */
+export async function weekSheetAction(input: { termId: string; text: string; save: boolean }): Promise<WeekAnswer<WeekSheetResult>> {
+  return weekAnswer(async () => weekSheet(await requireApiUser(), weekSheetSchema.parse(input)));
 }
 
 export async function removeSlotAction(form: FormData): Promise<void> {
@@ -431,12 +545,47 @@ export async function removeSlotAction(form: FormData): Promise<void> {
   });
 }
 
-export async function registerOnBehalfAction(form: FormData): Promise<void> {
+export async function registerOnBehalfAction(previous: FormState, form: FormData): Promise<FormState> {
+  return answerRegistration(previous, form, "/admin/academics/registration", async () => saveRegistration(await requireApiUser(), registrationSaveSchema.parse({ ...registrationPosted(form), studentMembershipId: field(form, "studentMembershipId"), neededPassed: field(form, "neededPassed") ? true : undefined })));
+}
+/** A course given up for a student after registration has closed. */
+export async function withdrawOnBehalfAction(form: FormData): Promise<void> {
   const student = field(form, "studentMembershipId");
   await runAction(`/admin/academics/registration?student=${encodeURIComponent(student)}`, async () => {
-    await saveRegistration(await requireApiUser(), registrationSaveSchema.parse({ termId: field(form, "termId"), offeringIds: form.getAll("offeringId").map(String), studentMembershipId: student }));
-    return "academics.registered";
+    await withdrawCourse(await requireApiUser(), registrationWithdrawSchema.parse({ offeringId: field(form, "offeringId"), studentMembershipId: student }));
+    return "academics.withdrew";
   });
+}
+/** The head one student's course of another programme counts under. */
+export async function registrationHeadAction(previous: FormState, form: FormData): Promise<FormState> {
+  return answerForm(previous, form, async () => {
+    await setRegistrationHead(await requireApiUser(), registrationHeadSaveSchema.parse({ registrationId: field(form, "registrationId"), head: orNull(field(form, "head")) }));
+    return "academics.saved";
+  }, { revalidate: ["/admin/academics/registration"] });
+}
+
+const TRACKS_PAGE_PATH = "/admin/academics/tracks";
+/** A student put on a minor, honours or the research year, or one put right. */
+export async function saveTrackAction(previous: FormState, form: FormData): Promise<FormState> {
+  return answerForm(previous, form, async () => {
+    const average = field(form, "averagePercent");
+    const { changed } = await saveTrack(await requireApiUser(), trackSaveSchema.parse({ id: field(form, "id") || undefined, version: field(form, "version") || undefined, studentMembershipId: field(form, "studentMembershipId"), kind: field(form, "kind"), name: field(form, "name"), fromSemester: Number(field(form, "fromSemester")), creditsTenths: tenthsOf(field(form, "credits")), guideMembershipId: orNull(field(form, "guideMembershipId")), averagePercent: average ? Number(average) : undefined }));
+    return !changed ? "academics.trackSame" : field(form, "id") ? "academics.trackPutRight" : "academics.trackSaved";
+  }, { revalidate: [TRACKS_PAGE_PATH], fields: { creditsTenths: "credits" } });
+}
+/** One finished, left, or taken up again. */
+export async function trackStateAction(previous: FormState, form: FormData): Promise<FormState> {
+  return answerForm(previous, form, async () => {
+    const { guideGone } = await setTrackState(await requireApiUser(), trackStateSaveSchema.parse({ id: field(form, "id"), status: field(form, "status") }));
+    return guideGone ? { key: "academics.trackSaved", note: { key: "academics.trackGuideGone" } } : "academics.trackSaved";
+  }, { revalidate: [TRACKS_PAGE_PATH] });
+}
+/** What one registered course is taken for. */
+export async function trackCourseAction(previous: FormState, form: FormData): Promise<FormState> {
+  return answerForm(previous, form, async () => {
+    await setTrackCourse(await requireApiUser(), trackCourseSaveSchema.parse({ registrationId: field(form, "registrationId"), trackId: orNull(field(form, "trackId")) }));
+    return "academics.saved";
+  }, { revalidate: [TRACKS_PAGE_PATH] });
 }
 
 export async function askLateAction(form: FormData): Promise<void> {

@@ -1542,6 +1542,18 @@ d("modules: the engineering accreditation report (23 December 2026)", () => {
   });
 });
 
+d("modules: the faculty record and the teacher's entries (24 December 2026)", () => {
+  it("teacher-record: the highest degree, the rank and the years before joining are those of the teacher's confirmed entries", async () => {
+    const { auditTeacherRecords } = await import("./data-audit-teacher");
+    for (const s of await alsoReading(["zz-vidya-college", "zz-shastri-college", "zz-visvesvaraya-college"])) {
+      const { records, found } = await auditTeacherRecords(db, s.id);
+      for (const f of found) note("teacher-record", "FAIL", s.name, f);
+      if (records) note("teacher-record", "INFO", s.name, `${records} faculty record(s) worked out again from their entries`);
+    }
+    expect(failsOf("teacher-record")).toEqual([]);
+  });
+});
+
 d("modules: the approvals register and the case desk (24 December 2026)", () => {
   /** The rules are in tests/data-audit-approvals-cases.ts, where each is told; tests/gap-samples.test.ts breaks each on purpose. Read at the audited schools, the demo colleges among them, and at the ZZ colleges. */
   for (const { check, drift, read } of APPROVAL_AND_CASE_RULES) {

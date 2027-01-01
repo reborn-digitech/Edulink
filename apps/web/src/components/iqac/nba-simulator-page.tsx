@@ -10,11 +10,13 @@ import type { ActiveContext } from "@/lib/session";
 import { Card, CardBody } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { SelectField, TextField } from "@/components/ui/field";
+import { BESIDE_BOX } from "@/components/ui/field-class";
 import { EmptyState } from "@/components/ui/states";
 import { IqacFlash } from "@/components/iqac/parts";
 import { InsightsNotAScore, NbaFormatLine, NbaInsightsSection } from "@/components/iqac/insights";
 import { NbaReportSimulator, NbaSimulator } from "@/components/iqac/simulator";
 import { ScenarioPanel } from "@/components/iqac/scenarios";
+import { schoolZone } from "@/lib/school-zone";
 
 export type SimulatorQuery = { cycle?: string; kind?: string; year?: string; departmentId?: string; programmeId?: string; load?: string; insights?: string; a?: string; b?: string; ok?: string; error?: string };
 
@@ -80,7 +82,7 @@ export async function NbaSimulatorPage({ ctx, t, locale, query, here, header, ca
       <InsightsNotAScore t={t} />
       <Card>
         <CardBody className="pt-5">
-          <form method="get" action={here} className="grid gap-3 sm:grid-cols-4 sm:items-end">
+          <form method="get" action={here} className="grid gap-3 sm:grid-cols-4 sm:items-start">
             {ctx.role === "HOD" ? null : <input type="hidden" name="kind" value="nba" />}
             <TextField name="year" type="number" min={2000} max={2100} label={t("iqac.yearField")} hint={t("iqac.yearHint")} defaultValue={today.year} />
             {course ? (
@@ -100,7 +102,7 @@ export async function NbaSimulatorPage({ ctx, t, locale, query, here, header, ca
                 ))}
               </SelectField>
             ) : null}
-            <Button type="submit" variant="secondary">
+            <Button type="submit" variant="secondary" className={BESIDE_BOX}>
               {t("insights.simShow")}
             </Button>
           </form>
@@ -110,8 +112,8 @@ export async function NbaSimulatorPage({ ctx, t, locale, query, here, header, ca
       {other ? <p className="text-sm">{t(beside.format ? "insights.nbaNew.presentLoaded" : "insights.nbaNew.formerLoaded")}</p> : null}
       <NbaFormatLine t={t} format={beside.format} />
       <SimulatorOf key={query.load ?? `today:${today.programmeId ?? today.departmentId}:${today.year}`} of={beside} initial={loaded?.value ?? today} names={names} back={back} canSave={canSave && !other} />
-      <ScenarioPanel t={t} locale={locale} list={list} base={base} back={back} compare={compare?.value ?? null} />
-      {shown?.value ? <NbaInsightsSection t={t} insights={shown.value} role={ctx.role} locale={locale} simulatorHref={null} /> : null}
+      <ScenarioPanel t={t} locale={locale} zone={await schoolZone(ctx.schoolId)} list={list} base={base} back={back} compare={compare?.value ?? null} />
+      {shown?.value ? <NbaInsightsSection t={t} insights={shown.value} role={ctx.role} locale={locale} zone={await schoolZone(ctx.schoolId)} simulatorHref={null} /> : null}
     </div>
   );
 }

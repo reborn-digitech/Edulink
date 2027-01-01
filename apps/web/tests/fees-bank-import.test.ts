@@ -129,7 +129,8 @@ describe("recording it", () => {
       ["CHEQUE", `${CHEQUE}2`, 5_000_00, pupilB],
       ["BANK", `N26${String(STAMP).slice(-12)}`, 7_500_50, pupilA],
     ]);
-    expect(paid[3]!.paidAt?.toISOString()).toBe("2026-09-02T00:00:00.000Z");
+    // The statement's day, as a moment: that day by the clock of a school anywhere.
+    expect(paid[3]!.paidAt?.toISOString()).toBe("2026-09-02T12:00:00.000Z");
     expect(paid[3]!.clientId).toBe(`bank:N26${String(STAMP).slice(-12)}`);
     expect(paid.every((p) => p.receipt?.serial)).toBe(true);
     const demandsA = await db.feeDemand.findMany({ where: { schoolId, studentMembershipId: pupilA }, orderBy: DEMAND_ORDER, select: { paidPaise: true, status: true } });

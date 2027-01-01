@@ -14,14 +14,14 @@ import { DECISION_KIND_KEY } from "@/lib/decision-kinds";
  * cursor and appends it. The filters live in the URL (the toolbar above),
  * so a change of kind or month is a fresh render with a fresh first page.
  */
-export function DecisionList({ initial, query }: { initial: Decisions; query: { from?: string; to?: string; kind?: string } }) {
+export function DecisionList({ initial, query, zone }: { initial: Decisions; query: { from?: string; to?: string; kind?: string }; zone: string }) {
   const t = useT();
   const locale = useLocale();
   const [items, setItems] = useState(initial.items);
   const [cursor, setCursor] = useState(initial.nextCursor);
   const [pending, start] = useTransition();
   const remaining = Math.min(30, Math.max(0, initial.total - items.length));
-  const when = (iso: string) => new Date(iso).toLocaleDateString(locale === "en" ? "en-IN" : `${locale}-IN-u-nu-latn`, { day: "numeric", month: "short", year: "numeric" });
+  const when = (iso: string) => new Date(iso).toLocaleDateString(locale === "en" ? "en-IN" : `${locale}-IN-u-nu-latn`, { day: "numeric", month: "short", year: "numeric", timeZone: zone });
 
   const more = () => {
     if (!cursor) return;

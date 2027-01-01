@@ -17,6 +17,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { TextField } from "@/components/ui/field";
+import { BESIDE_BOX } from "@/components/ui/field-class";
 import { OpenHashTarget } from "@/components/ui/open-hash-target";
 import { EmptyState } from "@/components/ui/states";
 import { ActionForm } from "@/components/ui/action-form";
@@ -90,10 +91,10 @@ export async function NbaReportPage({ ctx, t, locale, here, simulator, asked, of
           </ul>
           <p className="text-fg-muted">{t("nbaReport.page.notEngineering")}</p>
           {report ? (
-            <form method="get" action={here} className="grid gap-3 sm:grid-cols-4 sm:items-end">
+            <form method="get" action={here} className="grid gap-3 sm:grid-cols-4 sm:items-start">
               <input type="hidden" name="programmeId" value={report.scope} />
               <TextField name="year" type="number" min={2000} max={2100} label={t("iqac.yearField")} hint={t("iqac.yearHint")} defaultValue={report.year} />
-              <Button type="submit" variant="secondary">{t("councilFilings.showButton")}</Button>
+              <Button type="submit" variant="secondary" className={BESIDE_BOX}>{t("councilFilings.showButton")}</Button>
             </form>
           ) : null}
           {report?.years.length ? (
@@ -113,7 +114,7 @@ export async function NbaReportPage({ ctx, t, locale, here, simulator, asked, of
         <>
           <ReportTotals t={t} locale={locale} zone={zone} view={view} role={ctx.role} returnedWith={returned?.principalNote || null} />
           {report.canSetUp ? <NbaSetUpForm t={t} view={view} departments={departments} /> : null}
-          {insights?.format ? <NbaInsightsSection t={t} insights={insights} role={ctx.role} locale={locale} simulatorHref={`${simulator}${simulator.includes("?") ? "&" : "?"}year=${view.year}&programmeId=${report.scope}`} /> : null}
+          {insights?.format ? <NbaInsightsSection t={t} insights={insights} role={ctx.role} locale={locale} zone={zone} simulatorHref={`${simulator}${simulator.includes("?") ? "&" : "?"}year=${view.year}&programmeId=${report.scope}`} /> : null}
           <NbaCriteria t={t} view={view} collegeHref={address(NBA_COLLEGE_SCOPE, view.year)} />
           <NbaTypedFigures t={t} view={view} />
           <NbaSeats t={t} report={report} approvalsHref={ctx.role === "HOD" ? null : "/admin/approvals"} />
@@ -208,7 +209,7 @@ function ReportTotals({ t, locale, zone, view, role, returnedWith }: { t: Transl
         {view.missing?.length ? <Sentences title={t("nbaReport.page.missingTitle")} lines={view.missing} testId="nba-report-missing" /> : null}
         {report.said.length ? (
           <details>
-            <summary className="flex min-h-11 cursor-pointer items-center font-medium text-accent-strong">{t("nbaReport.page.saidTitle")}</summary>
+            <summary className="min-h-11 cursor-pointer py-2.5 font-medium text-accent-strong">{t("nbaReport.page.saidTitle")}</summary>
             <Sentences lines={report.said} testId="nba-report-said" />
           </details>
         ) : null}

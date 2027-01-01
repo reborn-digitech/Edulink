@@ -962,7 +962,7 @@ describe("a case of unfair means", () => {
       expect(await seen(made.id)).toMatchObject({ onCase: { numbers: [expect.any(String)] } });
       expect(await seen(made.id)).not.toHaveProperty("seats");
       const step = await db.malpracticeStep.findFirstOrThrow({ where: { malpracticeId: id, kind: "OTHER", text: note }, select: { id: true } });
-      await writeUnfair(ctrl, id, unfairWriteSchema.parse({ act: "STRIKE", stepId: step.id, reason: "ZZ it was the next seat" }));
+      await writeUnfair(ctrl, id, unfairWriteSchema.parse({ act: "STRIKE", stepId: step.id, reason: "ZZ it was the next seat", otherStudent: true }));
       expect(await seen(made.id)).not.toHaveProperty("onCase");
       expect((await seen(made.id)).seats).toHaveLength(4);
       return made.id;

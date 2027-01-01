@@ -167,3 +167,26 @@ export async function readingRoomDay(ctx: ActiveContext, day?: string, now: Date
     ...(desk.college && dayKey !== today ? { askOutTime: true } : {}),
   };
 }
+
+/** One reader's visits on one day, and who they are here. */
+export type DayReader = { dayKey: string; membershipId: string; role: string; visits: number };
+
+/** A span's visits by day and reader, and the day of the first visit ever recorded (null while there is none). For counts: no name is read. */
+export async function visitsOf(schoolId: string, from: string, to: string): Promise<{ rows: DayReader[]; recordedFrom: string | null }> {
+  const [grouped, first] = await Promise.all([
+    db.readingRoomVisit.groupBy({ by: ["dayKey", "membershipId"], where: { schoolId, dayKey: { gte: from, lte: to } }, _count: { _all: true } }),
+    db.readingRoomVisit.findFirst({ where: { schoolId }, orderBy: [{ dayKey: "asc" }, { id: "asc" }], select: { dayKey: true } }),
+  ]);
+  const people = grouped.length ? await db.membership.findMany({ where: { schoolId, readingRoomVisits: { some: { dayKey: { gte: from, lte: to } } } }, select: { id: true, role: true } }) : [];
+  const roleOf = new Map(people.map((p) => [p.id, p.role as string]));
+  return { rows: grouped.map((g) => ({ dayKey: g.dayKey, membershipId: g.membershipId, role: roleOf.get(g.membershipId) ?? "", visits: g._count._all })), recordedFrom: first?.dayKey ?? null };
+}
+
+/** Visits, the days with one, and the different readers of such a day on average, to one decimal. */
+export function usedIn(rows: readonly DayReader[]) {
+  const sum = (of: readonly DayReader[]) => of.reduce((n, r) => n + r.visits, 0);
+  const days = new Set(rows.map((r) => r.dayKey)).size;
+  const studentVisits = sum(rows.filter((r) => r.role === "STUDENT"));
+  // One line is one reader on one day, so the lines are the readers of every day added up.
+  return { visits: sum(rows), days, daysReaders: rows.length, readersADay: days ? Math.round((rows.length / days) * 10) / 10 : null, studentVisits, staffVisits: sum(rows) - studentVisits };
+}

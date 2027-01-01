@@ -19,6 +19,7 @@ import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/states";
 import { ModuleOff } from "@/components/module-off";
 import { formatInZone } from "@/lib/dates";
+import { schoolZone } from "@/lib/school-zone";
 import { StaffList } from "./staff-list";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -43,7 +44,7 @@ export default async function AlumniHome() {
       </div>
     );
   }
-  const home = await alumniHome(ctx);
+  const [home, zone] = await Promise.all([alumniHome(ctx), schoolZone(ctx.schoolId)]);
   const batch = home.lastClass ? t("alumni.batchLineClass", { class: home.lastClass, year: home.batchYear }) : t("alumni.batchLine", { year: home.batchYear });
   const canShare = home.feedMode === "POST" && !home.muted;
 
@@ -138,7 +139,7 @@ export default async function AlumniHome() {
                 <li key={note.id} className="rounded-[var(--radius-md)] border border-border p-4">
                   <p className="text-xs text-fg-muted">
                     {note.batchYear ? t("alumni.noteForBatch", { year: note.batchYear }) : t("alumni.noteForAll")} ·{" "}
-                    {formatInZone(note.createdAt, "Asia/Kolkata", { dateStyle: "medium" })}
+                    {formatInZone(note.createdAt, zone, { dateStyle: "medium" })}
                   </p>
                   <p className="mt-1 font-semibold text-fg">{note.title}</p>
                   <p className="mt-1 whitespace-pre-wrap text-sm text-fg">{note.body}</p>

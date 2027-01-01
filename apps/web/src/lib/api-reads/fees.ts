@@ -30,7 +30,7 @@ export async function feesSettingsRead(ctx: ActiveContext) {
 export async function feesHeadsRead(ctx: ActiveContext) {
   const caller = officeOrHead(ctx);
   const heads = await listHeads(caller.schoolId, { includeRetired: true });
-  return { heads: heads.map((h) => ({ ...h, retiredAt: isoOrNull(h.retiredAt) })) };
+  return { heads: heads.map((h) => ({ ...h, ...(h.kind === "UNIVERSITY" ? { kind: "OTHER" as const, forUniversity: true } : {}), retiredAt: isoOrNull(h.retiredAt) })) };
 }
 
 export async function feesStructuresRead(ctx: ActiveContext, query: { academicYearId?: string; includeArchived?: boolean }) {

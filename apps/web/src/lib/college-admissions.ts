@@ -53,6 +53,8 @@ import { categoriesOffered, categoryOnRecord, categoryWords, feeGroupFor, isSeat
 import { createEnrolment } from "./programme-enrolment";
 import { getT } from "./i18n/server";
 import { blankTextsOfLeavers, familyGuardiansOfPupil } from "./text-retention";
+import { heldByAnother } from "./number-moves";
+import { endStudies, type StudiesEnded } from "./cancelled-admission";
 import type { ActiveContext } from "./session";
 import type { Role } from "./constants";
 import type { Translate, TranslationKey } from "./i18n/dictionary";
@@ -77,8 +79,8 @@ import type { Translate, TranslationKey } from "./i18n/dictionary";
  * every document that group requires (DOCUMENTS_BY_CATEGORY, with the gap
  * and migration certificates for a candidate who must show them) verified
  * against an uploaded file; the anti-ragging undertaking recorded from the
- * student AND a parent (the UGC's 2009 regulations; the antiragging.in
- * portal stays the legal record, as the screen says); the offer, which reads
+ * student AND a parent (the UGC's 2009 regulations; every later year's is
+ * lib/ragging-undertakings.ts's); the offer, which reads
  * the admission fee off the category's fee structure for the first year; the
  * fee received at the college's own counter or bank and recorded; the seat.
  *
@@ -1048,18 +1050,14 @@ export async function admitStudent(ctx: ActiveContext, id: string, input: { prn?
     const seatShare = fresh.seatKind ? (isSeatShare(fresh.seatShare) ? fresh.seatShare : null) : input.seatShare !== undefined ? input.seatShare : isSeatShare(fresh.seatShare) ? fresh.seatShare : null;
     const studentPhone = fresh.studentPhone ?? input.studentPhone ?? null;
     await assertSeatFree(tx, t, d.schoolId, { ...a, seatKind, supernumeraryAt: fresh.supernumeraryAt });
-    // One PRN per student (TA-081), as the academic seat's own writer keeps it (academics.ts saveSeat): the result
-    // file is matched by PRN, case-folded, so a PRN already on another seat or record of the college refuses all of it.
-    if (prn) {
-      const prnLike = { equals: prn, mode: "insensitive" as const };
-      const [onSeat, onRecord] = await Promise.all([tx.studentProgramme.findFirst({ where: { schoolId: d.schoolId, prn: prnLike }, select: { id: true } }), tx.pupilRecord.findFirst({ where: { schoolId: d.schoolId, prn: prnLike }, select: { id: true } })]);
-      if (onSeat || onRecord) throw new AccessError("academics.refusePrnTaken");
-    }
     const user = await tx.user.create({ data: { name: a.applicantName, email: `${handle}@${HANDLE_DOMAIN}`, passwordHash: null, birthdate, isMinor: markOfNewAccount(birthdate, "STUDENT"), prefs: writeJson({ theme: "system", locale }) }, select: { id: true } });
     const membership = await tx.membership.create({ data: { userId: user.id, schoolId: d.schoolId, role: "STUDENT", status: "ACTIVE", studentCode: code }, select: { id: true } });
-    // One APAAR id and one ABC id per person: a number already on another student of the college undoes the whole admission.
-    if (apaarId && (await tx.pupilRecord.findFirst({ where: { schoolId: d.schoolId, apaarId, studentMembershipId: { not: membership.id } }, select: { id: true } }))) throw new AccessError("collegeOffice.refuseApaarTaken");
-    if (abcId && (await tx.pupilRecord.findFirst({ where: { schoolId: d.schoolId, abcId, studentMembershipId: { not: membership.id } }, select: { id: true } }))) throw new AccessError("collegeOffice.refuseAbcTaken");
+    // One PRN per student (TA-081), as the academic seat's own writer keeps it (academics.ts saveSeat): the result
+    // file is matched by PRN, case-folded. One APAAR id and one ABC id per person. A number on another student of the
+    // college undoes the whole admission; the person's own earlier record gives it up (number-moves.ts).
+    if (prn && (await heldByAnother(tx, d, membership.id, "prn", prn))) throw new AccessError("academics.refusePrnTaken");
+    if (apaarId && (await heldByAnother(tx, d, membership.id, "apaarId", apaarId))) throw new AccessError("collegeOffice.refuseApaarTaken");
+    if (abcId && (await heldByAnother(tx, d, membership.id, "abcId", abcId))) throw new AccessError("collegeOffice.refuseAbcTaken");
     const admissionNumber = await nextAdmissionNumber(tx, d.schoolId, a.round.intakeYear);
     await tx.pupilRecord.create({
       data: {
@@ -1126,7 +1124,8 @@ export async function admitStudent(ctx: ActiveContext, id: string, input: { prn?
  * paid this year by that rule, with the caution deposit whole. The rule and its
  * days are the round's alone, and a round that has not confirmed them, or lacks
  * the day the rule needs, cancels no seat. The seat's
- * enrolment is cancelled and the membership closed; nobody who never
+ * enrolment is cancelled and the membership closed, with the student's class,
+ * courses, mentoring group and bus (cancelled-admission.ts); nobody who never
  * studied becomes an alumnus.
  */
 export async function cancelAdmission(ctx: ActiveContext, id: string, input: { reason: string; rule?: RefundRule } & RefundDays & SeatRefill, now: Date = new Date()): Promise<CollegeApplicationView> {
@@ -1149,6 +1148,7 @@ export async function cancelAdmission(ctx: ActiveContext, id: string, input: { r
     const refund = refundFor({ ...rules, paidPaise, cautionPaise, cancelKey, seatRefilled: input.seatRefilled, refilledSharePaise: input.refilledSharePaise });
     let cancelledDemands = 0;
     let textsBlanked = 0;
+    let ended: StudiesEnded | null = null;
     if (cur.admittedMembershipId) {
       // THE SEAT'S UNPAID TERMS GO WITH IT (TA-079), as recordDeparture's do (A3-journeys-15): an instalment with
       // nothing paid against it is CANCELLED, the row kept, so the outstanding figure, the collection sheet and the
@@ -1157,6 +1157,7 @@ export async function cancelAdmission(ctx: ActiveContext, id: string, input: { r
       cancelledDemands = (await tx.feeDemand.updateMany({ where: { schoolId: d.schoolId, studentMembershipId: cur.admittedMembershipId, status: "OPEN", paidPaise: 0, allocations: { none: {} }, ...(feeTermId ? { id: { not: feeTermId } } : {}) }, data: { status: "CANCELLED" } })).count;
       await tx.programmeEnrolment.updateMany({ where: { studentMembershipId: cur.admittedMembershipId, programmeId: a.programmeId }, data: { status: "CANCELLED" } });
       await tx.membership.update({ where: { id: cur.admittedMembershipId }, data: { leftAt: now } });
+      ended = await endStudies(tx, d.schoolId, cur.admittedMembershipId, cancelKey, now);
       // TA-457 (decision 0002): the student who gave the seat up, and each family guardian with no other student on
       // the roll here, have left; the number and the words of their texts at the college are blanked, a STOP reply
       // keeping its number.
@@ -1165,11 +1166,11 @@ export async function cancelAdmission(ctx: ActiveContext, id: string, input: { r
     }
     const moved = await tx.collegeApplication.updateMany({ where: { id: a.id, schoolId: d.schoolId, status: cur.status }, data: { status: "CANCELLED", cancelledAt: now, cancelReason: input.reason.trim().slice(0, 300), refundPaise: refund.refundPaise, refundSlab: refund.slab, refundRecordedAt: now } });
     if (moved.count !== 1) throw new AccessError("collegeOffice.refuseStep");
-    return { rule: rules.rule, refund, paidPaise, cautionPaise, cancelledDemands, textsBlanked };
+    return { rule: rules.rule, refund, paidPaise, cautionPaise, cancelledDemands, textsBlanked, ended };
   });
   const updated = await officeApp(d, id);
   if (!done) return applicationView(updated);
-  await audit({ schoolId: d.schoolId, actorUserId: d.userId, action: "college.admissions.cancel", targetType: "CollegeApplication", targetId: a.id, meta: { rule: done.rule, slab: done.refund.slab, refundPaise: done.refund.refundPaise, paidPaise: done.paidPaise, cautionPaise: done.cautionPaise, cancelledDemands: done.cancelledDemands, textsBlanked: done.textsBlanked } });
+  await audit({ schoolId: d.schoolId, actorUserId: d.userId, action: "college.admissions.cancel", targetType: "CollegeApplication", targetId: a.id, meta: { rule: done.rule, slab: done.refund.slab, refundPaise: done.refund.refundPaise, paidPaise: done.paidPaise, cautionPaise: done.cautionPaise, cancelledDemands: done.cancelledDemands, textsBlanked: done.textsBlanked, ...(done.ended ?? {}) } });
   return applicationView(updated);
 }
 

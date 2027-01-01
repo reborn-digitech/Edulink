@@ -254,6 +254,8 @@ advice.
 | 41 | **A college student's internship**: the company, the city, whether it is on site or online, the sector, the monthly stipend as the student or the cell noted it, the diary, the report and the host's certificate, the supervising teacher's visits with a note, the days of attendance and the marks by item, and why one was cancelled (`Internship`; `apps/web/src/lib/placement-internships.ts`). With it the contact of **one person at the host**, who is not of the college: a name, a post, a telephone number and an e-mail address | Approving, following and judging an internship, and proving it to the councils | The student, the supervising teacher, the placement cell, the head of the department, the office and the principal; a guardian under the placement grant, without the typed reason or the teacher's notes. The contact at the host is shown to the student, the supervising teacher and the placement and quality desks alone; it is not in the student's own export and the assistant does not read it. No stipend is paid here | Server | Kept with the membership | **C** |
 | 42 | **Who sat in an examination hall**: present or absent on one paper, the number printed on the answer book and on its supplements, who marked it and when (`Seating`; `apps/web/src/lib/exam-hall.ts`). Never why somebody was absent | The university's packing slip and attendance sheet; telling an absence from a missing mark | The invigilators of that hall, the controller, the office and the principal. The student and the guardians are not shown it: they read the result | Server; nothing is kept on the phone | Kept with the results | **C** |
 | 43 | **A case of unfair means in an examination**: its number, what was found as a code, the report, what was taken from the student, the notice, the student's reply, the hearing with who sat at it, the decision, an appeal and its decision, each with its day, and their papers (`Malpractice`, `MalpracticeStep`; `apps/web/src/lib/exam-unfair.ts`) | A fair hearing before a paper is cancelled, and a record that stands in an appeal | The exam controller and the principal; the student reads their own once a notice or a hearing stands or it is decided, with nobody named. The office and the flying squad read that there is a case and how it stands. A guardian, another student and the assistant read nothing of it | Server; a paper is opened through the case alone and held in no cache | Five years after the last decision (`RETENTION_CASES_YEARS`) the words, the steps and the papers are deleted unless a court, the police or a council asked for them or an appeal is open; the number, the code and the decision stay with the results | **C** |
+| 44 | **Who holds a sanctioned post of a college**: the post with its order, the category it is reserved for and who pays for it, who holds it since when, who held it before and until when, and why it fell vacant, which can say that its last holder died (`StaffPost`; `apps/web/src/lib/staff-posts.ts`). The category is the post's, from its order, and never its holder's; as it may still say something about them, no page, answer or download puts the two side by side | The register of posts that the accreditation, the national survey and the University Grants Commission ask for; the month in which a principal's or a registrar's post is to be filled | The office writes; the principal and the IQAC coordinator read. The counts by category, men and women are for the office and the principal. The assistant is given neither those counts nor a post's category or the reason it is vacant | Server | Kept with the college; an entry made by mistake can be removed while nobody has held the post | E |
+| 45 | **A yearly appraisal of a teacher or a librarian at a college**: what they wrote of their year; the classes they were to take and took, the number of days of approved leave (never which kind, nor why), their papers and, where five or more students answered, the students' average; what the head of department and the principal accepted and remarked; why a sheet was sent back; and what it came to by the UGC's or AICTE's form (`AppraisalSheet`; `apps/web/src/lib/appraisal-rounds.ts`) | The yearly self-appraisal and assessment that the UGC's Regulations of 2018 and AICTE's pay regulations of 2019 ask of a college | The person, their head of department and the principal, and nobody else: not the office, the quality cell or the assistant. The two read nothing of a sheet before it is sent, and the person reads what they wrote once the principal has finished. A notice says only that a sheet has come, come back or is done, and the audit log never what is in it | Server | Kept with the college; a round opened by mistake can be removed while nobody has written in it | E |
 
 ### Permissions the phone asks for
 
@@ -354,12 +356,15 @@ were: whoever may open one still reads all of it there, and the assistant still 
 the pupil record, which were closed before:
 
 - a college mentor's notes on their students; what a student and an outside mentor wrote to each other;
+- a college's safety register, with its thefts and its injuries to staff and visitors (29 December 2026);
 - the examination squad's desk, with its cases of unfair means, and the page of such a case with the student's own reading
   of it; the anti-ragging desk, which says when each complaint came
   and how it stands; a boarder's expulsion and what an anti-ragging round found;
 - complaints and the committees' meetings; the case desk, the code of conduct and the members of the two committees;
 - each student's social category and kind of seat; the year's teachers with why one is left out; the safety centre;
-- the register of the councils' letters, and a point put to a person by name.
+- the register of the councils' letters, and a point put to a person by name;
+- a college's teaching posts counted by category, men and women;
+- the yearly appraisal of a teacher or a librarian at a college.
 
 **What is taken out of an answer it otherwise reads** (`apps/web/src/lib/assistant/summary.ts`, `TAKEN_OUT`):
 
@@ -494,3 +499,155 @@ Three facts of a college student, on the student's record. No school's pupil has
 - **The notice a student is sent** says that there is news from the university, not what it is.
 - The college's log holds who changed which part and when, and no number, no objection and no answer.
 - **Kept and deleted with the student's record**, and in the person's own export, which reads the record's own page.
+
+## Amendment of 24 December 2026 — a college teacher's degrees, past posts, ranks, subjects and eligibility tests
+
+Facts of a member of a college's teaching staff, not of a child. They stand here because this record lists the personal
+facts that are added. No school's teacher has any of them.
+
+| What | Why it is held | Who writes | Who reads |
+|---|---|---|---|
+| **Degrees** (`TeacherDegree`; `apps/web/src/lib/teacher-history.ts`): level, name, subject, university, year, class | Every council's teacher table asks for them, and the highest one decides whether a teacher may hold the post | The teacher; the office or the principal confirms, never one's own | The teacher, the office, the principal and the quality cell |
+| **Past posts and ranks here** (`TeacherPost`): the employer, the post, the kind of work, the first and the last day | The teaching years before joining, and the years in each rank | The same | The same |
+| **What is to be put right** where an entry was sent back | The teacher has to know it | Whoever sends it back | The teacher, the office and the principal, not the quality cell |
+| **Subjects that may be given, and eligibility tests** (`FacultyRecord.subjectsJson`, `.eligibilityJson`): the test, its subject, its year | Who may teach a subject | The teacher and the office | The teacher, the office, the principal and the quality cell |
+
+- **No scan of a certificate, no roll number, no salary and no reason for leaving a post** is asked or kept.
+- **They are not on the teacher's public page**, which shows the highest qualification and the years of teaching as before.
+- **The assistant never reads why an entry was sent back.** It may read the rest to whoever may open it.
+- The college's log holds who changed or confirmed an entry and when, and nothing of what it says.
+- **Kept and deleted with the person's place at the college.** They stay when a teacher leaves, as the returns of past
+  years are answered from them.
+
+## Amendment of 24 December 2026 — a college teacher's council registrations, AICTE number and university approvals
+
+Facts of a member of a college's teaching staff, not of a child, listed here as the ones above are. No school's teacher
+has any of them. The university's approval, AICTE's number and a council's register are what a college is asked to show
+for each teacher, and the first two lapse or fall due unseen.
+
+| What | Why it is held | Who writes | Who reads |
+|---|---|---|---|
+| **A university's approval** (`TeacherCredential`; `apps/web/src/lib/teacher-credentials.ts`): its number, its kind, the subject, the date, the last day, the day the proposal was sent | A teacher without one that holds may not count for the affiliation | The office | The teacher, the office and the principal |
+| **AICTE's faculty number, and a registration with a council**: the body, the number, the date, the last day | The councils' sites and inspections name each teacher by it | The office | The same |
+| **The days the joining and the leaving were entered on a council's site** | AICTE asks for both within the month | The office | The same |
+| **The letter itself**, where the office keeps it | It is shown at an inspection | The office | The same |
+
+- **A number that may be an Aadhaar number is refused** (twelve digits, the first of them 2 to 9), in the name and the
+  subject too. AICTE's own numbers can have twelve digits, the first a 1, and are taken.
+- **No identity of an attendance system, no renewal points and no state of a council's own profile** is kept.
+- **They are not on the teacher's public page**, and the quality cell does not read them.
+- **The assistant never reads the number.** It may read the rest to whoever may open it.
+- The college's log holds who changed one, when and of which kind, and no number.
+- One that was renewed or closed stays, marked so. **Kept and deleted with the person's place at the college**; they
+  stay when a teacher leaves, as the leaving has still to be entered on the council's site.
+
+## Amendment of 24 December 2026 — a college teacher's way of selection, the other staff's group, and the list of teachers for the returns
+
+Facts of a member of a college's staff, not of a child, listed here as the ones above are. No school's staff has either.
+
+| What | Why it is held | Who writes | Who reads |
+|---|---|---|---|
+| **How a teacher was selected** (`FacultyRecord.selectionMode`): directly, by the Career Advancement Scheme or by promotion | The national survey asks it of each teacher | The office | The teacher, the office, the principal and the quality cell |
+| **The survey's group of somebody who does not teach** (`StaffRecord.staffGroup`): A to D | The survey counts the other staff by it | The office | The office and the principal |
+
+- **The list of teachers of a year** (`apps/web/src/lib/teacher-list.ts`) holds nothing new. It sets the two staff records
+  side by side, a row for each teacher, with the birth date and the social category, for the office and the principal,
+  who read those records already. The quality cell sees the numbers and not the rows.
+- **Religion and disability are not held**: their columns are printed blank. **The income tax number is left out**, and the
+  file says so.
+- The other staff are counted, never listed in the file.
+- **The assistant never reads the list.** The college's log holds who took which file of which year and how many rows it
+  had, and no name.
+- **Kept and deleted with the person's place at the college.**
+
+## Amendment of 29 December 2026 — a college student's minor or honours, and activity points
+
+Two facts of a college student. No school's pupil has either.
+
+| What | Why it is held | Who writes | Who reads |
+|---|---|---|---|
+| **A minor, honours or honours with research** (`StudentTrack`; `apps/web/src/lib/academics-tracks.ts`): its subject, the semester it begins in, the credits it asks, the guide, the average that admitted the student to the research year, and whether it is under way, finished or left | Its courses count to it and not to the ordinary degree, and the degree certificate names it | The college's office | The office, the principal, the exam cell, the heads for their own department's programmes, and the student; the guide is told whom they guide, and lists those students with the day they were put on it, their semester and whether it is under way or finished, without credits or marks |
+| **Points for work in the community** (`ActivityPoint`; `apps/web/src/lib/activity-points.ts`): the activity from the technical council's list, what the student did, the day, the hours, a proof, the points asked and given, and the decider's note | AICTE's activity point programme asks a total of an engineering or diploma student, and the transcript shows it | The student claims; the teacher named, or the office, decides | The student, the teacher named, the office and the principal |
+
+- **The council's list has a fixed set of activities**, and none asks about a person's health, caste or belief. The form
+  asks the student to leave other people's private papers out of the proof.
+- **The proof is opened by those who decide it alone**: the student, the teacher named, the office and the principal.
+- **The college's log holds who decided what and when**, and no title, no note and no file.
+- **The assistant is not given the note** a claim was refused or lowered with.
+- **When a teacher leaves**, the claims that waited for them go to the office. A research guide's name stays on the
+  record of the years they guided, and the office is told to name another.
+- **Kept with the student's record**, and in the student's own export.
+
+## Amendment of 29 December 2026 — the anti-ragging undertakings of every year
+
+| What | Why it is held | Who writes | Who reads |
+|---|---|---|---|
+| **A year's anti-ragging undertakings of a college student** (`RaggingUndertaking`; `apps/web/src/lib/ragging-undertakings.ts`): the days the student and a parent gave them, on the portal with its reference or on paper; whether the student lives at home, in a hostel or in private lodging that year; and the day of the further one that a hostel or lodging asks for | UGC's ragging regulations of 2009 ask for them in every academic year, not only at admission | The college's office | The office, the principal, the student, and a guardian where the student is a minor or lets them see the attendance. Of guardians, where an adult student lives is read only by one the student lets see the hostel |
+
+- **Never an address**: home, hostel or lodging is one of three words. A school's pupil has none of it.
+- **The undertaking itself is not kept**, nor what it says: only that it was given, and when.
+- The log holds who recorded, and the year. The assistant never reads any of it.
+- **Kept and deleted with the student's record**, and in the person's own export.
+
+## Amendment of 29 December 2026 — requests about personal data, breaches, the notice, and a fuller copy
+
+| What | Why it is held | Who writes | Who reads |
+|---|---|---|---|
+| **A request to a college about personal data** (`DataRequest`; `apps/web/src/lib/data-requests.ts`): who asked, about which student, one of six kinds, their words, the days it was received, is due and was answered, and the college's answer | The Digital Personal Data Protection Act, 2023 gives people the right to ask, and the college has to show that it answered; its duties begin on 13 May 2027 | The person, or the office for a request on paper; the office or the principal answers | The person; the college's office and principal |
+| **A data breach** (`DataBreach`; `apps/web/src/lib/data-breaches.ts`): when it was found, what happened in general words, how many people, and when the Data Protection Board and the people were told | The college has to tell both, and to show when it did | The office and the principal | The same |
+| **That a version of the privacy notice was shown** (`NoticeSeen`; `apps/web/src/lib/privacy-notice.ts`): to whom, when, in which language | The college has to show that people were told | The page that shows it | The person; the office and the principal |
+
+- **Shown, never agreed.** Opening the notice is no consent, and no page says that it is.
+- **No number of days is written in the product**: the college types the day a request is due. A request without one
+  stands first in its list.
+- **The data itself is not in the register**, and the forms ask for no Aadhaar number, password or illness.
+- **From eighteen a student asks alone.** A guardian asks for a child under eighteen, and stops reading the college's
+  answers about them on the day the child turns eighteen.
+- **Nobody answers their own request.** An answer is given once.
+- The log holds the kind and the outcome, and no word of either side. The assistant never reads any of it.
+- **The person's own copy** (`apps/web/src/lib/person-export.ts`) now also holds, at a college, attendance by course and
+  released marks for every term, exam results, scholarships, placement, hostel, library, requests about the data, and
+  in the student's own copy their complaints and the mentor's name. The page beside it names what is left out: a
+  mentor's notes, the hostel's nightly roll and past rooms, and the uploaded papers themselves.
+- **Schools are as they were**: no register, no notice line, and the same copy.
+- **Kept as long as the college's records**: no job deletes these rows yet. Not here either: a copy of a whole
+  college's data when it leaves, and a security audit's record, for which there is no table.
+
+## Amendment of 29 December 2026 — whom a college's library asked a provider to give access to
+
+| What | Why it is held | Who writes | Who reads |
+|---|---|---|---|
+| **The people given access to an e-resource** (`LibraryEResource.usersJson`; `apps/web/src/lib/library-eresource-users.ts`): the member of the college and the day the library asked the provider | The library has to know whose access to have closed when they leave | The library's desk and the office, at a college alone | The library's desk and the office |
+
+- **No password and no login** is asked for or kept, and no new fact of the person: the name, the code and the e-mail
+  address are read from the membership when the list is drawn.
+- **The principal, the quality coordinator, the person and the guardian are not shown the list**; the first two read the
+  membership's number, days and cost. **The assistant never reads it**: its door is closed whole.
+- **A file goes to the desk, for the provider**, and holds the name, the student code, the e-mail address and the day of
+  those who are still here. The college's log holds that a file was taken and of how many people, and no name.
+- **One who has left stays on the list, marked**, until the desk takes the line off; the list goes with the e-resource.
+
+## Amendment of 29 December 2026 — a senior for each fresher
+
+The ragging rules of 2009 ask a college for a mentoring cell that gives small groups of freshers a senior student. The college keeps who was given to whom for an academic year, and no note on either.
+
+| What | Why | Who writes | Who reads |
+|---|---|---|---|
+| **A fresher's senior** (`FresherMentor`; `apps/web/src/lib/fresher-mentors.ts`): which student of an earlier year guides which student in their first year at the college, in which academic year | A fresher should know whom to turn to, and the college has to show that its mentoring cell exists | The college's office, the principal and the anti-ragging committee | Those who write it; and each of the two students, the other one's name, on their own page, on the phone and in their export. A guardian reads nothing of it |
+
+The safety register of the same day (`SafetyEvent`) names no student: one who is hurt is an incident, and ragging and harassment are cases. The form says so.
+
+## Amendment of 29 December 2026 — the steps of an ordinary complaint
+
+An ordinary complaint (not of harassment or ragging, which are cases) used to hold one reply. The UGC's rules of 2023 ask for a committee that hears it, a hearing, a report within days, and an appeal to the Ombudsperson, and that nobody judges a complaint about themselves.
+
+| What | Why | Who writes | Who reads |
+|---|---|---|---|
+| **Whom it is about** (`Grievance.againstIdsJson`): people of the college the student ticks, or "none of these" | Nobody it is about may read or decide it | The student, until it is decided | The student; the office and the principal, unless it is about them; the committee's members who are free to work it. The quality cell is not told |
+| **Its dated steps** (`GrievanceStep`; `apps/web/src/lib/grievance-steps.ts`): what the student adds or answers, each reply and question, the college's comments, the committee's notice, hearing and report, the appeal, the Ombudsperson's hearing and order | What was said and done, each with its day; a reply no longer writes over the one before | The student their own; the office and the principal the college's; a confirmed, sitting member of the grievance committee the committee's | The student; the office and the principal; the committee's members who are free to work it; the quality cell the words, without the student's name where they asked for that, and none of the papers |
+
+- **Whoever it is about reads nothing of it**, whatever post they hold, the principal and the office included, and no notice of it reaches them.
+- **A step is struck, never rewritten**: a wrong one keeps its day and the reason, and its words and paper are gone.
+- **A paper of a step opens at the complaint's own door only**, never in the college's store of documents.
+- **The student's own copy of their data holds it. A guardian does not read it. The assistant never does.** The log holds that a step was made, and no word of it.
+- **Kept with the complaint.** No job deletes an ordinary complaint yet: how long they are kept is for the owner to say.

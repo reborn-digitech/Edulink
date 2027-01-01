@@ -11,7 +11,8 @@ import { awaitedByDemand } from "./scholarship-awaited";
 import { ageingBucket } from "./scholarships";
 import { depositBooks, depositsList, type DepositBooks } from "./deposits";
 import { collegeDesk, MONEY_READ, nameOf, rupeesCell, yearKeyOf } from "./college-office";
-import { todayKey } from "./dates";
+import { addDaysToKey, todayKey, zonedStartOfDay } from "./dates";
+import { universityBooks, type UniversityBooks } from "./university-dues";
 import type { ActiveContext } from "./session";
 import type { Translate, TranslationKey } from "./i18n/dictionary";
 import { safePaise } from "./safe-paise";
@@ -30,7 +31,8 @@ import { safePaise } from "./safe-paise";
  * are the books, not the till.
  *
  * `financeTable(schoolId, years)` is read by the desk and the principal's page; the accreditation's expenditure is typed
- * from the audited accounts (iqac-facts/campus.ts), never read from here.
+ * from the audited accounts (iqac-facts/campus.ts), never read from here. The audited amounts themselves are typed by head for
+ * each April to March (year-accounts.ts), which shows `ledgerBetween` beside them.
  */
 
 type Year = { id: string; name: string; startDate: Date; endDate: Date };
@@ -50,7 +52,7 @@ async function overviewOf(ctx: ActiveContext) {
   const year = await currentAcademicYear(d.schoolId);
   const today = todayKey((await db.school.findUniqueOrThrow({ where: { id: d.schoolId }, select: { timezone: true } })).timezone);
   const now = new Date();
-  const empty = { year: null, collection: [], defaulters: [], receivableAgeing: [], incomeExpense: { feesCollectedPaise: 0, scholarshipsDisbursedPaise: 0, purchasesPaise: 0, payrollGrossPaise: 0, depositsReceivedPaise: 0, depositsReturnedPaise: 0 }, depositsInFees: { demandedPaise: 0, collectedPaise: 0 }, pendingConcessions: 0 };
+  const empty = { year: null, collection: [], defaulters: [], receivableAgeing: [], incomeExpense: { feesCollectedPaise: 0, scholarshipsDisbursedPaise: 0, purchasesPaise: 0, payrollGrossPaise: 0, depositsReceivedPaise: 0, depositsReturnedPaise: 0, universityCollectedPaise: 0, universityPaidOnPaise: 0 }, depositsInFees: { demandedPaise: 0, collectedPaise: 0 }, universityInFees: { demandedPaise: 0, collectedPaise: 0 }, pendingConcessions: 0 };
   if (!year) return empty;
   const [demands, enrolments, claims, pending, awaited] = await Promise.all([
     db.feeDemand.findMany({ where: { schoolId: d.schoolId, academicYearId: year.id, status: { notIn: ["CANCELLED", "CARRIED"] } }, select: { id: true, studentMembershipId: true, label: true, dueDate: true, status: true, netPaise: true, paidPaise: true, linesJson: true, student: { select: { user: { select: { name: true, preferredName: true } } } } } }),
@@ -89,25 +91,21 @@ async function overviewOf(ctx: ActiveContext) {
     row.receivablePaise += claimReceivable(c);
     buckets.set(b, row);
   }
-  const deposits = await depositBooks(d.schoolId);
-  const ie = await incomeExpense(d.schoolId, year, deposits);
+  const [deposits, university] = await Promise.all([depositBooks(d.schoolId), universityBooks(d.schoolId)]);
+  const ie = await incomeExpense(d.schoolId, spanOf(year), deposits, university);
+  const { demandedPaise, collectedPaise } = university.inFees(year.id);
   return {
     year: { id: year.id, name: year.name },
     collection: [...collection.values()].sort((a, b) => (a.programmeId ?? "").localeCompare(b.programmeId ?? "") || a.term.localeCompare(b.term)),
     defaulters: [...overdue.values()].sort((a, b) => b.overduePaise - a.overduePaise || a.name.localeCompare(b.name)),
     receivableAgeing: (["0_30", "31_90", "91_180", "OVER_180"] as const).map((bucket) => ({ bucket, ...(buckets.get(bucket) ?? { claims: 0, receivablePaise: 0 }) })),
-    incomeExpense: { feesCollectedPaise: ie.feesCollectedPaise, scholarshipsDisbursedPaise: ie.scholarshipsDisbursedPaise, purchasesPaise: ie.purchasesPaise, payrollGrossPaise: ie.salariesPaise, depositsReceivedPaise: ie.depositsReceivedPaise, depositsReturnedPaise: ie.depositsReturnedPaise },
+    incomeExpense: { feesCollectedPaise: ie.feesCollectedPaise, scholarshipsDisbursedPaise: ie.scholarshipsDisbursedPaise, purchasesPaise: ie.purchasesPaise, payrollGrossPaise: ie.salariesPaise, depositsReceivedPaise: ie.depositsReceivedPaise, depositsReturnedPaise: ie.depositsReturnedPaise, universityCollectedPaise: ie.universityCollectedPaise, universityPaidOnPaise: ie.universityPaidOnPaise },
     // The collection counts every fee demand whole, so the deposits in it are said beside it: the finance table leaves them out.
     depositsInFees: { demandedPaise: deposits.demandedPaise(year.id), collectedPaise: await depositsPaidOn(d.schoolId, demands) },
+    // The university's money in it, said beside it for the same reason.
+    universityInFees: { demandedPaise, collectedPaise },
     pendingConcessions: pending,
   };
-}
-
-/** The months of an academic year as "YYYY-MM" keys, and its day range. */
-function rangeOf(year: Year) {
-  const from = dateToDay(year.startDate);
-  const to = dateToDay(year.endDate);
-  return { from, to, fromMonth: from.slice(0, 7), toMonth: to.slice(0, 7) };
 }
 
 /**
@@ -137,11 +135,26 @@ async function depositsPaidOn(schoolId: string, demands: { id: string; studentMe
  * journals and e-resources, whatever place the bill was delivered to. A place's name says nothing of the kind of
  * spending, so it is not read. Null where no line of the range carries a head: that is "not recorded", not nothing.
  */
-export async function purchaseSpend(schoolId: string, fromKey: string, toKey: string): Promise<{ totalPaise: number; libraryPaise: number | null; unheadedPaise: number }> {
+export async function purchaseSpend(schoolId: string, fromKey: string, toKey: string): Promise<{ totalPaise: number; libraryPaise: number | null; unheadedPaise: number; byHead: Map<PurchaseHead, number> }> {
   const bills = await db.purchaseRecord.findMany({ where: { schoolId, dateKey: { gte: fromKey, lte: toKey } }, select: { totalPaise: true, linesJson: true } });
   const headed = bills.flatMap((b) => readJsonArray<{ totalPaise: number; head?: PurchaseHead | null }>(b.linesJson)).filter((l) => l.head);
   const sum = (lines: { totalPaise: number }[]) => lines.reduce((a, l) => a + l.totalPaise, 0);
-  return { totalPaise: sum(bills), libraryPaise: headed.length ? sum(headed.filter((l) => LIBRARY_PURCHASE_HEADS.includes(l.head!))) : null, unheadedPaise: sum(bills) - sum(headed) };
+  const byHead = new Map<PurchaseHead, number>();
+  for (const l of headed) byHead.set(l.head!, (byHead.get(l.head!) ?? 0) + l.totalPaise);
+  return { totalPaise: sum(bills), libraryPaise: headed.length ? sum(headed.filter((l) => LIBRARY_PURCHASE_HEADS.includes(l.head!))) : null, unheadedPaise: sum(bills) - sum(headed), byHead };
+}
+
+/** The days an income sheet covers: an academic year with its demands, or any other span with none (`yearId` null). */
+type Span = { yearId: string | null; from: Date; until: Date; fromKey: string; toKey: string };
+const spanOf = (year: Year): Span => {
+  const toKey = dateToDay(year.endDate);
+  return { yearId: year.id, from: year.startDate, until: new Date(`${toKey}T23:59:59Z`), fromKey: dateToDay(year.startDate), toKey };
+};
+
+/** The same figures for any two days of the college's own calendar, both included: an April to March, for the year's accounts by head. No fee demands, which belong to an academic year. */
+export async function ledgerBetween(schoolId: string, fromKey: string, toKey: string, zone: string) {
+  const [deposits, university] = await Promise.all([depositBooks(schoolId), universityBooks(schoolId)]);
+  return incomeExpense(schoolId, { yearId: null, from: zonedStartOfDay(fromKey, zone), until: new Date(zonedStartOfDay(addDaysToKey(toKey, 1), zone).getTime() - 1), fromKey, toKey }, deposits, university);
 }
 
 /**
@@ -153,13 +166,15 @@ export async function purchaseSpend(schoolId: string, fromKey: string, toKey: st
  * A REFUNDABLE DEPOSIT IS NOT INCOME (EXTRA-M15): it is the student's money, so it is taken out of the families' line
  * and of the fees demanded and stands on two lines of its own, received and given back (deposits.ts).
  *
+ * MONEY COLLECTED FOR THE UNIVERSITY IS NOT INCOME, NOR IS PAYING IT ON SPENDING (EXTRA-M16): it stands on two lines of
+ * its own too (university-dues.ts), by what the receipts gave it, out of the line the money came in by.
+ *
  * Fees received from families, the scholarships paid to the college, purchases (and the library's), salaries with
  * the employer's share.
  */
-async function incomeExpense(schoolId: string, year: Year, deposits: DepositBooks) {
-  const r = rangeOf(year);
-  const until = new Date(`${r.to}T23:59:59Z`);
-  const came = { schoolId, paidAt: { gte: year.startDate, lte: until } };
+async function incomeExpense(schoolId: string, span: Span, deposits: DepositBooks, university: UniversityBooks) {
+  const { yearId, from, until, fromKey, toKey } = span;
+  const came = { schoolId, paidAt: { gte: from, lte: until } };
   // A payment with no form id (clientId null) is a family's too, and "not like" alone would drop it.
   const paidIn = { ...came, status: "PAID", OR: [{ clientId: null }, { NOT: SCHOLARSHIP_CREDIT }] };
   const scholarshipIn = { ...came, status: { in: ["PAID", "UNALLOCATED"] }, ...SCHOLARSHIP_CREDIT };
@@ -170,20 +185,26 @@ async function incomeExpense(schoolId: string, year: Year, deposits: DepositBook
     db.feeRefund.aggregate({ where: { schoolId, status: "DONE", payment: paidIn }, _sum: { amountPaise: true } }),
     db.feePayment.aggregate({ where: scholarshipIn, _sum: { amountPaise: true } }),
     db.feeRefund.aggregate({ where: { schoolId, status: "DONE", payment: scholarshipIn }, _sum: { amountPaise: true } }),
-    purchaseSpend(schoolId, r.from, r.to),
-    db.payrollRun.findMany({ where: { schoolId, status: { in: ["LOCKED", "PAID"] }, month: { gte: r.fromMonth, lte: r.toMonth } }, select: { grossPaise: true, employerPaise: true } }),
-    db.feeDemand.aggregate({ where: { schoolId, academicYearId: year.id, status: { notIn: ["CANCELLED", "CARRIED"] } }, _sum: { netPaise: true } }),
+    purchaseSpend(schoolId, fromKey, toKey),
+    db.payrollRun.findMany({ where: { schoolId, status: { in: ["LOCKED", "PAID"] }, month: { gte: fromKey.slice(0, 7), lte: toKey.slice(0, 7) } }, select: { grossPaise: true, employerPaise: true } }),
+    yearId === null ? null : db.feeDemand.aggregate({ where: { schoolId, academicYearId: yearId, status: { notIn: ["CANCELLED", "CARRIED"] } }, _sum: { netPaise: true } }),
   ]);
-  const depositsReceivedPaise = deposits.receivedPaise(year.startDate, until);
+  const depositsReceivedPaise = deposits.receivedPaise(from, until);
+  const forUniversity = university.received(from, until);
+  // The demands' sum holds a balance that was let go: the university's part of it is no fee of the college's either.
+  const ofUniversity = yearId === null ? null : university.inFees(yearId);
   return {
-    feesDemandedPaise: (demanded._sum.netPaise ?? 0) - deposits.demandedPaise(year.id),
-    feesCollectedPaise: (paid._sum.amountPaise ?? 0) - (refunded._sum.amountPaise ?? 0) - depositsReceivedPaise,
+    feesDemandedPaise: yearId === null ? 0 : (demanded?._sum.netPaise ?? 0) - deposits.demandedPaise(yearId) - ofUniversity!.demandedPaise - ofUniversity!.letGoPaise,
+    feesCollectedPaise: (paid._sum.amountPaise ?? 0) - (refunded._sum.amountPaise ?? 0) - depositsReceivedPaise - forUniversity.familiesPaise,
     depositsReceivedPaise,
-    depositsReturnedPaise: deposits.returnedPaise(r.from, r.to),
-    scholarshipsDisbursedPaise: (scholarships._sum.amountPaise ?? 0) - (scholarshipsBack._sum.amountPaise ?? 0),
+    depositsReturnedPaise: deposits.returnedPaise(fromKey, toKey),
+    universityCollectedPaise: forUniversity.familiesPaise + forUniversity.scholarshipsPaise,
+    universityPaidOnPaise: university.paidOn(fromKey, toKey),
+    scholarshipsDisbursedPaise: (scholarships._sum.amountPaise ?? 0) - (scholarshipsBack._sum.amountPaise ?? 0) - forUniversity.scholarshipsPaise,
     purchasesPaise: purchases.totalPaise,
     libraryByHeadPaise: purchases.libraryPaise,
     unheadedPaise: purchases.unheadedPaise,
+    purchasesByHead: purchases.byHead,
     // A run's totals are stored 64-bit and read as numbers (TA-114); a sum no number holds exactly is refused.
     salariesPaise: safePaise(runs.reduce((a, x) => a + safePaise(x.grossPaise) + safePaise(x.employerPaise), 0)),
   };
@@ -194,17 +215,25 @@ async function incomeExpense(schoolId: string, year: Year, deposits: DepositBook
  * financial resources): the last `years` academic years the college has, newest
  * first — fees demanded, what families paid, the scholarships paid to the college (two parts that add up),
  * salaries (gross with the employer's PF and ESI), purchases, the
- * library's share of them by the heads on the bills and what carries no head; the refundable deposits received and given back stand apart. For the IQAC builder; plain reads.
+ * library's share of them by the heads on the bills and what carries no head; the refundable deposits received and given back, and the university's money collected and paid on, stand apart. For the IQAC builder; plain reads.
  */
 export async function financeTable(schoolId: string, years = 3) {
   const rows = await db.academicYear.findMany({ where: { schoolId }, orderBy: { startDate: "desc" }, take: Math.max(1, Math.min(5, years)), select: { id: true, name: true, startDate: true, endDate: true } });
   const out = [];
-  const deposits = await depositBooks(schoolId);
+  const [deposits, university] = await Promise.all([depositBooks(schoolId), universityBooks(schoolId)]);
   for (const y of rows) {
-    const ie = await incomeExpense(schoolId, y, deposits);
-    out.push({ academicYear: yearKeyOf(y.startDate), feesDemandedPaise: ie.feesDemandedPaise, feesCollectedPaise: ie.feesCollectedPaise, scholarshipsDisbursedPaise: ie.scholarshipsDisbursedPaise, salariesPaise: ie.salariesPaise, purchasesPaise: ie.purchasesPaise, /* A number for whoever reads it as one; libraryByHeadPaise says when it was not recorded. */ libraryPaise: ie.libraryByHeadPaise ?? 0, libraryByHeadPaise: ie.libraryByHeadPaise, unheadedPaise: ie.unheadedPaise, depositsReceivedPaise: ie.depositsReceivedPaise, depositsReturnedPaise: ie.depositsReturnedPaise });
+    const ie = await incomeExpense(schoolId, spanOf(y), deposits, university);
+    out.push({ academicYear: yearKeyOf(y.startDate), feesDemandedPaise: ie.feesDemandedPaise, feesCollectedPaise: ie.feesCollectedPaise, scholarshipsDisbursedPaise: ie.scholarshipsDisbursedPaise, salariesPaise: ie.salariesPaise, purchasesPaise: ie.purchasesPaise, /* A number for whoever reads it as one; libraryByHeadPaise says when it was not recorded. */ libraryPaise: ie.libraryByHeadPaise ?? 0, libraryByHeadPaise: ie.libraryByHeadPaise, unheadedPaise: ie.unheadedPaise, depositsReceivedPaise: ie.depositsReceivedPaise, depositsReturnedPaise: ie.depositsReturnedPaise, universityCollectedPaise: ie.universityCollectedPaise, universityPaidOnPaise: ie.universityPaidOnPaise });
   }
   return { years: out };
+}
+
+/** The same line of one academic year ("2025-26"), however old; null where the college has no such year (the annual report, 29 December 2026). */
+export async function financeOfYear(schoolId: string, academicYear: string) {
+  const year = (await db.academicYear.findMany({ where: { schoolId }, orderBy: { startDate: "desc" }, select: { id: true, name: true, startDate: true, endDate: true } })).find((y) => yearKeyOf(y.startDate) === academicYear);
+  if (!year) return null;
+  const [deposits, university] = await Promise.all([depositBooks(schoolId), universityBooks(schoolId)]);
+  return incomeExpense(schoolId, spanOf(year), deposits, university);
 }
 
 /** The three-year finance table, for the desk and for the IQAC that files it (NAAC criterion 4, the AICTE disclosure; campaign W-8): totals only, no student. */
@@ -223,8 +252,8 @@ export async function accountsReport(ctx: ActiveContext, report: "collection" | 
   const H = (k: string) => t(`collegeOffice.sheet${k}` as TranslationKey);
   if (report === "finance-table") {
     const f = await financeTable(d.schoolId, 3);
-    const headers = [H("Year"), H("Demanded"), H("FromFamilies"), H("Scholarships"), H("Salaries"), H("Purchases"), H("Library"), H("DepositsReceived"), H("DepositsReturned"), H("Unheaded")];
-    return { filename: "finance-table.csv", csv: toCsv(f.years.map((y) => ({ [headers[0]!]: y.academicYear, [headers[1]!]: rupeesCell(y.feesDemandedPaise), [headers[2]!]: rupeesCell(y.feesCollectedPaise), [headers[3]!]: rupeesCell(y.scholarshipsDisbursedPaise), [headers[4]!]: rupeesCell(y.salariesPaise), [headers[5]!]: rupeesCell(y.purchasesPaise), [headers[6]!]: y.libraryByHeadPaise === null ? H("NotRecorded") : rupeesCell(y.libraryByHeadPaise), [headers[7]!]: rupeesCell(y.depositsReceivedPaise), [headers[8]!]: rupeesCell(y.depositsReturnedPaise), [headers[9]!]: rupeesCell(y.unheadedPaise) })), headers) };
+    const headers = [H("Year"), H("Demanded"), H("FromFamilies"), H("Scholarships"), H("Salaries"), H("Purchases"), H("Library"), H("UniversityCollected"), H("UniversityPaidOn"), H("DepositsReceived"), H("DepositsReturned"), H("Unheaded")];
+    return { filename: "finance-table.csv", csv: toCsv(f.years.map((y) => ({ [headers[0]!]: y.academicYear, [headers[1]!]: rupeesCell(y.feesDemandedPaise), [headers[2]!]: rupeesCell(y.feesCollectedPaise), [headers[3]!]: rupeesCell(y.scholarshipsDisbursedPaise), [headers[4]!]: rupeesCell(y.salariesPaise), [headers[5]!]: rupeesCell(y.purchasesPaise), [headers[6]!]: y.libraryByHeadPaise === null ? H("NotRecorded") : rupeesCell(y.libraryByHeadPaise), [headers[7]!]: rupeesCell(y.universityCollectedPaise), [headers[8]!]: rupeesCell(y.universityPaidOnPaise), [headers[9]!]: rupeesCell(y.depositsReceivedPaise), [headers[10]!]: rupeesCell(y.depositsReturnedPaise), [headers[11]!]: rupeesCell(y.unheadedPaise) })), headers) };
   }
   if (report === "deposits") {
     const { items } = await depositsList(ctx);
@@ -258,6 +287,8 @@ export async function accountsReport(ctx: ActiveContext, report: "collection" | 
         { [headers[0]!]: H("Salaries"), [headers[1]!]: rupeesCell(ie.payrollGrossPaise) },
         { [headers[0]!]: H("DepositsReceived"), [headers[1]!]: rupeesCell(ie.depositsReceivedPaise) },
         { [headers[0]!]: H("DepositsReturned"), [headers[1]!]: rupeesCell(ie.depositsReturnedPaise) },
+        { [headers[0]!]: H("UniversityCollected"), [headers[1]!]: rupeesCell(ie.universityCollectedPaise) },
+        { [headers[0]!]: H("UniversityPaidOn"), [headers[1]!]: rupeesCell(ie.universityPaidOnPaise) },
       ],
       headers,
     ),

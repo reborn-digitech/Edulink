@@ -11,7 +11,7 @@ import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ModuleOff } from "@/components/module-off";
 import { Flash } from "@/components/library/parts";
-import { HOSTEL_KIND_KEY, LEAVE_KIND_KEY, LeaveSummary, MEAL_KEY, ROLL_STATUS_KEY, SLOT_KEY } from "./parts";
+import { doctorLine, HOSTEL_KIND_KEY, LEAVE_KIND_KEY, LeaveSummary, MEAL_KEY, ROLL_STATUS_KEY, SLOT_KEY } from "./parts";
 import { cancelLeaveAction, consentAction, requestLeaveAction } from "@/app/(app)/hostel/actions";
 import type { ReactNode } from "react";
 import { ActionForm } from "@/components/ui/action-form";
@@ -53,6 +53,7 @@ export async function FamilyHostelView({ ctx, schoolId, childId, path, ok, error
               <CardBody className="space-y-1 text-sm text-fg">
                 <p>{t("hostel.roomBed", { room: a.roomNumber, bed: a.bed })}{a.floor ? ` · ${t("hostel.floorN", { floor: a.floor })}` : ""}</p>
                 {a.wardenName ? <p className="text-fg-muted">{t("hostel.wardenIs", { name: a.wardenName })}</p> : null}
+                {a.doctor ? <p>{doctorLine(a.doctor, t)}</p> : null}
               </CardBody>
             </Card>
             <Card>

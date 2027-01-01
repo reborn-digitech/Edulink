@@ -11,6 +11,7 @@ import { TextAreaField } from "@/components/ui/field";
 import { FilePicker, DOCUMENT_TYPES } from "@/components/ui/file-picker";
 import { useToast } from "@/components/ui/toast";
 import { formatDate } from "@/lib/dates";
+import { PLATFORM_ZONE } from "@/lib/competition-forms";
 import { useT } from "@/lib/i18n";
 import { formatBytes } from "@/lib/json";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
@@ -81,8 +82,8 @@ export function KycCard({ initial }: { initial: ExpertKyc }) {
           <Badge tone={STATUS_TONE[kyc.status]} size="sm">
             {t(STATUS_KEY[kyc.status])}
           </Badge>
-          {kyc.submittedAt && <span className="text-xs text-fg-muted">{t("expert.kycSubmittedOn", { date: formatDate(new Date(kyc.submittedAt)) })}</span>}
-          {kyc.decidedAt && <span className="text-xs text-fg-muted">{t("expert.kycDecidedOn", { date: formatDate(new Date(kyc.decidedAt)) })}</span>}
+          {kyc.submittedAt && <span className="text-xs text-fg-muted">{t("expert.kycSubmittedOn", { date: formatDate(new Date(kyc.submittedAt), PLATFORM_ZONE) })}</span>}
+          {kyc.decidedAt && <span className="text-xs text-fg-muted">{t("expert.kycDecidedOn", { date: formatDate(new Date(kyc.decidedAt), PLATFORM_ZONE) })}</span>}
         </div>
         {kyc.note && kyc.status !== "SUBMITTED" && <p className="text-sm text-fg">{t("expert.kycOperatorNote", { note: kyc.note })}</p>}
         {kyc.documents.length > 0 && (

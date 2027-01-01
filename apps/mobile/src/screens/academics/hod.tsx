@@ -13,6 +13,7 @@ import { DutyCard } from "@/screens/college/duties";
 import { Confirm } from "../family/shared";
 import { Notice } from "../staff/shared";
 import { CorrectionsCard } from "./corrections";
+import { CourseHoursCard } from "./course-hours";
 import { GROUND_KEY, loadText, teachersText, weeksTaughtText } from "./words";
 
 /**
@@ -75,6 +76,7 @@ export function HodHomeScreen() {
               />
             ))}
           </Card>
+          {h.term ? <CourseHoursCard termId={h.term.id} /> : null}
           {/* The web's "Load and the ratio" (23 Dec 2026): hours against the rank's, teachers against the approved seats. */}
           {h.load.length || h.ratio.length ? (
             <Card title={t("academics.loadTitle")}>

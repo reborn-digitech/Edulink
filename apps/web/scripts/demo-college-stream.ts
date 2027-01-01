@@ -429,7 +429,8 @@ async function buildAcademics(spec: StreamSpec, college: College, people: People
     }
     const slots: Offering["slots"] = [];
     for (const [weekday, b, kind, labBatchId, roomId] of wanted) {
-      const slot = await db.offeringSlot.upsert({ where: { offeringId_weekday_periodId: { offeringId: offering.id, weekday, periodId: bells[b - 1]!.id } }, create: { schoolId: s, offeringId: offering.id, weekday, periodId: bells[b - 1]!.id, kind, labBatchId, roomId }, update: {}, select: { id: true } });
+      const at = { offeringId: offering.id, weekday, periodId: bells[b - 1]!.id };
+      const slot = (await db.offeringSlot.findFirst({ where: at, select: { id: true } })) ?? (await db.offeringSlot.create({ data: { schoolId: s, ...at, kind, labBatchId, roomId }, select: { id: true } }));
       slots.push({ id: slot.id, weekday, bell: b, batchId: labBatchId });
     }
     const roster = students.filter((st) => st.div === div);
@@ -1111,7 +1112,7 @@ async function buildCampus(spec: StreamSpec, college: College, people: People) {
     }
   }
   const borrower = student(LIBRARY_BORROWER);
-  const card = await db.libraryMember.upsert({ where: { membershipId: borrower.id }, create: { schoolId: s, membershipId: borrower.id, kind: "PUPIL", cardNumber: `${P}-L${pad(LIBRARY_BORROWER, 4)}` }, update: {}, select: { id: true } });
+  const card = await db.libraryMember.upsert({ where: { membershipId: borrower.id }, create: { schoolId: s, membershipId: borrower.id, kind: "STUDENT_COLLEGE", cardNumber: `${P}-L${pad(LIBRARY_BORROWER, 4)}` }, update: { kind: "STUDENT_COLLEGE" }, select: { id: true } });
   const copy = await db.libraryCopy.findUniqueOrThrow({ where: { schoolId_accession: { schoolId: s, accession: `${P}-00001` } }, select: { id: true } });
   if (!(await db.libraryIssue.findFirst({ where: { schoolId: s, copyId: copy.id }, select: { id: true } }))) {
     await db.libraryIssue.create({ data: { schoolId: s, copyId: copy.id, memberId: card.id, issuedAt: T("2026-09-28T06:00:00Z"), dueOn: K("2026-10-12"), issuedByUserId: staff.librarian.userId } });

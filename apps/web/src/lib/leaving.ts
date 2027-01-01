@@ -4,7 +4,7 @@ import { db } from "./db";
 import { AccessError } from "./access-error";
 import { leaveCollege } from "./college-records";
 import { noDuesFor } from "./no-dues";
-import { isDateKey, todayKey } from "./dates";
+import { isDateKey, momentOfDay, todayKey } from "./dates";
 import { recordDeparture, scheduleDeparture, type DepartureInput } from "./school-record";
 import type { ActiveContext } from "./session";
 import type { TranslationKey } from "./i18n/dictionary";
@@ -67,7 +67,7 @@ export async function recordOrScheduleLeaving(ctx: ActiveContext, membershipId: 
   }
   // An empty date means today, which is what it means on paper. A date that
   // is not a date is refused by the library rather than becoming today.
-  const result = await recordDeparture(ctx, membershipId, { ...details, leftOn: input.leftOn ? new Date(input.leftOn) : undefined });
+  const result = await recordDeparture(ctx, membershipId, { ...details, leftOn: input.leftOn ? momentOfDay(input.leftOn) : undefined });
   if (!result.ok) return { ok: false, errorKey: result.errorKey };
   return { ok: true, recordId: result.recordId, scheduledFor: null };
 }

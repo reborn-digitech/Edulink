@@ -100,7 +100,7 @@ async function itemsOf(handed: { birthdateElsewhere?: boolean }): Promise<string
   dom.window.document.body.appendChild(host);
   const root = createRoot(host);
   mounted.push({ root, host });
-  const menu = React.createElement(DirectoryMenu, { membershipId: "zz-row-menu-place", name: NAME, isStudent: false, birthdate: "", suspended: false, hasLeft: false, ...handed });
+  const menu = React.createElement(DirectoryMenu, { membershipId: "zz-row-menu-place", name: NAME, isStudent: false, birthdate: "", suspended: false, hasLeft: false, zone: "Asia/Kolkata", ...handed });
   const page = React.createElement(I18nProvider, { locale: "en", href: HREF } as Parameters<Provider>[0], React.createElement(ToastProvider, null, menu));
   await React.act(async () => root.render(page));
   const button = host.querySelector<HTMLElement>(`button[aria-label="Actions for ${NAME}"]`);

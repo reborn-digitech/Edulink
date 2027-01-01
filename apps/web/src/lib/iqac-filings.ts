@@ -47,6 +47,8 @@ import { seatYears } from "./iqac-facts/seats";
 import { FORMULAS, evaluate, type Facts, nirfSubs, round2, shareBeforeCut, SURVEY_MIN_RESPONSES } from "./iqac-rules";
 import { studentAid, type AidYear } from "./student-aid";
 import { ticked } from "./iqac-facts/entered";
+import { accreditationsOf } from "./accreditation-history";
+import { outOfDate } from "./closed-records";
 import { frameworkOf, iqacActor, iqacHash, lockCycles, writtenAnswers, type Desk, type Written } from "./iqac";
 import { ownManualOf, type OwnManual } from "./naac-own-manual";
 import type { AqarFormCode } from "./aqar-form";
@@ -120,7 +122,7 @@ export async function schoolProfile(schoolId: string) {
   return db.school.findUniqueOrThrow({ where: { id: schoolId }, select: { name: true, slug: true, kind: true, affiliatingUniversity: true, aisheCode: true, aicteApprovalRef: true, ugcApprovalRef: true, naacGrade: true, naacValidUntil: true, nirfCategory: true } });
 }
 
-export function profileRows(p: Awaited<ReturnType<typeof schoolProfile>>): [string, string][] {
+export function profileRows(p: Awaited<ReturnType<typeof schoolProfile>>, grade?: [string, string][] | null): [string, string][] {
   return [
     [L.name, p.name],
     [L.kind, said("institution.kind", p.kind)],
@@ -128,8 +130,7 @@ export function profileRows(p: Awaited<ReturnType<typeof schoolProfile>>): [stri
     [L.aishe, or(p.aisheCode)],
     [L.aicte, or(p.aicteApprovalRef)],
     [L.ugc, or(p.ugcApprovalRef)],
-    [L.naacGrade, or(p.naacGrade)],
-    [L.naacValid, or(p.naacValidUntil && dayWords(p.naacValidUntil.toISOString().slice(0, 10)))],
+    ...(grade ?? [[L.naacGrade, or(p.naacGrade)], [L.naacValid, or(p.naacValidUntil && dayWords(p.naacValidUntil.toISOString().slice(0, 10)))]] as [string, string][]),
     [L.nirfCategory, or(said("college.nirf", p.nirfCategory))],
   ];
 }
@@ -139,7 +140,7 @@ export function profileRows(p: Awaited<ReturnType<typeof schoolProfile>>): [stri
  * rolls in the span (a year's session, or a day), never those seated on the day the file is made. `only` narrows it to
  * the programmes named, and the count of students it could not place with them; `open` leaves out a programme closed by now.
  */
-async function programmeTable(schoolId: string, year: number, span: Span, zone: string, only?: ReadonlySet<string>, open = false) {
+export async function programmeTable(schoolId: string, year: number, span: Span, zone: string, only?: ReadonlySet<string>, open = false) {
   const [programmes, roll, enrolments, records, seatsIn] = await Promise.all([
     // A programme closed since the year was running in it (as the NBA report reads them).
     db.programme.findMany({ where: { schoolId, ...(only ? { id: { in: [...only] } } : {}), ...(open ? { archivedAt: null } : {}), ...ranIn(year) }, orderBy: { code: "asc" }, select: { id: true, code: true, name: true, level: true, durationYears: true, months: true, intake: true, departmentId: true, regulator: true, stream: true } }),
@@ -157,14 +158,14 @@ async function programmeTable(schoolId: string, year: number, span: Span, zone: 
   const then = seated.filter((s) => onRolls(s, span));
   const rows = programmes.map((p) => {
     const on = then.filter((s) => s.seat!.programmeId === p.id);
-    const students = on.map((s): CountedStudent => ({ gender: s.gender, category: category.get(s.id) ?? null, feeGroup: feeGroup.get(`${s.id}|${p.id}`) ?? null, yearOfStudy: yearOfStudyIn(s, year, today).year }));
+    const students = on.map((s): CountedStudent => ({ id: s.id, gender: s.gender, category: category.get(s.id) ?? null, feeGroup: feeGroup.get(`${s.id}|${p.id}`) ?? null, yearOfStudy: yearOfStudyIn(s, year, today).year }));
     return { ...p, intake: seatsIn(p, year).seats, enrolled: on.length, admitted: on.filter((s) => s.seat!.entryYear === year).length, students };
   });
   return { rows, notes: { studentsClosedNoDay: seated.filter((s) => s.closedWithNoDay).length } };
 }
 
 /** One student of a programme, as the tables by category and sex count them. */
-type CountedStudent = { gender: string | null; category: RecordedCategory | null; feeGroup: string | null; yearOfStudy: number };
+type CountedStudent = { id: string; gender: string | null; category: RecordedCategory | null; feeGroup: string | null; yearOfStudy: number };
 /** Men, women, transgender students, those whose sex is not on record, and all of them. */
 export const bySex = (xs: readonly { gender: string | null }[]) => {
   const of = (g: string) => xs.filter((x) => x.gender === g).length;
@@ -185,7 +186,7 @@ function oldWords(xs: readonly CountedStudent[]): string {
 }
 
 /** The teachers in service in the span (a year, or a day), each person once. Experience is counted to `asOf`, so a past year's filing reads the same every time it is built. */
-async function facultyTable(schoolId: string, span: Span, asOf: Date, zone: string) {
+export async function facultyTable(schoolId: string, span: Span, asOf: Date, zone: string) {
   const people = (await staffOf(schoolId, ["FACULTY", "HOD", "PRINCIPAL"], zone)).filter((p) => onStaff(p, span));
   return people.map((p) => ({ person: p, name: p.name, designation: p.designation ? said("iqac.designation", p.designation) : inEnglish(ROLE_META[p.role as Role].labelKey), qualification: said("iqac.qualification", p.qualification), experience: round2(p.experienceBeforeYears + yearsHere(p, asOf)), appointment: said("iqac.appointment", p.appointment) }));
 }
@@ -252,7 +253,7 @@ async function cycleOfPaper(schoolId: string, kind: CollegeFilingKind, w: { from
   return (kind === "AQAR" ? cycles.find((c) => holdsYear(c, w)) : undefined) ?? cycles[0] ?? null;
 }
 
-async function paperOf(schoolId: string, kind: CollegeFilingKind, year: number, cycleId: string | null) {
+export async function paperOf(schoolId: string, kind: CollegeFilingKind, year: number, cycleId: string | null) {
   const p = await schoolProfile(schoolId);
   const w = windowOf(year);
   const cycle = await cycleOfPaper(schoolId, kind, w, cycleId);
@@ -304,7 +305,7 @@ function listOfPaper(kind: CollegeFilingKind, college: string, cycle: { framewor
   return kind === "AQAR" ? OLDER_LIST[list] : list;
 }
 
-async function naacContext(paper: Paper, kind: "SSR" | "AQAR"): Promise<NaacPaper> {
+export async function naacContext(paper: Paper, kind: "SSR" | "AQAR"): Promise<NaacPaper> {
   const { p, w, cycle, entered } = paper;
   // The self-study follows the cycle's own list. The yearly report counts by the older one, whose rules NAAC's
   // yearly form still has: the council has not said that it follows the manuals of 2023. Its numbers are the form's (aqar-form.ts).
@@ -324,7 +325,7 @@ async function naacPaper(paper: Paper, kind: "SSR" | "AQAR"): Promise<BuiltFilin
   const { p, year, from, to } = c;
   const { before, metrics, figures, form } = kind === "AQAR" ? await yearlyOrder(c) : await selfStudyOrder(c);
   const seats = await seatSections(c);
-  const doc: FilingDocument = { title: FILING_TITLE[kind], subtitle: `${p.name} · ${kind === "SSR" ? `${from} – ${to}` : yearLabel(year)}`, school: p.name, sections: [institutionSection(c, form), ...before, ...metrics, spendingSection(c), await studentsHelpedSection(c), ...seats, whoIsCountedSection(c), ...partYearSection(c), noteSection(c)], footer: paper.footer };
+  const doc: FilingDocument = { title: FILING_TITLE[kind], subtitle: `${p.name} · ${kind === "SSR" ? `${from} – ${to}` : yearLabel(year)}`, school: p.name, sections: [institutionSection(c, form, kind === "AQAR" ? await gradeOn(c.schoolId, to) : null), ...before, ...metrics, spendingSection(c), await studentsHelpedSection(c), ...seats, whoIsCountedSection(c), ...partYearSection(c), noteSection(c)], footer: paper.footer };
   return { format: "PDF", body: JSON.stringify(doc), figures };
 }
 
@@ -335,7 +336,15 @@ async function selfStudyOrder(c: NaacPaper): Promise<NaacOrder> {
   return { before: [], metrics: metrics.map((x) => x.section), figures: Object.assign({}, ...metrics.map((x) => x.figures)) };
 }
 
-const institutionSection = (c: NaacPaper, form?: AqarFormCode): FilingSection => ({ heading: L.institution, rows: [...profileRows(c.p), [c.kind === "SSR" ? L.window : L.year, c.kind === "SSR" ? `${dayWords(c.from)} – ${dayWords(c.to)}` : yearLabel(c.year)], [L.framework, form ? L.yearly.forms[form] : L.manualOf[c.fw.code]]], ...(c.own ? { paragraphs: [c.kind === "SSR" ? L.ownManual[c.own] : L.ownManualYearly] } : {}) });
+/** The grade in force on the last day of a yearly report's year, from the accreditations the college has entered; null where it has entered none, and the profile's grade stands. */
+async function gradeOn(schoolId: string, day: string): Promise<[string, string][] | null> {
+  const naac = (await accreditationsOf(schoolId, day)).filter((x) => x.body === "NAAC");
+  if (!naac.length) return null;
+  const [held] = naac.filter((x) => (x.fromOn === null || x.fromOn <= day) && x.standing !== "ENDED").sort((a, b) => (b.fromOn ?? "").localeCompare(a.fromOn ?? "") || b.cycleNumber - a.cycleNumber || Number(b.reassessment) - Number(a.reassessment));
+  return [[L.naacGradeOn.replace("{day}", dayWords(day)), held ? or(held.grade) : L.naacNoneOn], ...(held ? [[L.naacValid, or(held.toOn && dayWords(held.toOn))] as [string, string]] : [])];
+}
+
+const institutionSection = (c: NaacPaper, form?: AqarFormCode, grade?: [string, string][] | null): FilingSection => ({ heading: L.institution, rows: [...profileRows(c.p, grade), [c.kind === "SSR" ? L.window : L.year, c.kind === "SSR" ? `${dayWords(c.from)} – ${dayWords(c.to)}` : yearLabel(c.year)], [L.framework, form ? L.yearly.forms[form] : L.manualOf[c.fw.code]]], ...(c.own ? { paragraphs: [c.kind === "SSR" ? L.ownManual[c.own] : L.ownManualYearly] } : {}) });
 
 /** What the coordinator wrote for each described metric of the paper's list. */
 async function writtenFor(c: NaacPaper): Promise<Map<string, string>> {
@@ -637,7 +646,7 @@ const nirfWomenRows = ({ inputs }: Ranking, marks: Marks): CsvRow[] => [
  * The survey and the university's return count the students of the year's session, and the staff in service on the
  * survey's own day, 31 December (today, while that day is still ahead).
  */
-async function surveyDay({ schoolId, year, zone }: Paper): Promise<{ session: Span; day: string }> {
+export async function surveyDay({ schoolId, year, zone }: Pick<Paper, "schoolId" | "year" | "zone">): Promise<{ session: Span; day: string }> {
   const session = (await sessionsOf(schoolId, [year])).get(year)!.session;
   return { session, day: staffDay(year, todayKey(zone)) };
 }
@@ -650,7 +659,7 @@ async function aishePaper(paper: Paper): Promise<BuiltFiling> {
   const { session, day } = await surveyDay(paper);
   const { rows: programmes, notes } = await programmeTable(schoolId, year, session, zone);
   const faculty = await facultyTable(schoolId, daySpan(day), asOf, zone);
-  const nonTeaching = await nonTeachingOn(schoolId, day, zone, faculty);
+  const nonTeaching = (await nonTeachingOn(schoolId, day, zone, faculty)).length;
   const yl = yearLabel(year);
   const [help] = await studentAid(schoolId, [year]);
   const { aisheRows } = await import("./aishe-blocks");
@@ -661,6 +670,7 @@ async function aishePaper(paper: Paper): Promise<BuiltFiling> {
     ...aisheCategoryRows(programmes),
     ...aisheTeacherRows(faculty),
     [L.nonTeaching, L.nonTeaching, L.count, nonTeaching],
+    ...(await aishePostRows(schoolId, day)),
     ...(await aisheScholarshipRows(help!)),
     ...aisheRows(await surveyBlocks(paper, programmes, session, day)),
     ...countedLines([[L.countedStudentsYear, yl], [L.countedTeachersDay, dayWords(day)]], { ...notes, teachersNoJoiningDay: undated(faculty.map((f) => f.person)) }).map(([k, v]) => [L.whoIsCounted, k, "", v]),
@@ -713,6 +723,22 @@ function aisheTeacherRows(faculty: readonly TableTeacher[]): CsvRow[] {
   return Object.entries(by).map(([d, n]) => [L.faculty, d, L.count, n]);
 }
 
+/** The survey's block 6: the posts sanctioned by its day by rank, and the other staff's by group; where the register holds none the sheet says so, never 0. */
+async function aishePostRows(schoolId: string, day: string): Promise<CsvRow[]> {
+  const { ranks, groups } = await (await import("./staff-posts")).postStrengthOn(schoolId, day);
+  if (ranks.length === 0) return [[L.surveyPosts, L.note, "", L.surveyPostsEmpty]];
+  type Counted = { sanctioned: number; filled: number; vacant: number };
+  const line = (name: string, s: Counted): CsvRow => [L.surveyPosts, name, L.surveyPostsCount, `${s.sanctioned} / ${s.filled} / ${s.vacant}`];
+  const teaching = ranks.filter((r) => r.staffKind === "TEACHING");
+  const sum = (key: keyof Counted) => teaching.reduce((a, r) => a + r[key], 0);
+  return [
+    ...teaching.map((r) => line(said("iqac.designation", r.designation), r)),
+    ...(teaching.length ? [line(L.surveyPostsTeaching, { sanctioned: sum("sanctioned"), filled: sum("filled"), vacant: sum("vacant") })] : []),
+    ...groups.map((g) => line(g.group ? L.surveyPostsGroup[g.group as keyof typeof L.surveyPostsGroup] : L.surveyPostsNoGroup, g)),
+    [L.surveyPosts, L.note, "", L.surveyPostsNote],
+  ];
+}
+
 /**
  * The survey asks for each student with a scholarship once, by sex and category; the college's own fee concessions are
  * no scholarship there. The lines by scheme stand beneath and say that they can add up to more.
@@ -731,9 +757,9 @@ async function aisheScholarshipRows(help: AidYear): Promise<CsvRow[]> {
 }
 
 /** The non-teaching staff in service on the day. The quality coordinator is counted here unless they teach; each person once. */
-async function nonTeachingOn(schoolId: string, day: string, zone: string, faculty: readonly TableTeacher[]): Promise<number> {
+export async function nonTeachingOn(schoolId: string, day: string, zone: string, faculty: readonly Pick<TableTeacher, "person">[]): Promise<StaffPerson[]> {
   const teaching = new Set(faculty.map((f) => f.person.userId));
-  return (await staffOf(schoolId, ["ADMIN", "ACCOUNTS", "LIBRARIAN", "WARDEN", "DRIVER", "EXAM_CONTROLLER", "TPO", "IQAC", "SUPPORT"], zone)).filter((x) => onStaff(x, daySpan(day)) && !teaching.has(x.userId)).length;
+  return (await staffOf(schoolId, ["ADMIN", "ACCOUNTS", "LIBRARIAN", "WARDEN", "DRIVER", "EXAM_CONTROLLER", "TPO", "IQAC", "SUPPORT"], zone)).filter((x) => onStaff(x, daySpan(day)) && !teaching.has(x.userId));
 }
 
 async function affiliationPaper(paper: Paper): Promise<BuiltFiling> {
@@ -776,7 +802,7 @@ type DisclosedProgramme = { id: string; departmentId: string; regulator: string;
  *
  * `open`: the page anyone can read is of the programmes open on the day it is published; the filing is of those of its year.
  */
-async function disclosureScope(schoolId: string, year: number, open: boolean) {
+export async function disclosureScope(schoolId: string, year: number, open: boolean) {
   const streams = await streamsOf(schoolId);
   const all: DisclosedProgramme[] = await db.programme.findMany({ where: { schoolId, OR: [{ archivedAt: null }, { archivedAt: { gt: new Date(`${year - 2}-06-01T00:00:00.000Z`) } }] }, select: { id: true, departmentId: true, regulator: true, stream: true, archivedAt: true } });
   // One closed within the year had its last students and their teachers in it.
@@ -800,7 +826,7 @@ type FacultyRow = Awaited<ReturnType<typeof facultyTable>>[number];
  * principal stands in the list whatever department they come from, as the head of the whole college; one who was
  * principal before the span is read by their department like anybody else.
  */
-async function technicalFaculty(schoolId: string, faculty: FacultyRow[], departments: { technical: ReadonlySet<string>; any: ReadonlySet<string> }, span: Span): Promise<{ rows: FacultyRow[]; unplaced: number }> {
+export async function technicalFaculty(schoolId: string, faculty: FacultyRow[], departments: { technical: ReadonlySet<string>; any: ReadonlySet<string> }, span: Span): Promise<{ rows: FacultyRow[]; unplaced: number }> {
   const [headed, links] = await Promise.all([
     db.department.findMany({ where: { schoolId, hodMembershipId: { not: null }, id: { in: [...departments.any] } }, orderBy: { code: "asc" }, select: { id: true, hodMembershipId: true } }),
     db.departmentFaculty.findMany({ where: { schoolId }, select: { membershipId: true, departmentId: true } }),
@@ -812,7 +838,7 @@ async function technicalFaculty(schoolId: string, faculty: FacultyRow[], departm
 }
 
 /**
- * The disclosure's finance section. The audited statement the council asks for is never held here, and the page says so.
+ * The disclosure's finance section. The audited statement the council asks for is not attached to the page, and the page says so.
  * `totals`: a person of the college ticked the yearly totals of its own ledger when publishing. They are of academic
  * years that are over, named as not audited, with no payer, receipt or person; a head with nothing entered reads as not
  * recorded, never as nothing spent.
@@ -830,7 +856,7 @@ async function financeSection(schoolId: string, today: string, totals: boolean):
   return {
     heading: L.financeTotals,
     table: { head: [L.year, L.financeFees, L.financeScholarships, L.financeSalaries, L.financePurchases, L.financeLibrary], rows: years.map((y) => [y.academicYear, entered(y.feesCollectedPaise), entered(y.scholarshipsDisbursedPaise), entered(y.salariesPaise), entered(y.purchasesPaise), library(y)]) },
-    paragraphs: [L.financeBasis, L.financeNotAttached],
+    paragraphs: [L.financeBasis, ...(years.some((y) => y.universityCollectedPaise > 0) ? [L.financeUniversity] : []), L.financeNotAttached],
   };
 }
 
@@ -1209,6 +1235,8 @@ export async function markFiled(ctx: ActiveContext, filingId: string, input: { f
     const f = await tx.collegeFiling.findFirst({ where: { id: filingId, schoolId: desk.schoolId }, select: { id: true, kind: true, status: true, filedOn: true, approvedOn: true, fileId: true } });
     if (!f) throw new AccessError("iqac.refuseNoItem", "NOT_FOUND");
     if (SIGNED_FILINGS.includes(f.kind as CollegeFilingKind) && f.status !== "SIGNED_OFF" && f.status !== "FILED") throw new RuleRefusal("iqac.refuseNotSigned", 409);
+    // The records a signed paper held were opened when it was made again, so it no longer says what the register does.
+    if (f.status === "SIGNED_OFF" && (await outOfDate(desk.schoolId, f.id, tx))) throw new RuleRefusal("iqac.refuseNewerCopy", 409);
     const filedOn = input.filedOn === undefined ? f.filedOn : input.filedOn;
     const approvedOn = input.approvedOn === undefined ? f.approvedOn : input.approvedOn;
     if (filedOn && filedOn > today) throw new RuleRefusal("approvalPoints.refuseFuture", 422, undefined, "filedOn");

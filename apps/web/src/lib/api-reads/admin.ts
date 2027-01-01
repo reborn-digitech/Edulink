@@ -35,6 +35,8 @@ import { listOurPostings } from "@/lib/vacancies";
 import { leaveBalancesFor, leaveDayCounterFor, SCHOOL_STAFF_ROLES } from "@/lib/staff-records";
 import { SCHOOL_ROLES, type SchoolRole } from "@/lib/constants";
 import { isGovernmentInstitution } from "@/lib/staff-leaving";
+import { openGuiding } from "@/lib/open-guiding";
+import { openTeaching, teachingOf } from "@/lib/open-teaching";
 
 /**
  * The admin pages' reads, as functions.
@@ -251,6 +253,8 @@ export async function adminPeople(
   // checked: the office where they study adds or changes their date of birth (decision 0012's amendment to point 32,
   // clause (h)), and the row carries birthdateElsewhere. At a school not checked no row carries it.
   const elsewhere = await birthdateElsewhereRows(ctx.schoolId, members);
+  const staff = members.filter((m) => m.role !== "STUDENT").map((m) => m.id);
+  const [guiding, teaching] = await Promise.all([openGuiding(ctx.schoolId, staff), openTeaching(ctx.schoolId, staff)]);
 
   return {
     members: members.map((m) => ({
@@ -277,6 +281,8 @@ export async function adminPeople(
         : null,
       schoolRecord: m.schoolRecord ? { id: m.schoolRecord.id, destination: m.schoolRecord.destination } : null,
       scheduledDeparture: m.scheduledDeparture ? { leaveOnKey: m.scheduledDeparture.leaveOnKey } : null,
+      ...(guiding.has(m.id) ? { guiding: guiding.get(m.id) } : {}),
+      ...(teaching.has(m.id) ? { teaching: teachingOf(teaching.get(m.id)!) } : {}),
       pendingParentInvites: parentInvites.get(m.id) ?? [],
     })),
     total,

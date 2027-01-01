@@ -36,7 +36,7 @@ const params = (code: string) => ({ params: Promise.resolve({ code }) });
 beforeAll(async () => {
   __resetCookies();
   __setHeaders({});
-  collegeId = (await db.school.create({ data: { name: `ZZ Grade Check ${STAMP}`, slug: `zz-gradecheck-${STAMP}`, code: `ZGC${SUFFIX}`, contactEmail: `zz-gradecheck-${STAMP}@test.invalid`, timezone: "Asia/Kolkata", kind: "COLLEGE", affiliatingUniversity: "ZZ University" }, select: { id: true } })).id;
+  collegeId = (await db.school.create({ data: { name: `ZZ Grade Check ${STAMP}`, slug: `zz-gradecheck-${STAMP}`, code: `ZGC${SUFFIX}`, contactEmail: `zz-gradecheck-${STAMP}@test.invalid`, timezone: "Europe/London", kind: "COLLEGE", affiliatingUniversity: "ZZ University" }, select: { id: true } })).id;
   const user = await db.user.create({ data: { name: "ZZ Grade Student", email: `zz-gradecheck-student-${STAMP}@test.invalid` }, select: { id: true } });
   const student = await db.membership.create({ data: { userId: user.id, schoolId: collegeId, role: "STUDENT", status: "ACTIVE", studentCode: `ZGCS${SUFFIX}` }, select: { id: true } });
   const paper = (code: string, number: number, revoked: boolean) =>
@@ -77,7 +77,7 @@ describe("a grade card checked by its code alone, signed out (A3-journeys-21)", 
 
   it("the exam check finds the paper with no college id: valid, kind, serial and the college, nothing about the student", async () => {
     const result = await checkExamDocument("", CODE);
-    expect(result).toEqual({ valid: true, kind: "GRADE_CARD", serial: "GC/2025–26/0001", schoolName: `ZZ Grade Check ${STAMP}`, issuedAt: expect.any(String), revokedAt: null });
+    expect(result).toEqual({ valid: true, kind: "GRADE_CARD", serial: "GC/2025–26/0001", schoolName: `ZZ Grade Check ${STAMP}`, issuedAt: expect.any(String), revokedAt: null, timeZone: "Europe/London" });
     expect(JSON.stringify(result)).not.toContain("ZZ Grade Student");
     // Typed in lower case with spaces, as a person types it.
     expect((await checkExamDocument(null, ` ${CODE.toLowerCase()} `)).valid).toBe(true);

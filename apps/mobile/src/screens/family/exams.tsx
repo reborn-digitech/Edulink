@@ -11,8 +11,9 @@ import { api } from "@/lib/api";
 import { bytesApi, shareBytes } from "@/lib/download";
 import { unwrap } from "@/lib/query";
 import { useLocale, useT } from "@/lib/i18n";
+import { useZone } from "@/lib/institution";
 import { useTheme } from "@/lib/theme";
-import { Chips, EXAM_KIND, ExamMarksCards, formatDateKey, formatMilli, hhmm, Note, param, Pill, subjectName, Tabs, type ExamKind } from "./shared";
+import { Chips, EXAM_KIND, ExamMarksCards, formatDateKey, formatDayOf, formatMilli, hhmm, Note, param, Pill, subjectName, Tabs, type ExamKind } from "./shared";
 // Vidura pass 2 (17 Oct 2026): "Explain this to me" beside each line of a report card.
 import { ExplainThis } from "../shared/vidura";
 import { useRole } from "@/lib/session";
@@ -35,6 +36,7 @@ export function FamilyExams() {
   usePrivateScreen();
   const t = useT();
   const { locale } = useLocale();
+  const zone = useZone();
   const params = useLocalSearchParams() as Record<string, string | string[] | undefined>;
   const router = useRouter();
   const asked = param(params.cardId) ?? null;
@@ -152,7 +154,7 @@ export function FamilyExams() {
                       <Row
                         key={card.id}
                         title={card.title}
-                        caption={card.publishedAt ? formatDateKey(card.publishedAt.slice(0, 10), locale) : undefined}
+                        caption={card.publishedAt ? formatDayOf(card.publishedAt, locale, zone) : undefined}
                         right={
                           card.overallPercentMilli !== null ? (
                             <Text variant="sm" bold>
@@ -185,6 +187,7 @@ function ReportCardView({ cardId, onBack }: { cardId: string; onBack: () => void
   const role = useRole();
   const th = useTheme();
   const { locale } = useLocale();
+  const zone = useZone();
   const [pdfBusy, setPdfBusy] = useState(false);
   const [pdfError, setPdfError] = useState<string | null>(null);
   const query = useQuery({
@@ -194,7 +197,7 @@ function ReportCardView({ cardId, onBack }: { cardId: string; onBack: () => void
   const c = query.data;
   const share = () => {
     if (!c) return;
-    void Share.share({ title: `${c.title} · ${c.studentName}`, message: cardText(c, t, locale) });
+    void Share.share({ title: `${c.title} · ${c.studentName}`, message: cardText(c, t, locale, zone) });
   };
   const downloadPdf = async () => {
     if (!c) return;
@@ -348,7 +351,7 @@ function ReportCardView({ cardId, onBack }: { cardId: string; onBack: () => void
             </Text>
           ) : null}
           <Text variant="xs" tone="muted">
-            {footer(c, t, locale)}
+            {footer(c, t, locale, zone)}
           </Text>
         </>
       ) : null}
@@ -416,13 +419,13 @@ function scaleText(c: ReportCard, t: Translate): string {
   return `${t("reportView.scaleLine")}: ${bands.map((b) => `${b.label} ≥ ${b.minPercent}%${b.points !== null ? ` (${b.points})` : ""}`).join(" · ")}`;
 }
 
-function footer(c: ReportCard, t: Translate, locale: string): string {
+function footer(c: ReportCard, t: Translate, locale: string, zone: string | undefined): string {
   const by = c.authorName ? `${t("reportView.writtenBy", { name: c.authorName })} ` : "";
-  return by + (c.issuedDateKey ? t("reportView.issuedOn", { date: formatDateKey(c.issuedDateKey, locale) }) : c.publishedAt ? t("reportView.issuedOn", { date: formatDateKey(c.publishedAt.slice(0, 10), locale) }) : t("reportView.notYetIssued"));
+  return by + (c.issuedDateKey ? t("reportView.issuedOn", { date: formatDateKey(c.issuedDateKey, locale) }) : c.publishedAt ? t("reportView.issuedOn", { date: formatDayOf(c.publishedAt, locale, zone) }) : t("reportView.notYetIssued"));
 }
 
 /** The card as plain text for the share sheet — the same lines, top to bottom. */
-function cardText(c: ReportCard, t: Translate, locale: string): string {
+function cardText(c: ReportCard, t: Translate, locale: string, zone: string | undefined): string {
   const layout = c.layout ?? DEFAULT_LAYOUT;
   const subjects = c.subjects ?? [];
   const lines = [
@@ -447,6 +450,6 @@ function cardText(c: ReportCard, t: Translate, locale: string): string {
   const scale = scaleText(c, t);
   if (scale) lines.push("", scale);
   if (layout.footerNote) lines.push(layout.footerNote);
-  lines.push("", footer(c, t, locale));
+  lines.push("", footer(c, t, locale, zone));
   return lines.join("\n");
 }

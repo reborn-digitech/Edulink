@@ -2,6 +2,7 @@ import "server-only";
 import { isCollegeKind } from "@edulink/contracts";
 import { db } from "./db";
 import { AccessError } from "./access-error";
+import { getT } from "./i18n/server";
 import { audit } from "./audit";
 import { recordDeparture, type DepartureInput } from "./school-record";
 import { returnOf, type DepositReturn } from "./deposits";
@@ -12,6 +13,7 @@ import { myStudentConsent } from "./student-consent";
 import type { ActiveContext } from "./session";
 import { isModuleOn } from "./modules";
 import { programmeCompletion } from "./exam-cell-after";
+import { headsShortWords, type HeadShort } from "./academics-credits";
 import { lastSemester } from "./programme-facts";
 import { dateKeyInZone, isDateKey, todayKey } from "./dates";
 import { RuleRefusal } from "./rule-refusal";
@@ -60,14 +62,15 @@ const COMPLETION_KINDS: readonly string[] = ["PROVISIONAL", "COURSE_COMPLETION"]
 
 /**
  * Whether a semester the student has done has no published result of theirs here: a college that began with the
- * platform midway, or took a lateral entrant, has some. The semester they are seated in counts once they have sat it (a
+ * platform midway, or took a lateral entrant, has some. Only courses of the student's own programme say so: an elective out of
+ * another one stands in that one's semester. The semester they are seated in counts once they have sat it (a
  * term they registered its courses in has ended, or they have left); until then its results are only awaited. With no
  * seat, or with nothing here at all of a student who is not in a term now, nothing here can say, so it is true. It is
  * asked only of a student who has reached the programme's last semester: before that the programme is not completed.
  */
 async function earlierTermsMayBeMissing(schoolId: string, studentMembershipId: string): Promise<boolean> {
   const [seat, results, student] = await Promise.all([
-    db.studentProgramme.findFirst({ where: { schoolId, studentMembershipId }, select: { semester: true, programme: { select: { durationYears: true, months: true } } } }),
+    db.studentProgramme.findFirst({ where: { schoolId, studentMembershipId }, select: { semester: true, programmeId: true, programme: { select: { durationYears: true, months: true } } } }),
     db.courseResult.findMany({ where: { schoolId, studentMembershipId, kind: "REGULAR", run: { status: "PUBLISHED" } }, distinct: ["courseId"], select: { courseId: true } }),
     db.membership.findFirstOrThrow({ where: { id: studentMembershipId, schoolId }, select: { leftAt: true, school: { select: { timezone: true } } } }),
   ]);
@@ -76,8 +79,8 @@ async function earlierTermsMayBeMissing(schoolId: string, studentMembershipId: s
   if (seat.semester < lastSemester(seat.programme)) return false;
   const today = todayKey(student.school.timezone);
   const [courses, taken] = await Promise.all([
-    db.course.findMany({ where: { schoolId, id: { in: results.map((r) => r.courseId) } }, select: { semester: true } }),
-    db.courseRegistration.findMany({ where: { schoolId, studentMembershipId, status: "REGISTERED", offering: { course: { semester: seat.semester } } }, select: { term: { select: { endsOn: true } } } }),
+    db.course.findMany({ where: { schoolId, id: { in: results.map((r) => r.courseId) }, scheme: { programmeId: seat.programmeId } }, select: { semester: true } }),
+    db.courseRegistration.findMany({ where: { schoolId, studentMembershipId, status: "REGISTERED", offering: { course: { semester: seat.semester, scheme: { programmeId: seat.programmeId } } } }, select: { term: { select: { endsOn: true } } } }),
   ]);
   const here = new Set(courses.map((c) => c.semester));
   if (here.size === 0 && !taken.some((r) => r.term.endsOn >= today)) return true;
@@ -86,15 +89,15 @@ async function earlierTermsMayBeMissing(schoolId: string, studentMembershipId: s
   return false;
 }
 
-/** Where a paper that says the programme was passed stands. EARLIER_TERMS: short of credits here, or of the scheme's courses where it goes by them (`courses`), and the office may answer for the terms with no result here. */
-export type CompletionState = { state: "FINE" } | { state: "OPEN_PAPERS"; count: number } | { state: "SHORT" | "EARLIER_TERMS"; earned: number; needed: number | "—"; courses: { passed: number; needed: number } | null };
+/** Where a paper that says the programme was passed stands. EARLIER_TERMS: short of credits here, or of the scheme's courses where it goes by them (`courses`), or with the credits earned and one of its heads short (`heads`), and the office may answer for the terms with no result here. */
+export type CompletionState = { state: "FINE" } | { state: "OPEN_PAPERS"; count: number } | { state: "SHORT" | "EARLIER_TERMS"; earned: number; needed: number | "—"; courses: { passed: number; needed: number } | null; heads: HeadShort[] };
 
 export async function completionState(schoolId: string, studentMembershipId: string, kind: string): Promise<CompletionState> {
   if (!COMPLETION_KINDS.includes(kind) || !isCollegeKind(await kindOf(schoolId)) || !(await isModuleOn(schoolId, "EXAMS"))) return { state: "FINE" };
   const done = await programmeCompletion(schoolId, studentMembershipId);
   if (done.openBacklogs > 0) return { state: "OPEN_PAPERS", count: done.openBacklogs };
   if (done.finished) return { state: "FINE" };
-  return { state: (await earlierTermsMayBeMissing(schoolId, studentMembershipId)) ? "EARLIER_TERMS" : "SHORT", earned: done.earned, needed: done.needed ?? "—", courses: done.courses };
+  return { state: (await earlierTermsMayBeMissing(schoolId, studentMembershipId)) ? "EARLIER_TERMS" : "SHORT", earned: done.earned, needed: done.needed ?? "—", courses: done.courses, heads: done.earned >= (done.needed ?? Infinity) ? done.heads : [] };
 }
 
 /**
@@ -111,8 +114,10 @@ export async function assertProgrammeFinished(schoolId: string, studentMembershi
   const at = await completionState(schoolId, studentMembershipId, kind);
   if (at.state === "OPEN_PAPERS") throw new AccessError("certificates.refuseOpenPapers", "FORBIDDEN", { count: at.count });
   if (at.state === "SHORT" && at.courses) throw new AccessError("certificates.refuseNotFinishedCourses", "FORBIDDEN", { ...at.courses });
+  if (at.state === "SHORT" && at.heads.length) throw new AccessError("certificates.refuseHeads", "FORBIDDEN", { heads: headsShortWords(await getT(), at.heads) });
   if (at.state === "SHORT") throw new AccessError("certificates.refuseNotFinished", "FORBIDDEN", { earned: at.earned, needed: at.needed });
   if (at.state === "EARLIER_TERMS" && at.courses && !earlierTermsChecked) throw new RuleRefusal("certificates.refuseEarlierTermsCourses", 422, { ...at.courses }, "earlierTermsChecked");
+  if (at.state === "EARLIER_TERMS" && at.heads.length && !earlierTermsChecked) throw new RuleRefusal("certificates.refuseEarlierTermsHeads", 422, { heads: headsShortWords(await getT(), at.heads) }, "earlierTermsChecked");
   if (at.state === "EARLIER_TERMS" && !earlierTermsChecked) throw new RuleRefusal("certificates.refuseEarlierTerms", 422, { earned: at.earned, needed: at.needed }, "earlierTermsChecked");
   return at.state === "EARLIER_TERMS";
 }

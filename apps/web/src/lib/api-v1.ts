@@ -9,7 +9,7 @@ import { enabledModules, enabledModulesForFamily, institutionKindOf } from "@/li
 import { schoolZone } from "@/lib/school-zone";
 import { institutionKindsForFamily } from "@/lib/family-child";
 import { streamsOf } from "@/lib/streams";
-import { committeeSeatsOf } from "@/lib/committee-members";
+import { committeeSeatsOf, sitsOnGrievances } from "@/lib/committee-members";
 import { myAdminDuties, myDuties } from "@/lib/duties";
 import { featuresFor, hiddenFor, lockedFor } from "@/lib/platform-features";
 import { hasOnceSets } from "@/lib/practice-once";
@@ -300,8 +300,8 @@ export async function meBody(ctx: ActiveContext) {
     duties: await myDuties(ctx),
     // The office's duties (owner-batch-item9): HEAD_PAGES while the head has given this admin the head's pages, or the school has no head.
     adminDuties: await myAdminDuties(ctx),
-    // The internal and the anti-ragging committee, while this person sits on them with a confirmed seat (24 Dec 2026).
-    ...(ctx.schoolId && ctx.membershipId && (COMMITTEE_STAFF_ROLES as readonly string[]).includes(ctx.role ?? "") && isCollegeKind(await institutionKindOf(ctx.schoolId)) ? { committeeSeats: await committeeSeatsOf({ schoolId: ctx.schoolId, membershipId: ctx.membershipId }) } : {}),
+    // The internal and the anti-ragging committee, and the grievance committee, while this person sits on them with a confirmed seat (24 Dec 2026).
+    ...(ctx.schoolId && ctx.membershipId && (COMMITTEE_STAFF_ROLES as readonly string[]).includes(ctx.role ?? "") && isCollegeKind(await institutionKindOf(ctx.schoolId)) ? { committeeSeats: await committeeSeatsOf({ schoolId: ctx.schoolId, membershipId: ctx.membershipId }), grievanceSeat: await sitsOnGrievances({ schoolId: ctx.schoolId, membershipId: ctx.membershipId }) } : {}),
     // The platform features this person may use (15 Oct 2026); the phone hides a feature's tabs and screens by them.
     features: await featuresFor(ctx),
     // Of those, the ones this person reaches only with a plan they do not hold (16 Oct 2026): their doors answer 402 PLAN_REQUIRED.

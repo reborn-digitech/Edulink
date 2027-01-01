@@ -18,11 +18,15 @@ import { requireRole } from "@/lib/tenancy";
 import { institutionKindOf, isModuleOn } from "@/lib/modules";
 import { isCollegeKind } from "@/lib/institution";
 import { hodHome } from "@/lib/academics-homes";
+import { courseHours } from "@/lib/academics-hours";
+import { streamsOf } from "@/lib/streams";
+import { CourseHoursCard } from "@/components/academics/course-hours";
 import { academicsStructure, lectureSubstitutions, listOfferings } from "@/lib/academics";
 import type { HodHome } from "@edulink/contracts";
 import type { Translate } from "@/lib/i18n/dictionary";
 import { getLocale, getT } from "@/lib/i18n/server";
 import { formatDateKey } from "@/lib/dates";
+import { schoolZone } from "@/lib/school-zone";
 import { componentsStateText, mentoringSummaryText, weeksTaughtText } from "@/lib/count-copy";
 import { TableScroll } from "@/components/ui/table-scroll";
 import { DutyCards } from "@/components/college/duty-cards";
@@ -65,7 +69,8 @@ export default async function HodHomePage({ searchParams }: { searchParams: Prom
 
   const departments = home.departments ?? [home.department];
   const nameOf = new Map(departments.length > 1 ? departments.map((d) => [d.id, d.name]) : []);
-  const [s, board] = await Promise.all([academicsStructure(ctx), lectureSubstitutions(ctx)]);
+  const allHours = params.hours === "all";
+  const [s, board, hours, streams] = await Promise.all([academicsStructure(ctx), lectureSubstitutions(ctx), courseHours(ctx, { termId: home.term?.id }), streamsOf(ctx.schoolId)]);
   // One course is changed at a time (`?edit=`), and only one of the head's own departments.
   const edited = home.term && typeof params.edit === "string" && home.offerings.some((o) => o.offeringId === params.edit) ? (await listOfferings(ctx, { termId: home.term.id })).offerings.find((o) => o.id === params.edit) : undefined;
   return (
@@ -128,6 +133,7 @@ export default async function HodHomePage({ searchParams }: { searchParams: Prom
           {home.term ? <OfferingForm t={t} s={s} termId={home.term.id} departmentIds={departments.map((d) => d.id)} /> : null}
         </CardBody>
       </Card>
+      {hours.rows.length ? <CourseHoursCard t={t} hours={hours} streams={streams} all={allHours} other={allHours ? "/hod#hours" : "/hod?hours=all#hours"} /> : null}
       <Card>
         <CardHeader icon={<ScalesIcon weight="duotone" className="size-5" />} title={t("academics.loadTitle")} description={t("academics.loadBody", { min: s.settings.loadMinHours, max: s.settings.loadMaxHours })} />
         <CardBody className="space-y-3">
@@ -145,7 +151,7 @@ export default async function HodHomePage({ searchParams }: { searchParams: Prom
               <TeachersNeeded t={t} ratio={r} />
             </div>
           ))}
-          <TeachersNotes t={t} ratios={home.ratio} />
+          <TeachersNotes t={t} ratios={home.ratio} zone={await schoolZone(ctx.schoolId)} />
         </CardBody>
       </Card>
       <Card>
@@ -200,6 +206,9 @@ export default async function HodHomePage({ searchParams }: { searchParams: Prom
           </Button>
           <Button asChild variant="secondary">
             <Link href="/faculty/mentoring">{t("academics.mentoringTitle")}</Link>
+          </Button>
+          <Button asChild variant="secondary">
+            <Link href="/admin/academics/tracks">{t("academics.tracksTitle")}</Link>
           </Button>
         </CardBody>
       </Card>

@@ -1,7 +1,8 @@
 import "server-only";
-import { FILING_TEXT as L, NBA_PAPER_TEXT as W, NBA_PAPER_TITLE, nbaItem, nbaReportOpen, type NbaFigure } from "@edulink/contracts";
+import { FILING_TEXT as L, LAB_ROOM_KINDS, NBA_PAPER_TEXT as W, NBA_PAPER_TITLE, nbaItem, nbaReportOpen, QUALITY_REVIEW_KIND, type NbaFigure } from "@edulink/contracts";
 import { sessionWords } from "./approval-seats";
-import { attainmentLines } from "./council-filings";
+import { attainmentLines, creditHeadSections } from "./council-filings";
+import { headTablesTaught, type HeadTable } from "./academics-credits";
 import { formatDateKey } from "./dates";
 import { db } from "./db";
 import { citedTitle, onEntry, teachersOn } from "./research-items";
@@ -33,6 +34,8 @@ export type NbaKept = {
   register: { kind: string; title: string; year: number; indexing: string; by: string | null }[];
   activities: { kind: string; title: string; at: string; participants: number }[];
   labs: { name: string; capacity: number }[];
+  /** The credits by head of each scheme taught in the year; absent from a paper made before they were kept. */
+  creditHeads?: HeadTable[];
 };
 
 /** How many years before the report's own the register and the activities are printed for: the Board's tables look back three. */
@@ -59,13 +62,13 @@ export async function keepNba(schoolId: string, programmeId: string, year: numbe
       orderBy: [{ year: "desc" }, { kind: "asc" }, { title: "asc" }, { id: "asc" }],
       select: { kind: true, title: true, year: true, indexing: true, detailJson: true, facultyMembershipId: true, facultyIdsJson: true },
     }),
-    db.activity.findMany({ where: { schoolId, departmentId, at: { gte: yearSpan(year - YEARS_BACK).from, lte: to } }, orderBy: [{ at: "desc" }, { title: "asc" }, { id: "asc" }], select: { kind: true, title: true, at: true, participants: true } }),
+    db.activity.findMany({ where: { schoolId, departmentId, kind: { not: QUALITY_REVIEW_KIND }, at: { gte: yearSpan(year - YEARS_BACK).from, lte: to } }, orderBy: [{ at: "desc" }, { title: "asc" }, { id: "asc" }], select: { kind: true, title: true, at: true, participants: true } }),
   ]);
   const rooms = [...new Set(offerings.flatMap((o) => [o.roomId, ...o.slots.map((s) => s.roomId)]).filter((r): r is string => r !== null))];
-  const [attainment, labs] = await Promise.all([attainmentLines(offerings), db.room.findMany({ where: { schoolId, id: { in: rooms }, kind: "LAB" }, orderBy: { name: "asc" }, select: { name: true, capacity: true } })]);
+  const [attainment, creditHeads, labs] = await Promise.all([attainmentLines(offerings), headTablesTaught(schoolId, [programmeId], { from, to }), db.room.findMany({ where: { schoolId, id: { in: rooms }, kind: { in: LAB_ROOM_KINDS } }, orderBy: { name: "asc" }, select: { name: true, capacity: true } })]);
   const names = new Map((await db.membership.findMany({ where: { schoolId, id: { in: [...new Set(register.flatMap(teachersOn))] } }, select: { id: true, user: { select: { name: true } } } })).map((m) => [m.id, m.user.name]));
   return {
-    kept: { reading, college: { name: profile.name, rows: profileRows(profile) }, attainment, register: register.map((r) => ({ kind: r.kind, title: citedTitle(r.title, r.detailJson), year: r.year, indexing: r.indexing, by: teachersOn(r).flatMap((id) => names.get(id) ?? []).join(", ") || null })), activities, labs },
+    kept: { reading, college: { name: profile.name, rows: profileRows(profile) }, attainment, register: register.map((r) => ({ kind: r.kind, title: citedTitle(r.title, r.detailJson), year: r.year, indexing: r.indexing, by: teachersOn(r).flatMap((id) => names.get(id) ?? []).join(", ") || null })), activities, labs, creditHeads },
     reportId,
   };
 }
@@ -102,6 +105,7 @@ export function nbaPaperOf(kept: NbaKept): { document: FilingDocument; figures: 
     ...typedSection(w, r),
     ...(r.facts?.teachers ?? []).flatMap((y) => teacherSections(w, y)),
     { heading: L.attainment, paragraphs: [L.attainmentNote], table: { head: [L.course, L.programmeName, L.coCount, L.coLevel, L.madeOf, L.poLevels], rows: kept.attainment.map((a) => [a.code, a.name, a.cos, a.coLevel ?? L.notRecorded, a.madeOf, a.pos || L.notRecorded]), wide: 5 } },
+    ...creditHeadSections(kept.creditHeads ?? []),
     { heading: W.register, paragraphs: [W.registerNote], table: { head: [L.year, W.title, W.kind, W.indexedIn, W.who], rows: kept.register.map((x) => [x.year, x.title, said("iqac.researchKind", x.kind), said("iqac.indexing", x.indexing), x.by ?? ""]), wide: 1 } },
     { heading: W.activities, table: { head: [W.day, W.title, W.kind, W.participants], rows: kept.activities.map((x) => [day(x.at), x.title, said("iqac.activityKind", x.kind), x.participants]), wide: 1 } },
     { heading: W.labs, table: { head: [L.lab, W.seatsInRoom], rows: kept.labs.map((x) => [x.name, x.capacity]), wide: 0 } },

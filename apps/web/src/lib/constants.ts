@@ -289,7 +289,7 @@ export const NOTIFICATION_KIND_KEY: Record<NotificationKind, TranslationKey> = {
 /* -------------------------------------------------------------------------- */
 
 /** A grouping for reports, not behaviour: every head is charged the same way. */
-export const FEE_HEAD_KINDS = ["TUITION", "TRANSPORT", "EXAM", "ACTIVITY", "OTHER", "DEVELOPMENT", "LIBRARY", "LABORATORY", "HOSTEL", "MESS", "CAUTION_DEPOSIT"] as const;
+export const FEE_HEAD_KINDS = ["TUITION", "TRANSPORT", "EXAM", "ACTIVITY", "OTHER", "DEVELOPMENT", "LIBRARY", "LABORATORY", "HOSTEL", "MESS", "CAUTION_DEPOSIT", "UNIVERSITY"] as const;
 export type FeeHeadKind = (typeof FEE_HEAD_KINDS)[number];
 
 /** ONLINE is the school's gateway; UPI is the school's own UPI id, confirmed by the office; the rest are taken at the counter. */

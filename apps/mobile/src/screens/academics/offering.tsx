@@ -12,6 +12,7 @@ import { useTheme } from "@/lib/theme";
 import { formatDateKey } from "../family/shared";
 import { Chips, Notice } from "../staff/shared";
 import { CorrectionsCard } from "./corrections";
+import { CourseHoursCard } from "./course-hours";
 import { ATTAINMENT_BASIS_KEY, coverageText, INTERNAL_KIND_KEY, ITEM_KEY } from "./words";
 
 type Tab = "file" | "marks";
@@ -31,13 +32,14 @@ export function OfferingScreen({ offeringId, initialTab = "file" }: { offeringId
   const file = useQuery({ queryKey: ["academics", "file", offeringId], queryFn: async () => courseFileSchema.parse(unwrap(await api().get(`/api/v1/academics/offerings/${offeringId}/course-file`))) });
   const f = file.data;
   return (
-    <Screen title={f ? `${f.courseCode} · ${f.courseName}` : t("academics.offeringTitle")} description={f?.facultyName ?? undefined}>
+    <Screen title={f ? `${f.courseCode} · ${f.courseName}` : t("academics.offeringTitle")} description={[f?.divisionName, f?.facultyName].filter(Boolean).join(" · ") || undefined}>
       <Chips label={t("academics.offeringTitle")} value={tab} onChange={setTab} options={[{ value: "file", label: t("academics.tabCourseFile") }, { value: "marks", label: t("academics.tabInternal") }]} />
       {tab === "file" ? (
         <>
           {file.isPending ? <Loading /> : null}
           {file.isError ? <Failed message={file.error.message} onRetry={() => void file.refetch()} /> : null}
           {f ? <FileView f={f} /> : null}
+          <CourseHoursCard offeringId={offeringId} />
         </>
       ) : (
         <MarksView offeringId={offeringId} />

@@ -11,7 +11,7 @@ import { institutionKindOf, isModuleOn } from "@/lib/modules";
 import { isCollegeKind } from "@/lib/institution";
 import { registrationView } from "@/lib/academics-registration";
 import { getT } from "@/lib/i18n/server";
-import { registerAction } from "../academics/actions";
+import { registerAction, withdrawAction } from "../academics/actions";
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getT())("academics.registrationTitle") };
@@ -32,7 +32,7 @@ export default async function StudentRegistrationPage({ searchParams }: { search
       <Card>
         <CardHeader icon={<ListChecksIcon weight="duotone" className="size-5" />} title={t("academics.chooseCourses")} description={t("academics.chooseCoursesBody")} />
         <CardBody>
-          <RegistrationForm t={t} view={view} action={registerAction} />
+          <RegistrationForm t={t} view={view} action={registerAction} withdraw={withdrawAction} />
         </CardBody>
       </Card>
     </div>

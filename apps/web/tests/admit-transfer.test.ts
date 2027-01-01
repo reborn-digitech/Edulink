@@ -102,7 +102,8 @@ describe("R-67 and R-68: a known pupil's own guardian, and the admission date", 
     // The seat went to the known account, and the father guards it here now, consents stamped as a claim's approval stamps them.
     const m = await db.membership.findUniqueOrThrow({ where: { id: membershipId }, select: { userId: true, joinedAt: true } });
     expect(m.userId).toBe(ids.child);
-    expect(m.joinedAt.toISOString()).toBe(`${joined}T00:00:00.000Z`);
+    // The day admitted, as a moment: that day by the clock of a school anywhere.
+    expect(m.joinedAt.toISOString()).toBe(`${joined}T12:00:00.000Z`);
     const link = await db.guardianship.findUnique({ where: { parentUserId_studentMembershipId: { parentUserId: ids.father, studentMembershipId: membershipId } }, select: { status: true, studentSchoolId: true, consentSharingAt: true, consentNotificationsAt: true } });
     expect(link).toMatchObject({ status: "ACTIVE", studentSchoolId: ids.school });
     expect(link?.consentSharingAt).not.toBeNull();

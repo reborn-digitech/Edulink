@@ -124,6 +124,12 @@ Your menu has no "Messages", so when Vidura cannot answer it offers no button to
 
 ## At a college
 
+### How do I decide students' complaints as a member of the grievance committee?
+
+The office adds you with a last day, and the principal confirms you. From then until your last day "Students' complaints" at `/iqac/grievances/committee` is in your menu, on the web and in the app. It lists the students' complaints but those of harassment and ragging. One that is about you is never listed, nor one whose student has not said yet whom it is about; where the student kept their name back you read "Name withheld".
+
+On a complaint you read the student's words and papers and the college's comments, which are due within fifteen days. Three days before the day of the decision, and once more when it is past, the members who can decide it are told. You can press "Ask the student a question" or "Fix a hearing", which tells the student, the office and the other members of the day. After the hearing use "Enter a hearing that was held" and tick the members who sat. "Make the committee's report" then decides the complaint, within fifteen working days of its filing; it needs at least three members who sat, a student member not counted. While fewer than three can sit on a complaint, the office and the principal decide it and the page tells you so. The student reads the report at once and may appeal within fifteen days. If the student has left the college, send them a copy and then use "Enter that the student has a copy".
+
 ### What does a seat on the Internal Complaints Committee or the anti-ragging committee open?
 
 The office adds a member with a last day and the principal confirms them; you are then told by a notice, which opens `/admin/committees` ("Committees and minutes"). That page shows you your own committee: its members, its meetings and their minutes. Record a meeting with "Date", the "Minutes" file and "Action taken", and press "Save the meeting"; "Change this meeting" puts one right; a new "Minutes" file takes the place of the old one, which is deleted for good, so the page asks first. Only the confirmed members write and read these; the principal also reads the anti-ragging committee's. Your seat closes the day after your last day, or the minute the office marks you as having left.
@@ -136,11 +142,15 @@ The office adds a member with a last day and the principal confirms them; you ar
 
 In the Shalaghar app on your phone, "More", "Cases" opens the same cases with a connection. There you read a case, enter a step or a hearing with a photograph from the camera, take off a person entered by mistake, let a member in, step aside and, where it is yours, decide. Nothing of a case stays on the phone, a step without a signal is refused, and the phone blocks a picture of the screen where it can. A photograph opens in the app and any other paper on the web; the finding, a proposal, an appeal, adding a person, striking out a step and printing are on the web too.
 
+### How do I keep the hostel's safety checks?
+
+Open "Safety register" at `/admin/safety-register` in the menu, or press "Write a hostel check" on the Hostel page. Choose the hostel and the day, say what was checked, and give each fault a line: the fan, the roof, the balcony, the window or the stairs, where it is and what is wrong. Leave the lines empty if nothing was wrong. Once saved, the check opens with more lines, should they not be enough. When a fault is put right, open the check, write the day under "Put right on" and save: the check is done with the last one. A theft, a fire or damage in a hostel goes under "Write an entry". A student who was hurt is written in the incidents, and no student's name belongs in this register.
+
 ### How do I log a squad round and move a boarder?
 
 Open `/hostel/squad` ("Squad, rooms and numbers"): "The anti-ragging squad's rounds, a boarder's move to another bed, and the year's numbers for NAAC criterion 5." At a school the page says "For colleges". Tiles show "Occupancy" ("{occupied} of {beds} beds"), "Boarders in {year}", "Hostel incidents", "Squad rounds" ("{n} found something") and "Late returns". Where the college keeps more than one academic year, press a year above the tiles: a past year shows "Beds held on {day}", 31 December of that year; how many beds there were is not kept. The rounds listed below the tiles are the newest of every year.
 
-1. Under "Anti-ragging squad rounds", choose the "Hostel", set "When" (a day and a time), list the "Squad members", add a "Note", tick "The round found something the committee must take up" if it did, and press "Log the round" ("The round is logged.").
+1. Under "Anti-ragging squad rounds", choose "Where" (a hostel, the campus, the canteen, a bus stop, a private hostel or another place), set "When" (a day and a time), list "Who went", and press "Log a round" ("The round is logged."). If something was found, write it under "What was seen" and tick "The round found something the committee must take up": the office, the principal and the anti-ragging committee are told at once. The note is read by the office, the principal, the anti-ragging committee and whoever wrote it: on a round somebody else logged you see that it found something, not what was written. "Correct" on a round you logged puts a mistake right.
 2. Under "Move a boarder", choose the "Boarder", the "Room" and the "Bed" and press "Move".
 
 A college's hostel keeps a curfew and may allow night-outs, which the "Tonight" page applies at the gate; "Night out" is a kind of leave a boarder can ask for only where the hostel allows it.

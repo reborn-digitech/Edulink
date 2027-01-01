@@ -4,9 +4,11 @@ import Link from "next/link";
 import { BedIcon, ClipboardTextIcon, DoorOpenIcon, ReceiptIcon, UsersIcon, WarningCircleIcon } from "@phosphor-icons/react/ssr";
 import { getT } from "@/lib/i18n/server";
 import { hostelOverview, rollCallSheet } from "@/lib/hostel";
+import { isCollegeKind } from "@/lib/institution";
+import { institutionKindOf } from "@/lib/modules";
 import { Card, CardBody, CardHeader, StatTile } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { SLOT_KEY, WardenFrame, wardenContext } from "@/components/hostel/parts";
+import { doctorLine, SLOT_KEY, WardenFrame, wardenContext } from "@/components/hostel/parts";
 import { ActionForm } from "@/components/ui/action-form";
 import { TextField } from "@/components/ui/field";
 import { todayKey } from "@/lib/dates";
@@ -28,6 +30,7 @@ export default async function HostelHomePage({ searchParams }: { searchParams: P
   const { ok, error } = await searchParams;
   if (!on) return <WardenFrame t={t} on={false} current="home" title={t("modules.hostelName")}>{null}</WardenFrame>;
   const o = await hostelOverview(ctx);
+  const college = isCollegeKind(await institutionKindOf(ctx.schoolId));
   const sheets = await Promise.all(o.hostels.map((h) => rollCallSheet(ctx, h.id, "NIGHT")));
   return (
     <WardenFrame t={t} on current="home" title={t("modules.hostelName")} description={t("hostel.homeIntro")} ok={ok} error={error}>
@@ -54,10 +57,24 @@ export default async function HostelHomePage({ searchParams }: { searchParams: P
                   <Link href={`/hostel/rollcall?hostel=${h.id}&slot=NIGHT`}>{t("hostel.takeRollCall")}</Link>
                 </Button>
               ) : null}
+              {h.doctor ? <p className="basis-full text-sm text-fg">{doctorLine(h.doctor, t)}</p> : college ? <p className="basis-full text-sm text-fg-muted">{t("hostel.doctorNone")}</p> : null}
             </CardBody>
           </Card>
         );
       })}
+      {college && o.hostels.length > 0 ? (
+        <Card>
+          <CardHeader icon={<WarningCircleIcon weight="duotone" className="size-5" />} title={t("safetyRegister.hostelCardTitle")} description={t("safetyRegister.hostelCardBody")} />
+          <CardBody className="flex flex-wrap gap-3">
+            <Button asChild variant="secondary" size="sm">
+              <Link href="/admin/safety-register">{t("safetyRegister.title")}</Link>
+            </Button>
+            <Button asChild variant="secondary" size="sm">
+              <Link href="/admin/safety-register/new?check=1">{t("safetyRegister.writeCheck")}</Link>
+            </Button>
+          </CardBody>
+        </Card>
+      ) : null}
       {ctx.role === "ADMIN" && o.hostels.length > 0 ? (
         // owner-batch-item5 (27 Oct 2026): the office bills the month's mess to the boarders' fee ledgers (billMess), at a school as at a college.
         <Card data-testid="hostel-mess-bill">

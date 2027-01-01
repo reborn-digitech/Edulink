@@ -8,7 +8,9 @@ import { Button, Card, Empty, Failed, Loading, Row, Screen, Text } from "@/compo
 import { api } from "@/lib/api";
 import { unwrap } from "@/lib/query";
 import { useLocale, useT } from "@/lib/i18n";
+import { useZone } from "@/lib/institution";
 import { useTheme } from "@/lib/theme";
+import { formatDayOf } from "../family/shared";
 import { Chips, formatDateKey, shiftMonth, thisMonthKey } from "./shared";
 
 type KindFilter = DecisionKind | "ALL";
@@ -61,6 +63,7 @@ export function StaffDecisions() {
   const router = useRouter();
   const th = useTheme();
   const { locale } = useLocale();
+  const zone = useZone();
   const [kind, setKind] = useState<KindFilter>("ALL");
   const [month, setMonth] = useState<string | null>(null);
   const query = useInfiniteQuery({
@@ -75,7 +78,7 @@ export function StaffDecisions() {
   const remaining = first ? Math.min(PAGE, Math.max(0, first.total - items.length)) : 0;
   const narrowed = kind !== "ALL" || month !== null;
   const monthLabel = month ? formatDateKey(`${month}-01`, locale, { month: "long", year: "numeric" }) : t("decisions.allMonths");
-  const when = (iso: string) => formatDateKey(iso.slice(0, 10), locale, { day: "numeric", month: "short", year: "numeric" });
+  const when = (iso: string) => formatDayOf(iso, locale, zone);
 
   return (
     <Screen title={first && !first.own ? t("decisions.headsTitle") : t("decisions.title")} refreshing={query.isRefetching} onRefresh={() => void query.refetch()}>

@@ -37,8 +37,8 @@ const REASON_KEY: Record<string, TranslationKey> = {
 /** The same words at a college, which has programmes and is not a school. */
 const COLLEGE_REASON_KEY: Record<string, TranslationKey> = { TRANSFERRED: "tc.collegeReasonTransferred", GRADUATED: "tc.collegeReasonGraduated", LEFT: "tc.reasonLeft" };
 
-function monthYear(value: Date): string {
-  return value.toLocaleDateString("en-GB", { month: "short", year: "numeric", timeZone: "UTC" });
+function monthYear(value: Date, timeZone: string): string {
+  return value.toLocaleDateString("en-GB", { month: "short", year: "numeric", timeZone });
 }
 
 export async function RecordView({ record, self }: { record: StudentRecord; self: boolean }) {
@@ -131,8 +131,8 @@ function SchoolBlock({ school, t }: { school: RecordSchool; t: Translate }) {
         title={school.schoolName}
         description={
           <>
-            {monthYear(school.joinedAt)} –{" "}
-            {school.leftAt ? monthYear(school.leftAt) : t("record.now")}
+            {monthYear(school.joinedAt, school.timeZone)} –{" "}
+            {school.leftAt ? monthYear(school.leftAt, school.timeZone) : t("record.now")}
             {/* At a college the number is the year of study, never a grade: its programme says what it is a year of. */}
             {school.programme && <> · {t("record.programmeYear", { programme: school.programme.name, year: school.programme.year })}</>}
             {!college && school.gradeLevel && <> · {t("record.gradeLevel", { level: school.gradeLevel })}</>}

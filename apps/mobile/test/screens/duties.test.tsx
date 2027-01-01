@@ -88,7 +88,7 @@ describe("the anti-ragging register", () => {
     await mountStaff(<AntiRaggingScreen />, "FACULTY", { "GET /api/v1/duties/anti-ragging": () => json(register) }, { me: meAs("FACULTY", { duties: ["ANTI_RAGGING_SQUAD"] }) });
     expect(screen.getByRole("progressbar")).toBeTruthy();
     expect(await screen.findByText(/^ZZ Boys' Hostel · (28|29)\/09\/2026$/)).toBeTruthy();
-    expect(screen.getByText("Filed on 2026-09-20, due by 2026-10-01")).toBeTruthy();
+    expect(screen.getByText("Filed on 20/09/2026, due by 01/10/2026")).toBeTruthy();
     expect(screen.getByText("Open · Overdue")).toBeTruthy();
     expect(screen.getByText("ZZ Principal (Chair)")).toBeTruthy();
   });

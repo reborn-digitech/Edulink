@@ -7,6 +7,7 @@ import { RuleRefusal } from "@/lib/rule-refusal";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { SelectField, TextField } from "@/components/ui/field";
+import { BESIDE_BOX } from "@/components/ui/field-class";
 import { ActionForm } from "@/components/ui/action-form";
 import { day, keyed } from "@/components/iqac/parts";
 import { saveTeachersCountedAction } from "@/app/(app)/iqac/documents/council-actions";
@@ -36,9 +37,9 @@ export async function TeachersCounted({ ctx, t, locale, back, asked }: { ctx: Ac
     <Card id="teachers-counted" data-testid="teachers-counted">
       <CardHeader title={t("iqac.countedTitle")} description={t("iqac.countedIntro")} />
       <CardBody className="space-y-4">
-        <form method="get" action={`${back}#teachers-counted`} className="grid gap-3 sm:grid-cols-4 sm:items-end">
+        <form method="get" action={`${back}#teachers-counted`} className="grid items-start gap-3 sm:grid-cols-4">
           <TextField name="year" type="number" min={2000} max={2100} required label={t("iqac.yearField")} hint={t("iqac.yearHint")} defaultValue={refusal ? asked : view.year} error={refusal ?? undefined} />
-          <Button type="submit" variant="secondary">{t("councilFilings.showButton")}</Button>
+          <Button type="submit" variant="secondary" className={BESIDE_BOX}>{t("councilFilings.showButton")}</Button>
         </form>
         <p className="text-sm font-medium tabular-nums">{t("iqac.countedLine", { year: `${view.year}-${String((view.year + 1) % 100).padStart(2, "0")}`, counted: view.counted, off: view.items.length - view.counted })}</p>
         <ActionForm key={view.year} action={saveTeachersCountedAction} className="space-y-4">
@@ -47,7 +48,7 @@ export async function TeachersCounted({ ctx, t, locale, back, asked }: { ctx: Ac
           {part.length ? rows(part) : <p className="text-sm text-fg-muted">{t("iqac.countedNoPart")}</p>}
           {others.length ? (
             <details open={others.some((i) => i.reason !== null)}>
-              <summary className="inline-flex min-h-11 cursor-pointer items-center text-sm font-medium text-accent-strong">{t("iqac.countedOthers", { count: others.length })}</summary>
+              <summary className="min-h-11 cursor-pointer py-2.5 text-sm font-medium text-accent-strong">{t("iqac.countedOthers", { count: others.length })}</summary>
               {rows(others)}
             </details>
           ) : null}

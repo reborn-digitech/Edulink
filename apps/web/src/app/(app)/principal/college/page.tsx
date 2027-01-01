@@ -29,6 +29,7 @@ import { PageHeader } from "@/components/ui/page-header";
 import { LINK, NUM, TD, TH } from "@/components/module-flash";
 import { getLocale, getT } from "@/lib/i18n/server";
 import { formatDateKey } from "@/lib/dates";
+import { schoolZone } from "@/lib/school-zone";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
 import { TableScroll } from "@/components/ui/table-scroll";
 import { StreamHome } from "@/components/college/stream-home";
@@ -41,7 +42,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 const DAY = { day: "2-digit", month: "2-digit", year: "numeric" } as const;
 
-const APPROVAL_KEY: Record<ApprovalLine["key"] | "correction", TranslationKey> = {
+const APPROVAL_KEY: Record<ApprovalLine["key"] | "correction" | "feesAbove", TranslationKey> = {
   leave: "collegeHub.approvalLeave",
   condonation: "collegeHub.approvalCondonation",
   concession: "collegeHub.approvalConcession",
@@ -52,6 +53,7 @@ const APPROVAL_KEY: Record<ApprovalLine["key"] | "correction", TranslationKey> =
   refundException: "collegeDesks.approvalRefund",
   expulsion: "collegeDesks.approvalExpulsion",
   correction: "collegeHub.approvalCorrection",
+  feesAbove: "collegeHub.approvalFeesAbove",
 };
 
 /**
@@ -66,9 +68,9 @@ export default async function PrincipalCollegePage() {
   const ctx = await requireRole("PRINCIPAL", "ADMIN");
   if (!isCollegeKind(await institutionKindOf(ctx.schoolId))) notFound();
   const [t, locale] = await Promise.all([getT(), getLocale()]);
-  const c = await principalCollege(ctx);
+  const [c, zone] = await Promise.all([principalCollege(ctx), schoolZone(ctx.schoolId)]);
   const money = (p: number) => formatPaise(p, locale);
-  const waiting = [...c.approvals, { key: "correction" as const, count: c.correctionsWaiting, href: "/exam-cell" }].filter((a) => a.count > 0);
+  const waiting = [...c.approvals, { key: "correction" as const, count: c.correctionsWaiting, href: "/exam-cell" }, { key: "feesAbove" as const, count: c.feesAboveWaiting, href: "/accounts/structures" }].filter((a) => a.count > 0);
   const g = c.glance;
 
   return (
@@ -122,6 +124,7 @@ export default async function PrincipalCollegePage() {
               hint={<>
                 {t("collegeHub.feesHint", { demand: money(g.fees.demandPaise), outstanding: money(g.fees.outstandingPaise), defaulters: g.fees.defaulters })}
                 {g.fees.depositsInFees.demandedPaise > 0 ? <span className="block">{t("collegeHub.feesDeposits", { demanded: money(g.fees.depositsInFees.demandedPaise), collected: money(g.fees.depositsInFees.collectedPaise) })}</span> : null}
+                {g.fees.universityInFees.demandedPaise > 0 ? <span className="block">{t("collegeHub.feesUniversity", { demanded: money(g.fees.universityInFees.demandedPaise), collected: money(g.fees.universityInFees.collectedPaise) })}</span> : null}
               </>}
               tone={g.fees.outstandingPaise > 0 ? "warn" : "ok"}
             />
@@ -169,8 +172,8 @@ export default async function PrincipalCollegePage() {
                   <thead>
                     <tr>
                       <th className={TH}>{t("collegeHub.department")}</th>
-                      <th className={TH}>{t("collegeHub.lecturesMarked")}</th>
-                      <th className={TH}>{t("collegeHub.presentPercent")}</th>
+                      <th className={`${TH} text-right`}>{t("collegeHub.lecturesMarked")}</th>
+                      <th className={`${TH} text-right`}>{t("collegeHub.presentPercent")}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -214,8 +217,8 @@ export default async function PrincipalCollegePage() {
                 <thead>
                   <tr>
                     <th className={TH}>{t("collegeHub.department")}</th>
-                    <th className={TH}>{t("collegeHub.passRate")}</th>
-                    <th className={TH}>{t("collegeHub.backlogs")}</th>
+                    <th className={`${TH} text-right`}>{t("collegeHub.passRate")}</th>
+                    <th className={`${TH} text-right`}>{t("collegeHub.backlogs")}</th>
                     <th className={TH}>{t("collegeHub.toppers")}</th>
                   </tr>
                 </thead>
@@ -270,7 +273,7 @@ export default async function PrincipalCollegePage() {
               </li>
             ))}
           </ul>
-          <TeachersNotes t={t} ratios={c.faculty.ratios} />
+          <TeachersNotes t={t} ratios={c.faculty.ratios} zone={zone} />
           {c.faculty.load.length ? (
             <p className="text-fg-muted">{t("collegeHub.loadLine", { over: c.faculty.load.filter((l) => l.state === "OVER").length, under: c.faculty.load.filter((l) => l.state === "UNDER").length, total: c.faculty.load.length })}</p>
           ) : null}
@@ -290,7 +293,7 @@ export default async function PrincipalCollegePage() {
                 {c.governance.committees.map((m) => (
                   <li key={m.id} className="flex justify-between gap-3">
                     <span>{m.name}</span>
-                    <span className="text-fg-muted">{m.meetings[0] ? t("collegeHub.lastMet", { date: formatDateKey(m.meetings[0].at.slice(0, 10), DAY) }) : t("collegeHub.neverMet")}</span>
+                    <span className="text-fg-muted">{m.meetings[0] ? t("collegeHub.lastMet", { date: formatDateKey(m.meetings[0].at, DAY) }) : t("collegeHub.neverMet")}</span>
                   </li>
                 ))}
               </ul>
@@ -331,13 +334,15 @@ export default async function PrincipalCollegePage() {
                 <thead>
                   <tr>
                     <th className={TH}>{t("collegeHub.year")}</th>
-                    <th className={TH}>{t("collegeHub.feesDemanded")}</th>
-                    <th className={TH}>{t("collegeHub.feesFromFamilies")}</th>
-                    <th className={TH}>{t("collegeHub.scholarshipsReceived")}</th>
-                    <th className={TH}>{t("collegeHub.salaries")}</th>
-                    <th className={TH}>{t("collegeHub.purchases")}</th>
-                    <th className={TH}>{t("collegeHub.depositsReceived")}</th>
-                    <th className={TH}>{t("collegeHub.depositsReturned")}</th>
+                    <th className={`${TH} text-right`}>{t("collegeHub.feesDemanded")}</th>
+                    <th className={`${TH} text-right`}>{t("collegeHub.feesFromFamilies")}</th>
+                    <th className={`${TH} text-right`}>{t("collegeHub.scholarshipsReceived")}</th>
+                    <th className={`${TH} text-right`}>{t("collegeHub.salaries")}</th>
+                    <th className={`${TH} text-right`}>{t("collegeHub.purchases")}</th>
+                    <th className={`${TH} text-right`}>{t("collegeHub.depositsReceived")}</th>
+                    <th className={`${TH} text-right`}>{t("collegeHub.depositsReturned")}</th>
+                    <th className={`${TH} text-right`}>{t("collegeHub.universityCollected")}</th>
+                    <th className={`${TH} text-right`}>{t("collegeHub.universityPaidOn")}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -351,6 +356,8 @@ export default async function PrincipalCollegePage() {
                       <td className={NUM}>{money(y.purchasesPaise)}</td>
                       <td className={NUM}>{money(y.depositsReceivedPaise)}</td>
                       <td className={NUM}>{money(y.depositsReturnedPaise)}</td>
+                      <td className={NUM}>{money(y.universityCollectedPaise)}</td>
+                      <td className={NUM}>{money(y.universityPaidOnPaise)}</td>
                     </tr>
                   ))}
                 </tbody>

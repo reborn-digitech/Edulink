@@ -12,6 +12,9 @@ import { useT } from "@/lib/i18n";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
 import { fieldClass } from "@/components/ui/field-class";
 import { recordStaffLeavingAction } from "./actions";
+import { GuidingLine } from "./guiding-line";
+import { TeachingLine } from "./teaching-line";
+import type { OpenTeaching } from "@/lib/open-teaching";
 
 export const STAFF_REASON_KEY: Record<StaffLeavingReason, TranslationKey> = {
   RESIGNED: "people.staffLeavingReasonRESIGNED",
@@ -28,7 +31,7 @@ export const STAFF_REASON_KEY: Record<StaffLeavingReason, TranslationKey> = {
  * is kept, they keep access through it, and it is recorded the morning after. Payroll pays them up to that day. Staff
  * get no certificate, so the form asks for nothing a paper would print.
  */
-export function StaffLeavingPanel({ membershipId, name, government, onClose }: { membershipId: string; name: string; government: boolean; onClose: () => void }) {
+export function StaffLeavingPanel({ membershipId, name, government, guiding, teaching, onClose }: { membershipId: string; name: string; government: boolean; guiding?: { internships: number; projects: number }; teaching?: OpenTeaching; onClose: () => void }) {
   const t = useT();
   const router = useRouter();
   const { toast } = useToast();
@@ -43,6 +46,8 @@ export function StaffLeavingPanel({ membershipId, name, government, onClose }: {
     <div className="w-full rounded-[var(--radius-md)] border border-border bg-surface-muted p-3">
       <p className="text-sm font-semibold text-fg">{t("people.staffLeavingTitle", { name })}</p>
       <p className="mt-1 text-xs leading-relaxed text-fg-muted">{t("people.staffLeavingBody")}{government ? "" : ` ${t("people.staffLeavingFullPay")}`}</p>
+      {guiding ? <GuidingLine guiding={guiding} /> : null}
+      {teaching ? <TeachingLine teaching={teaching} /> : null}
 
       <div className="mt-3 flex flex-wrap gap-2">
         <label className="min-w-[10rem] flex-1">

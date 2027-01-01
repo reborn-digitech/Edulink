@@ -5,12 +5,12 @@ import { requireRole } from "@/lib/tenancy";
 import { institutionKindOf, isModuleOn } from "@/lib/modules";
 import { libraryTable, listEResources, tableYears } from "@/lib/college-campus";
 import { getLocale, getT } from "@/lib/i18n/server";
-import { PageHeader } from "@/components/ui/page-header";
+import { DeskFrame, viewerOf } from "@/components/library/desk";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { SelectField, TextAreaField, TextField } from "@/components/ui/field";
 import { ModuleOff } from "@/components/module-off";
-import { Flash, Hidden, NotCollege, Table } from "@/components/college-office/parts";
+import { Hidden, NotCollege, Table } from "@/components/college-office/parts";
 import { LibraryTiles, YearChips } from "@/components/college-office/year-tables";
 import { eResourceAction, isbnImportAction } from "../../accounts/actions";
 import { ActionForm } from "@/components/ui/action-form";
@@ -26,19 +26,17 @@ export async function generateMetadata(): Promise<Metadata> {
  * and the year's criterion-4 numbers.
  */
 export default async function LibraryCollegePage({ searchParams }: { searchParams: Promise<{ ok?: string; error?: string; year?: string }> }) {
-  const ctx = await requireRole("LIBRARIAN", "ADMIN", "PRINCIPAL");
+  const ctx = await requireRole("LIBRARIAN", "ADMIN", "PRINCIPAL", "IQAC");
   const [t, locale, kind] = await Promise.all([getT(), getLocale(), institutionKindOf(ctx.schoolId)]);
   const sp = await searchParams;
   if (!isCollegeKind(kind ?? "SCHOOL")) return <NotCollege t={t} />;
   if (!(await isModuleOn(ctx.schoolId, "LIBRARY"))) return <ModuleOff page module="LIBRARY" t={t} college />;
   const years = await tableYears(ctx.schoolId);
   const [eres, lt] = await Promise.all([listEResources(ctx), libraryTable(ctx.schoolId, years.find((y) => y === sp.year))]);
-  const write = ctx.role !== "PRINCIPAL";
+  const write = ctx.role === "LIBRARIAN" || ctx.role === "ADMIN";
   const back = "/library/college";
   return (
-    <div className="space-y-6">
-      <PageHeader title={t("collegeOffice.libraryTitle")} description={t("collegeOffice.libraryIntro")} />
-      <Flash ok={sp.ok} error={sp.error} />
+    <DeskFrame viewer={viewerOf(ctx.role, kind)} t={t} on current="college" title={t("collegeOffice.libraryTitle")} description={t(write ? "collegeOffice.libraryIntro" : "library.yearIntro")} ok={sp.ok} error={sp.error}>
       <YearChips years={years} current={lt.academicYear} base={back} t={t} />
       <LibraryTiles lt={lt} t={t} locale={locale} />
       <Card>
@@ -84,6 +82,6 @@ export default async function LibraryCollegePage({ searchParams }: { searchParam
           </CardBody>
         </Card>
       ) : null}
-    </div>
+    </DeskFrame>
   );
 }

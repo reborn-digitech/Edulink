@@ -98,9 +98,9 @@ export const feeGatewaySaveSchema = z.object({
 /* Heads                                                                   */
 /* ---------------------------------------------------------------------- */
 
-export const feeHeadSchema = z.object({ id: z.string(), name: z.string(), code: z.string(), kind: feeHeadKindSchema, sortOrder: z.number().int(), retiredAt: isoOrNull, inUse: z.boolean() });
+export const feeHeadSchema = z.object({ id: z.string(), name: z.string(), code: z.string(), kind: feeHeadKindSchema, sortOrder: z.number().int(), retiredAt: isoOrNull, inUse: z.boolean(), /** The money is the university's (a kind of its own at a college); `kind` then reads OTHER, as a phone reads that list strictly. */ forUniversity: z.boolean().optional() });
 export const feeHeadsSchema = z.object({ heads: z.array(feeHeadSchema) });
-export const feeHeadSaveSchema = z.object({ id: id.optional(), name: trimmed(2, 60), code: trimmed(2, 8), kind: feeHeadKindSchema.default("OTHER"), sortOrder: z.number().int().min(0).max(999).optional() });
+export const feeHeadSaveSchema = z.object({ id: id.optional(), name: trimmed(2, 60), code: trimmed(2, 8), kind: feeHeadKindSchema.default("OTHER"), forUniversity: z.boolean().optional(), sortOrder: z.number().int().min(0).max(999).optional() });
 export const feeHeadSavedSchema = z.object({ id: z.string() });
 export const feeHeadRetireSchema = z.object({ restore: z.boolean().optional() });
 
@@ -216,7 +216,7 @@ export const feePupilLedgerSchema = z.object({
   plan: z.object({ structureId: z.string(), structureName: z.string() }).nullable(),
   demands: z.array(feeDemandRowSchema),
   concessions: z.array(
-    z.object({ id: z.string(), headId: z.string().nullable(), headName: z.string().nullable(), kind: z.string(), value: z.number().int(), reason: z.string(), grantedBy: z.string(), createdAt: iso, revokedAt: isoOrNull }),
+    z.object({ id: z.string(), headId: z.string().nullable(), headName: z.string().nullable(), kind: z.string(), value: z.number().int(), reason: z.string(), grantedBy: z.string(), createdAt: iso, revokedAt: isoOrNull, /** PENDING while a college's principal has yet to decide it, REFUSED once they said no: neither comes off anything. */ approvalStatus: z.string().optional() }),
   ),
   payments: z.array(
     z.object({

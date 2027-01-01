@@ -8,6 +8,7 @@ import { unwrap } from "@/lib/query";
 import { useT } from "@/lib/i18n";
 import { usePrivateScreen } from "@/lib/private-screen";
 import { Pill } from "../family/shared";
+import { WaitingEntries } from "./waiting-entries";
 import { ModuleOffScreen, useModuleOn } from "@/screens/shared/desk";
 
 /**
@@ -17,7 +18,8 @@ import { ModuleOffScreen, useModuleOn } from "@/screens/shared/desk";
  * NET/SET, years, the API score, publications and FDPs — and the
  * student-to-teacher ratio. The PAN is never here (the server sends its
  * last four to the office alone, and the phone does not draw them). The
- * office writes a record on the web.
+ * office writes a record on the web; what the teachers entered themselves is
+ * confirmed or sent back here too, page by page (waiting-entries.tsx).
  */
 export function FacultyRecordsScreen() {
   // No screenshots while it is up (A3-S-12): teachers' records.
@@ -39,6 +41,7 @@ export function FacultyRecordsScreen() {
           {t("iqac.ratioLine", { students: d.ratio.students, fullTime: d.ratio.fullTime })}
         </Text>
       ) : null}
+      <WaitingEntries />
       {d?.recordsDiffer?.length ? (
         <Card>
           <Text bold>{t("iqac.recordsDifferTitle")}</Text>

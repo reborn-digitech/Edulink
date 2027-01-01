@@ -53,9 +53,9 @@ export const answeredAbout = (a: About): boolean => a.none || a.ids.length > 0;
  * "Is it about one of these people?" Whoever is ticked is shut out before anybody is told, so an answer is asked for:
  * somebody of the list, or none of them. With the principal ticked the form names the Local Committee, and with everybody
  * who could read the complaint ticked, where to go outside the college. `wanted`: something is written already, so a
- * question without its answer is said to be what keeps it from going.
+ * question without its answer is said to be what keeps it from going. An ordinary complaint takes no typed name.
  */
-export function AboutFields({ kind, people, value, onChange, wanted, s }: { kind: OwnKind; people: ComplaintPerson[]; value: About; onChange: (a: About) => void; wanted: boolean; s: Say }) {
+export function AboutFields({ kind, people, value, onChange, wanted, s }: { kind: OwnKind | "ORDINARY"; people: readonly ComplaintPerson[]; value: About; onChange: (a: About) => void; wanted: boolean; s: Say }) {
   const { t } = s;
   const th = useTheme();
   const readers = people.filter((p) => p.reads);
@@ -78,7 +78,7 @@ export function AboutFields({ kind, people, value, onChange, wanted, s }: { kind
       />
       {wanted && !answeredAbout(value) ? <Told tone="danger">{t("voiceCase.refuseAbout")}</Told> : null}
       {nobodyReads || nobodyLeft ? <Told tone="warn">{s.word(`voiceCase.${nobodyReads ? "nobodyReads" : "everybodyNamed"}.${kind}`)}</Told> : principal ? <Told tone="warn">{t("voiceCase.principalNamed")}</Told> : null}
-      <Field label={t("voiceCase.namesField")} hint={t("voiceCase.namesHint")} value={value.names} onChangeText={(names) => onChange({ ...value, names })} multiline maxLength={2400} error={namesWrong(value) ? t("voiceCase.refuseNames") : null} />
+      {kind === "ORDINARY" ? null : <Field label={t("voiceCase.namesField")} hint={t("voiceCase.namesHint")} value={value.names} onChangeText={(names) => onChange({ ...value, names })} multiline maxLength={2400} error={namesWrong(value) ? t("voiceCase.refuseNames") : null} />}
     </View>
   );
 }

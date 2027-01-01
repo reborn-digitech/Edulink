@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ tag: stri
 
 /** One asset: its facts and worth, what happened to it, and (for the admin) what can happen next. */
 export default async function AssetPage({ params, searchParams }: { params: Promise<{ tag: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  const { ctx, t, locale, on, canEdit } = await inventoryGate();
+  const { ctx, t, locale, on, zone, canEdit } = await inventoryGate(true);
   if (!on) return <ModuleOff page module="INVENTORY" t={t} />;
   const tag = decodeURIComponent((await params).tag);
   const sp = await searchParams;
@@ -35,7 +35,7 @@ export default async function AssetPage({ params, searchParams }: { params: Prom
     if (error instanceof AccessError) notFound();
     throw error;
   }
-  const setup = await inventorySetup(ctx);
+  const setup = canEdit ? await inventorySetup(ctx) : { staff: [] };
   const a = detail.asset;
   const day = (k: string | null) => (k ? formatDateKey(k, { day: "numeric", month: "short", year: "numeric" }, locale) : "—");
   const facts: [string, string][] = [
@@ -50,7 +50,7 @@ export default async function AssetPage({ params, searchParams }: { params: Prom
     [t("inventory.fieldMethod"), `${t(`inventory.method${a.method}`)} · ${(a.rateBp / 100).toFixed(2)}%`],
     [t("inventory.colDepreciation"), formatPaise(a.accumulatedPaise, locale, { always: true })],
     [t("inventory.colBookValue"), formatPaise(a.bookValuePaise, locale, { always: true })],
-    [t("inventory.lastAudited"), a.lastAuditedAt ? formatInZone(new Date(a.lastAuditedAt), "Asia/Kolkata", { day: "numeric", month: "short", year: "numeric" }, locale) : "—"],
+    [t("inventory.lastAudited"), a.lastAuditedAt ? formatInZone(new Date(a.lastAuditedAt), zone, { day: "numeric", month: "short", year: "numeric" }, locale) : "—"],
   ];
   const disposed = a.status === "DISPOSED";
   return (
@@ -136,7 +136,7 @@ export default async function AssetPage({ params, searchParams }: { params: Prom
             {detail.events.map((e) => (
               <li key={e.id} className="py-2 text-sm">
                 <span className="font-medium text-fg">{t(`inventory.event${e.kind}`)}</span>
-                <span className="text-fg-muted"> · {formatInZone(new Date(e.at), "Asia/Kolkata", { day: "numeric", month: "short", year: "numeric" }, locale)} · {e.byName}</span>
+                <span className="text-fg-muted"> · {formatInZone(new Date(e.at), zone, { day: "numeric", month: "short", year: "numeric" }, locale)} · {e.byName}</span>
                 {e.note ? <span className="block text-xs text-fg-muted">{e.note}</span> : null}
               </li>
             ))}

@@ -50,7 +50,7 @@ export function CaseSteps({ c, s }: { c: CaseDetail; s: Say }) {
                 ) : null}
                 {mayStrike(step) ? (
                   <details>
-                    <summary className="inline-flex min-h-11 cursor-pointer items-center text-fg-muted underline">{t("casePages.strike")}</summary>
+                    <summary className="min-h-11 cursor-pointer py-2.5 text-fg-muted underline">{t("casePages.strike")}</summary>
                     <ActionForm action={strikeAction} className="space-y-3 pb-2">
                       <input type="hidden" name="caseId" value={c.id} />
                       <input type="hidden" name="stepId" value={step.id} />

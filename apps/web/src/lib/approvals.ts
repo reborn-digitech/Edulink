@@ -25,10 +25,11 @@ import type { Role } from "./constants";
 import { toCsv } from "./csv";
 import { todayKey } from "./dates";
 import { db } from "./db";
+import { apprenticeshipLine } from "./aicte-typed";
 import type { ExportFile } from "./export-file";
 import { takeOwnUpload } from "./fresh-file";
 import type { Translate, TranslationKey } from "./i18n/dictionary";
-import { getT } from "./i18n/server";
+import { getLocale, getT } from "./i18n/server";
 import { yearEnd } from "./iqac-facts/context";
 import { seatYears } from "./iqac-facts/seats";
 import { RuleRefusal } from "./rule-refusal";
@@ -212,6 +213,7 @@ export async function approvals(ctx: ActiveContext, asked: Asked = {}): Promise<
     running.sort((a, b) => a.endsOn!.localeCompare(b.endsOn!));
   }
   const list = found(letters, asked, t);
+  const apprenticeship = await apprenticeshipLine(desk.schoolId, t, await getLocale());
   const given = (body: ApprovalBody) => letters.some((l) => l.body === body && l.state === "GRANTED");
   const place = (l: Letter) => APPROVAL_BODIES.indexOf(l.body as ApprovalBody);
   return {
@@ -224,6 +226,7 @@ export async function approvals(ctx: ActiveContext, asked: Asked = {}): Promise<
     lettersFound: list.length,
     typed: { aicte: given("AICTE") ? null : college.aicte, ugc: given("UGC") ? null : college.ugc },
     canWrite: WRITE.includes(desk.role),
+    apprenticeship,
   };
 }
 

@@ -3,7 +3,7 @@ import { View } from "react-native";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { studentTrainingsSchema, trainingAttendanceResultSchema, trainingDetailSchema, trainingListSchema, trainingSummarySchema, type SoftSkill, type TrainingSummary } from "@edulink/contracts";
 import type { TranslationKey } from "@edulink/i18n";
-import { Button, Card, Empty, Failed, Loading, Row, Screen, Text } from "@/components";
+import { Button, Card, Empty, Failed, Loading, PageTurner, Row, Screen, Text } from "@/components";
 import { api } from "@/lib/api";
 import { unwrap } from "@/lib/query";
 import { useT } from "@/lib/i18n";
@@ -85,10 +85,11 @@ function StudentTrainings() {
 function CellTrainings() {
   const t = useT();
   const [open, setOpen] = useState<string | null>(null);
-  const query = useQuery({ queryKey: ["trainings", "cell"], queryFn: async () => trainingListSchema.parse(unwrap(await api().get("/api/v1/placement/trainings"))) });
+  const [page, setPage] = useState(1);
+  const query = useQuery({ queryKey: page === 1 ? ["trainings", "cell"] : ["trainings", "cell", page], queryFn: async () => trainingListSchema.parse(unwrap(await api().get(page === 1 ? "/api/v1/placement/trainings" : `/api/v1/placement/trainings?page=${page}`))) });
   const d = query.data;
   return (
-    <Screen title={t("softSkills.title")} description={d ? t("softSkills.tileOpen", { count: d.trainings.filter((x) => x.status === "OPEN").length }) : undefined} refreshing={query.isRefetching} onRefresh={() => void query.refetch()}>
+    <Screen title={t("softSkills.title")} description={d ? t("softSkills.tileOpen", { count: d.open ?? d.trainings.filter((x) => x.status === "OPEN").length }) : undefined} refreshing={query.isRefetching} onRefresh={() => void query.refetch()}>
       {query.isPending ? <Loading /> : null}
       {query.isError ? <Failed error={query.error} onRetry={() => void query.refetch()} /> : null}
       {d ? <Text bold>{`${t("softSkills.tileCompleted")}: ${d.studentsCompleted}`}</Text> : null}
@@ -99,6 +100,7 @@ function CellTrainings() {
           {open === x.id ? <TrainingMarks trainingId={x.id} /> : null}
         </Card>
       ))}
+      <PageTurner paging={d?.paging} onPage={setPage} />
     </Screen>
   );
 }

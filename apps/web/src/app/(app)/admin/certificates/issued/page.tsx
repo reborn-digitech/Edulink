@@ -11,6 +11,7 @@ import { EmptyState } from "@/components/ui/states";
 import { PageHeader } from "@/components/ui/page-header";
 import { PersonLink } from "@/components/person-link";
 import { getT } from "@/lib/i18n/server";
+import { schoolZone } from "@/lib/school-zone";
 import { certificateNameLabel } from "@/lib/certificate-names";
 import { CERTIFICATE_KIND_KEY } from "@/components/certificates/labels";
 import { TableScroll } from "@/components/ui/table-scroll";
@@ -27,7 +28,7 @@ export default async function IssuedCertificatesPage({ searchParams }: { searchP
   const t = await getT();
   const { membershipId: requested } = await searchParams;
   const membershipId = requested && CUID.test(requested) ? requested : undefined;
-  const { items } = await listCertificates(ctx, membershipId);
+  const [{ items }, zone] = await Promise.all([listCertificates(ctx, membershipId), schoolZone(ctx.schoolId)]);
   const pupilName = membershipId ? items[0]?.studentName : undefined;
 
   return (
@@ -84,7 +85,7 @@ export default async function IssuedCertificatesPage({ searchParams }: { searchP
                         <PersonLink membershipId={item.studentMembershipId} name={item.studentName} className="font-medium text-fg" />
                       </td>
                       <td className="py-2 pr-3 whitespace-nowrap text-fg-muted">
-                        {formatDate(new Date(item.issuedAt))}
+                        {formatDate(new Date(item.issuedAt), zone)}
                         {item.revokedAt && (
                           <Badge tone="danger" size="sm" className="ml-2">
                             {t("certificates.revoke")}

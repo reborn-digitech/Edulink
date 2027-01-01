@@ -33,7 +33,7 @@ export function Button({
       disabled={off}
       hitSlop={4}
       style={({ pressed }) => [
-        { minHeight: t.tap, paddingHorizontal: t.space[5], borderRadius: t.radius.md, backgroundColor: bg, alignItems: "center", justifyContent: "center", flexDirection: "row", gap: t.space[2], opacity: off ? 0.6 : pressed ? 0.85 : 1 },
+        { minHeight: t.tap, paddingHorizontal: t.space[5], paddingVertical: t.space[2], borderRadius: t.radius.md, backgroundColor: bg, alignItems: "center", justifyContent: "center", flexDirection: "row", gap: t.space[2], opacity: off ? 0.6 : pressed ? 0.85 : 1 },
         variant === "secondary" ? { borderWidth: 1, borderColor: t.border } : null,
         style,
       ]}
@@ -44,7 +44,7 @@ export function Button({
       }}
     >
       {busy ? <ActivityIndicator color={fg} /> : icon ? <View>{icon}</View> : null}
-      <Text variant="base" bold style={{ color: fg }}>
+      <Text variant="base" bold style={{ color: fg, textAlign: "center", flexShrink: 1 }}>
         {label}
       </Text>
     </Pressable>

@@ -49,7 +49,7 @@ export function Notice({ children, tone = "warn", title }: { children: React.Rea
 export function Folded({ title, intro, children, id }: { title: string; intro?: string; children: React.ReactNode; id?: string }) {
   return (
     <details id={id} className="rounded-[var(--radius-md)] border border-border">
-      <summary className="flex min-h-11 cursor-pointer items-center px-3 py-2 text-sm font-medium text-fg">{title}</summary>
+      <summary className="min-h-11 cursor-pointer px-3 py-2.5 text-sm font-medium text-fg">{title}</summary>
       <div className="space-y-4 border-t border-border px-3 py-4">
         {intro ? <p className="text-sm text-fg-muted">{intro}</p> : null}
         {children}

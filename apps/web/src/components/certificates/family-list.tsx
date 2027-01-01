@@ -8,7 +8,7 @@ import { EmptyState } from "@/components/ui/states";
 import { getT } from "@/lib/i18n/server";
 import { CERTIFICATE_KIND_KEY } from "./labels";
 
-type Item = { id: string; kind: CertificateKind; serial: string; title: string; studentName: string; issuedAt: string; revokedAt: string | null };
+type Item = { id: string; studentMembershipId?: string; kind: CertificateKind; serial: string; title: string; studentName: string; issuedAt: string; revokedAt: string | null };
 
 /**
  * The family's certificates: one line each, with the document to open and
@@ -17,7 +17,7 @@ type Item = { id: string; kind: CertificateKind; serial: string; title: string; 
  * the school no longer stands behind it. `showPupil` names the child for a
  * guardian with more than one.
  */
-export async function FamilyCertificateList({ items, showPupil, from, pdfOnly = false }: { items: Item[]; showPupil: boolean; from: string; /** A former pupil reads the PDF only: the certificate page is not theirs to open (G-6). */ pdfOnly?: boolean }) {
+export async function FamilyCertificateList({ items, showPupil, from, zone, zones, pdfOnly = false }: { items: Item[]; showPupil: boolean; from: string; /** The school's, whose day a paper is of. */ zone: string; /** By pupil, for a guardian whose children study at more than one. */ zones?: Map<string, string>; /** A former pupil reads the PDF only: the certificate page is not theirs to open (G-6). */ pdfOnly?: boolean }) {
   const t = await getT();
   if (items.length === 0) {
     return <EmptyState className="border-0 bg-transparent py-6" icon={<CertificateIcon weight="duotone" className="size-6" />} title={t("certificates.noMine")} description={t("certificates.noMineBody")} />;
@@ -37,7 +37,7 @@ export async function FamilyCertificateList({ items, showPupil, from, pdfOnly = 
               )}
             </p>
             <p className="mt-0.5 text-xs text-fg-muted">
-              {[showPupil ? item.studentName : null, t(CERTIFICATE_KIND_KEY[item.kind]), `${t("certificates.serial")} ${item.serial}`, t("certificates.issuedOn", { date: formatDate(new Date(item.issuedAt)) })].filter(Boolean).join(" · ")}
+              {[showPupil ? item.studentName : null, t(CERTIFICATE_KIND_KEY[item.kind]), `${t("certificates.serial")} ${item.serial}`, t("certificates.issuedOn", { date: formatDate(new Date(item.issuedAt), zones?.get(item.studentMembershipId ?? "") ?? zone) })].filter(Boolean).join(" · ")}
             </p>
           </div>
           <span className="flex shrink-0 flex-wrap items-center gap-3">

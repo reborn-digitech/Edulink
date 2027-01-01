@@ -355,7 +355,7 @@ describe("EXAM-10: nobody excuses a law student below 65 in the subject or 70 ov
     await expect(addSingleClass(ctx, { offeringId: id["DSA@A"]!, dateKey: TODAY, startMinute: 1000, endMinute: 1060, classKind: "MOOT_COURT" })).rejects.toMatchObject({ key: "academics.refuseSingleNotLaw" });
     await expect(addSingleClass(ctx, { offeringId: id.CONT!, dateKey: day(90), startMinute: 1000, endMinute: 1060, classKind: "TRAINING_DAY" })).rejects.toMatchObject({ key: "academics.refuseSingleOutsideTerm" });
     await expect(addSingleClass(await as("standin", "FACULTY"), { offeringId: id.CONT!, dateKey: TODAY, startMinute: 700, endMinute: 760, classKind: "TRAINING_DAY" })).rejects.toMatchObject({ key: "academics.refuseNotYours" });
-    expect(await singleClassesOf(await as("faculty", "FACULTY"), id.CONT!)).toMatchObject({ law: true, canAdd: true, items: [{ lectureId: moot, marked: 1 }] });
+    expect(await singleClassesOf(await as("faculty", "FACULTY"), id.CONT!)).toMatchObject({ law: true, canAdd: true, items: expect.arrayContaining([expect.objectContaining({ lectureId: moot, marked: 1, added: true })]) });
     const offering = await shown(OfferingPage({ params: Promise.resolve({ offeringId: id.CONT! }), searchParams: Promise.resolve({ tab: "attendance" }) }));
     expect(offering).toContain("The Bar Council counts these with the lectures.");
     expect(offering).toMatch(/Moot court \S.*1 of 2.*Take off the register/);
@@ -366,6 +366,8 @@ describe("EXAM-10: nobody excuses a law student below 65 in the subject or 70 ov
     expect(await marksRead(db as never, m.lawyer!, id.term!)).not.toBe(before);
     expect(await rowOf("lawyer", "CONT")).toMatchObject({ held: 100, attended: 66 });
     const lecture = await db.lecture.findFirstOrThrow({ where: { offeringId: id.CONT!, kind: "LECTURE" }, select: { id: true } });
+    // An hour of the timetable carries its slot; any class without one was added by hand, and may go (29 December 2026).
+    await db.lecture.update({ where: { id: lecture.id }, data: { slotId: "zz-hour" } });
     await expect(removeSingleClass(await as("faculty", "FACULTY"), lecture.id)).rejects.toMatchObject({ key: "academics.refuseNotSingle" });
   });
 

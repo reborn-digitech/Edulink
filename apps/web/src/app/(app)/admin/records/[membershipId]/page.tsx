@@ -17,11 +17,12 @@ import { IdCardPanel } from "./id-card-panel";
 // R-70 and R-69 (10 Oct 2026): the previous schools' papers and the copy from the previous school's record.
 import { PreviousSchoolsPanel } from "@/components/previous-schools-panel";
 import { RecordCopyPanel } from "@/components/record-copy-panel";
-import { previousSchoolsFor } from "@/lib/previous-schools";
+import { previousSchoolZones, previousSchoolsFor } from "@/lib/previous-schools";
 import { recordCopyPreview } from "@/lib/record-copy";
 import { CollegeNumbersCard } from "@/components/college-numbers";
 import { CollegeNumbersForm } from "@/components/college-numbers-form";
 import { getLocale, getT } from "@/lib/i18n/server";
+import { schoolZone } from "@/lib/school-zone";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -41,7 +42,7 @@ export default async function OfficePupilRecordPage({ params }: { params: Promis
   }
   const fieldLabel = (f: string) => t(`pupilRecord.${f}` as TranslationKey);
   // R-70, R-69: read under the roll clause; empty and null for a pupil with no leaving certificate elsewhere.
-  const [previous, copyPreview] = await Promise.all([previousSchoolsFor(ctx, membershipId).catch(() => null), recordCopyPreview(ctx, membershipId).catch(() => null)]);
+  const [previous, copyPreview, zone] = await Promise.all([previousSchoolsFor(ctx, membershipId).catch(() => null), recordCopyPreview(ctx, membershipId).catch(() => null), schoolZone(ctx.schoolId)]);
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">
@@ -71,7 +72,7 @@ export default async function OfficePupilRecordPage({ params }: { params: Promis
         <Card className="border-warn/40" data-testid="record-change-waiting">
           <CardHeader icon={<ClockCounterClockwiseIcon weight="duotone" className="size-5" />} title={t("recordChanges.officeTitle")} description={t("recordChanges.officeIntro")} />
           <CardBody>
-            <RecordChangePanel key={view.change.id} change={view.change} />
+            <RecordChangePanel key={view.change.id} change={view.change} zone={zone} />
           </CardBody>
         </Card>
       )}
@@ -99,9 +100,9 @@ export default async function OfficePupilRecordPage({ params }: { params: Promis
       {/* The PEN correction: the admin's door to proposing one, or the pending one the head decides here. */}
       <PupilRecordPenChange view={view} role={ctx.role === "ADMIN" ? "ADMIN" : "PRINCIPAL"} />
       {/* R-69 (10 Oct 2026): the coded lines the previous school's record would carry over, and the one click; nothing for a pupil with no leaving certificate elsewhere. */}
-      <RecordCopyPanel preview={copyPreview} office={ctx.role === "ADMIN"} />
+      <RecordCopyPanel preview={copyPreview} zone={zone} office={ctx.role === "ADMIN"} />
       {/* R-70 (10 Oct 2026): the previous schools' leaving certificates and published report cards, read-only. */}
-      {previous && previous.schools.length > 0 && <PreviousSchoolsPanel view={previous} />}
+      {previous && previous.schools.length > 0 && <PreviousSchoolsPanel view={previous} zones={await previousSchoolZones(ctx, previous)} />}
     </div>
   );
 }

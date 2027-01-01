@@ -6,6 +6,7 @@ import { enabledModules, institutionKindOf } from "@/lib/modules";
 import { collegeLibrarySettings, hostelTable, libraryTable, listEResources } from "@/lib/college-campus";
 import { getLocale, getT } from "@/lib/i18n/server";
 import { db } from "@/lib/db";
+import { hostelDoctor } from "@/lib/hostel";
 import { PageHeader } from "@/components/ui/page-header";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -42,7 +43,7 @@ export default async function CollegeCampusPage({ searchParams }: { searchParams
     library ? collegeLibrarySettings(ctx) : null,
     library ? listEResources(ctx) : null,
     library ? libraryTable(ctx.schoolId) : null,
-    hostel ? db.hostel.findMany({ where: { schoolId: ctx.schoolId }, orderBy: { name: "asc" }, select: { id: true, name: true, curfewMinute: true, nightOutAllowed: true, messMonthlyPaise: true } }) : [],
+    hostel ? db.hostel.findMany({ where: { schoolId: ctx.schoolId }, orderBy: { name: "asc" }, select: { id: true, name: true, curfewMinute: true, nightOutAllowed: true, messMonthlyPaise: true, medicalJson: true } }) : [],
     hostel ? hostelTable(ctx.schoolId) : null,
     transport ? db.transportRoute.findMany({ where: { schoolId: ctx.schoolId, active: true }, orderBy: { name: "asc" }, select: { id: true, name: true, kind: true, feePerTermPaise: true } }) : [],
   ]);
@@ -118,6 +119,14 @@ export default async function CollegeCampusPage({ searchParams }: { searchParams
                   <TextField name="curfew" type="time" required label={t("collegeOffice.curfew")} defaultValue={hhmm(h.curfewMinute)} />
                   <TextField name="mess" inputMode="decimal" required label={t("collegeOffice.messMonthly")} defaultValue={(h.messMonthlyPaise / 100).toFixed(2)} />
                   <CheckboxField name="nightOutAllowed" label={t("collegeOffice.nightOuts")} defaultChecked={h.nightOutAllowed} />
+                  <div className="space-y-1 text-sm sm:col-span-4">
+                    <p className="font-medium">{t("hostel.doctorTitle")}</p>
+                    <p className="text-fg-muted">{t("hostel.doctorHint")}</p>
+                  </div>
+                  <TextField name="doctorProvider" maxLength={160} label={t("hostel.doctorProvider")} defaultValue={hostelDoctor(h.medicalJson)?.provider ?? ""} />
+                  <TextField name="doctorDistance" inputMode="decimal" label={t("hostel.doctorDistance")} hint={t("hostel.doctorDistanceHint")} defaultValue={hostelDoctor(h.medicalJson)?.distanceKm ?? ""} />
+                  <TextField name="doctorHours" maxLength={120} label={t("hostel.doctorHours")} defaultValue={hostelDoctor(h.medicalJson)?.hours ?? ""} />
+                  <TextField name="doctorPhone" type="tel" maxLength={60} label={t("hostel.doctorPhone")} defaultValue={hostelDoctor(h.medicalJson)?.phone ?? ""} />
                   {write ? (
                     <div className="flex items-end">
                       <Button type="submit" variant="secondary" size="sm">{t("collegeOffice.save")}</Button>

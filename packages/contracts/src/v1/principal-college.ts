@@ -28,5 +28,7 @@ export const principalCollegeSchema = z.object({
   approvals: z.array(principalCollegeApprovalSchema),
   /** Corrections of internal marks that wait for the principal, answered on /exam-cell. */
   correctionsWaiting: z.number().int().optional(),
+  /** The fee structures, of this year or another, above the amount of the authority's order, which wait for the principal's reason on /accounts/structures. */
+  feesAboveWaiting: z.number().int().optional(),
 });
 export type PrincipalCollegeGlance = z.infer<typeof principalCollegeSchema>;

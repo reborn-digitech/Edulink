@@ -1,6 +1,9 @@
 import { z } from "zod";
 import { realDateKey } from "./calendar-keys";
+import { squadPlaceView, squadRoundWrite } from "./duties";
+import { hostelMedicalSchema } from "./hostel";
 import { FEE_MOST_PAISE as MOST_PAISE } from "./fees";
+import type { PurchaseHead } from "./inventory";
 
 /**
  * college-office: the coded lists and the door shapes of the college office
@@ -245,7 +248,7 @@ export const scholarshipStatusSchema = z.enum(SCHOLARSHIP_STATUSES);
 export type ScholarshipStatus = z.infer<typeof scholarshipStatusSchema>;
 
 /** The fee heads a college adds to the school's (TUITION, TRANSPORT, EXAM, ACTIVITY, OTHER). */
-export const COLLEGE_FEE_HEAD_KINDS = ["DEVELOPMENT", "LIBRARY", "LABORATORY", "HOSTEL", "MESS", "CAUTION_DEPOSIT"] as const;
+export const COLLEGE_FEE_HEAD_KINDS = ["DEVELOPMENT", "LIBRARY", "LABORATORY", "HOSTEL", "MESS", "CAUTION_DEPOSIT", "UNIVERSITY"] as const;
 /** The heads a scholarship's share is worked out on. */
 export const SCHOLARSHIP_ELIGIBLE_HEAD_KINDS = ["TUITION", "DEVELOPMENT", "EXAM"] as const;
 
@@ -603,12 +606,19 @@ export const admissionRegisterQuerySchema = z.object({ intakeYear: z.coerce.numb
 /* ---------------------------------------------------------------------- */
 
 export const lateFeeSlabSchema = z.object({ afterDays: z.number().int().min(1).max(365), paise: z.number().int().min(0).max(10_000_000) });
+/** What the authority's order allows for one year of tuition and development, its day, and the calendar year in which the last session it covers begins. */
+const feeOrderAmounts = {
+  approvedPaise: z.number().int().min(0).max(MOST_PAISE, OVER).nullable().optional(),
+  approvedOn: realDateKey.nullable().optional(),
+  approvedToSession: z.number().int().min(2000).max(2100).nullable().optional(),
+};
 export const collegeFeeStructureBodySchema = z.object({
   academicYearId: id.optional(),
   programmeId: id,
   yearOfStudy: z.number().int().min(1).max(6),
   category: collegeCategorySchema,
   approvalRef: trimmed(3, 120),
+  ...feeOrderAmounts,
   name: trimmed(2, 80),
   /** One instalment per term: its label, due day and lines by head. */
   terms: z.array(z.object({ label: trimmed(1, 40), dueDateKey: dateKey, lines: z.array(z.object({ headId: id, amountPaise: z.number().int().min(0).max(MOST_PAISE, OVER) })).min(1).max(30) })).min(1).max(4),
@@ -617,6 +627,7 @@ export const collegeFeeStructureBodySchema = z.object({
 export const collegeFeeStructureSchema = z.object({
   id: z.string(),
   name: z.string(),
+  yearName: z.string().optional(),
   programmeId: z.string(),
   yearOfStudy: z.number().int(),
   category: collegeCategorySchema,
@@ -626,8 +637,26 @@ export const collegeFeeStructureSchema = z.object({
   terms: z.array(z.object({ label: z.string(), dueDateKey: dateKey, totalPaise: paise })),
   lateFeeSlabs: z.array(lateFeeSlabSchema),
   students: z.number().int(),
+  /** The structure beside the authority's order: `waits` while its tuition and development are above the amount with no reason of the principal's. `version` goes back with a correction or a reason. */
+  approval: z.object({ approvedPaise: paise.nullable(), approvedOn: dateKey.nullable(), toSession: z.number().int().nullable(), comparedPaise: paise, abovePaise: paise, ended: z.boolean(), reason: z.string().nullable(), waits: z.boolean(), version: z.string() }).optional(),
 });
-export const collegeFeeStructuresSchema = z.object({ structures: z.array(collegeFeeStructureSchema), year: z.object({ id: z.string(), name: z.string() }).nullable() });
+export const collegeFeeOrderBodySchema = z.object({ approvalRef: trimmed(3, 120), ...feeOrderAmounts, version: z.string().min(1).max(64) });
+export const collegeFeeAboveBodySchema = z.object({ reason: trimmed(10, 600), version: z.string().min(1).max(64) });
+export const collegeFeeStructureSavedSchema = z.object({ id: z.string(), /** False while it is above the order and waits for the principal's reason. */ published: z.boolean() });
+
+/** Money collected under the heads of the kind UNIVERSITY, and the payments noted to the university. */
+export const universityDuesQuerySchema = z.object({ academicYearId: id.optional() });
+export const universityDuesSchema = z.object({
+  year: z.object({ id: z.string(), name: z.string() }).nullable(),
+  years: z.array(z.object({ id: z.string(), name: z.string() })),
+  /** By head: asked of `students`, of whom `studentsPaid` have paid it whole; collected; paid on; still to pay on, or paid ahead of the collection. */
+  heads: z.array(z.object({ headId: z.string(), name: z.string(), askedPaise: paise, students: z.number().int(), studentsPaid: z.number().int(), collectedPaise: paise, paidOnPaise: paise, leftPaise: paise, aheadPaise: paise })),
+  notes: z.array(z.object({ id: z.string(), headId: z.string(), headName: z.string(), amountPaise: paise, students: z.number().int().nullable(), paidOn: dateKey, reference: z.string(), note: z.string(), voided: z.boolean(), voidReason: z.string().nullable() })),
+  canNote: z.boolean(),
+});
+export const universityPaymentBodySchema = z.object({ academicYearId: id, headId: id, /** One transfer to the university, up to Rs 1,000 crore. */ amountPaise: z.number().int().min(1).max(1_000_000_000_000, OVER), students: z.number().int().min(1).max(100_000).nullable().optional(), paidOn: realDateKey, reference: trimmed(1, 80), note: z.string().trim().max(300).optional() });
+export const universityPaymentVoidBodySchema = z.object({ reason: trimmed(3, 300) });
+export const collegeFeeStructuresSchema = z.object({ structures: z.array(collegeFeeStructureSchema), /** Those of another year that are above their order and wait for the principal. */ waitingInOtherYears: z.array(collegeFeeStructureSchema).optional(), year: z.object({ id: z.string(), name: z.string() }).nullable() });
 export const raiseDemandsBodySchema = z.object({ academicYearId: id.optional(), programmeId: id.optional(), /** Students whose saved year of study the office says is right though their year of entry gives another. */ yearConfirmedFor: z.array(id).max(3000).optional() });
 export const raiseDemandsResultSchema = z.object({ students: z.number().int(), assigned: z.number().int(), unchanged: z.number().int(), noStructure: z.array(z.object({ studentMembershipId: z.string(), name: z.string() })), refused: z.number().int(), /** Left out until the seat is moved or the year confirmed. */ yearDiffers: z.array(z.object({ studentMembershipId: z.string(), name: z.string(), savedYear: z.number().int(), yearByEntry: z.number().int() })).optional(), /** On the roll with no active enrolment in a programme, so no fee is asked until the office places them; counted in `students`. */ notPlaced: z.array(z.object({ studentMembershipId: z.string(), name: z.string() })).optional() });
 /** The terms whose balance was already carried into the next year when the concession was approved, and how much of it was not taken off each. */
@@ -767,9 +796,11 @@ export const accountsOverviewSchema = z.object({
   defaultersTotal: z.number().int().optional(),
   receivableAgeing: z.array(z.object({ bucket: z.enum(["0_30", "31_90", "91_180", "OVER_180"]), claims: z.number().int(), receivablePaise: paise })),
   /** What families paid and the scholarships paid to the college, two parts that add up, both by the day the money came. */
-  incomeExpense: z.object({ feesCollectedPaise: paise, scholarshipsDisbursedPaise: paise, purchasesPaise: paise, payrollGrossPaise: paise, /** Refundable deposits, apart from the income: received this year and given back this year. */ depositsReceivedPaise: paise.optional(), depositsReturnedPaise: paise.optional() }),
+  incomeExpense: z.object({ feesCollectedPaise: paise, scholarshipsDisbursedPaise: paise, purchasesPaise: paise, payrollGrossPaise: paise, /** Refundable deposits, apart from the income: received this year and given back this year. */ depositsReceivedPaise: paise.optional(), depositsReturnedPaise: paise.optional(), /** Collected for the university and paid on to it, in no other figure here. */ universityCollectedPaise: paise.optional(), universityPaidOnPaise: paise.optional() }),
   /** The refundable deposits inside `collection`'s demands and inside what is collected on them; the finance table leaves them out of the fees. */
   depositsInFees: z.object({ demandedPaise: paise, collectedPaise: paise }).optional(),
+  /** The university's money inside the same two figures of `collection`. */
+  universityInFees: z.object({ demandedPaise: paise, collectedPaise: paise }).optional(),
   pendingConcessions: z.number().int(),
 });
 export const financeTableSchema = z.object({
@@ -777,6 +808,8 @@ export const financeTableSchema = z.object({
   years: z.array(z.object({ academicYear: z.string(), feesDemandedPaise: paise, feesCollectedPaise: paise, scholarshipsDisbursedPaise: paise, salariesPaise: paise, purchasesPaise: paise, libraryPaise: paise,
     /** Refundable deposits, in no other figure here. */
     depositsReceivedPaise: paise.optional(), depositsReturnedPaise: paise.optional(),
+    /** Collected for the university and paid on to it, in no other figure here. */
+    universityCollectedPaise: paise.optional(), universityPaidOnPaise: paise.optional(),
     /** The library's spending by the heads on the bills: null where no bill of the year carries a head. `unheadedPaise`: the bills that carry none. */
     libraryByHeadPaise: paise.nullable().optional(), unheadedPaise: paise.optional() })),
 });
@@ -791,22 +824,53 @@ export const routeFeesResultSchema = z.object({ raised: z.number().int(), alread
 /* Library, hostel, transport at a college; the calendar                  */
 /* ---------------------------------------------------------------------- */
 
-export const eResourceSchema = z.object({ id: z.string(), name: z.string(), url: z.string(), kind: z.enum(LIBRARY_ERESOURCE_KINDS), clicks: z.number().int(), active: z.boolean() });
+export const eResourceSchema = z.object({ id: z.string(), name: z.string(), url: z.string(), kind: z.enum(LIBRARY_ERESOURCE_KINDS), clicks: z.number().int(), active: z.boolean(),
+  /** The membership, for the library's desk, the principal and the quality coordinator at a college; a reader is not sent it. Never a password. */
+  membership: z.object({ memberNumber: z.string().nullable(), validFrom: dateKey.nullable(), validUntil: dateKey.nullable(), costPaise: paise.nullable(),
+    /** RUNNING today, ENDED before today, COMING after it, NOT_SAID while a day is missing. */
+    standing: z.enum(["RUNNING", "ENDED", "COMING", "NOT_SAID"]),
+    /** Only where the days above are still to come and an earlier membership runs today: until when it runs, and until when it is renewed without a day between, or the day it starts again. */
+    runs: z.object({ until: dateKey, renewedUntil: dateKey.nullable(), againFrom: dateKey.nullable() }).optional(),
+    before: z.array(z.object({ memberNumber: z.string().optional(), validFrom: dateKey, validUntil: dateKey, costPaise: paise.optional() })), version: z.string() }).optional() });
+export type EResourceView = z.infer<typeof eResourceSchema>;
 export const eResourcesSchema = z.object({ items: z.array(eResourceSchema) });
-export const eResourceSaveSchema = z.object({ name: trimmed(2, 120), url: z.string().trim().url().max(500).refine((u) => u.startsWith("https://"), "https"), kind: z.enum(LIBRARY_ERESOURCE_KINDS) });
+export const eResourceSaveSchema = z.object({ name: trimmed(2, 120), url: z.string().trim().url().max(500).refine((u) => u.startsWith("https://"), "https"), kind: z.enum(LIBRARY_ERESOURCE_KINDS),
+  /** A college's membership; what is left out stays as it was. `renew`: these days are the next membership, and the one before is kept with its cost. */
+  memberNumber: z.string().trim().max(60).optional(), validFrom: dateKey.nullable().optional(), validUntil: dateKey.nullable().optional(), costPaise: z.number().int().min(0).max(1_000_000_000).nullable().optional(), renew: z.boolean().optional(), /** Take a renewal back: the membership before it stands again. */ takeBack: z.boolean().optional(),
+  /** What the form was drawn with (`membership.version`). */
+  version: z.string().max(40).optional() });
+/** The people whose access the library asked the provider for: up to 500 at a time, by student code, library card or e-mail address. */
+export const eResourceUsersSaveSchema = z.object({ codes: z.array(z.string().trim().min(1).max(200)).min(1).max(500) });
+export const eResourceUserSchema = z.object({ membershipId: z.string(), name: z.string(), code: z.string().nullable(), email: z.string().nullable(), role: z.string(), givenOn: dateKey, /** Left the college: ask the provider to close the access, then take the line off. */ left: z.boolean() });
+export const eResourceUsersSchema = z.object({ resourceId: z.string(), name: z.string(), total: z.number().int(), left: z.number().int(), page: z.number().int(), pages: z.number().int(), users: z.array(eResourceUserSchema),
+  /** After a save: how many were added, were there already, and the codes nobody at the college answers to. */
+  added: z.number().int().optional(), already: z.number().int().optional(), notFound: z.array(z.string()).optional() });
+export type EResourceUsers = z.infer<typeof eResourceUsersSchema>;
+export const eResourceUsersQuerySchema = z.object({ page: z.coerce.number().int().min(1).max(10_000).default(1) });
+/** The list as a file; `batch` gives fifty at a time, as some providers take them. */
+export const eResourceUsersExportQuerySchema = z.object({ format: z.enum(["csv", "xlsx"]).default("csv"), batch: z.coerce.number().int().min(1).max(1000).optional() });
 export const eResourceOpenSchema = z.object({ url: z.string(), clicks: z.number().int() });
 export const isbnImportBodySchema = z.object({ text: z.string().min(1).max(200_000) });
 export const isbnImportResultSchema = z.object({ added: z.number().int(), already: z.number().int(), invalid: z.array(z.string()) });
+/** `titles` and `copies` are books; `periodicals` those whose subscription runs. */
 export const libraryTableSchema = z.object({ academicYear: z.string(), titles: z.number().int(), copies: z.number().int(), periodicals: z.number().int(), eResources: z.number().int(), eResourceClicks: z.number().int(), issues: z.number().int(), members: z.number().int(), issuesPerStudent: z.number(), expenditurePaise: paise,
   /** Of the year's purchase bills, the lines that carry no head of spending: the library's figure cannot count them. */
   unheadedPaise: paise.optional(),
   /** What was kept of the year asked for: null is "not kept for past years", never today's figure. The numbers above stay numbers for whoever reads them now. */
-  kept: z.object({ titles: z.number().int().nullable(), copies: z.number().int().nullable(), periodicals: z.number().int().nullable(), eResources: z.number().int().nullable(), eResourceClicks: z.number().int().nullable(), members: z.number().int().nullable(), issuesPerStudent: z.number().nullable(), expenditurePaise: paise.nullable() }).optional(),
+  kept: z.object({ titles: z.number().int().nullable(), copies: z.number().int().nullable(), periodicals: z.number().int().nullable(), theses: z.number().int().nullable().optional(), boundVolumes: z.number().int().nullable().optional(), eResources: z.number().int().nullable(), eResourceClicks: z.number().int().nullable(), members: z.number().int().nullable(), issuesPerStudent: z.number().nullable(), expenditurePaise: paise.nullable() }).optional(),
+  /** The reading room's visits of the year; null where the register held none by then. */
+  readingRoom: z.object({ visits: z.number().int(), days: z.number().int(), readersADay: z.number().nullable() }).nullable().optional(),
+  /** What the e-resource memberships that began in the year cost, as typed on them: beside the spending, never added to it. Null where none has a cost. */
+  eResourceCostPaise: paise.nullable().optional(),
+  /** Copies the accession register received in the year. Null where no copy has its day on record. */
+  copiesReceived: z.number().int().nullable().optional(),
 });
 export const yearQuerySchema = z.object({ year: z.string().regex(/^\d{4}-\d{2}$/).optional() });
-export const squadRoundSchema = z.object({ id: z.string(), hostelId: z.string(), hostelName: z.string(), at: iso, members: z.string(), note: z.string(), flagged: z.boolean() });
-export const squadRoundsSchema = z.object({ items: z.array(squadRoundSchema) });
-export const squadRoundSaveSchema = z.object({ hostelId: id, at: iso, members: trimmed(3, 300), note: z.string().trim().max(1000).default(""), flagged: z.boolean().default(false) });
+/** `note` only for whoever may read it; a phone installed before reads no round without one, so to the others it goes out empty. */
+export const squadRoundSchema = z.object({ id: z.string(), hostelId: z.string(), hostelName: z.string(), at: iso, members: z.string(), note: z.string().optional(), flagged: z.boolean(), place: squadPlaceView.place, placeName: squadPlaceView.placeName, version: squadPlaceView.version });
+/** `total`: every round the reader may see, whether listed or not. */
+export const squadRoundsSchema = z.object({ items: z.array(squadRoundSchema), total: z.number().int().min(0).optional() });
+export const squadRoundSaveSchema = z.object(squadRoundWrite);
 export const hostelTableSchema = z.object({ academicYear: z.string(), hostels: z.number().int(), beds: z.number().int(), occupied: z.number().int(), occupancyPercent: z.number(), boarders: z.number().int(), incidents: z.number().int(), squadRounds: z.number().int(), flaggedRounds: z.number().int(), lateReturns: z.number().int(),
   /** The beds on one named day of the year asked for; null is "not kept for past years", never today's figure. */
   kept: z.object({ onKey: dateKey.nullable(), hostels: z.number().int().nullable(), beds: z.number().int().nullable(), occupied: z.number().int().nullable(), occupancyPercent: z.number().nullable() }).optional(),
@@ -814,7 +878,9 @@ export const hostelTableSchema = z.object({ academicYear: z.string(), hostels: z
 export const roomChangeBodySchema = z.object({ allotmentId: id, roomId: id, bed: z.number().int().min(1).max(100),
   /** As hostelAllotSchema's: a person's yes, asked for at a college when the move is into another hostel (EXTRA-P09). */
   confirmed: z.boolean().optional() });
-export const hostelRulesBodySchema = z.object({ curfewMinute: z.number().int().min(0).max(1439), nightOutAllowed: z.boolean(), messMonthlyPaise: paise.max(100_000_000) });
+export const hostelRulesBodySchema = z.object({ curfewMinute: z.number().int().min(0).max(1439), nightOutAllowed: z.boolean(), messMonthlyPaise: paise.max(100_000_000),
+  /** Whom a boarder is taken to when ill; left out, it stays as it is, and null takes it away. */
+  medical: hostelMedicalSchema.nullable().optional() });
 export const routeCollegeBodySchema = z.object({ kind: z.enum(TRANSPORT_ROUTE_KINDS), feePerTermPaise: paise.max(100_000_000) });
 export const calendarImportBodySchema = z.object({ text: z.string().min(1).max(200_000) });
 export const calendarImportResultSchema = z.object({ added: z.number().int(), already: z.number().int(), refused: z.array(z.object({ line: z.number().int(), reason: z.string() })) });
@@ -836,7 +902,7 @@ export const reconciliationQuerySchema = z.object({ scheme: scholarshipSchemeSch
 export const collegeSavedSchema = z.object({ id: z.string() });
 export const concessionDecidedSchema = z.object({ approvalStatus: z.string(), keptTerms: keptTermsSchema, creditTerms: creditTermsSchema });
 export const roomChangedSchema = z.object({ allotmentId: z.string() });
-export const hostelRulesSchema = z.object({ id: z.string(), curfewMinute: z.number().int(), nightOutAllowed: z.boolean(), messMonthlyPaise: z.number().int() });
+export const hostelRulesSchema = z.object({ id: z.string(), curfewMinute: z.number().int(), nightOutAllowed: z.boolean(), messMonthlyPaise: z.number().int(), medical: hostelMedicalSchema.nullable().optional() });
 export const routeCollegeSchema = z.object({ id: z.string(), kind: z.string(), feePerTermPaise: z.number().int() });
 
 /**
@@ -915,3 +981,87 @@ export const hostelExpulsionSchema = z.object({
   decisionNote: z.string().nullable(),
 });
 export const hostelExpulsionsSchema = z.object({ items: z.array(hostelExpulsionSchema), canPropose: z.boolean(), canDecide: z.boolean() });
+
+/* ---------------------------------------------------------------------- */
+/* The year's accounts by head, April to March                              */
+/* ---------------------------------------------------------------------- */
+
+/**
+ * The heads of a college's yearly accounts, one list for every return that asks by head. CAPITAL is what stays with the
+ * college after the year (a building, equipment, books); RUNNING is what the year itself used up.
+ */
+export const ACCOUNT_HEADS = [
+  { code: "FEES", side: "INCOME", kind: "RUNNING" },
+  { code: "GRANTS", side: "INCOME", kind: "RUNNING" },
+  { code: "DONATIONS", side: "INCOME", kind: "RUNNING" },
+  { code: "INTEREST", side: "INCOME", kind: "RUNNING" },
+  { code: "CONSULTANCY", side: "INCOME", kind: "RUNNING" },
+  { code: "RENT_RECEIVED", side: "INCOME", kind: "RUNNING" },
+  { code: "OTHER_INCOME", side: "INCOME", kind: "RUNNING" },
+  { code: "CAPITAL_GRANTS", side: "INCOME", kind: "CAPITAL" },
+  { code: "SALARIES", side: "SPENDING", kind: "RUNNING" },
+  { code: "MAINTENANCE", side: "SPENDING", kind: "RUNNING" },
+  { code: "CONSUMABLES", side: "SPENDING", kind: "RUNNING" },
+  { code: "RESEARCH", side: "SPENDING", kind: "RUNNING" },
+  { code: "COUNCIL_FEES", side: "SPENDING", kind: "RUNNING" },
+  { code: "ACTIVITIES", side: "SPENDING", kind: "RUNNING" },
+  { code: "STUDENT_AID", side: "SPENDING", kind: "RUNNING" },
+  { code: "HOSTEL_TRANSPORT", side: "SPENDING", kind: "RUNNING" },
+  { code: "OFFICE", side: "SPENDING", kind: "RUNNING" },
+  { code: "OTHER_SPENDING", side: "SPENDING", kind: "RUNNING" },
+  { code: "BUILDINGS", side: "SPENDING", kind: "CAPITAL" },
+  { code: "LABORATORIES", side: "SPENDING", kind: "CAPITAL" },
+  { code: "LIBRARY", side: "SPENDING", kind: "CAPITAL" },
+  { code: "FURNITURE", side: "SPENDING", kind: "CAPITAL" },
+  { code: "OTHER_CAPITAL", side: "SPENDING", kind: "CAPITAL" },
+] as const;
+export type AccountHead = (typeof ACCOUNT_HEADS)[number]["code"];
+export const accountHeadSchema = z.enum(ACCOUNT_HEADS.map((h) => h.code) as [AccountHead, ...AccountHead[]]);
+
+/** Which head of the year's accounts a bill's line stands beside. */
+export const ACCOUNT_HEAD_OF_PURCHASE = { BOOKS: "LIBRARY", JOURNALS: "LIBRARY", E_RESOURCES: "LIBRARY", EQUIPMENT: "LABORATORIES", FURNITURE: "FURNITURE", MAINTENANCE: "MAINTENANCE", CONSUMABLES: "CONSUMABLES", OTHER: "OTHER_SPENDING" } as const satisfies Record<PurchaseHead, AccountHead>;
+
+/** Up to Rs 1,000 crore under one head in one year. */
+const yearPaise = z.number().int().min(0).max(1_000_000_000_000, OVER);
+const yearLine = z.object({ paise: yearPaise.nullable(), note: z.string().trim().max(200).default("") });
+export const yearAccountQuerySchema = z.object({ /** The calendar year of its April; without one, the last year that is over. */ year: z.coerce.number().int().min(2000).max(2100).optional() });
+export const yearAccountSchema = z.object({
+  /** The calendar year of its April. */
+  year: z.number().int(),
+  /** The years a page offers, the newest first: the last ten that are over and any earlier one that was typed. */
+  years: z.array(z.number().int()),
+  heads: z.array(z.object({
+    code: accountHeadSchema,
+    side: z.enum(["INCOME", "SPENDING"]),
+    kind: z.enum(["RUNNING", "CAPITAL"]),
+    /** The audited amount; null: not typed, which is not 0. */
+    paise: paise.nullable(),
+    note: z.string(),
+    /** What the records here add up to for the same months, never saved; null: nothing is recorded, or this head has no record here. */
+    platformPaise: paise.nullable(),
+  })),
+  /** The bills of the year whose lines carry no head, in no head's `platformPaise`. */
+  unheadedBillsPaise: paise,
+  /** What is typed so far, and how many heads of that side are empty. */
+  income: z.object({ typedPaise: paise, empty: z.number().int() }),
+  spending: z.object({ typedPaise: paise, empty: z.number().int() }),
+  /** The three amounts accreditation asks for; `paise` is null while a head it is added up from is empty, and `empty` names those heads. */
+  accreditation: z.object({ total: z.object({ paise: paise.nullable(), empty: z.array(accountHeadSchema) }), infra: z.object({ paise: paise.nullable(), empty: z.array(accountHeadSchema) }), maintenance: z.object({ paise: paise.nullable(), empty: z.array(accountHeadSchema) }) }),
+  auditorName: z.string().nullable(),
+  /** The day on the auditor's report. Until it is typed the year is not offered to the quality cell. */
+  auditedOn: dateKey.nullable(),
+  fileId: z.string().nullable(),
+  canType: z.boolean(),
+});
+export type YearAccountView = z.infer<typeof yearAccountSchema>;
+/** POST /api/v1/accounts/year: only the heads that changed, each with the line it was read as (`was`), so that nobody's later line is written over. */
+export const yearAccountSaveSchema = z.object({
+  year: z.number().int().min(2000).max(2100),
+  lines: z.record(accountHeadSchema, yearLine.extend({ was: z.object({ paise: paise.nullable(), note: z.string() }) })).default({}),
+  auditor: z.object({ name: z.string().trim().max(120), auditedOn: realDateKey.nullable(), was: z.object({ name: z.string(), auditedOn: z.string().nullable() }) }).optional(),
+  /** The auditor's paper, the caller's own fresh upload; null takes the one there off. `fileWas` is the one the page showed. */
+  fileId: z.string().min(1).max(80).nullable().optional(),
+  fileWas: z.string().max(80).nullable().optional(),
+});
+export type YearAccountSave = z.infer<typeof yearAccountSaveSchema>;
+export const yearAccountSavedSchema = z.object({ year: z.number().int(), changed: z.number().int() });

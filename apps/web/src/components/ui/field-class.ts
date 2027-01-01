@@ -30,3 +30,11 @@ export function fieldClass(extra?: string, invalid = false): string {
     extra,
   );
 }
+
+/**
+ * A button beside a labelled box whose hint stands under it. The row is `items-start`, and the button comes down by the
+ * height of a label and its gap (text-sm and space-y-1.5 of field.tsx), so it is level with the box and not with the
+ * hint. On a phone the box has the line to itself (`BESIDE_BUTTON`) and the button stands under it.
+ */
+export const BESIDE_BOX = "sm:mt-6.5";
+export const BESIDE_BUTTON = "max-sm:basis-full";

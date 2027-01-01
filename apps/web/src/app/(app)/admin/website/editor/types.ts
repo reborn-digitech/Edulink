@@ -58,6 +58,8 @@ export type SectionProps = {
   draft: SiteConfig;
   setDraft: SetDraft;
   data: SiteData;
+  /** The institution's time zone, by which a new line is given today's day. */
+  zone: string;
   files: EditorFile[];
   onFileAdded: (file: EditorFile) => void;
   posts: EditorPost[];

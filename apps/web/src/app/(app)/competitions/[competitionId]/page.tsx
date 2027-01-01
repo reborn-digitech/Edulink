@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowSquareOutIcon, CalendarBlankIcon, SealCheckIcon, ShieldCheckIcon, TrophyIcon } from "@phosphor-icons/react/ssr";
 import { formatDate } from "@/lib/dates";
+import { PLATFORM_ZONE } from "@/lib/competition-forms";
 import { getT } from "@/lib/i18n/server";
 import { requireUser } from "@/lib/tenancy";
 import { AccessError } from "@/lib/tenancy";
@@ -115,7 +116,7 @@ export default async function CompetitionPage({
         <p className="text-sm text-fg-muted">{t("competitions.runBy", { name: competition.organizerName })}</p>
         {/* competitions-crawler (12 Oct 2026): read from the organiser's own site, and when the page was last checked. */}
         {competition.source && (
-          <p className="text-xs text-fg-subtle">{t("competitionCrawl.publicSource", { organiser: competition.source.organiser, date: formatDate(competition.source.lastCheckedAt) })}</p>
+          <p className="text-xs text-fg-subtle">{t("competitionCrawl.publicSource", { organiser: competition.source.organiser, date: formatDate(competition.source.lastCheckedAt, PLATFORM_ZONE) })}</p>
         )}
       </div>
 

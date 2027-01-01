@@ -394,7 +394,7 @@ export default async function DisciplineCasePage({ params }: { params: Promise<{
 function Fold({ title, intro, open, children }: { title: string; intro?: string; open?: boolean; children: ReactNode }) {
   return (
     <details className="rounded-[var(--radius-md)] border border-border px-4" open={open}>
-      <summary className="flex min-h-11 cursor-pointer items-center text-sm font-medium text-fg">{title}</summary>
+      <summary className="min-h-11 cursor-pointer py-2.5 text-sm font-medium text-fg">{title}</summary>
       <div className="space-y-4 pb-4 pt-2">
         {intro ? <p className="text-sm text-fg-muted">{intro}</p> : null}
         {children}

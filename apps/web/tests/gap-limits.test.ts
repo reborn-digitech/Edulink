@@ -284,9 +284,10 @@ describe("the library of 5,000 titles", () => {
       return { table: table.titles, reports: totals.titles, bci: bci.titles, copies: [table.copies, totals.copies, bci.volumes], members: [table.members, totals.members] };
     };
     expect(await counts()).toEqual({ table: 5040, reports: 5040, bci: 5040, copies: [5040, 5040, 5040], members: [1, 1] });
-    // A journal is kept by the issues received and counts without a copy.
+    // A journal is a periodical and no book: one rule on the library's year, its reports and the council's return.
     await db.libraryTitle.create({ data: { schoolId: ids.main, title: "ZZ Journal of Law", category: "PERIODICAL" } });
-    expect(await counts()).toMatchObject({ table: 5041, reports: 5041, bci: 5041 });
+    expect(await counts()).toMatchObject({ table: 5040, reports: 5040, bci: 5040 });
+    expect((await libraryTable(ids.main)).kept!.periodicals).toBe(1);
     // A school's own page is as it was: its catalogue, and every card.
     await db.school.update({ where: { id: ids.main }, data: { kind: "SCHOOL" } });
     expect((await libraryReports(ctx)).totals).toMatchObject({ titles: 5301, members: 2 });

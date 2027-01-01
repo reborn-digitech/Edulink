@@ -9,6 +9,8 @@ import {
 import { requireUser } from "@/lib/tenancy";
 import { familyApplications } from "@/lib/admissions";
 import { formatDate } from "@/lib/dates";
+import { db } from "@/lib/db";
+import { zonesOf } from "@/lib/school-zone";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
@@ -39,6 +41,9 @@ export default async function ParentApplicationsPage() {
   if (ctx.role !== "PARENT") redirect("/switch");
   const t = await getT();
   const { items } = await familyApplications(ctx);
+  // Each application by the clock of the school it was sent to; the rows above name the school and not its id.
+  const sentTo = new Map((await db.application.findMany({ where: { applicantUserId: ctx.user.id }, select: { id: true, schoolId: true } })).map((a) => [a.id, a.schoolId]));
+  const zones = await zonesOf(ctx.user.id, [...new Set(sentTo.values())]);
 
   return (
     <div className="mx-auto max-w-3xl space-y-5">
@@ -124,7 +129,7 @@ export default async function ParentApplicationsPage() {
                           }),
                         ),
                         t("admissions.appliedOn", {
-                          date: formatDate(new Date(row.createdAt)),
+                          date: formatDate(new Date(row.createdAt), zones.get(sentTo.get(row.id) ?? "")),
                         }),
                       ].join(" · ")}
                     </p>

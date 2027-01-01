@@ -264,7 +264,7 @@ describe("a concession larger than what is left", () => {
 });
 
 describe("a concession on one head, and a percentage", () => {
-  it("Rs 60,000 tuition and Rs 20,000 lab, Rs 10,000 paid, Rs 5,000 off the lab: one credit on the lab, and Rs 65,000 is taken Rs 52,000 to tuition and Rs 13,000 to lab", async () => {
+  it("Rs 60,000 tuition and Rs 20,000 lab, Rs 10,000 paid, Rs 5,000 off the lab: one credit on the lab, and Rs 65,000 is taken Rs 52,500 to tuition and Rs 12,500 to lab", async () => {
     await seat("head", ONE(60_000, 20_000));
     await pay("head", 10_000);
     await approved("head", { headId: ids.lab, value: R(5_000) });
@@ -272,8 +272,8 @@ describe("a concession on one head, and a percentage", () => {
     expect(term).toMatchObject({ netPaise: R(75_000), owed: R(65_000) });
     expect(term.credits).toEqual([expect.objectContaining(CREDIT("lab", 5_000))]);
     const rest = await pay("head", 65_000);
-    // By what each head now asks: 60,000 and 15,000 of 75,000.
-    expect((await receiptFor(await desk(), rest.receiptId))!.snapshot.lines.map((l) => [l.code, l.amountPaise])).toEqual([["TUI", R(52_000)], ["LAB", R(13_000)]]);
+    // By what each head still lacks after the first receipt's 7,500 and 2,500: 52,500 of 60,000 and 12,500 of 15,000.
+    expect((await receiptFor(await desk(), rest.receiptId))!.snapshot.lines.map((l) => [l.code, l.amountPaise])).toEqual([["TUI", R(52_500)], ["LAB", R(12_500)]]);
   });
 
   it("25 % of the Rs 80,000 asked is Rs 20,000, not a quarter of the Rs 50,000 left: Rs 30,000 paid, Rs 30,000 owed", async () => {

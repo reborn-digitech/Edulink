@@ -9,6 +9,9 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { PrismaClient } from "@prisma/client";
 import { lectureSheetSchema, type LectureSheet } from "@edulink/contracts";
 import type { ActiveContext } from "@/lib/session";
+import { I18nProvider } from "@/lib/i18n";
+import { dictionaryAsset } from "@/lib/i18n/asset";
+import { ToastProvider } from "@/components/ui/toast";
 
 // The product's code as the app role, so row-level security stands over the read; the fixtures as the owner.
 const OWNER_URL = process.env.DATABASE_URL;
@@ -52,7 +55,7 @@ const file = async (who: string, body: unknown) =>
   (await fileNote(new Request("http://localhost/x", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }), { params: Promise.resolve({ membershipId: m[who]! }) })).status;
 const notesOn = (s: LectureSheet) => Object.fromEntries(s.entries.filter((e) => e.absenceNote).map((e) => [STUDENTS.find((x) => m[x] === e.studentMembershipId)!, e.absenceNote]));
 const text = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
-const page = async () => renderToStaticMarkup((await LecturePage({ params: Promise.resolve({ lectureId: id.today! }), searchParams: Promise.resolve({}) })) as React.ReactElement);
+const page = async () => renderToStaticMarkup(React.createElement(I18nProvider, { locale: "en", href: dictionaryAsset("en").href } as Parameters<typeof I18nProvider>[0], React.createElement(ToastProvider, null, await LecturePage({ params: Promise.resolve({ lectureId: id.today! }), searchParams: Promise.resolve({}) }))));
 const week = async (Page: typeof TimetablePage | typeof ParentTimetablePage = TimetablePage) => text(renderToStaticMarkup((await Page({ searchParams: Promise.resolve({}) })) as React.ReactElement));
 
 beforeAll(async () => {

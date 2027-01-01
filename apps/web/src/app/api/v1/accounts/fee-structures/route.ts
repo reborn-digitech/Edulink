@@ -1,4 +1,4 @@
-import { collegeFeeStructureBodySchema, collegeFeeStructuresSchema, collegeSavedSchema } from "@edulink/contracts";
+import { collegeFeeStructureBodySchema, collegeFeeStructureSavedSchema, collegeFeeStructuresSchema } from "@edulink/contracts";
 import { requireApiRoles } from "@/lib/api-roles";
 import { createCollegeStructure, listCollegeStructures } from "@/lib/college-fees";
 import { apiFailure, apiInvalid, ok, readJson } from "@/lib/api-v1";
@@ -20,7 +20,7 @@ export async function POST(request: Request) {
     const parsed = collegeFeeStructureBodySchema.safeParse(await readJson(request));
     if (!parsed.success) return apiInvalid(parsed);
     const b = parsed.data;
-    return ok(collegeSavedSchema.parse(await createCollegeStructure(ctx, b)));
+    return ok(collegeFeeStructureSavedSchema.parse(await createCollegeStructure(ctx, b)));
   } catch (error) {
     return apiFailure(error, "api/v1/accounts/fee-structures");
   }

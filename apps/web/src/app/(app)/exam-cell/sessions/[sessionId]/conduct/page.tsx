@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { schoolZone } from "@/lib/school-zone";
 import { requireRole } from "@/lib/tenancy";
 import { institutionKindOf, isModuleOn } from "@/lib/modules";
 import { isCollegeKind } from "@/lib/institution";
@@ -27,7 +28,7 @@ export async function generateMetadata(): Promise<Metadata> {
  */
 export default async function ConductPage({ params, searchParams }: { params: Promise<{ sessionId: string }>; searchParams: Promise<{ ok?: string; error?: string }> }) {
   const ctx = await requireRole("EXAM_CONTROLLER", "ADMIN", "PRINCIPAL");
-  const [t, locale, on, kind] = await Promise.all([getT(), getLocale(), isModuleOn(ctx.schoolId, "EXAMS"), institutionKindOf(ctx.schoolId)]);
+  const [t, locale, on, kind, zone] = await Promise.all([getT(), getLocale(), isModuleOn(ctx.schoolId, "EXAMS"), institutionKindOf(ctx.schoolId), schoolZone(ctx.schoolId)]);
   if (!on) return <CellOff t={t} college={isCollegeKind(kind)} />;
   const { sessionId } = await params;
   const { ok, error } = await searchParams;
@@ -58,7 +59,7 @@ export default async function ConductPage({ params, searchParams }: { params: Pr
                 </div>
               </div>
               {p.coMap.length ? <p className="text-xs text-fg-muted">{p.coMap.map((q) => `${q.question}→${q.co} (${q.marks})`).join(", ")}</p> : null}
-              {p.submittedAt ? <p className="text-xs text-fg-muted">{t("examCell.submittedOn", { date: day(p.submittedAt, locale) })}</p> : null}
+              {p.submittedAt ? <p className="text-xs text-fg-muted">{t("examCell.submittedOn", { date: day(p.submittedAt, locale, zone) })}</p> : null}
               {s.canWrite && p.status !== "ASSIGNED" ? (
                 <div className="flex flex-wrap items-end gap-2">
                   <a className="text-sm font-medium text-accent-strong hover:underline" href={`/api/v1/exam-cell/papers/${p.id}/open`}>

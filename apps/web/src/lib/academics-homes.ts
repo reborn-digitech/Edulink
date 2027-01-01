@@ -14,8 +14,11 @@ import { attendanceRows, condonationsFor, lecturesFor } from "./academics-attend
 import { releasedMarksFor, toModerateFor } from "./academics-assessment";
 import { coverageBy } from "./academics-coursefile";
 import { registrationViewFor } from "./academics-registration";
+import { studentCreditHeads } from "./exam-cell-after";
+import { myTracks } from "./academics-tracks";
 // That file reads this one's answers in turn; both only inside their functions.
 import { lecturesToday } from "./family-college";
+import { ownFirstYear } from "./fresher-mentors";
 import type { ActiveContext } from "./session";
 
 /**
@@ -182,13 +185,16 @@ export async function studentAcademics(ctx: ActiveContext): Promise<StudentAcade
   const c = await academicsCaller(ctx, ["STUDENT"]);
   const registration = await registrationViewFor(c);
   const termId = registration.term?.id ?? null;
-  const [week, today, attendance, condonations, marks, mentor] = await Promise.all([
+  const [week, today, attendance, condonations, marks, creditHeads, tracks, mentor, firstYear] = await Promise.all([
     timetableFor(c, termId ? { termId } : {}),
     lecturesToday(c),
     termId ? attendanceRows(c.schoolId, termId, { studentMembershipId: c.membershipId }) : Promise.resolve([]),
     condonationsFor(c, "ALL"),
     termId ? releasedMarksFor(c.membershipId, termId) : Promise.resolve([]),
+    studentCreditHeads(c.schoolId, c.membershipId),
+    myTracks(c.schoolId, c.membershipId),
     db.mentoringMember.findFirst({ where: { studentMembershipId: c.membershipId, ...(termId ? { group: { termId } } : {}) }, select: { group: { select: { name: true, facultyMembershipId: true } } }, orderBy: { id: "desc" } }),
+    ownFirstYear(c.schoolId, c.membershipId),
   ]);
   const mentorName = mentor ? (await namesOf([mentor.group.facultyMembershipId])).get(mentor.group.facultyMembershipId) : null;
   return {
@@ -199,6 +205,9 @@ export async function studentAcademics(ctx: ActiveContext): Promise<StudentAcade
     condonations: condonations.items,
     marks,
     mentor: mentor ? { groupName: mentor.group.name, facultyName: mentorName ?? "" } : null,
+    ...(creditHeads ? { creditHeads } : {}),
+    ...(tracks.length ? { tracks } : {}),
+    ...(firstYear ? { firstYear } : {}),
   };
 }
 

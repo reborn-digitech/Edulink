@@ -13,6 +13,7 @@ import { useTheme } from "@/lib/theme";
 import { useRole, useSession } from "@/lib/session";
 import { featuresOf } from "@/lib/nav";
 import { Note, Pill } from "./shared";
+import { todayKey } from "../shared/desk";
 import { must, Refusal } from "../staff/shared";
 import { FamilyAssistantCard } from "../shared/assistant";
 
@@ -72,7 +73,11 @@ export function ParentSettings() {
             </Card>
             {/* The assistant, per child (Phase C, 10 Oct 2026): the web's card on /parent/settings. */}
             {assistantOn ? <FamilyAssistantCard /> : null}
-            <MyDataCard body={t("exports.childDataBody")} items={d.children.map((child) => ({ id: child.studentMembershipId, label: t("exports.downloadFor", { name: child.name }), path: `/api/v1/family/export?student=${encodeURIComponent(child.studentMembershipId)}`, fileName: `relay-export-${child.name}.json` }))} />
+            <MyDataCard
+              body={t("exports.childDataBody")}
+              items={d.children.filter((child) => !child.ownCopyOnly).map((child) => ({ id: child.studentMembershipId, label: t("exports.downloadFor", { name: child.name }), path: `/api/v1/family/export?student=${encodeURIComponent(child.studentMembershipId)}`, fileName: `relay-export-${child.name}` }))}
+              notes={d.children.filter((child) => child.ownCopyOnly).map((child) => t("exports.adultOwnCopy", { name: child.name }))}
+            />
             <Card title={t("parent.yourAccount")} action={<Button label={t("parent.open")} variant="secondary" onPress={() => router.push("/(app)/more" as never)} />}>
               <Text variant="xs" tone="muted">
                 {t("parent.accountBody")}
@@ -169,9 +174,11 @@ function NotificationsForm({ initial, textsOn }: { initial: Settings; textsOn: b
 /**
  * The family's own data (DPDP s.11): one JSON document per person, fetched
  * as bytes and handed to the share sheet, the way a report card is. A
- * guardian has a button per child, because the file is one person's.
+ * guardian has a button per child, because the file is one person's, and a
+ * line in `notes` for a child only they may take it for. The day goes on the
+ * end of each `fileName`, as the web's own file is named.
  */
-export function MyDataCard({ body, items }: { body: string; items: { id: string; label: string; path: string; fileName: string }[] }) {
+export function MyDataCard({ body, items, notes = [] }: { body: string; items: { id: string; label: string; path: string; fileName: string }[]; notes?: string[] }) {
   const t = useT();
   const toast = useToast();
   const [busy, setBusy] = useState<string | null>(null);
@@ -179,7 +186,7 @@ export function MyDataCard({ body, items }: { body: string; items: { id: string;
     setBusy(one.id);
     const fallback = t("exports.notReady");
     const got = await bytesApi.get(one.path, fallback);
-    const error = got.ok ? await shareBytes({ bytes: got.bytes, mime: "application/json" }, one.fileName, fallback) : got.error;
+    const error = got.ok ? await shareBytes({ bytes: got.bytes, mime: "application/json" }, `${one.fileName}-${todayKey()}.json`, fallback) : got.error;
     setBusy(null);
     if (error) toast.show(error, "danger");
   };
@@ -191,9 +198,16 @@ export function MyDataCard({ body, items }: { body: string; items: { id: string;
       {items.map((one) => (
         <Button key={one.id} label={one.label} variant="secondary" busy={busy === one.id} onPress={() => void download(one)} />
       ))}
-      <Text variant="xs" tone="muted">
-        {t("exports.fewPerHour")}
-      </Text>
+      {notes.map((note) => (
+        <Text key={note} variant="sm" tone="muted">
+          {note}
+        </Text>
+      ))}
+      {items.length > 0 ? (
+        <Text variant="xs" tone="muted">
+          {t("exports.fewPerHour")}
+        </Text>
+      ) : null}
     </Card>
   );
 }

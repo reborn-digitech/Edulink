@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { View } from "react-native";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { INDUSTRY_GRADES, INTERNSHIP_VISIT_MODES, inboxPeopleSchema, internshipListSchema, internshipViewSchema, projectListSchema, projectViewSchema, type InternshipView, type ProjectView } from "@edulink/contracts";
+import { INDUSTRY_GRADES, INTERNSHIP_VISIT_MODES, guidedStudentsSchema, inboxPeopleSchema, internshipListSchema, internshipViewSchema, projectListSchema, projectViewSchema, type InternshipView, type ProjectView } from "@edulink/contracts";
 import type { TranslationKey } from "@edulink/i18n";
 import { Button, Card, Empty, Failed, Field, Loading, Row, Screen, SwitchRow, Text } from "@/components";
 import { api } from "@/lib/api";
@@ -16,6 +16,9 @@ import { VISIT_MODE_KEY, internshipFacts, internshipStatusKey } from "./words";
 
 /** An internship's kind, in the phone's words: the AICTE's three from placement.*, a law college's and a management one's from the stream records. */
 const KIND_KEY: Record<string, TranslationKey> = { INDUSTRY: "placement.internKindINDUSTRY", RESEARCH: "placement.internKindRESEARCH", FAMILY_BUSINESS: "placement.internKindFAMILY_BUSINESS", COURT: "streamRecords.internKindCOURT", FIRM: "streamRecords.internKindFIRM", LEGAL_AID: "streamRecords.internKindLEGAL_AID", SUMMER: "streamRecords.internKindSUMMER", ON_THE_JOB: "placement.internKindON_THE_JOB" };
+
+/** The research year runs over two calendar years, so its days are written with theirs. */
+const LONG_DAY = { day: "numeric", month: "short", year: "numeric" } as const;
 
 /**
  * Students' work on the phone (the parity batch, 10 Oct 2026, R-4): the
@@ -32,26 +35,53 @@ const KIND_KEY: Record<string, TranslationKey> = { INDUSTRY: "placement.internKi
  * the days of attendance; correcting, extending and cancelling stay on the web;
  * a project's guide records a review, the final one with the marks. Every
  * write is the web's door; each is a decision, sent live and never queued.
- * Setting up a project stays on the web.
+ * Setting up a project stays on the web. A guide's students of honours with
+ * research stand below (GET /api/v1/academics/tracks/guided), and are read
+ * with the placement module off too, as they are of the academics module.
  */
 export function SupervisionScreen() {
   const t = useT();
+  const { locale } = useLocale();
   const role = useRole();
   const on = useModuleOn("PLACEMENT");
   const [notice, setNotice] = useState<{ tone: "ok" | "danger"; text: string } | null>(null);
   const guide = role === "FACULTY" || role === "HOD";
+  const academics = useModuleOn("ACADEMICS");
   const title = t(role === "FACULTY" ? "placement.supervisionTitle" : role === "HOD" ? "placement.hodProjectsTitle" : "placement.tabInternships");
   const internships = useQuery({ queryKey: ["placement", "internships"], enabled: on, queryFn: async () => internshipListSchema.parse(unwrap(await api().get("/api/v1/placement/internships"))) });
   const projects = useQuery({ queryKey: ["placement", "projects"], enabled: on && guide, queryFn: async () => projectListSchema.parse(unwrap(await api().get("/api/v1/placement/projects"))) });
   // The supervisors a proposal may name: the college's teachers, as the inbox lists the people I may write to (the TPO has no other door to them).
   const people = useQuery({ queryKey: ["shared", "people"], enabled: on && Boolean(internships.data?.canDecide), queryFn: async () => inboxPeopleSchema.parse(unwrap(await api().get("/api/v1/shared/people"))) });
+  const guided = useQuery({ queryKey: ["academics", "tracks", "guided"], enabled: guide && academics, queryFn: async () => guidedStudentsSchema.parse(unwrap(await api().get("/api/v1/academics/tracks/guided"))) });
+  const research = guided.isError ? (
+    <Failed message={guided.error.message} onRetry={() => void guided.refetch()} />
+  ) : guided.data?.students.length ? (
+    <Card title={t("academics.guidedTitle", { count: guided.data.students.length })}>
+      <Text variant="xs" tone="muted">
+        {t("academics.guidedBody")}
+      </Text>
+      {guided.data.students.map((x) => (
+        <Row
+          key={x.trackId}
+          title={x.studentName}
+          caption={[x.studentCode, x.programmeCode, x.name, t("academics.guidedSince", { date: formatDateKey(x.registeredOn, locale, LONG_DAY) }), x.semester === null ? null : t("academics.guidedSemester", { semester: x.semester }), x.finishedOn ? t("academics.trackFinishedOn", { date: formatDateKey(x.finishedOn, locale, LONG_DAY) }) : t("academics.trackACTIVE"), x.left ? t("academics.trackStudentLeft") : null].filter(Boolean).join(" · ")}
+        />
+      ))}
+    </Card>
+  ) : null;
+  if (!on && research)
+    return (
+      <Screen title={title} refreshing={guided.isRefetching} onRefresh={() => void guided.refetch()}>
+        {research}
+      </Screen>
+    );
   if (!on) return <ModuleOffScreen title={title} module="PLACEMENT" />;
   const supervisors = (people.data?.people ?? []).filter((p): p is typeof p & { membershipId: string } => (p.role === "FACULTY" || p.role === "HOD") && p.membershipId !== null).map((p) => ({ membershipId: p.membershipId, name: p.name }));
   const list = internships.data;
   const waiting = (list?.internships ?? []).filter((i) => i.status === "PROPOSED");
   const rest = (list?.internships ?? []).filter((i) => i.status !== "PROPOSED");
   return (
-    <Screen title={title} description={t(role === "FACULTY" ? "placement.supervisionIntro" : role === "HOD" ? "placement.hodProjectsIntro" : "placement.internshipsIntro")} refreshing={internships.isRefetching} onRefresh={() => void internships.refetch()}>
+    <Screen title={title} description={t(role === "FACULTY" ? "placement.supervisionIntro" : role === "HOD" ? "placement.hodProjectsIntro" : "placement.internshipsIntro")} refreshing={internships.isRefetching} onRefresh={() => void Promise.all([internships.refetch(), ...(guide ? [guided.refetch()] : [])])}>
       {notice ? <Notice text={notice.text} tone={notice.tone} /> : null}
       {internships.isPending ? <Loading /> : null}
       {internships.isError ? <Failed message={internships.error.message} onRetry={() => void internships.refetch()} /> : null}
@@ -100,6 +130,7 @@ export function SupervisionScreen() {
           </Text>
         </Card>
       ) : null}
+      {research}
     </Screen>
   );
 }

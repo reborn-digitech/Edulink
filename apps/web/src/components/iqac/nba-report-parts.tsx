@@ -93,7 +93,7 @@ function Item({ t, item: i, report, college, mayWrite }: { t: Translate; item: N
       {bands ? <p className="text-fg-muted">{[stepWords(t, bands), ...(judged ? [t("nbaReport.page.stepsJudged")] : [])].join(" ")}</p> : null}
       {more ? (
         <details>
-          <summary className="flex min-h-11 cursor-pointer items-center text-accent-strong">{t(i.score === null ? "nbaReport.page.howOpen" : "nbaReport.page.howWorked")}</summary>
+          <summary className="min-h-11 cursor-pointer py-2.5 text-accent-strong">{t(i.score === null ? "nbaReport.page.howOpen" : "nbaReport.page.howWorked")}</summary>
           <ul className="list-inside list-disc space-y-1">
             {[...i.working.map((w) => w.words).filter(Boolean), ...i.open, ...i.notes].map((line) => (
               <li key={line}>{line}</li>
@@ -223,7 +223,7 @@ export function NbaTeachers({ t, locale, view, today }: { t: Translate; locale: 
       <CardBody className="space-y-2 text-sm">
         {report.teachers.map((y) => (
           <details key={y.year} data-testid={`nba-teachers-${y.year}`}>
-            <summary className="flex min-h-11 cursor-pointer items-center font-medium text-accent-strong">{y.held ? t("nbaReport.page.teachersYear", { year: sessionWords(y.year), counted: y.counted.length, out: y.leftOut.length }) : `${sessionWords(y.year)}: ${t("nbaReport.page.teachersNoYear")}`}</summary>
+            <summary className="min-h-11 cursor-pointer py-2.5 font-medium text-accent-strong">{y.held ? t("nbaReport.page.teachersYear", { year: sessionWords(y.year), counted: y.counted.length, out: y.leftOut.length }) : `${sessionWords(y.year)}: ${t("nbaReport.page.teachersNoYear")}`}</summary>
             {y.held ? <TeachersOf t={t} locale={locale} view={view} y={y} today={today} /> : null}
           </details>
         ))}

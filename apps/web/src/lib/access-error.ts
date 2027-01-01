@@ -160,6 +160,8 @@ export class RuleRefusal extends Error {
     readonly status: 409 | 422 = 422,
     readonly vars?: Record<string, string | number>,
     readonly field?: string,
+    /** Where `field` is a list, the id of the one in it that the sentence is about, for a form with a box for each. */
+    readonly about?: string,
   ) {
     super(key);
     this.name = "RuleRefusal";

@@ -78,10 +78,11 @@ const leftWithResults = (left: string | null) => left !== null && left.slice(5, 
 /** The last day a completed graduate studied, by the day the office wrote the leaving: that day, or the 31 May before it for one who left with the results. */
 export const lastDayStudied = (left: string): string => (leftWithResults(left) ? `${academicYearOf(left)}-05-31` : left);
 
-export async function rollOf(schoolId: string, zone: string): Promise<RollStudent[]> {
+/** `only`: the students asked about, for a page that reads one of them. */
+export async function rollOf(schoolId: string, zone: string, only?: readonly string[]): Promise<RollStudent[]> {
   const divisions = new Map((await db.division.findMany({ where: { schoolId }, select: { id: true, yearOfStudy: true, academicYear: true } })).map((d) => [d.id, d]));
   const rows = await db.membership.findMany({
-    where: { schoolId, role: "STUDENT" },
+    where: { schoolId, role: "STUDENT", ...(only ? { id: { in: [...only] } } : {}) },
     select: {
       id: true,
       joinedAt: true,
@@ -170,6 +171,9 @@ export type StaffPerson = {
 
 const SENIOR = ["PRINCIPAL", "HOD", "FACULTY"];
 const rank = (role: string) => (SENIOR.includes(role) ? SENIOR.indexOf(role) : SENIOR.length);
+
+/** The places whose holders stand in the national survey's list of teachers; everybody else on the staff has a group there. */
+export const TEACHERS_LIST_ROLES: readonly string[] = SENIOR;
 
 /** Everybody who holds or held one of these places at the college, each PERSON once however many places they hold. */
 export async function staffOf(schoolId: string, roles: readonly string[], zone: string): Promise<StaffPerson[]> {

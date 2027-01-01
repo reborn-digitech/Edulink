@@ -6,7 +6,8 @@ import type { TranslationKey } from "@/lib/i18n/dictionary";
 import { db } from "./db";
 import { forOwnSchools, forSchool } from "./tenant-context";
 import { audit } from "./audit";
-import { addDaysToKey, dateKeyInZone, isDateKey, todayKey } from "./dates";
+import { addDaysToKey, dateKeyInZone, isDateKey, momentOfDay, todayKey } from "./dates";
+import { zonesOf } from "./school-zone";
 import { readJson } from "./json";
 import { notifyGuardians } from "./notify";
 import { onAnotherRoll } from "./pen";
@@ -139,6 +140,8 @@ export type SchoolRecordView = {
   /** A college's record: the attendance is counted in lectures, and `reportCardCount` in grade cards. */
   college: boolean;
   issuedHere: boolean;
+  /** The issuing school's own clock, by which its days are read. */
+  timeZone: string;
 };
 
 /* -------------------------------------------------------------------------- */
@@ -618,7 +621,7 @@ export async function runDueDepartures(now: Date = new Date(), scope: { schoolId
         destination: row.destination,
         note: row.note,
         conduct: (row.conduct as Conduct | null) ?? null,
-        leftOn: new Date(`${row.leaveOnKey}T00:00:00.000Z`),
+        leftOn: momentOfDay(row.leaveOnKey),
       });
     }).catch((error) => {
       console.error("[departures] failed for", row.membershipId, error);
@@ -1011,7 +1014,7 @@ function withheldFigures<T extends { studentMembershipId: string | null; attenda
 export async function undoDeparture(
   ctx: ActiveContext,
   membershipId: string,
-): Promise<{ ok: boolean; errorKey?: TranslationKey }> {
+): Promise<{ ok: boolean; errorKey?: TranslationKey; /** Their research guide had no place left, or has left: another is to be named. */ guideGone?: true }> {
   if (ctx.role !== "ADMIN" || !ctx.schoolId) {
     throw new AccessError("access.onlyAnAdminCanUndoALeaving");
   }
@@ -1038,6 +1041,9 @@ export async function undoDeparture(
   let restoredRegistrations = 0;
   let restoredSeats = 0;
   let reopenedEnrolments = 0;
+  // Loaded here: it reads the exam cell, which this file's other readers have no need of.
+  const { keepGuides, tellGuideTaken } = await import("./academics-tracks");
+  let guideTaken: Awaited<ReturnType<typeof keepGuides>> = [];
   const placeMoved = await db.$tenantTransaction(async (tx: unknown) => {
     const t = tx as TenantTx;
     // ONE ORDER OF THE PUPIL'S ROWS: the account's row, then the place and the alumnus place, then the leaving record, the
@@ -1090,6 +1096,8 @@ export async function undoDeparture(
       }
     }
     await t.membership.update({ where: { id: membership.id }, data: { leftAt: null } });
+    // A research student takes a place of their guide again, where there is one.
+    if (isCollegeKind(school.kind)) guideTaken = await keepGuides(tx, schoolId, membership.id, ctx.user.id);
     // The account's mark, stated with the place under the account's lock: with no date of birth on record and the place
     // on the roll or paused, under eighteen, as a student. The writer of the mark, called after the undo's row, marks
     // the account as the rule has it (under-eighteen.ts).
@@ -1138,6 +1146,7 @@ export async function undoDeparture(
 
   // The mark stored on the account follows the rule once the place stands again (under-eighteen.ts).
   await storedMarkFollows("student.leave.undo", [membership.userId]);
+  await tellGuideTaken(schoolId, membership.id, guideTaken);
 
   // The family was told of the leaving, and holds its paper; they are told it is withdrawn (TA-411).
   await notifyGuardians(membership.id, (childName) => ({
@@ -1149,7 +1158,7 @@ export async function undoDeparture(
     url: `/reports/${membership.id}`,
   })).catch((error) => console.error("[undoDeparture] guardians not told", error));
 
-  return { ok: true };
+  return { ok: true, ...(guideTaken.length ? { guideGone: true as const } : {}) };
 }
 
 /**
@@ -1194,9 +1203,11 @@ function toView(
   },
   viewingSchoolId: string | null,
   colleges: Set<string>,
+  zones: Map<string, string>,
 ): SchoolRecordView {
   return {
     id: row.id,
+    timeZone: zones.get(row.schoolId) ?? "UTC",
     schoolName: row.schoolName,
     gradeLevel: row.gradeLevel,
     joinedAt: row.joinedAt,
@@ -1267,10 +1278,10 @@ export async function recordsForStudentUser(
     take: 20,
   });
   const schoolIds = rows.map((r) => r.schoolId);
-  const colleges = await collegesAmong(ctx.user.id, schoolIds);
+  const [colleges, zones] = await Promise.all([collegesAmong(ctx.user.id, schoolIds), zonesOf(ctx.user.id, schoolIds)]);
   // A guardian reads an adult's figures at a college under the student's grants, as on the certificate itself.
   const open = ctx.role === "PARENT" && colleges.size > 0 ? await forOwnSchools(ctx.user.id, schoolIds, () => figuresOpenTo(ctx.user.id, rows.map((r) => r.studentMembershipId))) : null;
-  return rows.map((row) => toView(withheldFigures(row, open), ctx.schoolId, colleges));
+  return rows.map((row) => toView(withheldFigures(row, open), ctx.schoolId, colleges, zones));
 }
 
 /**
@@ -1329,9 +1340,10 @@ export async function departuresFrom(ctx: ActiveContext): Promise<
   });
 
   const colleges = await collegesAmong(ctx.user.id, rows.length ? [ctx.schoolId] : []);
+  const zones = await zonesOf(ctx.user.id, rows.length ? [ctx.schoolId] : []);
   return rows.flatMap((row) =>
     row.studentMembershipId
-      ? [{ ...toView(row, ctx.schoolId, colleges), studentName: row.student.preferredName ?? row.student.name, studentMembershipId: row.studentMembershipId }]
+      ? [{ ...toView(row, ctx.schoolId, colleges, zones), studentName: row.student.preferredName ?? row.student.name, studentMembershipId: row.studentMembershipId }]
       : [],
   );
 }

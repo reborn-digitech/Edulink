@@ -12,7 +12,8 @@ import { NUM, TD, TH } from "@/components/module-flash";
 import { RecordsFlash } from "@/components/stream-records/flash";
 import { dutyPageContext } from "@/components/stream-records/duty-page";
 import { labDesk } from "@/lib/duty-desks";
-import { formatDateKey } from "@/lib/dates";
+import { dateKeyInZone, formatDateKey } from "@/lib/dates";
+import { schoolZone } from "@/lib/school-zone";
 import { getLocale, getT } from "@/lib/i18n/server";
 import { labBreakageAction } from "../actions";
 import { signPracticalsAction } from "@/app/(app)/admin/stream-records/actions";
@@ -35,7 +36,7 @@ export default async function LabDeskPage({ searchParams }: { searchParams: Prom
   const locale = await getLocale();
   if (!moduleOn) return <ModuleOff page module="ACADEMICS" t={t} college />;
   const params = await searchParams;
-  const d = await labDesk(ctx);
+  const [d, zone] = await Promise.all([labDesk(ctx), schoolZone(ctx.schoolId)]);
   const toSign = d.toSignTotal ?? d.toSign.length;
   const holder = ctx.role === "FACULTY" || ctx.role === "HOD";
   // The office's way on from an empty card (5 Oct 2026, the UX pass): it marks the labs and splits the batches.
@@ -180,7 +181,7 @@ export default async function LabDeskPage({ searchParams }: { searchParams: Prom
                 <tbody>
                   {d.breakages.map((b) => (
                     <tr key={b.id}>
-                      <td className={TD}>{formatDateKey(b.at.slice(0, 10), { dateStyle: "medium" }, locale)}</td>
+                      <td className={TD}>{formatDateKey(dateKeyInZone(new Date(b.at), zone), { dateStyle: "medium" }, locale)}</td>
                       <td className={TD}>{`${b.itemName} (${b.itemCode})`}</td>
                       <td className={TD}>{b.location}</td>
                       <td className={NUM}>{b.quantity}</td>

@@ -9,12 +9,14 @@ import { Button, Card, Empty, Failed, Loading, QuickActions, Row, Screen, Stat, 
 import { api, API_BASE } from "@/lib/api";
 import { unwrap } from "@/lib/query";
 import { useLocale, useT } from "@/lib/i18n";
+import { useZone } from "@/lib/institution";
 import { useTheme } from "@/lib/theme";
+import { UndertakingAsks } from "@/screens/academics/undertakings";
 import { FamilyApplicationsCard } from "./applications";
 import { AdultChildHome, CollegeDayCards } from "./college-day";
 import { CompleteRecordCard } from "./record";
 import { FamilyPenChangesCard } from "../shared/pupil-record";
-import { ATTENDANCE, ChildSwitcher, childQuery, ExamMarksCards, formatDateKey, LessonList, Note, param, relativeTime, SectionTitle, StatusBadge } from "./shared";
+import { ATTENDANCE, ChildSwitcher, childQuery, ExamMarksCards, formatDateKey, formatDayOf, LessonList, Note, param, relativeTime, SectionTitle, StatusBadge } from "./shared";
 
 type Overview = z.infer<typeof familyParentOverviewSchema>;
 
@@ -65,6 +67,7 @@ export function ParentHome() {
       {children.isError && !overview.data ? <Failed message={children.error.message} onRetry={refresh} /> : null}
       {overview.isPending && !noChildren && !children.isError ? <Loading /> : null}
       {overview.isError ? <Failed error={overview.error} onRetry={() => void overview.refetch()} /> : null}
+      <UndertakingAsks asks={overview.data?.undertakings} guardian />
       {overview.data ? overview.data.shares ? <AdultChildHome name={overview.data.child.name} childId={overview.data.child.studentMembershipId} shares={overview.data.shares} attendance={overview.data.shares.includes("ATTENDANCE") ? (overview.data.college?.attendance ?? null) : null} /> : overview.data.left ? <ChildLeft data={overview.data} /> : <ChildDay data={overview.data} /> : null}
     </Screen>
   );
@@ -73,11 +76,12 @@ export function ParentHome() {
 function ChildLeft({ data }: { data: Overview }) {
   const t = useT();
   const { locale } = useLocale();
+  const zone = useZone();
   const { child } = data;
   return (
     <Card>
       <Text variant="lg" bold style={{ textAlign: "center" }}>
-        {t("parent.childLeftTitle", { name: child.name, school: child.schoolName, date: child.leftAt ? formatDateKey(child.leftAt.slice(0, 10), locale) : "" })}
+        {t("parent.childLeftTitle", { name: child.name, school: child.schoolName, date: child.leftAt ? formatDayOf(child.leftAt, locale, zone) : "" })}
       </Text>
       <Text variant="sm" tone="muted" style={{ textAlign: "center" }}>
         {t("parent.childLeftBody", { name: child.name })}

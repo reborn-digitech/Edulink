@@ -1,6 +1,6 @@
 import { mySlots, type BookingStatus } from "@/lib/gig-sessions";
 import { gigSettings } from "@/lib/gig-questions";
-import { formatInZone } from "@/lib/dates";
+import { formatInZone, isoToDisplayDate } from "@/lib/dates";
 import { getLocale, getT } from "@/lib/i18n/server";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -12,10 +12,10 @@ import { CancelSeries, CancelWithReason, CloseSeat, OfferForm, PremiumMeetingSwi
 import type { GigSeriesRule } from "@edulink/contracts";
 
 const WEEKDAY_KEYS = ["gigs.weekday0", "gigs.weekday1", "gigs.weekday2", "gigs.weekday3", "gigs.weekday4", "gigs.weekday5", "gigs.weekday6"] as const;
-/** The rule in words: "4 dated sessions", or "Every week on Mon, Wed, 17:00, until 2026-12-20". */
+/** The rule in words: "4 dated sessions", or "Every week on Mon, Wed, 17:00, until 20/12/2026". */
 function ruleWords(t: Awaited<ReturnType<typeof getT>>, rule: GigSeriesRule): string {
   if (rule.mode === "DATES") return t("gigs.seriesRuleDATES", { count: rule.startsAt.length });
-  return t("gigs.seriesRuleWEEKLY", { days: rule.weekdays.map((d) => t(WEEKDAY_KEYS[d] ?? "gigs.weekday0")).join(", "), time: rule.time, until: rule.until });
+  return t("gigs.seriesRuleWEEKLY", { days: rule.weekdays.map((d) => t(WEEKDAY_KEYS[d] ?? "gigs.weekday0")).join(", "), time: rule.time, until: isoToDisplayDate(rule.until) });
 }
 import { PaidGateList, TeacherGateList } from "./paid-gate";
 

@@ -13,7 +13,7 @@ import { randomUUID } from "node:crypto";
 import { PrismaClient } from "@prisma/client";
 import { aqarViewSchema, FILING_TEXT } from "@edulink/contracts";
 import { yearlyReport } from "@/lib/aqar-part-a";
-import { closedDays } from "@/lib/activity-record";
+import { closingOf } from "@/lib/activity-record";
 import { db as app } from "@/lib/db";
 import { changeCycleDates, lockCycles } from "@/lib/iqac";
 import { benchmarksView } from "@/lib/iqac-benchmarks";
@@ -139,11 +139,11 @@ describe("a paper sent to the principal", () => {
     expect([was.status, await told(c)]).toEqual(["RETURNED", 1]);
     expect(await db.auditLog.count({ where: { schoolId: c.id, action: "iqac.filing.submit" } })).toBe(1);
     // The days it counts are not closed by a paper that did not go.
-    expect((await closedDays(c.id))("2025-08-15", new Date())).toBeNull();
+    expect((await closingOf(c.id))({ at: "2025-08-15", createdAt: new Date() })).toEqual({ closedBy: null, closedAs: null });
 
     await submitFiling(c.iqac, (await make(c, "AQAR", 2025)).id);
     expect([(await stored(c, "AQAR")).status, await told(c)]).toEqual(["AWAITING_SIGNOFF", 2]);
-    expect((await closedDays(c.id))("2025-08-15", new Date())).toBe("YEARLY_REPORT");
+    expect((await closingOf(c.id))({ at: "2025-08-15", createdAt: new Date() })).toEqual({ closedBy: "YEARLY_REPORT", closedAs: "PRINCIPAL" });
   });
 
   it("an application, whose paper is a table, goes the same way", async () => {

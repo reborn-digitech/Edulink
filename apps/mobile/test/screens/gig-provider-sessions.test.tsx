@@ -205,7 +205,7 @@ describe("a provider's series", () => {
       [`POST /api/v1/gigs/series/ser1/cancel`]: () => json({ cancelled: 4 }),
     });
     expect(await screen.findByText("ZZ Bridges, every week")).toBeTruthy();
-    expect(screen.getByText(/Every week on Mon, Wed, 17:00, until 2030-10-20 · 4 sessions, 4 still ahead/)).toBeTruthy();
+    expect(screen.getByText(/Every week on Mon, Wed, 17:00, until 20\/10\/2030 · 4 sessions, 4 still ahead/)).toBeTruthy();
     expect(screen.getByText(/3 dated sessions · 3 sessions, 0 still ahead/)).toBeTruthy();
     expect(screen.getAllByText("Cancelled").length).toBeGreaterThan(0);
     await fireEvent.press(screen.getByRole("button", { name: "Cancel the series: ZZ Bridges, every week" }));

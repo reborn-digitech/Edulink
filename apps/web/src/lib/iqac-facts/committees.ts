@@ -20,7 +20,7 @@ export const committees = factGroup("committees", ["grievanceOptions"], async (c
   const now = latestMoment(c);
   const today = dateKeyInZone(now, c.zone);
   const [held, complaints] = await Promise.all([
-    db.committee.findMany({ where: { schoolId: c.schoolId, kind: { in: [...STATUTORY] } }, select: { kind: true, name: true, meetings: { where: { at: { gte: c.windowFrom, lte: today < c.windowTo ? today : c.windowTo } }, orderBy: { at: "desc" }, select: { id: true, at: true, minutesFileId: true } } } }),
+    db.committee.findMany({ where: { schoolId: c.schoolId, kind: { in: [...STATUTORY] } }, select: { kind: true, name: true, meetings: { where: { state: null, at: { gte: c.windowFrom, lte: today < c.windowTo ? today : c.windowTo } }, orderBy: { at: "desc" }, select: { id: true, at: true, minutesFileId: true } } } }),
     // Decided counts although the student has appealed since. One still inside its days is neither in time nor late yet.
     settledInTime({ schoolId: c.schoolId, zone: c.zone, now }, filedInWindow),
   ]);

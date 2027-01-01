@@ -165,7 +165,7 @@ describe("the predictor", () => {
     const y = now.getUTCMonth() >= 5 ? now.getUTCFullYear() : now.getUTCFullYear() - 1;
     expect((await researchPost(json("/api/v1/iqac/research", { kind: "PUBLICATION", title: "ZZ A paper in a CARE journal", indexing: "UGC_CARE", year: y }))).status).toBe(200);
     // A faculty member's item is always their own, whoever they name.
-    const reg = await body<{ items: { facultyMembershipId: string }[]; scope: string }>(await researchGet());
+    const reg = await body<{ items: { facultyMembershipId: string }[]; scope: string }>(await researchGet(new Request("http://localhost/api/v1/iqac/research")));
     expect(reg.scope).toBe("MINE");
     expect(reg.items.every((i) => i.facultyMembershipId === ids.f1m)).toBe(true);
     await as(ids.iqac, ids.quill, "IQAC");
@@ -402,14 +402,14 @@ describe("the tables the IQAC files from", () => {
 describe("another college", () => {
   it("refuses a faculty member of another college this college's rows", async () => {
     await as(ids.f1, ids.quill, "FACULTY");
-    const own = await body<{ items: { id: string }[] }>(await researchGet());
+    const own = await body<{ items: { id: string }[] }>(await researchGet(new Request("http://localhost/api/v1/iqac/research")));
     const itemId = own.items[0]!.id;
     await as(ids.other, ids.bare, "FACULTY");
     // At Bare the module is off; and the row is not Bare's in any case.
     expect((await researchRemove(json("/x", {}), params({ itemId }))).status).toBe(403);
     await db.schoolModule.create({ data: { schoolId: ids.bare, module: "IQAC" } });
     expect((await researchRemove(json("/x", {}), params({ itemId }))).status).toBe(404);
-    const list = await body<{ items: unknown[] }>(await researchGet());
+    const list = await body<{ items: unknown[] }>(await researchGet(new Request("http://localhost/api/v1/iqac/research")));
     expect(list.items).toEqual([]);
     expect((await cyclesGet()).status).toBe(403);
   });

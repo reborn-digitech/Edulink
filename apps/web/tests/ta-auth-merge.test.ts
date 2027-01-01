@@ -114,6 +114,16 @@ describe.sequential("TA-039: joining accounts brings the person's conversations 
     await db.conversationParticipant.createMany({ data: [{ conversationId: ids.room, schoolId, userId: ids.old }, { conversationId: ids.room, schoolId, userId: ids.teacher }] });
     await db.conversationMessage.create({ data: { conversationId: ids.room, schoolId, authorUserId: ids.old, body: "ZZ TA Auth question" } });
     await db.ssoIdentity.create({ data: { userId: ids.old, provider: "google", subject: `zz-taauth-merge-${STAMP}`, email: MAIL("p-old") } });
+    // 26 Dec 2026: requests about their own data and notices seen, some of them on both accounts of the one guardian.
+    const ask = (userId: string, kind: string, status = "OPEN", words = "") => db.dataRequest.create({ data: { schoolId, userId, kind, status, words, receivedOn: "2026-12-26", dueOn: "2027-01-25", byUserId: userId } });
+    await ask(ids.keeper, "ACCESS");
+    await ask(ids.old, "ACCESS");
+    await ask(ids.old, "ACCESS", "ANSWERED");
+    await ask(ids.old, "ERASURE");
+    // Open on both, and not the same: each says another thing is wrong.
+    await ask(ids.keeper, "CORRECTION", "OPEN", "ZZ the name");
+    await ask(ids.old, "CORRECTION", "OPEN", "ZZ the birth date");
+    await db.noticeSeen.createMany({ data: [[ids.keeper, "1"], [ids.old, "1"], [ids.old, "2"]].map(([userId, version]) => ({ schoolId, userId: userId!, version: version!, language: "en" })) });
   });
 
   afterAll(async () => {
@@ -156,5 +166,10 @@ describe.sequential("TA-039: joining accounts brings the person's conversations 
     // The room's key named the old id; it is cleared so the room is keyed again with the kept one.
     expect((await db.conversation.findUniqueOrThrow({ where: { id: ids.room! }, select: { pairKey: true } })).pairKey).toBeNull();
     expect((await db.ssoIdentity.findFirstOrThrow({ where: { subject: `zz-taauth-merge-${STAMP}` }, select: { userId: true } })).userId).toBe(ids.keeper);
+    // Requests follow, but for an open one that the kept account has open too, which stays where it was; a notice both saw is one.
+    const asked = async (userId: string) => (await db.dataRequest.findMany({ where: { schoolId, userId }, select: { kind: true, status: true } })).map((r) => `${r.kind} ${r.status}`).sort();
+    expect(await asked(ids.keeper!)).toEqual(["ACCESS ANSWERED", "ACCESS OPEN", "CORRECTION OPEN", "CORRECTION OPEN", "ERASURE OPEN"]);
+    expect(await asked(ids.old!)).toEqual(["ACCESS OPEN"]);
+    expect((await db.noticeSeen.findMany({ where: { schoolId }, orderBy: { version: "asc" }, select: { userId: true, version: true } }))).toEqual([{ userId: ids.keeper, version: "1" }, { userId: ids.keeper, version: "2" }]);
   });
 });

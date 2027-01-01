@@ -5,6 +5,7 @@ import { CITATION_SOURCES, PATENT_STATUSES, RESEARCH_DETAIL_KINDS, RESEARCH_INDE
 import { Button } from "@/components/ui/button";
 import { ActionForm } from "@/components/ui/action-form";
 import { CheckboxField, DateField, SelectField, TextAreaField, TextField } from "@/components/ui/field";
+import { FileField } from "@/components/ui/file-field";
 import { addResearchAction, updateResearchAction } from "@/app/(app)/iqac/actions";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
 import { useT } from "@/lib/i18n";
@@ -100,7 +101,7 @@ function ResearchFields({ item, today, teachers, desk, me }: { item?: ResearchEn
           {everybody.filter((p) => desk || p.id !== first).map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
         </SelectField>
       ) : null}
-      <TextField name="file" type="file" label={t("iqac.fileField")} hint={item ? t("papers.fileKeepHint") : undefined} accept="application/pdf,image/*" />
+      <FileField name="file" label={t("iqac.fileField")} hint={item ? t("papers.fileKeepHint") : undefined} accept="application/pdf,image/*" />
       {asks.has("journal") ? (
         <Part title={t("papers.moreTitle")}>
           {text("journal", 300, { className: "sm:col-span-2" })}

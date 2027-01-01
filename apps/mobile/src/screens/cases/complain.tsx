@@ -1,14 +1,14 @@
 import { useState } from "react";
 import { useIsFocused } from "expo-router";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { COMPLAINT_CASE_KINDS, voiceSchema, type GRIEVANCE_KINDS, type PartyCases as Cases, type Voice } from "@edulink/contracts";
+import { COMPLAINT_CASE_KINDS, voiceSchema, type ComplaintPerson, type GrievanceKindExact, type PartyCases as Cases, type Voice } from "@edulink/contracts";
 import { Card, Failed, Field, Loading, Screen, SwitchRow, Text } from "@/components";
 import { useT } from "@/lib/i18n";
 import { Chips } from "../staff/shared";
 import { AboutFields, answeredAbout, namesOf, namesWrong, NOBODY_YET, PartyCases, useOwnCases, type About, type OwnKind } from "./party";
-import { AttachPaper, CaseGate, dayOfTyped, refusalWords, Send, todayHere, Told, useSay, writeCase, type Attached } from "./shared";
+import { AttachPaper, CaseGate, dayOfTyped, Folded, refusalWords, Send, todayHere, Told, useSay, writeCase, type Attached } from "./shared";
 
-type GrievanceKind = (typeof GRIEVANCE_KINDS)[number];
+type GrievanceKind = GrievanceKindExact;
 const ownKind = (kind: string): kind is OwnKind => (COMPLAINT_CASE_KINDS as readonly string[]).includes(kind);
 
 /**
@@ -18,9 +18,10 @@ const ownKind = (kind: string): kind is OwnKind => (COMPLAINT_CASE_KINDS as read
  * whoever reports it. Another kind keeps its switch.
  *
  * `asked`: the two questions as the server puts them; undefined while that is not known, null from a server that does not
- * ask yet, where the complaint goes as it always did.
+ * ask yet, where the complaint goes as it always did. `people`: whom an ordinary complaint asks about, absent from a server
+ * that does not ask that.
  */
-export function ComplaintForm({ kinds, asked, onFiled }: { kinds: readonly GrievanceKind[]; asked: Cases["form"] | null; onFiled: (v: Voice) => void }) {
+export function ComplaintForm({ kinds, asked, people, onFiled }: { kinds: readonly GrievanceKind[]; asked: Cases["form"] | null; people?: readonly ComplaintPerson[]; onFiled: (v: Voice) => void }) {
   const s = useSay();
   const { t } = s;
   const focused = useIsFocused();
@@ -55,7 +56,7 @@ export function ComplaintForm({ kinds, asked, onFiled }: { kinds: readonly Griev
     mutationFn: async () => {
       const base = { kind, text: text.trim(), fileId: paper?.fileId ?? null };
       const body = !own
-        ? { ...base, anonymousToStaff: hidden }
+        ? { ...base, anonymousToStaff: hidden, ...(people ? { about: about.ids.map((id) => ({ membershipId: id, name: "" })), noneOfThese: about.none } : {}) }
         : question
           ? { ...base, anonymousToStaff: false, incidentOn: on || null, about: [...about.ids.map((id) => ({ membershipId: id, name: "" })), ...namesOf(about).map((name) => ({ membershipId: null, name }))], noneOfThese: about.none }
           : { ...base, anonymousToStaff: false };
@@ -68,7 +69,7 @@ export function ComplaintForm({ kinds, asked, onFiled }: { kinds: readonly Griev
       if (own) void client.invalidateQueries({ queryKey: ["cases"] });
     },
   });
-  const ready = text.trim().length >= 10 && (!own || (asked !== undefined && !dayWrong && (!question || (answeredAbout(about) && !namesWrong(about)))));
+  const ready = text.trim().length >= 10 && (own || !people || answeredAbout(about)) && (!own || (asked !== undefined && !dayWrong && (!question || (answeredAbout(about) && !namesWrong(about)))));
   return (
     <>
       <Chips
@@ -87,10 +88,30 @@ export function ComplaintForm({ kinds, asked, onFiled }: { kinds: readonly Griev
       <Field label={t("iqac.grievanceTextField")} value={text} onChangeText={setText} multiline maxLength={4000} />
       <AttachPaper label={t("iqac.fileField")} value={paper} onChange={setPaper} disabled={send.isPending} ofCase={own} />
       {question ? <AboutFields kind={question.kind} people={question.people} value={about} onChange={setAbout} wanted={text.trim() !== "" || about.names.trim() !== ""} s={s} /> : null}
+      {!own && people ? <AboutFields kind="ORDINARY" people={people} value={about} onChange={setAbout} wanted={text.trim() !== ""} s={s} /> : null}
       {own ? <Told tone="warn">{t(kind === "RAGGING" ? "voiceCase.copyNoteRagging" : "voiceCase.copyNote")}</Told> : <SwitchRow label={t("iqac.anonymousToStaff")} value={hidden} onChange={setHidden} />}
       {filed ? <Told tone="ok">{t(filed)}</Told> : null}
       <Send label={t("iqac.fileButton")} busy={send.isPending} disabled={!ready} error={send.isError ? refusalWords(t, send.error) : null} onPress={() => send.mutate()} />
     </>
+  );
+}
+
+/** Whom an ordinary complaint already sent is about: asked where the form did not ask it, or its answer put right. */
+export function OrdinaryAbout({ grievanceId, about, people, onDone }: { grievanceId: string; about: { asked: boolean; membershipIds: string[] }; people: readonly ComplaintPerson[]; onDone: (v: Voice) => void }) {
+  const s = useSay();
+  const { t } = s;
+  const offered = about.membershipIds.filter((id) => people.some((p) => p.membershipId === id));
+  const [value, setValue] = useState<About>({ ids: offered, none: about.asked && offered.length === 0, names: "" });
+  const send = useMutation({ mutationFn: async () => voiceSchema.parse(await writeCase(t, `/api/v1/voice/grievances/${grievanceId}/about`, { membershipIds: value.ids, noneOfThese: value.none })), onSuccess: onDone });
+  return (
+    <Folded title={t(about.asked ? "iqac.aboutChange" : "voiceCase.askTitle")} intro={about.asked ? undefined : t("iqac.aboutAskBody")}>
+      {() => (
+        <>
+          <AboutFields kind="ORDINARY" people={people} value={value} onChange={setValue} wanted={false} s={s} />
+          <Send label={t("voiceCase.askSend")} busy={send.isPending} disabled={!answeredAbout(value)} error={send.isError ? refusalWords(t, send.error) : null} onPress={() => send.mutate()} />
+        </>
+      )}
+    </Folded>
   );
 }
 

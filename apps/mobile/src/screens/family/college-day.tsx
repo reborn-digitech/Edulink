@@ -1,4 +1,4 @@
-import { STUDENT_CONSENT_GRANTS, type CollegeDay, type StudentConsentGrant } from "@edulink/contracts";
+import { exactKindOf, STUDENT_CONSENT_GRANTS, type CollegeDay, type StudentConsentGrant } from "@edulink/contracts";
 import { useRouter } from "expo-router";
 import { Button, Card, Row, Text } from "@/components";
 import { useLocale, useT } from "@/lib/i18n";
@@ -23,9 +23,16 @@ export function CollegeDayCards({ day, closedToday, closedName, attendanceTitle,
       <Card title={t("academics.todayLectures")} action={<Button variant="ghost" label={t("teacher.openTimetable")} onPress={onTimetable} />}>
         {day.lectures.length === 0 ? <Text tone="muted">{closedToday ? [t("academics.closedToday"), closedName].filter(Boolean).join(" · ") : t("academics.noLecturesToday")}</Text> : null}
         {day.lectures.map((l) => (
-          <Row key={l.slotId} title={`${clock(l.startMinute, l.endMinute)} · ${l.courseCode}`} caption={[l.courseName, l.roomName, lectureKindLabel(l.kind, t, streams), l.labBatchName ? t("streamRecords.batchN", { name: l.labBatchName }) : null, l.facultyName, l.mark ? t(MARK_KEY[l.mark]) : null].filter(Boolean).join(" · ")} />
+          <Row key={l.slotId} title={`${clock(l.startMinute, l.endMinute)} · ${l.courseCode}`} caption={[l.courseName, l.roomName, lectureKindLabel(exactKindOf(l), t, streams), l.labBatchName ? t("streamRecords.batchN", { name: l.labBatchName }) : null, l.facultyName, l.mark ? t(MARK_KEY[l.mark]) : null].filter(Boolean).join(" · ")} />
         ))}
       </Card>
+      {day.changes?.length ? (
+        <Card title={t("academics.changesTitle")}>
+          {day.changes.map((x) => (
+            <Row key={x.lectureId} title={`${t(x.held ? "academics.changeAdded" : "academics.changeNotHeld")} · ${x.courseCode}`} caption={[formatDateKey(x.dateKey, locale), clock(x.startMinute, x.endMinute), x.courseName, lectureKindLabel(x.classKind, t, streams), x.roomName].filter(Boolean).join(" · ")} />
+          ))}
+        </Card>
+      ) : null}
       <Card title={t("familyGaps.nextExam")}>
         {exam ? (
           <Row title={formatDateKey(exam.dateKey, locale)} caption={[`${exam.courseCode} ${exam.courseName}`, hhmm(exam.startMinute), exam.roomName].filter(Boolean).join(" · ")} />

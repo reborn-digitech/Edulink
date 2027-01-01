@@ -109,6 +109,8 @@ describe("the panels answer in place (A3-journeys-27)", () => {
     ["components/academics/offering-form.tsx", ["saveOfferingAction"]],
     // A course's other typed forms, the mentor's and the piece of work (23 Dec 2026).
     ["app/(app)/faculty/offerings/[offeringId]/page.tsx", ["saveComponentAction", "saveMarksAction", "savePlanAction", "addItemAction", "reviewAction", "addSingleClassAction"]],
+    // The register with its topic, the topic alone, and a class that was not held (29 Dec 2026).
+    ["app/(app)/faculty/lectures/[lectureId]/page.tsx", ["markLectureAction", "lectureTopicAction", "cancelLectureAction"]],
     ["app/(app)/faculty/mentoring/page.tsx", ["mentoringNoteAction", "mentoringGroupAction"]],
     ["app/(app)/faculty/work/offerings/[offeringId]/page.tsx", ["setWorkAction"]],
     ["app/(app)/exam-cell/page.tsx", ["createSessionAction"]],
@@ -146,7 +148,7 @@ describe("the panels answer in place (A3-journeys-27)", () => {
     ["app/(app)/admin/exams/actions.ts", ["createSeriesAction", "addSlotAction"]],
     ["app/(app)/admin/academics/actions.ts", ["saveTermAction", "createDivisionAction", "saveSettingsAction", "saveDepartmentAction", "setFacultyDepartmentAction", "saveProgrammeAction", "saveProgrammeExitsAction", "saveProgrammeIntakeAction", "saveProgrammeRegulatorAction", "saveOutcomesAction", "saveSchemeAction", "saveAttainmentRulesAction", "saveCourseAction", "saveMappingAction", "saveOfferingAction"]],
     ["app/(app)/admin/stream-records/actions.ts", ["savePracticalsAction"]],
-    ["app/(app)/faculty/actions.ts", ["saveComponentAction", "saveMarksAction", "savePlanAction", "addItemAction", "reviewAction", "addSingleClassAction", "mentoringNoteAction", "mentoringGroupAction"]],
+    ["app/(app)/faculty/actions.ts", ["saveComponentAction", "saveMarksAction", "savePlanAction", "addItemAction", "reviewAction", "addSingleClassAction", "markLectureAction", "lectureTopicAction", "cancelLectureAction", "mentoringNoteAction", "mentoringGroupAction"]],
     ["app/(app)/faculty/work/actions.ts", ["setWorkAction"]],
     ["app/(app)/exam-cell/actions.ts", ["createSessionAction"]],
     ["app/(app)/accounts/actions.ts", ["createClaimAction", "updateClaimAction"]],

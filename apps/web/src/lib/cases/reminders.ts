@@ -2,11 +2,12 @@ import "server-only";
 import { createHash } from "node:crypto";
 import { CASE_COMMITTEE, COLLEGE_KINDS, COMPLAINT_CASE_KINDS, type CaseDayCode, type CaseForDays, type CaseKind, type OrderForState, type StepForDays } from "@edulink/contracts";
 import { audit } from "../audit";
-import { sittingMembers } from "../committee-members";
+import { seatIsConfirmed, sittingMembers } from "../committee-members";
 import type { Role } from "../constants";
 import { addDaysToKey, todayKey } from "../dates";
 import { db } from "../db";
 import { CONFIDENTIAL_COMMITTEES } from "../iqac-confidential";
+import { isModuleOn } from "../modules";
 import { notify, type NotifyInput } from "../notify";
 import { forCaseDesk, forSchool } from "../tenant-context";
 import { caseAccess, type CasePerson } from "./access";
@@ -66,6 +67,8 @@ async function claim(schoolId: string, as: Told, keys: string[]): Promise<boolea
   });
 }
 
+const SEAT = { id: true, committeeId: true, membershipId: true, name: true, seat: true, joinedOn: true, termEndsOn: true } as const;
+type EndingSeat = { id: string; committeeId: string; membershipId: string | null; name: string; seat: string; joinedOn: string | null; termEndsOn: string | null };
 const staffWhere = (schoolId: string) => ({ schoolId, status: "ACTIVE", leftAt: null });
 const HEAD_AND_OFFICE = ["PRINCIPAL", "ADMIN"];
 
@@ -119,18 +122,44 @@ export async function remindCases(now: Date = new Date(), scope: { schoolIds?: s
     await tell(college.id, people, { titleKey: "iqac.notifyCaseTitle", bodyKey: "iqac.notifyCaseBody", url: `/cases/${c.id}` });
   };
 
+  /**
+   * Those of the ending seats whose next holder is not on the list yet: the same member's next term, or somebody who takes over the seat, one for each.
+   * Where the principal lets a member in, whoever still waits for that does not count: the seat would fall empty all the same.
+   */
+  const withoutNext = async (schoolId: string, ending: readonly EndingSeat[]): Promise<EndingSeat[]> => {
+    const entered = await db.committeeMember.findMany({
+      where: { schoolId, committeeId: { in: [...new Set(ending.map((m) => m.committeeId))] }, joinedOn: { not: null }, AND: [{ OR: [{ leftAt: null }, { leftAt: { gt: now } }] }, { OR: [{ membershipId: null }, { member: staffWhere(schoolId) }] }] },
+      orderBy: [{ joinedOn: "asc" }, { id: "asc" }],
+      select: { ...SEAT, confirmedAt: true, committee: { select: { kind: true } } },
+    });
+    const next = entered.filter((n) => n.membershipId === null || n.confirmedAt !== null || !seatIsConfirmed(n.committee.kind));
+    const taken = new Set<string>();
+    // Entered to begin in the last thirty days of the ending term or later, and to run on after it.
+    const takes = (m: EndingSeat, is: (n: EndingSeat) => boolean) => {
+      const found = next.find((n) => n.id !== m.id && !taken.has(n.id) && n.committeeId === m.committeeId && n.joinedOn! > addDaysToKey(m.termEndsOn!, -TERM_AHEAD_DAYS) && (n.termEndsOn === null || n.termEndsOn > m.termEndsOn!) && is(n));
+      if (found) taken.add(found.id);
+      return found !== undefined;
+    };
+    const plain = (name: string) => name.trim().replace(/\s+/g, " ").toLowerCase();
+    // First everybody's own next term, so that nobody is taken for another's successor who only stays on.
+    const others = ending.filter((m) => !takes(m, (n) => (m.membershipId ? n.membershipId === m.membershipId : plain(n.name) === plain(m.name))));
+    return others.filter((m) => !takes(m, (n) => n.seat === m.seat));
+  };
+
   const remindTerms = async (college: (typeof colleges)[number]) => {
     const today = todayKey(college.timezone, now);
     // The members without an account too: the outside member's place must be filled again as much as a teacher's.
-    const ending = await db.committeeMember.findMany({
+    const ending = await withoutNext(college.id, await db.committeeMember.findMany({
       where: {
         schoolId: college.id,
-        committee: { kind: { in: [...CONFIDENTIAL_COMMITTEES] } },
+        // Every committee's, but the student council's, which has its own page; those that work no cases are the quality module's.
+        committee: { kind: (await isModuleOn(college.id, "IQAC")) ? { not: "STUDENT_COUNCIL" } : { in: [...CONFIDENTIAL_COMMITTEES] } },
         termEndsOn: { gte: today, lte: addDaysToKey(today, TERM_AHEAD_DAYS) },
         AND: [{ OR: [{ leftAt: null }, { leftAt: { gt: now } }] }, { OR: [{ membershipId: null }, { member: staffWhere(college.id) }] }],
       },
-      select: { id: true, termEndsOn: true },
-    });
+      orderBy: [{ termEndsOn: "asc" }, { id: "asc" }],
+      select: SEAT,
+    }));
     if (ending.length === 0) return;
     const people = new Set((await db.membership.findMany({ where: { ...staffWhere(college.id), role: { in: HEAD_AND_OFFICE } }, select: { userId: true } })).map((m) => m.userId));
     if (people.size === 0 || !(await claim(college.id, { action: "committee.termRemind", targetType: "CommitteeMember" }, ending.map((m) => keyOf(m.id, m.termEndsOn!))))) return;

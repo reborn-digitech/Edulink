@@ -34,17 +34,17 @@ const TONE: Record<AssetStatus, "ok" | "neutral" | "warn" | "danger"> = { IN_USE
  * labels with a QR code each; the fixed-asset register is the auditor's file.
  */
 export default async function InventoryAssets({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  const { ctx, t, locale, on, canEdit } = await inventoryGate();
+  const { ctx, t, locale, on, canEdit, assetsAlone } = await inventoryGate(true);
   if (!on) return <ModuleOff page module="INVENTORY" t={t} />;
   const params = await searchParams;
   const status = typeof params.status === "string" && (ASSET_STATUSES as readonly string[]).includes(params.status) ? (params.status as AssetStatus) : undefined;
   const q = typeof params.q === "string" ? params.q.trim().slice(0, 120) : "";
-  const [register, setup, { items }, tags] = await Promise.all([listAssets(ctx, { status, q }), inventorySetup(ctx), listItems(ctx), canEdit ? tagSheetTotal(ctx) : 0]);
+  const [register, setup, { items }, tags] = await Promise.all([listAssets(ctx, { status, q }), assetsAlone ? null : inventorySetup(ctx), assetsAlone ? { items: [] } : listItems(ctx), canEdit ? tagSheetTotal(ctx) : 0]);
   const tagParts = Array.from({ length: Math.ceil(tags / TAG_SHEET_MAX) }, (_, i) => ({ part: i + 1, from: i * TAG_SHEET_MAX + 1, to: Math.min(tags, (i + 1) * TAG_SHEET_MAX) }));
   const query = (s?: string) => new URLSearchParams({ ...(s ? { status: s } : {}), ...(q ? { q } : {}) }).toString();
   return (
     <div className="space-y-6">
-      <InventoryTop t={t} current="assets" params={params} />
+      <InventoryTop t={t} current="assets" params={params} assetsAlone={assetsAlone} description={assetsAlone ? t("library.assetsReadIntro") : undefined} />
       <Card>
         <CardHeader
           icon={<ArchiveIcon weight="duotone" className="size-5" />}
@@ -125,7 +125,7 @@ export default async function InventoryAssets({ searchParams }: { searchParams: 
         </CardBody>
       </Card>
 
-      {setup.unplaced?.length ? (
+      {setup?.unplaced?.length ? (
         <Card data-testid="unplaced">
           <CardHeader title={t("inventory.unplacedTitle")} description={t("inventory.unplacedBody")} />
           <CardBody>
@@ -155,7 +155,7 @@ export default async function InventoryAssets({ searchParams }: { searchParams: 
         </Card>
       ) : null}
 
-      {canEdit ? (
+      {canEdit && setup ? (
         <Card>
           <CardHeader icon={<PlusIcon weight="bold" className="size-5" />} title={t("inventory.assetFormTitle")} description={t("inventory.assetFormBody")} />
           <CardBody>

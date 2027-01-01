@@ -5,8 +5,8 @@ import { Button, Card, Empty, Failed, Loading, Row, Screen } from "@/components"
 import { api } from "@/lib/api";
 import { unwrap } from "@/lib/query";
 import { useLocale, useT } from "@/lib/i18n";
-import { Pill } from "../family/shared";
-import { formatDateKey } from "./shared";
+import { useZone } from "@/lib/institution";
+import { formatDayOf, Pill } from "../family/shared";
 
 /**
  * Every certificate the school has issued — the web's /admin/certificates
@@ -19,6 +19,7 @@ export function StaffCertificates() {
   const t = useT();
   const router = useRouter();
   const { locale } = useLocale();
+  const zone = useZone();
   const query = useQuery({
     queryKey: ["office", "certificates"],
     queryFn: async () => certificatesListSchema.parse(unwrap(await api().get("/api/v1/office/certificates"))),
@@ -37,7 +38,7 @@ export function StaffCertificates() {
               <Row
                 key={c.id}
                 title={c.title}
-                caption={[c.studentName, c.serial, t("certificates.issuedOn", { date: formatDateKey(c.issuedAt.slice(0, 10), locale, { day: "numeric", month: "short", year: "numeric" }) })].join(" · ")}
+                caption={[c.studentName, c.serial, t("certificates.issuedOn", { date: formatDayOf(c.issuedAt, locale, zone) })].join(" · ")}
                 right={c.revokedAt ? <Pill label={t("fees.concessionRevoked")} tone="danger" /> : undefined}
                 onPress={() => router.push({ pathname: "/(app)/certificate", params: { id: c.id } } as never)}
               />

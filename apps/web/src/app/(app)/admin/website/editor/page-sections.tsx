@@ -21,6 +21,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { CheckboxField, DateField, SelectField, TextAreaField, TextField } from "@/components/ui/field";
+import { todayKey } from "@/lib/dates";
 import { useT } from "@/lib/i18n";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
 import { SITE_DOWNLOAD_NAME, SITE_FACILITY_NAME } from "@/lib/site-content";
@@ -362,7 +363,7 @@ function EventsBody({ data }: SectionProps) {
   );
 }
 
-function AchievementsBody({ draft, setDraft, files, posts, onFileAdded, problem }: SectionProps) {
+function AchievementsBody({ zone, draft, setDraft, files, posts, onFileAdded, problem }: SectionProps) {
   const t = useT();
   const list = draft.achievements;
   const set = (next: SiteConfig["achievements"]) => setDraft("achievements", next);
@@ -387,7 +388,7 @@ function AchievementsBody({ draft, setDraft, files, posts, onFileAdded, problem 
             <PicturePicker label={t("siteEditor.achievementPicture")} value={a.picture} onChange={(p) => set(list.map((x, j) => (j === i ? { ...x, picture: p } : x)))} files={files} posts={posts} onFileAdded={onFileAdded} />
           </div>
         ))}
-        <Button type="button" variant="secondary" size="sm" disabled={list.length >= SITE_ACHIEVEMENTS_MAX} onClick={() => set([...list, { id: newId(), title: t("siteEditor.achievementNew"), dateKey: new Date().toISOString().slice(0, 10), line: "", picture: null }])}>
+        <Button type="button" variant="secondary" size="sm" disabled={list.length >= SITE_ACHIEVEMENTS_MAX} onClick={() => set([...list, { id: newId(), title: t("siteEditor.achievementNew"), dateKey: todayKey(zone), line: "", picture: null }])}>
           <PlusIcon aria-hidden="true" className="size-4" />
           {t("siteEditor.achievementAdd")}
         </Button>
@@ -407,6 +408,7 @@ function DownloadsBody({ draft, setDraft, files, onFileAdded, problem, data }: S
         {problem?.field === "downloads" || problem?.field === "prospectusFileId" ? <p role="alert" className="text-sm text-danger">{problem.message}</p> : null}
         <p className="text-xs text-fg-muted">{t(draft.prospectusFileId ? "siteEditor.downloadsProspectusOn" : "siteEditor.downloadsProspectusOff")}</p>
         {data.disclosurePublished ? <p className="text-xs text-fg-muted">{t("siteEditor.downloadsDisclosure")}</p> : null}
+        {data.papersUp ? <p className="text-xs text-fg-muted">{t("publicPapers.siteEditorNote")}</p> : null}
         {list.map((d, i) => (
           <div key={d.id} className="space-y-3 rounded-[var(--radius-md)] border border-border p-3">
             <div className="flex flex-wrap items-end justify-between gap-2">

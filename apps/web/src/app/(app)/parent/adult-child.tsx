@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { CheckCircleIcon, ChartBarIcon, HandshakeIcon, LockSimpleIcon, PlusIcon } from "@phosphor-icons/react/ssr";
 import { STUDENT_CONSENT_GRANTS, type StudentConsentGrant } from "@edulink/contracts";
@@ -42,7 +43,7 @@ const GRANT_PAGES: Record<StudentConsentGrant, { href: string; byChild: boolean;
  * the lecture attendance itself, since that is the figure a guardian comes
  * for. The switcher keeps the other children a tap away.
  */
-export async function AdultChildHome({ session, child, pupils }: { session: ActiveContext; child: FamilyChild; pupils: FamilyChild[] }) {
+export async function AdultChildHome({ session, child, pupils, undertakings }: { session: ActiveContext; child: FamilyChild; pupils: FamilyChild[]; undertakings?: ReactNode }) {
   const t = await getT();
   const on = new Set(child.grants);
   const attendance = on.has("ATTENDANCE") ? await familyLectureAttendance(session, child.studentMembershipId) : null;
@@ -59,6 +60,8 @@ export async function AdultChildHome({ session, child, pupils }: { session: Acti
           <p className="text-sm text-fg-muted">{child.schoolName}</p>
         </div>
       </div>
+
+      {undertakings}
 
       <Card>
         <CardHeader icon={<HandshakeIcon weight="duotone" className="size-5" />} title={t("familyGaps.sharesTitle", { name: child.name })} description={t("familyGaps.sharesBody", { name: child.name })} />

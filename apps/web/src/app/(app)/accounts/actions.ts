@@ -1,6 +1,7 @@
 "use server";
 
 import {
+  ACCOUNT_HEADS,
   admissionFeeBodySchema,
   admissionRoundDatesSchema,
   admissionRoundSaveSchema,
@@ -10,6 +11,8 @@ import {
   collegeApplicationSeatBodySchema,
   collegeCancelBodySchema,
   collegeConcessionBodySchema,
+  collegeFeeAboveBodySchema,
+  collegeFeeOrderBodySchema,
   collegeFeeStructureBodySchema,
   collegeLibrarySettingsSchema,
   depositReturnBodySchema,
@@ -21,14 +24,22 @@ import {
   scholarshipClaimUpdateSchema,
   SEAT_KINDS,
   SEAT_SHARES,
-  squadRoundSaveSchema,
+  type HostelMedical,
+  FEE_PROPOSAL_ADMISSIONS,
+  FEE_PROPOSAL_LINES,
+  feeProposalSaveSchema,
+  universityPaymentBodySchema,
+  universityPaymentVoidBodySchema,
+  yearAccountSaveSchema,
 } from "@edulink/contracts";
 import { formatPaise, parseRupees } from "@edulink/i18n";
-import { AttachmentError, storeAttachments } from "@/lib/uploads";
+import { storeAttachments } from "@/lib/uploads";
+import { dropUnlessHeld, ticketForStored } from "@/lib/fresh-file";
 import { AccessError, requireApiUser } from "@/lib/tenancy";
 import { answerForm } from "@/lib/form-action";
 import { RuleRefusal } from "@/lib/rule-refusal";
-import { indiaInstantOfLocalInput } from "@/lib/dates";
+import { schoolZone } from "@/lib/school-zone";
+import { roundOfForm } from "@/lib/squad-rounds";
 import type { FieldMap, FormState } from "@/lib/form-state";
 import { BY_COUNCIL } from "@/components/college-office/refund-rule";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
@@ -36,12 +47,16 @@ import { getLocale, getT } from "@/lib/i18n/server";
 import type { ActiveContext } from "@/lib/session";
 import { admitStudent, approveSupernumerary, cancelAdmission, createApplication, importAllotments, offerSeat, recordAdmissionFee, recordRefund, recordUndertaking, saveRound, saveRoundDates, saveRoundRefundRules, setApplicationBirthdate, setApplicationSeat, setDocument } from "@/lib/college-admissions";
 import { billMess, createCollegeStructure, decideConcession, concessionSaid, grantCollegeConcession, raiseDemands, raiseRouteFees, saveOfficeSettings } from "@/lib/college-fees";
+import { allowAboveOrder, saveFeeOrder, type FeeApproval } from "@/lib/fee-approval";
+import { saveFeeProposal } from "@/lib/fee-proposal";
+import { noteRemittance, voidRemittance } from "@/lib/university-dues";
+import { saveYearAccount } from "@/lib/year-accounts";
 import { addClaimDocument, createClaim, updateClaim } from "@/lib/scholarships";
 import { clearLine } from "@/lib/no-dues";
 import { leaveCollege } from "@/lib/college-records";
 import type { DepartureInput } from "@/lib/school-record";
 import { recordDepositReturn } from "@/lib/deposits";
-import { changeRoom, importCalendar, importIsbnList, isbnImportSentence, logSquadRound, saveCollegeLibrarySettings, saveEResource, saveHostelRules, saveRouteCollege } from "@/lib/college-campus";
+import { changeRoom, importCalendar, importIsbnList, isbnImportSentence, logSquadRound, removeSquadRound, saveCollegeLibrarySettings, saveEResource, saveHostelRules, saveRouteCollege } from "@/lib/college-campus";
 
 /**
  * THE COLLEGE OFFICE'S FORMS (4 October 2026): the accounts desk, college
@@ -79,7 +94,8 @@ const rupees = (formData: FormData, name: string) => {
   return paise;
 };
 
-type Done = TranslationKey | { key: TranslationKey; vars: Record<string, string | number> } | null;
+type Said = { key: TranslationKey; vars?: Record<string, string | number> };
+type Done = TranslationKey | { key: TranslationKey; vars?: Record<string, string | number>; note?: Said } | { note: Said } | null;
 /** A form the schema refused, its error the cause (lib/form-state.ts reads which box it is about). */
 class FormError extends Error {
   override name = "FormError";
@@ -183,14 +199,7 @@ export async function documentAction(previous: FormState, formData: FormData): P
     // The scanned certificate, when one is attached: stored, and its id kept on the checklist (files.ts lets the office read it).
     const file = formData.get("file");
     let fileId: string | undefined;
-    if (file instanceof File && file.size > 0) {
-      try {
-        fileId = (await storeAttachments([file], { max: 1 }))[0]?.fileId;
-      } catch (error) {
-        if (error instanceof AttachmentError) throw new AccessError(error.key, "FORBIDDEN", error.vars);
-        throw error;
-      }
-    }
+    if (file instanceof File && file.size > 0) fileId = (await storeAttachments([file], { max: 1 }))[0]?.fileId;
     await setDocument(ctx, str(formData, "applicationId"), { doc: str(formData, "doc") as never, ...(status ? { status: status as "PENDING" | "VERIFIED" | "REJECTED" } : {}), ...(str(formData, "note") ? { note: str(formData, "note") } : {}) }, { fileId: fileId ?? null });
     return "collegeOffice.documentSaved";
   });
@@ -280,6 +289,136 @@ export async function refundAction(previous: FormState, formData: FormData): Pro
 
 /* ------------------------------ Fees, accounts ---------------------------- */
 
+/** The order as the form has it: an empty box is "not typed". */
+const orderIn = (formData: FormData) => {
+  const amount = rupees(formData, "approvedPaise");
+  return { approvalRef: str(formData, "approvalRef"), approvedPaise: Number.isFinite(amount) ? amount : null, approvedOn: str(formData, "approvedOn") || null, approvedToSession: str(formData, "approvedToSession") ? int(formData, "approvedToSession") : null };
+};
+/** What the desk must act on after a structure or its order is saved: it stays on the page. */
+const orderNote = async (a: FeeApproval, published: boolean): Promise<Said | undefined> => {
+  if (a.waits) return { key: published ? "collegeOffice.structureAboveStands" : "collegeOffice.structureAboveWaits", vars: { charged: formatPaise(a.comparedPaise, await getLocale()), approved: formatPaise(a.approvedPaise!, await getLocale()) } };
+  if (a.approvedPaise === null) return { key: "collegeOffice.structureNotCompared" };
+  return a.ended ? { key: "collegeOffice.structureOrderEnded" } : undefined;
+};
+
+export async function feeOrderAction(previous: FormState, formData: FormData): Promise<FormState> {
+  return run(previous, formData, async (ctx) => {
+    const a = await saveFeeOrder(ctx, str(formData, "structureId"), parsed(collegeFeeOrderBodySchema.safeParse({ ...orderIn(formData), version: str(formData, "version") })));
+    return { key: "collegeOffice.orderSaved", note: await orderNote(a, a.published) };
+  });
+}
+
+export async function aboveOrderAction(previous: FormState, formData: FormData): Promise<FormState> {
+  return run(previous, formData, async (ctx) => {
+    await allowAboveOrder(ctx, str(formData, "structureId"), parsed(collegeFeeAboveBodySchema.safeParse({ reason: str(formData, "reason"), version: str(formData, "version") })));
+    return "collegeOffice.aboveSaved";
+  });
+}
+
+export async function universityPaymentAction(previous: FormState, formData: FormData): Promise<FormState> {
+  return run(previous, formData, async (ctx) => {
+    await noteRemittance(ctx, parsed(universityPaymentBodySchema.safeParse({ academicYearId: str(formData, "academicYearId"), headId: str(formData, "headId"), amountPaise: rupees(formData, "amount"), students: str(formData, "students") ? int(formData, "students") : null, paidOn: str(formData, "paidOn"), reference: str(formData, "reference"), note: str(formData, "note") })));
+    return "collegeOffice.universityNoteSaved";
+  }, { amountPaise: "amount" });
+}
+
+export async function universityVoidAction(previous: FormState, formData: FormData): Promise<FormState> {
+  return run(previous, formData, async (ctx) => {
+    await voidRemittance(ctx, str(formData, "remittanceId"), parsed(universityPaymentVoidBodySchema.safeParse({ reason: str(formData, "reason") })));
+    return "collegeOffice.universityVoidSaved";
+  });
+}
+
+/** The year's accounts by head. Every box is posted and only what was changed is sent, each with what the page had shown. */
+export async function yearAccountAction(previous: FormState, formData: FormData): Promise<FormState> {
+  return run(previous, formData, async (ctx) => {
+    const lines: Record<string, unknown> = {};
+    for (const { code } of ACCOUNT_HEADS) {
+      const amount = rupees(formData, `amount_${code}`);
+      const paise = Number.isFinite(amount) ? amount : null;
+      const note = str(formData, `note_${code}`);
+      const was = { paise: str(formData, `was_${code}`) ? int(formData, `was_${code}`) : null, note: str(formData, `wasnote_${code}`) };
+      if (paise !== was.paise || note !== was.note) lines[code] = { paise, note, was };
+    }
+    const now = { name: str(formData, "auditorName"), auditedOn: str(formData, "auditedOn") || null };
+    const was = { name: str(formData, "wasAuditorName"), auditedOn: str(formData, "wasAuditedOn") || null };
+    const file = formData.get("file");
+    const [stored] = file instanceof File && file.size > 0 ? await storeAttachments([file], { max: 1 }) : [];
+    try {
+      const fileId = stored ? await ticketForStored(ctx.user.id, stored) : str(formData, "noFile") === "1" ? null : undefined;
+      const { changed } = await saveYearAccount(ctx, parsed(yearAccountSaveSchema.safeParse({ year: int(formData, "year"), lines, ...(now.name !== was.name || now.auditedOn !== was.auditedOn ? { auditor: { ...now, was } } : {}), ...(fileId === undefined ? {} : { fileId, fileWas: str(formData, "wasFile") || null }) })));
+      return changed ? "collegeOffice.yearSaved" : { note: { key: "collegeOffice.yearNothingChanged" } };
+    } catch (error) {
+      if (stored) await dropUnlessHeld(stored);
+      throw error;
+    }
+  }, { fileId: "file", "auditor.auditedOn": "auditedOn", "auditor.name": "auditorName", ...Object.fromEntries(ACCOUNT_HEADS.flatMap(({ code }) => [[code, `amount_${code}`], [`lines.${code}.paise`, `amount_${code}`], [`lines.${code}.note`, `note_${code}`]])) });
+}
+
+/** An amount of the fee proposal at its box: null where the box is empty, refused there where it is past what a line can hold. */
+const proposalAmount = (formData: FormData, name: string, mostPaise: number): number | null => {
+  const paise = rupees(formData, name);
+  if (!Number.isFinite(paise)) return null;
+  if (paise > mostPaise) throw new RuleRefusal("collegeOffice.refuseProposalAmount", 422, { most: formatPaise(mostPaise) }, name);
+  return paise;
+};
+
+/** One part of a session's fee proposal; the form says which. */
+export async function feeProposalAction(previous: FormState, formData: FormData): Promise<FormState> {
+  return run(previous, formData, async (ctx): Promise<Done> => {
+    const part = str(formData, "part");
+    const base = { part, year: int(formData, "year"), version: str(formData, "version") };
+    const save = async (body: Record<string, unknown>) => saveFeeProposal(ctx, parsed(feeProposalSaveSchema.safeParse({ ...base, ...body })));
+    const said = (changed: number): Done => (changed ? "collegeOffice.yearSaved" : { note: { key: "collegeOffice.yearNothingChanged" } });
+    const dayIn = (name: string) => str(formData, name) || null;
+    if (part === "START") return (await save({})).changed ? "collegeOffice.proposalStarted" : null;
+    if (part === "REMOVE") return (await save({})).changed ? "collegeOffice.proposalRemoved" : null;
+    if (part === "SENT") return said((await save({ sentOn: dayIn("sentOn"), applicationNumber: str(formData, "applicationNumber"), lateCause: str(formData, "lateCause") })).changed);
+    if (part === "LINES") {
+      const lines = Object.fromEntries(FEE_PROPOSAL_LINES.flatMap((code) => { const paise = proposalAmount(formData, `line_${code}`, 1_000_000_000_000); return paise === null ? [] : [[code, paise]]; }));
+      return said((await save({ lines, take: str(formData, "take") === "1" })).changed);
+    }
+    if (part === "COURSES") {
+      const courses = Array.from({ length: Math.min(200, int(formData, "rows") || 0) }, (_, i) => {
+        const [askedPaise, interimPaise, finalPaise] = ["asked", "interim", "final"].map((k) => proposalAmount(formData, `${k}_${i}`, 1_000_000_000));
+        const programmeId = str(formData, `course_${i}`);
+        if (!programmeId && (askedPaise ?? interimPaise ?? finalPaise) !== null) throw new RuleRefusal("collegeOffice.refuseProposalPick", 422, undefined, `course_${i}`);
+        return { programmeId, yearOfStudy: str(formData, `study_${i}`) ? int(formData, `study_${i}`) : null, askedPaise, interimPaise, finalPaise };
+      });
+      return said((await save({ courses: courses.filter((c) => c.programmeId) })).changed);
+    }
+    if (part === "STUDENTS") {
+      const students = str(formData, "programmes").split(",").filter(Boolean).flatMap((programmeId) => FEE_PROPOSAL_ADMISSIONS.flatMap((admissionKind) => {
+        const [name, typed] = [`n_${programmeId}_${admissionKind}`, str(formData, `n_${programmeId}_${admissionKind}`)];
+        if (typed && !/^\d{1,5}$/.test(typed)) throw new RuleRefusal("collegeOffice.refuseProposalNumber", 422, undefined, name);
+        return typed ? [{ programmeId, admissionKind, students: Number(typed) }] : [];
+      }));
+      return said((await save({ studentsYear: int(formData, "studentsYear"), students, take: str(formData, "take") === "1" })).changed);
+    }
+    if (part === "FILL") {
+      const { changed, above = [] } = await save({ ordersVersion: str(formData, "ordersVersion"), approvalRef: str(formData, "approvalRef") });
+      const note = above.length ? { note: { key: "collegeOffice.proposalFillAbove" as const, vars: { names: above.join(", ") } } } : {};
+      if (!changed) return { note: above.length ? note.note! : { key: "collegeOffice.proposalFillNone" } };
+      return { key: changed === 1 ? "collegeOffice.proposalFilledOne" : "collegeOffice.proposalFilled", vars: { n: changed }, ...note };
+    }
+    // The orders, each with its paper; one that is refused is thrown away again.
+    const kept: Awaited<ReturnType<typeof storeAttachments>> = [];
+    try {
+      const paper = async (name: string) => {
+        const file = formData.get(name);
+        const [stored] = file instanceof File && file.size > 0 ? await storeAttachments([file], { max: 1 }) : [];
+        if (stored) kept.push(stored);
+        return stored ? await ticketForStored(ctx.user.id, stored) : str(formData, `no_${name}`) === "1" ? null : undefined;
+      };
+      const [interimFileId, orderFileId] = [await paper("interimFileId"), await paper("orderFileId")];
+      return said((await save({ interimOrderOn: dayIn("interimOrderOn"), finalOrderOn: dayIn("finalOrderOn"), reviewAskedOn: dayIn("reviewAskedOn"), ...(interimFileId === undefined ? {} : { interimFileId }), ...(orderFileId === undefined ? {} : { orderFileId }) })).changed);
+    } catch (error) {
+      for (const stored of kept) await dropUnlessHeld(stored);
+      throw error;
+    }
+  });
+}
+
 export async function structureAction(previous: FormState, formData: FormData): Promise<FormState> {
   return run(previous, formData, async (ctx) => {
     const heads = formData.getAll("headId").map(String);
@@ -287,8 +426,9 @@ export async function structureAction(previous: FormState, formData: FormData): 
       .map((n) => ({ label: str(formData, `term${n}Label`), dueDateKey: str(formData, `term${n}Due`), lines: heads.map((headId) => ({ headId, amountPaise: rupees(formData, `term${n}_${headId}`) })).filter((l) => Number.isFinite(l.amountPaise) && l.amountPaise > 0) }))
       .filter((x) => x.label && x.lines.length > 0);
     const slabs = [1, 2].map((n) => ({ afterDays: int(formData, `slab${n}Days`), paise: rupees(formData, `slab${n}Amount`) })).filter((x) => Number.isFinite(x.afterDays) && Number.isFinite(x.paise) && x.afterDays > 0);
-    await createCollegeStructure(ctx, parsed(collegeFeeStructureBodySchema.safeParse({ programmeId: str(formData, "programmeId"), yearOfStudy: int(formData, "yearOfStudy"), category: str(formData, "category"), approvalRef: str(formData, "approvalRef"), name: str(formData, "name"), terms, lateFeeSlabs: slabs })));
-    return "collegeOffice.structureSaved";
+    const saved = await createCollegeStructure(ctx, parsed(collegeFeeStructureBodySchema.safeParse({ ...orderIn(formData), programmeId: str(formData, "programmeId"), yearOfStudy: int(formData, "yearOfStudy"), category: str(formData, "category"), name: str(formData, "name"), terms, lateFeeSlabs: slabs })));
+    const note = await orderNote(saved.approval, saved.published);
+    return saved.published ? { key: "collegeOffice.structureSaved", note } : { note: note! };
   });
 }
 
@@ -451,19 +591,35 @@ export async function isbnImportAction(previous: FormState, formData: FormData):
   });
 }
 
+/** The doctor or hospital a hostel calls: all four boxes empty is none, and any of them needs the name. */
+function doctorIn(formData: FormData): HostelMedical | null {
+  const [provider, far, hours, phone] = ["doctorProvider", "doctorDistance", "doctorHours", "doctorPhone"].map((name) => str(formData, name)) as [string, string, string, string];
+  if (!provider && !far && !hours && !phone) return null;
+  if (provider.length < 2) throw new RuleRefusal("hostel.refuseDoctor", 422, undefined, "doctorProvider");
+  if (far && !(/^\d{1,3}(\.\d{1,2})?$/.test(far) && Number(far) <= 500)) throw new RuleRefusal("hostel.refuseDistance", 422, undefined, "doctorDistance");
+  return { provider, distanceKm: far ? Number(far) : null, hours, phone };
+}
+
 export async function hostelRulesAction(previous: FormState, formData: FormData): Promise<FormState> {
   return run(previous, formData, async (ctx) => {
     const [h, m] = str(formData, "curfew").split(":").map(Number);
-    await saveHostelRules(ctx, str(formData, "hostelId"), parsed(hostelRulesBodySchema.safeParse({ curfewMinute: (h ?? 0) * 60 + (m ?? 0), nightOutAllowed: formData.get("nightOutAllowed") === "on", messMonthlyPaise: rupees(formData, "mess") })));
+    await saveHostelRules(ctx, str(formData, "hostelId"), parsed(hostelRulesBodySchema.safeParse({ curfewMinute: (h ?? 0) * 60 + (m ?? 0), nightOutAllowed: formData.get("nightOutAllowed") === "on", messMonthlyPaise: rupees(formData, "mess"), medical: doctorIn(formData) })));
     return "collegeOffice.settingsSaved";
   });
 }
 
 export async function squadRoundAction(previous: FormState, formData: FormData): Promise<FormState> {
   return run(previous, formData, async (ctx) => {
-    const at = str(formData, "at");
-    await logSquadRound(ctx, parsed(squadRoundSaveSchema.safeParse({ hostelId: str(formData, "hostelId"), at: indiaInstantOfLocalInput(at) ?? "", members: str(formData, "members"), note: str(formData, "note"), flagged: formData.get("flagged") === "on" })));
-    return "collegeOffice.squadLogged";
+    const round = roundOfForm(formData, await schoolZone(ctx.schoolId));
+    await logSquadRound(ctx, round);
+    return round.id ? "duties.antiRagging.corrected" : "collegeOffice.squadLogged";
+  });
+}
+
+export async function removeSquadRoundAction(previous: FormState, formData: FormData): Promise<FormState> {
+  return run(previous, formData, async (ctx) => {
+    await removeSquadRound(ctx, str(formData, "id"));
+    return "duties.antiRagging.removed";
   });
 }
 
@@ -496,13 +652,7 @@ export async function claimDocumentAction(previous: FormState, formData: FormDat
   return run(previous, formData, async (ctx) => {
     const file = formData.get("file");
     if (!(file instanceof File) || file.size === 0) throw new FormError();
-    let stored;
-    try {
-      stored = (await storeAttachments([file], { max: 1 }))[0];
-    } catch (error) {
-      if (error instanceof AttachmentError) throw new AccessError(error.key, "FORBIDDEN", error.vars);
-      throw error;
-    }
+    const [stored] = await storeAttachments([file], { max: 1 });
     if (!stored) throw new FormError();
     const key = str(formData, "key");
     await addClaimDocument(ctx, str(formData, "claimId"), { key: ["income", "caste", "domicile", "fee_receipt", "bank_passbook", "marksheet", "other"].includes(key) ? key : "other", fileId: stored.fileId, name: stored.name.slice(0, 120) }, { storedHere: true });

@@ -10,6 +10,8 @@ import { useT } from "@/lib/i18n";
 import { useTheme } from "@/lib/theme";
 import { Confirm, Pill } from "../family/shared";
 import { ModuleOffScreen, OfflineDecisionNote, useModuleOn } from "@/screens/shared/desk";
+import { TeacherHistoryCard } from "./teacher-history";
+import { TeacherCredentialsCard } from "./teacher-credentials";
 
 /** The record's codes said in the reader's language where the dictionary has them; the code itself otherwise. */
 function coded(t: (key: TranslationKey) => string, prefix: "iqac.designation" | "iqac.qualification" | "iqac.researchKind" | "iqac.indexing", code: string, known: readonly string[]): string {
@@ -89,6 +91,8 @@ export function FacultyProfileScreen() {
           <OfflineDecisionNote />
         </Card>
       ) : null}
+      <TeacherHistoryCard />
+      <TeacherCredentialsCard />
     </Screen>
   );
 }

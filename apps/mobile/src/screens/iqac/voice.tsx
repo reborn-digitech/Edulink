@@ -1,8 +1,9 @@
 import { useState } from "react";
+import type { TranslationKey } from "@edulink/i18n";
 import { View } from "react-native";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useIsFocused, useRouter } from "expo-router";
-import { GRIEVANCE_KINDS, SURVEY_SCALE, grievanceInquiryDays, grievanceMayAppeal, voiceSchema, type PartyCases as OwnCases, type Voice } from "@edulink/contracts";
+import { GRIEVANCE_KINDS, GRIEVANCE_KINDS_ALL, SURVEY_SCALE, grievanceInquiryDays, grievanceMayAppeal, voiceSchema, type PartyCases as OwnCases, type Voice } from "@edulink/contracts";
 import { Button, Card, Empty, Failed, Field, Loading, Row, Screen, Text } from "@/components";
 import { api, errorText } from "@/lib/api";
 import { unwrap } from "@/lib/query";
@@ -10,11 +11,12 @@ import { useT } from "@/lib/i18n";
 import { useRole, useSession } from "@/lib/session";
 import { useTheme } from "@/lib/theme";
 import { formatDate } from "@/lib/dates";
-import { ComplaintForm } from "../cases/complain";
+import { ComplaintForm, OrdinaryAbout } from "../cases/complain";
 import { PartyCases, useOwnCases } from "../cases/party";
 import { Secret, useWhere } from "../cases/shared";
 import { MODULE_KEYS } from "../modules/role-home";
-import { complaintWords } from "./complaint";
+import { complaintWords, kindOf } from "./complaint";
+import { AppealDays, GrievanceSteps, OmbudspersonCard, StudentForms, writeVoice } from "./grievance-steps";
 
 /**
  * The IQAC module's respondent side on the phone (4 Oct 2026), the web's
@@ -22,14 +24,15 @@ import { complaintWords } from "./complaint";
  * offerings' course feedback and the exit survey for a student, the alumni
  * survey for an alumnus, the teachers' survey for faculty — each answered 4
  * to 0 and sent once; and, for a student, a grievance to the committee with
- * its fifteen-working-day limit and the way to the Ombudsperson after it;
+ * its fifteen-working-day limit and the way to the Ombudsperson after it, and
+ * its steps, which the student adds to, answers, takes back or withdraws;
  * ragging and harassment keep the limit and the appeal of their own law, and
  * stand below as cases (24 Dec 2026).
  * A guardian (PARENT, campaign 2026-10-04, G-5) answers the parent survey of
  * their child's college here, with no grievance line (the server says
  * `canFileGrievance: false` and sends none).
  */
-type Survey = Voice["surveys"][number];
+type Survey = Voice["surveys"][number] | NonNullable<Voice["moreSurveys"]>[number];
 type Grievance = Voice["grievances"][number];
 
 const KEY = ["voice"] as const;
@@ -50,7 +53,7 @@ function SurveyCard({ survey }: { survey: Survey }) {
   return (
     <Card title={survey.title}>
       <Text variant="sm" tone="muted">
-        {`${t(`iqac.surveyKind.${survey.kind}`)} · ${t("iqac.closesLine", { date: formatDate(survey.closesOn) })}`}
+        {`${t(`iqac.surveyKind.${survey.kind}` as TranslationKey)} · ${t("iqac.closesLine", { date: formatDate(survey.closesOn) })}`}
       </Text>
       {survey.answered ? (
         <Text tone="ok">{t("iqac.alreadyAnswered")}</Text>
@@ -59,6 +62,7 @@ function SurveyCard({ survey }: { survey: Survey }) {
           <Text variant="sm" tone="muted">
             {survey.kind === "COURSE_FEEDBACK" ? t("iqac.namedNote") : t("iqac.anonymousNote")}
           </Text>
+          {survey.kind === "RAGGING" ? <Text variant="sm">{t("raggingSurvey.complainInstead")}</Text> : null}
           {survey.questions.map((q) => (
             <View key={q.code} style={{ gap: th.space[2] }}>
               <Text bold>{q.label}</Text>
@@ -81,7 +85,7 @@ function SurveyCard({ survey }: { survey: Survey }) {
   );
 }
 
-function GrievanceForm({ asked }: { asked: OwnCases["form"] | null }) {
+function GrievanceForm({ asked, people }: { asked: OwnCases["form"] | null; people: Voice["aboutPeople"] }) {
   const t = useT();
   const client = useQueryClient();
   return (
@@ -95,23 +99,30 @@ function GrievanceForm({ asked }: { asked: OwnCases["form"] | null }) {
       <Text variant="sm" tone="muted">
         {t("iqac.harassmentNote")}
       </Text>
-      <ComplaintForm kinds={GRIEVANCE_KINDS} asked={asked} onFiled={(v) => client.setQueryData(KEY, v)} />
+      {/* A server that does not ask whom an ordinary one is about knows the first list of kinds alone. */}
+      <ComplaintForm kinds={people ? GRIEVANCE_KINDS_ALL : GRIEVANCE_KINDS} asked={asked} people={people} onFiled={(v) => client.setQueryData(KEY, v)} />
     </Card>
   );
 }
 
-function GrievanceRow({ g }: { g: Grievance }) {
+function GrievanceRow({ g, people }: { g: Grievance; people: Voice["aboutPeople"] }) {
   const t = useT();
   const client = useQueryClient();
   const [note, setNote] = useState("");
   const escalate = useMutation({ mutationFn: () => post(`/api/v1/voice/grievances/${g.id}/escalate`, { note }, t("common.somethingWrong")), onSuccess: (d) => client.setQueryData(KEY, d) });
-  const canEscalate = grievanceMayAppeal(g);
+  const done = (v: Voice) => void client.setQueryData(KEY, v);
+  // The fifteen days to appeal are the server's to count; one from before that is judged as it always was.
+  const canEscalate = g.mayAppeal ?? grievanceMayAppeal(g);
   const words = complaintWords(t, g);
   return (
     <Card>
-      <Row title={t(`iqac.grievanceKind.${g.kind}`)} caption={`${words.status} · ${words.due(formatDate(g.dueOn))}${g.overdue ? ` · ${t("iqac.overdueBadge")}` : ""}`} />
+      <Row title={t(`iqac.grievanceKind.${kindOf(g)}`)} caption={`${words.status} · ${words.due(formatDate(g.dueOn))}${g.overdue ? ` · ${t("iqac.overdueBadge")}` : ""}`} />
       <Text variant="sm">{g.text}</Text>
-      {g.response ? <Text variant="sm">{t("iqac.responseLine", { text: g.response })}</Text> : null}
+      {g.response && !g.steps ? <Text variant="sm">{t("iqac.responseLine", { text: g.response })}</Text> : null}
+      {g.open && g.about && people ? <OrdinaryAbout key={`${g.about.asked}${g.about.membershipIds.join()}`} grievanceId={g.id} about={g.about} people={people} onDone={done} /> : null}
+      <GrievanceSteps g={g} takeBack={{ reason: false, send: async (stepId, why) => done(await writeVoice(t, `/api/v1/voice/grievances/${g.id}/take-back`, { stepId, note: why })) }} />
+      {g.open ? <StudentForms g={g} onDone={done} /> : null}
+      {g.appealBy ? <AppealDays appealBy={g.appealBy} may={canEscalate} /> : null}
       {canEscalate ? (
         <>
           <Field label={t("iqac.escalateNoteField")} value={note} onChangeText={setNote} />
@@ -143,6 +154,8 @@ export function VoiceScreen() {
   const own = useOwnCases(party);
   const query = useQuery({ queryKey: KEY, enabled: on && session.status === "signed-in", queryFn: async () => voiceSchema.parse(unwrap(await api().get("/api/v1/voice"))) });
   const d = on ? query.data : undefined;
+  // The freshers' survey on ragging comes in a list of its own, as a phone from before it would refuse its kind in the old one.
+  const surveys: Survey[] = d ? [...(d.moreSurveys ?? []), ...d.surveys] : [];
   const cases = own.isError ? undefined : own.data;
   // They stand below as cases, unless the server is one from before the case desk, or has not answered.
   const ordinary = d ? (cases ? d.grievances.filter((g) => grievanceInquiryDays(g.kind) === null) : d.grievances) : [];
@@ -162,22 +175,23 @@ export function VoiceScreen() {
           <Text variant="lg" bold>
             {t("iqac.surveysForYou")}
           </Text>
-          {d.surveys.length === 0 ? (
+          {surveys.length === 0 ? (
             <Empty icon="star" title={t("iqac.noSurveysForYou")} body={t("iqac.anonymousNote")} action={<Button label={t("nav.bulletin")} variant="secondary" onPress={() => router.push("/(app)/bulletin" as never)} />} />
           ) : (
-            d.surveys.map((s) => <SurveyCard key={s.id} survey={s} />)
+            surveys.map((s) => <SurveyCard key={s.id} survey={s} />)
           )}
           {d.canFileGrievance && !guardian ? (
             <>
-              <GrievanceForm key={where} asked={cases === null ? null : cases?.form} />
+              <GrievanceForm key={where} asked={cases === null ? null : cases?.form} people={d.aboutPeople} />
               <Text variant="lg" bold>
                 {t("iqac.myGrievances")}
               </Text>
               {ordinary.length === 0 ? (
                 <Empty icon="chat" title={t("iqac.noGrievances")} action={<Button label={t("nav.account")} variant="secondary" onPress={() => router.push("/(app)/account" as never)} />} />
               ) : (
-                ordinary.map((g) => <GrievanceRow key={g.id} g={g} />)
+                ordinary.map((g) => <GrievanceRow key={g.id} g={g} people={d.aboutPeople} />)
               )}
+              {d.ombudsperson !== undefined ? <OmbudspersonCard who={d.ombudsperson} /> : null}
             </>
           ) : null}
         </>

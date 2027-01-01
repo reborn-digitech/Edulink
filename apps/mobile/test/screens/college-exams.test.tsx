@@ -255,7 +255,7 @@ describe("a college student's exams on the phone", () => {
       "POST /api/v1/exam-cell/mine/revaluations": () => json({ ok: true, id: ID(99), count: 0 }),
     }, { me: atCollege("STUDENT", ["EXAMS"]) });
     expect(await screen.findByText("ZZ Summer 2026 · Under correction")).toBeTruthy();
-    expect(screen.getByText("A revaluation changed your marks in PHY201. The result shown is the old one until the corrected result is published.")).toBeTruthy();
+    expect(screen.getByText("Your marks in PHY201 changed after this result came out, by a revaluation or by a correction of the internal marks. The result shown is the old one until the corrected result is published.")).toBeTruthy();
     expect(screen.getByText("Under correction")).toBeTruthy();
     expect(screen.queryByText("Marks changed")).toBeNull();
     await fireEvent.press(screen.getByRole("button", { name: "Photocopy: PHY201" }));

@@ -45,6 +45,7 @@ export function AccountsHomeScreen() {
           <Row title={t("collegeOffice.tileCollected")} right={<Text tone="ok">{money(totals.collected)}</Text>} />
           <Row title={t("collegeOffice.tileOutstanding")} right={<Text tone={totals.outstanding > 0 ? "warn" : "fg"}>{money(totals.outstanding)}</Text>} />
           {(o.depositsInFees?.demandedPaise ?? 0) > 0 ? <Text variant="sm" tone="muted">{t("collegeOffice.depositsInFeesShort", { demanded: money(o.depositsInFees!.demandedPaise), collected: money(o.depositsInFees!.collectedPaise) })}</Text> : null}
+          {(o.universityInFees?.demandedPaise ?? 0) > 0 ? <Text variant="sm" tone="muted">{t("collegeOffice.universityInFeesShort", { demanded: money(o.universityInFees!.demandedPaise), collected: money(o.universityInFees!.collectedPaise) })}</Text> : null}
           {o.pendingConcessions > 0 ? <Text variant="sm" tone="warn">{t(o.pendingConcessions === 1 ? "collegeOffice.tilePendingConcessionsOne" : "collegeOffice.tilePendingConcessions", { n: o.pendingConcessions })}</Text> : null}
         </Card>
       ) : null}

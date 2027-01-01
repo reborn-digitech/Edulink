@@ -8,9 +8,10 @@ import { Button, Card, Empty, Failed, Field, Icon, Loading, Row, Screen, Text, u
 import { api } from "@/lib/api";
 import { unwrap } from "@/lib/query";
 import { useLocale, useT } from "@/lib/i18n";
+import { useZone } from "@/lib/institution";
 import { useTheme } from "@/lib/theme";
-import { Pill } from "../family/shared";
-import { Chips, formatDateKey, problemLine, roleLabel } from "./shared";
+import { formatDayOf, Pill } from "../family/shared";
+import { Chips, problemLine, roleLabel } from "./shared";
 import { useSession } from "@/lib/session";
 import { isCollegeKind } from "@edulink/contracts";
 
@@ -245,10 +246,11 @@ function SentCard({ result, onMore }: { result: Created; onMore: () => void }) {
 /** One invitation still waiting: resend a fresh link, or withdraw it — which asks first, because somebody may be about to press the old one. */
 function PendingInvite({ invite: i, locale, resending, withdrawing, onResend, onWithdraw }: { invite: AdminInvites["invites"][number]; locale: string; resending: boolean; withdrawing: boolean; onResend: () => void; onWithdraw: () => void }) {
   const t = useT();
+  const zone = useZone();
   const th = useTheme();
   const [confirming, setConfirming] = useState(false);
   const label = i.name ?? i.email ?? t("invites.thisInvitation");
-  const caption = [roleLabel(t, i.role), i.name && i.email ? i.email : null, i.expired ? null : t("invites.expiresIn", { when: formatDateKey(i.expiresAt.slice(0, 10), locale) })].filter(Boolean).join(" · ");
+  const caption = [roleLabel(t, i.role), i.name && i.email ? i.email : null, i.expired ? null : t("invites.expiresIn", { when: formatDayOf(i.expiresAt, locale, zone) })].filter(Boolean).join(" · ");
   return (
     <View style={{ gap: th.space[2] }}>
       <Row icon="envelope" title={label} caption={caption} right={i.expired ? <Pill label={t("invites.expired")} tone="warn" /> : null} />

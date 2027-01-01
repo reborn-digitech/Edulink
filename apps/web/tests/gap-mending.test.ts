@@ -323,7 +323,7 @@ describe("the pages", () => {
     const rows = [{ studentMembershipId: "m1", name: "ZZ One" }];
     const sheet = { courseId: "k1", published: true, rows, ...(parts ? { parts: examMarksSheetSchema.shape.parts.parse(parts) } : {}) } as never;
     const graces = [{ id: "g1", studentName: "ZZ One", marks: 2, courseCode: "ZZ101", partName: "ZZ TH", status: "APPROVED", decidedAt: null }, { id: "g2", studentName: "ZZ Two", marks: 1, courseCode: "ZZ102", status: "PROPOSED", decidedAt: null }] as never;
-    return [React.createElement(CorrectionCard, { t, sessionId: "s1", sheet, rows: rows as never, back: "/b" }), React.createElement(GraceCard, { t, locale: "en", sessionId: "s1", graces, sheet, back: "/b" })].map((el) => renderToStaticMarkup(el));
+    return [React.createElement(CorrectionCard, { t, sessionId: "s1", sheet, rows: rows as never, back: "/b" }), React.createElement(GraceCard, { t, locale: "en", zone: "Asia/Kolkata", sessionId: "s1", graces, sheet, back: "/b" })].map((el) => renderToStaticMarkup(el));
   };
 
   it("the forms ask for the part where there are several, and not where there is one or no table; a course of college marks alone has neither form", async () => {

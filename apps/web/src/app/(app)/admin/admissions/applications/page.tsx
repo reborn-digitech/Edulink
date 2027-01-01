@@ -9,6 +9,7 @@ import { officeApplicationsQuerySchema } from "@edulink/contracts";
 import { requireRole } from "@/lib/tenancy";
 import { cyclesView, officeApplications } from "@/lib/admissions";
 import { formatDate } from "@/lib/dates";
+import { schoolZone } from "@/lib/school-zone";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardBody } from "@/components/ui/card";
@@ -46,9 +47,10 @@ export default async function ApplicationsPage({
     ...(raw.grade ? { grade: raw.grade } : {}),
   });
   const query = parsed.success ? parsed.data : {};
-  const [view, { items }] = await Promise.all([
+  const [view, { items }, zone] = await Promise.all([
     cyclesView(ctx),
     officeApplications(ctx, query),
+    schoolZone(ctx.schoolId),
   ]);
   return (
     <div className="space-y-6">
@@ -174,7 +176,7 @@ export default async function ApplicationsPage({
                           : null,
                         row.testBooked ? t("admissions.testBookedYes") : null,
                         t("admissions.appliedOn", {
-                          date: formatDate(new Date(row.createdAt)),
+                          date: formatDate(new Date(row.createdAt), zone),
                         }),
                       ]
                         .filter(Boolean)

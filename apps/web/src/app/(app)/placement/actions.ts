@@ -67,7 +67,7 @@ import {
 import { publishSeason } from "@/lib/placement-analytics";
 import { guardianConsentToApplication } from "@/lib/placement-student";
 import { addDiaryEntry, attachInternshipFile, cancelInternship, changeInternshipTeacher, decideInternship, editInternship, evaluateInternship, extendInternship, proposeInternship, removeDiaryEntry } from "@/lib/placement-internships";
-import { createProject, reviewProject } from "@/lib/placement-projects";
+import { changeProjectGuide, createProject, reviewProject } from "@/lib/placement-projects";
 import { addColleague, answerInvitation, inviteCompanyRecruiter, postRequirement, recruiterActor, recruiterActorForOffer, recruiterFeedback, registerCompany, removeColleague } from "@/lib/placement-recruiter";
 import { createMeet, linkMyCompany, offerMentorSlot, recordGift, referOpening, registerForMeet } from "@/lib/placement-alumni";
 import { closeBooking } from "@/lib/gig-sessions";
@@ -436,6 +436,13 @@ export async function createProjectAction(previous: FormState, formData: FormDat
   return run(previous, formData, async (ctx) => {
     await createProject(ctx, parsed(projectSaveSchema.safeParse({ title: str(formData, "title"), guideMembershipId: str(formData, "guideMembershipId"), studentMembershipIds: all(formData, "studentMembershipIds") })));
     return "placement.projectCreated";
+  });
+}
+
+export async function changeProjectGuideAction(previous: FormState, formData: FormData): Promise<FormState> {
+  return run(previous, formData, async (ctx) => {
+    await changeProjectGuide(ctx, str(formData, "projectId"), { guideMembershipId: str(formData, "guideMembershipId") });
+    return "placement.projectGuideChanged";
   });
 }
 

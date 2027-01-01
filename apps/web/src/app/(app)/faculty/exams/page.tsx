@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { schoolZone } from "@/lib/school-zone";
 import { requireRole } from "@/lib/tenancy";
 import { institutionKindOf, isModuleOn } from "@/lib/modules";
 import { isCollegeKind } from "@/lib/institution";
@@ -23,7 +24,7 @@ export async function generateMetadata(): Promise<Metadata> {
 /** A faculty member's exam duties: halls to watch, papers to set (an autonomous college's), bundles to assess, what the cell records as owed. */
 export default async function FacultyExamsPage({ searchParams }: { searchParams: Promise<{ ok?: string; error?: string }> }) {
   const ctx = await requireRole("FACULTY", "HOD");
-  const [t, locale, on, kind] = await Promise.all([getT(), getLocale(), isModuleOn(ctx.schoolId, "EXAMS"), institutionKindOf(ctx.schoolId)]);
+  const [t, locale, on, kind, zone] = await Promise.all([getT(), getLocale(), isModuleOn(ctx.schoolId, "EXAMS"), institutionKindOf(ctx.schoolId), schoolZone(ctx.schoolId)]);
   if (!on) return <CellOff t={t} college={isCollegeKind(kind)} />;
   const { ok, error } = await searchParams;
   const d = await myDuties(ctx);
@@ -40,7 +41,7 @@ export default async function FacultyExamsPage({ searchParams }: { searchParams:
           <CardBody className="space-y-1 text-sm">
             {d.invigilation.map((i) => (
               <p key={i.id}>
-                {when(i.at, locale)} · {i.courseCode} · {i.roomName} · {i.sessionName} <Badge tone="outline">{t(DUTY_STATUS_KEY[i.status]!)}</Badge>{" "}
+                {when(i.at, locale, zone)} · {i.courseCode} · {i.roomName} · {i.sessionName} <Badge tone="outline">{t(DUTY_STATUS_KEY[i.status]!)}</Badge>{" "}
                 <Link className="font-medium text-accent-strong hover:underline" href={`/faculty/exams/halls/${i.examRoomId}`} aria-label={[t(i.hallClosed ? "examCell.hallOpen" : "examCell.hallMark"), i.courseCode, i.roomName].join(" · ")}>
                   {t(i.hallClosed ? "examCell.hallOpen" : "examCell.hallMark")}
                 </Link>
@@ -56,7 +57,7 @@ export default async function FacultyExamsPage({ searchParams }: { searchParams:
             {d.papers.map((p) => (
               <div key={p.id} className="space-y-2">
                 <p>
-                  {p.courseCode} · {p.sessionName} · {when(p.at, locale)} <Badge tone="outline">{t(PAPER_STATUS_KEY[p.status]!)}</Badge>
+                  {p.courseCode} · {p.sessionName} · {when(p.at, locale, zone)} <Badge tone="outline">{t(PAPER_STATUS_KEY[p.status]!)}</Badge>
                 </p>
                 {p.status !== "MODERATED" ? (
                   <ActionForm action={submitPaperAction} className="grid gap-2 sm:grid-cols-2">

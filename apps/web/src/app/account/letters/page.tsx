@@ -10,6 +10,7 @@ import { requireUser } from "@/lib/tenancy";
 import { myAppointmentLetters } from "@/lib/certificates";
 import { SCHOOL_STAFF_ROLES } from "@/lib/staff-records";
 import { formatDate } from "@/lib/dates";
+import { schoolZone } from "@/lib/school-zone";
 import { getT } from "@/lib/i18n/server";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -26,6 +27,7 @@ export default async function MyLettersPage() {
   const t = await getT();
   const staff = ctx.schoolId && ctx.role && (SCHOOL_STAFF_ROLES as readonly string[]).includes(ctx.role);
   const letters = staff ? (await myAppointmentLetters(ctx)).items : [];
+  const zone = await schoolZone(ctx.schoolId);
   return (
     <div className="space-y-6">
       <PageHeader title={t("appointmentLetters.mineTitle")} description={t("appointmentLetters.mineIntro")} />
@@ -40,7 +42,7 @@ export default async function MyLettersPage() {
                 <li key={l.id} className="flex min-h-11 flex-wrap items-center justify-between gap-3 py-3">
                   <span className="min-w-0">
                     <Link href={`/account/letters/${l.id}?from=/account/letters`} className={LINK}>{l.title}</Link>
-                    <span className="block text-xs text-fg-muted">{`${l.serial} · ${formatDate(new Date(l.issuedAt), "Asia/Kolkata")}`}</span>
+                    <span className="block text-xs text-fg-muted">{`${l.serial} · ${formatDate(new Date(l.issuedAt), zone)}`}</span>
                   </span>
                   <span className="flex flex-wrap items-center gap-3">
                     {l.revokedAt ? <Badge tone="danger" size="sm">{t("appointmentLetters.revoked")}</Badge> : null}

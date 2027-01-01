@@ -6,6 +6,7 @@ import { requireRole } from "@/lib/tenancy";
 import { institutionKindOf, isModuleOn } from "@/lib/modules";
 import { getApplication, lettersBesideRound, paperOpen, refundIfCancelledToday, refundPayBy, refundRulesOf } from "@/lib/college-admissions";
 import { categoriesOffered, categoryWords, isReservedSeat, isSeatKind, recordedCategory, seatWords, shareWords } from "@/lib/category-seat";
+import { leftForDesks } from "@/lib/cancelled-admission";
 import { getLocale, getT } from "@/lib/i18n/server";
 import { db } from "@/lib/db";
 import { dateKeyInZone, formatDateKey } from "@/lib/dates";
@@ -15,6 +16,7 @@ import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { DateField, SelectField, TextField } from "@/components/ui/field";
+import { FileField } from "@/components/ui/file-field";
 import { ModuleOff } from "@/components/module-off";
 import { APP_STATUS_KEY, CATEGORY_KEY, DOC_KEY, Flash, Hidden, NotCollege, QUOTA_KEY, REFUND_RULE_NAME_KEY, Table, money } from "@/components/college-office/parts";
 import { CategorySeatFields, StateFirst } from "@/components/college-office/seat-fields";
@@ -52,6 +54,7 @@ export default async function ApplicationPage({ params, searchParams }: { params
   const refunded = a.status === "REFUNDED" ? await db.auditLog.findFirst({ where: { schoolId: ctx.schoolId, action: "college.admissions.refund", targetId: a.id }, orderBy: { createdAt: "desc" }, select: { createdAt: true } }) : null;
   const roundRules = refundRulesOf(round.refundRulesJson);
   const today = await refundIfCancelledToday(ctx, a.id);
+  const leftOver = admitted && (a.status === "CANCELLED" || a.status === "REFUNDED") ? await leftForDesks(ctx.schoolId, admitted.id) : null;
   const write = ctx.role === "ADMIN";
   // The accounts desk records the admission fee and the bank's refund reference, as its two doors permit (A3-inventory-3).
   const moneyDesk = ctx.role === "ADMIN" || ctx.role === "ACCOUNTS";
@@ -187,10 +190,7 @@ export default async function ApplicationPage({ params, searchParams }: { params
                   {write && paperOpen(a.status, d.required) ? (
                     <ActionForm action={documentAction} encType="multipart/form-data" className="flex flex-wrap items-end gap-2">
                       <Hidden fields={{ back, applicationId: a.id, doc: d.doc }} />
-                      <label className="text-xs text-fg-muted">
-                        {t("collegeOffice.attachScan")}
-                        <input type="file" name="file" accept="image/png,image/jpeg,application/pdf" className="mt-1 block text-xs" />
-                      </label>
+                      <FileField label={t("collegeOffice.attachScan")} name="file" accept="image/png,image/jpeg,application/pdf" />
                       <SelectField name="status" label={t("collegeOffice.colStatus")} defaultValue={d.status}>
                         <option value="PENDING">{t("collegeOffice.scrutinyPENDING")}</option>
                         <option value="VERIFIED">{t("collegeOffice.scrutinyVERIFIED")}</option>
@@ -245,6 +245,19 @@ export default async function ApplicationPage({ params, searchParams }: { params
           <CardHeader title={t("collegeOffice.seatTitle")} />
           <CardBody className="space-y-4">
             <LetterSeatLines t={t} letters={letters} />
+            {admitted && leftOver ? (
+              <div className="space-y-1 text-sm" data-testid="cancelled-left">
+                {leftOver.classes.length === 0 ? <p>{t("collegeOffice.cancelledEnded")}</p> : null}
+                {leftOver.classes.map((c) => (
+                  <p key={c.id} className="text-warn">{t("collegeOffice.cancelledInClass", { name: c.name })}</p>
+                ))}
+                {leftOver.items.map((i) => (
+                  <p key={i.desk} className="text-warn">{t("collegeOffice.cancelledItems", { desk: t(`collegeOffice.desk${i.desk}` as TranslationKey), count: i.count })}</p>
+                ))}
+                {leftOver.examForms > 0 ? <p className="text-warn">{t("collegeOffice.cancelledExamForms", { count: leftOver.examForms })}</p> : null}
+                <Link className="text-accent-strong hover:underline" href={`/admin/fees/pupils/${admitted.id}`}>{t("collegeOffice.cancelledAccount")}</Link>
+              </div>
+            ) : null}
             {write && open ? (
               <ActionForm action={offerAction}>
                 <Hidden fields={{ back, applicationId: a.id }} />

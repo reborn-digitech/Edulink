@@ -4,7 +4,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { NEAREST_RESEARCH_KIND, PATENT_STATUSES, RESEARCH_DETAIL_KINDS, RESEARCH_INDEXING, RESEARCH_KINDS, activitiesSchema, isResearchDetailKind, researchCountsIn, researchDetailFields, researchItemSchema, researchRegisterSchema, type ResearchDetail } from "@edulink/contracts";
 import type { z } from "zod";
 import type { TranslationKey } from "@edulink/i18n";
-import { Button, Card, Empty, Failed, Field, Loading, Row, Screen, ShowMore, Text } from "@/components";
+import { Button, Card, Empty, Failed, Field, Loading, PageTurner, Row, Screen, ShowMore, Text } from "@/components";
 import { api } from "@/lib/api";
 import { unwrap } from "@/lib/query";
 import { useLocale, useT } from "@/lib/i18n";
@@ -38,12 +38,15 @@ export function ResearchRegisterScreen() {
   const th = useTheme();
   const role = useRole();
   const [year, setYear] = useState<number | undefined>(undefined);
+  const [page, setPage] = useState(1);
+  const [list, setList] = useState(1);
   const on = useModuleOn("IQAC");
   const [notice, setNotice] = useState<{ tone: "ok" | "danger"; text: string } | null>(null);
   const desk = role === "IQAC" || role === "ADMIN" || role === "PRINCIPAL";
   const title = t(role === "FACULTY" ? "iqac.navResearch" : role === "HOD" ? "iqac.navDeptResearch" : "iqac.navRegisters");
-  const research = useQuery({ queryKey: ["iqac", "research"], enabled: on, queryFn: async () => researchRegisterSchema.parse(unwrap(await api().get("/api/v1/iqac/research"))) });
-  const activities = useQuery({ queryKey: ["iqac", "activities", year ?? null], enabled: on && (desk || role === "HOD"), queryFn: async () => activitiesSchema.parse(unwrap(await api().get(year === undefined ? "/api/v1/iqac/activities" : `/api/v1/iqac/activities?year=${year}`))) });
+  const research = useQuery({ queryKey: page === 1 ? ["iqac", "research"] : ["iqac", "research", page], enabled: on, queryFn: async () => researchRegisterSchema.parse(unwrap(await api().get(page === 1 ? "/api/v1/iqac/research" : `/api/v1/iqac/research?page=${page}`))) });
+  const asked = [...(year === undefined ? [] : [`year=${year}`]), ...(list === 1 ? [] : [`page=${list}`])];
+  const activities = useQuery({ queryKey: ["iqac", "activities", year ?? null, list], enabled: on && (desk || role === "HOD"), queryFn: async () => activitiesSchema.parse(unwrap(await api().get(`/api/v1/iqac/activities${asked.length ? `?${asked.join("&")}` : ""}`))) });
   if (!on) return <ModuleOffScreen title={title} module="IQAC" />;
   const d = research.data;
   return (
@@ -80,13 +83,14 @@ export function ResearchRegisterScreen() {
               {t("iqac.noResearch")}
             </Text>
           ) : null}
-          <ShowMore items={d.items}>
+          <ShowMore key={page} items={d.items}>
             {(page) =>
               page.map((item) => (
                 <ResearchRow key={item.id} item={item} teacher={role === "FACULTY" || role === "HOD"} checks={Boolean(desk && d.canCheck)} onDone={setNotice} />
               ))
             }
           </ShowMore>
+          <PageTurner paging={d.paging} onPage={setPage} />
         </Card>
       ) : null}
       {desk || role === "HOD" ? (
@@ -102,13 +106,13 @@ export function ResearchRegisterScreen() {
               action={<Button label={t("mobile.openOnWeb")} variant="secondary" onPress={() => openWeb(desk ? "/iqac/registers" : "/hod/research")} />}
             />
           ) : null}
-          {activities.data ? <YearChips all years={activities.data.years ?? []} year={year} onChange={setYear} /> : null}
+          {activities.data ? <YearChips all years={activities.data.years ?? []} year={year} onChange={(y) => { setYear(y); setList(1); }} /> : null}
           {activities.data?.trainingsNotCounted ? (
             <Text variant="sm" tone="muted">
               {t("iqac.activityDetail.trainingsNotCounted", { n: activities.data.trainingsNotCounted })}
             </Text>
           ) : null}
-          {activities.data?.notShown ? (
+          {activities.data?.notShown && !activities.data.paging ? (
             <Text variant="sm" tone="muted">
               {t("iqac.activityDetail.notShown", { n: activities.data.notShown })}
             </Text>
@@ -123,6 +127,7 @@ export function ResearchRegisterScreen() {
               {(page) => page.map((a) => <ActivityRow key={a.id} a={a} canEdit={activities.data.canEdit} back={desk ? "/iqac/registers" : "/hod/research"} />)}
             </ShowMore>
           ) : null}
+          <PageTurner paging={activities.data?.paging} onPage={setList} />
           <View style={{ height: th.space[1] }} />
         </Card>
       ) : null}

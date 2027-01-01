@@ -9,7 +9,10 @@ import { schoolZone } from "@/lib/school-zone";
 import { todayKey } from "@/lib/dates";
 import { councilOverview } from "@/lib/council-filings";
 import { getLocale, getT } from "@/lib/i18n/server";
+import Link from "next/link";
 import { PageHeader } from "@/components/ui/page-header";
+import { Card, CardBody, CardHeader } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import { ModuleOff } from "@/components/module-off";
 import { DeskNav, IqacFlash, NotAScore } from "@/components/iqac/parts";
 import { CouncilsNotBuilt, FilingCards } from "@/components/iqac/filing-cards";
@@ -61,6 +64,14 @@ export default async function DocumentsPage({ searchParams }: { searchParams: Pr
       <NotAScore t={t} benchmarks={await benchmarkStatus(ctx.schoolId)} />
       <FilingCards t={t} council={council} />
       <CouncilsNotBuilt t={t} council={council} />
+      <Card data-testid="compare-link">
+        <CardHeader title={t("sideBySide.title")} description={t("sideBySide.linkText")} />
+        <CardBody>
+          <Button asChild size="sm" variant="secondary">
+            <Link href="/iqac/documents/compare">{t("sideBySide.open")}</Link>
+          </Button>
+        </CardBody>
+      </Card>
       <TeachersCounted ctx={ctx} t={t} locale={locale} back={back} asked={countedYear} />
       <RecordsDiffer t={t} lines={filings.recordsDiffer} />
       {filings.canGenerate ? <GenerateFilingCard t={t} locale={locale} council={council} cycles={cycles.items} year={year} back={back} /> : null}

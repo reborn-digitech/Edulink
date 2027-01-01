@@ -21,7 +21,7 @@ import { AccessError } from "./access-error";
 import { RuleRefusal } from "./rule-refusal";
 import { assertModuleOn } from "./modules";
 import { readJson, writeJson } from "./json";
-import { addDaysToKey, todayKey } from "./dates";
+import { addDaysToKey, dateKeyInZone, todayKey } from "./dates";
 import { schoolZone } from "./school-zone";
 import { takeOwnUpload } from "./fresh-file";
 import { deleteStoredFile } from "./storage";
@@ -468,10 +468,11 @@ export async function visitDetail(ctx: ActiveContext, visitId: string): Promise<
 export async function visitIndexCsv(ctx: ActiveContext, visitId: string): Promise<{ filename: string; rows: Record<string, unknown>[]; headers: string[] }> {
   const v = await visitDetail(ctx, visitId);
   const d = await deskOf(ctx);
+  const zone = await schoolZone(d.schoolId);
   const rows: Record<string, unknown>[] = [
     ...v.schedule.map((s) => ({ section: "schedule", day: s.dayKey ?? "", time: s.startMinute !== null && s.endMinute !== null ? `${hhmm(s.startMinute)}-${hhmm(s.endMinute)}` : "", criterion: "", title: s.activity, where_or_link: s.venue, who_or_state: s.ownerName })),
     ...v.evidence.map((e) => ({ section: "evidence", day: "", time: "", criterion: e.criterion, title: e.title, where_or_link: e.resolved?.href ?? e.url ?? "", who_or_state: e.resolved ? (e.resolved.ok ? e.resolved.label || "ok" : "MISSING") : "" })),
-    ...v.pack.filings.map((f) => ({ section: "sar_pack", day: f.generatedAt.slice(0, 10), time: "", criterion: "", title: `${f.kind} ${f.year}`, where_or_link: f.href, who_or_state: `${f.status} sha256:${f.hash.slice(0, 12)}` })),
+    ...v.pack.filings.map((f) => ({ section: "sar_pack", day: dateKeyInZone(new Date(f.generatedAt), zone), time: "", criterion: "", title: `${f.kind} ${f.year}`, where_or_link: f.href, who_or_state: `${f.status} sha256:${f.hash.slice(0, 12)}` })),
   ];
   await audit({ schoolId: d.schoolId, actorUserId: d.userId, action: "iqac.visit.export", targetType: "PeerTeamVisit", targetId: v.id, meta: { rows: rows.length } });
   return { filename: `visit-${v.framework.toLowerCase()}-${v.fromDate}.csv`, rows, headers: ["section", "day", "time", "criterion", "title", "where_or_link", "who_or_state"] };

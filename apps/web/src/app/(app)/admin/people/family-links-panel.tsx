@@ -31,7 +31,7 @@ type Guardian = NonNullable<FamilyLinksResult["guardians"]>[number];
  * coded reason. It says before anything is ended who will be told what: the guardian only that the link has ended
  * and to contact the office, the head the reason, the other guardians that it ended.
  */
-export function FamilyLinksPanel({ membershipId, name, onClose }: { membershipId: string; name: string; onClose: () => void }) {
+export function FamilyLinksPanel({ membershipId, name, zone, onClose }: { membershipId: string; name: string; zone: string; onClose: () => void }) {
   const t = useT();
   const router = useRouter();
   const { toast } = useToast();
@@ -89,7 +89,7 @@ export function FamilyLinksPanel({ membershipId, name, onClose }: { membershipId
                 <div className="min-w-0">
                   <p className="text-sm font-medium text-fg">{g.name}</p>
                   <p className="text-xs text-fg-muted">
-                    {t(RELATION_KEY[g.relation])} · {t("people.familyLinkSince", { date: formatDate(new Date(g.since)) })}
+                    {t(RELATION_KEY[g.relation])} · {t("people.familyLinkSince", { date: formatDate(new Date(g.since), zone) })}
                   </p>
                 </div>
                 {ending !== g.guardianshipId && (

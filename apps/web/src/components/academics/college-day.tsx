@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { CalendarCheckIcon, ChartBarIcon, ExamIcon } from "@phosphor-icons/react/ssr";
-import type { CollegeDay, StreamCode } from "@edulink/contracts";
+import { exactKindOf, type CollegeDay, type StreamCode } from "@edulink/contracts";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardBody, CardHeader, StatTile } from "@/components/ui/card";
 import { AttendanceTable, MARK_KEY, clock, lectureKindLabel } from "@/components/academics/parts";
-import { formatDateKey } from "@/lib/dates";
+import { formatDateKey, isoToDisplayDate } from "@/lib/dates";
 import { formatTimeOfDay } from "@/lib/school-day";
 import type { Translate } from "@/lib/i18n/dictionary";
 
@@ -53,7 +53,7 @@ export function CollegeDayCards({ t, day, streams, closedSentence, lecturesBody,
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-sm font-semibold text-fg">{`${l.courseCode} · ${l.courseName}`}</span>
                     <span className="block text-xs text-fg-muted">
-                      {[l.roomName, lectureKindLabel(l.kind, t, streams), l.labBatchName ? t("streamRecords.batchN", { name: l.labBatchName }) : null, l.facultyName].filter(Boolean).join(" · ")}
+                      {[l.roomName, lectureKindLabel(exactKindOf(l), t, streams), l.labBatchName ? t("streamRecords.batchN", { name: l.labBatchName }) : null, l.facultyName].filter(Boolean).join(" · ")}
                     </span>
                   </span>
                   {l.mark ? <Badge tone={l.mark === "PRESENT" ? "ok" : l.mark === "LATE" ? "warn" : "danger"} size="sm">{t(MARK_KEY[l.mark]!)}</Badge> : null}
@@ -61,6 +61,19 @@ export function CollegeDayCards({ t, day, streams, closedSentence, lecturesBody,
               ))}
             </ul>
           )}
+          {day.changes?.length ? (
+            <div className="mt-3 border-t border-border pt-3" data-testid="college-changes">
+              <h3 className="text-sm font-semibold text-fg">{t("academics.changesTitle")}</h3>
+              <ul className="mt-1 space-y-1 text-sm text-fg-muted">
+                {day.changes.map((x) => (
+                  <li key={x.lectureId}>
+                    <Badge tone={x.held ? "info" : "warn"} size="sm">{t(x.held ? "academics.changeAdded" : "academics.changeNotHeld")}</Badge>{" "}
+                    {[`${isoToDisplayDate(x.dateKey)} ${clock(x.startMinute, x.endMinute)}`, `${x.courseCode} · ${x.courseName}`, lectureKindLabel(x.classKind, t, streams), x.roomName].filter(Boolean).join(" · ")}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
         </CardBody>
       </Card>
       <Card>

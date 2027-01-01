@@ -269,7 +269,7 @@ describe("RESEARCH-15 and RESEARCH-18: patents by their steps, and the kinds tha
     await addResearchItem(ctx, paper("ZZ A model", { kind: "PATENT", detailKind: "PROTOTYPE" }));
     await addResearchItem(ctx, paper("ZZ A fellowship", { kind: "AWARD", detailKind: "FELLOWSHIP", detail: { agency: "ZZ Council", level: "NATIONAL" }, facultyIds: [second.membershipId] }));
     __setHeaders({});
-    const answer = (await (await GET()).json()) as { items: { title: string; kind: string; detailKind?: string; detail?: object }[] };
+    const answer = (await (await GET(new Request("http://localhost/api/v1/iqac/research"))).json()) as { items: { title: string; kind: string; detailKind?: string; detail?: object }[] };
     expect(answer.items.filter((i) => i.detailKind).map((i) => [i.title, i.kind, i.detailKind, i.detail]).sort()).toEqual([
       ["ZZ A case", "BOOK", "TEACHING_CASE", { publisher: "ZZ Case Centre" }],
       ["ZZ A fellowship", "AWARD", "FELLOWSHIP", { agency: "ZZ Council", level: "NATIONAL" }],

@@ -468,7 +468,7 @@ describe("the correction and grace forms, moved out of the marks page", () => {
     const names = (html: string) => [...html.matchAll(/<(?:input|select)[^>]* name="([^"]+)"/g)].map((m) => m[1]).filter((n) => !n!.startsWith("$")).sort();
     const html = (el: React.ReactElement) => renderToStaticMarkup(el);
     expect(names(html(React.createElement(CorrectionCard, { t, sessionId: "s1", sheet, rows: [student] as never, back: "/b" })))).toEqual(["back", "courseId", "marks", "reason", "sessionId", "studentMembershipId"]);
-    const grace = (own: typeof sheet | null) => html(React.createElement(GraceCard, { t, locale: "en", sessionId: "s1", graces, sheet: own as never, back: "/b" }));
+    const grace = (own: typeof sheet | null) => html(React.createElement(GraceCard, { t, locale: "en", zone: "Asia/Kolkata", sessionId: "s1", graces, sheet: own as never, back: "/b" }));
     expect(names(grace(sheet))).toEqual(["back", "courseId", "marks", "reason", "rule", "sessionId", "studentMembershipId"]);
     expect(names(grace(null))).toEqual([]);
     expect(grace(null)).toContain("examCell.graceLine");

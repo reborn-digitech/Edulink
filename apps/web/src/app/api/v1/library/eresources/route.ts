@@ -1,7 +1,8 @@
 import { eResourceSaveSchema, eResourceSchema, eResourcesSchema } from "@edulink/contracts";
 import { requireApiRoles } from "@/lib/api-roles";
 import { listEResources, saveEResource } from "@/lib/college-campus";
-import { apiFailure, apiInvalid, ok, readJson } from "@/lib/api-v1";
+import { apiInvalid, ok, readJson } from "@/lib/api-v1";
+import { moduleFailure } from "@/lib/rule-refusal";
 
 /** GET /api/v1/library/eresources — The e-resources (N-LIST, DELNET, e-journals); the desk sees their open counts. */
 export async function GET() {
@@ -9,7 +10,7 @@ export async function GET() {
     const ctx = await requireApiRoles("LIBRARIAN", "ADMIN", "PRINCIPAL", "IQAC", "STUDENT", "TEACHER", "FACULTY", "HOD");
     return ok(eResourcesSchema.parse(await listEResources(ctx)));
   } catch (error) {
-    return apiFailure(error, "api/v1/library/eresources");
+    return moduleFailure(error, "api/v1/library/eresources");
   }
 }
 
@@ -22,6 +23,6 @@ export async function POST(request: Request) {
     const b = parsed.data;
     return ok(eResourceSchema.parse(await saveEResource(ctx, b)));
   } catch (error) {
-    return apiFailure(error, "api/v1/library/eresources");
+    return moduleFailure(error, "api/v1/library/eresources");
   }
 }

@@ -18,7 +18,7 @@ import { TableScroll } from "@/components/ui/table-scroll";
  */
 
 export const KIND_KEY: Record<string, TranslationKey> = { CORE: "academics.kindCORE", ELECTIVE: "academics.kindELECTIVE", MINOR: "academics.kindMINOR", HONOURS: "academics.kindHONOURS", OPEN: "academics.kindOPEN" };
-export const LECTURE_KIND_KEY: Record<string, TranslationKey> = { LECTURE: "academics.lectureLECTURE", LAB: "academics.lectureLAB", TUTORIAL: "academics.lectureTUTORIAL", MOOT_COURT: "academics.lectureMOOT_COURT", TRAINING_DAY: "academics.lectureTRAINING_DAY" };
+export const LECTURE_KIND_KEY: Record<string, TranslationKey> = { LECTURE: "academics.lectureLECTURE", LAB: "academics.lectureLAB", TUTORIAL: "academics.lectureTUTORIAL", MOOT_COURT: "academics.lectureMOOT_COURT", TRAINING_DAY: "academics.lectureTRAINING_DAY", SEMINAR: "academics.lectureSEMINAR", TUTORIAL_TEST: "academics.lectureTUTORIAL_TEST", FIELD_VISIT: "academics.lectureFIELD_VISIT" };
 export const MARK_KEY: Record<string, TranslationKey> = { PRESENT: "academics.markPRESENT", ABSENT: "academics.markABSENT", LATE: "academics.markLATE" };
 export const GROUND_KEY: Record<string, TranslationKey> = { MEDICAL: "academics.groundMEDICAL", SPORTS: "academics.groundSPORTS", NCC_NSS: "academics.groundNCC_NSS", CULTURAL: "academics.groundCULTURAL", BEREAVEMENT: "academics.groundBEREAVEMENT", OTHER: "academics.groundOTHER" };
 export const CONDONATION_KEY: Record<string, TranslationKey> = { ASKED: "academics.condASKED", HOD_APPROVED: "academics.condHOD_APPROVED", FORWARDED: "academics.condFORWARDED", PRINCIPAL_APPROVED: "academics.condPRINCIPAL_APPROVED", REFUSED: "academics.condREFUSED" };
@@ -29,7 +29,7 @@ export const ITEM_KEY: Record<string, TranslationKey> = { RESOURCE: "academics.i
 export const ATTAINMENT_BASIS_KEY: Record<AttainmentBasis, TranslationKey> = { UNSET: "academics.attainmentUNSET", INTERNAL: "academics.attainmentINTERNAL", WAITING: "academics.attainmentWAITING", BOTH: "academics.attainmentBOTH" };
 export const ATTAINMENT_MADE_KEY: Record<AttainmentBasis, TranslationKey> = { UNSET: "collegeHub.attainmentMadeUNSET", INTERNAL: "collegeHub.attainmentMadeINTERNAL", WAITING: "collegeHub.attainmentMadeWAITING", BOTH: "collegeHub.attainmentMadeBOTH" };
 export const LEVEL_KEY: Record<string, TranslationKey> = { UG: "academics.levelUG", PG: "academics.levelPG", DIPLOMA: "academics.levelDIPLOMA", CERTIFICATE: "academics.levelCERTIFICATE", PG_DIPLOMA: "academics.levelPG_DIPLOMA", INTEGRATED: "academics.levelINTEGRATED", DOCTORATE: "academics.levelDOCTORATE" };
-export const ROOM_KEY: Record<string, TranslationKey> = { CLASSROOM: "academics.roomCLASSROOM", LAB: "academics.roomLAB", SEMINAR: "academics.roomSEMINAR", OTHER: "academics.roomOTHER" };
+export const ROOM_KEY: Record<string, TranslationKey> = { CLASSROOM: "academics.roomCLASSROOM", LAB: "academics.roomLAB", SEMINAR: "academics.roomSEMINAR", OTHER: "academics.roomOTHER", TUTORIAL: "academics.roomTUTORIAL", LANGUAGE_LAB: "academics.roomLANGUAGE_LAB", COMPUTER_CENTRE: "academics.roomCOMPUTER_CENTRE", WORKSHOP: "academics.roomWORKSHOP", DRAWING_HALL: "academics.roomDRAWING_HALL", STUDIO: "academics.roomSTUDIO", LIBRARY: "academics.roomLIBRARY", OFFICE: "academics.roomOFFICE", COMMON_ROOM: "academics.roomCOMMON_ROOM" };
 /**
  * A lecture's or a room's kind in the college's own words (5 Oct 2026): an
  * architecture college's lecture is a studio, a pharmacy college's lab a
@@ -60,6 +60,7 @@ const OFFICE_TABS: { key: string; href: string; labelKey: TranslationKey }[] = [
   { key: "setup", href: "/admin/academics", labelKey: "academics.tabSetup" },
   { key: "programmes", href: "/admin/academics/programmes", labelKey: "academics.tabProgrammes" },
   { key: "terms", href: "/admin/academics/terms", labelKey: "academics.tabTerms" },
+  { key: "rooms", href: "/admin/academics/rooms", labelKey: "academics.tabRooms" },
   { key: "students", href: "/admin/academics/students", labelKey: "academics.tabStudents" },
   { key: "placing", href: "/admin/academics/placing", labelKey: "collegeOffice.placingTitle" },
   { key: "offerings", href: "/admin/academics/offerings", labelKey: "academics.tabOfferings" },
@@ -82,13 +83,13 @@ export function OfficeTop({ t, current, params, description }: { t: Translate; c
 
 export const clock = (start: number, end: number) => formatTimeRange(start, end);
 
-/** "may miss 3 more", "on the line", or "4 short even attending all". */
-export function projectionText(t: Translate, a: Pick<CourseAttendance, "canMiss" | "remaining" | "held">): string {
+/** "may miss 3 more", "on the line", or "4 short even attending all"; `condoned` once the shortage is excused, when nobody is told to ask for it. */
+export function projectionText(t: Translate, a: Pick<CourseAttendance, "canMiss" | "remaining" | "held">, condoned = false): string {
   if (a.held === 0 && a.remaining === 0) return t("academics.projectionNone");
   if (a.canMiss > 0) return t("academics.projectionMiss", { n: a.canMiss, remaining: a.remaining });
   if (a.canMiss === 0 && a.remaining === 0) return t("academics.projectionNoneLeft");
   if (a.canMiss === 0) return t("academics.projectionNoMore", { remaining: a.remaining });
-  return t("academics.projectionShort", { n: -a.canMiss });
+  return t(condoned ? "academics.projectionExcused" : "academics.projectionShort", { n: -a.canMiss });
 }
 
 /** A course's cell, one line for each kind of class where theory and practical are judged apart (EXAM-06). */
@@ -128,7 +129,7 @@ export function AttendanceTable({ t, rows, withProjection = true }: { t: Transla
               </td>
               <td className={NUM}><ByKind t={t} a={a}>{(x) => attendedText(t, x)}</ByKind></td>
               <td className={NUM}><ByKind t={t} a={a}>{(x) => percentText(x.percent)}</ByKind></td>
-              {withProjection ? <td className={TD}><ByKind t={t} a={a}>{(x) => projectionText(t, x)}</ByKind></td> : null}
+              {withProjection ? <td className={TD}><ByKind t={t} a={a}>{(x) => projectionText(t, x, a.condoned)}</ByKind></td> : null}
               <td className={TD}>
                 <StandingBadge t={t} a={a} />
               </td>

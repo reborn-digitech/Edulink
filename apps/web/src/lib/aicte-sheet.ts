@@ -15,9 +15,11 @@ import {
   type AictePoints,
   type AicteSheet,
   type ApprovalStandingView,
+  type StreamCode,
 } from "@edulink/contracts";
 import { academicsSettings, aicteTeachers, departmentNeed, normProgrammes, SEATED_NOW } from "./academics";
 import { aicteFieldOf } from "./academics-rules";
+import { aicteTyped, apprenticeshipLine, longApprovalTests } from "./aicte-typed";
 import { createPoint, tellNamed, type PointUnder } from "./approval-points";
 import { sameTitle } from "./approval-reminders";
 import { approvedSeats } from "./approval-seats";
@@ -36,9 +38,13 @@ import { readEntered } from "./iqac-facts/entered";
 import { admissionsOf } from "./iqac-facts/seats";
 import type { FilingDocument } from "./iqac-filings";
 import { daySpan, isFullTime, onRolls, rollOf, serviceIn, sessionsOf, staffDay, teachersOfYear, yearSpan, type StaffPerson } from "./on-the-rolls";
+import { roomsAgainstCouncil } from "./room-norms";
 import { RuleRefusal } from "./rule-refusal";
 import type { ActiveContext } from "./session";
+import { streamsOf } from "./streams";
 import { countAgainst, isVisiting, teachersThere } from "./teachers-there";
+import { formatPaise } from "@edulink/i18n";
+import { roomKindLabel } from "@/components/academics/parts";
 
 /**
  * THE WORKING SHEET FOR AICTE (24 Dec 2026): what the council asks of one session beside what the college's records hold,
@@ -47,6 +53,8 @@ import { countAgainst, isVisiting, teachersThere } from "./teachers-there";
  * It holds no number of its own. The papers and the seats are the register's (approvals.ts, approval-seats.ts), the
  * admitted admissionsOf's, the teachers asked aicteTeachers' and departmentNeed's, which the load page reads too, the
  * teachers there teachers-there.ts's, which the load page counts by too, the computers the figure the quality desk types, and every norm council-norms.ts's.
+ * Since 29 December 2026 the rooms are room-norms.ts's, which the rooms page counts by too, and what the college types for
+ * the session (its books, a charge, a penalty) and the tests for an approval of three years are aicte-typed.ts's.
  * The page, the door, the PDF and the spreadsheet are this one answer.
  *
  * WHO. The office and the quality coordinator make points of what is short; the principal reads; nobody else, and no school.
@@ -76,7 +84,7 @@ async function sheetIn(ctx: ActiveContext, asked: number | undefined, t: Transla
   const [{ timezone: zone }, all, letters] = await Promise.all([
     db.school.findUniqueOrThrow({ where: { id: schoolId }, select: { timezone: true } }),
     normProgrammes(schoolId, true),
-    db.collegeApproval.findMany({ where: { schoolId, state: { not: "WITHDRAWN" }, kind: { in: ["COUNCIL_YEARLY", "STRUCTURAL"] } }, select: { id: true, kind: true, body: true, state: true, title: true, letterDate: true, fromSession: true, toSession: true, validUntil: true, appliedOn: true } }),
+    db.collegeApproval.findMany({ where: { schoolId, state: { not: "WITHDRAWN" }, kind: { in: ["COUNCIL_YEARLY", "STRUCTURAL"] } }, select: { id: true, kind: true, body: true, state: true, title: true, letterDate: true, fromSession: true, toSession: true, validUntil: true, appliedOn: true, applicationNumber: true } }),
   ]);
   const today = todayKey(zone);
   // The register's own list of the session, but for this session and later ones without the programmes closed since, as the load page has it.
@@ -90,6 +98,8 @@ async function sheetIn(ctx: ActiveContext, asked: number | undefined, t: Transla
   const students = await studentsIn(schoolId, zone, session, today);
   const { departments, teachers } = await teachersOf(schoolId, zone, session, all, running, students);
   const computers = await computersOf(schoolId, session, mine, students);
+  const typed = await aicteTyped(schoolId, session);
+  const [rooms, longApproval, apprenticeship, streams] = await Promise.all([roomsOf(schoolId, session), mine.length ? longApprovalTests(schoolId, zone, session, typed, t, locale) : [], apprenticeshipLine(schoolId, t, locale), streamsOf(schoolId)]);
   const sheet: Omit<AicteSheet, "shortfalls"> = {
     session,
     sessions: register.sessions,
@@ -104,10 +114,28 @@ async function sheetIn(ctx: ActiveContext, asked: number | undefined, t: Transla
     teachers,
     computers,
     canWrite: WRITE.includes(desk.role),
+    applicationNumber: letters.find((l) => l.id === council.application?.id)?.applicationNumber ?? letters.find((l) => l.id === council.letter?.id)?.applicationNumber ?? null,
+    rooms,
+    typed,
+    longApproval,
+    apprenticeship,
   };
-  if (!sheet.underAicte) return { ...sheet, papers: [], shortfalls: [] };
+  if (!sheet.underAicte) return { ...sheet, papers: [], rooms: null, shortfalls: [] };
   const open = await db.collegeApprovalPoint.findMany({ where: { schoolId, kind: "SHORTFALL", closedOn: null }, orderBy: [{ createdAt: "asc" }, { id: "asc" }], select: { id: true, text: true } });
-  return { ...sheet, shortfalls: shortfallsOf(sheet, t, locale).map(({ code, subject, detail, subjects }) => ({ code, text: `${subject}: ${detail}`, pointId: open.find((p) => isOf(p.text, subjects))?.id ?? null })) };
+  return { ...sheet, shortfalls: shortfallsOf(sheet, t, locale, streams).map(({ code, subject, detail, subjects }) => ({ code, text: `${subject}: ${detail}`, pointId: open.find((p) => isOf(p.text, subjects))?.id ?? null })) };
+}
+
+/* ------------------------------------------------------------------- rooms */
+
+/** What the rooms page counts, without its programme by programme lines; null where the college has no room on record, as nothing is then known to be short. */
+async function roomsOf(schoolId: string, session: number): Promise<NonNullable<AicteSheet["rooms"]> | null> {
+  const rows = await db.room.findMany({ where: { schoolId }, select: { kind: true, areaSqm: true, departmentId: true, projector: true } });
+  const council = rows.length ? await roomsAgainstCouncil(schoolId, session, rows) : null;
+  if (!council?.kinds.length) return null;
+  return {
+    kinds: council.kinds.map(({ kind, asked, there, largeEnough, notMeasured, toMeasure, short }) => ({ kind, asked, there, largeEnough, notMeasured, toMeasure, short })),
+    areas: council.areas.map(({ kind, askedSqm, measuredSqm, notMeasured, shortSqm }) => ({ kind, askedSqm, measuredSqm, notMeasured, shortSqm })),
+  };
 }
 
 /* ------------------------------------------------------------------ papers */
@@ -262,7 +290,7 @@ type Shortfall = { code: string; subject: string; detail: string; subjects: stri
 const EVERY = ["en", "hi", "mr"] as const satisfies readonly Locale[];
 const isOf = (text: string, subjects: readonly string[]) => subjects.some((s) => text.startsWith(`${s}:`));
 
-function shortfallsOf(sheet: Omit<AicteSheet, "shortfalls">, t: Translate, locale: Locale): Shortfall[] {
+function shortfallsOf(sheet: Omit<AicteSheet, "shortfalls">, t: Translate, locale: Locale, streams: readonly StreamCode[]): Shortfall[] {
   const { teachers, computers } = sheet;
   const line = (code: string, what: (t: Translate) => string, detail: string): Shortfall => {
     const subject = (of: Translate) => of("aicteSheet.pointSubject", { session: sessionLabel(sheet.session), what: what(of) });
@@ -282,6 +310,8 @@ function shortfallsOf(sheet: Omit<AicteSheet, "shortfalls">, t: Translate, local
     ...ranks,
     ...(more > 0 ? [line("TEACHERS", (of) => of("aicteSheet.whatTeachers"), t("aicteSheet.shortTeachers", { short: more, needed: teachers.needed, there: teachers.counted }))] : []),
     ...(computers.short ? [line("COMPUTERS", (of) => of("aicteSheet.whatComputers"), t("aicteSheet.shortComputers", { short: computers.short, needed: computers.needed, there: computers.there! }))] : []),
+    ...(sheet.rooms?.kinds ?? []).filter((k) => k.short > 0).map((k) => line(`ROOMS:${k.kind}`, (of) => of("aicteSheet.whatRooms", { kind: roomKindLabel(k.kind, of, streams) }), t(k.toMeasure > 0 ? "aicteSheet.shortRoomsMeasure" : "aicteSheet.shortRooms", { short: k.short, needed: k.asked, there: k.largeEnough, measure: k.toMeasure }))),
+    ...(sheet.rooms?.areas ?? []).filter((a) => a.shortSqm).map((a) => line(`AREA:${a.kind}`, (of) => of("aicteSheet.whatArea", { kind: roomKindLabel(a.kind, of, streams) }), t("aicteSheet.shortArea", { short: a.shortSqm!, needed: a.askedSqm, there: a.measuredSqm }))),
   ];
 }
 
@@ -295,7 +325,7 @@ export async function aictePoints(ctx: ActiveContext, input: AictePoints): Promi
   const desk = await collegeDesk(ctx, WRITE);
   const [t, locale] = await Promise.all([getT(), getLocale()]);
   const sheet = await sheetIn(ctx, input.session, t, locale);
-  const short = new Map(sheet.underAicte ? shortfallsOf(sheet, t, locale).map((s) => [s.code, s]) : []);
+  const short = new Map(sheet.underAicte ? shortfallsOf(sheet, t, locale, await streamsOf(desk.schoolId)).map((s) => [s.code, s]) : []);
   const picked = [...new Set(input.codes)].map((code) => short.get(code));
   if (picked.some((s) => !s)) throw new RuleRefusal("aicteSheet.refuseGone", 409);
   const under: PointUnder = input.approvalId ? { approvalId: input.approvalId } : input.filingId ? { filingId: input.filingId } : { visitId: input.visitId! };
@@ -326,6 +356,19 @@ export function needWords(t: Translate, c: AicteSheet["departments"][number]["co
   return [how, why].filter(Boolean).join(" ");
 }
 export const serviceWords = (t: Translate, p: AicteSheet["teachers"]["partOfYear"][number], day: (key: string) => string) => [p.joinedOn ? t("aicteSheet.joined", { date: day(p.joinedOn) }) : null, p.leftOn ? t("aicteSheet.left", { date: day(p.leftOn) }) : null].filter(Boolean).join(", ");
+/** One kind of room in words, for the page and the files: what is short, what must be measured first, or that it is enough. */
+export const roomWords = (t: Translate, k: { short: number; toMeasure: number }): string => [k.short ? t("collegeRooms.short", { n: k.short }) : "", k.toMeasure ? t("collegeRooms.toMeasure", { n: k.toMeasure }) : ""].filter(Boolean).join("; ") || t("collegeRooms.enough");
+export const areaWords = (t: Translate, a: { shortSqm: number | null }): string => (a.shortSqm === null ? t("collegeRooms.areaUnknown") : a.shortSqm > 0 ? t("collegeRooms.shortArea", { n: a.shortSqm }) : t("collegeRooms.enough"));
+/** The library as typed: a number nobody typed is not printed. */
+export const bookLines = (t: Translate, s: Pick<AicteSheet, "typed">): { label: string; n: number }[] => (["titles", "volumes", "journals", "eJournals"] as const).flatMap((k) => { const n = s.typed?.books?.[k]; return n === undefined ? [] : [{ label: t(`aicteSheet.book.${k}`), n }]; });
+/** The charge and the penalty of the session, each as one sentence. */
+export const moneyLines = (t: Translate, s: Pick<AicteSheet, "typed">, day: (key: string) => string, locale: Locale): { part: "charge" | "penalty"; text: string }[] =>
+  (["charge", "penalty"] as const).flatMap((part) => {
+    const m = s.typed?.[part];
+    if (!m) return [];
+    return [{ part, text: [t(`aicteSheet.${part}Line`, { amount: formatPaise(m.amountPaise, locale) }), m.reference ? t("aicteSheet.moneyReference", { reference: m.reference }) : t("aicteSheet.moneyNoReference"), m.paidOn ? t("aicteSheet.moneyPaid", { date: day(m.paidOn) }) : t("aicteSheet.moneyNotPaid"), "reason" in m ? t("aicteSheet.penaltyReason", { reason: String(m.reason) }) : ""].filter(Boolean).join(" ") }];
+  });
+export const testWords = (t: Translate, met: boolean | null): string => t(met === null ? "aicteSheet.testUnknown" : met ? "aicteSheet.testMet" : "aicteSheet.testNotMet");
 /** AICTE's own approval and then the papers it asks for, each with its name: the page's list and the files'. */
 export const paperLines = (t: Translate, s: Pick<AicteSheet, "session" | "approval" | "papers">) => [...(s.approval ? [{ ...s.approval, onlyOld: false, name: t("aicteSheet.approvalLine", { session: sessionLabel(s.session) }) }] : []), ...s.papers.map((p) => ({ ...p, name: paperName(s.papers, p, t) }))];
 /** The lines under the table of ranks: who counts, who does not, and how many. */
@@ -344,7 +387,7 @@ export function teacherNotes(t: Translate, sheet: Pick<AicteSheet, "session" | "
   ];
 }
 
-function linesOf(sheet: AicteSheet, t: Translate, locale: Locale): Line[] {
+function linesOf(sheet: AicteSheet, t: Translate, locale: Locale, streams: readonly StreamCode[]): Line[] {
   const day = (key: string) => formatDateKey(key, { dateStyle: "medium" }, locale);
   const line = (part: string, item: string, more: Partial<Line> = {}): Line => ({ part, item, asked: "", there: "", short: "", remark: "", ...more });
   const { teachers, computers } = sheet;
@@ -370,6 +413,17 @@ function linesOf(sheet: AicteSheet, t: Translate, locale: Locale): Line[] {
     ...sheet.departments.map((d) => line(departments, d.name, { asked: d.needed, there: d.there, remark: [...d.courses.map((c) => needWords(t, c)), d.others ? t("aicteSheet.othersLine", { n: d.others }) : ""].filter(Boolean).join(" ") })),
     ...computers.courses.map((c) => line(machines, t("aicteSheet.studentsLine", { code: c.code, students: c.students, per: c.studentsPerComputer }))),
     line(machines, t("aicteSheet.computersAll"), { asked: computers.needed, there: computers.there ?? t("aicteSheet.notTyped"), short: computers.short ?? "", remark: computersFrom(t, computers) }),
+    ...(sheet.rooms
+      ? [
+          ...sheet.rooms.kinds.map((k) => line(t("aicteSheet.roomsTitle"), roomKindLabel(k.kind, t, streams), { asked: k.asked, there: k.there, short: k.short, remark: [k.there ? t("aicteSheet.largeEnough", { n: k.largeEnough }) : "", k.toMeasure ? t("collegeRooms.toMeasure", { n: k.toMeasure }) : ""].filter(Boolean).join("; ") })),
+          ...sheet.rooms.areas.map((a) => line(t("aicteSheet.roomsTitle"), `${roomKindLabel(a.kind, t, streams)} (${t("aicteSheet.sqm")})`, { asked: a.askedSqm, there: a.measuredSqm > 0 ? a.measuredSqm : "–", short: a.shortSqm ?? "", remark: a.shortSqm === null ? t("collegeRooms.areaUnknown") : "" })),
+        ]
+      : [line(t("aicteSheet.roomsTitle"), t("aicteSheet.roomsNone"))]),
+    ...(bookLines(t, sheet).length ? bookLines(t, sheet).map((b) => line(t("aicteSheet.booksTitle"), b.label, { there: b.n })) : [line(t("aicteSheet.booksTitle"), t("aicteSheet.booksNone"))]),
+    ...(sheet.applicationNumber ? [line(t("aicteSheet.moneyTitle"), t("aicteSheet.applicationLine", { number: sheet.applicationNumber }))] : []),
+    ...moneyLines(t, sheet, day, locale).map((m) => line(t("aicteSheet.moneyTitle"), m.text)),
+    ...(sheet.longApproval ?? []).map((x) => line(t("aicteSheet.longTitle"), t(`aicteSheet.test.${x.code}` as TranslationKey), { there: testWords(t, x.met), remark: x.text })),
+    ...(sheet.apprenticeship ? [line(t("aicteSheet.apprenticeTitle"), sheet.apprenticeship.text)] : []),
     ...(sheet.shortfalls.length ? sheet.shortfalls.map((s) => line(short, s.text)) : [line(short, t("aicteSheet.shortNone"))]),
   ];
 }
@@ -379,11 +433,19 @@ export const computersFrom = (t: Translate, c: AicteSheet["computers"]) => (c.ty
 export const editionWords = (t: Translate, sheet: Pick<AicteSheet, "session" | "normsCover">): string[] => [t("aicteSheet.edition", { edition: COUNCIL_NORM_SOURCES.AICTE_HANDBOOK.title }), ...(sheet.normsCover ? [] : [t("aicteSheet.editionOld", { session: sessionLabel(sheet.session) })])];
 export const computersNote = (t: Translate) => t("aicteSheet.computersBody", { least: AICTE_FEWEST_COMPUTERS.college, laboratory: AICTE_FEWEST_COMPUTERS.departmentLaboratory });
 
+/** The sentences that on the page tell the desk what to type or where to enter it. On paper each says only what is so (`aicteSheet.paper`). */
+const SAID_ON_PAPER = ["intro", "editionOld", "computersNone", "notTyped", "booksNone", "testRankNone", "testRankOld", "testAutonomy"] as const;
+const onPaper = (t: Translate): Translate => {
+  const own = new Map<TranslationKey, TranslationKey>(SAID_ON_PAPER.map((k) => [`aicteSheet.${k}`, `aicteSheet.paper.${k}`]));
+  return (key, vars) => t(own.get(key) ?? key, vars);
+};
+
 /** The PDF is in English, as the platform's other papers about a council are; the spreadsheet in the reader's language. */
 export async function aicteSheetFile(ctx: ActiveContext, asked: { session?: number; format: "pdf" | "csv" | "xlsx" }): Promise<{ pdf: Buffer; filename: string } | ExportFile> {
-  const [t, locale] = asked.format === "pdf" ? [translator("en", "COLLEGE"), "en" as const] : await Promise.all([getT(), getLocale()]);
+  const [said, locale] = asked.format === "pdf" ? [translator("en", "COLLEGE"), "en" as const] : await Promise.all([getT(), getLocale()]);
+  const t = onPaper(said);
   const sheet = await sheetIn(ctx, asked.session, t, locale);
-  const lines = sheet.underAicte ? linesOf(sheet, t, locale) : [{ part: t("aicteSheet.seatsTitle"), item: t("aicteSheet.noneTitle", { session: sessionLabel(sheet.session) }), asked: "", there: "", short: "", remark: "" }];
+  const lines = sheet.underAicte ? linesOf(sheet, t, locale, await streamsOf(ctx.schoolId)) : [{ part: t("aicteSheet.seatsTitle"), item: t("aicteSheet.noneTitle", { session: sessionLabel(sheet.session) }), asked: "", there: "", short: "", remark: "" }];
   const heads = [t("aicteSheet.colItem"), t("aicteSheet.colAskedOrApproved"), t("aicteSheet.colThere"), t("aicteSheet.colShort")];
   const name = `working-sheet-aicte-${sessionLabel(sheet.session)}`;
   await audit({ schoolId: ctx.schoolId!, actorUserId: ctx.user.id, action: "approvals.aicteSheet", targetType: "School", targetId: ctx.schoolId!, meta: { session: sheet.session, format: asked.format } });

@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { useToast } from "@/components/ui/toast";
 import { actionError } from "@/lib/action-error";
-import { formatDateKey } from "@/lib/dates";
+import { dateKeyInZone, formatDateKey } from "@/lib/dates";
 import { useT } from "@/lib/i18n";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
 import { settleOnLeavingAction } from "./settlement-actions";
@@ -23,7 +23,7 @@ const DESK_KEY: Record<string, TranslationKey> = { ACCOUNTS: "collegeOffice.desk
  * button. Once settled the choices are shown as a record with who and when.
  * The principal and the accounts desk read the same card without the form.
  */
-export function LeavingSettlementCard({ view, office, locale }: { view: LeavingSettlementView; office: boolean; locale: Locale }) {
+export function LeavingSettlementCard({ view, office, locale, zone }: { view: LeavingSettlementView; office: boolean; locale: Locale; zone: string }) {
   const t = useT();
   const router = useRouter();
   const { toast } = useToast();
@@ -123,7 +123,7 @@ export function LeavingSettlementCard({ view, office, locale }: { view: LeavingS
 
             {view.settled ? (
               <p className="text-sm text-fg-muted" data-testid="settlement-settled">
-                {t("ownerDecisions.settledOn", { date: day(view.settled.decidedAt.slice(0, 10)), name: view.settled.decidedBy ?? "—" })} {t("ownerDecisions.settledSummary", { cancelled: money(view.settled.cancelledPaise), kept: money(view.settled.keptPaise) })}
+                {t("ownerDecisions.settledOn", { date: day(dateKeyInZone(new Date(view.settled.decidedAt), zone)), name: view.settled.decidedBy ?? "—" })} {t("ownerDecisions.settledSummary", { cancelled: money(view.settled.cancelledPaise), kept: money(view.settled.keptPaise) })}
               </p>
             ) : view.canSettle && office ? (
               <div className="space-y-2">

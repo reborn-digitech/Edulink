@@ -625,6 +625,7 @@ function pageBody(code: SitePage, ctx: Ctx): string {
     case "DOWNLOADS": {
       const items = downloadsShown(config, data).map((d) => `<li><a href="${fileHref(d.fileId, ctx.opts)}">${esc(d.title.trim() || t(SITE_DOWNLOAD_NAME[d.kind]))}</a><span>${esc(t(SITE_DOWNLOAD_NAME[d.kind]))}${d.size ? ` · PDF, ${sizeText(d.size)}` : " · PDF"}</span></li>`);
       if (data.disclosurePublished) items.push(`<li><a href="${esc(`${data.appUrl}/public/disclosure/${data.slug}`)}">${esc(t("site.disclosureLink"))}</a></li>`);
+      if (data.papersUp) items.push(`<li><a href="${esc(`${data.appUrl}/public/papers/${data.slug}`)}">${esc(t("publicPapers.siteLink"))}</a></li>`);
       return shell(`<ul class="files">${items.join("")}</ul>`);
     }
     case "CONTACT":

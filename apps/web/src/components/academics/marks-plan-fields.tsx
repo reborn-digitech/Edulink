@@ -10,6 +10,7 @@ import type { FormState } from "@/lib/form-state";
 import { useT } from "@/lib/i18n";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
 import { emptyPart, nextHeadKey, PLAN_SHAPES, rowsOf, shapeRows, type HeadRow, type PartRow, type PlanRows, type PlanShape } from "@/lib/marks-plan-form";
+import { ExactCreditsField } from "./course-hours-fields";
 import { schemeMarks, type PlanCourse, type PlanScheme } from "./course-marks";
 
 const SHAPE_KEY: Record<PlanShape, TranslationKey> = { THEORY: "academics.planShapeTHEORY", PRACTICAL: "academics.planShapePRACTICAL", BOTH: "academics.planShapeBOTH", TERM_WORK: "academics.planShapeTERM_WORK", BLANK: "academics.planShapeBLANK" };
@@ -197,6 +198,7 @@ export function CourseCreditFields() {
       <TextField label={t("academics.fieldCreditsL")} name="creditsL" type="number" min={0} max={12} defaultValue={3} disabled={none} />
       <TextField label={t("academics.fieldCreditsT")} name="creditsT" type="number" min={0} max={12} defaultValue={0} disabled={none} />
       <TextField label={t("academics.fieldCreditsP")} name="creditsP" type="number" min={0} max={12} defaultValue={1} disabled={none} />
+      <ExactCreditsField t={t} disabled={none} />
       <CheckboxField className="sm:col-span-2" name="noCredit" value="1" checked={none} onChange={(e) => setNone(e.target.checked)} label={t("academics.noCredit")} description={t("academics.noCreditHint")} />
     </>
   );

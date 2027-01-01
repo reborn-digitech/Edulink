@@ -9,6 +9,11 @@ import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { PrismaClient } from "@prisma/client";
 import { lectureMarkResultSchema, lectureSheetSchema } from "@edulink/contracts";
 import type { ActiveContext } from "@/lib/session";
+import { FORM_IDLE } from "@/lib/form-state";
+import { translator } from "@/lib/i18n/dictionary";
+import { I18nProvider } from "@/lib/i18n";
+import { dictionaryAsset } from "@/lib/i18n/asset";
+import { ToastProvider } from "@/components/ui/toast";
 
 vi.mock("next/cache", async (original) => ({ ...(await original<typeof import("next/cache")>()), revalidatePath: () => undefined }));
 
@@ -88,7 +93,7 @@ const figure = async (who: string, code: string) => {
   return [r.attended, r.held, r.percent];
 };
 const text = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
-const page = async (lectureId: string) => renderToStaticMarkup((await LecturePage({ params: Promise.resolve({ lectureId }), searchParams: Promise.resolve({}) })) as React.ReactElement);
+const page = async (lectureId: string) => renderToStaticMarkup(React.createElement(I18nProvider, { locale: "en", href: dictionaryAsset("en").href } as Parameters<typeof I18nProvider>[0], React.createElement(ToastProvider, null, await LecturePage({ params: Promise.resolve({ lectureId }), searchParams: Promise.resolve({}) }))));
 
 beforeAll(async () => {
   id.college = (await db.school.create({ data: { name: `ZZ Gap closing college ${STAMP}`, slug: `zz-gap-closing-${STAMP}`, code: `ZGC${String(STAMP).slice(-6)}`, contactEmail: `zz-gap-closing-${STAMP}@test.invalid`, kind: "COLLEGE", timezone: "Asia/Kolkata" }, select: { id: true } })).id;
@@ -223,8 +228,8 @@ describe("EXTRA-X01: a sent exam form closes only its own student's marks", () =
         data.append("student", m[s]!);
         data.set(`mark:${m[s]}`, "PRESENT");
       }
-      const went = await markLectureAction(data).then(() => "", (e: { digest?: string; message?: string }) => `${e.digest ?? ""} ${e.message ?? ""}`);
-      expect(went).toContain("academics.lectureMarkedClosed");
+      // Answered in place since 29 December 2026, and what was left out stays on the page.
+      expect(await markLectureAction(FORM_IDLE, data)).toMatchObject({ ok: true, note: translator("en")("academics.lectureMarkedClosed") });
       expect(await stands(l)).toEqual({ asha: "PRESENT" });
     });
   });

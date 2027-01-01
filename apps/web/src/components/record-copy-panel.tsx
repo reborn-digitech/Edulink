@@ -2,7 +2,7 @@ import { ArrowsLeftRightIcon } from "@phosphor-icons/react/ssr";
 import type { RecordCopyPreview } from "@edulink/contracts";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
-import { formatDateKey } from "@/lib/dates";
+import { dateKeyInZone, formatDateKey } from "@/lib/dates";
 import { getLocale, getT } from "@/lib/i18n/server";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
 import { recordValueText } from "@/components/pupil-record-words";
@@ -18,7 +18,7 @@ import { RecordCopyButton } from "./record-copy-button";
  * line is blank. The preview comes from record-copy.ts, which reads the lines
  * under the roll clause and nothing else of the old record.
  */
-export async function RecordCopyPanel({ preview, office }: { preview: RecordCopyPreview | null; office: boolean }) {
+export async function RecordCopyPanel({ preview, office, zone }: { preview: RecordCopyPreview | null; office: boolean; zone: string }) {
   if (!preview) return null;
   const t = await getT();
   const locale = await getLocale();
@@ -42,7 +42,7 @@ export async function RecordCopyPanel({ preview, office }: { preview: RecordCopy
             ))}
           </dl>
         )}
-        {preview.copiedAt && <p className="text-xs text-fg-muted">{t("ownerDecisions.copiedOn", { date: formatDateKey(preview.copiedAt.slice(0, 10), { day: "numeric", month: "short", year: "numeric" }, locale) })}</p>}
+        {preview.copiedAt && <p className="text-xs text-fg-muted">{t("ownerDecisions.copiedOn", { date: formatDateKey(dateKeyInZone(new Date(preview.copiedAt), zone), { day: "numeric", month: "short", year: "numeric" }, locale) })}</p>}
         {office && preview.canCopy && <RecordCopyButton studentMembershipId={preview.studentMembershipId} />}
       </CardBody>
     </Card>

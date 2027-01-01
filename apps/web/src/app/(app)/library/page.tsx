@@ -24,10 +24,10 @@ export async function generateMetadata(): Promise<Metadata> {
  * a copy somebody waits for is held for them (src/lib/library.ts).
  */
 export default async function LibraryDeskPage({ searchParams }: { searchParams: Promise<{ code?: string; member?: string; ok?: string; error?: string }> }) {
-  const { ctx, t, locale, on, canWrite } = await deskContext();
+  const { ctx, t, locale, on, canWrite, viewer } = await deskContext();
   const { code = "", member = "", ok, error } = await searchParams;
   const back = `/library${code ? `?code=${encodeURIComponent(code)}` : ""}`;
-  if (!on) return <DeskFrame t={t} on={false} current="desk" title={t("modules.libraryName")}>{null}</DeskFrame>;
+  if (!on) return <DeskFrame viewer={viewer} t={t} on={false} current="desk" title={t("modules.libraryName")}>{null}</DeskFrame>;
   const [overdue, queue, fines, found, people] = await Promise.all([
     overdueLoans(ctx),
     reservationQueue(ctx),
@@ -37,7 +37,7 @@ export default async function LibraryDeskPage({ searchParams }: { searchParams: 
   ]);
   const ready = queue.items.filter((r) => r.ready).length;
   return (
-    <DeskFrame t={t} on current="desk" title={t("modules.libraryName")} description={t("library.deskIntro")} ok={ok} error={error}>
+    <DeskFrame viewer={viewer} t={t} on current="desk" title={t("modules.libraryName")} description={t(canWrite ? "library.deskIntro" : "library.deskIntroRead")} ok={ok} error={error}>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <StatTile label={t("library.statOverdue")} value={overdue.total} tone={overdue.total ? "danger" : "neutral"} icon={<WarningCircleIcon weight="duotone" className="size-5" />} />
         <StatTile label={t("library.statReady")} value={ready} tone={ready ? "accent" : "neutral"} icon={<ClockCountdownIcon weight="duotone" className="size-5" />} />

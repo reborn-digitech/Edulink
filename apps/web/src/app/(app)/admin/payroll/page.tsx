@@ -10,6 +10,7 @@ import { TextField } from "@/components/ui/field";
 import { ModuleOff } from "@/components/module-off";
 import { LINK, NUM, TD, TH } from "@/components/module-flash";
 import { payrollSummary } from "@/lib/payroll";
+import { todayKey } from "@/lib/dates";
 import { getT } from "@/lib/i18n/server";
 import { monthName, payPostKey, payrollGate, PayrollTop } from "./shared";
 import { draftRunAction } from "./actions";
@@ -19,8 +20,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getT())("payroll.title") };
 }
 
-function previousMonth(): string {
-  const d = new Date();
+function previousMonth(zone: string): string {
+  const d = new Date(`${todayKey(zone)}T00:00:00Z`);
   return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() - 1, 1)).toISOString().slice(0, 7);
 }
 
@@ -30,7 +31,7 @@ function previousMonth(): string {
  * department. The admin drafts a month from here.
  */
 export default async function PayrollOverview({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  const { ctx, t, locale, on, college, canEdit } = await payrollGate();
+  const { ctx, t, locale, on, zone, college, canEdit } = await payrollGate();
   if (!on) return <ModuleOff page module="PAYROLL" t={t} />;
   const params = await searchParams;
   const s = await payrollSummary(ctx);
@@ -51,7 +52,7 @@ export default async function PayrollOverview({ searchParams }: { searchParams: 
         <CardBody className="space-y-4">
           {canEdit ? (
             <form action={draftRunAction} className="flex flex-wrap items-end gap-2">
-              <TextField label={t("payroll.fieldMonth")} name="month" type="month" required defaultValue={previousMonth()} className="w-48" />
+              <TextField label={t("payroll.fieldMonth")} name="month" type="month" required defaultValue={previousMonth(zone)} className="w-48" />
               <Button type="submit">{t("payroll.draftRun")}</Button>
             </form>
           ) : null}

@@ -50,6 +50,10 @@ const DIRECT = [
   "HealthCheck",
   /** The incident log and its follow-up notes: the school's record of a child's bad day, read by the family through the app's own rules. */
   "Incident",
+  /** The same wave: accident insurance and its claims, the named counsellors. */
+  "InsuranceCover",
+  "InsuranceClaim",
+  "Counsellor",
   "IncidentNote",
   /** A circular opened by a reader: denormalised schoolId like PostAck beside it. */
   "PostRead",
@@ -251,6 +255,12 @@ const DIRECT = [
   "MessMenu",
   "MessAttendance",
   "HostelVisitor",
+  /** The same wave: the main gate and the cameras, the office's letters, court cases and information requests. */
+  "GateEntry",
+  "Camera",
+  "Letter",
+  "CourtCase",
+  "InformationRequest",
   /** The transport module (3 Oct 2026): routes, stops, buses, who drives which, who rides where, the day's trips, the bus's positions, the roster ticks, a guardian's alert switch and a driver's location consent — the school's rows; a family reads its own child's through lib/transport.ts. */
   "TransportRoute",
   "TransportStop",
@@ -325,6 +335,12 @@ const DIRECT = [
   "Internship",
   "Project",
   "PlacementSeason",
+  /** The second wave of the college work, quality (26 Dec 2026): jobs found outside a drive, a batch's typed figures, field work with agencies. */
+  "OutsideJob",
+  "PlacementBatchTotal",
+  "FieldAgency",
+  "FieldPlacement",
+  "FieldWeek",
   "AlumniGift",
   "AlumniReferral",
   "AlumniCompanyLink",
@@ -344,6 +360,10 @@ const DIRECT = [
   "AccreditationCycle",
   "MetricScore",
   "ResearchItem",
+  /** The same wave: a funded project's money by year, a metric's proof, students' examinations and awards. */
+  "ResearchMoney",
+  "MetricProof",
+  "StudentAchievement",
   "Activity",
   "Committee",
   "CommitteeMeeting",
@@ -400,6 +420,48 @@ const DIRECT = [
   "MalpracticeStep",
   "UniversityRegistration",
   "AccreditationRecord",
+  /** The courses' part of the second wave (26 Dec 2026): minors, honours and the research year; activity points; the induction programme, who was there, and the steps against ragging; the college's own dates; a plan's goals and an audit's findings; file layouts by name. */
+  "StudentTrack",
+  "ActivityPoint",
+  "InductionPlan",
+  "InductionMark",
+  "OpeningStep",
+  "CollegeDate",
+  "QualityAction",
+  "FileLayout",
+  /** The staff's part of the second wave (26 Dec 2026): a teacher's degrees, posts and registrations; sanctioned posts and appraisals; leave by kind; gratuity, agencies and work paid by the hour; university money, the audited year and the fee proposal; laboratories, instruments and repairs. */
+  "TeacherDegree",
+  "TeacherPost",
+  "TeacherCredential",
+  "StaffPost",
+  "AppraisalRound",
+  "AppraisalSheet",
+  "LeaveRule",
+  "LeaveCredit",
+  "GratuityNomination",
+  "LabourAgency",
+  "LabourAgencyMonth",
+  "Engagement",
+  "EngagementHours",
+  "EngagementBill",
+  "UniversityRemittance",
+  "YearAccount",
+  "FeeProposal",
+  "Laboratory",
+  "LabRequirement",
+  "EquipmentUse",
+  "ServiceRequest",
+  "MaintenanceContract",
+  /** The office's area of the second wave (26 Dec 2026): the yearly anti-ragging undertakings; the public shelf's papers; requests about personal data, breaches and the notices seen; an ordinary complaint's dated steps; a senior for each fresher; the safety register; the reports a committee sent outside. */
+  "RaggingUndertaking",
+  "PublicPaper",
+  "DataRequest",
+  "DataBreach",
+  "NoticeSeen",
+  "GrievanceStep",
+  "FresherMentor",
+  "SafetyEvent",
+  "CommitteeReport",
   /** The library's reading-room register (risks batch 5A, 5 Oct 2026): a visit in and out per reader. */
   "ReadingRoomVisit",
   /** The assistant (Phase B, 10 Oct 2026): a person's conversations and their messages, the daily counts, a guardian's opt-out per child. */
@@ -547,7 +609,7 @@ describe("the schema parses at all", () => {
       "If this FELL, the regex above has stopped matching and every assertion " +
         "below is passing vacuously. If it ROSE, a model was added — say how it " +
         "is scoped in one of the three lists and update this number.",
-    ).toBe(370); // + ExamWithheld, InternalCorrection, MalpracticeStep, UniversityRegistration, AccreditationRecord (the first wave of the college work, 25 Dec 2026); 365 before; + CollegeApproval, CollegeApprovalSeat, CollegeApprovalPoint, CommitteeMember, CaseFile, CaseParty, CaseStep, CaseOrder, CaseRead, ConductCode, ConductDeclaration, NbaReport (approvals, cases, marks and the engineering report, 24 Dec 2026); 353 before; + RegulatorNotice (a council's moved date, 23 Dec 2026); 352 before; + SchoolOffer (our offer, decision 0010, 21 Nov 2026); 351 before; + GigSeries (sessions in series, decision 0008, 7 Nov 2026); 350 before; + PracticeOnce (one-time practice, decision 0008, 7 Nov 2026); 349 before; + BankDuplicateReport (bank-duplicates-incremental, 27 Oct 2026); 348 before; + SalaryPayment (owner-batch-item2b, 27 Oct 2026); 347 before; + ReferenceSource (Vidura pass 4, 18 Oct 2026); 346 before; + CachedAnswer, AssistantGapCount, AssistantGapStem, AssistantEvalJob (Vidura pass 3, 18 Oct 2026); 342 before; + HelpRendering (Vidura pass 2, 17 Oct 2026); 341 before; + PassOrder, PassInvoice (plans-pay, 17 Oct 2026); 339 before; + SchoolSiteShare, SchoolSiteVisit, SchoolSiteFile (website-two, 16 Oct 2026); 336 before; + PersonPlan, Entitlement (plans, 16 Oct 2026) and SocialConnection, SocialPost (meta-posting, 16 Oct 2026); 332 before; + SchoolSiteDomain (website-builder B) and SchoolSite, SchoolSiteVersion, SchoolSiteEnquiry (website-builder A), a school's public website, 15 Oct 2026; 328 before; + ExpertApplication (an expert's application from the login page, 15 Oct 2026; 327 before); + PlatformFeature (the platform's feature switches, 15 Oct 2026; 326 before); + CompetitionSource, CompetitionCrawlPage, CompetitionCrawl, CompetitionCrawlJob (the competitions crawler, 12 Oct 2026; 322 before); + QuizGenJob (generation started from the bank desk, 11 Oct 2026; 321 before); + QuizReviewStamp (the generated bank's review queue, 10 Oct 2026; 320 before); + LeavingSettlement (settle on leaving, R-61 Q2, 10 Oct 2026; 319 before); + ClinicalSite, ClinicalDepartment, ClinicalPosting, LogbookEntry (the clinical desk, R-56, 10 Oct 2026; 315 before); + Studio, StudioSubmission, StudioJury, StudioJuryMark (the studio desk, R-56, 10 Oct 2026; 311 before); + AssistantConversation, AssistantMessage, AssistantUsage, AssistantChildSetting (the assistant service, Phase B, 10 Oct 2026; 307 before); + ContentDocument, ContentChunk, HelpEntry (the assistant's content, Phase A, 8 Oct 2026; 304 before); + ReadingRoomVisit (the reading-room register, risks batch 5A, 5 Oct 2026; 304 counts LibraryVolume of package 1B too); + 11 college builds of the risks batch (PlacementTalk, PlacementTalkRsvp, SoftSkillsTraining, SoftSkillsSession, SoftSkillsEnrolment, SoftSkillsAttendance, AttendanceDevice, AttendanceBadge, AttendancePunch, PeerTeamVisit, PeerVisitItem; package 5B, 5 Oct 2026); + IqacScenario (actionable insights and the simulator, 5 Oct 2026); + PostConsent, HostelExpulsion, FacultyPublicProfile (the S3 fixes, 5 Oct 2026); + FilingWorksheet (the councils' returns, 5 Oct 2026); + 9 stream-record models (LabBatch, LabBatchMember, PracticalRecord, MootCourt, PracticeSchool, TeachingPracticePosting, LessonObservation, CorpsEnrolment, ExamSquadVisit; 5 Oct 2026); + 28 academics models (AcademicsSettings, Department, DepartmentFaculty, Programme, ProgrammeOutcome, Scheme, Course, CourseOutcomeMap, AcademicTerm, Room, Division, StudentProgramme, CourseOffering, OfferingSlot, CourseRegistration, LateRegistration, Lecture, LectureAttendance, AttendanceCondonation, DefaulterNotice, InternalComponent, InternalMark, InternalLock, CourseFile, CourseFileItem, MentoringGroup, MentoringMember, MentoringNote; 4 Oct 2026), already counted in 277; + 14 IQAC models (AccreditationCycle, MetricScore, ResearchItem, Activity, Committee, CommitteeMeeting, Survey, SurveyResponse, ActionTakenReport, Grievance, FacultyRecord, CollegeFiling, IqacFile, DisclosurePage; 4 Oct 2026), already in the schema when the office builder counted 277; + 9 college office models (ProgrammeEnrolment, AdmissionRound, CapAllotment, CollegeApplication, ScholarshipClaim, NoDuesClearance, CollegeOfficeSettings, LibraryEResource, HostelSquadRound; 4 Oct 2026), counted with every model then in the schema; + 17 placement models (Company, CompanyRecruiter, Requirement not tenant-scoped; 14 tenant-scoped; 4 Oct 2026), counted with the academics and office models then in the schema; + 23 college exam cell models (4 Oct 2026); 184 + StudentConsent, RecruiterProfile (college foundation, 4 Oct 2026); 139 + AlumniProfile, AlumniNote (alumni module, 3 Oct 2026) + 16 library and hostel models (LibrarySettings, LibraryTitle, LibraryCopy, LibraryMember, LibraryIssue, LibraryReservation, LibraryFine, Hostel, HostelRoom, HostelAllotment, HostelLeave, HostelRollCall, HostelRollCallEntry, MessMenu, MessAttendance, HostelVisitor) + 10 transport models (TransportRoute, TransportStop, Bus, BusAssignment, TransportAllotment, Trip, TripPosition, TripBoarding, TransportAlertPref, TransportConsent) + 17 inventory and payroll models (InventoryCategory, Vendor, InventoryItem, InventoryStock, StockMovement, Asset, AssetEvent, PurchaseRecord, InventoryRequest, PayrollSettings, SalaryStructure, SalaryComponent, StaffSalary, PayrollRun, Payslip, PayrollExport, StaffAdvance)
+    ).toBe(425); // + MetricProof, OutsideJob, PlacementBatchTotal, FieldAgency, FieldPlacement, FieldWeek, ResearchMoney, StudentAchievement, InsuranceCover, InsuranceClaim, Counsellor, GateEntry, Camera, Letter, CourtCase, InformationRequest (the second wave of the college work, quality, 26 Dec 2026); 409 before; + RaggingUndertaking, PublicPaper, DataRequest, DataBreach, NoticeSeen, GrievanceStep, FresherMentor, SafetyEvent, CommitteeReport (the office's area of the second wave, 26 Dec 2026); 400 before; + TeacherDegree, TeacherPost, TeacherCredential, StaffPost, AppraisalRound, AppraisalSheet, LeaveRule, LeaveCredit, GratuityNomination, LabourAgency, LabourAgencyMonth, Engagement, EngagementHours, EngagementBill, UniversityRemittance, YearAccount, FeeProposal, Laboratory, LabRequirement, EquipmentUse, ServiceRequest, MaintenanceContract (the staff's part of the second wave, 26 Dec 2026); 378 before; + StudentTrack, ActivityPoint, InductionPlan, InductionMark, OpeningStep, CollegeDate, QualityAction, FileLayout (the courses' part of the second wave, 26 Dec 2026); 370 before; + ExamWithheld, InternalCorrection, MalpracticeStep, UniversityRegistration, AccreditationRecord (the first wave of the college work, 25 Dec 2026); 365 before; + CollegeApproval, CollegeApprovalSeat, CollegeApprovalPoint, CommitteeMember, CaseFile, CaseParty, CaseStep, CaseOrder, CaseRead, ConductCode, ConductDeclaration, NbaReport (approvals, cases, marks and the engineering report, 24 Dec 2026); 353 before; + RegulatorNotice (a council's moved date, 23 Dec 2026); 352 before; + SchoolOffer (our offer, decision 0010, 21 Nov 2026); 351 before; + GigSeries (sessions in series, decision 0008, 7 Nov 2026); 350 before; + PracticeOnce (one-time practice, decision 0008, 7 Nov 2026); 349 before; + BankDuplicateReport (bank-duplicates-incremental, 27 Oct 2026); 348 before; + SalaryPayment (owner-batch-item2b, 27 Oct 2026); 347 before; + ReferenceSource (Vidura pass 4, 18 Oct 2026); 346 before; + CachedAnswer, AssistantGapCount, AssistantGapStem, AssistantEvalJob (Vidura pass 3, 18 Oct 2026); 342 before; + HelpRendering (Vidura pass 2, 17 Oct 2026); 341 before; + PassOrder, PassInvoice (plans-pay, 17 Oct 2026); 339 before; + SchoolSiteShare, SchoolSiteVisit, SchoolSiteFile (website-two, 16 Oct 2026); 336 before; + PersonPlan, Entitlement (plans, 16 Oct 2026) and SocialConnection, SocialPost (meta-posting, 16 Oct 2026); 332 before; + SchoolSiteDomain (website-builder B) and SchoolSite, SchoolSiteVersion, SchoolSiteEnquiry (website-builder A), a school's public website, 15 Oct 2026; 328 before; + ExpertApplication (an expert's application from the login page, 15 Oct 2026; 327 before); + PlatformFeature (the platform's feature switches, 15 Oct 2026; 326 before); + CompetitionSource, CompetitionCrawlPage, CompetitionCrawl, CompetitionCrawlJob (the competitions crawler, 12 Oct 2026; 322 before); + QuizGenJob (generation started from the bank desk, 11 Oct 2026; 321 before); + QuizReviewStamp (the generated bank's review queue, 10 Oct 2026; 320 before); + LeavingSettlement (settle on leaving, R-61 Q2, 10 Oct 2026; 319 before); + ClinicalSite, ClinicalDepartment, ClinicalPosting, LogbookEntry (the clinical desk, R-56, 10 Oct 2026; 315 before); + Studio, StudioSubmission, StudioJury, StudioJuryMark (the studio desk, R-56, 10 Oct 2026; 311 before); + AssistantConversation, AssistantMessage, AssistantUsage, AssistantChildSetting (the assistant service, Phase B, 10 Oct 2026; 307 before); + ContentDocument, ContentChunk, HelpEntry (the assistant's content, Phase A, 8 Oct 2026; 304 before); + ReadingRoomVisit (the reading-room register, risks batch 5A, 5 Oct 2026; 304 counts LibraryVolume of package 1B too); + 11 college builds of the risks batch (PlacementTalk, PlacementTalkRsvp, SoftSkillsTraining, SoftSkillsSession, SoftSkillsEnrolment, SoftSkillsAttendance, AttendanceDevice, AttendanceBadge, AttendancePunch, PeerTeamVisit, PeerVisitItem; package 5B, 5 Oct 2026); + IqacScenario (actionable insights and the simulator, 5 Oct 2026); + PostConsent, HostelExpulsion, FacultyPublicProfile (the S3 fixes, 5 Oct 2026); + FilingWorksheet (the councils' returns, 5 Oct 2026); + 9 stream-record models (LabBatch, LabBatchMember, PracticalRecord, MootCourt, PracticeSchool, TeachingPracticePosting, LessonObservation, CorpsEnrolment, ExamSquadVisit; 5 Oct 2026); + 28 academics models (AcademicsSettings, Department, DepartmentFaculty, Programme, ProgrammeOutcome, Scheme, Course, CourseOutcomeMap, AcademicTerm, Room, Division, StudentProgramme, CourseOffering, OfferingSlot, CourseRegistration, LateRegistration, Lecture, LectureAttendance, AttendanceCondonation, DefaulterNotice, InternalComponent, InternalMark, InternalLock, CourseFile, CourseFileItem, MentoringGroup, MentoringMember, MentoringNote; 4 Oct 2026), already counted in 277; + 14 IQAC models (AccreditationCycle, MetricScore, ResearchItem, Activity, Committee, CommitteeMeeting, Survey, SurveyResponse, ActionTakenReport, Grievance, FacultyRecord, CollegeFiling, IqacFile, DisclosurePage; 4 Oct 2026), already in the schema when the office builder counted 277; + 9 college office models (ProgrammeEnrolment, AdmissionRound, CapAllotment, CollegeApplication, ScholarshipClaim, NoDuesClearance, CollegeOfficeSettings, LibraryEResource, HostelSquadRound; 4 Oct 2026), counted with every model then in the schema; + 17 placement models (Company, CompanyRecruiter, Requirement not tenant-scoped; 14 tenant-scoped; 4 Oct 2026), counted with the academics and office models then in the schema; + 23 college exam cell models (4 Oct 2026); 184 + StudentConsent, RecruiterProfile (college foundation, 4 Oct 2026); 139 + AlumniProfile, AlumniNote (alumni module, 3 Oct 2026) + 16 library and hostel models (LibrarySettings, LibraryTitle, LibraryCopy, LibraryMember, LibraryIssue, LibraryReservation, LibraryFine, Hostel, HostelRoom, HostelAllotment, HostelLeave, HostelRollCall, HostelRollCallEntry, MessMenu, MessAttendance, HostelVisitor) + 10 transport models (TransportRoute, TransportStop, Bus, BusAssignment, TransportAllotment, Trip, TripPosition, TripBoarding, TransportAlertPref, TransportConsent) + 17 inventory and payroll models (InventoryCategory, Vendor, InventoryItem, InventoryStock, StockMovement, Asset, AssetEvent, PurchaseRecord, InventoryRequest, PayrollSettings, SalaryStructure, SalaryComponent, StaffSalary, PayrollRun, Payslip, PayrollExport, StaffAdvance)
   });
 });
 

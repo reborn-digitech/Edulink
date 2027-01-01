@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { schoolZone } from "@/lib/school-zone";
 import { requireRole } from "@/lib/tenancy";
 import { institutionKindOf, isModuleOn } from "@/lib/modules";
 import { isCollegeKind } from "@/lib/institution";
@@ -29,11 +30,12 @@ export async function generateMetadata(): Promise<Metadata> {
  */
 export default async function AfterPage({ searchParams }: { searchParams: Promise<{ ok?: string; error?: string; q?: string }> }) {
   const ctx = await requireRole("EXAM_CONTROLLER", "ADMIN", "PRINCIPAL");
-  const [t, locale, on, kind] = await Promise.all([getT(), getLocale(), isModuleOn(ctx.schoolId, "EXAMS"), institutionKindOf(ctx.schoolId)]);
+  const [t, locale, on, kind, zone] = await Promise.all([getT(), getLocale(), isModuleOn(ctx.schoolId, "EXAMS"), institutionKindOf(ctx.schoolId), schoolZone(ctx.schoolId)]);
   if (!on) return <CellOff t={t} college={isCollegeKind(kind)} />;
   const { ok, error, q } = await searchParams;
   // `q` finds a student past the list's first 500 (TA-302).
   const a = await afterView(ctx, { q: typeof q === "string" ? q : undefined });
+  const finished = a.finishedPapers ?? [];
   const back = "/exam-cell/after";
   const decidedShown = a.revaluations.filter((r) => r.status !== "ASKED").length;
   const w = a.canWrite;
@@ -78,7 +80,7 @@ export default async function AfterPage({ searchParams }: { searchParams: Promis
                 {r.studentName} · {r.courseCode} · {t(REVAL_KIND_KEY[r.kind]!)} · {r.sessionName}
               </p>
               <p className="text-fg-muted">
-                {t("examCell.askedOn", { date: day(r.askedAt, locale) })} · {money(r.feePaise, locale)}
+                {t("examCell.askedOn", { date: day(r.askedAt, locale, zone) })} · {money(r.feePaise, locale)}
                 {r.demandStatus ? ` · ${t("examCell.demandStatus", { status: FEE_DEMAND_STATUS_KEY[r.demandStatus] ? t(FEE_DEMAND_STATUS_KEY[r.demandStatus]!) : r.demandStatus })}` : ""}
                 {r.outcome ? ` · ${t(REVAL_OUTCOME_KEY[r.outcome]!)}` : ""}
                 {r.outcome === "CHANGED" ? ` · ${marks(r.oldExternalMilli)} → ${marks(r.newExternalMilli)}` : ""}
@@ -157,11 +159,11 @@ export default async function AfterPage({ searchParams }: { searchParams: Promis
                 <a href={`/api/v1/exam-cell/documents/${d.id}/pdf`} className="font-medium text-accent-strong hover:underline">
                   {d.serial}
                 </a>{" "}
-                · {t(docKey(d))} · {d.studentName} · {day(d.issuedAt, locale)}
+                · {t(docKey(d))} · {d.studentName} · {day(d.issuedAt, locale, zone)}
                 {d.revokedAt ? (
                   <>
                     {" "}
-                    <Badge tone="danger">{t("examCell.revokedOn", { date: day(d.revokedAt, locale) })}</Badge>
+                    <Badge tone="danger">{t("examCell.revokedOn", { date: day(d.revokedAt, locale, zone) })}</Badge>
                   </>
                 ) : null}
               </p>
@@ -206,7 +208,7 @@ export default async function AfterPage({ searchParams }: { searchParams: Promis
                 <select name="kind" className={fieldClass()}>
                   <option value="GRADE_CARD">{t("examCell.docGradeCard")}</option>
                   <option value="TRANSCRIPT">{t("examCell.docTranscript")}</option>
-                  {a.autonomous ? <option value="DEGREE">{t("examCell.docDegree")}</option> : null}
+                  {a.autonomous ? <option value="DEGREE">{t(finished.length > 1 ? "examCell.docDegreeOrAward" : docKey({ kind: "DEGREE", ...(finished[0] === "CERTIFICATE" ? { noDegree: true as const } : {}) }))}</option> : null}
                 </select>
               </Labelled>
               <Labelled label={t("examCell.cardTerm")}>

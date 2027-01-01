@@ -339,7 +339,7 @@ describe("STAFF-05: the two records of a teacher that differ are named where a r
     `${who.Bina!.name}: the joining day is ${on("2015-06-01")} in the staff record and ${on("2015-07-01")} in the faculty record.`,
     `${who.Chitra!.name}: the designation is "${words("iqac.designation.ASSISTANT_PROFESSOR")}" in the staff record and "${words("iqac.designation.PROFESSOR")}" in the faculty record.`,
   ];
-  const links = () => ["Anil", "Bina", "Chitra"].map((n) => `/admin/faculty-records#faculty-${who[n]!.m}`);
+  const links = () => ["Anil", "Bina", "Chitra"].map((n) => `/admin/faculty-records?teacher=${who[n]!.m}#faculty-${who[n]!.m}`);
 
   it("on the faculty records and among the returns, for the office and the quality cell, a line each with both words and a link", async () => {
     for (const reader of [office, cell]) {

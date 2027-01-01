@@ -2,32 +2,34 @@ Roles: ACCOUNTS
 
 # The accounts desk's guide (college)
 
-This guide is for the accounts desk at a college, whose home is `/accounts` ("Accounts"). It covers what a college's desk does that a school's does not: fee structures by programme, year of study and category as the fee regulating authority approved them, a demand per term raised on every active student, concessions granted with their sanctioning authority (above the office's limit, the principal's to approve), the scholarship claims filed on the state portal and set against each student's ledger, the no-dues before an exam form or a leaving, and the seats awaiting their refund. The fee ledger, the Tally export, payroll and the stores are the same pages the school's office uses, and the school accounts guide describes them in full; this guide names them once. The menu holds "Accounts", "Fee structures", "Scholarships", "No-dues", then "Day to day" with "Messages", "Concessions" and "A student's account", and "Running things" with "Account", "Leave", "Staff attendance", "My letters", "Fee ledger", "Tally export", "Payroll", "Inventory and assets" and "Refunds other than the rule gives". No money moves here: the college's own bank and gateway hold it, and the platform records what was received.
+This guide is for the accounts desk at a college, whose home is `/accounts` ("Accounts"). It covers what a college's desk does that a school's does not: fee structures by programme, year of study and category as the fee regulating authority approved them, a demand per term raised on every active student, concessions granted with their sanctioning authority (above the office's limit, the principal's to approve), the scholarship claims filed on the state portal and set against each student's ledger, the no-dues before an exam form or a leaving, and the seats awaiting their refund. The fee ledger, the Tally export, payroll and the stores are the same pages the school's office uses, and the school accounts guide describes them in full; this guide names them once. The menu holds "Accounts", "Fee structures", "Scholarships", "No-dues", then "Day to day" with "Messages", "Concessions", "Money for the university" and "A student's account", and "Running things" with "Account", "Leave", "Staff attendance", "My letters", "Fee ledger", "Tally export", "Payroll", "Inventory and assets" and "Refunds other than the rule gives". No money moves here: the college's own bank and gateway hold it, and the platform records what was received.
 
 ## How do I read the college's money at a glance?
 
 Open `/accounts`. "The college's money for {year}, as its books show it. No money moves here: the college's own bank and gateway hold it."
 
-1. The four tiles: "Demanded", "Collected", "Outstanding" and "Owed by the state" (with "{n} concessions wait for the principal" when any do). Where fees hold a refundable deposit, a line under the tiles says how much of "Demanded" and "Collected" it is; the three-year table leaves it out.
-2. The button row opens each desk: "Fee structures", "Concessions", "Scholarships", "No-dues", "A student's account", "Fee ledger", "Payroll", "Purchases", "Fixed-asset register" and "Seats awaiting refund ({n})".
+1. The four tiles: "Demanded", "Collected", "Outstanding" and "Owed by the state" (with "{n} concessions wait for the principal" when any do). Where fees hold a refundable deposit, a line under the tiles says how much of "Demanded" and "Collected" it is, and another says the same of the university's money; the three-year table keeps both out of the fees.
+2. The button row opens each desk: "Fee structures", "Concessions", "Scholarships", "No-dues", "A student's account", "Money for the university", "Year's accounts by head", "Yearly fee proposal", "Fee ledger", "Payroll", "Purchases", "Fixed-asset register" and "Seats awaiting refund ({n})".
 3. "Collection against demand" is by programme and term for this academic year; until structures are published and demands raised it says "No demands yet".
 4. "Defaulters" lists who is overdue with the amount, less any scholarship still awaited, and "Oldest due date"; a name opens their account. It shows the twenty who owe most and says how many there are; the downloaded sheet has everyone.
 5. "Scholarship receivable by age" is what the state still owes on claims applied for or sanctioned, in bands up to 30, 90 and 180 days and over.
-6. "Income and expense" counts "Fees paid by families", "Scholarships paid to the college" (two parts that add up, each by the day the money came), purchases and salaries with the employer's share, this academic year. A caution deposit is the student's money, so it is in none of these: "Refundable deposits received" and "Refundable deposits given back" stand on their own.
+6. "Income and expense" counts "Fees paid by families", "Scholarships paid to the college" (two parts that add up, each by the day the money came), purchases and salaries with the employer's share, this academic year. A caution deposit is the student's money, so it is in none of these: "Refundable deposits received" and "Refundable deposits given back" stand on their own. So do "Collected for the university (₹)" and "Paid on to the university (₹)": they are neither the college's income nor its spending.
 
-"The auditor's schedules" download each as a sheet: "Collection against demand", "Defaulters", "Scholarship receivable", "Income and expense", the "Three-year finance table" (for the college's own reading: the expenditure in the NAAC papers is typed by the quality cell from the audited accounts, not taken from here; the deposits stand in columns of their own; library spend is added up from the bills' heads and reads "Not recorded" for a year with no head on any bill, with "Purchases with no head" beside it) and "Refundable deposits".
+"The auditor's schedules" download each as a sheet: "Collection against demand", "Defaulters", "Scholarship receivable", "Income and expense", the "Three-year finance table" (for the college's own reading: it goes by academic year; the audited amounts go by April to March at `/accounts/year`, and the NAAC papers use those that the quality cell saves; the deposits and the university's money stand in columns of their own; library spend is added up from the bills' heads and reads "Not recorded" for a year with no head on any bill, with "Purchases with no head" beside it) and "Refundable deposits".
 
 ## How do I add a fee structure?
 
 Open `/accounts/structures` ("Fee structures"): "Fees for {year} by programme, year of study and fee group, as the fee regulating authority approved them." The college needs fee heads and programmes first ("Add fee heads and programmes first."); the office makes them.
 
-1. Under "Add a structure" ("Published as soon as it is saved: an approved fee is not a draft."), choose the "Programme", the "Year of study" and the "Fee group" ("Open", "SC", "ST", "OBC", "VJ/NT", "SBC", "EWS", "NRI", "Institute quota" or "Management quota").
-2. Give the "Approval reference" as the authority's order gives it, and a "Name".
+1. Under "Add a structure" ("Published as soon as it is saved: an approved fee is not a draft. One above the approved amount waits for the principal's reason."), choose the "Programme", the "Year of study" and the "Fee group" ("Open", "SC", "ST", "OBC", "VJ/NT", "SBC", "EWS", "NRI", "Institute quota" or "Management quota").
+2. Give the "Approval reference" as the authority's order gives it, then from the same order "Approved for one year: tuition and development (₹)", "Day of the order" and "Last session the order covers", and a "Name". If the amount is left empty the structure is published and the page warns that nothing was compared.
 3. Under "Term 1" (and "Term 2" if the year has two), set the "Term" label ("Odd semester", "Even semester"), "Due on", and the amount against each fee head.
 4. Set the late-fee slabs: "Late fee 1: after days" and "Late fee 1: amount (₹)", and a second if there is one.
 5. Press "Save and publish".
 
-"This year's structures" lists each with its terms, totals and how many students are on it. A programme, year and fee group may have one structure a year. The principal reads this page; the desk and the office write it.
+"This year's structures" lists each with its terms, totals and how many students are on it. A programme, year and fee group may have one structure a year. The desk and the office write this page; the principal reads it and writes only the reason below.
+
+The tuition and development of all the terms together are compared with the approved amount. Hostel, mess, transport, refundable deposits, the university's money and every other fee head are left out. A structure above the amount is saved but not published: it waits under "Fees above the approved amount" and the principal is told. Either the principal writes why, which publishes it, or you press "Open it to lower the amounts", or you correct an amount typed wrongly with "Correct the order". A fee head typed with the wrong kind can be corrected at `/admin/fees/heads`; where that brings a structure within its amount, the principal is told and the log keeps both kinds. One you lowered still has to be published: the list says "Not published, so no student is on it." with "Open it to publish". A structure of another year that is above its order is listed there too, under its year's name. For a structure made earlier, press "Type the approved amount" in the list; one that is already published stays so, and the principal is asked for a reason if it is above. An order whose last session is over is marked in the list.
 
 ## How do I raise the year's demands?
 
@@ -74,6 +76,43 @@ Only the accounts line is yours: the librarian clears the library's, the warden 
 
 Open `/accounts/students` and look up the student. "Leaving the college" says "The leaving clearance is still open. Each desk must clear its line first." until every desk has cleared, with "No-dues" opening the student's leaving lines. Once it reads "Every desk has cleared.", the office (not the desk) records the leaving with "Left on", the "Reason" ("Completed the programme", "Transferred" or "Left"), the conduct, where the student went, a line for the next college and "Caution deposit returned: bank reference", and presses "Record the leaving"; the message gives the caution deposit still to be returned. The reference is typed there only if the bank has already paid it. The desk clears its line and reads the rest.
 
+## How do I keep the university's money apart, and note what was paid on?
+
+First mark the fees: open `/admin/fees/heads`, press the head (the university's yearly share, its examination or enrolment fee) and choose the "Kind" "The university's money". From then on what families pay under it is not the college's income, and earlier years' money under the same head is taken out of the income too.
+
+1. Open `/accounts/university` ("Money for the university") and pick the "Academic year". The table shows for each head what was asked, of how many students, what is collected, what was paid on and what is "Still to be paid on". What is collected is what the receipts gave the fee: a part payment counts in the share the fee has in the term, and a concession given later moves nothing that was paid before it. A fee that was cancelled or let go is asked no more; what was paid on it still counts, and so does the university's share of the money kept when a seat was given up.
+2. After the college's bank has paid the university, fill "Note a payment to the university": the fee head, the amount, for how many students, the day and the bank reference. Nothing is paid here. A day to come, or one more than a year before the academic year begins, is refused.
+3. A payment noted wrongly is never changed: press "Take it back" beside it, write the reason, and note the right one. The first stays in the list, struck through.
+
+In the file for Tally this money stands in a ledger of its own, "University dues - " and the head's name, which your accountant keeps under Current Liabilities, and each payment noted here is a payment voucher against it. A payment you take back after its month's file was made is entered the other way in the file of the month you took it back. Mark the university's heads before the first file goes to the accountant: a head marked later, or unmarked, changes the files of earlier months when they are downloaded again. When a fee is given back, the university's part of it is taken off its ledger and the rest stands under "Fee refunds"; of a seat given up the deposit goes back first, so a deposit returned alone takes nothing from the university.
+
+The college office and the principal read this page. The office notes a payment only where nobody holds the accounts desk.
+
+## How do I type the year's audited accounts by head?
+
+Accreditation, ranking and the fee authority each ask what the college earned and spent by head. Open `/accounts/year` ("Year's accounts by head"). It goes by the financial year, April to March, and only a year that is over can be typed. The vouchers and the balance sheet stay in Tally.
+
+1. Pick the "Financial year". Type the audited amount against each head, income first and then spending, running and capital apart, with a note if one is needed. Type 0 where the college had nothing: an empty box means it is not typed, and the sums that need it wait.
+2. The line under a box, "Recorded here", is what the fees, the payroll or the bills in the platform add up to for the same months. It is a help to check against and is never saved. A bill counts by the head on its lines; bills with no head are named at the top.
+3. Under "The auditor", give the name, the day on the report and the paper, and press "Save what was typed". You can save part of a year and go on later. An amount typed wrongly is typed again.
+4. The tiles at the top show the three amounts accreditation asks for: spending without salaries, infrastructure and maintenance. Once the auditor's day is typed the quality cell can take them into its own form; it is not changed by itself.
+
+"Every typed year as a sheet" downloads all the years side by side. The office, the principal and the quality cell read this page; the office types it only where nobody holds the accounts desk. If somebody else changed the same head after you opened the page, your save is refused at that box.
+
+## How do I prepare the yearly fee proposal and follow it to its order?
+
+Open `/accounts/fee-proposal` ("Yearly fee proposal"). It is for the fee of one session, asked for the year before. For an unaided engineering, management or architecture college in Maharashtra the page shows the last day (31 October), the last day with good cause and on paying costs (31 December) and what follows if sessions are missed. Any other college notes there what it sent and what was ordered. Nothing is sent from here, and the authority's own form was not checked: compare every figure with the form on its portal.
+
+1. Pick the "Session the fee is for" and press "Start the proposal for {session}". Start earlier sessions too if you know them: one that is started and has no day of sending counts as missed, one that is not started counts as not known.
+2. "Fee by course": the amount asked for a year of tuition and development, for each course and year of study.
+3. "Cost sheet": tick "Fill the empty boxes from the year's accounts" to take the heads typed at `/accounts/year`, and type the lines the authority asks for by themselves, such as gratuity, insurance and depreciation.
+4. "Students by course and admission": six sessions. Tick "Take the count of the records for the courses left empty" and type the earlier sessions from the college's own registers. "Working paper (PDF)" then prints all of it.
+5. After it is sent on the portal, type the day and the number under "Sending it". What was asked then stands as it was sent; empty the day to correct it. If it was sent after the last day even with good cause, the page tells you to ask the authority whether it took the proposal.
+6. Under "The authority's orders" type the day of each order and attach it, and type the approved amounts under "Fee by course". The principal is told of the final order and of the last day to ask for a review, 15 days on.
+7. Give the "Number of the final order" and press "Write the order on these structures": the approved amount, day and number go on that session's fee structures. The fee charged is not changed; a structure above the order goes to the principal for a reason.
+
+You and the office are reminded when the time to send it opens and again in its last 14 days, until the day of sending is typed. The office and the principal read this page; the office types it only where nobody holds the accounts desk.
+
 ## How do I see which deposits are owed back, and record a return?
 
 Open `/accounts/deposits` ("Refundable deposits"). "Deposits by year" gives, for each year in which a caution deposit was charged, what was paid and where it stands: "Held" for students who are here, "Due to leavers", "Not claimed" (still not given back 90 days after the leaving), "Given back" and "Kept for dues" (what the student still owed at the leaving). Press an amount to see the students behind it; the page opens on those to whom a deposit is still to be given back, and "Refundable deposits" at the top downloads everyone as a sheet.
@@ -103,6 +142,12 @@ At a college, a council, the university or a visiting team asks things of the co
 3. Press "Save my reply". You can change it until the office has sent it.
 
 The office sends your reply and marks the day; you send nothing to the council yourself. When the office names another person, or the point is closed, it leaves your page. In the Shalaghar app on your phone the same points are under "More", "Points I answer"; there "Attach" takes a PDF, or a photograph you have already taken.
+
+## How do I decide students' complaints as a member of the grievance committee?
+
+The office adds you with a last day, and the principal confirms you. From then until your last day "Students' complaints" at `/iqac/grievances/committee` is in your menu, on the web and in the app. It lists the students' complaints but those of harassment and ragging. One that is about you is never listed, nor one whose student has not said yet whom it is about; where the student kept their name back you read "Name withheld".
+
+On a complaint you read the student's words and papers and the college's comments, which are due within fifteen days. Three days before the day of the decision, and once more when it is past, the members who can decide it are told. You can press "Ask the student a question" or "Fix a hearing", which tells the student, the office and the other members of the day. After the hearing use "Enter a hearing that was held" and tick the members who sat. "Make the committee's report" then decides the complaint, within fifteen working days of its filing; it needs at least three members who sat, a student member not counted. While fewer than three can sit on a complaint, the office and the principal decide it and the page tells you so. The student reads the report at once and may appeal within fifteen days. If the student has left the college, send them a copy and then use "Enter that the student has a copy".
 
 ## What does a seat on the Internal Complaints Committee or the anti-ragging committee open?
 

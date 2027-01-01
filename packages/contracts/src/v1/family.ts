@@ -2,10 +2,11 @@ import { z } from "zod";
 import { clockHHMM } from "./calendar-keys";
 import { ownBirthdateLockSchema } from "./own-birthdate";
 import { cardExtrasSchema } from "./report-cards";
-import { courseAttendanceSchema, LECTURE_MARKS, timetableCellSchema } from "./academics";
+import { classKindFields, classKindSchema, courseAttendanceSchema, LECTURE_MARKS, timetableCellSchema } from "./academics";
 import { quizBoardSchema } from "./quiz-board"; // quiz-board (11 Oct 2026)
 import { collegeTermSchema, practiceKindSchema, practiceSectionSchema, quizAudienceSchema } from "./college-practice"; // college-content (12 Oct 2026)
 import { streamSchema } from "./streams"; // college-content (12 Oct 2026)
+import { undertakingAskSchema } from "./ragging-undertakings";
 
 /**
  * family: the pupil's and the guardian's pages as JSON — what each page
@@ -77,7 +78,10 @@ const lessonSchema = z.object({
 export const collegeDaySchema = z.object({
   /** The term today falls in; null between terms. */
   termName: z.string().nullable(),
-  lectures: z.array(timetableCellSchema.extend({ mark: z.enum(LECTURE_MARKS).nullable() })),
+  /** An extra class of today is among them, its `slotId` and `periodId` being the class's own id; what kind `kind` does not know is read by `exactKindOf`. */
+  lectures: z.array(timetableCellSchema.extend({ mark: z.enum(LECTURE_MARKS).nullable(), ...classKindFields })),
+  /** The extra classes and the classes not held of the coming two weeks, and today's not held; absent from an older server. */
+  changes: z.array(z.object({ lectureId: cuid, dateKey, startMinute: z.number().int(), endMinute: z.number().int(), courseCode: z.string(), courseName: z.string(), classKind: classKindSchema, roomName: z.string().nullable(), held: z.boolean() })).optional(),
   attendance: z.array(courseAttendanceSchema),
   /** The student's next paper once they may read the timetable (a hall ticket or a seat, or the session has begun); the day and time are the college's. */
   nextExam: z.object({ courseCode: z.string(), courseName: z.string(), sessionName: z.string(), dateKey, startMinute: z.number().int(), roomName: z.string().nullable() }).nullable(),
@@ -189,6 +193,8 @@ export const familyStudentOverviewSchema = z.object({
   examMarks: z.array(examMarksSchema),
   /** At a college; absent at a school. */
   college: collegeDaySchema.optional(),
+  /** This year's undertaking against ragging, while something of it is missing. */
+  undertakings: z.array(undertakingAskSchema).optional(),
 });
 
 const studentWorkItemSchema = z.object({
@@ -427,6 +433,8 @@ export const familyParentOverviewSchema = z.object({
   college: collegeDaySchema.optional(),
   /** An adult student at a college: what they share with this guardian (STUDENT_CONSENT_GRANTS), empty for nothing. Absent where no consent is asked. */
   shares: z.array(z.string()).optional(),
+  /** Each child at a college, not only this one, for whom the guardian's undertaking against ragging of this year is missing, where the guardian may see it. */
+  undertakings: z.array(undertakingAskSchema).optional(),
 });
 
 /** GET /api/v1/family/attendance?childId=&month= — one month, any month up to this one. */
@@ -553,7 +561,8 @@ const quietHoursSaveSchema = z.object({ start: clockHHMM, end: clockHHMM }).null
 export const familySettingsSchema = z.object({
   channels: z.object({ push: z.boolean(), email: z.boolean(), sms: z.boolean().optional(), whatsapp: z.boolean().optional() }),
   quietHours: quietHoursSchema,
-  children: z.array(familyChildSchema),
+  /** `ownCopyOnly`: 18 or over at a college, so only they take a copy of their data, and the guardian is offered none. */
+  children: z.array(familyChildSchema.extend({ ownCopyOnly: z.boolean().optional() })),
 });
 
 /** POST /api/v1/family/settings — the notifications section of the preferences. */
@@ -712,7 +721,8 @@ export const familyExploreSchema = z.object({
 /**
  * GET /api/v1/family/export — the document itself, sent as a JSON attachment (no envelope): its fixed head, then one
  * key per name in `sections` (profile, record, attendance, marks, reportCards, assignments, remarks, conversations,
- * consents, sessions; for a guardian also health, incidents and fees), each the shape its own page reads, or
+ * consents, sessions; for a guardian also health, incidents and fees; at a college also lectures, examResults,
+ * scholarships, placement, hostel, library, eResources, committees, dataRequests, and for the student grievances and mentoring), each the shape its own page reads, or
  * `{ unavailable: true }` where that page refuses the reader today. QA-56: the catalog said `{ ok: true }`.
  */
 export const familyExportDocumentSchema = z

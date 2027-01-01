@@ -1,7 +1,8 @@
 import "server-only";
 import type { ExamDocumentCheck } from "@edulink/contracts";
 import { db } from "./db";
-import { forJoinCode } from "./tenant-context";
+import { forJoinCode, forSchool } from "./tenant-context";
+import { schoolZone } from "./school-zone";
 import { readJson } from "./json";
 
 /**
@@ -25,7 +26,7 @@ export async function examDocumentByCode(code: string): Promise<ExamDocumentChec
   const clean = code.trim().toUpperCase();
   if (!EXAM_CODE_SHAPE.test(clean)) return null;
   const doc = await forJoinCode(clean, () =>
-    db.examDocument.findUnique({ where: { code: clean }, select: { kind: true, serial: true, dataJson: true, issuedAt: true, revokedAt: true } }),
+    db.examDocument.findUnique({ where: { code: clean }, select: { schoolId: true, kind: true, serial: true, dataJson: true, issuedAt: true, revokedAt: true } }),
   );
   if (!doc) return null;
   const data = readJson<{ college?: { name?: string } }>(doc.dataJson, {});
@@ -36,6 +37,7 @@ export async function examDocumentByCode(code: string): Promise<ExamDocumentChec
     schoolName: data.college?.name ?? null,
     issuedAt: doc.issuedAt.toISOString(),
     revokedAt: doc.revokedAt?.toISOString() ?? null,
+    timeZone: await forSchool(doc.schoolId, () => schoolZone(doc.schoolId)),
     ...(noDegreeOn(doc) ? { noDegree: true as const } : {}),
   };
 }

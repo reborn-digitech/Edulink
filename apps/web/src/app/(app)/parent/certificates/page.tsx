@@ -14,6 +14,7 @@ import { CertificateRequestList } from "@/components/certificates/request-list";
 import { RecordLink } from "@/components/certificates/record-link";
 import { ChildSwitcher } from "../child-switcher";
 import { getT } from "@/lib/i18n/server";
+import { placeZone } from "@/lib/school-zone";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
@@ -31,9 +32,12 @@ export default async function ParentCertificatesPage({ searchParams }: { searchP
   const { child: requested } = await searchParams;
   // The children with what each lets the guardian see, opening on one the guardian may read (DS-1, 10 Oct 2026).
   const [children, { items }] = await Promise.all([familyChildren(session.user.id), familyCertificates(session)]);
+  // Each child's papers by the clock of the school that child is at.
+  const zones = new Map(await Promise.all(children.map(async (c) => [c.studentMembershipId, await placeZone(c.studentMembershipId)] as const)));
   const chosen = pickChild(children, requested) ?? children[0]!;
   const selectedId = chosen.studentMembershipId;
   const selected = chosen;
+  const zone = await placeZone(selectedId);
   // An adult's papers are their own to ask for (campaign S-2): the page says so instead of vanishing.
   const access = await childAccess(session.user.id, selectedId);
   if (access.refused) {
@@ -48,7 +52,7 @@ export default async function ParentCertificatesPage({ searchParams }: { searchP
           <Card>
             <CardHeader icon={<CertificateIcon weight="duotone" className="size-5" />} title={t("certificates.title")} />
             <CardBody>
-              <FamilyCertificateList items={items} showPupil={children.length > 1} from="/parent/certificates" />
+              <FamilyCertificateList items={items} zone={zone} zones={zones} showPupil={children.length > 1} from="/parent/certificates" />
             </CardBody>
           </Card>
         ) : null}
@@ -71,7 +75,7 @@ export default async function ParentCertificatesPage({ searchParams }: { searchP
       <Card>
         <CardHeader icon={<CertificateIcon weight="duotone" className="size-5" />} title={t("certificates.title")} />
         <CardBody>
-          <FamilyCertificateList items={items} showPupil={children.length > 1} from="/parent/certificates" />
+          <FamilyCertificateList items={items} zone={zone} zones={zones} showPupil={children.length > 1} from="/parent/certificates" />
         </CardBody>
       </Card>
 
@@ -87,7 +91,7 @@ export default async function ParentCertificatesPage({ searchParams }: { searchP
       <Card>
         <CardHeader icon={<EnvelopeOpenIcon weight="duotone" className="size-5" />} title={t("certificateRequests.mine")} description={selected?.name} />
         <CardBody>
-          <CertificateRequestList items={requests.items} from={from} />
+          <CertificateRequestList items={requests.items} zone={zone} from={from} />
         </CardBody>
       </Card>
     </div>

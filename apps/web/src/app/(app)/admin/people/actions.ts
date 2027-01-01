@@ -116,13 +116,13 @@ export async function recordStaffLeavingAction(membershipId: string, input: { la
   }
 }
 
-export async function undoLeaving(membershipId: string): Promise<Result> {
+export async function undoLeaving(membershipId: string): Promise<Result & { guideGone?: true }> {
   try {
     const ctx = await requireApiRole("ADMIN");
     const result = await undoDeparture(ctx, membershipId);
     if (!result.ok) return { ok: false, errorKey: result.errorKey };
     revalidatePath("/admin/people");
-    return { ok: true };
+    return { ok: true, ...(result.guideGone ? { guideGone: true } : {}) };
   } catch (error) {
     return failure(error);
   }

@@ -19,9 +19,9 @@ import { ActionForm } from "@/components/ui/action-form";
  */
 
 const signed = (x: number | null) => (x === null ? "—" : `${x > 0 ? "+" : ""}${Number.isInteger(x) ? x : x.toFixed(2)}`);
-const when = (iso: string, locale: string) => new Intl.DateTimeFormat(locale === "en" ? "en-IN" : `${locale}-IN`, { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" }).format(new Date(iso));
+const when = (iso: string, locale: string, zone: string) => new Intl.DateTimeFormat(locale === "en" ? "en-IN" : `${locale}-IN`, { day: "numeric", month: "short", year: "numeric", timeZone: zone }).format(new Date(iso));
 
-export function ScenarioPanel({ t, locale, list, base, back, compare }: { t: Translate; locale: string; list: Scenarios; base: string; back: string; compare: ScenarioCompare | null }) {
+export function ScenarioPanel({ t, locale, zone, list, base, back, compare }: { t: Translate; locale: string; zone: string; list: Scenarios; base: string; back: string; compare: ScenarioCompare | null }) {
   // Only beside one on the Board's present format does a former one need its name; a course's page lists both.
   const present = new URLSearchParams(base).has("programmeId") || list.items.some((s) => s.format);
   const link = (extra: Record<string, string>) => {
@@ -56,7 +56,7 @@ export function ScenarioPanel({ t, locale, list, base, back, compare }: { t: Tra
                       <Badge tone={s.delta > 0 ? "ok" : s.delta < 0 ? "warn" : "neutral"}>{signed(s.delta)}</Badge>
                     </span>
                   </div>
-                  <p className="text-fg-muted">{t("insights.simScenarioLine", { result: s.result.toFixed(2), today: s.today.toFixed(2), delta: signed(s.delta), by: s.by || "—", at: when(s.at, locale) })}</p>
+                  <p className="text-fg-muted">{t("insights.simScenarioLine", { result: s.result.toFixed(2), today: s.today.toFixed(2), delta: signed(s.delta), by: s.by || "—", at: when(s.at, locale, zone) })}</p>
                   <div className="flex flex-wrap gap-2">
                     <Button asChild size="sm" variant="secondary">
                       <Link href={link({ load: s.id })}>{t("insights.simLoad")}</Link>

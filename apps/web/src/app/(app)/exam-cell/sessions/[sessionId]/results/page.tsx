@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { schoolZone } from "@/lib/school-zone";
 import { requireRole } from "@/lib/tenancy";
 import { institutionKindOf, isModuleOn } from "@/lib/modules";
 import { isCollegeKind } from "@/lib/institution";
@@ -35,7 +36,7 @@ export async function generateMetadata(): Promise<Metadata> {
  */
 export default async function ResultsPage({ params, searchParams }: { params: Promise<{ sessionId: string }>; searchParams: Promise<{ run?: string; missed?: string; differences?: string; ok?: string; error?: string }> }) {
   const ctx = await requireRole("EXAM_CONTROLLER", "ADMIN", "PRINCIPAL");
-  const [t, locale, on, kind] = await Promise.all([getT(), getLocale(), isModuleOn(ctx.schoolId, "EXAMS"), institutionKindOf(ctx.schoolId)]);
+  const [t, locale, on, kind, zone] = await Promise.all([getT(), getLocale(), isModuleOn(ctx.schoolId, "EXAMS"), institutionKindOf(ctx.schoolId), schoolZone(ctx.schoolId)]);
   if (!on) return <CellOff t={t} college={isCollegeKind(kind)} />;
   const { sessionId } = await params;
   const { run, missed: missedPage, differences, ok, error } = await searchParams;
@@ -71,7 +72,7 @@ export default async function ResultsPage({ params, searchParams }: { params: Pr
                 {t("examCell.runNumber", { number: r.number })}
               </Link>
               <span className="order-last w-full min-w-0 break-words text-fg-muted sm:order-none sm:w-auto sm:flex-1">
-                {when(r.computedAt, locale)} · {t("examCell.runSummarySat", { appeared: r.appeared ?? r.students, students: r.students, passed: r.passed, atkt: r.atkt, failed: r.failed, rate: r.passRatePercent })}
+                {when(r.computedAt, locale, zone)} · {t("examCell.runSummarySat", { appeared: r.appeared ?? r.students, students: r.students, passed: r.passed, atkt: r.atkt, failed: r.failed, rate: r.passRatePercent })}
                 {r.reason ? ` · ${r.reason}` : ""}
               </span>
               {/* At most half the row: a draft's sentence, or why it was not published, wraps here and leaves the run its room. */}
@@ -135,7 +136,7 @@ export default async function ResultsPage({ params, searchParams }: { params: Pr
       ) : null}
       <DifferencesCard t={t} found={differing} href={(n) => `${back}?${results.run ? `run=${results.run.id}&` : ""}differences=${n}#differences`} />
       {days ? <ResultDaysCard t={t} sessionId={s.id} days={days} canWrite={s.canWrite} back={back} /> : null}
-      <WithheldCard t={t} locale={locale} session={s} held={held} back={back} />
+      <WithheldCard t={t} locale={locale} zone={zone} session={s} held={held} back={back} />
       {missed ? <MissedPapersCard t={t} sessionId={s.id} missed={missed} back={back} /> : null}
       {results.run && results.heldBack ? <p className="text-sm text-fg-muted">{t("examCell.heldInRun", { number: results.run.number, names: results.heldBack.map((h) => [h.name, h.code].filter(Boolean).join(" · ")).join(", ") })}</p> : null}
       {results.rows.map((r) => (

@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { TextAreaField } from "@/components/ui/field";
 import { useToast } from "@/components/ui/toast";
+import { PLATFORM_ZONE } from "@/lib/competition-forms";
 import { useLocale, useT } from "@/lib/i18n";
 import { platformRestoreAction, platformTakedownAction } from "../content-actions";
 
@@ -33,7 +34,7 @@ export function ModerationCard({ item }: { item: Item }) {
   const [confirming, setConfirming] = useState(false);
   const [reason, setReason] = useState("");
   const [pending, startTransition] = useTransition();
-  const when = (iso: string) => new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", year: "numeric" }).format(new Date(iso));
+  const when = (iso: string) => new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", year: "numeric", timeZone: PLATFORM_ZONE }).format(new Date(iso));
 
   function takeDown() {
     startTransition(async () => {

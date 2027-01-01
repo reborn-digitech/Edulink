@@ -5,6 +5,7 @@ import type { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { ActionForm } from "@/components/ui/action-form";
 import { CheckboxField, DateField, SelectField, TextAreaField, TextField } from "@/components/ui/field";
+import { FileField } from "@/components/ui/file-field";
 import type { Translate } from "@/lib/i18n/dictionary";
 import type { Locale } from "@/lib/i18n/locales";
 import { addActivityAction, updateActivityAction } from "@/app/(app)/iqac/actions";
@@ -166,7 +167,7 @@ export function ActivityForm({ t, back, a, staff, agreements }: { t: Translate; 
           </SelectField>
         </>
       ) : null}
-      <TextField name="file" type="file" label={t("iqac.fileField")} hint={a?.fileId ? t("iqac.activityDetail.keepFile") : undefined} accept="application/pdf,image/*" />
+      <FileField name="file" label={t("iqac.fileField")} hint={a?.fileId ? t("iqac.activityDetail.keepFile") : undefined} accept="application/pdf,image/*" />
       {a?.fileId ? <CheckboxField name="dropFile" label={t("iqac.activityDetail.dropFile")} className="self-end sm:col-span-2" /> : null}
       <ActivityMoreFields t={t} detail={a?.detail} />
       <div className="flex flex-wrap gap-2 sm:col-span-3">

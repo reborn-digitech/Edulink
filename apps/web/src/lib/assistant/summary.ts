@@ -97,11 +97,14 @@ export function readableDay(key: string): string {
   return `${Number(m[3])} ${MONTH_NAMES[Number(m[2]) - 1] ?? m[2]} ${m[1]}`;
 }
 
-/** An instant as its day in India (the product's zone for now): "11 October 2026". */
-export function readableInstant(iso: string): string {
+/** Where a caller names no zone (QuestionHints.zone). */
+const INDIA = "Asia/Kolkata";
+
+/** An instant as its day where the school is: "11 October 2026". */
+export function readableInstant(iso: string, zone: string = INDIA): string {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return iso;
-  return readableDay(d.toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" }));
+  return readableDay(d.toLocaleDateString("en-CA", { timeZone: zone }));
 }
 
 const ISO_INSTANT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/;
@@ -112,7 +115,7 @@ function rupees(paise: number): string {
 }
 
 /** One field as the model reads it: its key and its value, or null to leave it out. */
-function field(key: string, value: unknown): [string, string] | null {
+function field(key: string, value: unknown, zone?: string): [string, string] | null {
   if (value === null || value === undefined || value === "") return null;
   if (typeof value === "number" && Number.isFinite(value)) {
     const paise = /^(.*?)(?:P|p)aise$/.exec(key);
@@ -125,7 +128,7 @@ function field(key: string, value: unknown): [string, string] | null {
   }
   if (typeof value === "boolean") return [key, value ? "yes" : "no"];
   if (typeof value === "string") {
-    if (ISO_INSTANT.test(value)) return [key, readableInstant(value)];
+    if (ISO_INSTANT.test(value)) return [key, readableInstant(value, zone)];
     if (ISO_DAY.test(value)) return [key, readableDay(value)];
     const flat = value.replace(/\s+/g, " ").trim();
     // A post's or a message's words are summed up, never quoted at length (the owner's rule).
@@ -155,13 +158,13 @@ function textOf(row: Obj): string {
     .join(" ");
 }
 
-/** A value's day in the product's zone (India), for the window: "2026-10-19", or null when it is no day. */
-function dayOf(value: unknown): string | null {
+/** A value's day in the school's zone, for the window: "2026-10-19", or null when it is no day. */
+function dayOf(value: unknown, zone: string = INDIA): string | null {
   if (typeof value !== "string") return null;
   if (ISO_DAY.test(value)) return value;
   if (!ISO_INSTANT.test(value)) return null;
   const d = new Date(value);
-  return Number.isNaN(d.getTime()) ? null : d.toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
+  return Number.isNaN(d.getTime()) ? null : d.toLocaleDateString("en-CA", { timeZone: zone });
 }
 
 /** Does any of the row's own days fall in the question's window (Vidura pass 2)? */
@@ -169,7 +172,7 @@ export function rowInWindow(row: Obj, hints: QuestionHints): boolean {
   const w = hints.window;
   if (!w) return false;
   return Object.values(row).some((v) => {
-    const day = dayOf(v);
+    const day = dayOf(v, hints.zone);
     return day !== null && inWindow(day, w);
   });
 }
@@ -260,9 +263,13 @@ const TAKEN_OUT: readonly { door: RegExp; fields: readonly string[]; holding?: r
   // Why somebody was away, often an illness: for whoever marks the register, not for the model (the owner, 23 December 2026: "Close the private ones").
   { door: /^\/api\/v1\/(?:academics\/lectures\/\{lectureId\}|staff\/attendance\/register)$/, fields: ["absenceNote"] },
   { door: /^\/api\/v1\/(?:staff\/attendance\/(?:register|me)|office\/staff-attendance|family\/(?:attendance|overview|student\/overview))$/, fields: ["note"] },
+  // Who has not given the year's undertaking against ragging, and that a student lives in a hostel or in lodging: its own doors are closed whole.
+  { door: /^\/api\/v1\/family\/(?:student\/)?overview$/, fields: ["undertakings"] },
   { door: /^\/api\/v1\/family\/students\/\{membershipId\}\/absence-notes$/, fields: ["reason", "text"] },
   // Why leave was asked: its kind says "sick" as plainly as the words do.
   { door: /^\/api\/v1\/(?:admin\/(?:leave|calendar)|staff\/leave|hostel\/(?:leave|night|overview)|family\/hostel)$/, holding: ["applicantName", "fromAt"], fields: ["reason", "kind", "destination", "decisionNote"] },
+  // A sanctioned post: the category it is reserved for, and why it is vacant, which says of its last holder that they died.
+  { door: /^\/api\/v1\/staff\/posts(?:\/\{|$)/, fields: ["category", "vacantReason"] },
   // Why a shortage of attendance should be excused; and, on the page of a whole examination session, why a student was let sit all the same, and unfair means.
   { door: /^\/api\/v1\/academics\/(?:condonations|mine)$/, holding: ["ground"], fields: ["ground", "note", "decisionNote", "hasDocument"] },
   { door: /^\/api\/v1\/exam-cell\/sessions\/\{sessionId\}$/, fields: ["waiverReason", "malpractice"] },
@@ -272,6 +279,10 @@ const TAKEN_OUT: readonly { door: RegExp; fields: readonly string[]; holding?: r
   { door: /^\/api\/v1\/exam-cell\/(?:mine|after|sessions\/\{sessionId\}\/(?:results|missed-papers))$/, holding: ["released", "sessionName", "threshold"], fields: ["reason"] },
   // A student's national number, beside the credits that go to the credit bank under it.
   { door: /^\/api\/v1\/exam-cell\/after$/, fields: ["apaarId"] },
+  // Why a student's claim for activity points was refused or lowered, in the teacher's words.
+  { door: /^\/api\/v1\/(?:student|academics)\/points$/, fields: ["decisionNote"] },
+  // Why a class was not held, in the words of whoever recorded it: they may say why a teacher was away. That it was not is read.
+  { door: /^\/api\/v1\/academics\/(?:lectures(?:\/\{lectureId\})?|faculty-home)$/, fields: ["cancelReason"] },
   // Why an internal mark is corrected, and why that was refused: a student's illness on the day of the test as often as a slip of the pen.
   { door: /^\/api\/v1\/academics\/internal\/corrections$/, fields: ["reason", "decisionNote"] },
   // Why a person's access was paused, or an expert's pay.
@@ -291,11 +302,15 @@ const TAKEN_OUT: readonly { door: RegExp; fields: readonly string[]; holding?: r
   { door: /^\/api\/v1\/(?:placement\/internships|student\/placement|family\/placement)$/, holding: ["mode"], fields: ["note"] },
   // Why a paper was retracted, in the words of whoever wrote it: it may speak of misconduct. That it was, and when, is read.
   { door: /^\/api\/v1\/iqac\/research$/, fields: ["retractedReason"] },
+  // Why a teacher's degree or past post was sent back, in the words of whoever looked at the paper: it may doubt a certificate. That it was sent back is read.
+  { door: /^\/api\/v1\/iqac\/faculty-records\/history$/, fields: ["returnedReason"] },
+  // A teacher's number at a council or at AICTE, by which somebody else could pass for them. What it is and until when it holds is read.
+  { door: /^\/api\/v1\/iqac\/faculty-records\/credentials$/, fields: ["number"] },
   // Why a student has an outside mentor, in the words of whoever asked for one.
   { door: /^\/api\/v1\/shared\/mentoring$/, fields: ["purpose"] },
   // A notice's second line may be any of these: the words a leave was refused with, a mentor's message, why messages were paused, the last digits of a new bank account, which pupil may be struggling. Its title and its day are read, but for the titles that say such a thing themselves.
   { door: /^\/api\/v1\/shared\/notifications$/, fields: ["body"] },
-  { door: /^\/api\/v1\/shared\/notifications$/, titled: ["examCell.notifyMalpractice", "examCell.notifyUnfairWaits", "examCell.notifyUnfairWritten", "examCell.notifyUnfairHearingOff", "examCell.notifyUnfairNobody", "duties.examSquad.notifyFlagged", "iqac.notifyCaseTitle", "caseWork.notifyTitle", "iqac.notifyComplaintAppealed", "notifTitle.incidentIllness", "assistantService.counsellorTitle"], fields: ["title"] },
+  { door: /^\/api\/v1\/shared\/notifications$/, titled: ["examCell.notifyMalpractice", "examCell.notifyUnfairWaits", "examCell.notifyUnfairWritten", "examCell.notifyUnfairHearingOff", "examCell.notifyUnfairNoticeOff", "examCell.notifyUnfairNobody", "duties.examSquad.notifyFlagged", "iqac.notifyCaseTitle", "caseWork.notifyTitle", "iqac.notifyComplaintAppealed", "notifTitle.incidentIllness", "assistantService.counsellorTitle"], fields: ["title"] },
 ];
 
 /** Is this title that sentence of the dictionary, in any of its languages and whatever name stands in it? */
@@ -318,7 +333,7 @@ function withoutPrivate(value: unknown, rules: typeof TAKEN_OUT): unknown {
 
 type Line = { text: string; row: boolean; link?: Omit<RowLink, "n"> };
 
-function compactRow(row: Obj): string {
+function compactRow(row: Obj, zone?: string): string {
   const parts: string[] = [];
   for (const [k, v] of Object.entries(row)) {
     if (SKIP_KEY.test(k) || isPersonNameKey(k, row)) continue;
@@ -331,12 +346,12 @@ function compactRow(row: Obj): string {
     if (isObj(v)) {
       for (const [k2, v2] of Object.entries(v)) {
         if (SKIP_KEY.test(k2) || isPersonNameKey(k2, v) || isObj(v2) || Array.isArray(v2)) continue;
-        const f = field(k2, v2);
+        const f = field(k2, v2, zone);
         if (f) parts.push(`${k}.${f[0]}: ${f[1]}`);
       }
       continue;
     }
-    const f = field(k, v);
+    const f = field(k, v, zone);
     if (f) parts.push(`${f[0]}: ${f[1]}`);
   }
   return parts.join("; ");
@@ -371,7 +386,7 @@ function arrayLines(rows: unknown[], path: string, out: Line[], opts: WalkOpts, 
   const dateKeys = [...new Set(objs.flatMap((r) => Object.keys(r).filter((k) => typeof r[k] === "string" && (ISO_INSTANT.test(r[k] as string) || ISO_DAY.test(r[k] as string)))))];
   for (const k of dateKeys.slice(0, 2)) {
     const values = objs.map((r) => r[k]).filter((v): v is string => typeof v === "string").sort();
-    if (values.length > 1) facts.push(`${k} from ${field(k, values[0])![1]} to ${field(k, values.at(-1))![1]}`);
+    if (values.length > 1) facts.push(`${k} from ${field(k, values[0], opts.hints.zone)![1]} to ${field(k, values.at(-1), opts.hints.zone)![1]}`);
   }
   // Vidura pass 2: how many of the rows fall in the days the question asks about (counted by code, like the rest).
   if (opts.hints.window && dateKeys.length) {
@@ -400,7 +415,7 @@ function arrayLines(rows: unknown[], path: string, out: Line[], opts: WalkOpts, 
   const shown = opts.named?.has(path.split(".")[0]!) ? Math.max(opts.rowsPerArray, NAMED_ROWS) : opts.rowsPerArray;
   for (const { row } of ranked.slice(0, shown)) {
     const link = rule?.link(row) ?? undefined;
-    out.push({ text: `  - ${compactRow(row)}`, row: true, link });
+    out.push({ text: `  - ${compactRow(row, opts.hints.zone)}`, row: true, link });
     // A row with a list of its own the question is about (a report card's subjects): its lines too, one level down.
     if (depth < 2) {
       for (const [k, v] of Object.entries(row)) {
@@ -450,7 +465,7 @@ export function namedBlocks(data: unknown, question: string, words: string[]): s
 function walk(value: unknown, path: string, out: Line[], opts: WalkOpts, depth: number): void {
   if (Array.isArray(value)) return arrayLines(value, path || "rows", out, opts, depth);
   if (!isObj(value)) {
-    const f = field(path || "value", value);
+    const f = field(path || "value", value, opts.hints.zone);
     if (f) out.push({ text: `${f[0]}: ${f[1]}`, row: false });
     return;
   }
@@ -461,7 +476,7 @@ function walk(value: unknown, path: string, out: Line[], opts: WalkOpts, depth: 
     else if (isObj(v)) {
       if (depth < 4) walk(v, p, out, opts, depth + 1);
     } else {
-      const f = field(k, v);
+      const f = field(k, v, opts.hints.zone);
       if (f) out.push({ text: `${path ? `${path}.` : ""}${f[0]}: ${f[1]}`, row: false });
     }
   }

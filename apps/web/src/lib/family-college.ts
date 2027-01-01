@@ -2,12 +2,15 @@ import "server-only";
 import type { z } from "zod";
 import type { CollegeDay, CourseAttendance, StudentConsentGrant, academicsTimetableSchema } from "@edulink/contracts";
 import { db } from "./db";
-import { academicsCaller, currentTerm, namesOf, studentHours, termOn, timetableFor } from "./academics";
-import { attendanceRows } from "./academics-attendance";
+import { academicsCaller, currentTerm, divisionNames, namesOf, studentHours, termOn, timetableFor } from "./academics";
+import { attendanceRows, kindOf, LECTURE_SELECT } from "./academics-attendance";
+import { roomOfClass } from "./lecture-clash";
+import { teacherOfLecture } from "./lecture-teacher";
+import { holdsOn } from "./stream-records";
 import { courseOnly, familyAcademics } from "./academics-homes";
 import { papersToSit } from "./exam-cell";
 import { assertModuleOn, isModuleOn } from "./modules";
-import { dateKeyInZone, todayKey, weekdayOfKey } from "./dates";
+import { addDaysToKey, dateKeyInZone, todayKey, weekdayOfKey } from "./dates";
 import { schoolDayOn } from "./holidays";
 import { minuteOfDayIn } from "./staff-attendance";
 import { weekForStudent, type SlotView, type WeekGrid } from "./timetable";
@@ -73,14 +76,14 @@ async function lecturesOver(s: CollegeStudent, slotIds: string[], dateKeys: stri
   const rows = slotIds.length
     ? await db.lecture.findMany({
         where: { schoolId: s.schoolId, dateKey: { in: dateKeys }, slotId: { in: slotIds } },
-        select: { slotId: true, dateKey: true, cancelledAt: true, substituteMembershipId: true, facultyMembershipId: true, attendance: { where: { studentMembershipId: s.membershipId }, select: { status: true } } },
+        select: { slotId: true, dateKey: true, kind: true, cancelledAt: true, substituteMembershipId: true, facultyMembershipId: true, attendance: { where: { studentMembershipId: s.membershipId }, select: { status: true } } },
       })
     : [];
   const names = await namesOf(rows.flatMap((r) => [r.substituteMembershipId, r.facultyMembershipId]));
   return new Map(
     rows.map((r) => [
       `${r.slotId}|${r.dateKey}`,
-      { cancelled: r.cancelledAt !== null, substituteId: r.substituteMembershipId, substitute: r.substituteMembershipId ? (names.get(r.substituteMembershipId) ?? null) : null, teacher: r.facultyMembershipId ? (names.get(r.facultyMembershipId) ?? null) : null, mark: (r.attendance[0]?.status ?? null) as CollegeDay["lectures"][number]["mark"] },
+      { cancelled: r.cancelledAt !== null, taughtAs: r.kind, substituteId: r.substituteMembershipId, substitute: r.substituteMembershipId ? (names.get(r.substituteMembershipId) ?? null) : null, teacher: r.facultyMembershipId ? (names.get(r.facultyMembershipId) ?? null) : null, mark: (r.attendance[0]?.status ?? null) as CollegeDay["lectures"][number]["mark"] },
     ]),
   );
 }
@@ -108,21 +111,58 @@ async function nextExamOf(s: CollegeStudent): Promise<CollegeDay["nextExam"]> {
   return null;
 }
 
+/** How many days ahead a student's home names the classes added and the classes not held. */
+const CHANGES_AHEAD_DAYS = 14;
+
+/**
+ * The student's own classes that differ from the weekly grid (ACAD-14), from today on: those added by hand, which the
+ * grid never holds, and those recorded as not held. A class of a batch they are not in is not theirs. The reason a
+ * class is not held is the teachers' and is not read here.
+ */
+async function offTheGrid(s: CollegeStudent, from: string, to: string) {
+  const rows = await db.lecture.findMany({
+    where: { schoolId: s.schoolId, dateKey: { gte: from, lte: to }, offering: { registrations: { some: { studentMembershipId: s.membershipId, status: "REGISTERED" } } }, OR: [{ slotId: null, cancelledAt: null }, { cancelledAt: { not: null }, cancelReason: { not: null } }] },
+    select: { ...LECTURE_SELECT, cancelledAt: true, labBatch: { select: { name: true, members: { where: { studentMembershipId: s.membershipId }, select: { fromKey: true, untilKey: true } } } }, attendance: { where: { studentMembershipId: s.membershipId }, select: { status: true } } },
+    orderBy: [{ dateKey: "asc" }, { startMinute: "asc" }, { id: "asc" }],
+  });
+  const mine = rows.filter((l) => !l.labBatch || l.labBatch.members.some((x) => holdsOn(x, l.dateKey)));
+  const roomIds = [...new Set(mine.map(roomOfClass).filter((x): x is string => Boolean(x)))];
+  const [rooms, names, divisions] = await Promise.all([
+    roomIds.length ? db.room.findMany({ where: { id: { in: roomIds } }, select: { id: true, name: true } }) : [],
+    namesOf(mine.flatMap((l) => [l.substituteMembershipId, teacherOfLecture(l)])),
+    divisionNames(mine.map((l) => l.offering.divisionId)),
+  ]);
+  const roomName = new Map(rooms.map((r) => [r.id, r.name]));
+  return mine.map((l) => ({ ...l, roomName: roomName.get(roomOfClass(l) ?? "") ?? null, facultyName: names.get(l.substituteMembershipId ?? teacherOfLecture(l) ?? "") ?? null, divisionName: divisions.get(l.offering.divisionId ?? "") ?? null }));
+}
+type OffGrid = Awaited<ReturnType<typeof offTheGrid>>;
+
+/** The extra classes of a day as the home lists its lectures. */
+const extraToday = (rows: OffGrid, today: string): CollegeDay["lectures"] =>
+  rows.filter((l) => !l.cancelledAt && l.dateKey === today).map((l) => ({ slotId: l.id, offeringId: l.offeringId, weekday: weekdayOfKey(today), periodId: l.id, ...kindOf(l.kind), courseCode: l.offering.course.code, courseName: l.offering.course.name, divisionName: l.divisionName, facultyName: l.facultyName, roomName: l.roomName, startMinute: l.startMinute, endMinute: l.endMinute, labBatchName: l.labBatch?.name ?? null, mark: (l.attendance[0]?.status ?? null) as CollegeDay["lectures"][number]["mark"] }));
+
+/** What the home says is changed: today's classes not held, and every change of the days after. Today's extra ones stand among the lectures. */
+const changesOf = (rows: OffGrid, today: string): NonNullable<CollegeDay["changes"]> =>
+  rows.filter((l) => l.cancelledAt || l.dateKey > today).map((l) => ({ lectureId: l.id, dateKey: l.dateKey, startMinute: l.startMinute, endMinute: l.endMinute, courseCode: l.offering.course.code, courseName: l.offering.course.name, classKind: l.kind as NonNullable<CollegeDay["changes"]>[number]["classKind"], roomName: l.cancelledAt ? null : l.roomName, held: !l.cancelledAt }));
+
+const byHour = (a: { startMinute: number }, b: { startMinute: number }) => a.startMinute - b.startMinute;
+
 /** The day's lectures out of the week's grid: without the cancelled ones, with who stands in and the student's mark. */
 async function heldToday(s: CollegeStudent, week: CollegeWeek | null, today: string): Promise<CollegeDay["lectures"]> {
   const cells = (week?.cells ?? []).filter((c) => c.weekday === weekdayOfKey(today));
   const over = await lecturesOver(s, cells.map((c) => c.slotId), [today]);
   return cells.flatMap((c) => {
     const l = over.get(`${c.slotId}|${today}`);
-    return l?.cancelled ? [] : [{ ...c, facultyName: l?.substitute ?? l?.teacher ?? c.facultyName, mark: l?.mark ?? null }];
+    return l?.cancelled ? [] : [{ ...c, facultyName: l?.substitute ?? l?.teacher ?? c.facultyName, mark: l?.mark ?? null, ...(l ? kindOf(l.taughtAs) : {}) }];
   });
 }
 
-/** A student's lectures of today for My academics, the same as their home shows: none on a day the college is closed or between terms. */
+/** A student's lectures of today for My academics, the same as their home shows: on a day the college is closed or between terms, only an extra class. */
 export async function lecturesToday(s: CollegeStudent): Promise<CollegeDay["lectures"]> {
   const today = todayKey(s.timeZone);
-  const [open, term] = await Promise.all([schoolDayOn(s.schoolId, today), termOn(s.schoolId, today)]);
-  return term && open.open ? heldToday(s, await timetableFor({ ...s, role: "STUDENT" }, { termId: term.id }), today) : [];
+  const [open, term, off] = await Promise.all([schoolDayOn(s.schoolId, today), termOn(s.schoolId, today), offTheGrid(s, today, today)]);
+  const held = term && open.open ? await heldToday(s, await timetableFor({ ...s, role: "STUDENT" }, { termId: term.id }), today) : [];
+  return [...held, ...extraToday(off, today)].sort(byHour);
 }
 
 /**
@@ -140,12 +180,13 @@ export async function collegeDay(s: CollegeStudent, grants: readonly StudentCons
     sees ? currentTerm(s.schoolId, today) : null,
     grants.includes("RESULTS") ? nextExamOf(s) : null,
   ]);
-  const [week, attendance] = await Promise.all([
+  const [week, attendance, off] = await Promise.all([
     term && open.open ? timetableFor({ ...s, role: "STUDENT" }, { termId: term.id }) : null,
     shown ? attendanceRows(s.schoolId, shown.id, { studentMembershipId: s.membershipId }) : [],
+    sees ? offTheGrid(s, today, addDaysToKey(today, CHANGES_AHEAD_DAYS)) : [],
   ]);
-  const lectures = await heldToday(s, week, today);
-  return { closedToday: !open.open, closedName: open.holidayName, college: { termName: term?.name ?? null, lectures, attendance: attendance.map(courseOnly), nextExam } };
+  const lectures = [...(await heldToday(s, week, today)), ...extraToday(off, today)].sort(byHour);
+  return { closedToday: !open.open, closedName: open.holidayName, college: { termName: term?.name ?? null, lectures, changes: changesOf(off, today), attendance: attendance.map(courseOnly), nextExam } };
 }
 
 /**

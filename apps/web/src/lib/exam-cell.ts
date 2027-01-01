@@ -2,6 +2,8 @@ import "server-only";
 import { randomBytes } from "node:crypto";
 import type {
   ExamActionResult,
+  ExamDutyClash,
+  ExamScheduleSaved,
   ExamCellHome,
   ExamFormRow,
   ExamSeating,
@@ -30,13 +32,13 @@ import type { Role } from "./constants";
 import { marksRead } from "./academics-attendance";
 import { academicsSettings } from "./academics";
 import { raiseOnceOn } from "./college-fees";
-import { coursesOf, eligibilityOf, registrationsOf, seatsOf, termCourses, termNames, termOf, termsOf, type CourseFacts } from "./exam-cell-academics";
+import { courseStandings, coursesOf, eligibilityOf, passedIn, registrationsOf, seatsOf, termCourses, termNames, termOf, termsOf, type CourseFacts } from "./exam-cell-academics";
 import { oldPapersOf } from "./exam-old-papers";
 import { resultDaysOf } from "./exam-result-days";
 import { carriedParts, sittingKey, type Carry } from "./marks-carry";
 import { examParts, partsCounted, typedParts } from "./marks-entry";
 import { readPartMarks } from "./marks-plan";
-import { daysOfCase, alternateSeats, chargesStatus, checkCode, csvFileName, csvLine, formFee, hallKey, hallSides, paperFee, sharesChair, lateFeeOn, NOT_SENT, parseSlabs, sgpaNumber, tenths } from "./exam-cell-rules";
+import { daysOfCase, alternateSeats, chargesStatus, checkCode, csvFileName, csvLine, formFee, hallKey, hallSides, overlaps, paperFee, sharesChair, lateFeeOn, NOT_SENT, parseSlabs, sgpaNumber, tenths } from "./exam-cell-rules";
 
 /**
  * THE EXAM CELL (module EXAMS, role EXAM_CONTROLLER; the owner's plan of
@@ -381,7 +383,9 @@ async function assertStillOwed(schoolId: string, studentMembershipId: string, co
  * this term (a regular session) and every backlog they may still sit, as
  * DRAFTs. Idempotent: a draft is brought up to date, and so is a refused form,
  * which may be sent again; a submitted or approved form is left alone but for
- * a paper passed since, and nobody gets two. A paper past its last day is on
+ * a paper passed since, and nobody gets two. A course passed already is no
+ * paper of the student's, though they are registered on it: staying away from
+ * it would take the pass back. A paper past its last day is on
  * the form only by the university's order, and one with nothing to sit is off
  * it, unpaid, until the college locks new marks (exam-old-papers.ts). A subject
  * barred for attendance is off it too, until its classes are attended again: it
@@ -400,7 +404,9 @@ export async function generateForms(ctx: ActiveContext, sessionId: string): Prom
   ]);
   const old = await oldPapersOf(cell.schoolId, backlogs, today);
   const want = new Map<string, FormCourse[]>();
-  for (const [student, courseIds] of regs) want.set(student, courseIds.map((courseId) => ({ courseId, kind: "REGULAR" as const })));
+  const [standings, facts] = await Promise.all([courseStandings(cell.schoolId, [...regs.keys()]), coursesOf(cell.schoolId, [...new Set([...regs.values()].flat())])]);
+  const passed = (student: string, courseId: string) => passedIn(standings.get(student), { id: courseId, code: facts.get(courseId)?.code ?? "" }) !== null;
+  for (const [student, courseIds] of regs) want.set(student, courseIds.filter((id) => !passed(student, id)).map((courseId) => ({ courseId, kind: "REGULAR" as const })));
   for (const b of backlogs) {
     const at = old.get(sittingKey(b))!;
     if (at.lapsed || at.waits || at.again) continue;
@@ -433,6 +439,7 @@ export async function generateForms(ctx: ActiveContext, sessionId: string): Prom
   for (const [student, courses] of want) {
     const f = have.get(student);
     const json = writeJson(asKept(student, courses, f?.coursesJson));
+    if (!f && courses.length === 0) continue;
     if (!f) {
       const made = (await db.examForm.createMany({ data: { schoolId: cell.schoolId, sessionId: s.id, studentMembershipId: student, coursesJson: json }, skipDuplicates: true })).count;
       written += made;
@@ -443,7 +450,7 @@ export async function generateForms(ctx: ActiveContext, sessionId: string): Prom
     if (!now || !NOT_SENT.includes(now.status)) continue;
     written += (await db.examForm.updateMany({ where: { id: now.id, status: now.status, coursesJson: now.coursesJson }, data: { coursesJson: writeJson(asKept(student, courses, now.coursesJson)) } })).count;
   }
-  await audit({ schoolId: cell.schoolId, actorUserId: cell.userId, action: "exam.form.generate", targetType: "ExamSession", targetId: s.id, meta: { written, students: want.size } });
+  await audit({ schoolId: cell.schoolId, actorUserId: cell.userId, action: "exam.form.generate", targetType: "ExamSession", targetId: s.id, meta: { written, students: [...want.values()].filter((x) => x.length > 0).length } });
   return done(s.id, written);
 }
 
@@ -658,15 +665,18 @@ export function assertLogistics(s: { status: string }): void {
   if (statusAtLeast(s.status, "PUBLISHED")) throw new RuleRefusal("examCell.refuseSessionLocked", 409);
 }
 
-/** One course's paper on the date sheet, written or moved. */
-export async function saveSchedule(ctx: ActiveContext, sessionId: string, input: { courseId: string; at: string; durationMin: number }): Promise<ExamActionResult> {
+/**
+ * One course's paper on the date sheet, written or moved. A move is never refused for its invigilators: those who now
+ * watch two halls at once are named in the answer and stay on the session's page (`dutyClashes`), and the cell is told.
+ */
+export async function saveSchedule(ctx: ActiveContext, sessionId: string, input: { courseId: string; at: string; durationMin: number }): Promise<ExamScheduleSaved> {
   const cell = await cellOf(ctx);
   const s = await sessionOf(cell, sessionId);
   assertLogistics(s);
   const course = (await coursesOf(cell.schoolId, [input.courseId])).get(input.courseId);
   if (!course) throw new RuleRefusal("examCell.refuseCourse", 422, undefined, "courseId");
   const to = { at: new Date(input.at), durationMin: input.durationMin };
-  const { id, cleared } = await db.$tenantTransaction(async (raw) => {
+  const { id, cleared, moved } = await db.$tenantTransaction(async (raw) => {
     const tx = raw as Tx;
     await tx.$queryRaw`SELECT "id" FROM "ExamSession" WHERE "id" = ${s.id} FOR UPDATE`;
     assertLogistics(await tx.examSession.findUniqueOrThrow({ where: { id: s.id }, select: { status: true } }));
@@ -681,10 +691,13 @@ export async function saveSchedule(ctx: ActiveContext, sessionId: string, input:
       select: { id: true },
     });
     const { count } = moved && sharesChair({ ...was, ...to }, papers) ? await tx.seating.deleteMany({ where: { scheduleId: was.id } }) : { count: 0 };
-    return { id: row.id, cleared: count };
+    return { id: row.id, cleared: count, moved };
   });
-  await audit({ schoolId: cell.schoolId, actorUserId: cell.userId, action: "exam.schedule.save", targetType: "ExamSchedule", targetId: id, meta: { courseCode: course.code, at: input.at, ...(cleared > 0 ? { seatsCleared: cleared } : {}) } });
-  return done(id, cleared || null);
+  // Read once the move stands: of two papers moved onto each other at one moment, the later one finds it.
+  const clashes = moved ? await dutyClashes(cell.schoolId, s.id, id) : [];
+  await audit({ schoolId: cell.schoolId, actorUserId: cell.userId, action: "exam.schedule.save", targetType: "ExamSchedule", targetId: id, meta: { courseCode: course.code, at: input.at, ...(cleared > 0 ? { seatsCleared: cleared } : {}), ...(clashes.length ? { dutyClashes: clashes.length } : {}) } });
+  if (clashes.length) await tellCellOfClashes(cell.schoolId, s.id, course.code, new Set(clashes.map((x) => x.membershipId)).size);
+  return { ...done(id, cleared || null), ...(clashes.length ? { clashes } : {}) };
 }
 
 /** A hall for a paper, with how many it seats; never fewer than already sit in it. */
@@ -808,19 +821,48 @@ async function staffAt(schoolId: string, membershipId: string, o: { leftToo?: bo
   return m;
 }
 
-/** Whether this member of staff already watches another hall at the paper's hour. */
-async function busyAt(schoolId: string, staffMembershipId: string, at: Date, exceptRoomId: string): Promise<boolean> {
-  return Boolean(await db.invigilation.findFirst({ where: { schoolId, staffMembershipId, examRoomId: { not: exceptRoomId }, room: { schedule: { at } } }, select: { id: true } }));
+/** Whether this member of staff already watches another hall while the paper is sat: the hours meet, whichever began first. */
+async function busyAt(schoolId: string, staffMembershipId: string, paper: { at: Date; durationMin: number }, exceptRoomId: string): Promise<boolean> {
+  const theirs = await db.invigilation.findMany({ where: { schoolId, staffMembershipId, examRoomId: { not: exceptRoomId }, room: { schedule: { at: { gt: new Date(paper.at.getTime() - 86_400_000), lt: new Date(paper.at.getTime() + paper.durationMin * 60_000) } } } }, select: { room: { select: { schedule: { select: { at: true, durationMin: true } } } } } });
+  return theirs.some((x) => overlaps(x.room.schedule, paper));
+}
+
+/** Who of a session (or of one paper of it) watches two halls at once, in any of the college's sessions; a pair whose duties are both done is past changing. */
+export async function dutyClashes(schoolId: string, sessionId: string, scheduleId?: string): Promise<ExamDutyClash[]> {
+  const select = { id: true, staffMembershipId: true, status: true, staff: { select: { user: { select: { name: true } } } }, room: { select: { name: true, schedule: { select: { courseCode: true, at: true, durationMin: true } } } } } as const;
+  const orderBy = [{ room: { schedule: { at: "asc" as const } } }, { id: "asc" as const }];
+  const mine = await db.invigilation.findMany({ where: { schoolId, sessionId, ...(scheduleId ? { room: { scheduleId } } : {}) }, orderBy, select });
+  if (!mine.length) return [];
+  const starts = mine.map((x) => x.room.schedule.at.getTime());
+  const ends = mine.map((x) => x.room.schedule.at.getTime() + x.room.schedule.durationMin * 60_000);
+  const all = await db.invigilation.findMany({ where: { schoolId, staffMembershipId: { in: [...new Set(mine.map((x) => x.staffMembershipId))] }, room: { schedule: { at: { gt: new Date(Math.min(...starts) - 86_400_000), lt: new Date(Math.max(...ends)) } } } }, orderBy, select });
+  const said = new Set<string>();
+  const out: ExamDutyClash[] = [];
+  for (const a of mine) {
+    for (const b of all) {
+      if (a.id === b.id || a.staffMembershipId !== b.staffMembershipId || !overlaps(a.room.schedule, b.room.schedule) || (a.status === "DONE" && b.status === "DONE")) continue;
+      const pair = [a.id, b.id].sort().join("|");
+      if (said.has(pair)) continue;
+      said.add(pair);
+      out.push({ membershipId: a.staffMembershipId, name: a.staff.user.name, courseCode: a.room.schedule.courseCode, hall: a.room.name, at: a.room.schedule.at.toISOString(), otherCourseCode: b.room.schedule.courseCode, otherHall: b.room.name, otherAt: b.room.schedule.at.toISOString() });
+    }
+  }
+  return out;
+}
+
+async function tellCellOfClashes(schoolId: string, sessionId: string, course: string, count: number): Promise<void> {
+  const cell = await db.membership.findMany({ where: { schoolId, role: { in: [...WRITERS] }, status: "ACTIVE", leftAt: null }, select: { userId: true } });
+  for (const userId of new Set(cell.map((m) => m.userId))) await notify({ userId, schoolId, kind: "SYSTEM", titleKey: "examCell.notifyDutyClash", titleVars: { course }, bodyKey: "examCell.notifyDutyClashBody", bodyVars: { count }, url: `/exam-cell/sessions/${sessionId}/logistics` });
 }
 
 export async function assignInvigilator(ctx: ActiveContext, sessionId: string, input: { examRoomId: string; staffMembershipId: string }): Promise<ExamActionResult> {
   const cell = await cellOf(ctx);
   const s = await sessionOf(cell, sessionId);
   assertLogistics(s);
-  const room = await db.examRoom.findFirst({ where: { id: input.examRoomId, sessionId: s.id }, select: { id: true, name: true, schedule: { select: { at: true, courseCode: true } } } });
+  const room = await db.examRoom.findFirst({ where: { id: input.examRoomId, sessionId: s.id }, select: { id: true, name: true, schedule: { select: { at: true, durationMin: true, courseCode: true } } } });
   if (!room) throw new RuleRefusal("examCell.refuseRoom", 422, undefined, "examRoomId");
   const staff = await staffAt(cell.schoolId, input.staffMembershipId);
-  if (await busyAt(cell.schoolId, staff.id, room.schedule.at, room.id)) throw new RuleRefusal("examCell.refuseInvigilatorBusy", 409, { name: staff.user.name });
+  if (await busyAt(cell.schoolId, staff.id, room.schedule, room.id)) throw new RuleRefusal("examCell.refuseInvigilatorBusy", 409, { name: staff.user.name });
   const row = await db.invigilation.upsert({ where: { examRoomId_staffMembershipId: { examRoomId: room.id, staffMembershipId: staff.id } }, create: { schoolId: cell.schoolId, sessionId: s.id, examRoomId: room.id, staffMembershipId: staff.id }, update: {}, select: { id: true } });
   await audit({ schoolId: cell.schoolId, actorUserId: cell.userId, action: "exam.invigilation.assign", targetType: "Invigilation", targetId: row.id, meta: { room: room.name, staffMembershipId: staff.id } });
   await notify({ userId: staff.userId, schoolId: cell.schoolId, kind: "SYSTEM", titleKey: "examCell.notifyDuty", titleVars: { course: room.schedule.courseCode, room: room.name }, bodyKey: "examCell.notifyDutyBody", url: "/faculty/exams" });
@@ -830,13 +872,13 @@ export async function assignInvigilator(ctx: ActiveContext, sessionId: string, i
 /** A swap: another member of staff takes the duty, with the reason; the one replaced is named on the row. */
 export async function swapInvigilator(ctx: ActiveContext, invigilationId: string, input: { staffMembershipId: string; note: string }): Promise<ExamActionResult> {
   const cell = await cellOf(ctx);
-  const row = await db.invigilation.findFirst({ where: { id: invigilationId, schoolId: cell.schoolId }, include: { room: { select: { id: true, name: true, schedule: { select: { at: true, courseCode: true } } } }, session: { select: { status: true } } } });
+  const row = await db.invigilation.findFirst({ where: { id: invigilationId, schoolId: cell.schoolId }, include: { room: { select: { id: true, name: true, schedule: { select: { at: true, durationMin: true, courseCode: true } } } }, session: { select: { status: true } } } });
   if (!row) throw new AccessError("access.thatContentNoLongerExists", "NOT_FOUND");
   assertLogistics(row.session);
   if (row.status === "DONE") throw new RuleRefusal("examCell.refuseDutyDone", 409);
   const staff = await staffAt(cell.schoolId, input.staffMembershipId);
   if (staff.id === row.staffMembershipId) return done(row.id);
-  if (await busyAt(cell.schoolId, staff.id, row.room.schedule.at, row.room.id)) throw new RuleRefusal("examCell.refuseInvigilatorBusy", 409, { name: staff.user.name });
+  if (await busyAt(cell.schoolId, staff.id, row.room.schedule, row.room.id)) throw new RuleRefusal("examCell.refuseInvigilatorBusy", 409, { name: staff.user.name });
   if (await db.invigilation.findUnique({ where: { examRoomId_staffMembershipId: { examRoomId: row.room.id, staffMembershipId: staff.id } }, select: { id: true } })) throw new RuleRefusal("examCell.refuseInvigilatorBusy", 409, { name: staff.user.name });
   await db.invigilation.update({ where: { id: row.id }, data: { staffMembershipId: staff.id, swappedFromMembershipId: row.staffMembershipId, status: "SWAPPED", note: input.note } });
   // The note is on the duty's row; the log says only that one was given (TA-409, decision 0002).
@@ -1017,20 +1059,22 @@ export async function sessionView(ctx: ActiveContext, sessionId: string): Promis
 /**
  * THE PASS RATE OF A RUN, for the analytics page's sessions and the run's own line alike (NBA-09): of a regular session the
  * students who sat at least one of the term's own papers, of a supplementary one those who sat at all; an absent student
- * has not appeared.
+ * has not appeared. A student whose paper was opened again since the run was worked out has not passed the term (openedSince).
  */
 export async function runPassRates(runs: readonly { id: string; kind: string }[]): Promise<Map<string, { appeared: number; passRatePercent: number }>> {
   if (!runs.length) return new Map();
   const repeat = runs.filter((r) => r.kind === "SUPPLEMENTARY").map((r) => r.id);
   const runId = { in: runs.map((r) => r.id) };
-  const [sat, terms] = await Promise.all([
+  const { openedSince } = await import("./exam-missed-papers");
+  const [sat, terms, since] = await Promise.all([
     db.courseResult.groupBy({ by: ["runId", "studentMembershipId"], where: { runId, status: { not: "ABSENT" }, OR: [{ kind: "REGULAR" }, { runId: { in: repeat } }] } }),
     db.termResult.findMany({ where: { runId }, select: { runId: true, studentMembershipId: true, status: true } }),
+    db.resultRun.findMany({ where: { id: runId }, select: { id: true, sessionId: true, schoolId: true } }).then((of) => (of[0] ? openedSince(of[0].schoolId, of) : new Map<string, number>())),
   ]);
   const satIn = new Set(sat.map((r) => `${r.runId}|${r.studentMembershipId}`));
   return new Map(runs.map((r) => {
     const rows = terms.filter((x) => x.runId === r.id && satIn.has(`${x.runId}|${x.studentMembershipId}`));
-    return [r.id, { appeared: rows.length, passRatePercent: rows.length ? Math.round((rows.filter((x) => x.status === "PASS").length / rows.length) * 1000) / 10 : 0 }] as const;
+    return [r.id, { appeared: rows.length, passRatePercent: rows.length ? Math.round((rows.filter((x) => x.status === "PASS" && !since.has(`${x.runId}|${x.studentMembershipId}`)).length / rows.length) * 1000) / 10 : 0 }] as const;
   }));
 }
 

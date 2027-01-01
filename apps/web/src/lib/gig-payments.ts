@@ -12,6 +12,7 @@ import type { GigGatewayTransport } from "./gig-gateway-env";
 import { open, seal, sealingAvailable } from "./secret-box";
 import { openPan, writePan } from "./pan";
 import { readJson } from "./json";
+import { dateKeyInZone } from "./dates";
 import { isCollegeKind } from "./institution";
 import { institutionKindOf } from "./modules";
 import type { ActiveContext } from "./session";
@@ -1079,7 +1080,7 @@ type InvoicedPayment = { id: string; amountPaise: number; commissionPaise: numbe
  * otherwise, both parties and every line frozen.
  */
 async function writeInvoice(tx: typeof db, input: { payoutId: string; expertUserId: string; payments: InvoicedPayment[]; issuedAt: Date; company: CompanyDetails; seller: InvoiceParty; buyer: InvoiceParty; locale: string }): Promise<{ id: string; number: string; totalPaise: number }> {
-  const lines: InvoiceLine[] = input.payments.map((p) => ({ paymentId: p.id, title: p.slot.title, date: p.slot.startsAt.toISOString().slice(0, 10), grossPaise: p.amountPaise, commissionPaise: p.commissionPaise, gstPaise: p.gstPaise }));
+  const lines: InvoiceLine[] = input.payments.map((p) => ({ paymentId: p.id, title: p.slot.title, date: dateKeyInZone(p.slot.startsAt, ZONE), grossPaise: p.amountPaise, commissionPaise: p.commissionPaise, gstPaise: p.gstPaise }));
   const taxableValuePaise = lines.reduce((a, l) => a + l.commissionPaise, 0);
   const gst = lines.reduce((a, l) => a + l.gstPaise, 0);
   const sameState = input.buyer.stateCode === input.seller.stateCode;

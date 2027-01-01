@@ -46,7 +46,7 @@ export function BenchmarkListCard({ t, view, back, nirfOnly = false }: { t: Tran
       <CardBody className="space-y-4">
         <BenchmarkLabel t={t} status={view} />
         <details>
-          <summary className="inline-flex min-h-11 cursor-pointer items-center text-sm font-medium text-accent-strong">{nirfOnly ? t("risksWeb.benchmarkShowNirf", { nirf: view.nirfBands.length }) : t("risksWeb.benchmarkShowList", { naac: (sheet ?? older).length, nirf: view.nirfBands.length })}</summary>
+          <summary className="min-h-11 cursor-pointer py-2.5 text-sm font-medium text-accent-strong">{nirfOnly ? t("risksWeb.benchmarkShowNirf", { nirf: view.nirfBands.length }) : t("risksWeb.benchmarkShowList", { naac: (sheet ?? older).length, nirf: view.nirfBands.length })}</summary>
           <div className="mt-2 grid gap-4 lg:grid-cols-2">
             {nirfOnly ? null : sheet ? (
               <TableScroll className="lg:col-span-2">

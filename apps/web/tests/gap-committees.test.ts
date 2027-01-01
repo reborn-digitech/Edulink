@@ -150,7 +150,7 @@ describe("WELFARE-03: a committee changes its members and stays one committee", 
     await iqac.saveCommittee(ctx("ADMIN"), { kind: "GRIEVANCE", name: "ZZ Grievance Committee", members: [{ name: "ZZ Linked", role: "Chair", membershipId: people.PRINCIPAL.membership }] });
     const c = (await iqac.listCommittees(ctx("ADMIN"))).items.find((x) => x.kind === "GRIEVANCE")!;
     const after = await iqac.changeCommittee(ctx("ADMIN"), c.id, { name: c.name, members: [{ name: "ZZ Linked", role: "Chair person", membershipId: null }, { name: "ZZ New", role: "", membershipId: null }] });
-    expect(after.items.find((x) => x.id === c.id)!.members).toEqual([{ name: "ZZ Linked", role: "Chair person", membershipId: people.PRINCIPAL.membership }, { name: "ZZ New", role: "", membershipId: null }]);
+    expect(after.items.find((x) => x.id === c.id)!.members).toMatchObject([{ name: "ZZ Linked", role: "Chair person", membershipId: people.PRINCIPAL.membership }, { name: "ZZ New", role: "", membershipId: null }]);
   });
 
   it("a quality-cell meeting gets its minutes afterwards, and one entered twice is counted once when the second is removed", async () => {
@@ -158,14 +158,14 @@ describe("WELFARE-03: a committee changes its members and stays one committee", 
     const cell = (await iqac.listCommittees(ctx("ADMIN"))).items.find((x) => x.kind === "IQAC")!;
     const count = async () => (await buildFiling(ids.college, "AQAR", 2026, null)).figures.iqacMeetings;
     await iqac.addMeeting(ctx("IQAC"), cell.id, { at: "2026-08-05", minutesFileId: null, actionTaken: "" });
-    await iqac.addMeeting(ctx("IQAC"), cell.id, { at: "2026-08-05", minutesFileId: null, actionTaken: "" });
+    await iqac.addMeeting(ctx("IQAC"), cell.id, { at: "2026-08-05", minutesFileId: null, actionTaken: "ZZ entered again" });
     const meetings = async () => (await iqac.listCommittees(ctx("ADMIN"))).items.find((x) => x.id === cell.id)!.meetings;
     const [a, b] = await meetings();
     await iqac.removeMeeting(ctx("IQAC"), cell.id, b!.id);
     const fileId = `${randomUUID()}.pdf`;
     await db.uploadTicket.create({ data: { userId: people.IQAC.user, fileId, mime: "application/pdf", size: 1000 } });
     await iqac.changeMeeting(ctx("IQAC"), cell.id, a!.id, { at: "2026-08-05", minutesFileId: fileId, actionTaken: "ZZ plan adopted" });
-    expect(await meetings()).toEqual([{ id: a!.id, at: "2026-08-05", minutesFileId: fileId, actionTaken: "ZZ plan adopted" }]);
+    expect(await meetings()).toMatchObject([{ id: a!.id, at: "2026-08-05", minutesFileId: fileId, actionTaken: "ZZ plan adopted" }]);
     // Left out, the minutes stay.
     await iqac.changeMeeting(ctx("IQAC"), cell.id, a!.id, { at: "2026-08-06", actionTaken: "ZZ plan adopted" });
     expect((await meetings())[0]).toMatchObject({ at: "2026-08-06", minutesFileId: fileId });
@@ -251,7 +251,8 @@ describe("WELFARE-03: the office's page", () => {
     const page = html(await CommitteesPage({ searchParams: Promise.resolve({}) }));
     expect(page).toContain("Change this committee");
     expect(page).toContain("Change this meeting");
-    expect(page).toContain("ZZ Member 2025 no 1, Member\nZZ Member 2025 no 2, Member");
+    // One at a time, each with a seat and days: no form holds the whole list of a committee that is on the page.
+    for (const words of ["ZZ Member 2025 no 1", "ZZ Member 2025 no 2", "Correct this member", "Has left the committee"]) expect(page).toContain(words);
     expect(page).not.toContain('value="STUDENT_COUNCIL"');
     const form = (fields: Record<string, string>) => {
       const f = new FormData();
@@ -260,14 +261,14 @@ describe("WELFARE-03: the office's page", () => {
     };
     expect(await changeCommitteeAction(FORM_IDLE, form({ name: "ZZ Advisory Board", members: "ZZ Newcomer, Chair" }))).toMatchObject({ ok: true, message: "The committee is saved." });
     const now = async () => (await iqac.listCommittees(ctx("ADMIN"))).items.find((x) => x.id === id)!;
-    expect((await now()).members).toEqual([{ name: "ZZ Newcomer", role: "Chair", membershipId: null }]);
+    expect((await now()).members).toMatchObject([{ name: "ZZ Newcomer", role: "Chair", membershipId: null }]);
     const meetingId = (await now()).meetings[0]!.id;
     expect(await changeMeetingAction(FORM_IDLE, form({ meetingId, at: "2026-07-03", actionTaken: "ZZ agreed" }))).toMatchObject({ ok: true, message: "The meeting is saved." });
-    expect((await now()).meetings).toEqual([{ id: meetingId, at: "2026-07-03", minutesFileId: null, actionTaken: "ZZ agreed" }]);
+    expect((await now()).meetings).toMatchObject([{ id: meetingId, at: "2026-07-03", minutesFileId: null, actionTaken: "ZZ agreed" }]);
     // A meeting still to come was taken with its minutes; both removals went at one press.
     expect(await changeMeetingAction(FORM_IDLE, form({ meetingId, at: "2099-01-01", actionTaken: "ZZ agreed" }))).toMatchObject({ ok: false, field: "at", message: "This day has not come yet." });
     await expect(iqac.addMeeting(ctx("ADMIN"), id, { at: "2099-01-01", minutesFileId: null, actionTaken: "" })).rejects.toMatchObject({ key: "approvals.refuseAhead" });
-    expect((await now()).meetings).toEqual([{ id: meetingId, at: "2026-07-03", minutesFileId: null, actionTaken: "ZZ agreed" }]);
+    expect((await now()).meetings).toMatchObject([{ id: meetingId, at: "2026-07-03", minutesFileId: null, actionTaken: "ZZ agreed" }]);
   });
 });
 
@@ -339,7 +340,7 @@ describe("WELFARE-01: a harassment complaint keeps the ninety days of its inquir
     at("2026-07-10");
     for (const role of ["ADMIN", "IQAC"] as const) {
       const s = (await iqac.grievanceDesk(ctx(role), "2026-07")) as { summary: unknown; apart?: unknown };
-      expect(s.summary).toEqual({ month: "2026-07", filed: 1, resolved: 0, withinLimit: 0, overdue: 0, escalated: 0, open: 1 });
+      expect(s.summary).toEqual({ month: "2026-07", filed: 1, resolved: 0, withinLimit: 0, overdue: 0, escalated: 0, open: 1, withdrawn: 0 });
       expect(s.apart).toEqual([
         { kind: "RAGGING", filed: 1, resolved: 0, withinLimit: 0, overdue: 1, escalated: 0, open: 1 },
         // On 10 July its inquiry had not ended yet, and nothing was decided: in time is said of a decided complaint alone.

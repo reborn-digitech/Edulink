@@ -25,7 +25,7 @@ const blank = (): Draft => ({ name: "", code: "", kind: "TUITION", sortOrder: ""
  * Retiring keeps the head on every structure line it is already on; only
  * the picker loses it.
  */
-export function HeadList({ heads }: { heads: HeadRow[] }) {
+export function HeadList({ heads, college = false }: { heads: HeadRow[]; college?: boolean }) {
   const t = useT();
   const router = useRouter();
   const { toast } = useToast();
@@ -134,8 +134,9 @@ export function HeadList({ heads }: { heads: HeadRow[] }) {
           <div className="grid gap-4 sm:grid-cols-2">
             <TextField label={t("fees.headName")} required value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })} />
             <TextField label={t("fees.headCode")} required maxLength={8} value={draft.code} onChange={(e) => setDraft({ ...draft, code: e.target.value.toUpperCase() })} />
-            <SelectField label={t("fees.headKind")} value={draft.kind} onChange={(e) => setDraft({ ...draft, kind: e.target.value as FeeHeadKind })}>
-              {FEE_HEAD_KINDS.map((kind) => (
+            <SelectField label={t("fees.headKind")} hint={college ? t("collegeOffice.headUNIVERSITYHint") : undefined} value={draft.kind} onChange={(e) => setDraft({ ...draft, kind: e.target.value as FeeHeadKind })}>
+              {/* A school collects for no university: the kind is a college's. */}
+              {FEE_HEAD_KINDS.filter((kind) => college || kind !== "UNIVERSITY").map((kind) => (
                 <option key={kind} value={kind}>
                   {t(HEAD_KIND_KEY[kind]!)}
                 </option>

@@ -1,5 +1,6 @@
 import { dictionaryFor, type Dictionary, type Locale } from "@edulink/i18n";
 import { API_BASE } from "./api";
+import { parseKept, type KeptWords, type Words, type WordsCache } from "./i18n-words-kept";
 import { platformWordsCache } from "./i18n-words-platform";
 import { keyStore } from "./storage";
 
@@ -20,14 +21,8 @@ import { keyStore } from "./storage";
  * one the phone already has, and keeps only the keys the phone can ask for.
  */
 
-/** A language's sentences, nested as the dictionary is: only the keys the phone's English has. */
-export type Words = Record<string, unknown>;
-export type KeptWords = { hash: string | null; words: Words };
-
-export type WordsCache = {
-  read(locale: Locale): Promise<KeptWords | null>;
-  write(locale: Locale, kept: KeptWords): Promise<void>;
-};
+export { parseKept };
+export type { KeptWords, Words, WordsCache };
 
 export function memoryWordsCache(initial: Partial<Record<Locale, KeptWords>> = {}): WordsCache {
   const map = new Map<Locale, KeptWords>(Object.entries(initial) as [Locale, KeptWords][]);
@@ -62,17 +57,6 @@ export function keyStoreWordsCache(): WordsCache {
       }
     },
   };
-}
-
-/** A kept copy as written by write(); anything else is no copy. */
-export function parseKept(text: string): KeptWords | null {
-  try {
-    const value = JSON.parse(text) as Partial<KeptWords>;
-    if (!value || typeof value !== "object" || !value.words || typeof value.words !== "object") return null;
-    return { hash: typeof value.hash === "string" ? value.hash : null, words: value.words as Words };
-  } catch {
-    return null;
-  }
 }
 
 let cache: WordsCache | null = null;

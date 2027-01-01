@@ -5,7 +5,8 @@ import type { Translate } from "@/lib/i18n/dictionary";
 import { Card, CardBody } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { TextAreaField, TextField } from "@/components/ui/field";
+import { TextAreaField } from "@/components/ui/field";
+import { FileField } from "@/components/ui/file-field";
 import { ActionForm } from "@/components/ui/action-form";
 import { CitedEvidence, EvidenceRowField, type EvidenceOption } from "@/components/iqac/predictor-criteria";
 import { saveYearlyAnswerAction } from "@/app/(app)/iqac/actions";
@@ -40,12 +41,15 @@ export function YearlyQuestionsCard({ t, predictor: p, rows, back }: { t: Transl
 
 function YearlyQuestion({ t, question: q, cycleId, canEdit, rows, back }: { t: Translate; question: IqacYearlyQuestion; cycleId: string; canEdit: boolean; rows: EvidenceOption[]; back: string }) {
   return (
-    <details id={`yearly-${q.code.replace(/\./g, "-")}`} className="rounded-[var(--radius-md)] border border-border p-3" data-testid={`yearly-${q.code}`}>
+    <details id={`yearly-${q.code.replace(/\./g, "-")}`} className="group/line rounded-[var(--radius-md)] border border-border p-3" data-testid={`yearly-${q.code}`}>
       <summary className="flex cursor-pointer flex-wrap items-baseline justify-between gap-2 text-sm">
         <span>
           <span className="font-mono text-fg-muted">{yearlyNumber(q.code)}</span> {q.text}
         </span>
-        <Badge>{t("iqac.yearlyBadge")}</Badge>
+        <span className="flex items-center gap-2">
+          <Badge>{t("iqac.yearlyBadge")}</Badge>
+          <CaretDownIcon weight="bold" className="size-4 shrink-0 text-fg-muted transition-transform group-open/line:rotate-180" aria-hidden />
+        </span>
       </summary>
       <div className="mt-3 space-y-3 text-sm">
         <CitedEvidence t={t} of={q} />
@@ -56,7 +60,7 @@ function YearlyQuestion({ t, question: q, cycleId, canEdit, rows, back }: { t: T
             <input type="hidden" name="metricCode" value={q.code} />
             <TextAreaField name="note" label={t("iqac.yearlyNoteField")} defaultValue={q.note} required maxLength={4000} className="sm:col-span-2" />
             <EvidenceRowField t={t} rows={rows} />
-            <TextField name="file" type="file" label={t("iqac.evidenceFileField")} hint={q.evidence.length || q.files.length ? t("iqac.yearlyEvidenceHint") : undefined} accept="application/pdf,image/*" />
+            <FileField name="file" label={t("iqac.evidenceFileField")} hint={q.evidence.length || q.files.length ? t("iqac.yearlyEvidenceHint") : undefined} accept="application/pdf,image/*" />
             <div className="sm:col-span-2">
               <Button type="submit">{t("iqac.yearlySave")}</Button>
             </div>

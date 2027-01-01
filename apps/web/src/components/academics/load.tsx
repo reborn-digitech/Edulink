@@ -48,10 +48,10 @@ export function TeachersNeeded({ t, ratio: r }: { t: Translate; ratio: Ratio }) 
 const session = (year: number) => `${year}-${String((year + 1) % 100).padStart(2, "0")}`;
 
 /** What the numbers of teachers needed rest on, once under the list. */
-export function TeachersNotes({ t, ratios }: { t: Translate; ratios: readonly Ratio[] }) {
+export function TeachersNotes({ t, ratios, zone }: { t: Translate; ratios: readonly Ratio[]; zone: string }) {
   const judged = ratios.filter((r) => r.needed !== undefined);
   if (!judged.length) return null;
-  const today = todayKey("Asia/Kolkata");
+  const today = todayKey(zone);
   const year = Number(today.slice(0, 4)) - (today.slice(5) < "06-01" ? 1 : 0);
   return (
     <div className="space-y-1 text-sm text-fg-muted">

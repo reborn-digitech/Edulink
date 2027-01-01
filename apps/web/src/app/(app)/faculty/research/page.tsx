@@ -8,7 +8,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /** My research, my record and my course feedback (module IQAC, 4 Oct 2026), under the faculty home. */
-export default async function Page({ searchParams }: { searchParams: Promise<{ ok?: string; error?: string; edit?: string }> }) {
-  const { ok, error, edit } = await searchParams;
-  return <TeacherResearch role="FACULTY" back="/faculty/research" ok={ok} error={error} edit={edit} />;
+export default async function Page({ searchParams }: { searchParams: Promise<{ ok?: string; error?: string; edit?: string; page?: string }> }) {
+  const { ok, error, edit, page } = await searchParams;
+  return <TeacherResearch role="FACULTY" back="/faculty/research" ok={ok} error={error} edit={edit} page={page} />;
 }

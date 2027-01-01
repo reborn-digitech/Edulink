@@ -267,7 +267,7 @@ describe("ADMIT-15: a student's registration with the university", () => {
       [{ sentOn: "2027-01-01" }, "uniFuture"],
       [{ sentOn: null }, "uniSentFirst"],
       [{ resultOn: null }, "uniResultDay"],
-      [{ objections: [{ on: "2026-09-01", text: "ZZ 1234 5678 9012", repliedOn: null, reply: "" }] }, "uniNoIdentity"],
+      [{ objections: [{ on: "2026-09-01", text: "ZZ 2345 6789 0123", repliedOn: null, reply: "" }] }, "uniNoIdentity"],
       [{ prn: "zzprn-003" }, "uniNumberTaken"],
     ] as const) expect(await refusal(saveUniversity(await office(), id, body(over)))).toBe(`collegeOffice.${key}`);
     const back = await saveUniversity(await office(), id, body({ result: null, resultOn: null, prn: "ZZU-44" }));

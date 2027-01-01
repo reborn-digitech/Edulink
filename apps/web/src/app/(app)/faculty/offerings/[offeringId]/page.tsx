@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ClipboardTextIcon, GavelIcon, FileTextIcon, LockIcon, TargetIcon } from "@phosphor-icons/react/ssr";
-import { COURSE_FILE_ITEM_KINDS, INTERNAL_KINDS, SINGLE_CLASS_KINDS, type InternalSheet } from "@edulink/contracts";
+import { CalendarPlusIcon, CalendarXIcon, ClipboardTextIcon, FileTextIcon, HourglassMediumIcon, LockIcon, TargetIcon } from "@phosphor-icons/react/ssr";
+import { exactKindOf, COURSE_FILE_ITEM_KINDS, EXTRA_CLASS_KINDS, INTERNAL_KINDS, SINGLE_CLASS_KINDS, type InternalSheet } from "@edulink/contracts";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
@@ -9,9 +9,10 @@ import { EmptyState } from "@/components/ui/states";
 import { PageHeader } from "@/components/ui/page-header";
 import { TabBar } from "@/components/ui/tabs";
 import { DateField, SelectField, TextAreaField, TextField } from "@/components/ui/field";
+import { FileField } from "@/components/ui/file-field";
 import { ModuleOff } from "@/components/module-off";
 import { LINK, ModuleFlash, NUM, TD, TH } from "@/components/module-flash";
-import { ATTAINMENT_BASIS_KEY, clock, INTERNAL_KIND_KEY, ITEM_KEY, LECTURE_KIND_KEY } from "@/components/academics/parts";
+import { ATTAINMENT_BASIS_KEY, clock, INTERNAL_KIND_KEY, ITEM_KEY, lectureKindLabel } from "@/components/academics/parts";
 import { MarksParts, PartSelect } from "@/components/academics/marks-parts";
 import { CorrectionsCard } from "@/components/academics/corrections";
 import { AttendanceReportTable } from "@/components/academics/report-table";
@@ -21,6 +22,10 @@ import { courseFile } from "@/lib/academics-coursefile";
 import { DEFAULT_ATTAINMENT } from "@/lib/academics-rules";
 import { internalSheet } from "@/lib/academics-assessment";
 import { attendanceReport, singleClassesOf } from "@/lib/academics-attendance";
+import { courseHours } from "@/lib/academics-hours";
+import { streamsOf } from "@/lib/streams";
+import { CourseHoursTable } from "@/components/academics/course-hours";
+import { classesOfDay } from "@/lib/lecture-changes";
 import { formatInZone, isoToDisplayDate } from "@/lib/dates";
 import { db } from "@/lib/db";
 import { getLocale, getT } from "@/lib/i18n/server";
@@ -56,7 +61,7 @@ export default async function OfferingPage({ params, searchParams }: { params: P
   const base = `/faculty/offerings/${offeringId}`;
   return (
     <div className="space-y-6">
-      <PageHeader title={[file.courseCode, file.courseName].join(" · ")} description={file.facultyName ?? undefined} />
+      <PageHeader title={[file.courseCode, file.courseName].join(" · ")} description={[file.divisionName, file.facultyName].filter(Boolean).join(" · ") || undefined} />
       <TabBar
         ariaLabel={t("academics.offeringTitle")}
         current={tab}
@@ -67,7 +72,7 @@ export default async function OfferingPage({ params, searchParams }: { params: P
         ]}
       />
       <ModuleFlash t={t} params={sp} />
-      {tab === "file" ? <FileTab t={t} file={file} /> : tab === "marks" ? <><MarksTab t={t} offeringId={offeringId} ctx={ctx} /><CorrectionsCard ctx={ctx} offeringId={offeringId} /></> : <AttendanceTab t={t} offeringId={offeringId} ctx={ctx} locale={locale} />}
+      {tab === "file" ? <FileTab t={t} file={file} /> : tab === "marks" ? <><MarksTab t={t} offeringId={offeringId} ctx={ctx} /><CorrectionsCard ctx={ctx} offeringId={offeringId} /></> : <AttendanceTab t={t} offeringId={offeringId} ctx={ctx} locale={locale} day={typeof sp.day === "string" ? sp.day : null} />}
     </div>
   );
 }
@@ -130,7 +135,7 @@ function FileTab({ t, file }: { t: T; file: Awaited<ReturnType<typeof courseFile
               <TextField label={t("academics.fieldTitle")} name="title" required maxLength={160} />
               <TextField label={t("academics.fieldCoCodes")} name="coCodes" hint={t("academics.fieldCoCodesHint")} />
               <TextField label={t("academics.fieldLink")} name="url" type="url" maxLength={500} />
-              <TextField label={t("academics.fieldFile")} name="file" type="file" />
+              <FileField label={t("academics.fieldFile")} name="file" />
               <div className="self-end">
                 <Button type="submit">{t("academics.addItem")}</Button>
               </div>
@@ -272,6 +277,7 @@ async function MarksTab({ t, offeringId, ctx }: { t: T; offeringId: string; ctx:
             ))}
           </ul>
         )}
+        {sheet.components.length && sheet.students.length ? <p className="text-sm"><Link className={LINK} href={`/faculty/offerings/${offeringId}/print?sheet=marks`}>{t("academics.printMarks")}</Link></p> : null}
         <MarksParts t={t} sheet={sheet} save={saveComponentAction} />
         {sheet.canEnter ? (
           <ActionForm action={saveComponentAction} className="grid gap-3 sm:grid-cols-6">
@@ -350,26 +356,34 @@ async function MarksTab({ t, offeringId, ctx }: { t: T; offeringId: string; ctx:
   );
 }
 
-async function AttendanceTab({ t, offeringId, ctx, locale }: { t: T; offeringId: string; ctx: Ctx; locale: string }) {
-  const [report, single, school] = await Promise.all([attendanceReport(ctx, { offeringId }), singleClassesOf(ctx, offeringId), db.school.findUniqueOrThrow({ where: { id: ctx.schoolId ?? "" }, select: { timezone: true } })]);
+async function AttendanceTab({ t, offeringId, ctx, locale, day }: { t: T; offeringId: string; ctx: Ctx; locale: string; day: string | null }) {
+  const [report, single, hours, dayClasses, streams, school] = await Promise.all([attendanceReport(ctx, { offeringId }), singleClassesOf(ctx, offeringId), courseHours(ctx, { offeringId }), day ? classesOfDay(ctx, offeringId, day) : null, streamsOf(ctx.schoolId ?? ""), db.school.findUniqueOrThrow({ where: { id: ctx.schoolId ?? "" }, select: { timezone: true } })]);
+  const offThatDay = single.notHeld.filter((l) => l.dateKey === day).length;
   return (
     <>
-    {single.law ? (
+    {hours.rows.length ? (
       <Card>
-        <CardHeader icon={<GavelIcon weight="duotone" className="size-5" />} title={t("academics.singleTitle")} description={t("academics.singleBody")} />
+        <CardHeader icon={<HourglassMediumIcon weight="duotone" className="size-5" />} title={t("academics.hoursTitle")} description={t("academics.hoursBody")} />
+        <CardBody>
+          <CourseHoursTable t={t} rows={hours.rows} streams={streams} course={false} />
+        </CardBody>
+      </Card>
+    ) : null}
+      <Card>
+        <CardHeader icon={<CalendarPlusIcon weight="duotone" className="size-5" />} title={t("academics.extraTitle")} description={single.law ? `${t("academics.extraBody")} ${t("academics.singleBody")}` : t("academics.extraBody")} />
         <CardBody className="space-y-4">
           {single.items.length === 0 ? <p className="text-sm text-fg-muted">{t("academics.singleNone")}</p> : null}
           <ul className="divide-y divide-border text-sm">
             {single.items.map((l) => (
               <li key={l.lectureId} className="flex flex-wrap items-center justify-between gap-2 py-2">
                 <span>
-                  <span className="font-medium text-fg">{t(LECTURE_KIND_KEY[l.classKind ?? l.kind]!)}</span>{" "}
-                  <span className="tabular-nums text-fg-muted">{[isoToDisplayDate(l.dateKey), clock(l.startMinute, l.endMinute), l.marked ? t("academics.markedOf", { marked: l.marked, registered: l.registered }) : null].filter(Boolean).join(" · ")}</span>
+                  <span className="font-medium text-fg">{lectureKindLabel(exactKindOf(l), t, streams)}</span>{" "}
+                  <span className="tabular-nums text-fg-muted">{[isoToDisplayDate(l.dateKey), clock(l.startMinute, l.endMinute), l.labBatchName ? t("streamRecords.batchN", { name: l.labBatchName }) : null, l.roomName, l.marked ? t("academics.markedOf", { marked: l.marked, registered: l.registered }) : null].filter(Boolean).join(" · ")}</span>
                 </span>
                 {single.canAdd ? (
-                  <span className="flex items-center gap-2">
+                  <span className="flex flex-wrap items-center gap-2">
                     <Button asChild size="sm" variant={l.marked ? "secondary" : "primary"}>
-                      <Link href={`/faculty/lectures/${l.lectureId}`}>{t(l.marked ? "academics.reviewMarks" : "academics.markLecture")}</Link>
+                      <Link href={`/faculty/lectures/${l.lectureId}`}>{t(l.marked ? "academics.reviewMarks" : "academics.openClass")}</Link>
                     </Button>
                     <form action={removeSingleClassAction}>
                       <input type="hidden" name="offeringId" value={offeringId} />
@@ -382,14 +396,24 @@ async function AttendanceTab({ t, offeringId, ctx, locale }: { t: T; offeringId:
             ))}
           </ul>
           {single.canAdd ? (
-            <ActionForm action={addSingleClassAction} className="grid gap-3 sm:grid-cols-4">
+            <ActionForm action={addSingleClassAction} className="grid gap-3 sm:grid-cols-3">
               <input type="hidden" name="offeringId" value={offeringId} />
-              <SelectField label={t("academics.singleKind")} name="classKind" defaultValue="MOOT_COURT">
-                {SINGLE_CLASS_KINDS.map((k) => <option key={k} value={k}>{t(LECTURE_KIND_KEY[k]!)}</option>)}
+              <SelectField label={t("academics.singleKind")} name="classKind" defaultValue={single.law ? "MOOT_COURT" : "LECTURE"}>
+                {[...(single.law ? SINGLE_CLASS_KINDS : []), ...EXTRA_CLASS_KINDS].map((k) => <option key={k} value={k}>{lectureKindLabel(k, t, streams)}</option>)}
               </SelectField>
               <DateField label={t("academics.fieldDate")} name="dateKey" required min={single.term.startsOn} max={single.term.endsOn} />
               <TextField label={t("academics.singleFrom")} name="from" type="time" required />
               <TextField label={t("academics.singleTo")} name="to" type="time" required />
+              <SelectField label={t("academics.fieldRoom")} name="roomId" hint={t("academics.extraRoomHint")}>
+                <option value="">{t("academics.offeringRoom")}</option>
+                {single.rooms.map((r) => <option key={r.id} value={r.id}>{r.name}</option>)}
+              </SelectField>
+              {single.batches.length ? (
+                <SelectField label={t("streamRecords.fieldLabBatch")} name="labBatchId" hint={t("streamRecords.fieldLabBatchHint")}>
+                  <option value="">{t("streamRecords.wholeDivision")}</option>
+                  {single.batches.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}
+                </SelectField>
+              ) : null}
               <div className="self-end">
                 <Button type="submit">{t("academics.addSingle")}</Button>
               </div>
@@ -397,9 +421,45 @@ async function AttendanceTab({ t, offeringId, ctx, locale }: { t: T; offeringId:
           ) : null}
         </CardBody>
       </Card>
-    ) : null}
+      <Card>
+        <CardHeader icon={<CalendarXIcon weight="duotone" className="size-5" />} title={t("academics.notHeldTitle")} description={t("academics.notHeldBody")} />
+        <CardBody className="space-y-4">
+          {single.notHeld.length === 0 ? <p className="text-sm text-fg-muted">{t("academics.notHeldNone")}</p> : null}
+          <ul className="divide-y divide-border text-sm">
+            {single.notHeld.map((l) => (
+              <li key={l.lectureId} className="flex flex-wrap items-center justify-between gap-2 py-2">
+                <span className="text-fg-muted">{[isoToDisplayDate(l.dateKey), clock(l.startMinute, l.endMinute), lectureKindLabel(exactKindOf(l), t, streams), l.labBatchName ? t("streamRecords.batchN", { name: l.labBatchName }) : null, l.cancelReason].filter(Boolean).join(" · ")}</span>
+                {single.canAdd ? <Button asChild size="sm" variant="secondary"><Link href={`/faculty/lectures/${l.lectureId}`}>{t("academics.openClass")}</Link></Button> : null}
+              </li>
+            ))}
+          </ul>
+          {single.canAdd ? (
+            <form action={`/faculty/offerings/${offeringId}`} className="flex flex-wrap items-end gap-3">
+              <input type="hidden" name="tab" value="attendance" />
+              <DateField label={t("academics.dayOfClass")} name="day" required defaultValue={day ?? undefined} min={single.term.startsOn} max={single.term.endsOn} />
+              <Button type="submit" variant="secondary">{t("academics.showDay")}</Button>
+            </form>
+          ) : null}
+          {dayClasses ? (
+            dayClasses.length === 0 ? <p className="text-sm text-fg-muted">{t(offThatDay === 0 ? "academics.noClassOnDay" : offThatDay === 1 ? "academics.dayNotHeldOne" : "academics.dayNotHeld")}</p> : (
+              <ul className="divide-y divide-border text-sm">
+                {dayClasses.map((l) => (
+                  <li key={l.lectureId} className="flex flex-wrap items-center justify-between gap-2 py-2">
+                    <span className="text-fg">{[isoToDisplayDate(l.dateKey), clock(l.startMinute, l.endMinute), lectureKindLabel(exactKindOf(l), t, streams), l.labBatchName ? t("streamRecords.batchN", { name: l.labBatchName }) : null, l.roomName].filter(Boolean).join(" · ")}</span>
+                    <Button asChild size="sm" variant="secondary"><Link href={`/faculty/lectures/${l.lectureId}`}>{t("academics.openClass")}</Link></Button>
+                  </li>
+                ))}
+              </ul>
+            )
+          ) : null}
+        </CardBody>
+      </Card>
     <Card>
-      <CardBody className="pt-5">
+      <CardBody className="space-y-3 pt-5">
+        {single.canAdd ? <p className="flex flex-wrap gap-x-4 text-sm">
+          <Link className={LINK} href={`/faculty/offerings/${offeringId}/print`}>{t("academics.printRegister")}</Link>
+          <Link className={LINK} href={`/faculty/offerings/${offeringId}/print?sheet=shortage`}>{t("academics.printShortage")}</Link>
+        </p> : null}
         <AttendanceReportTable t={t} rows={report.rows.filter((r) => r.offeringId === offeringId)} formatAt={(iso) => formatInZone(new Date(iso), school.timezone, { day: "numeric", month: "short" }, locale)} />
       </CardBody>
     </Card>

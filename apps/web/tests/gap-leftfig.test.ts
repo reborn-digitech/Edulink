@@ -366,7 +366,8 @@ describe("FIG-10: new minutes of a confidential committee ask before the old are
     const c = await iqac.listCommittees(who.ctx);
     const form = (kind: string) => {
       const m = c.items.find((x) => x.kind === kind)!.meetings[0]!;
-      return html.slice(html.indexOf(m.minutesFileId!), html.indexOf(m.minutesFileId!) + 6000);
+      const from = html.indexOf(m.minutesFileId!);
+      return html.slice(from, html.indexOf("</form>", from));
     };
     // The office may be shut out of the internal committee's meetings; whichever it may write says it.
     const shown = c.items.filter((x) => x.canMinute && x.meetings.length);

@@ -10,10 +10,11 @@ import { Button, Card, Empty, Failed, Loading, Screen, Text, useToast } from "@/
 import { api } from "@/lib/api";
 import { unwrap } from "@/lib/query";
 import { useLocale, useT } from "@/lib/i18n";
+import { useZone } from "@/lib/institution";
 import { useRole } from "@/lib/session";
 import { useTheme } from "@/lib/theme";
 import { SIGNATURE_SIZE, signatureDataUrl, type Point, type Stroke } from "@/lib/signature-png";
-import { formatInstant, Pill } from "@/screens/family/shared";
+import { formatDayOf, Pill } from "@/screens/family/shared";
 import { must, openWeb } from "./shared";
 
 /**
@@ -64,6 +65,7 @@ function Waiting({ view }: { view: SignaturesView }) {
   const toast = useToast();
   const qc = useQueryClient();
   const { locale } = useLocale();
+  const zone = useZone();
   const decide = useMutation({
     mutationFn: async ({ id, approve }: { id: string; approve: boolean }) => paperSignatureDecidedSchema.parse(must(await api().post(`/api/v1/office/signatures/${id}/decide`, { approve }), t("common.somethingWrong"))),
     onSuccess: (decided) => {
@@ -95,7 +97,7 @@ function Waiting({ view }: { view: SignaturesView }) {
               </Text>
               <Text variant="sm">{[paper.title, paper.serial, set ? t("signatures.setCount", { count: paper.count }) : null].filter(Boolean).join(" · ")}</Text>
               <Text variant="xs" tone="muted">
-                {t("signatures.issuedBy", { name: paper.requestedByName ?? "—", date: formatInstant(paper.createdAt, locale, { day: "numeric", month: "short", year: "numeric" }) })}
+                {t("signatures.issuedBy", { name: paper.requestedByName ?? "—", date: formatDayOf(paper.createdAt, locale, zone) })}
               </Text>
               <View style={{ flexDirection: "row", flexWrap: "wrap", gap: th.space[2] }}>
                 {/* A certificate opens on the phone; a set of report cards is the web's page, signed in there. */}

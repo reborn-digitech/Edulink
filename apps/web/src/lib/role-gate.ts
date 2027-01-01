@@ -2,7 +2,7 @@ import "server-only";
 import { ENDPOINTS } from "./api-catalog";
 import { doorForKind, featuresOf, permits, type Endpoint } from "./api-catalog/types";
 import { isCollegeKind, MODULE_OF_ROLE } from "@edulink/contracts";
-import { committeeSeatsOf } from "./committee-members";
+import { committeeSeatsOf, sitsOnGrievances } from "./committee-members";
 import { isLimitedRole, ROLE_HOME, type LimitedRole, type Role } from "./constants";
 import { NAV, isActive } from "./nav";
 import { AccessError, ModuleOffError, NotForThisKindError } from "./access-error";
@@ -85,7 +85,7 @@ import { assertAnyFeatureOn, assertFeatureSwitchOn } from "./platform-features";
  * A SEAT ON A COMMITTEE (24 December 2026) is a duty too, and of any staff role: a sitting member of the internal or the
  * anti-ragging committee opens the pages of SEAT_PAGES. It is read from the member list at that very request
  * (committee-members.ts `committeeSeatsOf`) and kept nowhere, so the pages shut the minute the member is marked as left.
- * The API doors behind them name every staff role in the catalog, and their library functions ask for the seat.
+ * A seat on the grievance committee opens COMPLAINTS_PAGE in the same way. The API doors behind them name every staff role in the catalog, and their library functions ask for the seat.
  *
  * The four roles that existed before are not checked against `access` here:
  * their handlers do that and the API sweep proves it, and this file is not
@@ -137,9 +137,12 @@ export const APP_SEGMENTS = [
  */
 const MODULE_ROLE_PAGES = ["/notifications", "/assistant"];
 
-/** The pages a sitting member of one of the two committees may open, whatever their role: the committee's own page and the case desk. */
-const SEAT_PAGES = ["/admin/committees", "/cases"];
+/** The pages a sitting member of one of the two committees may open, whatever their role: the committee's own page, the case desk, and the anti-ragging register, which itself refuses a member of the other committee. */
+const SEAT_PAGES = ["/admin/committees", "/cases", "/duties/anti-ragging"];
+/** The page a sitting member of the grievance committee may open, and none of the desk's beside it. */
+const COMPLAINTS_PAGE = "/iqac/grievances/committee";
 async function seatOpens(path: string, ctx: { schoolId: string | null; membershipId?: string | null }): Promise<boolean> {
+  if (ctx.schoolId && ctx.membershipId && path === COMPLAINTS_PAGE) return sitsOnGrievances({ schoolId: ctx.schoolId, membershipId: ctx.membershipId });
   if (!ctx.schoolId || !ctx.membershipId || !SEAT_PAGES.some((p) => path === p || path.startsWith(`${p}/`))) return false;
   return (await committeeSeatsOf({ schoolId: ctx.schoolId, membershipId: ctx.membershipId })).length > 0;
 }
@@ -162,10 +165,10 @@ export function supportPagePermitted(path: string): boolean {
 
 /**
  * The person's own doors: who I am, my account, my devices, my notices, my
- * sign-out, and the harassment or ragging case I am part of. A module role keeps
- * these while its module is off.
+ * sign-out, my own data at a college, and the harassment or ragging case I am
+ * part of. A module role keeps these while its module is off.
  */
-const PERSON_DOORS = ["/api/v1/me", "/api/v1/account", "/api/v1/auth/", "/api/v1/shared/notifications", "/api/v1/events", "/api/v1/shared/inbox", "/api/v1/voice/cases"];
+const PERSON_DOORS = ["/api/v1/me", "/api/v1/account", "/api/v1/auth/", "/api/v1/shared/notifications", "/api/v1/events", "/api/v1/shared/inbox", "/api/v1/privacy", "/api/v1/voice/cases"];
 const isPersonDoor = (path: string) => PERSON_DOORS.some((p) => path === p || path.startsWith(p.endsWith("/") ? p : `${p}/`));
 
 /** The page of a member of staff's own case (24 Dec 2026): it answers them while their own module is off, as the case goes on. Who has it, and that it is a college's, their menu says. */

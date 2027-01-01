@@ -2,18 +2,18 @@ import { useState } from "react";
 import { View } from "react-native";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useRouter } from "expo-router";
-import { facultyHomeSchema, lecturesSchema } from "@edulink/contracts";
+import { exactKindOf, academicsTimetableSchema, facultyHomeSchema, lecturesSchema } from "@edulink/contracts";
 import { Button, Card, Empty, Failed, Loading, Row, Screen, Text } from "@/components";
 import { useTheme } from "@/lib/theme";
 import { addDaysToKey } from "../staff/shared";
 import { api } from "@/lib/api";
 import { unwrap } from "@/lib/query";
-import { useT } from "@/lib/i18n";
+import { useLocale, useT } from "@/lib/i18n";
 import { useSession } from "@/lib/session";
 import { CollegeRoleHome } from "@/screens/college/role-home";
 import { DutyCard } from "@/screens/college/duties";
 import { clock, lectureKindLabel, loadText, weeksTaughtText } from "./words";
-import { formatDate } from "@/lib/dates";
+import { formatDate, weekdayName } from "@/lib/dates";
 
 /**
  * A faculty member's day on the phone (the college's academics, 4 Oct 2026)
@@ -23,6 +23,7 @@ import { formatDate } from "@/lib/dates";
  * FACULTY home, and an HOD's "My teaching". Off, the role home says so.
  */
 export function FacultyHomeScreen({ asTeaching = false }: { asTeaching?: boolean }) {
+  const { locale } = useLocale();
   const t = useT();
   const router = useRouter();
   const session = useSession();
@@ -36,6 +37,8 @@ export function FacultyHomeScreen({ asTeaching = false }: { asTeaching?: boolean
   // An earlier day's lectures (TA-059): a register not marked on its own day is reached a day at a time, never past today.
   const [day, setDay] = useState<string | null>(null);
   const earlier = useQuery({ queryKey: ["academics", "lectures", day], enabled: on && day !== null, placeholderData: keepPreviousData, queryFn: async () => lecturesSchema.parse(unwrap(await api().get(`/api/v1/academics/lectures?date=${day}`))) });
+  // The whole week (ACAD-15): an hour taken of a colleague's course is in no list of courses.
+  const week = useQuery({ queryKey: ["academics", "my-week"], enabled: on, queryFn: async () => academicsTimetableSchema.parse(unwrap(await api().get("/api/v1/academics/timetable"))) });
   if (!on) return <CollegeRoleHome role={asTeaching ? "HOD" : "FACULTY"} />;
   const h = home.data;
   const shown = day !== null ? earlier.data : h?.today;
@@ -58,16 +61,32 @@ export function FacultyHomeScreen({ asTeaching = false }: { asTeaching?: boolean
             {day !== null && earlier.isPending ? <Loading /> : null}
             {day !== null && earlier.isError ? <Failed message={earlier.error.message} onRetry={() => void earlier.refetch()} /> : null}
             {shown?.closed && shown.lectures.length === 0 ? <Text tone="muted">{t(day === null ? "academics.closedToday" : "academics.closedOnDay")}</Text> : null}
-            {shown && !shown.closed && shown.lectures.length === 0 ? <Text tone="muted">{t(day === null ? "academics.noLecturesToday" : "academics.noLecturesOnDay")}</Text> : null}
+            {shown && !shown.closed && shown.lectures.length === 0 && !shown.notHeld?.length ? <Text tone="muted">{t(day === null ? "academics.noLecturesToday" : "academics.noLecturesOnDay")}</Text> : null}
             {(shown?.lectures ?? []).map((l) => (
               <Row
                 key={l.lectureId}
                 title={`${clock(l.startMinute, l.endMinute)} · ${l.courseCode}`}
-                caption={[lectureKindLabel(l.classKind ?? l.kind, t, streams), l.divisionName, l.roomName, l.marked ? t("academics.markedOf", { marked: l.marked, registered: l.registered }) : null, l.substitute ? t("academics.standingIn") : null].filter(Boolean).join(" · ")}
+                caption={[lectureKindLabel(exactKindOf(l), t, streams), l.divisionName, l.labBatchName ? t("streamRecords.batchN", { name: l.labBatchName }) : null, l.roomName, l.marked ? t("academics.markedOf", { marked: l.marked, registered: l.registered }) : null, l.substitute ? t("academics.standingIn") : null].filter(Boolean).join(" · ")}
                 right={<Button label={t(l.marked ? "academics.reviewMarks" : "academics.markLecture")} variant={l.marked ? "secondary" : "primary"} onPress={() => router.push(`/(app)/lecture?id=${l.lectureId}` as never)} />}
               />
             ))}
+            {(shown?.notHeld ?? []).map((l) => (
+              <Row
+                key={l.lectureId}
+                title={`${clock(l.startMinute, l.endMinute)} · ${l.courseCode}`}
+                caption={[t("academics.classNotHeldTitle"), l.divisionName, l.labBatchName ? t("streamRecords.batchN", { name: l.labBatchName }) : null, l.cancelReason].filter(Boolean).join(" · ")}
+                right={<Button label={t("academics.openClass")} variant="secondary" onPress={() => router.push(`/(app)/lecture?id=${l.lectureId}` as never)} />}
+              />
+            ))}
           </Card>
+          {week.isError ? <Failed message={week.error.message} onRetry={() => void week.refetch()} /> : null}
+          {week.data?.cells.length ? (
+            <Card title={t("academics.takenWeekTitle")}>
+              {week.data.cells.map((c) => (
+                <Row key={c.slotId} title={`${weekdayName(c.weekday, locale)} · ${clock(c.startMinute, c.endMinute)}`} caption={[c.courseCode, lectureKindLabel(c.kind, t, streams), c.divisionName, c.labBatchName ? t("streamRecords.batchN", { name: c.labBatchName }) : null, c.roomName].filter(Boolean).join(" · ")} />
+              ))}
+            </Card>
+          ) : null}
           <Card title={t("academics.myOfferingsTitle")}>
             {h.offerings.length === 0 ? (
               <Empty icon="books" title={t("academics.myOfferingsNone")} body={t("academics.myOfferingsNoneBody")} action={<Button label={t("common.retry")} variant="secondary" onPress={() => void home.refetch()} />} />
@@ -85,7 +104,7 @@ export function FacultyHomeScreen({ asTeaching = false }: { asTeaching?: boolean
           {h.toModerate.length ? (
             <Card title={t("academics.toModerateTitle")}>
               {h.toModerate.map((m) => (
-                <Row key={m.componentId} title={`${m.courseCode} · ${m.name}`} caption={m.facultyName ?? undefined} onPress={() => router.push(`/(app)/offering?id=${m.offeringId}&tab=marks` as never)} />
+                <Row key={m.componentId} title={`${m.courseCode} · ${m.name}`} caption={[m.divisionName, m.facultyName].filter(Boolean).join(" · ") || undefined} onPress={() => router.push(`/(app)/offering?id=${m.offeringId}&tab=marks` as never)} />
               ))}
             </Card>
           ) : null}

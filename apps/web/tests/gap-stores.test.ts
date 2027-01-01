@@ -362,7 +362,7 @@ describe("CAMPUS-26: a past year's tables are that year's, or say what was not k
   it("the library then: 6 loans a student, not 4, and the titles not kept, never today's 95", async () => {
     const then = libraryTableSchema.parse(await libraryTableFor(await as("olderAdmin", "ADMIN", "older"), key(THEN)));
     expect(then.issuesPerStudent).toBe(6);
-    expect(then.kept).toEqual({ titles: null, copies: null, periodicals: null, eResources: null, eResourceClicks: null, members: null, issuesPerStudent: 6, expenditurePaise: null });
+    expect(then.kept).toEqual({ titles: null, copies: null, periodicals: null, theses: null, boundVolumes: null, eResources: null, eResourceClicks: null, members: null, issuesPerStudent: 6, expenditurePaise: null });
     // The older fields are still numbers for whoever parses them as numbers.
     expect([then.titles, then.copies, then.members, then.expenditurePaise].every((n) => typeof n === "number")).toBe(true);
     const now = await libraryTable(ids.older!);

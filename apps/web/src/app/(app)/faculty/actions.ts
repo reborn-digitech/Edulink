@@ -1,16 +1,17 @@
 "use server";
 
-import { courseFileItemSaveSchema, coursePlanWeekSchema, internalComponentSaveSchema, lectureMarkSaveSchema, mentoringGroupSaveSchema, mentoringNoteSaveSchema, singleClassSaveSchema } from "@edulink/contracts";
+import { courseFileItemSaveSchema, coursePlanWeekSchema, internalComponentSaveSchema, lectureCancelSchema, lectureMarkSaveSchema, lectureTaughtSchema, mentoringGroupSaveSchema, mentoringNoteSaveSchema, singleClassSaveSchema } from "@edulink/contracts";
 import { requireApiUser } from "@/lib/tenancy";
 import { field, intField, runAction } from "@/lib/module-actions";
 import { RuleRefusal } from "@/lib/rule-refusal";
 import { addSingleClass, markLecture, removeSingleClass } from "@/lib/academics-attendance";
+import { cancelLecture, restoreLecture, saveLectureTopic } from "@/lib/lecture-changes";
 import { parseTimeOfDay } from "@/lib/school-day";
 import { lockInternal, moderateComponent, releaseComponent, removeComponent, saveComponent, saveInternalMarks } from "@/lib/academics-assessment";
 import { addCourseFileItem, reviewCourseFile, saveCoursePlan } from "@/lib/academics-coursefile";
 import { addMentoringNote, saveMentoringGroup } from "@/lib/academics-mentoring";
 import { discard, storeAttachments } from "@/lib/uploads";
-import { answerForm } from "@/lib/form-action";
+import { answerForm, type FormDone } from "@/lib/form-action";
 import type { FieldMap, FormState } from "@/lib/form-state";
 
 /**
@@ -21,15 +22,58 @@ import type { FieldMap, FormState } from "@/lib/form-state";
  */
 const offeringPath = (form: FormData, tab: string) => `/faculty/offerings/${encodeURIComponent(field(form, "offeringId"))}?tab=${tab}`;
 
-export async function markLectureAction(form: FormData): Promise<void> {
-  const lectureId = field(form, "lectureId");
-  await runAction(`/faculty/lectures/${encodeURIComponent(lectureId)}`, async () => {
-    const entries = form
-      .getAll("student")
-      .map(String)
-      .map((id) => ({ studentMembershipId: id, status: field(form, `mark:${id}`) || "PRESENT" }));
-    const r = await markLecture(await requireApiUser(), lectureId, lectureMarkSaveSchema.parse({ clientId: field(form, "clientId"), entries }));
-    return r.closedKept ? "academics.lectureMarkedClosed" : "academics.lectureMarked";
+const lecturePath = (form: FormData) => `/faculty/lectures/${encodeURIComponent(field(form, "lectureId"))}`;
+/** What was taught as the form says it, with what it was drawn with. */
+const taughtOf = (form: FormData) => ({ topic: field(form, "topic") || null, classKind: field(form, "classKind"), was: { topic: field(form, "wasTopic") || null, classKind: field(form, "wasKind") } });
+/** Somebody else wrote the topic meanwhile: theirs stands, and what was typed is said back, as the form is drawn afresh. */
+const keptNote = (standing: string, form: FormData): Extract<FormDone, { note: unknown }>["note"] => (standing ? { key: "academics.topicKept", vars: { standing, typed: field(form, "topic") || "—" } } : { key: "academics.topicKeptEmpty", vars: { typed: field(form, "topic") || "—" } });
+
+/** The register with its topic answers in place (29 Dec 2026): a refusal keeps the marks chosen and the words typed. */
+export async function markLectureAction(previous: FormState, form: FormData): Promise<FormState> {
+  return answerForm(
+    previous,
+    form,
+    async () => {
+      const entries = form
+        .getAll("student")
+        .map(String)
+        .map((id) => ({ studentMembershipId: id, status: field(form, `mark:${id}`) || "PRESENT" }));
+      const r = await markLecture(await requireApiUser(), field(form, "lectureId"), lectureMarkSaveSchema.parse({ clientId: field(form, "clientId"), entries, ...(form.has("wasKind") ? { taught: taughtOf(form) } : {}) }));
+      if (r.topicKept !== undefined) return { key: r.closedKept ? "academics.lectureMarkedClosed" : "academics.lectureMarked", note: keptNote(r.topicKept, form) };
+      return r.closedKept ? { note: { key: "academics.lectureMarkedClosed" } } : "academics.lectureMarked";
+    },
+    { revalidate: [lecturePath(form)] },
+  );
+}
+
+export async function lectureTopicAction(previous: FormState, form: FormData): Promise<FormState> {
+  return answerForm(
+    previous,
+    form,
+    async () => {
+      const r = await saveLectureTopic(await requireApiUser(), field(form, "lectureId"), lectureTaughtSchema.parse(taughtOf(form)));
+      return r.topicKept === undefined ? "academics.topicSaved" : { note: keptNote(r.topicKept, form) };
+    },
+    { revalidate: [lecturePath(form)] },
+  );
+}
+
+export async function cancelLectureAction(previous: FormState, form: FormData): Promise<FormState> {
+  return answerForm(
+    previous,
+    form,
+    async () => {
+      await cancelLecture(await requireApiUser(), field(form, "lectureId"), lectureCancelSchema.parse({ reason: field(form, "reason") }));
+      return "academics.classNotHeldSaved";
+    },
+    { revalidate: [lecturePath(form)] },
+  );
+}
+
+export async function restoreLectureAction(form: FormData): Promise<void> {
+  await runAction(lecturePath(form), async () => {
+    await restoreLecture(await requireApiUser(), field(form, "lectureId"));
+    return "academics.classBackSaved";
   });
 }
 
@@ -43,7 +87,7 @@ export async function addSingleClassAction(previous: FormState, form: FormData):
       const startMinute = parseTimeOfDay(field(form, "from"));
       const endMinute = parseTimeOfDay(field(form, "to"));
       if (startMinute !== null && endMinute !== null && endMinute <= startMinute) throw new RuleRefusal("academics.refuseSingleOrder", 422, undefined, "to");
-      await addSingleClass(ctx, singleClassSaveSchema.parse({ offeringId: field(form, "offeringId"), dateKey: field(form, "dateKey"), startMinute, endMinute, classKind: field(form, "classKind") }));
+      await addSingleClass(ctx, singleClassSaveSchema.parse({ offeringId: field(form, "offeringId"), dateKey: field(form, "dateKey"), startMinute, endMinute, classKind: field(form, "classKind"), roomId: field(form, "roomId") || null, labBatchId: field(form, "labBatchId") || null }));
       return "academics.singleAdded";
     },
     { revalidate: [offeringPath(form, "attendance")], fields: { startMinute: "from", endMinute: "to" } },

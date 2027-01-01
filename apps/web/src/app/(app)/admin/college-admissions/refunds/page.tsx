@@ -4,6 +4,8 @@ import { isCollegeKind } from "@edulink/contracts";
 import { requireRole } from "@/lib/tenancy";
 import { institutionKindOf, isModuleOn } from "@/lib/modules";
 import { refundExceptions } from "@/lib/head-approvals";
+import { dateKeyInZone } from "@/lib/dates";
+import { schoolZone } from "@/lib/school-zone";
 import { getLocale, getT } from "@/lib/i18n/server";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
 import { PageHeader } from "@/components/ui/page-header";
@@ -36,7 +38,7 @@ export default async function RefundExceptionsPage({ searchParams }: { searchPar
   const sp = await searchParams;
   if (!isCollegeKind(kind ?? "SCHOOL")) return <NotCollege t={t} />;
   if (!(await isModuleOn(ctx.schoolId, "ADMISSIONS"))) return <ModuleOff page module="ADMISSIONS" t={t} college />;
-  const list = await refundExceptions(ctx);
+  const [list, zone] = await Promise.all([refundExceptions(ctx), schoolZone(ctx.schoolId)]);
   const back = "/admin/college-admissions/refunds";
   return (
     <div className="space-y-6">
@@ -67,7 +69,7 @@ export default async function RefundExceptionsPage({ searchParams }: { searchPar
                     </Link>
                     <Badge tone={r.status === "APPROVED" ? "ok" : r.status === "REFUSED" ? "danger" : "warn"}>{t(STATUS_KEY[r.status]!)}</Badge>
                   </div>
-                  <p className="text-fg-muted">{t("collegeDesks.refundRow", { amount: money(r.askedPaise, locale), slab: money(r.slabPaise, locale), rule: t(REFUND_RULE_NAME_KEY(r.refundSlab)), name: r.askedByName, date: day(r.askedAt.slice(0, 10), locale) })}</p>
+                  <p className="text-fg-muted">{t("collegeDesks.refundRow", { amount: money(r.askedPaise, locale), slab: money(r.slabPaise, locale), rule: t(REFUND_RULE_NAME_KEY(r.refundSlab)), name: r.askedByName, date: day(dateKeyInZone(new Date(r.askedAt), zone), locale) })}</p>
                   <p className="text-fg">{r.reason}</p>
                   {r.note ? <p className="text-fg-muted">{r.note}</p> : null}
                   {list.canDecide && r.status === "ASKED" ? (

@@ -2,6 +2,8 @@ import "server-only";
 import { db } from "./db";
 import { toCsv } from "./csv";
 import { audit } from "./audit";
+import { todayKey } from "./dates";
+import { schoolZone } from "./school-zone";
 import { monthRoll } from "./attendance-history";
 
 /**
@@ -139,6 +141,6 @@ export async function enrolmentExport(ctx: Caller): Promise<CsvExport> {
     meta: { kind: "enrolment", rows: rows.length },
   });
 
-  const stamp = new Date().toISOString().slice(0, 10);
+  const stamp = todayKey(await schoolZone(ctx.schoolId));
   return { filename: `edulink-enrolment-${stamp}.csv`, csv, rows: rows.length };
 }

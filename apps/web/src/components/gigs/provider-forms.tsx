@@ -3,7 +3,7 @@
 import { useState, useTransition } from "react";
 import { useRouter } from "@/lib/navigation";
 import { Button } from "@/components/ui/button";
-import { SelectField, TextField } from "@/components/ui/field";
+import { DateField, SelectField, TextField } from "@/components/ui/field";
 import { useToast } from "@/components/ui/toast";
 import { useLocale, useT } from "@/lib/i18n";
 import { formatPaise } from "@edulink/i18n";
@@ -343,8 +343,8 @@ export function SeriesForm({ workshops, maxSeats, gate = null, meeting = null }:
               <TextField label={t("gigs.seriesTime")} type="time" value={time} onChange={(e) => setTime(e.target.value)} data-testid="series-time" />
             </div>
             <div className="grid grid-cols-2 gap-3" data-typing="en">
-              <TextField label={t("gigs.seriesFrom")} type="date" value={from} onChange={(e) => setFrom(e.target.value)} data-testid="series-from" />
-              <TextField label={t("gigs.seriesUntil")} type="date" value={until} onChange={(e) => setUntil(e.target.value)} data-testid="series-until" />
+              <DateField label={t("gigs.seriesFrom")} value={from} onChange={(e) => setFrom(e.target.value)} data-testid="series-from" />
+              <DateField label={t("gigs.seriesUntil")} value={until} onChange={(e) => setUntil(e.target.value)} data-testid="series-until" />
             </div>
           </>
         )}

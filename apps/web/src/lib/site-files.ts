@@ -28,6 +28,8 @@ export const SITE_FILES_MAX = 120;
 export type SiteFileRow = { fileId: string; kind: "IMAGE" | "PDF"; name: string; size: number; createdAt: Date; usedBy: { use: SiteFileUse; label: string }[] };
 export type SiteFileResult = { ok: true; file: SiteFileRow } | { ok: false; errorKey: TranslationKey; vars?: Record<string, string | number> };
 
+const NOT_THAT = { PDF: "siteEditor.refuseNotPdf", IMAGE: "siteEditor.refuseNotPicture" } as const;
+
 /** Store an uploaded picture or PDF for the site. `want` is what the editor's control asked for. */
 export async function uploadSiteFile(ctx: ActiveContext, file: File, want: "IMAGE" | "PDF"): Promise<SiteFileResult> {
   const ed = await siteEditor(ctx);
@@ -36,13 +38,15 @@ export async function uploadSiteFile(ctx: ActiveContext, file: File, want: "IMAG
   try {
     stored = await storeFile(file, { maxBytes: SITE_FILE_MAX_BYTES });
   } catch (error) {
+    // The store names every kind it keeps; each control here takes one.
+    if (error instanceof UploadError && error.key === "refusal.fileTypeUnsupported") return { ok: false, errorKey: NOT_THAT[want] };
     if (error instanceof UploadError) return { ok: false, errorKey: error.key, vars: error.vars };
     throw error;
   }
   const kind = stored.mime === "application/pdf" ? "PDF" : stored.kind === "image" && stored.mime !== "image/gif" ? "IMAGE" : null;
   if (kind !== want) {
     await deleteStoredFile(stored.fileId);
-    return { ok: false, errorKey: want === "PDF" ? "siteEditor.refuseNotPdf" : "siteEditor.refuseNotPicture" };
+    return { ok: false, errorKey: NOT_THAT[want] };
   }
   const row = await db.schoolSiteFile.create({
     data: { schoolId: ed.schoolId, fileId: stored.fileId, kind, mime: stored.mime, size: stored.size, name: stored.name, uploadedByUserId: ed.userId },

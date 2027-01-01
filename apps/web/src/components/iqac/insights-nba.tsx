@@ -19,7 +19,7 @@ export function NbaFormatLine({ t, format }: { t: Translate; format: string | nu
 }
 
 /** The NBA SAR's section: on /hod/nba and the IQAC's NBA document page. */
-export function NbaInsightsSection({ t, insights, role, locale, simulatorHref }: { t: Translate; insights: NbaInsights; role: Who; locale: string; simulatorHref: string | null }) {
+export function NbaInsightsSection({ t, insights, role, locale, zone, simulatorHref }: { t: Translate; insights: NbaInsights; role: Who; locale: string; zone: string; simulatorHref: string | null }) {
   return (
     <Card data-testid="insights-nba">
       <CardHeader
@@ -64,7 +64,7 @@ export function NbaInsightsSection({ t, insights, role, locale, simulatorHref }:
           <h3 className="text-sm font-semibold text-fg">{t("insights.nbaSelfTitle")}</h3>
           <StepList t={t} rows={insights.selfAssess} role={role} limit={6} />
         </section>
-        <LastDone t={t} rows={insights.lastDone} locale={locale} sinceKey="insights.doneSinceFiling" />
+        <LastDone t={t} rows={insights.lastDone} locale={locale} zone={zone} sinceKey="insights.doneSinceFiling" />
         <InsightsNotAScore t={t} />
       </CardBody>
     </Card>

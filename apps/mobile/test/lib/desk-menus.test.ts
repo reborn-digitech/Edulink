@@ -62,7 +62,10 @@ describe("the desks' own pages in More", () => {
 
   it("what still opens the web for the office and the head: the library desk, the campus settings, the committees and the accreditation file", () => {
     // In the menu's order since the seven groups (27 Oct 2026, item 3): the council's notices under Communication, the rest under Modules.
-    expect(webOf("ADMIN")).toEqual([["/bulletin/council", null], ["/library", "LIBRARY"], ["/admin/college-campus", "ACADEMICS"], ["/admin/committees", "IQAC"]]);
-    expect(webOf("PRINCIPAL")).toEqual([["/bulletin/council", null], ["/library/reports", "LIBRARY"], ["/principal/accreditation", "IQAC"], ["/admin/committees", "IQAC"]]);
+    // Teachers' registrations and approvals are written from letters in the hand, on the web (24 Dec 2026).
+    const approvals = ["/admin/faculty-records/credentials", "IQAC"];
+    expect(webOf("ADMIN")).toEqual([approvals, ["/bulletin/council", null], ["/library", "LIBRARY"], ["/admin/college-campus", "ACADEMICS"], ["/admin/committees", "IQAC"]]);
+    // A college's yearly appraisal stands with the people (26 Dec 2026).
+    expect(webOf("PRINCIPAL")).toEqual([["/principal/appraisals", "ACADEMICS"], approvals, ["/bulletin/council", null], ["/library/reports", "LIBRARY"], ["/principal/accreditation", "IQAC"], ["/admin/committees", "IQAC"]]);
   });
 });

@@ -3,7 +3,8 @@ import { db } from "./db";
 import { termForDate } from "./terms";
 import { finishedYearContaining } from "./academic-year";
 import { listHolidays, isSchoolClosed } from "./holidays";
-import { formatDateKey, parseTeachingDays } from "./dates";
+import { dateKeyInZone, formatDateKey, parseTeachingDays } from "./dates";
+import { schoolZone } from "./school-zone";
 import { audit } from "./audit";
 import { refuseAtACollege } from "./modules";
 import { AccessError } from "./tenancy";
@@ -151,7 +152,7 @@ export async function createSeries(
        * that grade and name for good. Found by the third year of a three-year
        * simulation. A counter breaks the tie the way the eye expects.
        */
-      const stamp = existing.archivedAt.toISOString().slice(0, 10);
+      const stamp = dateKeyInZone(existing.archivedAt, await schoolZone(schoolId));
       let renamed = `${name} (${stamp})`;
       for (let n = 2; ; n++) {
         const taken = await db.examSeries.findFirst({

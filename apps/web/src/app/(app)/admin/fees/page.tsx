@@ -8,7 +8,8 @@ import { institutionKindOf } from "@/lib/modules";
 import { feeOverview } from "@/lib/fees-reports";
 import { listAcademicYears } from "@/lib/academic-year";
 import { FEE_CLAIM_STALE_DAYS } from "@/lib/constants";
-import { formatDateKey } from "@/lib/dates";
+import { dateKeyInZone, formatDateKey } from "@/lib/dates";
+import { schoolZone } from "@/lib/school-zone";
 import { getLocale, getT } from "@/lib/i18n/server";
 import { Card, CardBody, CardHeader, StatTile } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -38,7 +39,7 @@ export default async function FeesOverviewPage() {
   const ctx = await requireRole("ADMIN", "PRINCIPAL", "ACCOUNTS");
   const college = isCollegeKind((await institutionKindOf(ctx.schoolId)) ?? "SCHOOL");
   const office = ctx.role === "ADMIN" || ctx.role === "ACCOUNTS";
-  const o = await feeOverview(ctx);
+  const [o, zone] = await Promise.all([feeOverview(ctx), schoolZone(ctx.schoolId)]);
   const money = (paise: number) => formatPaise(paise, locale);
   const dateOf = (key: string) => formatDateKey(key, { day: "numeric", month: "short" }, locale);
 
@@ -248,7 +249,7 @@ export default async function FeesOverviewPage() {
                     <span className="min-w-0 flex-1">
                       <span className="block truncate font-medium text-fg">{p.pupilName}</span>
                       <span className="block text-xs text-fg-muted">
-                        {dateOf(p.when.toISOString().slice(0, 10))} · {METHOD_KEY[p.method] ? t(METHOD_KEY[p.method]!) : p.method}
+                        {dateOf(dateKeyInZone(p.when, zone))} · {METHOD_KEY[p.method] ? t(METHOD_KEY[p.method]!) : p.method}
                         {p.receiptId && p.serial && (
                           <>
                             {" · "}

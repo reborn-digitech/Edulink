@@ -332,6 +332,12 @@ export const examFormDecideSchema = z
 /* -------------------------------------------------------------------------- */
 
 export const examScheduleSaveSchema = z.object({ courseId: cuid, at: iso, durationMin: z.number().int().min(30).max(360).default(180) });
+/** One member of staff on two duties at once: the paper and hall of each, and when each begins. */
+export const examDutyClashSchema = z.object({ membershipId: z.string(), name: z.string(), courseCode: z.string(), hall: z.string(), at: iso, otherCourseCode: z.string(), otherHall: z.string(), otherAt: iso });
+export type ExamDutyClash = z.infer<typeof examDutyClashSchema>;
+/** POST /api/v1/exam-cell/sessions/{sessionId}/schedule: `clashes` are the moved paper's invigilators who watch another hall at its new hours; left out where there is none. */
+export const examScheduleSavedSchema = examActionResultSchema.extend({ clashes: z.array(examDutyClashSchema).optional() });
+export type ExamScheduleSaved = z.infer<typeof examScheduleSavedSchema>;
 export const examRoomSaveSchema = z.object({ scheduleId: cuid, name: text(1, 60), capacity: z.number().int().min(2).max(500), roomId: cuid.nullable().optional() });
 export const examSeatingBuildSchema = z.object({ scheduleId: cuid.optional() });
 /** GET /api/v1/exam-cell/schedules/{scheduleId}/seating — who sits where. */
@@ -660,6 +666,8 @@ export const examAfterSchema = z.object({
   abcConnected: z.boolean(),
   students: z.array(z.object({ membershipId: z.string(), name: z.string(), code: z.string().nullable() })),
   convocations: z.array(z.object({ year: z.number().int(), status: convocationStatusSchema, graduates: z.number().int(), finalizedAt: iso.nullable(), /** Those on the list who finished in an earlier year, after its list was final. */ late: z.array(z.object({ name: z.string(), finishedYear: z.number().int() })).optional() })),
+  /** What the paper of a finished course is called here: a degree certificate, a certificate where a course gives no degree, or either. */
+  finishedPapers: z.array(z.enum(["DEGREE", "CERTIFICATE"])).optional(),
   /** The main examinations with a published result, newest first, and the classes: what a grade card may be issued for. Absent from an older server. */
   resultSessions: z.array(z.object({ id: z.string(), name: z.string() })).optional(),
   classes: z.array(z.object({ id: z.string(), name: z.string() })).optional(),
@@ -674,6 +682,9 @@ export const gradeCardsClassSchema = z.object({ sessionId: cuid, divisionId: cui
 export const examDocumentRevokeSchema = z.object({ reason: z.string().trim().min(5).max(300) });
 export const creditPushSendSchema = z.object({ termId: cuid.optional() });
 export const convocationBuildSchema = z.object({ year: z.number().int().min(2000).max(2100), finalize: z.boolean().default(false) });
+/** `leftOut`: who has finished the programme but is not on the list, as a minor or honours marked as finished no longer has its credits; in credits, not tenths. */
+export const convocationBuiltSchema = examActionResultSchema.extend({ leftOut: z.array(z.object({ studentMembershipId: cuid, name: z.string(), track: z.string(), earned: z.number(), asked: z.number() })).optional() });
+export type ConvocationBuilt = z.infer<typeof convocationBuiltSchema>;
 
 /** GET /api/v1/public/exam-documents/{code} — is the paper real; nothing about the student. */
 export const examDocumentCheckSchema = z.object({
@@ -685,6 +696,8 @@ export const examDocumentCheckSchema = z.object({
   revokedAt: iso.nullable(),
   /** Of kind DEGREE: issued for a certificate, a diploma or a postgraduate diploma, and headed "Certificate". */
   noDegree: z.literal(true).optional(),
+  /** The college's own zone, in which the paper prints its day. */
+  timeZone: z.string().optional(),
 });
 export type ExamDocumentCheck = z.infer<typeof examDocumentCheckSchema>;
 
@@ -759,11 +772,13 @@ export type AttendAgain = z.infer<typeof attendAgainSchema>;
 /** GET /api/v1/exam-cell/mine — a student's own exams, or (with childId) a guardian's child's under the RESULTS grant. */
 export const myExamsSchema = z.object({
   name: z.string(),
+  /** The zone of the student's college, in which the hours and days are read; absent from an older server. */
+  timeZone: z.string().optional(),
   canAct: z.boolean(),
   forms: z.array(myExamFormSchema),
   tickets: z.array(z.object({ id: z.string(), number: z.string(), sessionName: z.string(), /** The seat number the university gave; absent where none was pasted. */ universitySeatNo: z.string().optional() })),
   seating: z.array(z.object({ courseCode: z.string(), courseName: z.string(), at: iso, roomName: z.string(), seatNo: z.number().int() })),
-  results: z.array(z.object({ sessionId: z.string(), sessionName: z.string(), publishedAt: iso.nullable(), revaluationOpenUntil: dateKey.nullable(), result: termResultViewSchema, /** Course ids a revaluation changed whose corrected run is not published yet (A3-journeys-11); [] from an older server. */ underCorrection: z.array(z.string()).default([]) })),
+  results: z.array(z.object({ sessionId: z.string(), sessionName: z.string(), publishedAt: iso.nullable(), revaluationOpenUntil: dateKey.nullable(), result: termResultViewSchema, /** Course ids a revaluation, or an agreed correction of a closed internal mark, changed whose corrected run is not published yet (A3-journeys-11); [] from an older server. */ underCorrection: z.array(z.string()).default([]) })),
   cgpa: z.number().nullable(),
   creditsEarned: z.number(),
   documents: z.array(examDocumentRowSchema),

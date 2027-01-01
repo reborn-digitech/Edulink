@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { caseYear, YEARS_OFFERED, yearlyKinds } from "@/lib/cases/yearly";
 import { formatDateKey, todayKey } from "@/lib/dates";
@@ -33,7 +34,13 @@ export default async function CaseYearPage({ searchParams }: { searchParams: Pro
   const word = (path: string) => t(path as TranslationKey);
   return (
     <div className="space-y-5">
-      <PageHeader title={t("casePapers.yearTitle")} description={t("casePapers.yearIntro")} back={{ href: "/cases", label: t("casePages.back") }} />
+      <PageHeader title={t("casePapers.yearTitle")} description={t("casePapers.yearIntro")} back={{ href: "/cases", label: t("casePages.back") }}
+        actions={
+          <Button asChild variant="secondary" size="sm">
+            <Link href="/cases/report/sent">{t("committeeReports.title")}</Link>
+          </Button>
+        }
+      />
       <Card>
         <CardBody className="space-y-5 pt-5 text-sm">
           <form method="get" className="flex flex-wrap items-end gap-3">

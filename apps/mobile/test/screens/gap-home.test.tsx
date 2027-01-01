@@ -52,6 +52,16 @@ describe("EXTRA-P01: a college student's home on the phone", () => {
     expect(screen.queryByText("No lessons today.")).toBeNull();
   });
 
+  it("lists the extra classes and those not held over the coming days, a seminar by its own name (ACAD-14)", async () => {
+    const extra = { lectureId: cuid(51), dateKey: "2026-09-13", startMinute: 600, endMinute: 660, courseCode: "ACC201", courseName: "Accountancy", classKind: "SEMINAR", roomName: "Room 12", held: true };
+    const changes = [extra, { ...extra, lectureId: cuid(52), dateKey: "2026-09-14", courseCode: "ECO202", courseName: "Economics", classKind: "LECTURE", held: false }];
+    await renderFamily(<StudentHome />, ME_STUDENT, { "/api/v1/family/student/overview": () => ({ ...STUDENT, college: { ...COLLEGE, changes } }) });
+    expect(await screen.findByText("Changes to your classes")).toBeTruthy();
+    expect(screen.getByText("Extra class · ACC201")).toBeTruthy();
+    expect(screen.getByText(/10:00–11:00 · Accountancy · Seminar · Room 12/)).toBeTruthy();
+    expect(screen.getByText("Not held · ECO202")).toBeTruthy();
+  });
+
   it("the student's own attendance tab draws the courses, not an empty register", async () => {
     await renderFamily(<FamilyAttendance />, ME_STUDENT, { "/api/v1/family/student/overview": () => STUDENT });
     expect(await screen.findByText("ACC201 · 82%")).toBeTruthy();

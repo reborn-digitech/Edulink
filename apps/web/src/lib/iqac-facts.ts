@@ -12,6 +12,7 @@ import { governance } from "./iqac-facts/governance";
 import { mentors } from "./iqac-facts/mentors";
 import { people, peopleByYear } from "./iqac-facts/people";
 import { placement } from "./iqac-facts/placement";
+import { posts } from "./iqac-facts/posts";
 import { projects } from "./iqac-facts/projects";
 import { research } from "./iqac-facts/research";
 import { seats } from "./iqac-facts/seats";
@@ -50,7 +51,7 @@ export { nirfFacts, rankingBasis, rankingOf, type Ranking } from "./iqac-facts/n
 export type GatheredFacts = GroupFacts & { /** The people of each year that has begun, for the college to check against its own lists. */ byYear: YearPeople[]; /** Its teachers who served part of a year, by name, and how many the college took off. */ teachersBy: YearTeachers[]; /** How many the record cannot place, for the filing to say so. */ unsure: UnsureCounts };
 
 /** The groups, in the steps they are read in: those of one step together, the steps one after another, so that one gathering never asks for every table at once. */
-const STEPS: readonly (readonly FactGroup[])[] = [[people, windowYears, research, activities, committees, surveys, governance], [courses, mentors, seats], [projects], [exams], [placement], [aid], [campus]];
+const STEPS: readonly (readonly FactGroup[])[] = [[people, windowYears, research, activities, committees, surveys, governance], [courses, mentors, seats, posts], [projects], [exams], [placement], [aid], [campus]];
 export const FACT_GROUPS: readonly FactGroup[] = STEPS.flat();
 
 export async function gatherFacts(schoolId: string, windowFrom: string, windowTo: string, entered: Entered, now = new Date(), opts: GatherOptions = {}): Promise<GatheredFacts> {
@@ -78,7 +79,7 @@ export async function gatherFacts(schoolId: string, windowFrom: string, windowTo
 export function naacFacts(framework: NaacListCode, gathered: GatheredFacts, yearly = false): GatheredFacts {
   const facts = { ...gathered.facts };
   const evidence = { ...gathered.evidence };
-  const { placedPassed, sportsCulturalHeld, ...reasons } = gathered.reasons;
+  const { placedPassed, sportsCulturalHeld, valueAddedHeld, valueAddedHeldParticipants, ...reasons } = gathered.reasons;
   if (OLDER_LIST[framework] === "AFFILIATED_UG" && facts.outgoingPassed !== undefined) {
     facts.placed = facts.placedPassed ?? null;
     facts.higherStudies = facts.higherPassed ?? null;
@@ -89,6 +90,19 @@ export function naacFacts(framework: NaacListCode, gathered: GatheredFacts, year
     facts.sportsCulturalEvents = facts.sportsCulturalHeld;
     evidence.sportsCulturalEvents = evidence.sportsCulturalHeld ?? [];
     if (sportsCulturalHeld) reasons.sportsCulturalEvents = sportsCulturalHeld;
+  }
+  // The yearly form and the older autonomous list ask for the courses offered; the others count the online ones completed elsewhere too.
+  if ((yearly || framework === "AUTONOMOUS") && facts.valueAddedHeld !== undefined) {
+    for (const [k, held, why] of [["valueAddedCourses", "valueAddedHeld", valueAddedHeld], ["valueAddedParticipants", "valueAddedHeldParticipants", valueAddedHeldParticipants]] as const) {
+      facts[k] = facts[held] ?? null;
+      evidence[k] = evidence[held] ?? [];
+      delete reasons[k];
+      if (why) reasons[k] = why;
+    }
+  }
+  for (const k of ["valueAddedHeld", "valueAddedHeldParticipants"] as const) {
+    delete facts[k];
+    delete evidence[k];
   }
   delete facts.sportsCulturalHeld;
   delete evidence.sportsCulturalHeld;

@@ -11,6 +11,8 @@ import { sealingAvailable, seal, open } from "./secret-box";
 import { isDeployedServer, readFeesGatewayTransport } from "./env";
 import { notify } from "./notify";
 import { standingOf } from "./college-office";
+import { publishWithinOrder, structuresOnHead, tellAbove, tellHoldLifted } from "./fee-approval";
+import { assertCollege } from "./modules";
 import { FEE_ORDER_RECONCILE_AFTER_MS } from "./constants";
 import type { GatewayAccount } from "./gateway";
 import type { ActiveContext } from "./session";
@@ -236,20 +238,44 @@ export async function listHeads(schoolId: string, opts: { includeRetired?: boole
   return rows.map((h) => ({ id: h.id, name: h.name, code: h.code, kind: (FEE_HEAD_KINDS as readonly string[]).includes(h.kind) ? (h.kind as FeeHeadKind) : "OTHER", sortOrder: h.sortOrder, retiredAt: h.retiredAt, inUse: h._count.lines > 0 }));
 }
 
-export async function saveHead(ctx: ActiveContext, input: { id?: string; name: string; code: string; kind: FeeHeadKind; sortOrder?: number }): Promise<string> {
+/** `kindUnsure`: a phone that does not know the kind UNIVERSITY sends such a head back as OTHER, and it stays what it is. */
+export async function saveHead(ctx: ActiveContext, input: { id?: string; name: string; code: string; kind: FeeHeadKind; sortOrder?: number; kindUnsure?: boolean }): Promise<string> {
   const caller = office(ctx);
   const name = input.name.trim().slice(0, 60);
   const code = input.code.trim().toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8);
   if (name.length < 2) throw new AccessError("fees.refuseHeadName");
   if (code.length < 2) throw new AccessError("fees.refuseHeadCode");
-  const kind: FeeHeadKind = (FEE_HEAD_KINDS as readonly string[]).includes(input.kind) ? input.kind : "OTHER";
+  let kind: FeeHeadKind = (FEE_HEAD_KINDS as readonly string[]).includes(input.kind) ? input.kind : "OTHER";
+  if (kind === "UNIVERSITY") await assertCollege(caller.schoolId);
   const clash = await db.feeHead.findFirst({ where: { schoolId: caller.schoolId, code, ...(input.id ? { id: { not: input.id } } : {}) }, select: { id: true } });
   if (clash) throw new AccessError("fees.refuseHeadCodeTaken", "FORBIDDEN", { code });
   if (input.id) {
-    const existing = await db.feeHead.findFirst({ where: { id: input.id, schoolId: caller.schoolId }, select: { id: true } });
-    if (!existing) throw new AccessError("fees.notFound", "NOT_FOUND");
-    await db.feeHead.update({ where: { id: input.id }, data: { name, code, kind, sortOrder: input.sortOrder ?? 0 } });
-    await audit({ schoolId: caller.schoolId, actorUserId: caller.userId, action: "fees.headUpdate", targetType: "FeeHead", targetId: input.id, meta: { name, code } });
+    const id = input.id;
+    const done = await db.$tenantTransaction(async (raw) => {
+      const tx = raw as typeof db;
+      // The structures before the head, as saving a structure takes them (updateStructure).
+      const before = await structuresOnHead(tx, caller.schoolId, id);
+      // The payments noted to the university stand on its head; noteRemittance locks the same row, so none slips in between.
+      await tx.$queryRaw`SELECT "id" FROM "FeeHead" WHERE "id" = ${id} AND "schoolId" = ${caller.schoolId} FOR UPDATE`;
+      const existing = await tx.feeHead.findFirst({ where: { id, schoolId: caller.schoolId }, select: { kind: true } });
+      if (!existing) throw new AccessError("fees.notFound", "NOT_FOUND");
+      if (input.kindUnsure && existing.kind === "UNIVERSITY" && kind === "OTHER") kind = "UNIVERSITY";
+      if (existing.kind === "UNIVERSITY" && kind !== "UNIVERSITY" && (await tx.universityRemittance.count({ where: { schoolId: caller.schoolId, headId: id, voidedAt: null } }))) throw new AccessError("collegeOffice.refuseHeadHasRemittances");
+      await tx.feeHead.update({ where: { id }, data: { name, code, kind, sortOrder: input.sortOrder ?? 0 } });
+      if (existing.kind === kind) {
+        await audit({ schoolId: caller.schoolId, actorUserId: caller.userId, action: "fees.headUpdate", targetType: "FeeHead", targetId: id, meta: { name, code } }, tx);
+        return { lifted: [], held: [] };
+      }
+      // The kind says whether a head counts against the authority's order, so a structure may come within its order, or go above it, here.
+      const waited = new Set(before.filter((s) => s.waits).map((s) => s.id));
+      const after = await structuresOnHead(tx, caller.schoolId, id);
+      const lifted = after.filter((s) => !s.waits && waited.has(s.id)).map((s) => s.name);
+      const held = after.filter((s) => s.waits && !waited.has(s.id)).map((s) => s.name);
+      await audit({ schoolId: caller.schoolId, actorUserId: caller.userId, action: "fees.headUpdate", targetType: "FeeHead", targetId: id, meta: { name, code, was: { kind: existing.kind }, kind, ...(lifted.length ? { withinOrderNow: lifted } : {}), ...(held.length ? { aboveOrderNow: held } : {}) } }, tx);
+      return { lifted, held };
+    });
+    if (done.lifted.length) await tellHoldLifted(caller.schoolId, name, done.lifted, caller.userId);
+    if (done.held.length) await tellAbove(caller.schoolId, done.held, caller.userId);
     return input.id;
   }
   const created = await db.feeHead.create({ data: { schoolId: caller.schoolId, name, code, kind, sortOrder: input.sortOrder ?? 0 }, select: { id: true } });
@@ -435,6 +461,9 @@ export async function updateStructure(ctx: ActiveContext, structureId: string, i
   const checked = checkStructureInput(input, new Set(heads.map((h) => h.id)));
   await db.$tenantTransaction(async (raw) => {
     const tx = raw as typeof db;
+    // Read again under the lock: the principal may have published it, at the amounts they saw, since the check above.
+    const [now] = await tx.$queryRaw<{ publishedAt: Date | null }[]>`SELECT "publishedAt" FROM "FeeStructure" WHERE "id" = ${structureId} FOR UPDATE`;
+    if (now?.publishedAt) throw new AccessError("fees.refusePublishedEdit");
     await tx.feeInstalment.deleteMany({ where: { structureId } });
     await tx.feeStructure.update({
       where: { id: structureId },
@@ -458,11 +487,14 @@ export async function updateStructure(ctx: ActiveContext, structureId: string, i
 
 export async function publishStructure(ctx: ActiveContext, structureId: string): Promise<void> {
   const caller = office(ctx);
-  const s = await db.feeStructure.findFirst({ where: { id: structureId, schoolId: caller.schoolId }, select: { id: true, publishedAt: true, archivedAt: true } });
+  const s = await db.feeStructure.findFirst({ where: { id: structureId, schoolId: caller.schoolId }, select: { id: true, publishedAt: true, archivedAt: true, programmeId: true } });
   if (!s) throw new AccessError("fees.notFound", "NOT_FOUND");
   if (s.archivedAt) throw new AccessError("fees.refuseArchived");
   if (s.publishedAt) return;
-  await db.feeStructure.update({ where: { id: structureId }, data: { publishedAt: new Date() } });
+  // A college's structure above the amount its authority approved waits for the principal's reason (fee-approval.ts).
+  if (s.programmeId) {
+    if (!(await publishWithinOrder(caller.schoolId, structureId))) return;
+  } else await db.feeStructure.update({ where: { id: structureId }, data: { publishedAt: new Date() } });
   await audit({ schoolId: caller.schoolId, actorUserId: caller.userId, action: "fees.structurePublish", targetType: "FeeStructure", targetId: structureId });
 }
 
@@ -1060,7 +1092,7 @@ export type PupilLedger = {
   year: { id: string; name: string } | null;
   plan: { structureId: string; structureName: string } | null;
   demands: DemandRow[];
-  concessions: { id: string; headId: string | null; headName: string | null; kind: string; value: number; reason: string; grantedBy: string; createdAt: Date; revokedAt: Date | null }[];
+  concessions: { id: string; headId: string | null; headName: string | null; kind: string; value: number; reason: string; grantedBy: string; createdAt: Date; revokedAt: Date | null; approvalStatus: string }[];
   payments: {
     id: string;
     amountPaise: number;
@@ -1112,7 +1144,7 @@ export async function pupilLedger(schoolId: string, studentMembershipId: string,
     year,
     plan: plan ? { structureId: plan.structureId, structureName: plan.structure.name } : null,
     demands: rows,
-    concessions: concessions.map((c) => ({ id: c.id, headId: c.headId, headName: c.head?.name ?? null, kind: c.kind, value: c.value, reason: c.reason, grantedBy: c.grantedBy.name, createdAt: c.createdAt, revokedAt: c.revokedAt })),
+    concessions: concessions.map((c) => ({ id: c.id, headId: c.headId, headName: c.head?.name ?? null, kind: c.kind, value: c.value, reason: c.reason, grantedBy: c.grantedBy.name, createdAt: c.createdAt, revokedAt: c.revokedAt, approvalStatus: c.approvalStatus })),
     payments: payments.map((p) => ({
       id: p.id,
       amountPaise: p.amountPaise,

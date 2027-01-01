@@ -28,6 +28,9 @@ export default async function ExamCheckPage({ searchParams }: { searchParams: Pr
   const gate = code ? await consumeByCaller("certificate-check", CODE_LOOKUPS) : null;
   const limited = gate !== null && !gate.allowed;
   const result = code && !limited ? await checkExamDocument(school, code) : null;
+  const found = Boolean(result?.serial);
+  // A ticket's code is its college's own: without the college, which only the square code brings, a true ticket is not found.
+  const byScan = school || found ? null : <p className="mt-2 text-sm leading-relaxed text-fg-muted">{t("examCell.checkTicketByScan")}</p>;
   return (
     <main id="main" className="flex min-h-safe flex-col justify-center bg-bg px-4 py-10 sm:px-8">
       <div className="mx-auto w-full max-w-sm">
@@ -56,6 +59,7 @@ export default async function ExamCheckPage({ searchParams }: { searchParams: Pr
               data-testid="exam-check-code"
             />
           </label>
+          {result ? null : byScan}
           <Button type="submit" block icon={<MagnifyingGlassIcon weight="bold" />}>
             {t("certificates.verifyCheck")}
           </Button>
@@ -69,6 +73,7 @@ export default async function ExamCheckPage({ searchParams }: { searchParams: Pr
           <section className="mt-8" aria-live="polite">
             {result.valid ? <CheckCircleIcon weight="duotone" className="size-9 text-ok" /> : <XCircleIcon weight="duotone" className="size-9 text-danger" />}
             <h2 className="mt-3 text-xl font-bold tracking-tight text-fg">{result.valid ? t("examCell.checkValid") : result.serial ? t("examCell.checkRevoked") : t("examCell.checkUnknown")}</h2>
+            {byScan}
             {result.serial ? (
               <dl className="mt-4 space-y-1 text-sm">
                 <div>
@@ -85,7 +90,7 @@ export default async function ExamCheckPage({ searchParams }: { searchParams: Pr
                 </div>
                 <div>
                   <dt className="inline text-fg-muted">{t("examCell.pdfIssued")} </dt>
-                  <dd className="inline font-medium">{result.issuedAt ? formatDate(new Date(result.issuedAt), "Asia/Kolkata") : "—"}</dd>
+                  <dd className="inline font-medium">{result.issuedAt ? formatDate(new Date(result.issuedAt), result.timeZone ?? "Asia/Kolkata") : "—"}</dd>
                 </div>
               </dl>
             ) : null}

@@ -13,7 +13,8 @@ import type { FactSource, GroupFacts } from "./context";
 
 /** Which entered input stands for which fact; `fallback` ones are used only where the rows give nothing. */
 export const ENTERED_FACT: Record<IqacEnteredInput, { fact: string; fallback: boolean }> = {
-  SANCTIONED_POSTS: { fact: "sanctionedPosts", fallback: false },
+  // The register of posts counts where it holds a teaching post (posts.ts); the typed number stands where it does not.
+  SANCTIONED_POSTS: { fact: "sanctionedPosts", fallback: true },
   BANDWIDTH_MBPS: { fact: "bandwidthMbps", fallback: false },
   COMPUTERS: { fact: "computers", fallback: false },
   NON_SALARY_EXPENDITURE_LAKHS: { fact: "nonSalaryLakhs", fallback: false },
@@ -88,7 +89,7 @@ export const GREEN_KINDS = [
 ] as const satisfies readonly { list: IqacOptionList; group: (typeof GREEN_FACILITIES)[number]; fact: string }[];
 
 /** The figures only the IQAC can enter: no rows give them. */
-export const ENTERED_ONLY = ["sanctionedPosts", "bandwidthMbps", "greenOptions", "energyFacilities", "waterFacilities", "groundsFacilities", "accessFacilities", "qaCertifications", "employabilityCourses"] as const;
+export const ENTERED_ONLY = ["bandwidthMbps", "greenOptions", "energyFacilities", "waterFacilities", "groundsFacilities", "accessFacilities", "qaCertifications", "employabilityCourses"] as const;
 
 const kindsOf = (entered: Entered, list: IqacOptionList) => IQAC_OPTION_LISTS[list].filter((code) => ticked(entered, list, code)).length;
 /** The green campus from its ticks; empty until one of its lists has been answered, so that a number typed before stands until then. */

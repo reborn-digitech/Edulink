@@ -121,8 +121,9 @@ expiry, accounts tidy (expired invitations, who is a minor), weekly digest, sche
 health digest, file reclaim, fee reminders, fee reconciliation, circular delivery, text sending, the
 overdue-job watch (`jobs:watch`), the nightly plan-usage count (`usage:sample`), the question-bank
 statistics (`bank:stats`), session reminders (`gigs:remind`), paid seats released for payout
-(`gigs:release`) and library due reminders (`library:remind`). Twelve have been added since, 30 in all on 24 December 2026;
-the newest are `approvals:remind`, `cases:remind` and `exams:result-days`, for colleges. Each writes a JobRun row with a summary; the operator's page calls a job overdue by
+(`gigs:release`) and library due reminders (`library:remind`). Fifteen have been added since, 33 in all on 29 December 2026;
+the newest are for colleges: `approvals:remind`, `cases:remind`, `exams:result-days`, `credentials:remind`, `surveys:tell`
+and `committees:remind`. Each writes a JobRun row with a summary; the operator's page calls a job overdue by
 its own schedule.
 
 **Transports.** Email, SMS, WhatsApp, push and the fee gateway each sit behind an env-selected

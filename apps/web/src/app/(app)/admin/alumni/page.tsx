@@ -7,6 +7,7 @@ import { isCollegeKind } from "@/lib/institution";
 import { alumniForOffice } from "@/lib/alumni";
 import { getT } from "@/lib/i18n/server";
 import { formatInZone } from "@/lib/dates";
+import { schoolZone } from "@/lib/school-zone";
 import { PageHeader } from "@/components/ui/page-header";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -39,6 +40,7 @@ export default async function AdminAlumniPage({ searchParams }: { searchParams: 
   }
   const { q } = await searchParams;
   const view = await alumniForOffice(ctx, q?.slice(0, 80) ?? "");
+  const zone = await schoolZone(ctx.schoolId);
   const office = ctx.role === "ADMIN";
 
   return (
@@ -142,7 +144,7 @@ export default async function AdminAlumniPage({ searchParams }: { searchParams: 
                 <li key={n.id} className="text-sm">
                   <p className="font-semibold text-fg">{n.title}</p>
                   <p className="text-xs text-fg-muted">
-                    {n.batchYear ? t("alumni.noteForBatch", { year: n.batchYear }) : t("alumni.noteForAll")} · {formatInZone(n.createdAt, "Asia/Kolkata", { dateStyle: "medium" })} ·{" "}
+                    {n.batchYear ? t("alumni.noteForBatch", { year: n.batchYear }) : t("alumni.noteForAll")} · {formatInZone(n.createdAt, zone, { dateStyle: "medium" })} ·{" "}
                     {t("alumni.adminNoteReach", { count: n.recipientCount })}
                   </p>
                 </li>

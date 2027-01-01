@@ -10,6 +10,7 @@ import type { TranslationKey } from "./i18n/dictionary";
 import { getT } from "./i18n/server";
 import { readJson, writeJson } from "./json";
 import { isModuleOn } from "./modules";
+import { PERSON, giveUpNumbers, samePerson } from "./number-moves";
 import { RuleRefusal } from "./rule-refusal";
 import type { ActiveContext } from "./session";
 import { registrationView } from "./university-registration";
@@ -39,7 +40,7 @@ export async function lockNumbers(tx: Tx, schoolId: string): Promise<void> {
 
 /** A student of the college, one who has left among them: credits of last year still wait for a number. */
 export async function studentHere(client: Tx, schoolId: string, id: string) {
-  const s = await client.membership.findFirst({ where: { id, schoolId, role: "STUDENT", status: { not: "REMOVED" } }, select: { id: true, userId: true, leftAt: true, studentCode: true, user: { select: { name: true, preferredName: true } } } });
+  const s = await client.membership.findFirst({ where: { id, schoolId, role: "STUDENT", status: { not: "REMOVED" } }, select: { id: true, userId: true, leftAt: true, studentCode: true, user: { select: { name: true, preferredName: true, birthdate: true } } } });
   if (!s) throw new AccessError("collegeOffice.notFound", "NOT_FOUND");
   return s;
 }
@@ -159,15 +160,15 @@ const TAKEN = { apaarId: "collegeOffice.numbersApaarTaken", abcId: "collegeOffic
 const SHAPE = { apaarId: "collegeOffice.numbersApaarShape", abcId: "collegeOffice.numbersAbcShape" } as const;
 
 type Wanted = { studentMembershipId: string; line: number | null; apaarId?: string | null; abcId?: string | null };
-type Done = { name: string; studentCode: string | null; apaarId: string | null; abcId: string | null; changed: Field[]; creditsBack: number; refusal?: Refusal };
+type Done = { name: string; studentCode: string | null; apaarId: string | null; abcId: string | null; changed: Field[]; /** The person's own earlier records that give a number up to this one. */ from: { id: string; field: Field }[]; creditsBack: number; refusal?: Refusal };
 
 /** What these lines would do, on what stands now. One student's number may be corrected; for a class blanks are filled and no more. */
 async function decide(client: Tx, schoolId: string, wanted: readonly Wanted[], correct: boolean): Promise<Map<string, Done>> {
   const ids = wanted.map((w) => w.studentMembershipId);
   const asked = (f: Field) => wanted.flatMap((w) => (w[f] ? [w[f]!] : []));
   const [students, holders, failed] = await Promise.all([
-    client.membership.findMany({ where: { schoolId, id: { in: ids } }, select: { id: true, studentCode: true, user: { select: { name: true, preferredName: true } }, pupilRecord: { select: { apaarId: true, abcId: true } } } }),
-    client.pupilRecord.findMany({ where: { schoolId, OR: [{ apaarId: { in: asked("apaarId") } }, { abcId: { in: asked("abcId") } }] }, select: { studentMembershipId: true, apaarId: true, abcId: true, student: { select: { user: { select: { name: true, preferredName: true } } } } } }),
+    client.membership.findMany({ where: { schoolId, id: { in: ids } }, select: { id: true, studentCode: true, userId: true, user: { select: { name: true, preferredName: true, birthdate: true } }, pupilRecord: { select: { apaarId: true, abcId: true } } } }),
+    client.pupilRecord.findMany({ where: { schoolId, OR: [{ apaarId: { in: asked("apaarId") } }, { abcId: { in: asked("abcId") } }] }, select: { studentMembershipId: true, apaarId: true, abcId: true, student: { select: { ...PERSON, user: { select: { name: true, preferredName: true, birthdate: true } } } } } }),
     client.creditPush.groupBy({ by: ["studentMembershipId"], where: { schoolId, studentMembershipId: { in: ids }, status: "FAILED" }, _count: true }),
   ]);
   const of = new Map(students.map((s) => [s.id, s]));
@@ -176,16 +177,18 @@ async function decide(client: Tx, schoolId: string, wanted: readonly Wanted[], c
   for (const w of wanted) {
     const s = of.get(w.studentMembershipId);
     if (!s) continue;
-    const done: Done = { name: nameOf(s.user), studentCode: s.studentCode, apaarId: s.pupilRecord?.apaarId || null, abcId: s.pupilRecord?.abcId || null, changed: [], creditsBack: 0 };
+    const done: Done = { name: nameOf(s.user), studentCode: s.studentCode, apaarId: s.pupilRecord?.apaarId || null, abcId: s.pupilRecord?.abcId || null, changed: [], from: [], creditsBack: 0 };
     for (const f of FIELDS) {
       const value = w[f];
       if (value === undefined || value === done[f] || done.refusal) continue;
-      const holder = value ? holders.find((h) => h[f] === value && h.studentMembershipId !== s.id) : undefined;
+      const others = value ? holders.filter((h) => h[f] === value && h.studentMembershipId !== s.id) : [];
+      const holder = others.find((h) => !samePerson(h.student, s));
       if (holder) done.refusal = no(TAKEN[f], f, 409, { name: nameOf(holder.student.user) });
       else if (!correct && done[f]) done.refusal = no("collegeOffice.numbersOtherOnRecord", f, 409);
       else {
         done[f] = value;
         done.changed.push(f);
+        done.from.push(...others.map((h) => ({ id: h.studentMembershipId, field: f })));
       }
     }
     if (!done.refusal && done.changed.includes("apaarId") && done.apaarId) done.creditsBack = back.get(s.id) ?? 0;
@@ -195,6 +198,7 @@ async function decide(client: Tx, schoolId: string, wanted: readonly Wanted[], c
 }
 
 async function put(tx: Tx, c: { schoolId: string; userId: string }, id: string, d: Done): Promise<void> {
+  for (const from of new Set(d.from.map((x) => x.id))) await giveUpNumbers(tx, c, from, id, d.from.filter((x) => x.id === from).map((x) => x.field));
   const data = { ...Object.fromEntries(d.changed.map((f) => [f, d[f]])), updatedByUserId: c.userId };
   await tx.pupilRecord.upsert({ where: { studentMembershipId: id }, create: { schoolId: c.schoolId, studentMembershipId: id, ...data }, update: data });
   // Credits not sent yet go under the number as it now stands, and those that failed wait to be sent again.

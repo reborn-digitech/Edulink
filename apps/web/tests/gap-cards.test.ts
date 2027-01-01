@@ -55,6 +55,8 @@ const DOORS: Record<string, readonly string[]> = {
     "POST /api/v1/family/students/{membershipId}/absence-notes",
     "DELETE /api/v1/family/students/{membershipId}/absence-notes/{noteId}",
     "GET /api/v1/academics/family",
+    // Where the student lives is told under HOSTEL_TRANSPORT besides.
+    "GET /api/v1/college/undertakings/mine",
   ],
   MONEY: [
     "GET /api/v1/family/fees/plans",
@@ -202,8 +204,9 @@ const DOORS: Record<string, readonly string[]> = {
     "GET /api/v1/voice",
     "POST /api/v1/voice/surveys/{surveyId}",
     "POST /api/v1/punch/{schoolId}",
+    "GET /api/v1/public/papers/{paperId}",
   ],
-  // The guardian's own account, devices, messages, payments and applications.
+  // The guardian's own account, devices, messages, payments and applications, and what they ask about their own data: about a child's only while the child is under eighteen (lib/data-requests.ts).
   OWN: [
     "POST /api/v1/auth/login",
     "POST /api/v1/auth/magic-link",
@@ -271,6 +274,10 @@ const DOORS: Record<string, readonly string[]> = {
     "GET /api/v1/account/pass/orders",
     "GET /api/v1/account/pass/orders/{id}",
     "GET /api/v1/account/pass/orders/{id}/invoice",
+    "GET /api/v1/privacy/mine",
+    "POST /api/v1/privacy/requests",
+    "POST /api/v1/privacy/requests/{requestId}/withdraw",
+    "POST /api/v1/privacy/notice",
   ],
 };
 
@@ -469,7 +476,7 @@ describe("Meera, 20, has shared nothing with her father", () => {
     expect(await read(ctx(schoolPupil.userId, "STUDENT", ids.school, schoolPupil.id))).toHaveLength(1);
     // The panel says it is not shared, never that the college published none or that the days were none of none.
     const { PreviousSchoolsPanel } = await import("@/components/previous-schools-panel");
-    const panel = async () => renderToStaticMarkup(await PreviousSchoolsPanel({ view: await previousSchoolsFor(ctx(ids.mother, "PARENT"), schoolPupil.id) }));
+    const panel = async () => renderToStaticMarkup(await PreviousSchoolsPanel({ view: await previousSchoolsFor(ctx(ids.mother, "PARENT"), schoolPupil.id), zones: new Map() }));
     expect(await panel()).toContain(NOT_SHARED);
     expect(await panel()).not.toContain("published no report card");
     await grantToGuardians(db, ids.college, earlier.id, "RESULTS");
@@ -551,7 +558,7 @@ describe("every door of the catalogue a guardian may call", () => {
     const ask = async (path: string, s: Student) =>
       door(ids.father, path,
         { ...Object.fromEntries([...path.matchAll(/\{(\w+)\}/g)].map((m) => [m[1]!, "none"])), membershipId: s.id, cardId: s.cardId, certificateId: s.certificateId, signatureId: s.signatureId, receiptId: s.receiptId, threadId: s.threadId, schoolId: ids.college },
-        path === "/api/v1/search" ? { q: "Semester" } : { childId: s.id, student: s.id });
+        path === "/api/v1/search" ? { q: "Semester" } : { childId: s.id, student: s.id, studentMembershipId: s.id });
     const told: string[] = [];
     const answered: string[] = [];
     const showsYounger: string[] = [];
@@ -569,6 +576,7 @@ describe("every door of the catalogue a guardian may call", () => {
     // These list what he may see and leave hers out, or say in the answer that it is not shared.
     expect(answered.sort()).toEqual([
       "/api/v1/academics/family",
+      "/api/v1/college/undertakings/mine",
       "/api/v1/family/certificates",
       "/api/v1/family/exams",
       "/api/v1/family/report-cards",

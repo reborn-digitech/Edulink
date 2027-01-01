@@ -5,6 +5,7 @@ import { formCourses, papersToSit } from "./exam-cell";
 import { publishedRows } from "./exam-cell-marks";
 import { runsFirstPublishedBetween } from "./exam-first-published";
 import { missedIn } from "./exam-missed-papers";
+import { trackCoursesOf, type TrackCourses } from "./track-credits";
 
 import { BATCH_SEAT, divisionsOf, finishedBefore, passingYear, yearJoined } from "./placement-record";
 
@@ -14,7 +15,8 @@ export { batchStudents, divisionsOf, finalResults, passingYear } from "./placeme
  * THE RESULTS OF THE FINAL YEAR (NAAC-05, 23 December 2026). NAAC asks how many final-year students passed, "excluding
  * backlog students" (metric 2.6.3 for affiliated colleges, 2.6.2 for autonomous ones). So a year's figure is of the
  * students who sat, in a regular session, their own papers of the last semester of their own programme. An earlier
- * semester, a supplementary session and an old paper on the same form neither add a student nor fail one.
+ * semester, a supplementary session and an old paper on the same form neither add a student nor fail one, nor does a paper
+ * of a minor or honours, without which the degree is given (track-credits.ts).
  *
  * THE YEAR IS THE TERM'S: May's examination belongs to the year that ended with it, though its result comes out in July.
  */
@@ -66,7 +68,9 @@ export async function resultsOfYears(schoolId: string, years: readonly number[],
     // The terms come in their order, so a later one that closes the year takes the place of an earlier one.
     if (closing.length) year.yearEnd = (await moreToCome(schoolId, term.id, present.map((r) => r.session.id))) ? [] : closing;
 
-    const finalRows = satRows.filter((r) => presentIds.has(r.runId) && last.get(r.courseId)?.isLast && (!programmeIds || programmeIds.includes(last.get(r.courseId)!.programmeId)));
+    const lastRows = satRows.filter((r) => presentIds.has(r.runId) && last.get(r.courseId)?.isLast && (!programmeIds || programmeIds.includes(last.get(r.courseId)!.programmeId)));
+    const tracks = await trackCoursesOf(schoolId, [...new Set(lastRows.map((r) => r.studentMembershipId))]);
+    const finalRows = lastRows.filter((r) => ofDegree(tracks, r));
     const mine = await ownProgrammes(schoolId, finalRows.map((r) => r.studentMembershipId));
     // Whoever sat this programme's papers alone in the term was its student, though the one seat has since moved on (a graduate now in the master's).
     const satIn = new Map<string, Set<string>>();
@@ -77,7 +81,7 @@ export async function resultsOfYears(schoolId: string, years: readonly number[],
     if (!sitting.size) continue;
     // A paper the college barred the student from, or nobody entered the student for, is not passed, also where it was
     // sat and passed since: the figure is of the first sitting. The first stands on the form alone, the second on the old paper.
-    const failing = new Set([...firstRows.filter((r) => r.status !== "PASS").map((r) => `${r.runId}|${r.studentMembershipId}`), ...(await barredFromPapers(present, sitting)), ...(await notEnteredFor(schoolId, present, sitting, satRows))]);
+    const failing = new Set([...firstRows.filter((r) => r.status !== "PASS" && ofDegree(tracks, r)).map((r) => `${r.runId}|${r.studentMembershipId}`), ...(await barredFromPapers(present, sitting, tracks)), ...(await notEnteredFor(schoolId, present, sitting, satRows, tracks))]);
     const students = finals.get(year.year) ?? new Map<string, boolean>();
     for (const key of sitting) {
       const student = key.slice(key.indexOf("|") + 1);
@@ -122,10 +126,10 @@ export async function heldFinalists(schoolId: string): Promise<{ student: string
   const yearOf = new Map(terms.map((t) => [t.id, Number(t.academicYear.slice(0, 4))]));
   const absent = new Map(marks.map((m) => [`${m.sessionId}|${m.studentMembershipId}|${m.courseId}`, m.absent]));
   const papers = new Map(forms.map((f) => [`${f.sessionId}|${f.studentMembershipId}`, papersToSit(f.coursesJson).filter((c) => c.kind === "REGULAR").map((c) => c.courseId)]));
-  const [last, own] = await Promise.all([lastPapers(schoolId, [...papers.values()].flat()), ownProgrammes(schoolId, who)]);
+  const [last, own, tracks] = await Promise.all([lastPapers(schoolId, [...papers.values()].flat()), ownProgrammes(schoolId, who), trackCoursesOf(schoolId, who)]);
   return out.flatMap((h) => {
     const key = `${h.sessionId}|${h.studentMembershipId}`;
-    const paper = (papers.get(key) ?? []).find((id) => last.get(id)?.isLast && own.has(`${h.studentMembershipId}|${last.get(id)!.programmeId}`) && !absent.get(`${key}|${id}`));
+    const paper = (papers.get(key) ?? []).find((id) => last.get(id)?.isLast && ofDegree(tracks, { ...h, courseId: id }) && own.has(`${h.studentMembershipId}|${last.get(id)!.programmeId}`) && !absent.get(`${key}|${id}`));
     const year = yearOf.get(runOf.get(h.sessionId)!.session.termId);
     return paper && year !== undefined ? [{ student: h.studentMembershipId, programmeId: last.get(paper)!.programmeId, year }] : [];
   });
@@ -137,6 +141,9 @@ async function moreToCome(schoolId: string, termId: string, out: readonly string
   const courses = held.length ? await db.course.findMany({ where: { schoolId, id: { in: held.map((h) => h.courseId) } }, select: { semester: true } }) : [];
   return courses.some((c) => c.semester % 2 === 0);
 }
+
+/** Whether a paper is of the ordinary degree: not of a minor or honours. Of a student nobody asked of, it is. */
+const ofDegree = (tracks: ReadonlyMap<string, TrackCourses>, p: { studentMembershipId: string; courseId: string }) => !tracks.get(p.studentMembershipId)?.beside.has(p.courseId);
 
 /** Of each course: its semester, its programme, and whether it is a paper of the scheme's last semester. */
 async function lastPapers(schoolId: string, courseIds: readonly string[]) {
@@ -159,18 +166,18 @@ async function ownProgrammes(schoolId: string, studentIds: readonly string[]): P
 }
 
 /** "run|student" for each of these sitters whom attendance barred from one of the term's own papers. */
-async function barredFromPapers(runs: readonly { id: string; session: { id: string } }[], sitting: ReadonlySet<string>): Promise<string[]> {
+async function barredFromPapers(runs: readonly { id: string; session: { id: string } }[], sitting: ReadonlySet<string>, tracks: ReadonlyMap<string, TrackCourses>): Promise<string[]> {
   const runOf = new Map(runs.map((r) => [r.session.id, r.id]));
   const forms = await db.examForm.findMany({ where: { sessionId: { in: [...runOf.keys()] }, coursesJson: { contains: "BARRED" } }, select: { sessionId: true, studentMembershipId: true, coursesJson: true } });
-  return forms.filter((f) => formCourses(f.coursesJson).some((c) => c.kind === "REGULAR" && c.mark === "BARRED")).map((f) => `${runOf.get(f.sessionId)}|${f.studentMembershipId}`).filter((k) => sitting.has(k));
+  return forms.filter((f) => formCourses(f.coursesJson).some((c) => c.kind === "REGULAR" && c.mark === "BARRED" && ofDegree(tracks, { ...f, courseId: c.courseId }))).map((f) => `${runOf.get(f.sessionId)}|${f.studentMembershipId}`).filter((k) => sitting.has(k));
 }
 
 /** The same for a paper of the term nobody entered them for, once the exam cell has opened it as an old one. */
-async function notEnteredFor(schoolId: string, runs: readonly { id: string; session: { id: string } }[], sitting: ReadonlySet<string>, satRows: readonly { runId: string; studentMembershipId: string; courseId: string }[]): Promise<string[]> {
+async function notEnteredFor(schoolId: string, runs: readonly { id: string; session: { id: string } }[], sitting: ReadonlySet<string>, satRows: readonly { runId: string; studentMembershipId: string; courseId: string }[], tracks: ReadonlyMap<string, TrackCourses>): Promise<string[]> {
   const runOf = new Map(runs.map((r) => [r.session.id, r.id]));
   const sat = new Set(satRows.map((r) => `${r.runId}|${r.studentMembershipId}|${r.courseId}`));
   const missed = await missedIn(schoolId, [...runOf.keys()], [...sitting].map((k) => k.slice(k.indexOf("|") + 1)));
-  return missed.filter((m) => !sat.has(`${runOf.get(m.sessionId)}|${m.studentMembershipId}|${m.courseId}`)).map((m) => `${runOf.get(m.sessionId)}|${m.studentMembershipId}`).filter((k) => sitting.has(k));
+  return missed.filter((m) => ofDegree(tracks, m) && !sat.has(`${runOf.get(m.sessionId)}|${m.studentMembershipId}|${m.courseId}`)).map((m) => `${runOf.get(m.sessionId)}|${m.studentMembershipId}`).filter((k) => sitting.has(k));
 }
 
 /** The students a college admitted for one year of passing, and how many of them passed out in it. */
@@ -303,13 +310,15 @@ async function leavingsOf(schoolId: string, ids: readonly string[], zone: string
   return new Map(members.map((m) => [m.id, { on: dateKeyInZone(m.leftAt!, zone), reason: why.get(m.id) ?? null }]));
 }
 
-/** Of these students, by the examinations of an academic year: whether a paper of the programme's last semester was sat (`satLater`: in any year since, too), and whether any paper was still owed. */
+/** Of these students, by the examinations of an academic year: whether a paper of the programme's last semester was sat (`satLater`: in any year since, too), and whether any paper was still owed. A paper of a minor or honours is neither. */
 async function papersOf(schoolId: string, ids: readonly string[], programmeIds: readonly string[]) {
-  const [courses, failed, backlogs] = await Promise.all([
+  const [courses, failed, everyBacklog, tracks] = await Promise.all([
     db.course.findMany({ where: { schoolId, scheme: { programmeId: { in: [...programmeIds] } } }, select: { id: true } }),
     db.courseResult.findMany({ where: { schoolId, studentMembershipId: { in: [...ids] }, status: { not: "PASS" }, run: { status: "PUBLISHED" } }, select: { studentMembershipId: true }, distinct: ["studentMembershipId"] }),
-    db.backlog.findMany({ where: { schoolId, studentMembershipId: { in: [...ids] } }, select: { studentMembershipId: true, firstFailedSessionId: true, clearedSessionId: true, status: true } }),
+    db.backlog.findMany({ where: { schoolId, studentMembershipId: { in: [...ids] } }, select: { studentMembershipId: true, courseId: true, firstFailedSessionId: true, clearedSessionId: true, status: true } }),
+    trackCoursesOf(schoolId, ids),
   ]);
+  const backlogs = everyBacklog.filter((b) => ofDegree(tracks, b));
   const last = new Map([...(await lastPapers(schoolId, courses.map((c) => c.id)))].filter(([, c]) => c.isLast).map(([id, c]) => [id, c.programmeId]));
   const select = { studentMembershipId: true, courseId: true, status: true, run: { select: { sessionId: true } } } as const;
   const mine = new Set(ids);
@@ -318,7 +327,7 @@ async function papersOf(schoolId: string, ids: readonly string[], programmeIds: 
     last.size ? db.courseResult.findMany({ where: { schoolId, courseId: { in: [...last.keys()] }, run: { status: "PUBLISHED" } }, select }) : [],
     failed.length ? db.courseResult.findMany({ where: { schoolId, studentMembershipId: { in: failed.map((f) => f.studentMembershipId) }, run: { status: "PUBLISHED" } }, select }) : [],
   ]);
-  const rows = [...finals.filter((r) => mine.has(r.studentMembershipId)), ...all];
+  const rows = [...finals.filter((r) => mine.has(r.studentMembershipId)), ...all].filter((r) => ofDegree(tracks, r));
   const sessionIds = [...new Set([...rows.map((r) => r.run.sessionId), ...backlogs.flatMap((b) => [b.firstFailedSessionId, ...(b.clearedSessionId ? [b.clearedSessionId] : [])])])];
   const [sessions, firstRuns] = await Promise.all([
     sessionIds.length ? db.examSession.findMany({ where: { schoolId, id: { in: sessionIds } }, select: { id: true, termId: true } }) : [],

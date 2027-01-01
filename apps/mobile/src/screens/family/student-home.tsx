@@ -7,6 +7,7 @@ import { Button, Card, Empty, Failed, Loading, QuickActions, Row, Screen, Stat, 
 import { api } from "@/lib/api";
 import { unwrap } from "@/lib/query";
 import { useLocale, useT } from "@/lib/i18n";
+import { UndertakingAsks } from "@/screens/academics/undertakings";
 import { ConductAsk } from "@/screens/cases/conduct";
 import { useTheme } from "@/lib/theme";
 import { CompleteRecordCard } from "./record";
@@ -71,6 +72,7 @@ export function StudentHome() {
           ) : null}
           {/* A college's own ask, gone once they have signed (24 Dec 2026). */}
           <ConductAsk college={Boolean(d.college)} />
+          <UndertakingAsks asks={d.undertakings} />
           {/* A college keeps no day register (22 Dec 2026): its day is the lectures, below. */}
           {d.college ? null : (
           <View style={{ flexDirection: "row", gap: th.space[3], flexWrap: "wrap" }}>

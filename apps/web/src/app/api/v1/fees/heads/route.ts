@@ -20,7 +20,7 @@ export async function POST(request: Request) {
     const ctx = await requireApiRole("ADMIN", "ACCOUNTS");
     const parsed = feeHeadSaveSchema.safeParse(await readJson(request));
     if (!parsed.success) return apiInvalid(parsed);
-    return ok(feeHeadSavedSchema.parse({ id: await saveHead(ctx, parsed.data) }), parsed.data.id ? 200 : 201);
+    return ok(feeHeadSavedSchema.parse({ id: await saveHead(ctx, { ...parsed.data, kind: parsed.data.forUniversity ? "UNIVERSITY" : parsed.data.kind, kindUnsure: parsed.data.forUniversity === undefined }) }), parsed.data.id ? 200 : 201);
   } catch (error) {
     return apiFailure(error, "api/v1/fees/heads");
   }

@@ -121,15 +121,17 @@ if (config.transformer.babelTransformerPath !== iconWeights.UPSTREAM) {
 }
 config.transformer.babelTransformerPath = require.resolve("./scripts/icon-weights.cjs");
 
-// 4. The contracts package is bundled with plain exports.
+// 4. The contracts package and the phone's own files are bundled with plain exports.
 //
 // Expo turns each export into a getter and each use of an import into a read
 // on the module ("live bindings"), so that an import cycle reads a value when
 // it is used; the contracts package, schemas that import zod, @edulink/i18n
 // and each other with no cycle, carried 2,275 such getters, 200 KB of the
 // bundle (15 Nov 2026). scripts/contracts-exports.cjs is Expo's own transform
-// worker with live bindings off for that package's files alone; every other
-// file is transformed as before. Expo offers the switch for a whole bundle
+// worker with live bindings off for that package's files and, since 29 Dec
+// 2026, for the phone's own (src/), whose every use of an import was a read on
+// its module (23,900 in the bundle); every library's file is transformed as
+// before. Expo offers the switch for a whole bundle
 // (customTransformOptions.liveBindings); setting it file by file is this
 // repository's own use of it. It applies to every bundle, the development
 // server's too, as the icons' weights do. Expo leaves a custom worker out of

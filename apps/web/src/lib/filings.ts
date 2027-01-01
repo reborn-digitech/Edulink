@@ -9,7 +9,8 @@ import { toCsv } from "./csv";
 import { readJsonArray } from "./json";
 import { missingFilingFields, FILING_RECORD_FIELDS } from "./pupil-records";
 import { CWSN_TYPE_NAMES } from "./filing-codes";
-import { ageInYears } from "./dates";
+import { ageInYears, dateKeyInZone, todayKey } from "./dates";
+import { schoolZone } from "./school-zone";
 import type { ActiveContext } from "./session";
 import type { Role } from "./constants";
 import type { CsvExport } from "./attendance-export";
@@ -181,7 +182,7 @@ function classesTaughtCode(grades: string[]): string {
 const IDENTITY_FIELDS = ["udiseCode", "board", "affiliationNumber", "district", "block", "medium", "managementType"] as const;
 
 async function identityOf(schoolId: string) {
-  const s = await db.school.findUniqueOrThrow({ where: { id: schoolId }, select: { udiseCode: true, board: true, affiliationNumber: true, district: true, block: true, medium: true, managementType: true, region: true, city: true, postalCode: true, name: true, locale: true } });
+  const s = await db.school.findUniqueOrThrow({ where: { id: schoolId }, select: { udiseCode: true, board: true, affiliationNumber: true, district: true, block: true, medium: true, managementType: true, region: true, city: true, postalCode: true, name: true, locale: true, timezone: true } });
   return { ...s, identity: { udiseCode: s.udiseCode, board: s.board, affiliationNumber: s.affiliationNumber, district: s.district, block: s.block, medium: s.medium, managementType: s.managementType, state: s.region, city: s.city, postalCode: s.postalCode } };
 }
 
@@ -371,7 +372,7 @@ export async function udiseStudentsExport(ctx: ActiveContext): Promise<CsvExport
     // pupil of a school's first year on the app as a new admission and a
     // June admission exported in January as an old hand. No current year,
     // no answer.
-    const admitted = r?.admissionDate ?? p?.joinedAt ?? null;
+    const admitted = r?.admissionDate ?? joinedDay(p?.joinedAt, school.timezone);
     const sameSchool = p && admitted && facts.current ? (admitted < facts.current.startDate ? "1" : "2") : "";
     return {
       "Grade/Class": grade,
@@ -402,7 +403,7 @@ export async function udiseStudentsExport(ctx: ActiveContext): Promise<CsvExport
       "CHILD IS OUT-OF-SCHOOL-CHILD (Yes-1, No-2)": "2",
       "When mainstreamed": "",
       "Admission Number": r?.admissionNumber ?? "",
-      "ADMISSION DATE (DD-MM-YYYY)": ddmmyyyy(r?.admissionDate ?? p?.joinedAt),
+      "ADMISSION DATE (DD-MM-YYYY)": ddmmyyyy(admitted),
       "STUDENT STREAM (HS only)": r?.stream ?? "",
       "PREVIOUS ACADEMIC YEAR SCHOOLING STATUS": sameSchool,
       // The class below in the portal's order PP3, PP2, PP1, 1 (classCode's): grade 1's is PP1, the year before
@@ -440,10 +441,11 @@ export async function udiseStudentsExport(ctx: ActiveContext): Promise<CsvExport
   const rows = pupils.map(rowOf);
   const csv = csvWithHeaders(rows, () => rowOf(null));
   await audit({ schoolId: caller.schoolId, actorUserId: caller.user.id, action: "compliance.export", meta: { kind: "udise-students", rows: rows.length, udise: Boolean(school.udiseCode) } });
-  return { filename: `udise-students-${school.udiseCode ?? "school"}-${today()}.csv`, csv, rows: rows.length };
+  return { filename: `udise-students-${school.udiseCode ?? "school"}-${todayKey(school.timezone)}.csv`, csv, rows: rows.length };
 }
 
-const today = () => new Date().toISOString().slice(0, 10);
+/** The day a place began by the institution's clock, as the typed days are held (midnight UTC): `joinedAt` is the moment it was made. */
+const joinedDay = (at: Date | null | undefined, zone: string) => (at ? new Date(`${dateKeyInZone(at, zone)}T00:00:00Z`) : null);
 
 /** The class columns, and a last one for a pupil whose grade is not a UDISE+ class or who has no live class, so the columns always sum to Total. */
 const UDISE_CLASSES = ["PP", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "Other"] as const;
@@ -506,7 +508,7 @@ export async function udiseEnrolmentExport(ctx: ActiveContext): Promise<CsvExpor
   }
   const csv = csvWithHeaders(rows, () => ({ table: "", row: "", ...Object.fromEntries([...UDISE_CLASSES, "Total"].flatMap((c) => [[`${UDISE_CLASS_LABEL[c] ?? c} Boys`, ""], [`${UDISE_CLASS_LABEL[c] ?? c} Girls`, ""], [`${UDISE_CLASS_LABEL[c] ?? c} Transgender`, ""], [`${UDISE_CLASS_LABEL[c] ?? c} No gender on record`, ""]])) }));
   await audit({ schoolId: caller.schoolId, actorUserId: caller.user.id, action: "compliance.export", meta: { kind: "udise-enrolment", rows: rows.length } });
-  return { filename: `udise-enrolment-${today()}.csv`, csv, rows: rows.length };
+  return { filename: `udise-enrolment-${todayKey(await schoolZone(caller.schoolId))}.csv`, csv, rows: rows.length };
 }
 
 /** UDISE+ DCF §3.2, one row per teacher and the head, the fields in the form's order and its codes. */
@@ -552,7 +554,7 @@ export async function udiseTeachersExport(ctx: ActiveContext): Promise<CsvExport
       "3.2.12 Nature of Appointment (Regular-1, Contract-2, Part-Time-3)": APPOINTMENT_CODE[r?.appointmentType ?? ""] ?? "",
       "3.2.13 Type of Teacher": TEACHER_TYPE_CODE[s?.role ?? ""] ?? "",
       "3.2.14 Date of Joining in Service (DD/MM/YYYY)": ddmmyyyy(r?.serviceJoinedOn ?? r?.joinedOn ?? null, "/"),
-      "3.2.15 Date of Joining in Present School (DD/MM/YYYY)": ddmmyyyy(r?.joinedOn ?? s?.joinedAt, "/"),
+      "3.2.15 Date of Joining in Present School (DD/MM/YYYY)": ddmmyyyy(r?.joinedOn ?? joinedDay(s?.joinedAt, school.timezone), "/"),
       "3.2.16 Classes Taught": classesTaughtCode(grades),
       "3.2.18 Appointed for Subject": appointedFor,
       "3.2.19(a) Main Subject Taught 1": codeFor(UDISE_SUBJECT_CODE, subjects[0] ?? ""),
@@ -565,7 +567,7 @@ export async function udiseTeachersExport(ctx: ActiveContext): Promise<CsvExport
   const rows = staff.map(rowOf);
   const csv = csvWithHeaders(rows, () => rowOf(null));
   await audit({ schoolId: caller.schoolId, actorUserId: caller.user.id, action: "compliance.export", meta: { kind: "udise-teachers", rows: rows.length } });
-  return { filename: `udise-teachers-${today()}.csv`, csv, rows: rows.length };
+  return { filename: `udise-teachers-${todayKey(school.timezone)}.csv`, csv, rows: rows.length };
 }
 
 /** The subjects a grade's classes carry on the timetable, most common first — what a candidate of that grade sits. */
@@ -623,7 +625,7 @@ export async function cbseCandidatesExport(ctx: ActiveContext, grade: string): P
   const rows = pupils.map(rowOf);
   const csv = csvWithHeaders(rows, () => rowOf(null));
   await audit({ schoolId: caller.schoolId, actorUserId: caller.user.id, action: "compliance.export", meta: { kind: "cbse-candidates", grade, rows: rows.length } });
-  return { filename: `cbse-candidates-class-${filenameSafe(grade)}-${today()}.csv`, csv, rows: rows.length };
+  return { filename: `cbse-candidates-class-${filenameSafe(grade)}-${todayKey(school.timezone)}.csv`, csv, rows: rows.length };
 }
 
 /** Surname, first name and the father's name the way the Maharashtra board prints a candidate: the full name split, the record's father as the middle name. */
@@ -690,7 +692,7 @@ export async function msbshseCandidatesExport(ctx: ActiveContext, grade: string)
   const rows = pupils.map(rowOf);
   const csv = csvWithHeaders(rows, () => rowOf(null));
   await audit({ schoolId: caller.schoolId, actorUserId: caller.user.id, action: "compliance.export", meta: { kind: "msbshse-candidates", grade, rows: rows.length } });
-  return { filename: `msbshse-candidates-std-${filenameSafe(grade)}-${today()}.csv`, csv, rows: rows.length };
+  return { filename: `msbshse-candidates-std-${filenameSafe(grade)}-${todayKey(school.timezone)}.csv`, csv, rows: rows.length };
 }
 
 /** The filing fields, for the office's record pages to name what the sheet needs. */

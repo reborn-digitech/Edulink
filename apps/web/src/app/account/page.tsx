@@ -14,6 +14,7 @@ import {
   ReceiptIcon,
   PackageIcon,
   CalendarBlankIcon,
+  ShieldCheckIcon,
 } from "@phosphor-icons/react/ssr";
 import { SCHOOL_STAFF_ROLES } from "@/lib/staff-records";
 import { LEAVE_APPLICANT_ROLES } from "@/lib/leave";
@@ -44,6 +45,7 @@ import { switchContext } from "@/app/switch/actions";
 import { getT, getRelativeTime } from "@/lib/i18n/server";
 import { TabBar } from "@/components/ui/tabs";
 import { featureOn } from "@/lib/platform-features";
+import { placesOf } from "@/lib/privacy-notice";
 import { SignOutForm } from "@/components/sign-out-form";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -253,6 +255,22 @@ export default async function AccountPage({
             action={
               <Button asChild size="sm" variant="secondary">
                 <Link href="/record">{t("account.recordAction")}</Link>
+              </Button>
+            }
+          />
+        </Card>
+      )}
+
+      {/* The privacy notice of a person's college, and what they ask it about their data (29 Dec 2026). */}
+      {(await placesOf(session.user.id)).length > 0 && (
+        <Card>
+          <CardHeader
+            icon={<ShieldCheckIcon weight="duotone" className="size-5" />}
+            title={t("dataPrivacy.title")}
+            description={t("dataPrivacy.accountCard")}
+            action={
+              <Button asChild size="sm" variant="secondary">
+                <Link href="/account/privacy">{t("dataPrivacy.open")}</Link>
               </Button>
             }
           />

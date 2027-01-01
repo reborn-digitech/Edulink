@@ -43,14 +43,19 @@ type YearCase = { receivedOn: string; /** The day it was first decided, or close
  * Received in the year; decided in the year, whenever it came in; and still pending on `asOf` after more than ninety days.
  * One whose inquiry has ended pends no more, though its order is still to come: the ninety days are the inquiry's.
  */
-export function yearCounts(cases: readonly YearCase[], year: number, asOf: string): { received: number; disposed: number; pendingOver90: number } {
-  const within = (day: string | null) => day !== null && day.startsWith(`${year}-`) && day <= asOf;
+export function periodCounts(cases: readonly YearCase[], from: string, to: string, asOf: string): { received: number; disposed: number; pendingOver90: number; /** Come in by `asOf` and not decided then. */ open: number } {
+  const within = (day: string | null) => day !== null && day >= from && day <= to && day <= asOf;
   const by = (day: string | null) => day !== null && day <= asOf;
   return {
     received: cases.filter((c) => within(c.receivedOn)).length,
     disposed: cases.filter((c) => within(c.disposedOn)).length,
     pendingOver90: cases.filter((c) => !by(c.disposedOn) && !by(c.endedOn) && addDaysToKey(c.receivedOn, 90) < asOf).length,
+    open: cases.filter((c) => c.receivedOn <= asOf && !by(c.disposedOn)).length,
   };
+}
+export function yearCounts(cases: readonly YearCase[], year: number, asOf: string): { received: number; disposed: number; pendingOver90: number } {
+  const { received, disposed, pendingOver90 } = periodCounts(cases, `${year}-01-01`, `${year}-12-31`, asOf);
+  return { received, disposed, pendingOver90 };
 }
 
 export async function caseYear(ctx: ActiveContext, year: number, now: Date = new Date()): Promise<CaseYear & { asOf: string }> {
@@ -60,10 +65,17 @@ export async function caseYear(ctx: ActiveContext, year: number, now: Date = new
   const today = todayKey(zone, now);
   if (year > Number(today.slice(0, 4))) throw new RuleRefusal("casePapers.refuseYear", 422, undefined, "year");
   const asOf = `${year}-12-31` < today ? `${year}-12-31` : today;
+  const kinds = await periodFigures(who, { from: `${year}-01-01`, to: `${year}-12-31`, asOf }, zone);
+  return { year, asOf, kinds: kinds.map((k) => ({ kind: k.kind, received: k.received, disposed: k.disposed, pendingOver90: k.pendingOver90, workshops: k.workshops, actions: k.actions })) };
+}
+
+export type Period = { from: string; to: string; /** Nothing later than this day is counted. */ asOf: string };
+/** The figures of any stretch of days, as `who` may read them; the reports to the university count by it too (committee-reports.ts). Ask `yearlyKinds` first. */
+export async function periodFigures(who: { schoolId: string; userId: string; kinds: readonly Kind[] }, { from, to, asOf }: Period, zone: string) {
   const [rows, programmes] = await Promise.all([
     forCaseDesk(() =>
       db.caseFile.findMany({
-        where: { schoolId: who.schoolId, kind: { in: who.kinds } },
+        where: { schoolId: who.schoolId, kind: { in: [...who.kinds] } },
         select: {
           kind: true, receivedAt: true, closedAt: true,
           grievance: { select: { resolvedAt: true, by: { select: { userId: true } } } },
@@ -73,27 +85,28 @@ export async function caseYear(ctx: ActiveContext, year: number, now: Date = new
         },
       }),
     ),
-    db.activity.findMany({ where: { schoolId: who.schoolId, theme: { in: who.kinds }, at: { gte: `${year}-01-01`, lte: asOf } }, select: { theme: true, title: true, at: true, detailJson: true } }),
+    db.activity.findMany({ where: { schoolId: who.schoolId, theme: { in: [...who.kinds] }, at: { gte: from, lte: asOf } }, select: { theme: true, title: true, at: true, detailJson: true } }),
   ]);
   const on = (at: Date) => dateKeyInZone(at, zone);
   // Whoever is named in a case finds it in no number either (totals.ts), and the sheet says so to everybody alike.
   const seen = rows.filter((f) => !namedIn(f).has(who.userId));
-  return {
-    year,
-    asOf,
-    kinds: who.kinds.map((kind) => {
-      const mine = seen.filter((f) => f.kind === kind);
-      const actions = new Map<string, number>();
-      for (const o of mine.flatMap((f) => f.orders)) if (!isRelief(o.actionCode) && o.decidedAt && on(o.decidedAt).startsWith(`${year}-`) && on(o.decidedAt) <= asOf) actions.set(o.actionCode, (actions.get(o.actionCode) ?? 0) + 1);
-      return {
-        kind,
-        ...yearCounts(mine.map((f) => ({ receivedOn: on(f.receivedAt), disposedOn: earliest(f.grievance?.resolvedAt ?? null, f.closedAt, on), endedOn: f.steps[0] ? on(f.steps[0].at) : null })), year, asOf),
-        // One programme that two desks each wrote down is one; one attended elsewhere is not the college's own.
-        workshops: new Set(programmes.filter((a) => a.theme === kind && !attendedElsewhere(a.detailJson)).map((a) => `${a.at} ${named(a.title)}`)).size,
-        actions: [...actions].map(([actionCode, count]) => ({ actionCode, count })).sort((a, b) => (a.actionCode < b.actionCode ? -1 : 1)),
-      };
-    }),
-  };
+  return who.kinds.map((kind) => {
+    const mine = seen.filter((f) => f.kind === kind);
+    const actions = new Map<string, number>();
+    for (const o of mine.flatMap((f) => f.orders)) if (!isRelief(o.actionCode) && o.decidedAt && on(o.decidedAt) >= from && on(o.decidedAt) <= asOf) actions.set(o.actionCode, (actions.get(o.actionCode) ?? 0) + 1);
+    return {
+      kind,
+      ...periodCounts(mine.map((f) => ({ receivedOn: on(f.receivedAt), disposedOn: earliest(f.grievance?.resolvedAt ?? null, f.closedAt, on), endedOn: f.steps[0] ? on(f.steps[0].at) : null })), from, to, asOf),
+      // One programme that two desks each wrote down is one; one attended elsewhere is not the college's own.
+      workshops: new Set(programmes.filter((a) => a.theme === kind && !attendedElsewhere(a.detailJson)).map((a) => `${a.at} ${named(a.title)}`)).size,
+      actions: [...actions].map(([actionCode, count]) => ({ actionCode, count })).sort((a, b) => (a.actionCode < b.actionCode ? -1 : 1)),
+    };
+  });
+}
+/** The kind and the day of each case of these kinds that names this person: a report that counted one shows them other counts (committee-reports.ts). Ask `yearlyKinds` first. */
+export async function ownCaseDays(who: { schoolId: string; userId: string; kinds: readonly Kind[] }, zone: string): Promise<{ kind: string; on: string }[]> {
+  const files = await forCaseDesk(() => db.caseFile.findMany({ where: { schoolId: who.schoolId, kind: { in: [...who.kinds] }, OR: [{ parties: { some: { member: { userId: who.userId } } } }, { grievance: { by: { userId: who.userId } } }] }, select: { kind: true, receivedAt: true, parties: { select: { member: { select: { userId: true } } } }, grievance: { select: { by: { select: { userId: true } } } } } }));
+  return files.filter((f) => namedIn(f).has(who.userId)).map((f) => ({ kind: f.kind, on: dateKeyInZone(f.receivedAt, zone) }));
 }
 const earliest = (a: Date | null, b: Date | null, on: (at: Date) => string): string | null => [a, b].flatMap((x) => (x ? [on(x)] : [])).sort()[0] ?? null;
 

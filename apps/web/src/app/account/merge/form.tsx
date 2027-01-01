@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { TextField } from "@/components/ui/field";
-import { isoToDisplayDate } from "@/lib/dates";
+import { dateKeyInZone, isoToDisplayDate } from "@/lib/dates";
 import type { MergeCounts, OtherAccount } from "@/lib/account-merge";
 import { ROLE_META, type Role } from "@/lib/constants";
 import { useT } from "@/lib/i18n";
@@ -34,10 +34,9 @@ type Phase =
   | { kind: "confirm"; other: OtherAccount }
   | { kind: "done"; counts: MergeCounts; name: string };
 
-function displayDate(value: Date | string | null): string {
+function displayDate(value: Date | string | null, zone: string): string {
   if (!value) return "";
-  const iso = typeof value === "string" ? value : value.toISOString();
-  return isoToDisplayDate(iso.slice(0, 10));
+  return isoToDisplayDate(dateKeyInZone(new Date(value), zone));
 }
 
 export function MergeForm() {
@@ -159,7 +158,7 @@ export function MergeForm() {
                       {school.leftAt && (
                         <span className="block text-xs text-fg-muted">
                           {/* The date is a value and renders in English. */}
-                          {t("merge.leftOn", { date: displayDate(school.leftAt) })}
+                          {t("merge.leftOn", { date: displayDate(school.leftAt, school.timeZone) })}
                         </span>
                       )}
                     </span>

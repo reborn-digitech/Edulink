@@ -14,7 +14,9 @@ import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { todayKey } from "@/lib/dates";
 import { getT } from "@/lib/i18n/server";
+import { schoolZone } from "@/lib/school-zone";
 import { alertGuardiansAction } from "./actions";
 import { PersonLink } from "@/components/person-link";
 import { DataToolbar } from "@/components/ui/data-toolbar";
@@ -74,7 +76,7 @@ export default async function AdminAttendancePage({
   const span = Math.max(1, (percents.length > 0 ? Math.max(...percents) : 0) - lowest);
   const barHeight = (percent: number | null) =>
     percent === null ? 4 : 12 + ((percent - lowest) / span) * 84;
-  const thisMonth = new Date().toISOString().slice(0, 7);
+  const thisMonth = todayKey(await schoolZone(ctx.schoolId)).slice(0, 7);
   const flags = [...rawFlags].sort((a, b) =>
     sort === "run" ? b.currentRun - a.currentRun || a.percent - b.percent : sort === "name" ? a.name.localeCompare(b.name) : a.percent - b.percent || b.currentRun - a.currentRun,
   );

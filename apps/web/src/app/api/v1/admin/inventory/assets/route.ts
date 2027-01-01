@@ -7,7 +7,7 @@ import { moduleFailure } from "@/lib/rule-refusal";
 /** GET /api/v1/admin/inventory/assets?status=&location=&q= — the register, depreciation worked out to today. */
 export async function GET(request: Request) {
   try {
-    const ctx = await requireApiRole("ADMIN", "PRINCIPAL", "ACCOUNTS");
+    const ctx = await requireApiRole("ADMIN", "PRINCIPAL", "ACCOUNTS", "IQAC");
     const params = new URL(request.url).searchParams;
     const parsed = assetsQuerySchema.safeParse({ status: params.get("status") ?? undefined, location: params.get("location") ?? undefined, q: params.get("q") ?? undefined });
     if (!parsed.success) return apiInvalid(parsed);

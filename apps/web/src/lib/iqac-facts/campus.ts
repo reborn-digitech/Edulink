@@ -2,6 +2,7 @@ import "server-only";
 import { db } from "../db";
 import { todayKey } from "../dates";
 import { collegeZone } from "../on-the-rolls";
+import { offeredAmounts, type OfferedAmounts } from "../year-account-heads";
 import { academicYears, factGroup, MAX_WINDOW_YEARS } from "./context";
 import type { Entered } from "./entered";
 
@@ -42,16 +43,21 @@ export function spendingOf(entered: Entered, years: readonly number[]): { years:
 
 /**
  * The financial years of a cycle that are over by the college's own calendar, so that their accounts can have been
- * audited, each with the bills recorded in it (₹ lakh; null: none): a help to the one who types, never a figure.
+ * audited, each with the bills recorded in it (₹ lakh; null: none) and the amounts the accounts office typed by head:
+ * a help to the one who types, never a figure. A figure is only what the coordinator saved, so that a paper in progress
+ * does not move when the accounts office types.
  */
-export async function yearsToType(schoolId: string, windowFrom: string, windowTo: string): Promise<{ year: number; billsLakhs: number | null }[]> {
+export async function yearsToType(schoolId: string, windowFrom: string, windowTo: string): Promise<{ year: number; billsLakhs: number | null; accounts?: OfferedAmounts }[]> {
   const today = todayKey(await collegeZone(schoolId));
   const years = academicYears(windowFrom, windowTo).slice(0, MAX_WINDOW_YEARS).filter((y) => today >= `${y + 1}-04-01`);
   if (!years.length) return [];
-  const bills = await db.purchaseRecord.groupBy({ by: ["dateKey"], where: { schoolId, dateKey: { gte: `${years[0]}-04-01`, lte: `${years.at(-1)! + 1}-03-31` } }, _sum: { totalPaise: true } });
+  const [bills, offered] = await Promise.all([
+    db.purchaseRecord.groupBy({ by: ["dateKey"], where: { schoolId, dateKey: { gte: `${years[0]}-04-01`, lte: `${years.at(-1)! + 1}-03-31` } }, _sum: { totalPaise: true } }),
+    offeredAmounts(schoolId, years),
+  ]);
   return years.map((year) => {
     const of = bills.filter((b) => b.dateKey >= `${year}-04-01` && b.dateKey <= `${year + 1}-03-31`);
-    return { year, billsLakhs: of.length ? lakhsOf(of.reduce((a, b) => a + (b._sum.totalPaise ?? 0), 0)) : null };
+    return { year, billsLakhs: of.length ? lakhsOf(of.reduce((a, b) => a + (b._sum.totalPaise ?? 0), 0)) : null, ...(offered.has(year) ? { accounts: offered.get(year) } : {}) };
   });
 }
 

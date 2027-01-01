@@ -4,6 +4,8 @@ import { db } from "./db";
 import { audit } from "./audit";
 import { readJson } from "./json";
 import { toCsvValue } from "./csv";
+import { dateKeyInZone } from "./dates";
+import { schoolZone } from "./school-zone";
 import { BATCH_SEAT, batchStudents, divisionsOf, finalResults, passingYear } from "./placement-record";
 import { NBA_COUNTING } from "./module-file-headings";
 import { isInternshipOffer, median, offerKindOf, yearlyPayOf } from "./placement-rules";
@@ -358,9 +360,10 @@ export async function placementExport(ctx: ActiveContext, kind: "NBA" | "NIRF" |
   const top = tables[0]!.batchYear;
   const ids = (await batchStudents(cell.schoolId, top)).map((s) => s.id);
   const offers = ids.length ? await db.offer.findMany({ where: { studentMembershipId: { in: ids } }, include: { drive: { select: { title: true, company: { select: { name: true } } } }, student: { select: { user: { select: { name: true } } } } }, orderBy: { createdAt: "asc" } }) : [];
+  const zone = await schoolZone(cell.schoolId);
   return {
     filename: `placement-offers-${top}.csv`,
-    csv: csv([["student", "company", "drive", "kind", "package_rupees", "made_on", "accepted", "declined", "joined", "dream"], ...offers.map((o) => [o.student.user.name, o.drive.company.name, o.drive.title, offerKindOf(o.kind) ?? "NOT_MARKED", o.packageRupees, o.createdAt.toISOString().slice(0, 10), o.acceptedAt ? "yes" : "", o.declinedAt ? "yes" : "", o.joinedAt ? o.joinedAt.toISOString().slice(0, 10) : "", o.dreamException ? "yes" : ""])]),
+    csv: csv([["student", "company", "drive", "kind", "package_rupees", "made_on", "accepted", "declined", "joined", "dream"], ...offers.map((o) => [o.student.user.name, o.drive.company.name, o.drive.title, offerKindOf(o.kind) ?? "NOT_MARKED", o.packageRupees, dateKeyInZone(o.createdAt, zone), o.acceptedAt ? "yes" : "", o.declinedAt ? "yes" : "", o.joinedAt ? o.joinedAt.toISOString().slice(0, 10) : "", o.dreamException ? "yes" : ""])]),
   };
 }
 

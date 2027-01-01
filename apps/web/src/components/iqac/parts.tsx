@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { CheckCircleIcon, InfoIcon, WarningIcon } from "@phosphor-icons/react/ssr";
-import { SURVEY_SCALE, grievanceAppealTo, type BenchmarkStatus, type SurveyKind } from "@edulink/contracts";
+import { SURVEY_SCALE, grievanceAppealTo, type BenchmarkStatus } from "@edulink/contracts";
 import { BenchmarkLabel } from "./benchmark-status";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -80,9 +80,14 @@ const DESK_LINKS: { href: string; key: TranslationKey }[] = [
   { href: "/iqac/surveys", key: "iqac.navSurveys" },
   { href: "/iqac/registers", key: "iqac.navRegisters" },
   { href: "/iqac/grievances", key: "iqac.navGrievances" },
+  { href: "/iqac/committees", key: "iqac.navCellMeetings" },
   // The peer-team visit file (R-2, 5 Oct 2026).
   { href: "/iqac/visits", key: "peerVisit.nav" },
   { href: "/iqac/history", key: "accreditationHistory.nav" },
+  // The councils' windows and the college's own dates (29 Dec 2026).
+  { href: "/iqac/dates", key: "collegeDates.nav" },
+  // The development plan, the audits' findings and the two yearly reports (29 Dec 2026).
+  { href: "/iqac/plan", key: "qualityPlan.nav" },
 ];
 
 /** The desk's pages, one row of links under the header. */
@@ -107,17 +112,20 @@ export const day = (key: string, locale: string) => {
 };
 
 /** A complaint's state, its due day and its appeal in words: ragging and harassment keep limits and an appeal of their own. */
-export const complaintWords = (t: Translate, g: { kind: string; status: string }) => {
+export const complaintWords = (t: Translate, g: { kind: string; status: string; withdrawnOn?: string | null; appeal?: { orderOn: string | null; compliedOn: string | null } | null }) => {
   const tt = keyed(t);
   const to = grievanceAppealTo(g.kind);
+  // A withdrawn complaint is sent as decided, for the phones that know four states (lib/grievance-steps.ts).
+  const later = g.withdrawnOn ? "WITHDRAWN" : g.appeal?.compliedOn ? "COMPLIED" : g.appeal?.orderOn ? "ORDERED" : null;
   return {
-    status: g.status === "ESCALATED" && to !== "OMBUDSPERSON" ? t("iqac.underAppeal") : tt("iqac.grievanceStatus." + g.status),
+    status: later ? tt("iqac.grievanceState." + later) : g.status === "ESCALATED" && to !== "OMBUDSPERSON" ? t("iqac.underAppeal") : tt("iqac.grievanceStatus." + g.status),
     due: (date: string) => (to === "OMBUDSPERSON" ? t("iqac.dueLine", { date }) : t("iqac.inquiryDueLine", { date })),
     appeal: (ordinary: string) => (to === "OMBUDSPERSON" ? ordinary : tt("iqac.appealTo." + to)),
   };
 };
 
-export type VoiceSurvey = { id: string; kind: SurveyKind; title: string; closesOn: string; answered: boolean; questions: { code: string; label: string }[] };
+/** `kind` is one of SURVEY_KINDS or LATER_SURVEY_KINDS; the later ones reach the page as plain words (`moreSurveys`). */
+export type VoiceSurvey = { id: string; kind: string; title: string; closesOn: string; answered: boolean; questions: { code: string; label: string }[] };
 
 /** The surveys open to the reader, each a form of 4-to-0 answers; an answered one says thank you. */
 export function SurveyForms({ t, surveys, back, locale }: { t: Translate; surveys: VoiceSurvey[]; back: string; locale: string }) {
@@ -135,6 +143,7 @@ export function SurveyForms({ t, surveys, back, locale }: { t: Translate; survey
           {s.answered ? null : (
             <CardBody>
               <p className="mb-3 text-sm text-fg-muted">{s.kind === "COURSE_FEEDBACK" ? t("iqac.namedNote") : t("iqac.anonymousNote")}</p>
+              {s.kind === "RAGGING" ? <p className="mb-3 text-sm">{t("raggingSurvey.complainInstead")}</p> : null}
               <ActionForm action={answerSurveyAction} className="space-y-4">
                 <input type="hidden" name="back" value={back} />
                 <input type="hidden" name="surveyId" value={s.id} />

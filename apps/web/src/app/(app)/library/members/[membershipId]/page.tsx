@@ -19,11 +19,11 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /** One member at the desk: what they hold (renew), what they owe (waive, settle), their queue, and a fine for a damaged or lost book. */
 export default async function LibraryMemberPage({ params, searchParams }: { params: Promise<{ membershipId: string }>; searchParams: Promise<{ ok?: string; error?: string }> }) {
-  const { ctx, t, locale, on, canWrite } = await deskContext();
+  const { ctx, t, locale, on, canWrite, viewer, timeZone } = await deskContext();
   const { membershipId } = await params;
   const { ok, error } = await searchParams;
   const backLink = { href: "/library", label: t("library.tabDesk") };
-  if (!on) return <DeskFrame t={t} on={false} current={null} title={t("modules.libraryName")} back={backLink}>{null}</DeskFrame>;
+  if (!on) return <DeskFrame viewer={viewer} t={t} on={false} current={null} title={t("modules.libraryName")} back={backLink}>{null}</DeskFrame>;
   const view = await memberView(ctx, membershipId).catch((e) => {
     if (e instanceof AccessError) notFound();
     throw e;
@@ -32,8 +32,8 @@ export default async function LibraryMemberPage({ params, searchParams }: { para
   const back = `/library/members/${membershipId}`;
   const open = view.loans.filter((l) => !l.returnedAt);
   return (
-    <DeskFrame t={t} on current={null} title={m.name} description={[m.className, m.cardNumber ? t("library.card", { card: m.cardNumber }) : null, t("library.holding", { count: m.onLoan, limit: m.limit }), m.owedPaise ? t("library.owes", { amount: money(m.owedPaise, locale) }) : null].filter(Boolean).join(" · ")} ok={ok} error={error} back={backLink}>
-      <LoanList loans={open} t={t} locale={locale} back={back} title={t("library.onLoanTitle")} desk={canWrite} showMember={false} />
+    <DeskFrame viewer={viewer} t={t} on current={null} title={m.name} description={[m.className, m.cardNumber ? t("library.card", { card: m.cardNumber }) : null, t("library.holding", { count: m.onLoan, limit: m.limit }), m.owedPaise ? t("library.owes", { amount: money(m.owedPaise, locale) }) : null].filter(Boolean).join(" · ")} ok={ok} error={error} back={backLink}>
+      <LoanList loans={open} t={t} locale={locale} zone={timeZone} back={back} title={t("library.onLoanTitle")} desk={canWrite} showMember={false} />
       <FineList fines={view.fines} t={t} locale={locale} back={back} desk={canWrite} canSettle={ctx.role === "ADMIN"} showMember={false} title={t("library.finesTitle")} />
       <ReservationList items={view.reservations} t={t} back={back} title={t("library.reservationsTitle")} desk={false} canCancel={canWrite} />
       {canWrite && open.length > 0 ? (

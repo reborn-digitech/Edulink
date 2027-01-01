@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { WarningIcon } from "@phosphor-icons/react/ssr";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { PageHeader } from "@/components/ui/page-header";
 import { ModuleOff } from "@/components/module-off";
+import { LINK } from "@/components/module-flash";
 import { AttendanceReportTable } from "@/components/academics/report-table";
 import { requireRole } from "@/lib/tenancy";
 import { isModuleOn } from "@/lib/modules";
@@ -32,6 +34,7 @@ export default async function HodDefaultersPage() {
       <Card>
         <CardHeader icon={<WarningIcon weight="duotone" className="size-5" />} title={t("academics.defaultersCount", { n: students })} description={report.noticesSent ? t(report.noticesSent === 1 ? "academics.noticesSentOne" : "academics.noticesSent", { n: report.noticesSent }) : students ? t("academics.noticesNoneNew") : undefined} />
         <CardBody className="space-y-3">
+          <p className="text-sm"><Link className={LINK} href="/hod/defaulters/print">{t("academics.printShortage")}</Link></p>
           {report.rows.length ? <p className="text-sm text-fg-muted">{t("academics.defaulterCourses", { n: report.rows.length })}</p> : null}
           <AttendanceReportTable t={t} rows={report.rows} formatAt={(iso) => formatInZone(new Date(iso), school.timezone, { day: "numeric", month: "short" }, locale)} />
         </CardBody>

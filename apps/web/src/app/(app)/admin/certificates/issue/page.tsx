@@ -3,12 +3,13 @@ import Link from "next/link";
 import { EnvelopeOpenIcon, MagnifyingGlassIcon, WarningIcon } from "@phosphor-icons/react/ssr";
 import { requireRole } from "@/lib/tenancy";
 import { db } from "@/lib/db";
-import { isCollegeKind } from "@edulink/contracts";
+import { isCollegeKind, missingOnPaper } from "@edulink/contracts";
 import { institutionKindOf } from "@/lib/modules";
 import { raggingOrderStands } from "@/lib/cases/ragging-order";
 import { templatesView } from "@/lib/certificates";
 import { RAGGING_CERTIFICATE_KINDS } from "@/lib/certificate-rules";
 import { completionState } from "@/lib/college-records";
+import { headsShortWords } from "@/lib/academics-credits";
 import { officeRequest, officeRequests } from "@/lib/certificate-requests";
 import { pupilRecordFor } from "@/lib/pupil-records";
 import { signerReadiness } from "@/lib/signatures";
@@ -17,6 +18,7 @@ import { Card, CardBody } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/states";
 import { PageHeader } from "@/components/ui/page-header";
 import { getT } from "@/lib/i18n/server";
+import { schoolZone } from "@/lib/school-zone";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
 import { CERTIFICATE_KIND_KEY } from "@/components/certificates/labels";
 import { IssueForm } from "./issue-form";
@@ -53,9 +55,10 @@ export default async function IssueCertificatePage({ searchParams }: { searchPar
   const requested = requestedPupil ?? request?.studentMembershipId;
   const kind = request?.kind ?? requestedKind;
 
-  const [view, queue, pupils] = await Promise.all([
+  const [view, queue, zone, pupils] = await Promise.all([
     templatesView(ctx),
     officeRequests(ctx),
+    schoolZone(ctx.schoolId),
     db.membership.findMany({
       where: {
         schoolId: ctx.schoolId,
@@ -88,9 +91,9 @@ export default async function IssueCertificatePage({ searchParams }: { searchPar
   if (record && !options.some((o) => o.id === record!.studentMembershipId)) {
     options.unshift({ id: record.studentMembershipId, name: record.studentName, code: record.studentCode, className: record.className });
   }
-  const missingLabels = record ? record.missing.map((f) => t(`pupilRecord.${f}` as TranslationKey)) : [];
   // Will the chosen template's lines print? A signer with no picture on file prints a bare line (10 Oct 2026).
   const chosenTemplate = view.templates.find((x) => x.id === templateId) ?? null;
+  const missingLabels = record && chosenTemplate ? missingOnPaper(record.missing, chosenTemplate).map((f) => t(`pupilRecord.${f}` as TranslationKey)) : [];
   const college = isCollegeKind(await institutionKindOf(ctx.schoolId));
   const completion = college && record && chosenTemplate ? await completionState(ctx.schoolId, record.studentMembershipId, chosenTemplate.kind) : null;
   const asksRagging = college && chosenTemplate !== null && RAGGING_CERTIFICATE_KINDS.includes(chosenTemplate.kind);
@@ -163,7 +166,7 @@ export default async function IssueCertificatePage({ searchParams }: { searchPar
               </div>
             )}
 
-            {record && record.missing.length > 0 && (
+            {record && missingLabels.length > 0 && (
               <div className="flex flex-wrap items-start gap-2 rounded-[var(--radius-md)] border border-warn/40 bg-warn-soft px-3 py-2 text-sm text-warn" data-testid="missing-warning">
                 <WarningIcon weight="fill" className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
                 <span className="min-w-0 flex-1">
@@ -183,7 +186,7 @@ export default async function IssueCertificatePage({ searchParams }: { searchPar
               templateId={templateId}
               asksRagging={asksRagging}
               raggingOrder={asksRagging && record !== null && (await raggingOrderStands(ctx.schoolId, record.studentMembershipId))}
-              earlierTerms={completion?.state === "EARLIER_TERMS" ? { earned: completion.earned, needed: completion.needed, courses: completion.courses } : null}
+              earlierTerms={completion?.state === "EARLIER_TERMS" ? { earned: completion.earned, needed: completion.needed, courses: completion.courses, ...(completion.heads.length ? { heads: headsShortWords(t, completion.heads) } : {}) } : null}
               query={q}
               requestId={request?.id}
               purpose={request?.purpose ?? ""}
@@ -198,11 +201,11 @@ export default async function IssueCertificatePage({ searchParams }: { searchPar
       {request ? (
         <>
           {formCard}
-          <RequestQueue items={queue.items} pending={queue.pending} excludeId={request.id} />
+          <RequestQueue items={queue.items} pending={queue.pending} excludeId={request.id} zone={zone} />
         </>
       ) : (
         <>
-          <RequestQueue items={queue.items} pending={queue.pending} />
+          <RequestQueue items={queue.items} pending={queue.pending} zone={zone} />
           {formCard}
         </>
       )}

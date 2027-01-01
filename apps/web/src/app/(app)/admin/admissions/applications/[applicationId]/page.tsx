@@ -195,6 +195,7 @@ export default async function OfficeApplicationPage({
             missing={view.documentsMissing}
             canUpload={view.can.uploadDocuments}
             verifiedAt={view.documentsVerifiedAt}
+            zone={timezone}
           />
         </CardBody>
       </Card>
@@ -342,7 +343,7 @@ export default async function OfficeApplicationPage({
                   </Link>
                 </Button>
                 {/* R-69 (decisions builder, 10 Oct 2026): "Copy from the previous school's record", only for an admission matched by PEN to a pupil with a leaving certificate elsewhere. */}
-                <RecordCopyPanel preview={copyPreview} office={ctx.role === "ADMIN"} />
+                <RecordCopyPanel preview={copyPreview} zone={timezone} office={ctx.role === "ADMIN"} />
               </div>
             )}
             {/* Mounted while ADMITTED too, so the one-time codes the action returned survive the refresh that hides the form. */}

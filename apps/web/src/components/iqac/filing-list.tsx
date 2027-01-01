@@ -101,7 +101,7 @@ function FilingCard({ t, locale, filing: f, subject, canGenerate, signs, points,
         {canGenerate && f.status !== "FILED" && (!SIGNED_FILINGS.includes(f.kind) || f.status === "SIGNED_OFF") ? <FiledForm t={t} filing={f} today={today} back={back} /> : null}
         {canGenerate && f.status === "FILED" ? (
           <details>
-            <summary className="flex min-h-11 cursor-pointer items-center text-accent-strong">{t("iqac.filedChange")}</summary>
+            <summary className="min-h-11 cursor-pointer py-2.5 text-accent-strong">{t("iqac.filedChange")}</summary>
             <div className="pt-2">
               <FiledForm t={t} filing={f} today={today} back={back} />
             </div>

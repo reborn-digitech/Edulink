@@ -1,7 +1,8 @@
 import { libraryCopyUpdateSchema, libraryTitleViewSchema } from "@edulink/contracts";
 import { requireApiRoles } from "@/lib/api-roles";
 import { updateCopy } from "@/lib/library";
-import { apiFailure, apiInvalid, ok, readJson } from "@/lib/api-v1";
+import { apiInvalid, ok, readJson } from "@/lib/api-v1";
+import { moduleFailure } from "@/lib/rule-refusal";
 
 type Params = { params: Promise<{ copyId: string }> };
 
@@ -15,6 +16,6 @@ export async function POST(request: Request, { params }: Params) {
     const b = parsed.data;
     return ok(libraryTitleViewSchema.parse(await updateCopy(ctx, p.copyId, b)));
   } catch (error) {
-    return apiFailure(error, "api/v1/library/copies/[copyId]");
+    return moduleFailure(error, "api/v1/library/copies/[copyId]");
   }
 }

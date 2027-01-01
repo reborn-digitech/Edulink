@@ -166,7 +166,7 @@ describe("the practical record", () => {
     await fireEvent.press(screen.getByRole("button", { name: "Back to my teaching" }));
     expect(mockPush).toHaveBeenCalledWith("/(app)");
     const { calls } = await mountStaff(<PracticalsScreen />, "STUDENT", {}, { me: meAs("STUDENT") });
-    expect(await screen.findByText("This is for the course's teacher, the head of its department or a lab in-charge.")).toBeTruthy();
+    expect(await screen.findByText("This is for the course's teacher, whoever takes its laboratory hour, the head of its department or a lab in-charge.")).toBeTruthy();
     expect(gets(calls, "/api/v1/stream-records")).toBe(0);
   });
 });

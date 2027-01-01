@@ -4,9 +4,11 @@
  * answers." for it, which was not the reason. It now says the totals wait for the close, and keeps the
  * five-answer sentence for a closed survey with too few answers.
  */
-import { fireEvent, screen } from "@testing-library/react-native";
+import { fireEvent, screen, waitFor } from "@testing-library/react-native";
 import type { RoleCode } from "@edulink/contracts";
 import { SurveysDeskScreen } from "@/screens/iqac/surveys";
+import { CourseFeedbackScreen } from "@/screens/iqac/feedback";
+import { screenFor } from "@/lib/links";
 import { json, me, mountStaff } from "./staff-harness";
 
 const mockRouter = { push: jest.fn(), replace: jest.fn(), back: jest.fn(), params: {} as Record<string, string> };
@@ -41,5 +43,48 @@ describe("TA-072: the phone's sentence for a survey whose totals are held", () =
     expect(screen.queryByText("Hidden below five answers.")).toBeNull();
     await fireEvent.press(screen.getByText("ZZ Survey s2"));
     expect(await screen.findByText("Hidden below five answers.")).toBeTruthy();
+  });
+});
+
+describe("the survey desk on the phone (29 Dec 2026)", () => {
+  it("moves the last day alone once somebody has answered, and removes only what nobody has", async () => {
+    const answered = survey("s1", { version: "v1", responses: 3 });
+    const mistaken = survey("s2", { version: "v2", responses: 0 });
+    const { calls } = await mountStaff(<SurveysDeskScreen />, "IQAC", {
+      "GET /api/v1/iqac/surveys": () => json({ items: [answered, mistaken], canEdit: true, notShown: 4 }),
+      "POST /api/v1/iqac/surveys/s1": () => json({ items: [], canEdit: true }),
+      "POST /api/v1/iqac/surveys/s2/remove": () => json({ items: [], canEdit: true }),
+    }, { me: atCollege("IQAC") });
+    await fireEvent.press(await screen.findByRole("button", { name: "Correct: ZZ Survey s1" }));
+    expect(screen.queryByLabelText("Title")).toBeNull();
+    await fireEvent.changeText(screen.getByLabelText("Closes on"), "2026-11-05");
+    await fireEvent.press(screen.getByRole("button", { name: "Save the correction" }));
+    await waitFor(() => expect(calls().find((c) => c.line === "POST /api/v1/iqac/surveys/s1")?.body).toEqual({ title: "ZZ Survey s1", opensOn: "2026-10-01", closesOn: "2026-11-05", seen: "v1" }));
+    expect(screen.getByRole("button", { name: "Older ones (4)" })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Remove: ZZ Survey s1" })).toBeNull();
+    await fireEvent.press(screen.getByRole("button", { name: "Remove: ZZ Survey s2" }));
+    expect(calls().some((c) => c.line.endsWith("/remove"))).toBe(false);
+    await fireEvent.press(screen.getByRole("button", { name: "Remove" }));
+    await waitFor(() => expect(calls().some((c) => c.line === "POST /api/v1/iqac/surveys/s2/remove")).toBe(true));
+  });
+
+  it("shows a head the department's feedback with the teacher, and its questions once it has closed", async () => {
+    const line = (id: string, over: Record<string, unknown>) => ({ id, title: "ZZ feedback", courseCode: `PHY${id}`, courseName: "ZZ Optics", term: "ZZ Autumn", division: null, teacher: "ZZ Rao", opensOn: "2026-10-01", closesOn: "2026-10-31", status: "CLOSED", responses: 5, mean: 3.2, ...over });
+    const { calls } = await mountStaff(<CourseFeedbackScreen />, "HOD", {
+      "GET /api/v1/iqac/feedback": () => json({ items: [line("1", {}), line("2", { status: "OPEN", mean: null })], notShown: 0 }),
+      "GET /api/v1/iqac/surveys/1": () => json({ survey: survey("1", { kind: "COURSE_FEEDBACK", status: "CLOSED" }), questions: [{ code: "CLARITY", label: "ZZ Clear", mean: 2.6, counts: [0, 0, 0, 0, 0] }], overall: 3.2, suppressed: false, atr: null }),
+    }, { me: atCollege("HOD") });
+    expect(await screen.findByText("3.20 of 4")).toBeTruthy();
+    expect(screen.getAllByText(/ZZ Autumn · ZZ Rao/)).toHaveLength(2);
+    await fireEvent.press(screen.getByText("PHY1 ZZ Optics"));
+    expect(await screen.findByText("ZZ Clear")).toBeTruthy();
+    await fireEvent.press(screen.getByText("PHY2 ZZ Optics"));
+    expect(await screen.findByText(/^The results open when the survey closes/)).toBeTruthy();
+    expect(calls().filter((c) => c.line.startsWith("GET /api/v1/iqac/surveys/"))).toHaveLength(1);
+  });
+
+  it("opens each notice of a survey where it is answered", () => {
+    for (const url of ["/student/voice", "/alumni/survey", "/parent/voice", "/faculty/research?survey=open#surveys", "/hod/research?survey=open#surveys"]) expect([url, screenFor(url)?.pathname]).toEqual([url, "/(app)/voice"]);
+    expect(screenFor("/hod/feedback")?.pathname).toBe("/(app)/course-feedback");
   });
 });

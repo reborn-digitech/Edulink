@@ -2,6 +2,7 @@ import type { ActiveContext } from "@/lib/session";
 import { myLibrary, searchCatalogue } from "@/lib/library";
 import { isModuleOn } from "@/lib/modules";
 import { getLocale, getT } from "@/lib/i18n/server";
+import { schoolZone } from "@/lib/school-zone";
 import { PageHeader } from "@/components/ui/page-header";
 import { ModuleOff } from "@/components/module-off";
 import { CatalogueSearch, FineList, Flash, LoanList, ReservationList } from "./parts";
@@ -26,7 +27,7 @@ export async function MyLibrary({ ctx, schoolId, childId, path, q, ok, error, sw
       </div>
     );
   }
-  const [mine, catalogue] = await Promise.all([myLibrary(ctx, childId), searchCatalogue(ctx, { q, childId, limit: 20 })]);
+  const [mine, catalogue, zone] = await Promise.all([myLibrary(ctx, childId), searchCatalogue(ctx, { q, childId, limit: 20 }), schoolZone(schoolId)]);
   const params = new URLSearchParams();
   if (childId) params.set("child", childId);
   if (q) params.set("q", q);
@@ -38,11 +39,11 @@ export async function MyLibrary({ ctx, schoolId, childId, path, q, ok, error, sw
       <PageHeader title={t("modules.libraryName")} description={childId ? t("library.childIntro", { name: mine.name }) : t("library.mineIntro", { limit: mine.limit })} />
       {switcher}
       <Flash ok={ok} error={error} />
-      <LoanList loans={open} t={t} locale={locale} back={back} title={t("library.onLoanTitle")} desk={false} showMember={false} />
+      <LoanList loans={open} t={t} locale={locale} zone={zone} back={back} title={t("library.onLoanTitle")} desk={false} showMember={false} />
       <ReservationList items={mine.reservations} t={t} back={back} title={t("library.reservationsTitle")} desk={false} />
       <FineList fines={mine.fines} t={t} locale={locale} back={back} desk={false} canSettle={false} title={t("library.finesTitle")} />
       <CatalogueSearch items={catalogue.items} q={q} t={t} back={back} action={path} reserveFor={{ childId }} desk={false} />
-      {returned.length > 0 ? <LoanList loans={returned} t={t} locale={locale} back={back} title={t("library.returnedTitle")} desk={false} showMember={false} /> : null}
+      {returned.length > 0 ? <LoanList loans={returned} t={t} locale={locale} zone={zone} back={back} title={t("library.returnedTitle")} desk={false} showMember={false} /> : null}
     </div>
   );
 }

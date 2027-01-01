@@ -47,7 +47,7 @@ import { toCsv } from "./csv";
 import { safePaise } from "./safe-paise";
 import { FILE_HEADINGS, rowOf, salaryNarration } from "./module-file-headings";
 import { closedDayKeys, listHolidays } from "./holidays";
-import { dateKeyInZone, isTeachingDay, parseTeachingDays } from "./dates";
+import { dateKeyInZone, isTeachingDay, parseTeachingDays, todayKey } from "./dates";
 import { dayKeyOf } from "./joining-day";
 import { SCHOOL_STAFF_ROLES } from "./staff-records";
 import { RuleRefusal } from "./rule-refusal";
@@ -1608,7 +1608,7 @@ async function statement(schoolId: string, membershipId: string, year: string | 
   const member = await db.membership.findFirst({ where: { id: membershipId, schoolId }, select: { id: true, user: { select: { name: true, preferredName: true } } } });
   if (!member) throw new AccessError("access.entryNotFound", "NOT_FOUND");
   const slips = await db.payslip.findMany({ where: { schoolId, membershipId, run: { status: { in: FROZEN } } }, select: { linesJson: true, grossPaise: true, deductionsPaise: true, employerPaise: true, netPaise: true, run: { select: { month: true } } } });
-  const fy = year && /^\d{4}-\d{2}$/.test(year) ? year : slips.length ? financialYearOf(slips.map((s) => s.run.month).sort().at(-1)!) : financialYearOf(new Date().toISOString().slice(0, 7));
+  const fy = year && /^\d{4}-\d{2}$/.test(year) ? year : slips.length ? financialYearOf(slips.map((s) => s.run.month).sort().at(-1)!) : financialYearOf(todayKey(await zoneOf(schoolId)).slice(0, 7));
   const months = new Set(monthsOfFinancialYear(fy));
   const inYear = slips.filter((s) => months.has(s.run.month)).sort((a, b) => a.run.month.localeCompare(b.run.month));
   const byCode = new Map<string, { code: string; kind: PayslipLine["kind"]; label: string; paise: number }>();

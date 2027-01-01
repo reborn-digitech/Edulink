@@ -16,7 +16,7 @@
  *     syllabus module's rule (behind when two or more weeks short).
  */
 
-import { FACULTY_DESIGNATIONS, FIRST_DEGREE_LEVELS, STREAM_PRESETS, teachingHoursAsked, type AicteField, type AttainmentRules, type StreamCode, type TeachingHoursCouncil } from "@edulink/contracts";
+import { FACULTY_DESIGNATIONS, FIRST_DEGREE_LEVELS, STREAM_PRESETS, prescribedHoursSchema, teachingHoursAsked, type AicteField, type AttainmentRules, type PrescribedHours, type StreamCode, type TeachingHoursCouncil } from "@edulink/contracts";
 
 export type Mark = "PRESENT" | "ABSENT" | "LATE";
 
@@ -73,8 +73,25 @@ export function internalTotalHundredths(components: readonly ComponentRule[], ma
 
 export const sumWeights = (components: readonly { weight: number }[]) => components.reduce((a, c) => a + c.weight, 0);
 
-/** A course's credits: lecture, tutorial and practical credits added. */
-export const creditsOf = (c: { creditsL: number; creditsT: number; creditsP: number }) => c.creditsL + c.creditsT + c.creditsP;
+/** A course's credits in tenths, 15 for one and a half: the exact figure where the office typed one, else lecture, tutorial and practical credits added. The one reading of them. */
+export const creditTenthsOf = (c: { creditsL: number; creditsT: number; creditsP: number; creditsTenths: number | null }) => c.creditsTenths ?? (c.creditsL + c.creditsT + c.creditsP) * 10;
+
+/** Credits as the API gives them: the nearest whole number for an installed phone, which reads no other (never 0 for a course that carries some), and the exact tenths beside it where that is not whole. */
+export function creditsForPhones(tenths: number): { credits: number; creditsTenths?: number } {
+  if (tenths % 10 === 0) return { credits: tenths / 10 };
+  return { credits: Math.max(1, Math.round(tenths / 10)), creditsTenths: tenths };
+}
+
+/** The hours prescribed for a course, as stored; null where none are, or where what is stored cannot be read. */
+export function readPrescribedHours(raw: string | null): PrescribedHours | null {
+  if (!raw) return null;
+  try {
+    const parsed = prescribedHoursSchema.safeParse(JSON.parse(raw));
+    return parsed.success && Object.values(parsed.data).some(Boolean) ? parsed.data : null;
+  } catch {
+    return null;
+  }
+}
 
 /** The share of a component's maximum that counts as attaining its outcomes. */
 export const ATTAINMENT_TARGET_PERCENT = 60;

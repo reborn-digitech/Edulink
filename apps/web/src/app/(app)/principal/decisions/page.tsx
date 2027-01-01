@@ -89,7 +89,7 @@ export default async function PrincipalDecisionsPage({ searchParams }: { searchP
         />
       ) : (
         <Card>
-          <DecisionList initial={page} query={query} />
+          <DecisionList initial={page} query={query} zone={school.timezone} />
         </Card>
       )}
     </div>

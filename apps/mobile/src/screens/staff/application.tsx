@@ -8,20 +8,20 @@ import { Button, Card, Empty, Failed, Field, Loading, Screen, Text, useToast } f
 import { api } from "@/lib/api";
 import { unwrap } from "@/lib/query";
 import { useLocale, useT } from "@/lib/i18n";
+import { useZone } from "@/lib/institution";
 import { useTheme } from "@/lib/theme";
-import { formatDateKey, Note, param } from "../family/shared";
+import { formatDateKey, formatDayOf, Note, param } from "../family/shared";
 import { DetailsCard, DocumentsCard, Line, slotLine, StagePill } from "../shared/application";
 import { dateProblem } from "../shared/pupil-record";
 import { must, Refusal } from "./shared";
 import { CYCLES_KEY } from "./admissions";
 
 type Admitted = z.infer<typeof admittedSchema>;
-const day = (iso: string, locale: string) => formatDateKey(iso.slice(0, 10), locale);
 /**
  * The answer-by day (R-62, risks batch 5 Oct 2026): the server's `offerExpiresOn`, the school-zone day the office typed;
- * an older server's answer has only the instant, whose UTC day is right east of UTC (India) and a day late west of it.
+ * an older server's answer has only the instant, read by the school's clock.
  */
-const answerBy = (a: { offerExpiresOn?: string | null; offerExpiresAt: string | null }, locale: string) => (a.offerExpiresOn ? formatDateKey(a.offerExpiresOn, locale) : a.offerExpiresAt ? day(a.offerExpiresAt, locale) : null);
+const answerBy = (a: { offerExpiresOn?: string | null; offerExpiresAt: string | null }, locale: string, zone: string | undefined) => (a.offerExpiresOn ? formatDateKey(a.offerExpiresOn, locale) : a.offerExpiresAt ? formatDayOf(a.offerExpiresAt, locale, zone) : null);
 
 /**
  * One application as the office sees it — the web's
@@ -45,6 +45,7 @@ function ApplicationBody({ id }: { id: string | undefined }) {
   const t = useT();
   const th = useTheme();
   const { locale } = useLocale();
+  const zone = useZone();
   const router = useRouter();
   const toast = useToast();
   const qc = useQueryClient();
@@ -157,7 +158,7 @@ function ApplicationBody({ id }: { id: string | undefined }) {
               {a.testedAt ? (
                 <>
                   <Text variant="sm" tone="ok" bold>
-                    {t("admissions.testedOn", { date: day(a.testedAt, locale) })}
+                    {t("admissions.testedOn", { date: formatDayOf(a.testedAt, locale, zone) })}
                   </Text>
                   <Line label={t("admissions.score")} value={a.testScore} />
                   {a.testNote ? <Line label={t("admissions.testNote")} value={a.testNote} /> : null}
@@ -177,17 +178,17 @@ function ApplicationBody({ id }: { id: string | undefined }) {
               {a.offeredAt ? (
                 <>
                   <Text variant="sm" tone="muted">
-                    {[t("admissions.offeredOn", { date: day(a.offeredAt, locale) }), answerBy(a, locale) ? t("admissions.respondBy", { date: answerBy(a, locale)! }) : null, a.feeStructureName].filter(Boolean).join(" · ")}
+                    {[t("admissions.offeredOn", { date: formatDayOf(a.offeredAt, locale, zone) }), answerBy(a, locale, zone) ? t("admissions.respondBy", { date: answerBy(a, locale, zone)! }) : null, a.feeStructureName].filter(Boolean).join(" · ")}
                   </Text>
                   {a.offerNote ? <Line label={t("admissions.offerNote")} value={a.offerNote} /> : null}
                   {a.respondedAt && (a.status === "ACCEPTED" || a.status === "ADMITTED") ? (
                     <Text variant="sm" tone="ok" bold>
-                      {t("admissions.acceptedOn", { date: day(a.respondedAt, locale) })}
+                      {t("admissions.acceptedOn", { date: formatDayOf(a.respondedAt, locale, zone) })}
                     </Text>
                   ) : null}
                   {a.respondedAt && a.status === "DECLINED" ? (
                     <Text variant="sm" tone="danger" bold>
-                      {t("admissions.declinedOn", { date: day(a.respondedAt, locale) })}
+                      {t("admissions.declinedOn", { date: formatDayOf(a.respondedAt, locale, zone) })}
                     </Text>
                   ) : null}
                 </>
@@ -222,7 +223,7 @@ function ApplicationBody({ id }: { id: string | undefined }) {
             <Card title={t("admissions.decideTitle")}>
               {a.decidedAt ? (
                 <Text variant="sm" tone="muted">
-                  {[t("admissions.decidedOn", { date: day(a.decidedAt, locale) }), a.decisionNote].filter(Boolean).join(" · ")}
+                  {[t("admissions.decidedOn", { date: formatDayOf(a.decidedAt, locale, zone) }), a.decisionNote].filter(Boolean).join(" · ")}
                 </Text>
               ) : null}
               {a.can.decide ? (
@@ -242,7 +243,7 @@ function ApplicationBody({ id }: { id: string | undefined }) {
               {a.admittedAt ? (
                 <>
                   <Text variant="sm" tone="ok" bold>
-                    {t("admissions.admittedOn", { date: day(a.admittedAt, locale) })}
+                    {t("admissions.admittedOn", { date: formatDayOf(a.admittedAt, locale, zone) })}
                   </Text>
                   {a.admittedMembershipId ? <Button label={t("admissions.openRoll")} variant="secondary" onPress={() => router.push({ pathname: "/(app)/pupil-record", params: { membershipId: a.admittedMembershipId } } as never)} /> : null}
                 </>

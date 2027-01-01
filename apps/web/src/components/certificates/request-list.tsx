@@ -35,7 +35,7 @@ export const requestStatus = (item: { status: CertificateRequestStatus; revokedA
  * office's reason; a pending one can be taken back, after one question,
  * because the office may already be looking at it.
  */
-export function CertificateRequestList({ items, from, pdfOnly = false }: { items: CertificateRequestView[]; from: string; /** A former pupil opens the PDF, not the certificate page (G-6). */ pdfOnly?: boolean }) {
+export function CertificateRequestList({ items, from, zone, pdfOnly = false }: { items: CertificateRequestView[]; from: string; /** The school's, whose days these are. */ zone: string; /** A former pupil opens the PDF, not the certificate page (G-6). */ pdfOnly?: boolean }) {
   const t = useT();
   const router = useRouter();
   const { toast } = useToast();
@@ -92,7 +92,7 @@ export function CertificateRequestList({ items, from, pdfOnly = false }: { items
                 </p>
               )}
               <p className="mt-0.5 text-xs text-fg-muted">
-                {[t("certificateRequests.askedOn", { date: formatDate(new Date(item.createdAt)) }), item.status === "ISSUED" && item.serial ? t("certificateRequests.issuedAs", { serial: item.serial }) : null, item.revokedAt ? t("certificateRequests.revokedOn", { date: formatDate(new Date(item.revokedAt)) }) : null, item.status === "DECLINED" && item.declineReason ? t("certificateRequests.declinedBecause", { reason: item.declineReason }) : null, item.feePaise ? t(item.feePaid ? "certificateRequests.feePaidLine" : feesHref ? "certificateRequests.feeDue" : "certificateRequests.feeDueOffice", { amount: formatPaise(item.feePaise) }) : null]
+                {[t("certificateRequests.askedOn", { date: formatDate(new Date(item.createdAt), zone) }), item.status === "ISSUED" && item.serial ? t("certificateRequests.issuedAs", { serial: item.serial }) : null, item.revokedAt ? t("certificateRequests.revokedOn", { date: formatDate(new Date(item.revokedAt), zone) }) : null, item.status === "DECLINED" && item.declineReason ? t("certificateRequests.declinedBecause", { reason: item.declineReason }) : null, item.feePaise ? t(item.feePaid ? "certificateRequests.feePaidLine" : feesHref ? "certificateRequests.feeDue" : "certificateRequests.feeDueOffice", { amount: formatPaise(item.feePaise) }) : null]
                   .filter(Boolean)
                   .join(" · ")}
               </p>

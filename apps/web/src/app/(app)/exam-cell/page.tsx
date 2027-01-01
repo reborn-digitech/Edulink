@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowCounterClockwiseIcon, ChartBarIcon, ClipboardTextIcon, ExamIcon, SealCheckIcon } from "@phosphor-icons/react/ssr";
+import { ArrowCounterClockwiseIcon, ChartBarIcon, ClipboardTextIcon, ExamIcon, MedalIcon, SealCheckIcon } from "@phosphor-icons/react/ssr";
 import { RESULT_DUE_DAYS, RESULT_NOTICE_DAYS } from "@edulink/contracts";
+import { schoolZone } from "@/lib/school-zone";
 import { requireRole } from "@/lib/tenancy";
 import { institutionKindOf, isModuleOn } from "@/lib/modules";
 import { isCollegeKind } from "@/lib/institution";
@@ -35,10 +36,10 @@ export async function generateMetadata(): Promise<Metadata> {
  */
 export default async function ExamCellPage({ searchParams }: { searchParams: Promise<{ ok?: string; error?: string }> }) {
   const ctx = await requireRole("EXAM_CONTROLLER", "ADMIN", "PRINCIPAL");
-  const [t, locale, on, kind] = await Promise.all([getT(), getLocale(), isModuleOn(ctx.schoolId, "EXAMS"), institutionKindOf(ctx.schoolId)]);
+  const [t, locale, on, kind, zone] = await Promise.all([getT(), getLocale(), isModuleOn(ctx.schoolId, "EXAMS"), institutionKindOf(ctx.schoolId), schoolZone(ctx.schoolId)]);
   const { ok, error } = await searchParams;
   if (!on) return <CellOff t={t} college={isCollegeKind(kind)} />;
-  const [home, again, corrections] = await Promise.all([examCellHome(ctx), attendAgainShown(ctx.schoolId), CorrectionsCard({ ctx })]);
+  const [home, academics, again, corrections] = await Promise.all([examCellHome(ctx), isModuleOn(ctx.schoolId, "ACADEMICS"), attendAgainShown(ctx.schoolId), CorrectionsCard({ ctx })]);
   return (
     <div className="space-y-5">
       <PageHeader
@@ -52,6 +53,11 @@ export default async function ExamCellPage({ searchParams }: { searchParams: Pro
             {again ? (
               <Button asChild variant="secondary" icon={<ArrowCounterClockwiseIcon weight="duotone" className="size-5" />}>
                 <Link href="/admin/academics/registration">{t("academics.againListTitle")}</Link>
+              </Button>
+            ) : null}
+            {academics ? (
+              <Button asChild variant="secondary" icon={<MedalIcon weight="duotone" className="size-5" />}>
+                <Link href="/admin/academics/tracks">{t("academics.tracksTitle")}</Link>
               </Button>
             ) : null}
             <Button asChild variant="secondary" icon={<ChartBarIcon weight="duotone" className="size-5" />}>
@@ -115,7 +121,7 @@ export default async function ExamCellPage({ searchParams }: { searchParams: Pro
                     </Link>
                     <p className="mt-0.5 text-xs text-fg-muted">
                       {s.termName} · {t(KIND_KEY[s.kind]!)} · {t("examCell.formsCount", { forms: s.forms, submitted: s.submitted, approved: s.approved })}
-                      {s.publishedAt ? ` · ${t("examCell.publishedOn", { date: day(s.publishedAt, locale) })}` : ""}
+                      {s.publishedAt ? ` · ${t("examCell.publishedOn", { date: day(s.publishedAt, locale, zone) })}` : ""}
                       {s.heldBack ? ` · ${t("examCell.homeHeld", { count: s.heldBack })}` : ""}
                     </p>
                     {s.resultDays && (!s.resultDays.outOn || s.resultDays.days > RESULT_DUE_DAYS) ? (

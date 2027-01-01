@@ -158,16 +158,23 @@ const FLAT: Record<string, string> = {
   "/accounts/students": "/(app)/accounts-lookup",
   "/exam-cell/after": "/(app)/exam-after",
   "/iqac/grievances": "/(app)/iqac-grievances",
+  "/iqac/grievances/committee": "/(app)/iqac-bench",
   "/iqac/surveys": "/(app)/iqac-surveys",
   "/iqac/documents": "/(app)/iqac-filings",
   "/iqac/registers": "/(app)/research",
   "/faculty/research": "/(app)/research",
   "/hod/research": "/(app)/research",
+  "/faculty/feedback": "/(app)/course-feedback",
+  "/hod/feedback": "/(app)/course-feedback",
   "/iqac/predictor": "/(app)/iqac-predictor",
   "/admin/faculty-records": "/(app)/faculty-records",
   "/faculty/profile": "/(app)/faculty-profile",
   "/hostel/expulsions": "/(app)/hostel-expulsions",
   "/hostel/squad": "/(app)/hostel-squad",
+  "/duties/anti-ragging": "/(app)/anti-ragging",
+  "/duties/exam-squad": "/(app)/exam-squad",
+  // The warden's home holds the leave to decide.
+  "/hostel/leave": "/(app)",
   "/account/items": "/(app)/my-items",
   "/admin/stream-records": "/(app)/stream-records",
   "/admin/transport": "/(app)/office-transport",
@@ -190,7 +197,11 @@ const FLAT: Record<string, string> = {
   "/student/academics": "/(app)/academics",
   "/parent/academics": "/(app)/academics",
   "/student/registration": "/(app)/registration",
+  "/student/points": "/(app)/activity-points",
+  "/faculty/points": "/(app)/activity-points-desk",
   "/student/voice": "/(app)/voice",
+  "/parent/voice": "/(app)/voice",
+  "/alumni/survey": "/(app)/voice",
   // The cases (24 Dec 2026). A matter of discipline is worked on the web by the office and the head; its student reads it here, with the code of conduct.
   "/cases": "/(app)/cases",
   "/staff/voice": "/(app)/complaint",
@@ -209,6 +220,9 @@ const FLAT: Record<string, string> = {
   // A college's approvals (December 2026): the reminder of a paper that runs out, and the notice of a point that names the reader.
   "/admin/approvals": "/(app)/approvals",
   "/staff/points": "/(app)/my-points",
+  "/account/appraisal": "/(app)/yearly-appraisal",
+  // The college's answer to a request about one's own data (29 December 2026).
+  "/account/privacy": "/(app)/privacy",
   "/admin/website": "/(app)/website",
   "/admin/certificates/issue": "/(app)/certificate-issue",
   // The homes of the roles the web names (WEB_HOME below), and the site's root: the phone's home tab.
@@ -228,22 +242,22 @@ const BY_ID: { prefix: string; pathname: string; param: string; not?: string[]; 
   { prefix: "/vacancies/", pathname: "/(app)/vacancy", param: "postingId" },
   { prefix: "/experts/bookings/", pathname: "/(app)/booking", param: "bookingId" },
   { prefix: "/expert/bookings/", pathname: "/(app)/booking", param: "bookingId" },
-  { prefix: "/bulletin/", pathname: "/(app)/post", param: "postId", not: ["new", "global", "celebrations"] },
-  { prefix: "/root/", pathname: "/(app)/operator-school", param: "schoolId", not: ["new", "experts", "audit", "jobs", "content-team"] },
+  { prefix: "/bulletin/", pathname: "/(app)/post", param: "postId", not: ["new", "global", "celebrations", "council"] },
+  { prefix: "/root/", pathname: "/(app)/operator-school", param: "schoolId", not: ["new", "experts", "audit", "jobs", "content-team", "colleges", "competitions", "features", "gigs", "metrics", "onboard", "partners", "plans", "quiz-review", "sites", "subscriptions", "vidura-answers", "vidura-evals", "vidura-references", "vidura-review", "vidura-unanswered"] },
   { prefix: "/admin/messaging/", pathname: "/(app)/messaging-broadcast", param: "broadcastId", not: ["new"] },
   { prefix: "/admin/admissions/applications/", pathname: "/(app)/application", param: "id", not: ["new"] },
   { prefix: "/parent/applications/", pathname: "/(app)/my-application", param: "id" },
   { prefix: "/teacher/contributions/", pathname: "/(app)/contribution", param: "id", not: ["new"] },
   // The parity batch (10 Oct 2026): a session and a drive by id.
   { prefix: "/exam-cell/sessions/", pathname: "/(app)/exam-session", param: "sessionId" },
-  { prefix: "/placement/drives/", pathname: "/(app)/placement-drive", param: "driveId" },
+  { prefix: "/placement/drives/", pathname: "/(app)/placement-drive", param: "driveId", not: ["new"] },
   // TA-499: a lecture to cover, a course file reviewed, a certificate issued, a pupil's record or fees to see.
   // A hall opened again for its invigilator (24 Dec 2026).
   { prefix: "/faculty/exams/halls/", pathname: "/(app)/exam-hall", param: "examRoomId" },
   { prefix: "/faculty/lectures/", pathname: "/(app)/lecture", param: "id" },
   { prefix: "/faculty/offerings/", pathname: "/(app)/offering", param: "id", keep: "tab" },
-  { prefix: "/certificates/", pathname: "/(app)/certificate", param: "id" },
-  { prefix: "/admin/records/", pathname: "/(app)/pupil-record", param: "membershipId" },
+  { prefix: "/certificates/", pathname: "/(app)/certificate", param: "id", not: ["check", "exam"] },
+  { prefix: "/admin/records/", pathname: "/(app)/pupil-record", param: "membershipId", not: ["numbers", "university"] },
   { prefix: "/admin/approvals/", pathname: "/(app)/approval", param: "approvalId", not: ["new", "points", "aicte"] },
   // One case by its reference in a notice; access is asked again there (24 Dec 2026).
   { prefix: "/cases/", pathname: "/(app)/case", param: "caseId", not: ["new", "discipline", "conduct", "report"] },
@@ -261,6 +275,8 @@ export function screenFor(url: string, role?: RoleCode | null): ScreenTarget | n
   const withQuery = (pathname: string): ScreenTarget => (Object.keys(q).length ? { pathname, params: q } : { pathname });
   const own = `/(app)${p}`;
   if (role && MENU[role].some((i) => i.screen === own)) return withQuery(own);
+  // A teacher answers a survey at the foot of the web's research page, and on the phone on a screen of its own.
+  if ((p === "/faculty/research" || p === "/hod/research") && q.survey) return { pathname: "/(app)/voice" };
   const flat = FLAT[p];
   if (flat) return withQuery(flat);
   const seg = p.split("/");
@@ -270,7 +286,7 @@ export function screenFor(url: string, role?: RoleCode | null): ScreenTarget | n
   if (p.startsWith("/student/practice/") && seg[3] && seg.length === 4) return { pathname: "/(app)/quiz", params: { ...q, mode: "topic", slug: seg[3] } };
   if (p.startsWith("/teacher/classes/") && seg[3] && seg[4] === "report-cards") return { pathname: "/(app)/report-cards", params: { classId: seg[3] } };
   if (p.startsWith("/competitions/") && seg[2] && seg[3] === "entries") return { pathname: "/(app)/competition-entries", params: { competitionId: seg[2] } };
-  if (p.startsWith("/appadmin/bank/") && seg[3]) return { pathname: "/(app)/question-bank", params: seg[4] ? { topicId: seg[3], questionId: seg[4] } : { topicId: seg[3] } };
+  if (p.startsWith("/appadmin/bank/") && seg[3] && seg[3] !== "duplicates") return { pathname: "/(app)/question-bank", params: seg[4] ? { topicId: seg[3], questionId: seg[4] } : { topicId: seg[3] } };
   for (const rule of BY_ID) {
     if (!p.startsWith(rule.prefix)) continue;
     const rest = p.slice(rule.prefix.length).split("/");

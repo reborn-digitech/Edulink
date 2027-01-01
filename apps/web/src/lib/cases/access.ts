@@ -5,6 +5,7 @@ import { officeStandsIn, sittingMembers, type CaseCommittee, type SittingMember 
 import type { Role } from "../constants";
 import { dateKeyInZone } from "../dates";
 import { db } from "../db";
+import { complaintsAbout } from "../grievance-bench";
 import { CONFIDENTIAL_COMMITTEES, CONFIDENTIAL_COMPLAINTS } from "../iqac-confidential";
 import type { ActiveContext } from "../session";
 import { SIGNED_IN_STAFF_ROLES } from "../staff-records";
@@ -343,14 +344,15 @@ async function opensMinutes(person: CasePerson, fileId: string, now: Date): Prom
 
 /* ----------------------------------------------------------- the counts */
 
-/** Of these complaints, those that do not name this person, in the order given: what a count shown to them may hold. A complaint of another kind has no case and names nobody. */
+/** Of these complaints, those that do not name this person, in the order given: what a list or a count shown to them may hold. One of another kind has no case; whom it is about its student has said (grievance-bench.ts). */
 export async function notNamedIn(person: Pick<CasePerson, "schoolId" | "userId">, grievanceIds: readonly string[]): Promise<string[]> {
   if (grievanceIds.length === 0) return [];
   const { schoolId, userId } = person;
-  const [cases, own] = await Promise.all([
+  const [cases, own, about] = await Promise.all([
     forCaseDesk(() => db.caseFile.findMany({ where: { schoolId, grievanceId: { not: null }, parties: { some: { member: { userId } } } }, select: { grievanceId: true } })),
     db.grievance.findMany({ where: { schoolId, kind: { in: [...CONFIDENTIAL_COMPLAINTS] }, by: { userId } }, select: { id: true } }),
+    complaintsAbout({ schoolId, userId }, grievanceIds),
   ]);
-  const named = new Set([...cases.map((c) => c.grievanceId), ...own.map((g) => g.id)]);
+  const named = new Set([...cases.map((c) => c.grievanceId), ...own.map((g) => g.id), ...about]);
   return grievanceIds.filter((id) => !named.has(id));
 }

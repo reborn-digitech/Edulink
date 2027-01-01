@@ -36,6 +36,10 @@ Status: decided by the owner on 22 and 23 December 2026, point by point, in the 
 
 **14. "No, none yet"** (22 December 2026), to whether any college has a salary month locked under the former provident-fund limit. So nothing was built to correct one.
 
+## A closed internal mark
+
+**15. "Head, then controller"** (29 December 2026), to who has to agree when an internal mark is corrected after the marks were closed. The head of the department agrees until a result with that mark is out; from then on the controller of examinations, and the principal where the college has no other controller. Nobody agrees to their own request, so the controller answers the head's (`agreesTo`, `apps/web/src/lib/internal-corrections.ts`). Set aside: the controller for every correction, as each small slip would wait for one person.
+
 ## Gone ahead with on 23 December 2026, unless the owner says otherwise
 
 - Papers added to an examination form that was refused after it was paid are charged at the session's rate for a paper (`apps/web/src/lib/exam-cell.ts`).

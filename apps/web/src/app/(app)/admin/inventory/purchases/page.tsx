@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/states";
 import { DateField, SelectField, TextField } from "@/components/ui/field";
+import { FileField } from "@/components/ui/file-field";
 import { ModuleOff } from "@/components/module-off";
 import { LINK, NUM, TD } from "@/components/module-flash";
 import { institutionKindOf } from "@/lib/modules";
@@ -102,7 +103,7 @@ export default async function InventoryPurchases({ searchParams }: { searchParam
                   </TableScroll>
                   {college && canEdit && p.lines.length > 0 ? (
                     <details className="mt-1">
-                      <summary className="inline-flex min-h-11 cursor-pointer items-center text-xs text-accent-strong">{t("inventory.headsEdit")}</summary>
+                      <summary className="min-h-11 cursor-pointer py-2.5 text-xs text-accent-strong">{t("inventory.headsEdit")}</summary>
                       <form action={purchaseHeadsAction} className="mt-2 flex flex-wrap items-end gap-3">
                         <input type="hidden" name="purchaseId" value={p.id} />
                         {missing ? <input type="hidden" name="heads" value="missing" /> : null}
@@ -137,10 +138,7 @@ export default async function InventoryPurchases({ searchParams }: { searchParam
                 <DateField label={t("inventory.fieldBillDate")} name="dateKey" required defaultValue={todayKey(school.timezone)} />
                 <TextField label={t("inventory.fieldInvoiceRef")} name="invoiceRef" required maxLength={60} />
                 <TextField label={t("inventory.fieldLocation")} name="location" required maxLength={60} list="purchase-locations" defaultValue={setup.locations[0] ?? ""} hint={t("inventory.fieldPurchaseLocationHint")} />
-                <label className="block text-sm">
-                  <span className="mb-1 block font-medium text-fg">{t("inventory.fieldBill")}</span>
-                  <input type="file" name="bill" accept="image/*,application/pdf" className="block w-full text-sm" />
-                </label>
+                <FileField label={t("inventory.fieldBill")} name="bill" accept="image/*,application/pdf" />
               </div>
               <datalist id="purchase-locations">
                 {setup.locations.map((l) => (

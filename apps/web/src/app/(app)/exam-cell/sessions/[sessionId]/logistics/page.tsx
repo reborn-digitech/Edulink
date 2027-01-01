@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { REMUNERATION_KINDS } from "@edulink/contracts";
+import { schoolZone } from "@/lib/school-zone";
 import { requireRole } from "@/lib/tenancy";
 import { institutionKindOf, isModuleOn } from "@/lib/modules";
 import { isCollegeKind } from "@/lib/institution";
 import { getLocale, getT } from "@/lib/i18n/server";
-import { sessionView } from "@/lib/exam-cell";
+import { dutyClashes, sessionView } from "@/lib/exam-cell";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -15,7 +16,7 @@ import { OffenceField, offenceText } from "@/components/exam-cell/unfair";
 import { CellOff, DUTY_STATUS_KEY, Hidden, Labelled, MALPRACTICE_KEY, REMUNERATION_KEY, SessionFrame, money, when } from "@/components/exam-cell/parts";
 import { assignInvigilatorAction, buildSeatingAction, dutyDoneAction, issueTicketsAction, reportMalpracticeAction, saveRemunerationAction, saveRoomAction, saveScheduleAction, swapInvigilatorAction } from "../../../actions";
 import { SeatNumbersCard } from "@/components/exam-cell/seat-numbers";
-import { fieldClass } from "@/components/ui/field-class";
+import { BESIDE_BOX, BESIDE_BUTTON, fieldClass } from "@/components/ui/field-class";
 import { ActionForm } from "@/components/ui/action-form";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -30,11 +31,12 @@ export async function generateMetadata(): Promise<Metadata> {
  */
 export default async function LogisticsPage({ params, searchParams }: { params: Promise<{ sessionId: string }>; searchParams: Promise<{ ok?: string; error?: string }> }) {
   const ctx = await requireRole("EXAM_CONTROLLER", "ADMIN", "PRINCIPAL");
-  const [t, locale, on, kind] = await Promise.all([getT(), getLocale(), isModuleOn(ctx.schoolId, "EXAMS"), institutionKindOf(ctx.schoolId)]);
+  const [t, locale, on, kind, zone] = await Promise.all([getT(), getLocale(), isModuleOn(ctx.schoolId, "EXAMS"), institutionKindOf(ctx.schoolId), schoolZone(ctx.schoolId)]);
   if (!on) return <CellOff t={t} college={isCollegeKind(kind)} />;
   const { sessionId } = await params;
   const { ok, error } = await searchParams;
   const s = await sessionView(ctx, sessionId);
+  const clashes = s.canWrite && !s.published ? await dutyClashes(ctx.schoolId!, s.id) : [];
   const back = `/exam-cell/sessions/${s.id}/logistics`;
   const w = s.canWrite;
   const sitting = s.forms.filter((f) => f.status === "APPROVED");
@@ -58,7 +60,7 @@ export default async function LogisticsPage({ params, searchParams }: { params: 
                   {x.code} {x.name}
                 </p>
                 <p className="text-xs text-fg-muted">
-                  {when(x.at, locale)} · {t("examCell.minutes", { count: x.durationMin })} · {t("examCell.expected", { count: x.expected })}
+                  {when(x.at, locale, zone)} · {t("examCell.minutes", { count: x.durationMin })} · {t("examCell.expected", { count: x.expected })}
                 </p>
               </div>
               <ul className="space-y-1.5">
@@ -91,19 +93,19 @@ export default async function LogisticsPage({ params, searchParams }: { params: 
               <div className="flex flex-wrap gap-3">
                 {w ? (
                   <>
-                    <ActionForm action={saveRoomAction} className="flex flex-wrap items-end gap-2">
+                    <ActionForm action={saveRoomAction} className="flex flex-wrap items-start gap-2">
                       <Hidden fields={{ sessionId: s.id, scheduleId: x.id, back }} />
                       <Labelled label={t("examCell.hallName")}>
                         <input name="name" required maxLength={60} className={fieldClass()} />
                       </Labelled>
-                      <Labelled label={t("examCell.capacity")}>
+                      <Labelled className={BESIDE_BUTTON} label={t("examCell.capacity")}>
                         <input name="capacity" type="number" min={2} max={500} required className={fieldClass()} />
                       </Labelled>
-                      <Button type="submit" size="sm" variant="secondary">
+                      <Button type="submit" size="sm" variant="secondary" className={BESIDE_BOX}>
                         {t("examCell.addHall")}
                       </Button>
                     </ActionForm>
-                    <ActionForm action={buildSeatingAction}>
+                    <ActionForm action={buildSeatingAction} className={BESIDE_BOX}>
                       <Hidden fields={{ sessionId: s.id, scheduleId: x.id, back }} />
                       <Button type="submit" size="sm" variant="secondary">
                         {t("examCell.buildSeating")}
@@ -112,14 +114,14 @@ export default async function LogisticsPage({ params, searchParams }: { params: 
                   </>
                 ) : null}
                 {/* Whoever reads this page may read the seating, and from it each hall's attendance and answer books. */}
-                <a className="self-center text-sm font-medium text-accent-strong hover:underline" href={`/exam-cell/sessions/${s.id}/seating/${x.id}`}>
+                <a className={`inline-flex min-h-11 items-center text-sm font-medium text-accent-strong hover:underline ${w ? BESIDE_BOX : ""}`} href={`/exam-cell/sessions/${s.id}/seating/${x.id}`}>
                   {t("examCell.viewSeating")}
                 </a>
               </div>
             </div>
           ))}
           {w ? (
-            <ActionForm action={saveScheduleAction} className="flex flex-wrap items-end gap-2">
+            <ActionForm action={saveScheduleAction} className="flex flex-wrap items-start gap-2">
               <Hidden fields={{ sessionId: s.id, back }} />
               <Labelled label={t("examCell.course")}>
                 <select name="courseId" required className={fieldClass()}>
@@ -138,10 +140,10 @@ export default async function LogisticsPage({ params, searchParams }: { params: 
                 </select>
               </Labelled>
               <DateTimeField label={t("examCell.when")} name="at" defaultTime="10:00" required className="w-full sm:w-auto sm:min-w-[20rem]" />
-              <Labelled label={t("examCell.duration")}>
+              <Labelled className={BESIDE_BUTTON} label={t("examCell.duration")}>
                 <input name="durationMin" type="number" min={30} max={360} defaultValue={180} className={fieldClass()} />
               </Labelled>
-              <Button type="submit" size="sm">
+              <Button type="submit" size="sm" className={BESIDE_BOX}>
                 {t("examCell.addPaper")}
               </Button>
             </ActionForm>
@@ -173,7 +175,17 @@ export default async function LogisticsPage({ params, searchParams }: { params: 
         <Card>
           <CardHeader title={t("examCell.invigilationTitle")} />
           <CardBody className="space-y-3">
-            <ActionForm action={assignInvigilatorAction} className="flex flex-wrap items-end gap-2">
+            {clashes.length > 0 ? (
+              <div className="rounded-[var(--radius-md)] border border-border p-3 text-sm" data-testid="duty-clashes">
+                <p className="font-medium text-warn">{t("examCell.dutyClashes")}</p>
+                <ul className="mt-1 list-disc space-y-1 pl-5 text-fg">
+                  {clashes.map((x, i) => (
+                    <li key={i}>{t("examCell.dutyClashLine", { name: x.name, course: x.courseCode, hall: x.hall, at: when(x.at, locale, zone), otherCourse: x.otherCourseCode, otherHall: x.otherHall, otherAt: when(x.otherAt, locale, zone) })}</li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+            <ActionForm action={assignInvigilatorAction} className="flex flex-wrap items-start gap-2">
               <Hidden fields={{ sessionId: s.id, back }} />
               <Labelled label={t("examCell.hall")}>
                 <select name="examRoomId" required className={fieldClass()}>
@@ -186,16 +198,16 @@ export default async function LogisticsPage({ params, searchParams }: { params: 
                   )}
                 </select>
               </Labelled>
-              <Labelled label={t("examCell.staff")}>
+              <Labelled className={BESIDE_BUTTON} label={t("examCell.staff")}>
                 <select name="staffMembershipId" required className={fieldClass()}>
                   {staffOptions}
                 </select>
               </Labelled>
-              <Button type="submit" size="sm">
+              <Button type="submit" size="sm" className={BESIDE_BOX}>
                 {t("examCell.assignDuty")}
               </Button>
             </ActionForm>
-            <ActionForm action={swapInvigilatorAction} className="flex flex-wrap items-end gap-2">
+            <ActionForm action={swapInvigilatorAction} className="flex flex-wrap items-start gap-2">
               <Hidden fields={{ back }} />
               <Labelled label={t("examCell.duty")}>
                 <select name="invigilationId" required className={fieldClass()}>
@@ -217,10 +229,10 @@ export default async function LogisticsPage({ params, searchParams }: { params: 
                   {staffOptions}
                 </select>
               </Labelled>
-              <Labelled label={t("examCell.reason")}>
+              <Labelled className={BESIDE_BUTTON} label={t("examCell.reason")}>
                 <input name="note" required minLength={3} maxLength={300} className={fieldClass()} />
               </Labelled>
-              <Button type="submit" size="sm" variant="secondary">
+              <Button type="submit" size="sm" variant="secondary" className={BESIDE_BOX}>
                 {t("examCell.swap")}
               </Button>
             </ActionForm>
@@ -282,7 +294,7 @@ export default async function LogisticsPage({ params, searchParams }: { params: 
             </p>
           ))}
           {w ? (
-            <ActionForm action={saveRemunerationAction} className="flex flex-wrap items-end gap-2">
+            <ActionForm action={saveRemunerationAction} className="flex flex-wrap items-start gap-2">
               <Hidden fields={{ sessionId: s.id, back }} />
               <Labelled label={t("examCell.staff")}>
                 <select name="staffMembershipId" className={fieldClass()}>
@@ -301,10 +313,10 @@ export default async function LogisticsPage({ params, searchParams }: { params: 
               <Labelled label={t("examCell.count")}>
                 <input name="count" type="number" min={0} max={1000} required className={fieldClass()} />
               </Labelled>
-              <Labelled label={t("examCell.rate")}>
+              <Labelled className={BESIDE_BUTTON} label={t("examCell.rate")}>
                 <input name="rate" inputMode="decimal" required className={fieldClass()} />
               </Labelled>
-              <Button type="submit" size="sm" variant="secondary">
+              <Button type="submit" size="sm" variant="secondary" className={BESIDE_BOX}>
                 {t("examCell.save")}
               </Button>
             </ActionForm>

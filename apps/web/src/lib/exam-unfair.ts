@@ -93,8 +93,8 @@ export async function reportMalpractice(ctx: ActiveContext, sessionId: string, i
     if (!form || !papersToSit(form.coursesJson).some((c) => c.courseId === schedule.courseId)) throw new RuleRefusal("examCell.refuseNotSitting", 422, undefined, "studentMembershipId");
     const visit = input.squadVisitId ? await visitWords(tx, cell.schoolId, schedule.id, input.squadVisitId) : null;
     const from = visit ? { note: visit.note, reportedByUserId: visit.byUserId } : { note: input.note, reportedByUserId: cell.userId };
-    // The same press twice is one case, and so is a visit's for one student.
-    const mine = visit && (await tx.malpractice.findFirst({ where: { schoolId: cell.schoolId, scheduleId: schedule.id, studentMembershipId: input.studentMembershipId, OR: [{ squadVisitId: visit.id }, { steps: { some: { ...wordsAt(visit), struckAt: null } } }] }, select: { id: true } }));
+    // The same press twice is one case, and so is a visit's for one student, also where the case was reported by hand.
+    const mine = visit && ((await byHand(tx, cell.schoolId, [visit])).get(visit.id)?.find((m) => m.studentMembershipId === input.studentMembershipId) ?? (await tx.malpractice.findFirst({ where: { schoolId: cell.schoolId, scheduleId: schedule.id, studentMembershipId: input.studentMembershipId, OR: [{ squadVisitId: visit.id }, { steps: { some: { ...wordsAt(visit), struckAt: null } } }] }, select: { id: true } })));
     if (mine) return { id: mine.id, number: null };
     const open = await standing(tx, cell.schoolId, { scheduleId: schedule.id, studentMembershipId: input.studentMembershipId });
     if (open && visit) {
@@ -119,7 +119,7 @@ export async function reportMalpractice(ctx: ActiveContext, sessionId: string, i
 }
 
 /** A flying squad's visit as a case reads it: its words, whose they are, and when. */
-type Visit = { id: string; scheduleId: string; at: Date; note: string; byUserId: string };
+type Visit = { id: string; scheduleId: string; examRoomId: string | null; at: Date; note: string; byUserId: string };
 /**
  * The step that holds a visit's words on a case that was open already. Nothing on the visit names that case, so the step
  * is written at the visit's own moment and found again by it.
@@ -128,9 +128,12 @@ const wordsAt = (v: { at: Date; scheduleId: string }) => ({ kind: "OTHER", creat
 
 /** What the squad found, in its member's words, and that member as whoever reported it. */
 async function visitWords(tx: Tx, schoolId: string, scheduleId: string, visitId: string): Promise<Visit> {
-  const visit = await tx.examSquadVisit.findFirst({ where: { id: visitId, schoolId, scheduleId, flagged: true }, select: { id: true, scheduleId: true, at: true, note: true, byMembershipId: true } });
+  const visit = await tx.examSquadVisit.findFirst({ where: { id: visitId, schoolId, scheduleId, flagged: true }, select: { id: true, scheduleId: true, examRoomId: true, at: true, note: true, byMembershipId: true } });
   const by = visit && (await tx.membership.findFirst({ where: { id: visit.byMembershipId, schoolId }, select: { userId: true } }));
-  const note = visit && (visit.note || (await tx.malpracticeStep.findFirst({ where: { schoolId, ...wordsAt(visit) }, select: { text: true } }))?.text);
+  const entered = visit && !visit.note ? await tx.malpracticeStep.findMany({ where: { schoolId, ...wordsAt(visit) }, select: { text: true, struckAt: true } }) : [];
+  // Words that were taken back as wrong open no case, also from a page drawn before.
+  if (entered.length > 0 && entered.every((s) => s.struckAt)) throw new RuleRefusal("examCell.refuseVisitTakenBack", 409);
+  const note = visit && (visit.note || entered.find((s) => !s.struckAt)?.text);
   // A visit whose words are gone after its years opens nothing more.
   if (!visit || !note || !by) throw noCase();
   return { ...visit, note, byUserId: by.userId };
@@ -147,12 +150,49 @@ async function enterVisit(tx: Tx, of: { schoolId: string; userId: string; timeZo
   return { id: open.id, number: await numbered(tx, open, of.timeZone) };
 }
 
-/** On which cases, open before the visit, its words stand: the numbers by visit, for the squad's desk. Struck off the wrong student's case they stand on none, and the visit is offered again. */
-export async function visitsOnCases(schoolId: string, visits: readonly { id: string; at: Date; scheduleId: string }[]): Promise<Map<string, string[]>> {
-  if (visits.length === 0) return new Map();
-  const steps = await db.malpracticeStep.findMany({ where: { schoolId, kind: "OTHER", struckAt: null, createdAt: { in: visits.map((v) => v.at) }, malpractice: { scheduleId: { in: visits.map((v) => v.scheduleId) } } }, select: { createdAt: true, malpractice: { select: { scheduleId: true, number: true } } } });
-  const of = (v: { at: Date; scheduleId: string }) => steps.filter((s) => s.createdAt.getTime() === v.at.getTime() && s.malpractice.scheduleId === v.scheduleId).flatMap((s) => s.malpractice.number ?? []).sort();
-  return new Map(visits.map((v) => [v.id, of(v)] as const).filter(([, numbers]) => numbers.length > 0));
+type VisitAt = { id: string; at: Date; scheduleId: string; examRoomId: string | null; note: string; /** Those it opened itself. */ cases?: number };
+const plainWords = (s: string) => ` ${s.toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, " ").trim()} `;
+/**
+ * A CASE REPORTED BY HAND FROM WHAT A VISIT FOUND. Until 24 December 2026 a visit could not open a case, so the controller
+ * typed one and nothing on it names the visit. It is known by what both say: the same paper, a student of the visit's hall,
+ * reported after the visit, and the student named in its words, by name or by the number on the hall ticket.
+ */
+async function byHand(client: Tx, schoolId: string, visits: readonly VisitAt[]): Promise<Map<string, { id: string; number: string | null; studentMembershipId: string }[]>> {
+  const asked = visits.filter((v) => v.note && v.examRoomId && !v.cases);
+  if (asked.length === 0) return new Map();
+  const cases = await client.malpractice.findMany({ where: { schoolId, scheduleId: { in: asked.map((v) => v.scheduleId) }, squadVisitId: null }, orderBy: [{ createdAt: "asc" }, { id: "asc" }], select: { id: true, number: true, scheduleId: true, sessionId: true, studentMembershipId: true, createdAt: true, student: { select: { user: { select: { name: true, preferredName: true } } } } } });
+  if (cases.length === 0) return new Map();
+  const students = { in: cases.map((m) => m.studentMembershipId) };
+  const [seats, tickets] = await Promise.all([
+    client.seating.findMany({ where: { examRoomId: { in: asked.map((v) => v.examRoomId!) }, studentMembershipId: students }, select: { examRoomId: true, studentMembershipId: true } }),
+    client.hallTicket.findMany({ where: { sessionId: { in: cases.map((m) => m.sessionId) }, studentMembershipId: students }, select: { sessionId: true, studentMembershipId: true, number: true, universitySeatNo: true } }),
+  ]);
+  const saysWho = (words: string, m: (typeof cases)[number]) => {
+    const ticket = tickets.find((k) => k.sessionId === m.sessionId && k.studentMembershipId === m.studentMembershipId);
+    return [m.student.user.name, m.student.user.preferredName, ticket?.number, ticket?.universitySeatNo].some((x) => x && plainWords(x).trim() && words.includes(plainWords(x)));
+  };
+  return new Map(asked.map((v): [string, typeof cases] => [v.id, cases.filter((m) => m.scheduleId === v.scheduleId && m.createdAt >= v.at && seats.some((s) => s.examRoomId === v.examRoomId && s.studentMembershipId === m.studentMembershipId) && saysWho(plainWords(v.note), m))]).filter(([, found]) => found.length > 0));
+}
+
+/**
+ * What became of each visit's words, for the squad's desk. `on`: the cases, open before the visit or reported by hand after
+ * it, that they stand on, by number. `back`: they were struck off as wrong, with the reason, and stand nowhere. Struck off
+ * because it was another student the visit has its words again (writeUnfair), and is offered as one that named nobody.
+ */
+export async function visitsOnCases(schoolId: string, visits: readonly VisitAt[]): Promise<{ on: Map<string, string[]>; back: Map<string, string> }> {
+  if (visits.length === 0) return { on: new Map(), back: new Map() };
+  const [steps, hand] = await Promise.all([
+    db.malpracticeStep.findMany({ where: { schoolId, kind: "OTHER", createdAt: { in: visits.map((v) => v.at) }, malpractice: { scheduleId: { in: visits.map((v) => v.scheduleId) } } }, orderBy: [{ struckAt: "desc" }, { id: "asc" }], select: { createdAt: true, struckAt: true, struckReason: true, malpractice: { select: { scheduleId: true, number: true } } } }),
+    byHand(db, schoolId, visits),
+  ]);
+  const [on, back] = [new Map<string, string[]>(), new Map<string, string>()];
+  for (const v of visits) {
+    const all = steps.filter((s) => s.createdAt.getTime() === v.at.getTime() && s.malpractice.scheduleId === v.scheduleId);
+    const stand = [...all.filter((s) => !s.struckAt).map((s) => s.malpractice), ...(hand.get(v.id) ?? [])];
+    if (stand.length > 0) on.set(v.id, stand.flatMap((m) => m.number ?? []).sort());
+    else if (!v.note && all.length > 0) back.set(v.id, all[0]!.struckReason ?? "");
+  }
+  return { on, back };
 }
 
 /** How long after a visit the same words on the same students are that visit sent again, and not a second one to the hall. */
@@ -191,7 +231,7 @@ export async function casesOfVisit(tx: Tx, of: { schoolId: string; userId: strin
     await audit({ schoolId: of.schoolId, actorUserId: of.userId, action: "exam.malpractice.report", targetType: "Malpractice", targetId: c.id, meta: { scheduleId: of.scheduleId } }, tx);
   }
   // After the new cases, as the visit keeps its words where it opened one.
-  for (const open of waits) entered.push(await enterVisit(tx, of, open, { id: of.visitId, scheduleId: of.scheduleId, at: of.at, note: of.note, byUserId: of.userId }));
+  for (const open of waits) entered.push(await enterVisit(tx, of, open, { id: of.visitId, scheduleId: of.scheduleId, examRoomId: of.examRoomId, at: of.at, note: of.note, byUserId: of.userId }));
   return { made, entered };
 }
 
@@ -232,12 +272,13 @@ export async function unfairCase(ctx: ActiveContext, id: string): Promise<Unfair
   if (!m) throw noCase();
   const number = m.number ?? (await db.$tenantTransaction((tx) => numbered(tx as Tx, m, cell.timeZone)));
   const reporter = m.reportedByUserId === cell.userId;
-  const [writers, seat, ticket, run, others] = await Promise.all([
+  const [writers, seat, ticket, run, others, visits] = await Promise.all([
     db.user.findMany({ where: { id: { in: [...new Set([m.reportedByUserId, ...m.steps.flatMap((s) => [s.byUserId, s.struckByUserId ?? ""])])] } }, select: { id: true, name: true } }),
     db.seating.findFirst({ where: { scheduleId: m.scheduleId, studentMembershipId: m.studentMembershipId }, select: { seatNo: true, room: { select: { name: true } } } }),
     db.hallTicket.findFirst({ where: { sessionId: m.sessionId, studentMembershipId: m.studentMembershipId }, select: { number: true, universitySeatNo: true } }),
     m.decidedAt ? db.resultRun.findFirst({ where: { sessionId: m.sessionId, status: "PUBLISHED" }, orderBy: { number: "desc" }, select: { computedAt: true } }) : null,
     reporter ? deciders(db, cell.schoolId, m.reportedByUserId) : null,
+    db.examSquadVisit.findMany({ where: { schoolId: cell.schoolId, scheduleId: m.scheduleId, flagged: true, at: { in: m.steps.filter((s) => s.kind === "OTHER").map((s) => s.createdAt) } }, select: { at: true } }),
   ]);
   const nameOf = new Map(writers.map((u) => [u.id, u.name]));
   const gone = emptied(m);
@@ -288,6 +329,7 @@ export async function unfairCase(ctx: ActiveContext, id: string): Promise<Unfair
         enteredAt: s.createdAt.toISOString(),
         struck: s.struckAt ? { at: s.struckAt.toISOString(), by: nameOf.get(s.struckByUserId ?? "") ?? "—", reason: s.struckReason ?? "" } : null,
         mayStrike: !gone && mayStrike(m, s),
+        ...(s.kind === "OTHER" && visits.some((v) => v.at.getTime() === s.createdAt.getTime()) ? { fromVisit: true } : {}),
       })),
     ],
   };
@@ -350,6 +392,9 @@ export async function writeUnfair(ctx: ActiveContext, id: string, input: UnfairW
       if (!mayStrike(m, s)) throw new RuleRefusal(DECIDED.includes(s.kind) ? "examCell.refuseStrikeDecision" : s.byUserId === m.student.userId ? "examCell.refuseStrikeStudent" : "examCell.refuseStrikeDecided", 409);
       await tx.malpracticeStep.update({ where: { id: s.id }, data: { struckAt: new Date(), struckByUserId: cell.userId, struckReason: input.reason } });
       await line("exam.malpractice.strike", { kind: s.kind });
+      // A visit's words that were right and stood on the wrong student's case are the visit's again: a case may be opened from it.
+      if (input.otherStudent && s.kind === "OTHER") await tx.examSquadVisit.updateMany({ where: { schoolId: cell.schoolId, scheduleId: m.scheduleId, at: s.createdAt, flagged: true, note: "" }, data: { note: s.text } });
+      if (s.kind === "NOTICE") return { m, tell: isTold({ ...m, steps: m.steps.map((x) => (x.id === s.id ? { ...x, struckAt: new Date() } : x)) }) ? "NOTICE_OFF" : "NOTICE_GONE" };
       // One whose day is past is held or missed already: nobody is told not to come for it.
       return s.kind === "HEARING" ? { m, tell: s.onDay >= today(cell) ? "HEARING_OFF" : "HEARING_GONE" } : null;
     }
@@ -404,9 +449,11 @@ export async function decideMalpractice(ctx: ActiveContext, malpracticeId: strin
   return done(malpracticeId);
 }
 
-/** What the student is told, each in words that are true of what they then find: a hearing taken back may leave nothing to read. */
+/** What the student is told, each in words that are true of what they then find: a notice or a hearing taken back may leave nothing to read. */
 const TELL = {
   WRITTEN: { titleKey: "examCell.notifyUnfairStudent", bodyKey: "examCell.notifyUnfairStudentBody" },
+  NOTICE_OFF: { titleKey: "examCell.notifyUnfairNoticeOff", bodyKey: "examCell.notifyUnfairNoticeOffBody" },
+  NOTICE_GONE: { titleKey: "examCell.notifyUnfairNoticeOff", bodyKey: "examCell.notifyUnfairNoticeGoneBody" },
   HEARING_OFF: { titleKey: "examCell.notifyUnfairHearingOff", bodyKey: "examCell.notifyUnfairHearingOffBody" },
   HEARING_GONE: { titleKey: "examCell.notifyUnfairHearingOff" },
   DECIDED: { titleKey: "examCell.notifyMalpractice", bodyKey: "examCell.notifyMalpracticeBody" },
@@ -429,6 +476,12 @@ const toldFile = (s: { kind: string; fileId: string | null }) => s.fileId !== nu
 const isTold = (m: Pick<Row, "steps" | "decision" | "student">) => m.decision !== null || noticeStands(m);
 const mayReply = (m: Row) => !emptied(m) && !m.decision && noticeStands(m);
 const mayAppeal = (m: Row) => !emptied(m) && m.decision !== null && m.decision !== "NO_ACTION" && !turns(m).some((s) => s.kind !== "DECISION");
+
+/** Of these students' papers in these sessions: those with a case that has been put to the student, by `session|student`. */
+export async function toldOfCase(client: Tx, schoolId: string, sessionIds: readonly string[], students: readonly string[]): Promise<Set<string>> {
+  const rows = await client.malpractice.findMany({ where: { schoolId, sessionId: { in: [...sessionIds] }, studentMembershipId: { in: [...students] } }, include: CASE });
+  return new Set((await asTheyStand(client, rows)).filter(isTold).map((m) => `${m.sessionId}|${m.studentMembershipId}`));
+}
 
 async function student(ctx: ActiveContext) {
   if (!ctx.schoolId || !ctx.membershipId || ctx.role !== "STUDENT") throw new AccessError("access.wrongRoleForThisAction");

@@ -4,6 +4,8 @@ import { getT } from "@/lib/i18n/server";
 import { AccessError, requireApiRole } from "@/lib/tenancy";
 import { db } from "@/lib/db";
 import { toCsv } from "@/lib/csv";
+import { dateKeyInZone, todayKey } from "@/lib/dates";
+import { schoolZone } from "@/lib/school-zone";
 import { readJsonArray } from "@/lib/json";
 import { audit } from "@/lib/audit";
 import { DIRECTORY_FILE_MAX, SCHOOL_ROLES, type SchoolRole } from "@/lib/constants";
@@ -85,6 +87,7 @@ export async function GET(request: Request) {
       take: DIRECTORY_FILE_MAX,
     });
 
+    const zone = await schoolZone(ctx.schoolId);
     const rows = members.map((member) => ({
       name: member.user.name,
       preferred_name: member.user.preferredName ?? "",
@@ -98,7 +101,7 @@ export async function GET(request: Request) {
         ...member.classTeachers.map((t) => t.class.name),
       ].join("; "),
       student_code: member.studentCode ?? "",
-      joined: member.joinedAt.toISOString().slice(0, 10),
+      joined: dateKeyInZone(member.joinedAt, zone),
     }));
 
     const csv = toCsv(rows, [
@@ -113,7 +116,7 @@ export async function GET(request: Request) {
       meta: { rows: rows.length, total, part, role: roleFilter, query: query || null },
     });
 
-    const stamp = new Date().toISOString().slice(0, 10);
+    const stamp = todayKey(zone);
     return exportResponse(request, { filename: `edulink-directory-${stamp}${parts > 1 ? `-part-${part}-of-${parts}` : ""}.csv`, csv });
   } catch (error) {
     if (error instanceof AccessError) {

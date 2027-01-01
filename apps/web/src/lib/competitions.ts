@@ -57,6 +57,8 @@ export type CompetitionSummary = {
   summary: string;
   organizerName: string;
   organizerSchoolId: string | null;
+  /** The organising institution's clock, the platform's for its own: its deadline is a day there. */
+  timeZone: string;
   subject: string | null;
   gradeLow: string | null;
   gradeHigh: string | null;
@@ -239,7 +241,7 @@ export async function listCompetitions(
     },
     orderBy: [{ registrationClosesAt: "asc" }, { createdAt: "desc" }],
     take: 200,
-    include: { crawl: CRAWL_SOURCE, calendarEntry: { select: { id: true } } },
+    include: { crawl: CRAWL_SOURCE, calendarEntry: { select: { id: true } }, organizerSchool: { select: { timezone: true } } },
   });
 
   const now = new Date();
@@ -259,6 +261,7 @@ export async function listCompetitions(
     summary: c.summary,
     organizerName: c.organizerName,
     organizerSchoolId: c.organizerSchoolId,
+    timeZone: c.organizerSchool?.timezone ?? PLATFORM_ZONE,
     subject: c.subject,
     gradeLow: c.gradeLow,
     gradeHigh: c.gradeHigh,

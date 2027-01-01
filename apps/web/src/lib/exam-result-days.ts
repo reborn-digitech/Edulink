@@ -1,6 +1,7 @@
 import "server-only";
 import { COLLEGE_KINDS, RESULT_DUE_DAYS, RESULT_LIMIT_DAYS, RESULT_NOTICE_DAYS, type ExamActionResult, type ExamSessionRow } from "@edulink/contracts";
 import { db } from "./db";
+import { eachCollege } from "./each-college";
 import { audit } from "./audit";
 import { notify } from "./notify";
 import { addDaysToKey, dateKeyInZone, safeTimeZone, todayKey } from "./dates";
@@ -60,7 +61,7 @@ export async function saveResultDelay(ctx: ActiveContext, sessionId: string, rea
 
 /** A session forgotten long ago is not told of: colleges type their examinations of earlier years in. */
 const SILENT_AFTER_DAYS = RESULT_LIMIT_DAYS + 30;
-export type ResultDaysOutcome = { colleges: number; sessions: number; people: number; perSchool: Record<string, Record<string, number>> };
+export type ResultDaysOutcome = { colleges: number; sessions: number; people: number; perSchool: Record<string, Record<string, number>>; failed?: number };
 
 /**
  * The exams:result-days job, each morning: at every college with the exam cell on, a session whose result is not out on
@@ -75,8 +76,8 @@ export async function remindResultDays(now: Date = new Date(), scope: { schoolId
     select: { id: true, timezone: true },
   });
   const out: ResultDaysOutcome = { colleges: colleges.length, sessions: 0, people: 0, perSchool: {} };
-  for (const college of colleges) {
-    if (!(await isModuleOn(college.id, "EXAMS"))) continue;
+  const failed = await eachCollege("exams:result-days", colleges, async (college) => {
+    if (!(await isModuleOn(college.id, "EXAMS"))) return;
     const zone = safeTimeZone(college.timezone);
     const today = todayKey(zone, now);
     const waiting = await db.examSession.findMany({ where: { schoolId: college.id, status: { in: ["DRAFT", "FORMS", "CONDUCT", "ASSESSMENT"] }, schedules: { some: { at: { gte: new Date(`${addDaysToKey(today, -SILENT_AFTER_DAYS - 1)}T00:00:00Z`) } } }, runs: { none: { publishedAt: { not: null } } } }, select: { id: true, name: true, lateResultReason: true } });
@@ -86,7 +87,7 @@ export async function remindResultDays(now: Date = new Date(), scope: { schoolId
       const stage = at && at.days <= SILENT_AFTER_DAYS ? RESULT_NOTICE_DAYS.filter((d) => at.days >= d).at(-1) : undefined;
       return at && stage ? [{ s, at, stage, key: `${s.id}:${at.lastPaperOn}:${stage}` }] : [];
     });
-    if (due.length === 0) continue;
+    if (due.length === 0) return;
     const [told, desks] = await Promise.all([
       db.auditLog.findMany({ where: { schoolId: college.id, action: "exam.result.remind", targetId: { in: due.map((d) => d.key) } }, select: { targetId: true } }),
       db.membership.findMany({ where: { schoolId: college.id, role: { in: ["EXAM_CONTROLLER", "PRINCIPAL"] }, status: "ACTIVE", leftAt: null }, select: { userId: true, role: true } }),
@@ -106,10 +107,10 @@ export async function remindResultDays(now: Date = new Date(), scope: { schoolId
       counts.sessions += 1;
       counts.people += people.size;
     }
-    if (counts.sessions === 0) continue;
+    if (counts.sessions === 0) return;
     out.perSchool[college.id] = counts;
     out.sessions += counts.sessions;
     out.people += counts.people;
-  }
-  return out;
+  });
+  return failed ? { ...out, failed } : out;
 }

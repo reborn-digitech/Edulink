@@ -116,7 +116,8 @@ export type NavItem = {
   /** Pages under this entry's address that are another entry's: it is not lit there. */
   except?: string[];
 };
-export type CaseLine = "CASES" | "DISCIPLINE" | "CONDUCT";
+/** COMPLAINTS: the students' complaints as the grievance committee works them, for whoever sits on it. */
+export type CaseLine = "CASES" | "DISCIPLINE" | "CONDUCT" | "COMPLAINTS";
 
 /** Both kinds of sessions: a page two features share, open while either is on. */
 export const SESSION_FEATURES: readonly FeatureCode[] = ["EXPERT_SESSIONS", "TEACHER_SESSIONS"];
@@ -177,10 +178,14 @@ export type QuickAction = {
   on?: string[];
 };
 
+/** The college's privacy notice and what one asks it about one's own data (29 Dec 2026): everybody's at a college. */
+const MY_DATA_LINE: NavItem = { href: "/account/privacy", labelKey: "dataPrivacy.title", icon: "shield", prefix: true, group: "me", module: "ACADEMICS" };
 // The case desk's lines (24 Dec 2026). Cases: any staff role with a confirmed seat, and the head. Discipline is the office's to work and the principal's to decide; the code of conduct is theirs to keep and the students' to sign.
 const CASES_LINE: NavItem = { href: "/cases", labelKey: "casePages.nav", icon: "gavel", prefix: true, except: ["/cases/discipline", "/cases/conduct"], group: "running", module: "ACADEMICS", caseDesk: "CASES" };
+const COMPLAINTS_LINE: NavItem = { href: "/iqac/grievances/committee", labelKey: "iqac.navBench", icon: "chat", prefix: true, group: "running", module: "IQAC", caseDesk: "COMPLAINTS" };
 const OFFICE_CASE_LINES: NavItem[] = [
   { ...CASES_LINE, group: "modules" },
+  { ...COMPLAINTS_LINE, group: "modules" },
   { href: "/cases/discipline", labelKey: "casePages.navDiscipline", icon: "shield", prefix: true, group: "modules", module: "ACADEMICS", caseDesk: "DISCIPLINE" },
   { href: "/cases/conduct", labelKey: "casePages.navConduct", icon: "bookOpen", prefix: true, group: "modules", module: "ACADEMICS", caseDesk: "CONDUCT" },
 ];
@@ -203,7 +208,9 @@ const COLLEGE_STAFF_COMMON: NavItem[] = [
   // The council's points that name me (24 Dec 2026); ACADEMICS, which every college has and no school, keeps it off a school's menu.
   { href: "/staff/points", labelKey: "approvalPoints.myTitle", icon: "clipboard", prefix: true, group: "me", module: "ACADEMICS" },
   CASES_LINE,
+  COMPLAINTS_LINE,
   { href: "/staff/voice", labelKey: "voiceCase.navTitle", icon: "chat", prefix: true, group: "me", module: "ACADEMICS" },
+  MY_DATA_LINE,
 ];
 
 export const NAV: Record<Role, NavItem[]> = {
@@ -241,7 +248,9 @@ export const NAV: Record<Role, NavItem[]> = {
     { href: "/admin/alumni", labelKey: "modules.alumniName", icon: "graduationCap", prefix: true, group: "people", module: "ALUMNI" },
     // The college office (4 Oct 2026): admissions from the CET rounds, the accounts desk, and the library, hostel and bus at a college.
     { href: "/admin/college-admissions", labelKey: "collegeOffice.admissionsTitle", icon: "userPlus", prefix: true, group: "people", module: "ADMISSIONS" },
-    { href: "/admin/faculty-records", labelKey: "iqac.navFacultyRecords", icon: "clipboard", prefix: true, group: "people", module: "IQAC" },
+    { href: "/admin/faculty-records", labelKey: "iqac.navFacultyRecords", icon: "clipboard", prefix: true, except: ["/admin/faculty-records/credentials"], group: "people", module: "IQAC" },
+    { href: "/admin/faculty-records/credentials", labelKey: "teacherCredential.nav", icon: "clipboard", prefix: true, group: "people", module: "IQAC" },
+    { href: "/admin/undertakings", labelKey: "undertakings.title", icon: "shield", group: "people", module: "ACADEMICS" },
     { href: "/admin/attendance", labelKey: "nav.attendance", icon: "checks", prefix: true, group: "attendance", also: ["/attendance/history"] },
     { href: "/admin/staff-attendance", labelKey: "nav.staffAttendance", icon: "checks", prefix: true, group: "attendance" },
     // The leave queue is genuinely an admin's to work — a school whose
@@ -293,6 +302,12 @@ export const NAV: Record<Role, NavItem[]> = {
     { href: "/admin/committees", labelKey: "iqac.navCommittees", icon: "users", prefix: true, group: "modules", module: "IQAC" },
     // The letters of the councils, the university and the State (24 Dec 2026): no switch of its own; ACADEMICS stands for "is a college".
     { href: "/admin/approvals", labelKey: "approvals.nav", icon: "clipboard", prefix: true, group: "modules", module: "ACADEMICS" },
+    // The sanctioned posts (26 Dec 2026), a college's as the approvals are.
+    { href: "/admin/posts", labelKey: "posts.title", icon: "users", prefix: true, group: "modules", module: "ACADEMICS" },
+    { href: "/admin/public-papers", labelKey: "publicPapers.title", icon: "globe", group: "modules", module: "ACADEMICS" },
+    { href: "/admin/privacy", labelKey: "dataPrivacy.deskTitle", icon: "shield", group: "modules", module: "ACADEMICS" },
+    // The safety register (29 Dec 2026): fires, thefts, drills, risk assessments and hostel checks; ACADEMICS stands for "is a college".
+    { href: "/admin/safety-register", labelKey: "safetyRegister.title", icon: "shield", prefix: true, group: "modules", module: "ACADEMICS" },
     ...OFFICE_CASE_LINES,
     { href: "/admin/signatures", labelKey: "nav.signatures", icon: "clipboard", group: "setup" },
     // The attendance devices (R-2, 5 Oct 2026): biometric and RFID readers, their keys, the badges, the punches.
@@ -312,6 +327,7 @@ export const NAV: Record<Role, NavItem[]> = {
     // The council's points that name me (24 Dec 2026); ACADEMICS, which every college has and no school, keeps it off a school's menu.
     { href: "/staff/points", labelKey: "approvalPoints.myTitle", icon: "clipboard", prefix: true, group: "me", module: "ACADEMICS" },
     { href: "/staff/voice", labelKey: "voiceCase.navTitle", icon: "chat", prefix: true, group: "me", module: "ACADEMICS" },
+    MY_DATA_LINE,
   ],
   // A principal READS and DECIDES. No register, no gradebook, no class setup —
   // those belong to the teacher and the admin respectively, and handing all
@@ -346,7 +362,9 @@ export const NAV: Record<Role, NavItem[]> = {
     { href: "/joins", labelKey: "joinRequests.navLabel", icon: "userPlus", prefix: true, group: "people" },
     { href: "/archive", labelKey: "nav.pastYears", icon: "archive", prefix: true, group: "people" },
     { href: "/admin/college-admissions", labelKey: "collegeOffice.admissionsTitle", icon: "userPlus", prefix: true, group: "people", module: "ADMISSIONS" },
-    { href: "/admin/faculty-records", labelKey: "iqac.navFacultyRecords", icon: "clipboard", prefix: true, group: "people", module: "IQAC" },
+    { href: "/admin/faculty-records", labelKey: "iqac.navFacultyRecords", icon: "clipboard", prefix: true, except: ["/admin/faculty-records/credentials"], group: "people", module: "IQAC" },
+    { href: "/admin/faculty-records/credentials", labelKey: "teacherCredential.nav", icon: "clipboard", prefix: true, group: "people", module: "IQAC" },
+    { href: "/admin/undertakings", labelKey: "undertakings.title", icon: "shield", group: "people", module: "ACADEMICS" },
     { href: "/admin/staff-attendance", labelKey: "nav.staffAttendance", icon: "checks", prefix: true, group: "attendance" },
     { href: "/admin/calendar", labelKey: "nav.calendar", icon: "calendar", prefix: true, group: "attendance" },
     // Read-only for the head: the overview, the dues and the structures.
@@ -384,6 +402,14 @@ export const NAV: Record<Role, NavItem[]> = {
     { href: "/admin/committees", labelKey: "iqac.navCommittees", icon: "users", prefix: true, group: "modules", module: "IQAC" },
     // The letters of the councils, the university and the State (24 Dec 2026): no switch of its own; ACADEMICS stands for "is a college".
     { href: "/admin/approvals", labelKey: "approvals.nav", icon: "clipboard", prefix: true, group: "modules", module: "ACADEMICS" },
+    // The sanctioned posts (26 Dec 2026), a college's as the approvals are.
+    { href: "/admin/posts", labelKey: "posts.title", icon: "users", prefix: true, group: "modules", module: "ACADEMICS" },
+    // The yearly appraisal of a college (26 Dec 2026): opened, read and finished by the principal.
+    { href: "/principal/appraisals", labelKey: "appraisalRound.title", icon: "chartLine", prefix: true, group: "people", module: "ACADEMICS" },
+    { href: "/admin/public-papers", labelKey: "publicPapers.title", icon: "globe", group: "modules", module: "ACADEMICS" },
+    { href: "/admin/privacy", labelKey: "dataPrivacy.deskTitle", icon: "shield", group: "modules", module: "ACADEMICS" },
+    // The safety register (29 Dec 2026): fires, thefts, drills, risk assessments and hostel checks; ACADEMICS stands for "is a college".
+    { href: "/admin/safety-register", labelKey: "safetyRegister.title", icon: "shield", prefix: true, group: "modules", module: "ACADEMICS" },
     ...OFFICE_CASE_LINES,
     { href: "/admin/signatures", labelKey: "nav.signatures", icon: "clipboard", group: "setup" },
     // The attendance devices (R-2, 5 Oct 2026): biometric and RFID readers, their keys, the badges, the punches.
@@ -402,6 +428,7 @@ export const NAV: Record<Role, NavItem[]> = {
     // The council's points that name me (24 Dec 2026); ACADEMICS, which every college has and no school, keeps it off a school's menu.
     { href: "/staff/points", labelKey: "approvalPoints.myTitle", icon: "clipboard", prefix: true, group: "me", module: "ACADEMICS" },
     { href: "/staff/voice", labelKey: "voiceCase.navTitle", icon: "chat", prefix: true, group: "me", module: "ACADEMICS" },
+    MY_DATA_LINE,
   ],
   TEACHER: [
     { href: "/teacher", labelKey: "nav.today", icon: "house", primary: true },
@@ -464,6 +491,7 @@ export const NAV: Record<Role, NavItem[]> = {
     { href: "/sessions", labelKey: "nav.sessions", icon: "calendar", prefix: true, group: "school", feature: SESSION_FEATURES },
     { href: "/archive", labelKey: "nav.pastYears", icon: "archive", prefix: true, group: "school" },
     { href: "/student/profile", labelKey: "nav.me", icon: "user", prefix: true, group: "me" },
+    MY_DATA_LINE,
     // What a student lets their guardians see (4 Oct 2026): an adult at a college decides. Under ACADEMICS, which every
     // college has on and no school is offered, so a school's pupils are not shown a page that only says "they see it all".
     { href: "/student/consent", labelKey: "consent.title", icon: "users", prefix: true, group: "running", module: "ACADEMICS" },
@@ -474,6 +502,8 @@ export const NAV: Record<Role, NavItem[]> = {
     { href: "/student/transport", labelKey: "schoolCampus.myBus", icon: "bus", prefix: true, group: "school", module: "TRANSPORT" },
     // My courses, lectures, attendance, internal marks and registration (the college's academics, 4 Oct 2026).
     { href: "/student/academics", labelKey: "academics.studentTitle", icon: "graduationCap", prefix: true, group: "daily", module: "ACADEMICS", also: ["/student/registration"] },
+    // The technical council's activity points (29 Dec 2026): engineering programmes and diplomas; another's student is told it is not asked of them.
+    { href: "/student/points", labelKey: "activityPoints.title", icon: "handHeart", prefix: true, group: "daily", module: "ACADEMICS", streams: ["ENGINEERING"] },
     // An architecture student's studios: the brief, the stages, their submissions and the signed jury results (R-56, the studio half, 10 Oct 2026).
     { href: "/student/studios", labelKey: "duties.studio.studentTitle", icon: "palette", prefix: true, group: "daily", module: "ACADEMICS", streams: ["ARCHITECTURE"] },
     // A college student's money net of scholarships, the scholarships, and their own account (4 Oct 2026; ACADEMICS stands for "a college").
@@ -527,6 +557,7 @@ export const NAV: Record<Role, NavItem[]> = {
     { href: "/parent/hostel", labelKey: "modules.hostelName", icon: "bed", prefix: true, group: "school", module: "HOSTEL" },
     // A college child's lecture attendance: a minor's always, an adult's with ATTENDANCE granted (4 Oct 2026).
     { href: "/parent/academics", labelKey: "academics.familyTitle", icon: "graduationCap", prefix: true, group: "daily", module: "ACADEMICS" },
+    MY_DATA_LINE,
     // A college child's results (4 Oct 2026): a minor's always, an adult's under the RESULTS grant.
     { href: "/parent/results", labelKey: "examCell.parentTitle", icon: "exam", prefix: true, group: "school", module: "EXAMS" },
     // Placement (4 Oct 2026): a child's offers and internships (an adult's with the PLACEMENT grant).
@@ -559,7 +590,9 @@ export const NAV: Record<Role, NavItem[]> = {
     // The council's points that name me (24 Dec 2026); ACADEMICS, which every college has and no school, keeps it off a school's menu.
     { href: "/staff/points", labelKey: "approvalPoints.myTitle", icon: "clipboard", prefix: true, group: "me", module: "ACADEMICS" },
     CASES_LINE,
+    COMPLAINTS_LINE,
     { href: "/staff/voice", labelKey: "voiceCase.navTitle", icon: "chat", prefix: true, group: "me", module: "ACADEMICS" },
+    MY_DATA_LINE,
     { href: "/account/leave", labelKey: "nav.leave", icon: "calendar", group: "running" },
     // "I'm in" and my own days (campaign 2026-10-04, G-2): the staff register's check-in for every member of staff.
     { href: "/account/attendance", labelKey: "nav.staffAttendance", icon: "checks", group: "running" },
@@ -572,8 +605,12 @@ export const NAV: Record<Role, NavItem[]> = {
     // The council's points that name me (24 Dec 2026); ACADEMICS, which every college has and no school, keeps it off a school's menu.
     { href: "/staff/points", labelKey: "approvalPoints.myTitle", icon: "clipboard", prefix: true, group: "me", module: "ACADEMICS" },
     CASES_LINE,
+    COMPLAINTS_LINE,
     { href: "/staff/voice", labelKey: "voiceCase.navTitle", icon: "chat", prefix: true, group: "me", module: "ACADEMICS" },
+    MY_DATA_LINE,
     { href: "/account/leave", labelKey: "nav.leave", icon: "calendar", group: "running" },
+    // My yearly appraisal at a college (26 Dec 2026): my own part, and what came of it.
+    { href: "/account/appraisal", labelKey: "appraisalRound.mineTitle", icon: "chartLine", prefix: true, group: "running", module: "ACADEMICS" },
     // "I'm in" and my own days (campaign 2026-10-04, G-2): the staff register's check-in for every member of staff.
     { href: "/account/attendance", labelKey: "nav.staffAttendance", icon: "checks", group: "running" },
     { href: "/bulletin/global", labelKey: "bulletin.globalFeed", icon: "globe", group: "daily" },
@@ -596,7 +633,9 @@ export const NAV: Record<Role, NavItem[]> = {
     // The council's points that name me (24 Dec 2026); ACADEMICS, which every college has and no school, keeps it off a school's menu.
     { href: "/staff/points", labelKey: "approvalPoints.myTitle", icon: "clipboard", prefix: true, group: "me", module: "ACADEMICS" },
     CASES_LINE,
+    COMPLAINTS_LINE,
     { href: "/staff/voice", labelKey: "voiceCase.navTitle", icon: "chat", prefix: true, group: "me", module: "ACADEMICS" },
+    MY_DATA_LINE,
     { href: "/account/leave", labelKey: "nav.leave", icon: "calendar", group: "running" },
     // "I'm in" and my own days (campaign 2026-10-04, G-2): the staff register's check-in for every member of staff.
     { href: "/account/attendance", labelKey: "nav.staffAttendance", icon: "checks", group: "running" },
@@ -614,6 +653,8 @@ export const NAV: Record<Role, NavItem[]> = {
     { href: "/hostel/incidents", labelKey: "hostel.tabIncidents", icon: "firstAidKit", prefix: true, group: "running", module: "HOSTEL" },
     // At a college (4 Oct 2026): the anti-ragging squad's rounds, room changes and the criterion-5 numbers; the hostel's line of the no-dues.
     { href: "/hostel/squad", labelKey: "collegeOffice.squadTitle", icon: "shield", prefix: true, group: "running", module: "ACADEMICS" },
+    // The safety register (29 Dec 2026): fires, thefts, drills, risk assessments and hostel checks; ACADEMICS stands for "is a college".
+    { href: "/admin/safety-register", labelKey: "safetyRegister.title", icon: "shield", prefix: true, group: "running", module: "ACADEMICS" },
     { href: "/accounts/no-dues", labelKey: "collegeOffice.navNoDues", icon: "checks", prefix: true, group: "daily", module: "ACADEMICS" },
   ],
   // A former pupil: the school's feed to read and its staff to write to, nothing else; the alumni builder adds the rest.
@@ -624,6 +665,7 @@ export const NAV: Record<Role, NavItem[]> = {
     // The directory a former pupil may join (the alumni module): under their home, so the home's prefix already lets them in.
     { href: "/alumni/directory", labelKey: "alumni.directoryTitle", icon: "users", primary: true, module: "ALUMNI" },
     { href: "/account", labelKey: "nav.account", icon: "gear", prefix: true, group: "me" },
+    MY_DATA_LINE,
     // The college's alumni additions (placement, 4 Oct 2026): ACADEMICS stands for "is a college", as it does for the consent page.
     { href: "/alumni/college", labelKey: "placement.navAlumni", icon: "handshake", primary: true, module: "ACADEMICS" },
     // IQAC (4 Oct 2026): the alumni survey, under the alumnus's own home.
@@ -651,16 +693,22 @@ export const NAV: Record<Role, NavItem[]> = {
     { href: "/faculty/supervision", labelKey: "placement.supervisionTitle", icon: "briefcase", prefix: true, group: "daily", module: "PLACEMENT" },
     // IQAC (4 Oct 2026): my research items, my record, my course feedback.
     { href: "/faculty/research", labelKey: "iqac.navResearch", icon: "books", prefix: true, group: "running", module: "IQAC" },
+    // The feedback on my courses, every term's, and the page of one survey's results it opens (29 Dec 2026).
+    { href: "/faculty/feedback", labelKey: "surveyDesk.feedbackOwn", icon: "star", prefix: true, group: "running", module: "IQAC", also: ["/iqac/surveys"] },
     // My public page for the college's website, my own opt-in (5 Oct 2026).
     { href: "/faculty/profile", labelKey: "collegeDesks.profileNav", icon: "user", group: "me", module: "IQAC" },
     // What the head has shown me of my appraisals (A3-inventory-5, audit of 5 Oct 2026): the school's teacher page, no module.
     { href: "/teacher/appraisals", labelKey: "appraisal.myTitle", icon: "clipboard", prefix: true, group: "running" },
+    // My yearly appraisal at a college (26 Dec 2026): my own part, and what came of it.
+    { href: "/account/appraisal", labelKey: "appraisalRound.mineTitle", icon: "chartLine", prefix: true, group: "running", module: "ACADEMICS" },
     // The library's e-resources, opened through the app so each open counts (campaign 2026-10-04, G-3).
     { href: "/library/e-resources", labelKey: "collegeOffice.eResourcesTitle", icon: "globe", prefix: true, group: "school", module: "LIBRARY" },
     // Duties (5 Oct 2026): the anti-ragging squad's register, for a member who holds the duty; the other duties' pages follow it.
     { href: "/duties/anti-ragging", labelKey: "duties.antiRagging.title", icon: "shield", prefix: true, group: "running", module: "IQAC", duty: "ANTI_RAGGING_SQUAD" },
     // Homework for the offerings I teach, set, marked and posted into internal marks (R-48, risks batch, 5 Oct 2026).
     { href: "/faculty/work", labelKey: "collegeWork.title", icon: "clipboard", prefix: true, group: "daily", module: "ACADEMICS" },
+    // The claims for activity points sent to me (29 Dec 2026).
+    { href: "/faculty/points", labelKey: "activityPoints.decideTitle", icon: "handHeart", prefix: true, group: "daily", module: "ACADEMICS", streams: ["ENGINEERING"] },
     // The practical record of the offerings I teach with practicals (stream records, 5 Oct 2026).
     { href: "/faculty/practicals", labelKey: "streamRecords.practicals.title", icon: "flask", prefix: true, group: "daily", module: "ACADEMICS", streams: LAB_STREAMS },
     // A law college's moot courts, recorded and read by its teachers (A3-inventory-4, audit of 5 Oct 2026).
@@ -680,7 +728,7 @@ export const NAV: Record<Role, NavItem[]> = {
     { href: "/duties/studio", labelKey: "duties.STUDIO_COORDINATOR.name", icon: "palette", prefix: true, group: "running", module: "ACADEMICS", duty: "STUDIO_COORDINATOR" },
   ],
   HOD: [
-    { href: "/hod", labelKey: "nav.hodHome", icon: "treeStructure", primary: true, prefix: true },
+    { href: "/hod", labelKey: "nav.hodHome", icon: "treeStructure", primary: true, prefix: true, also: ["/admin/academics/tracks"] },
     // Messages (the integration builder, 4 Oct 2026): former pupils write to their faculty, who answer here as a teacher does.
     { href: "/remarks", labelKey: "nav.messages", icon: "chat", prefix: true, group: "daily" },
     // An HOD teaches too: their lectures, offerings and mentoring are the faculty pages (the college's academics, 4 Oct 2026).
@@ -699,16 +747,26 @@ export const NAV: Record<Role, NavItem[]> = {
     { href: "/hod/visits", labelKey: "peerVisit.nav", icon: "clipboard", prefix: true, group: "running", module: "IQAC", streams: ["ENGINEERING"] },
     // IQAC (4 Oct 2026): the department's research, activities and course feedback.
     { href: "/hod/research", labelKey: "iqac.navDeptResearch", icon: "books", prefix: true, group: "running", module: "IQAC" },
+    // The department's part of the college's annual report, and its goals and audit findings (29 Dec 2026).
+    { href: "/hod/annual-report", labelKey: "qualityPlan.headNav", icon: "clipboard", prefix: true, group: "running", module: "IQAC" },
+    // The course feedback of the department's teachers, every term's, and the page of one survey's results it opens (29 Dec 2026).
+    { href: "/hod/feedback", labelKey: "surveyDesk.feedbackHead", icon: "star", prefix: true, group: "running", module: "IQAC", also: ["/iqac/surveys"] },
     // My public page for the college's website, my own opt-in (5 Oct 2026); under /faculty, which an HOD's teaching opens.
     { href: "/faculty/profile", labelKey: "collegeDesks.profileNav", icon: "user", group: "me", module: "IQAC" },
     // What the head has shown me of my appraisals (A3-inventory-5, audit of 5 Oct 2026): the school's teacher page, no module.
     { href: "/teacher/appraisals", labelKey: "appraisal.myTitle", icon: "clipboard", prefix: true, group: "running" },
+    // My yearly appraisal at a college (26 Dec 2026): my own part, and what came of it.
+    { href: "/account/appraisal", labelKey: "appraisalRound.mineTitle", icon: "chartLine", prefix: true, group: "running", module: "ACADEMICS" },
+    // The yearly appraisals of my department's teachers (26 Dec 2026).
+    { href: "/hod/appraisals", labelKey: "appraisalRound.title", icon: "users", prefix: true, group: "running", module: "ACADEMICS" },
     // The library's e-resources, opened through the app so each open counts (campaign 2026-10-04, G-3).
     { href: "/library/e-resources", labelKey: "collegeOffice.eResourcesTitle", icon: "globe", prefix: true, group: "school", module: "LIBRARY" },
     // Duties (5 Oct 2026): the anti-ragging squad's register, for an HOD who holds the duty.
     { href: "/duties/anti-ragging", labelKey: "duties.antiRagging.title", icon: "shield", prefix: true, group: "running", module: "IQAC", duty: "ANTI_RAGGING_SQUAD" },
     // Homework for the offerings I teach and my department's (R-48, risks batch, 5 Oct 2026).
     { href: "/faculty/work", labelKey: "collegeWork.title", icon: "clipboard", prefix: true, group: "daily", module: "ACADEMICS" },
+    // The claims for activity points sent to me (29 Dec 2026).
+    { href: "/faculty/points", labelKey: "activityPoints.decideTitle", icon: "handHeart", prefix: true, group: "daily", module: "ACADEMICS", streams: ["ENGINEERING"] },
     // The practical record of the department's offerings with practicals (stream records, 5 Oct 2026).
     { href: "/hod/practicals", labelKey: "streamRecords.practicals.title", icon: "flask", prefix: true, group: "daily", module: "ACADEMICS", streams: LAB_STREAMS },
     // A law college's moot courts, recorded and read by its teachers (A3-inventory-4, audit of 5 Oct 2026).
@@ -729,7 +787,7 @@ export const NAV: Record<Role, NavItem[]> = {
   ],
   EXAM_CONTROLLER: [
     // `also`: the list of who attends a subject again stands on the office's registration page, linked from the cell's home.
-    { href: "/exam-cell", labelKey: "role.examController", icon: "exam", primary: true, prefix: true, also: ["/admin/academics/registration", "/faculty/exams/halls"] },
+    { href: "/exam-cell", labelKey: "role.examController", icon: "exam", primary: true, prefix: true, also: ["/admin/academics/registration", "/admin/academics/tracks", "/faculty/exams/halls"] },
     // Messages (G4-30, risks batch 5 Oct 2026): the college desks answer here as FACULTY and HOD do; the phone has the same tab.
     { href: "/remarks", labelKey: "nav.messages", icon: "chat", prefix: true, group: "daily" },
     ...COLLEGE_STAFF_COMMON,
@@ -750,13 +808,27 @@ export const NAV: Record<Role, NavItem[]> = {
     { href: "/iqac/documents", labelKey: "iqac.navDocuments", icon: "clipboard", prefix: true, group: "daily", module: "IQAC" },
     // The letters of the councils, the university and the State (24 Dec 2026): no switch of its own; ACADEMICS stands for "is a college".
     { href: "/admin/approvals", labelKey: "approvals.nav", icon: "clipboard", prefix: true, group: "daily", module: "ACADEMICS" },
+    // The sanctioned posts (26 Dec 2026), a college's as the approvals are.
+    { href: "/admin/posts", labelKey: "posts.title", icon: "users", prefix: true, group: "running", module: "ACADEMICS" },
     { href: "/iqac/surveys", labelKey: "iqac.navSurveys", icon: "star", prefix: true, group: "daily", module: "IQAC" },
+    // Every room with its measured area (29 Dec 2026): the desk quotes it to a council, the office enters it.
+    { href: "/admin/academics/rooms", labelKey: "collegeRooms.title", icon: "buildings", prefix: true, group: "running", module: "ACADEMICS" },
     { href: "/iqac/registers", labelKey: "iqac.navRegisters", icon: "books", prefix: true, group: "running", module: "IQAC" },
-    { href: "/iqac/grievances", labelKey: "iqac.navGrievances", icon: "shield", prefix: true, group: "running", module: "IQAC" },
+    // The quality cell's own meetings (24 Dec 2026); the committees page is the office's.
+    { href: "/iqac/committees", labelKey: "iqac.navCellMeetings", icon: "users", prefix: true, group: "running", module: "IQAC" },
+    { href: "/iqac/grievances", labelKey: "iqac.navGrievances", icon: "shield", prefix: true, except: ["/iqac/grievances/committee"], group: "running", module: "IQAC" },
     // The peer-team visit file (R-2, 5 Oct 2026): the schedule, the evidence index and the SAR pack.
     { href: "/iqac/visits", labelKey: "peerVisit.nav", icon: "clipboard", prefix: true, group: "running", module: "IQAC" },
     { href: "/iqac/history", labelKey: "accreditationHistory.nav", icon: "medal", prefix: true, group: "running", module: "IQAC" },
+    // The audited amounts by head that the accounts office typed: the quality cell reads them.
+    { href: "/accounts/year", labelKey: "collegeOffice.navYear", icon: "chartLine", prefix: true, group: "running", module: "IQAC" },
+    { href: "/iqac/dates", labelKey: "collegeDates.nav", icon: "calendar", prefix: true, group: "running", module: "IQAC" },
+    // The development plan, what the audits found, the Development Committee's report and the annual report (29 Dec 2026).
+    { href: "/iqac/plan", labelKey: "qualityPlan.nav", icon: "clipboard", prefix: true, group: "running", module: "IQAC" },
     { href: "/admin/faculty-records", labelKey: "iqac.navFacultyRecords", icon: "users", prefix: true, group: "running", module: "IQAC" },
+    // The library's figures and the asset register, read (29 Dec 2026): never who borrowed, nor who sat in the reading room.
+    { href: "/library/reports", labelKey: "modules.libraryName", icon: "bookOpen", prefix: true, group: "running", module: "LIBRARY", also: ["/library/register", "/library/stock", "/library/college", "/library/stocktake", "/library/reading-room", "/library/e-resources"] },
+    { href: "/admin/inventory/assets", labelKey: "inventory.tabAssets", icon: "archive", prefix: true, group: "running", module: "INVENTORY" },
   ],
   TPO: [
     { href: "/placement", labelKey: "nav.placementHome", icon: "briefcase", primary: true, prefix: true },
@@ -781,6 +853,9 @@ export const NAV: Record<Role, NavItem[]> = {
     { href: "/accounts/no-dues", labelKey: "collegeOffice.navNoDues", icon: "checks", primary: true, prefix: true },
     { href: "/accounts/concessions", labelKey: "collegeOffice.navConcessions", icon: "clipboard", prefix: true, group: "daily" },
     { href: "/accounts/students", labelKey: "collegeOffice.navStudents", icon: "users", prefix: true, group: "daily" },
+    { href: "/accounts/university", labelKey: "collegeOffice.navUniversity", icon: "wallet", prefix: true, group: "daily" },
+    { href: "/accounts/year", labelKey: "collegeOffice.navYear", icon: "chartLine", prefix: true, group: "running" },
+    { href: "/accounts/fee-proposal", labelKey: "collegeOffice.navProposal", icon: "clipboard", prefix: true, group: "running" },
     { href: "/admin/fees", labelKey: "collegeOffice.navFeeLedger", icon: "receipt", prefix: true, group: "running" },
     // The Tally export of receipts and payroll (R-2, 5 Oct 2026): export only, money stays outside (decision 0003).
     { href: "/admin/fees/tally", labelKey: "tally.navTitle", icon: "receipt", group: "running" },
@@ -799,6 +874,7 @@ export const NAV: Record<Role, NavItem[]> = {
     // Their home (ROLE_HOME), and like everyone's own pages under the account menu, not the rail.
     { href: "/account/payslips", labelKey: "payroll.myTitle", icon: "receipt", prefix: true, group: "me" },
     { href: "/account", labelKey: "nav.account", icon: "gear", prefix: true, group: "me" },
+    MY_DATA_LINE,
   ],
 };
 

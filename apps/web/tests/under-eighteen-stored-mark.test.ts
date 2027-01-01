@@ -179,6 +179,7 @@ describe("the mark stored on an account: the daily check, the data audit's check
     "lib/pass-orders.ts": [5, "selects the mark to hand it to the rule, and decides nothing by it"],
     "lib/permission-slips.ts": [2, "selects the mark to hand it to the rule, and decides nothing by it"],
     "lib/placement.ts": [1, "selects the mark to hand it to the rule, and decides nothing by it"],
+    "lib/privacy-notice.ts": [1, "selects the mark to hand it to the rule, and decides nothing by it"],
     "lib/notify.ts": [2, "what a phone notification carries rests on the stored mark, which its writer keeps as the rule has it"],
     "lib/conversations.ts": [2, "what a message's notice carries rests on the stored mark, which its writer keeps as the rule has it"],
     "lib/alumni.ts": [4, "the directory's list filters on the stored mark, which its writer keeps as the rule has it; a former pupil's session and the office's list carry it"],

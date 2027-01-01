@@ -10,6 +10,7 @@ import { EmptyState } from "@/components/ui/states";
 import { PageHeader } from "@/components/ui/page-header";
 import { SignPaper } from "@/components/certificates/sign-paper";
 import { getT } from "@/lib/i18n/server";
+import { schoolZone } from "@/lib/school-zone";
 import { SignaturePad } from "@/app/(app)/admin/signatures/signature-pad";
 
 /**
@@ -22,7 +23,7 @@ import { SignaturePad } from "@/app/(app)/admin/signatures/signature-pad";
 export async function SignaturesScreen({ roles, intro }: { roles: ("ADMIN" | "PRINCIPAL" | "TEACHER")[]; intro: "signatures.intro" | "signatures.teacherIntro" }) {
   const ctx = await requireRole(...roles);
   const t = await getT();
-  const view = await signaturesView(ctx);
+  const [view, zone] = await Promise.all([signaturesView(ctx), schoolZone(ctx.schoolId)]);
   const back = ctx.role === "TEACHER" ? "/teacher/signatures" : "/admin/signatures";
 
   return (
@@ -50,7 +51,7 @@ export async function SignaturesScreen({ roles, intro }: { roles: ("ADMIN" | "PR
                     <div className="min-w-0 flex-1 basis-64">
                       <p className="font-semibold text-fg">{paper.studentName}</p>
                       <p className="text-sm text-fg">{[paper.title, paper.serial, set ? t("signatures.setCount", { count: paper.count }) : null].filter(Boolean).join(" · ")}</p>
-                      <p className="mt-0.5 text-xs text-fg-muted">{t("signatures.issuedBy", { name: paper.requestedByName ?? "—", date: formatDate(new Date(paper.createdAt)) })}</p>
+                      <p className="mt-0.5 text-xs text-fg-muted">{t("signatures.issuedBy", { name: paper.requestedByName ?? "—", date: formatDate(new Date(paper.createdAt), zone) })}</p>
                     </div>
                     <div className="flex flex-wrap items-start gap-2">
                       <Button asChild variant="secondary" size="sm">

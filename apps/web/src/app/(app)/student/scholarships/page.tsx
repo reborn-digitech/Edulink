@@ -13,6 +13,7 @@ import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { SelectField } from "@/components/ui/field";
+import { FileField } from "@/components/ui/file-field";
 import { EmptyState } from "@/components/ui/states";
 import { ModuleOff } from "@/components/module-off";
 import { CATEGORY_KEY, CLAIM_STATUS_KEY, coversWords, Flash, Hidden, missingWords, NotCollege, SCHEME_KEY, Table, money } from "@/components/college-office/parts";
@@ -77,7 +78,7 @@ export default async function StudentScholarshipsPage({ searchParams }: { search
                             </option>
                           ))}
                         </SelectField>
-                        <input type="file" name="file" required accept="image/png,image/jpeg,application/pdf" className="text-xs" aria-label={t("collegeOffice.attachScan")} />
+                        <FileField label={t("collegeOffice.attachScan")} name="file" accept="image/png,image/jpeg,application/pdf" required />
                         <Button type="submit" size="sm" variant="secondary">{t("collegeOffice.add")}</Button>
                       </ActionForm>
                     ) : null}

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { schoolZone } from "@/lib/school-zone";
 import { requireRole } from "@/lib/tenancy";
 import { institutionKindOf, isModuleOn } from "@/lib/modules";
 import { isCollegeKind } from "@/lib/institution";
@@ -31,7 +32,7 @@ export async function generateMetadata(): Promise<Metadata> {
  */
 export default async function MarksPage({ params, searchParams }: { params: Promise<{ sessionId: string }>; searchParams: Promise<{ course?: string; ok?: string; error?: string }> }) {
   const ctx = await requireRole("EXAM_CONTROLLER", "ADMIN", "PRINCIPAL");
-  const [t, locale, on, kind] = await Promise.all([getT(), getLocale(), isModuleOn(ctx.schoolId, "EXAMS"), institutionKindOf(ctx.schoolId)]);
+  const [t, locale, on, kind, zone] = await Promise.all([getT(), getLocale(), isModuleOn(ctx.schoolId, "EXAMS"), institutionKindOf(ctx.schoolId), schoolZone(ctx.schoolId)]);
   if (!on) return <CellOff t={t} college={isCollegeKind(kind)} />;
   const { sessionId } = await params;
   const { course, ok, error } = await searchParams;
@@ -144,14 +145,14 @@ export default async function MarksPage({ params, searchParams }: { params: Prom
 
       {w && sheet && correctable.length > 0 ? <CorrectionCard t={t} sessionId={s.id} sheet={sheet} rows={correctable} back={back} /> : null}
 
-      <GraceCard t={t} locale={locale} sessionId={s.id} graces={s.graces} sheet={w ? sheet : null} back={back} />
+      <GraceCard t={t} locale={locale} zone={zone} sessionId={s.id} graces={s.graces} sheet={w ? sheet : null} back={back} />
 
       <Card>
         <CardHeader title={t("examCell.moderationTitle")} />
         <CardBody className="space-y-3">
           {s.notes.map((n) => (
             <p key={n.id} className="text-sm">
-              <span className="font-medium">{n.courseCode ?? t("examCell.wholeSession")}</span> · {n.note} <span className="text-fg-muted">— {n.by}, {day(n.at, locale)}</span>
+              <span className="font-medium">{n.courseCode ?? t("examCell.wholeSession")}</span> · {n.note} <span className="text-fg-muted">— {n.by}, {day(n.at, locale, zone)}</span>
             </p>
           ))}
           {w ? (

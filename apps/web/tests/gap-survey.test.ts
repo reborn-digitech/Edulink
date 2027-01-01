@@ -330,7 +330,7 @@ describe("the page, its forms and the doors", () => {
 
   it("shows each block with what it lacks, the checks, the questions and the lists", async () => {
     const html = await page(full);
-    expect(html).toContain("Blocks complete for 2025-26: 1 of 12.");
+    expect(html).toContain("Blocks complete for 2025-26: 1 of 13.");
     expect(html).toContain("first-year students 23, approved intake 20");
     expect(html).toContain('href="#survey-DIGITAL"');
     expect(html).toContain('id="survey-DIGITAL"');
@@ -482,7 +482,7 @@ describe("the words of the survey's page and its sheet", () => {
     for (const key of ["q.placementCell", "missPublished", "missPlacement", "block.PLACEMENT"] as const) expect(mr(`aisheSurvey.${key}`)).not.toContain("नोकरी");
   });
   it("says that the sheet names more that is not counted than the page does", () => {
-    const more = { en: "The sheet names a few more, such as sanctioned posts and counts by level.", hi: "पत्रक में कुछ और बातें भी लिखी हैं, जैसे स्वीकृत पद और स्तर के अनुसार संख्याएँ।", mr: "पत्रकात आणखी काही बाबी दिल्या आहेत, जसे मंजूर पदे आणि स्तरनिहाय संख्या." };
+    const more = { en: "The sheet names a few more, such as counts by level and the foreign students by programme.", hi: "पत्रक में कुछ और बातें भी लिखी हैं, जैसे स्तर के अनुसार संख्याएँ और कार्यक्रम के अनुसार विदेशी विद्यार्थी।", mr: "पत्रकात आणखी काही बाबी दिल्या आहेत, जसे स्तरनिहाय संख्या आणि अभ्यासक्रमनिहाय परदेशी विद्यार्थी." };
     for (const locale of ["en", "hi", "mr"] as const) expect(translator(locale, "COLLEGE")("aisheSurvey.notHeld")).toContain(more[locale]);
   });
   it("writes how long an internship was without the years it did not last, and one of a thing as one", async () => {
@@ -521,6 +521,9 @@ describe("the words of the survey's page and its sheet", () => {
     };
     expect(await post(saveIndustryPartnersAction, { "name.1": "", "since.1": "2019" })).toEqual(["name.1", "Write the company's name."]);
     for (const since of ["19", "2019.5", "abc"]) expect(await post(saveIndustryPartnersAction, { "name.0": "ZZ Mills", "since.0": since })).toEqual(["since.0", "Type the year in four figures, such as 2019."]);
+    // The sheet of 2025–26 runs into 2026 and no further.
+    expect(await post(saveIndustryPartnersAction, { "name.1": "ZZ Mills", "since.1": "2027" })).toEqual(["since.1", "This year is later than the year of this sheet."]);
+    expect(aisheAnswersSaveSchema.safeParse({ year: 2025, industryPartners: [{ name: "ZZ Mills", since: 2026 }] }).success).toBe(true);
     expect(await post(saveForeignCollaborationsAction, { "name.0": "ZZ University", "country.0": "" })).toEqual(["country.0", "Choose the country."]);
     expect(await post(saveForeignCollaborationsAction, { "name.0": "", "country.0": "DE" })).toEqual(["name.0", "Write the institution's name."]);
     expect(await post(saveForeignCollaborationsAction, { "name.0": "ZZ University", "country.0": "DE", "students.0": "two" })).toEqual(["students.0", "Type a whole number, 0 or more."]);

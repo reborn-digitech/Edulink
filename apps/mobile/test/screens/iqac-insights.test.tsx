@@ -222,6 +222,12 @@ describe("the insights line on the head's college card", () => {
     expect(mockRouter.push).toHaveBeenCalledWith("/(app)/iqac-insights");
   });
 
+  it("a fee above the approved amount waits in the head's list and opens the structures (MONEY-16)", async () => {
+    await mountStaff(<CollegeGlanceScreen />, "PRINCIPAL", { "GET /api/v1/principal/college": () => json({ ...GLANCE, feesAboveWaiting: 2 }), "GET /api/v1/iqac/insights": () => json({ error: "No cycle.", code: "NOT_FOUND" }, 404) }, { me: atCollege("PRINCIPAL", ["ACADEMICS"]) });
+    await fireEvent.press(await screen.findByRole("button", { name: /Fee structures above the approved amount: 2/ }));
+    expect(mockRouter.push).toHaveBeenCalledWith({ pathname: "/(app)/fee-structures" });
+  });
+
   it("says when the cheapest steps do not reach it, and when the college is at the top", async () => {
     await mount({ ...INSIGHTS, paths: [INSIGHTS.paths[1]] });
     expect(await screen.findByText("To B: 0.59 CGPA, more than the cheapest steps give.")).toBeTruthy();

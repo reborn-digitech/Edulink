@@ -39,8 +39,8 @@ import type { ActiveContext } from "./session";
  * free, every mark, register, report card and enrolment hanging off them),
  * leaving certificates, guardianships, and authorship of posts, comments,
  * reactions and remark messages; and (TA-039) conversations and their
- * messages, meeting bookings, placement applications' student and SSO
- * identities. A request to join a school that is still waiting follows once
+ * messages, meeting bookings, placement applications' student, SSO
+ * identities, requests about their own data and the privacy notices seen. A request to join a school that is still waiting follows once
  * the joining is made (`carryWaitingRequests`). A recruiter's account, session
  * earnings and a live plan are refused by name instead
  * (`refusal.mergeHeldByPerson`). Two accounts are joined only where their
@@ -82,6 +82,8 @@ export type OtherSchool = {
   schoolName: string;
   role: string;
   leftAt: Date | null;
+  /** The school's own clock, by which the day they left is read. */
+  timeZone: string;
 };
 
 /** What the confirm screen shows before anything is written. */
@@ -306,11 +308,13 @@ async function authenticate(ctx: ActiveContext, input: MergeInput): Promise<Auth
   const schoolIds = [...new Set(memberships.map((m) => m.schoolId))];
 
   const names = new Map<string, string>();
+  const zones = new Map<string, string>();
   if (schoolIds.length > 0) {
     const schools = await forTenant(
       { schoolIds, userId: other.id, joinCode: null, isSuperuser: false },
-      () => db.school.findMany({ where: { id: { in: schoolIds } }, select: { id: true, name: true } }),
+      () => db.school.findMany({ where: { id: { in: schoolIds } }, select: { id: true, name: true, timezone: true } }),
     );
+    for (const school of schools) zones.set(school.id, school.timezone);
     for (const school of schools) names.set(school.id, school.name);
   }
 
@@ -405,6 +409,7 @@ async function authenticate(ctx: ActiveContext, input: MergeInput): Promise<Auth
         schoolName: names.get(m.schoolId) ?? "A school",
         role: m.role,
         leftAt: m.leftAt,
+        timeZone: zones.get(m.schoolId) ?? "UTC",
       })),
     },
   };
@@ -457,6 +462,15 @@ type MergeTx = {
   meetingBooking: { updateMany(args: unknown): Promise<{ count: number }> };
   driveApplication: { updateMany(args: unknown): Promise<{ count: number }> };
   ssoIdentity: { updateMany(args: unknown): Promise<{ count: number }> };
+  noticeSeen: {
+    findMany(args: unknown): Promise<{ schoolId: string; version: string }[]>;
+    updateMany(args: unknown): Promise<{ count: number }>;
+    deleteMany(args: unknown): Promise<{ count: number }>;
+  };
+  dataRequest: {
+    findMany(args: unknown): Promise<{ id: string; userId: string; schoolId: string; kind: string; aboutMembershipId: string | null; words: string; status: string }[]>;
+    updateMany(args: unknown): Promise<{ count: number }>;
+  };
   session: { updateMany(args: unknown): Promise<{ count: number }> };
   authToken: { deleteMany(args: unknown): Promise<{ count: number }> };
   user: {
@@ -627,6 +641,16 @@ export async function mergeAccounts(ctx: ActiveContext, input: MergeInput): Prom
           // The application itself rides on the membership, which has moved; the person it notifies follows.
           await tx.driveApplication.updateMany({ where: { studentUserId: other.userId }, data: { studentUserId: keeperId } });
           await tx.ssoIdentity.updateMany({ where: { userId: other.userId }, data: { userId: keeperId } });
+          // Which privacy notice they saw, and what they asked about their own data (26 Dec 2026). Two accounts of one guardian
+          // can be at one college without a membership there, so both can collide: a notice both saw is one notice, and an open
+          // request that the kept account has open in the same words stays on the closed account, where the office still answers it.
+          const seen = await tx.noticeSeen.findMany({ where: { userId: keeperId }, select: { schoolId: true, version: true } });
+          if (seen.length > 0) await tx.noticeSeen.deleteMany({ where: { userId: other.userId, OR: seen } });
+          await tx.noticeSeen.updateMany({ where: { userId: other.userId }, data: { userId: keeperId } });
+          const asked = await tx.dataRequest.findMany({ where: { userId: { in: [keeperId, other.userId] } }, select: { id: true, userId: true, schoolId: true, kind: true, aboutMembershipId: true, words: true, status: true } });
+          const open = (r: { schoolId: string; kind: string; aboutMembershipId: string | null; words: string }) => `${r.schoolId}:${r.kind}:${r.aboutMembershipId ?? ""}:${r.words}`;
+          const openAlready = new Set(asked.filter((r) => r.userId === keeperId && r.status === "OPEN").map(open));
+          await tx.dataRequest.updateMany({ where: { id: { in: asked.filter((r) => r.userId === other.userId && !(r.status === "OPEN" && openAlready.has(open(r)))).map((r) => r.id) } }, data: { userId: keeperId } });
 
           // The old account stops being a way in, in the same breath as it stops
           // being a person. Sessions revoked and tokens destroyed, so a magic

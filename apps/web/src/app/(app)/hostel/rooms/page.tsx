@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button";
 import { HOSTEL_KIND_KEY, ROOM_KIND_KEY, WardenFrame, wardenContext, when } from "@/components/hostel/parts";
 import { BedConfirm } from "@/components/hostel/bed-confirm";
 import { allotAction, endAllotmentAction, moveBoarderAction, saveHostelAction, saveRoomAction } from "../actions";
-import { fieldClass } from "@/components/ui/field-class";
+import { BESIDE_BOX, BESIDE_BUTTON, fieldClass } from "@/components/ui/field-class";
 import { ActionForm } from "@/components/ui/action-form";
 import { DateField, SelectField, TextField } from "@/components/ui/field";
 
@@ -42,9 +42,9 @@ export default async function HostelRoomsPage({ searchParams }: { searchParams: 
   return (
     <WardenFrame t={t} on current="rooms" title={t("hostel.tabRooms")} description={t(college ? "hostel.roomsIntroCollege" : "hostel.roomsIntro")} ok={ok} error={error}>
       {canWrite && (cut || find) ? (
-        <form action={back} method="get" className="flex flex-wrap items-end gap-2">
-          <TextField name="find" label={t("hostel.findPupil")} hint={cut ? t("hostel.pickerCut", { count: PICKER_MOST }) : pupils.length === 0 ? t("hostel.findNone") : undefined} defaultValue={find} maxLength={80} className="min-w-0 flex-1 basis-56" />
-          <Button type="submit" variant="secondary">
+        <form action={back} method="get" className="flex flex-wrap items-start gap-2">
+          <TextField name="find" label={t("hostel.findPupil")} hint={cut ? t("hostel.pickerCut", { count: PICKER_MOST }) : pupils.length === 0 ? t("hostel.findNone") : undefined} defaultValue={find} maxLength={80} className={`min-w-0 flex-1 basis-56 ${BESIDE_BUTTON}`} />
+          <Button type="submit" variant="secondary" className={BESIDE_BOX}>
             {t("hostel.findButton")}
           </Button>
         </form>
@@ -94,7 +94,7 @@ export default async function HostelRoomsPage({ searchParams }: { searchParams: 
           <CardBody className="space-y-4">
             {view.canManage ? (
               // owner-batch-item5 (27 Oct 2026): the house's mess charge a month, which the office's mess bill raises; the house's other settings go back as they are.
-              <ActionForm action={saveHostelAction} className="flex flex-wrap items-end gap-3" data-testid="hostel-mess-charge">
+              <ActionForm action={saveHostelAction} className="flex flex-wrap items-start gap-3" data-testid="hostel-mess-charge">
                 <input type="hidden" name="back" value={back} />
                 <input type="hidden" name="id" value={h.id} />
                 <input type="hidden" name="name" value={h.name} />
@@ -102,8 +102,8 @@ export default async function HostelRoomsPage({ searchParams }: { searchParams: 
                 <input type="hidden" name="capacity" value={h.capacity} />
                 <input type="hidden" name="wardenMembershipId" value={h.wardenMembershipId ?? ""} />
                 {h.messAttendance ? <input type="hidden" name="messAttendance" value="on" /> : null}
-                <TextField name="mess" inputMode="decimal" required label={t("collegeOffice.messMonthly")} hint={t("schoolCampus.messChargeHint")} defaultValue={(h.messMonthlyPaise / 100).toFixed(2)} />
-                <Button type="submit" size="sm" variant="secondary">
+                <TextField name="mess" inputMode="decimal" required label={t("collegeOffice.messMonthly")} hint={t("schoolCampus.messChargeHint")} defaultValue={(h.messMonthlyPaise / 100).toFixed(2)} className={BESIDE_BUTTON} />
+                <Button type="submit" size="sm" variant="secondary" className={BESIDE_BOX}>
                   {t("collegeOffice.save")}
                 </Button>
               </ActionForm>
@@ -143,14 +143,14 @@ export default async function HostelRoomsPage({ searchParams }: { searchParams: 
                         {/* owner-batch-item9 (27 Oct 2026): another bed, the old place ending today and the new one starting today. */}
                         {canWrite && freeBeds.length > 0 ? (
                           <details className="basis-full" data-testid="move-boarder">
-                            <summary className="inline-flex min-h-11 cursor-pointer items-center text-xs font-medium text-accent-strong hover:underline">
+                            <summary className="min-h-11 cursor-pointer py-2.5 text-xs font-medium text-accent-strong">
                               {t("schoolForms.moveSummary")}
                               <span className="sr-only">: {b.name}</span>
                             </summary>
-                            <ActionForm action={moveBoarderAction} className="mt-1 flex flex-wrap items-end gap-2">
+                            <ActionForm action={moveBoarderAction} className="mt-1 flex flex-wrap items-start gap-2">
                               <input type="hidden" name="back" value={back} />
                               <input type="hidden" name="allotmentId" value={b.allotmentId} />
-                              <SelectField name="bed" required label={t("schoolForms.moveBed")} hint={t("schoolForms.moveHint")} className="min-w-0 flex-1 basis-56">
+                              <SelectField name="bed" required label={t("schoolForms.moveBed")} hint={t("schoolForms.moveHint")} className={`min-w-0 flex-1 basis-56 ${BESIDE_BUTTON}`}>
                                 {freeBeds.map((f) => (
                                   <option key={f.value} value={f.value}>
                                     {f.label}
@@ -158,7 +158,7 @@ export default async function HostelRoomsPage({ searchParams }: { searchParams: 
                                 ))}
                               </SelectField>
                               <BedConfirm about={["allotmentId", "bed"]} />
-                              <Button type="submit" size="sm" variant="secondary">
+                              <Button type="submit" size="sm" variant="secondary" className={BESIDE_BOX}>
                                 {t("schoolForms.moveButton")}
                                 <span className="sr-only">: {b.name}</span>
                               </Button>

@@ -41,6 +41,8 @@ export type SiteData = {
   /** The app's own address (NEXT_PUBLIC_APP_URL), for the disclosure, faculty and footer links that live there. */
   appUrl: string;
   disclosurePublished: boolean;
+  /** Whether the college has a public paper up (public-papers.ts); left out reads as none. */
+  papersUp?: boolean;
   facultyPublished: boolean;
   news: SiteNewsItem[];
   gallery: SiteImage[];
@@ -204,7 +206,7 @@ export function pageHasContent(code: SitePage, config: SiteConfig, data: SiteDat
     case "ACHIEVEMENTS":
       return config.achievements.length > 0;
     case "DOWNLOADS":
-      return downloadsShown(config, data).length > 0 || data.disclosurePublished;
+      return downloadsShown(config, data).length > 0 || data.disclosurePublished || Boolean(data.papersUp);
     case "CONTACT":
       return contactHas(config) || config.enquiryForm;
   }

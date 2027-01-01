@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { schoolZone } from "@/lib/school-zone";
 import { requireRole } from "@/lib/tenancy";
 import { institutionKindOf, isModuleOn } from "@/lib/modules";
 import { isCollegeKind } from "@/lib/institution";
@@ -30,7 +31,7 @@ const NEXT: Record<string, "FORMS" | "CONDUCT" | "ASSESSMENT" | "CLOSED" | null>
 /** A session's forms: generate them, decide each submitted one, move the session forward, export the list for the university. */
 export default async function SessionFormsPage({ params, searchParams }: { params: Promise<{ sessionId: string }>; searchParams: Promise<{ ok?: string; error?: string }> }) {
   const ctx = await requireRole("EXAM_CONTROLLER", "ADMIN", "PRINCIPAL");
-  const [t, locale, on, kind] = await Promise.all([getT(), getLocale(), isModuleOn(ctx.schoolId, "EXAMS"), institutionKindOf(ctx.schoolId)]);
+  const [t, locale, on, kind, zone] = await Promise.all([getT(), getLocale(), isModuleOn(ctx.schoolId, "EXAMS"), institutionKindOf(ctx.schoolId), schoolZone(ctx.schoolId)]);
   if (!on) return <CellOff t={t} college={isCollegeKind(kind)} />;
   const { sessionId } = await params;
   const { ok, error } = await searchParams;
@@ -43,7 +44,7 @@ export default async function SessionFormsPage({ params, searchParams }: { param
   return (
     <SessionFrame t={t} session={s} current="forms" autonomous={s.autonomous} ok={ok} error={error}>
       <Card>
-        <CardHeader title={t("examCell.windowTitle")} description={t("examCell.windowLine", { opens: when(s.formOpensAt, locale), closes: when(s.formClosesAt, locale), course: money(s.feePerCoursePaise, locale), backlog: money(s.feePerBacklogPaise, locale) })} />
+        <CardHeader title={t("examCell.windowTitle")} description={t("examCell.windowLine", { opens: when(s.formOpensAt, locale, zone), closes: when(s.formClosesAt, locale, zone), course: money(s.feePerCoursePaise, locale), backlog: money(s.feePerBacklogPaise, locale) })} />
         {s.canWrite ? (
           <CardBody className="flex flex-wrap gap-2">
             {s.status === "DRAFT" || s.status === "FORMS" ? (
@@ -187,8 +188,8 @@ export default async function SessionFormsPage({ params, searchParams }: { param
                   <p className="text-sm text-fg-muted">{t("examCell.feeHeadFixed")}</p>
                 </div>
               )}
-              <DateTimeField label={t("examCell.fieldOpens")} name="formOpensAt" defaultValue={localInput(s.formOpensAt)} defaultTime="00:00" />
-              <DateTimeField label={t("examCell.fieldCloses")} name="formClosesAt" defaultValue={localInput(s.formClosesAt)} defaultTime="23:59" />
+              <DateTimeField label={t("examCell.fieldOpens")} name="formOpensAt" defaultValue={localInput(s.formOpensAt, zone)} defaultTime="00:00" />
+              <DateTimeField label={t("examCell.fieldCloses")} name="formClosesAt" defaultValue={localInput(s.formClosesAt, zone)} defaultTime="23:59" />
               <Labelled label={t("examCell.fieldFeePerCourse")}>
                 <input name="feePerCourse" defaultValue={String(s.feePerCoursePaise / 100)} className={fieldClass()} />
               </Labelled>

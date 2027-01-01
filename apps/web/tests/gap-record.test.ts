@@ -333,7 +333,7 @@ describe("ACAD-28: the credits of an early exit are the ones the office typed", 
   const seen = async () => {
     await as(id.thirdUser!, "STUDENT", id.college!);
     const view = await registrationView((await getSession())!, {});
-    return renderToStaticMarkup(RegistrationForm({ t, view, action: async () => undefined }));
+    return renderToStaticMarkup(RegistrationForm({ t, view, action: async (before) => before }));
   };
 
   it("an exit with no credits typed is refused, and no 40 or 80 is written in their place", async () => {

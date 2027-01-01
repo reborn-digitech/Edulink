@@ -10,7 +10,7 @@ import { readJsonArray, writeJson } from "./json";
 import { notify } from "./notify";
 import { noticeWord } from "./notice-dates";
 import { academicsCaller, hodDepartments, nameOf, type Caller } from "./academics";
-import { lockTotals, offeringOf, registeredOn } from "./academics-assessment";
+import { lockTotals, offeringOf, registeredOn, testKey } from "./academics-assessment";
 import { coursesOf } from "./exam-cell-academics";
 import { draftsOvertaken, graceCarry, internalCorrected } from "./exam-cell-marks";
 import { sittingKey } from "./marks-plan";
@@ -35,8 +35,8 @@ type Approver = "HOD" | "EXAM_CONTROLLER" | "PRINCIPAL";
 /**
  * WHO AGREES, the one place that says it. The head of the department while no result with the mark is out, the
  * controller of examinations from then on; and the controller too where the head is the one who asks or there is no head,
- * as nobody agrees to their own request. Where the college has no other controller, the principal. The owner has not
- * chosen yet (asked on 24 December 2026).
+ * as nobody agrees to their own request. Where the college has no other controller, the principal. The owner's words of
+ * 29 December 2026: "Head, then controller" (decision 0018, rule 15).
  */
 export const agreesTo = (at: { resultOut: boolean; anotherHead: boolean; anotherController: boolean }): Approver => (!at.resultOut && at.anotherHead ? "HOD" : at.anotherController ? "EXAM_CONTROLLER" : "PRINCIPAL");
 
@@ -91,7 +91,7 @@ async function accountsOf(userId: string): Promise<string[]> {
 }
 
 /** The published results each request's mark went into: the student's in that course, in the term of the class or a later one. */
-async function resultsOut(client: Tx, schoolId: string, rows: readonly Pick<Row, "id" | "studentMembershipId" | "offering">[]): Promise<Map<string, { sessionId: string; sessionName: string; computedAt: Date }[]>> {
+async function resultsOut(client: Tx, schoolId: string, rows: readonly { id: string; studentMembershipId: string; offering: { courseId: string; term: { startsOn: string } } }[]): Promise<Map<string, { sessionId: string; sessionName: string; computedAt: Date }[]>> {
   if (!rows.length) return new Map();
   const found = await client.courseResult.findMany({
     where: { schoolId, studentMembershipId: { in: [...new Set(rows.map((r) => r.studentMembershipId))] }, courseId: { in: [...new Set(rows.map((r) => r.offering.courseId))] }, run: { status: "PUBLISHED" } },
@@ -100,6 +100,33 @@ async function resultsOut(client: Tx, schoolId: string, rows: readonly Pick<Row,
   const terms = new Map((await client.academicTerm.findMany({ where: { schoolId, id: { in: found.map((f) => f.run.session.termId) } }, select: { id: true, startsOn: true } })).map((x) => [x.id, x.startsOn]));
   return new Map(rows.map((r) => [r.id, found.filter((f) => f.studentMembershipId === r.studentMembershipId && f.courseId === r.offering.courseId && (terms.get(f.run.session.termId) ?? "") >= r.offering.term.startsOn).map((f) => ({ sessionId: f.run.sessionId, sessionName: f.run.session.name, computedAt: f.run.computedAt }))]));
 }
+
+/**
+ * MARKS THAT ARE FIXED IN A CLASS STILL OPEN, by student and test (`fixedKey`), with the mark as it is held: one agreed to by
+ * a request, in this class or in the one the student came from, and one of the class they came from that is locked while a
+ * result with it is out. The new class's sheet does not type over them: they change by a request there too, or a change of
+ * class would put a published mark right with nobody's yes.
+ */
+export async function fixedMarks(client: Tx, at: { schoolId: string; offeringId: string; termId: string; courseId: string }, studentIds: readonly string[]): Promise<Map<string, number | null>> {
+  const fixed = new Map<string, number | null>();
+  const who = { in: [...studentIds] };
+  const component = { select: { name: true, kind: true, maxMarks: true } } as const;
+  const [agreed, locks] = await Promise.all([
+    client.internalCorrection.findMany({ where: { schoolId: at.schoolId, status: "AGREED", studentMembershipId: who, offering: { termId: at.termId, courseId: at.courseId } }, orderBy: [{ decidedAt: "asc" }, { id: "asc" }], select: { studentMembershipId: true, toTenths: true, component } }),
+    client.internalLock.findMany({ where: { schoolId: at.schoolId, offeringId: { not: at.offeringId }, offering: { termId: at.termId, courseId: at.courseId } }, select: { offeringId: true, totalsJson: true } }),
+  ]);
+  const closed = locks.flatMap((l) => totalsOf(l).filter((x) => studentIds.includes(x.studentMembershipId)).map((x) => ({ offeringId: l.offeringId, studentMembershipId: x.studentMembershipId })));
+  if (closed.length > 0) {
+    const term = await client.academicTerm.findUniqueOrThrow({ where: { id: at.termId }, select: { startsOn: true } });
+    const out = await resultsOut(client, at.schoolId, closed.map((x) => ({ id: x.studentMembershipId, studentMembershipId: x.studentMembershipId, offering: { courseId: at.courseId, term } })));
+    const held = closed.filter((x) => out.get(x.studentMembershipId)!.length > 0);
+    const marks = held.length ? await client.internalMark.findMany({ where: { OR: held.map((x) => ({ studentMembershipId: x.studentMembershipId, component: { offeringId: x.offeringId } })) }, orderBy: { enteredAt: "asc" }, select: { studentMembershipId: true, marksTenths: true, component } }) : [];
+    for (const m of marks) fixed.set(fixedKey(m.studentMembershipId, m.component), m.marksTenths);
+  }
+  for (const r of agreed) fixed.set(fixedKey(r.studentMembershipId, r.component), r.toTenths);
+  return fixed;
+}
+export const fixedKey = (studentMembershipId: string, test: { name: string; kind: string; maxMarks: number }) => `${studentMembershipId}|${testKey(test)}`;
 
 type Waits = { role: Approver; /** Whose answer it was while no result was out. */ before: Approver; people: string[] };
 /** Whose answer each request waits for, and the accounts that may give it: never whoever asked, under any account of theirs. */
@@ -132,6 +159,10 @@ async function refuseOtherClass(tx: Tx, at: { schoolId: string; offeringId: stri
   if (counts.offering.term.startsOn < mine.startsOn) return;
   const named = await classNamed(tx, counts.offering.divisionId, at.courseCode);
   // Whoever answers cannot ask: they are told to refuse it. A class of a later term may bear the same name, so its term is said too.
+  if (named === null) {
+    const [vars, of] = [{ course: at.courseCode, term: counts.offering.term.name }, answering ? "academics.refuseCorrectionLeftAnswerShared" : "academics.refuseCorrectionClassShared"] as const;
+    throw new RuleRefusal(of, 409, vars, answering ? undefined : "studentMembershipId");
+  }
   if (answering) throw new RuleRefusal("academics.refuseCorrectionLeftAnswer", 409, { class: counts.offering.term.startsOn === mine.startsOn ? named : `${named} (${counts.offering.term.name})` });
   throw new RuleRefusal("academics.refuseCorrectionClass", 409, { class: named, term: counts.offering.term.name }, "studentMembershipId");
 }
@@ -142,17 +173,20 @@ const lockClasses = (tx: Tx, at: { schoolId: string; termId: string; courseId: s
 /**
  * THE STUDENT HAS CHANGED CLASS, and the total that will count is made in the new one, where their marks were taken along
  * (carryMarks): a mark written in the old class would change no result. Refused, and the new class is named: its teacher
- * types over the mark while the test is open, and asks for a correction once it is closed. Only where the new class was
+ * types over the mark while the test is open, and asks for a correction once it is closed or the mark is fixed (fixedMarks). Only where the new class was
  * locked without the student does the old class's locked total still count.
  */
 async function refuseLeftClass(tx: Tx, at: { schoolId: string; offeringId: string; termId: string; courseId: string; courseCode: string }, studentMembershipId: string, inTotal: boolean, answering = false): Promise<void> {
-  const now = await tx.courseRegistration.findMany({ where: { schoolId: at.schoolId, termId: at.termId, studentMembershipId, status: "REGISTERED", offering: { courseId: at.courseId } }, orderBy: { registeredAt: "desc" }, select: { offeringId: true, offering: { select: { divisionId: true, lock: { select: { id: true } } } } } });
+  const now = await tx.courseRegistration.findMany({ where: { schoolId: at.schoolId, termId: at.termId, studentMembershipId, status: "REGISTERED", offering: { courseId: at.courseId } }, orderBy: { registeredAt: "desc" }, select: { offeringId: true, offering: { select: { divisionId: true, term: { select: { name: true } }, lock: { select: { id: true } } } } } });
   const [there] = now;
   if (!there || now.some((r) => r.offeringId === at.offeringId) || (there.offering.lock && inTotal)) return;
-  const vars = { class: await classNamed(tx, there.offering.divisionId, at.courseCode) };
+  const named = await classNamed(tx, there.offering.divisionId, at.courseCode);
+  if (named === null) throw new RuleRefusal(answering ? "academics.refuseCorrectionLeftAnswerShared" : "academics.refuseCorrectionLeftShared", 409, { course: at.courseCode, term: there.offering.term.name }, answering ? undefined : "studentMembershipId");
+  const vars = { class: named };
   throw answering ? new RuleRefusal("academics.refuseCorrectionLeftAnswer", 409, vars) : new RuleRefusal("academics.refuseCorrectionLeft", 409, vars, "studentMembershipId");
 }
-const classNamed = async (tx: Tx, divisionId: string | null, courseCode: string): Promise<string> => (divisionId ? ((await tx.division.findUnique({ where: { id: divisionId }, select: { class: { select: { name: true } } } }))?.class.name ?? courseCode) : courseCode);
+/** Null for a class that all divisions share, which has no name of its own: the refusal then says so. */
+const classNamed = async (tx: Tx, divisionId: string | null, courseCode: string): Promise<string | null> => (divisionId ? ((await tx.division.findUnique({ where: { id: divisionId }, select: { class: { select: { name: true } } } }))?.class.name ?? courseCode) : null);
 
 /** The course's teacher or the head asks for one student's mark in one test to be put right. The same request sent again is the same one. */
 export async function askInternalCorrection(ctx: ActiveContext, input: { componentId: string; studentMembershipId: string; marks: number | null; reason: string }): Promise<{ id: string }> {
@@ -171,11 +205,11 @@ export async function askInternalCorrection(ctx: ActiveContext, input: { compone
     await lockClasses(tx, mine);
     const [lock, test, mark, waiting] = [
       await tx.internalLock.findUnique({ where: { offeringId: k.offeringId }, select: { totalsJson: true } }),
-      await tx.internalComponent.findUniqueOrThrow({ where: { id: k.id }, select: { releasedAt: true } }),
+      await tx.internalComponent.findUniqueOrThrow({ where: { id: k.id }, select: { name: true, kind: true, maxMarks: true, releasedAt: true } }),
       await tx.internalMark.findUnique({ where: { componentId_studentMembershipId: { componentId: k.id, studentMembershipId: input.studentMembershipId } }, select: { marksTenths: true } }),
       await tx.internalCorrection.findFirst({ where: { componentId: k.id, studentMembershipId: input.studentMembershipId, status: "PENDING" }, select: { id: true, toTenths: true, reason: true, askedByUserId: true } }),
     ];
-    if (!lock && !test.releasedAt) throw new RuleRefusal("academics.refuseCorrectionOpen", 409);
+    if (!lock && !test.releasedAt && !(await fixedMarks(tx, mine, [input.studentMembershipId])).has(fixedKey(input.studentMembershipId, test))) throw new RuleRefusal("academics.refuseCorrectionOpen", 409);
     // One who has left the class is still in its locked total.
     const inTotal = totalsOf(lock).some((x) => x.studentMembershipId === input.studentMembershipId);
     if (lock) await refuseOtherClass(tx, mine, input.studentMembershipId);
@@ -340,9 +374,9 @@ export async function internalCorrections(ctx: ActiveContext, query: { offeringI
   const c = await academicsCaller(ctx, ["FACULTY", "HOD", "EXAM_CONTROLLER", "ADMIN", "PRINCIPAL"]);
   const cell = c.role !== "FACULTY" && c.role !== "HOD";
   if (query.offeringId) {
-    const { isFaculty, isHod } = await offeringOf(c, query.offeringId);
+    const { o, isFaculty, isHod } = await offeringOf(c, query.offeringId);
     if (!cell && !isFaculty && !isHod) return { items: [], ask: null };
-    const [items, ask] = [await views(c, await rowsOf(db, { schoolId: c.schoolId, offeringId: query.offeringId })), isFaculty || isHod ? await askable(query.offeringId) : null];
+    const [items, ask] = [await views(c, await rowsOf(db, { schoolId: c.schoolId, offeringId: query.offeringId })), isFaculty || isHod ? await askable({ schoolId: c.schoolId, offeringId: query.offeringId, termId: o.termId, courseId: o.courseId }) : null];
     return { items, ask };
   }
   if (cell) {
@@ -353,12 +387,18 @@ export async function internalCorrections(ctx: ActiveContext, query: { offeringI
   return { items: await views(c, await rowsOf(db, { schoolId: c.schoolId, status: "PENDING", OR: [{ askedByUserId: { in: await accountsOf(c.userId) } }, { offering: { course: { scheme: { programme: { departmentId: { in: headed } } } } } }] })), ask: null };
 }
 
-/** The tests of a course whose marks are closed, and whose marks there may be asked about: whoever is registered, and whoever stands in the locked totals. */
-async function askable(offeringId: string): Promise<InternalCorrections["ask"]> {
+/** The tests of a course whose marks are closed, and whose marks there may be asked about: whoever is registered, and whoever stands in the locked totals. In a class still open, the students whose marks are fixed all the same. */
+async function askable(at: { schoolId: string; offeringId: string; termId: string; courseId: string }): Promise<InternalCorrections["ask"]> {
+  const { offeringId } = at;
   const lock = await db.internalLock.findUnique({ where: { offeringId }, select: { totalsJson: true } });
-  const tests = await db.internalComponent.findMany({ where: { offeringId, ...(lock ? {} : { releasedAt: { not: null } }) }, orderBy: [{ position: "asc" }, { createdAt: "asc" }], select: { id: true, name: true, maxMarks: true, marks: { select: { studentMembershipId: true, marksTenths: true } } } });
+  const all = await db.internalComponent.findMany({ where: { offeringId }, orderBy: [{ position: "asc" }, { createdAt: "asc" }], select: { id: true, name: true, kind: true, maxMarks: true, releasedAt: true, marks: { select: { studentMembershipId: true, marksTenths: true } } } });
+  if (!all.length) return null;
+  const roll = await registeredOn(offeringId);
+  const fixed = lock ? new Map<string, number | null>() : await fixedMarks(db, at, roll.map((s) => s.studentMembershipId));
+  const isFixed = (s: { studentMembershipId: string }, k: (typeof all)[number]) => fixed.has(fixedKey(s.studentMembershipId, k));
+  const tests = all.filter((k) => lock || k.releasedAt || roll.some((s) => isFixed(s, k)));
   if (!tests.length) return null;
-  const registered = await registeredOn(offeringId);
+  const registered = lock || tests.some((k) => k.releasedAt) ? roll : roll.filter((s) => tests.some((k) => isFixed(s, k)));
   const here = new Set(registered.map((s) => s.studentMembershipId));
   const gone = await db.membership.findMany({ where: { id: { in: totalsOf(lock).map((x) => x.studentMembershipId).filter((id) => !here.has(id)) } }, select: { id: true, user: { select: { name: true, preferredName: true } } } });
   const students = [...registered.map((s) => ({ studentMembershipId: s.studentMembershipId, name: s.name, rollNumber: s.rollNumber })), ...gone.map((m) => ({ studentMembershipId: m.id, name: nameOf(m.user), rollNumber: null }))];
@@ -368,33 +408,49 @@ async function askable(offeringId: string): Promise<InternalCorrections["ask"]> 
   };
 }
 
+type Due = { r: Row; sessionId: string; sessionName: string; computedAt: Date; state: "RERUN" | "UNIVERSITY" };
+/** Of corrections agreed to: the results that are out and were worked out before it. RERUN waits for a corrected run; a figure in the university's file that is not the class's total is the university's own, and a corrected run keeps it. */
+async function dueOf(rows: readonly Row[], out: Awaited<ReturnType<typeof resultsOut>>): Promise<Due[]> {
+  const due = rows.filter((r) => r.status === "AGREED" && r.decidedAt).flatMap((r) => out.get(r.id)!.map((x) => ({ r, ...x })));
+  if (due.length === 0) return [];
+  const [standing, locks] = await Promise.all([
+    db.examMark.findMany({ where: { sessionId: { in: due.map((d) => d.sessionId) }, studentMembershipId: { in: due.map((d) => d.r.studentMembershipId) } }, orderBy: { version: "asc" }, select: { sessionId: true, courseId: true, studentMembershipId: true, internalMilli: true } }),
+    db.internalLock.findMany({ where: { offeringId: { in: due.map((d) => d.r.offeringId) } }, select: { offeringId: true, lockedAt: true, totalsJson: true } }),
+  ]);
+  const given = new Map(standing.map((m) => [`${m.sessionId}|${sittingKey(m)}`, m.internalMilli]));
+  const totals = new Map(locks.map((l) => [l.offeringId, totalsOf(l)]));
+  return due.flatMap((d) => {
+    const file = given.get(`${d.sessionId}|${sittingKey({ studentMembershipId: d.r.studentMembershipId, courseId: d.r.offering.courseId })}`) ?? null;
+    const total = totals.get(d.r.offeringId)?.find((x) => x.studentMembershipId === d.r.studentMembershipId);
+    // Agreed to in a class still open, it reaches a run only once that class is locked: a run worked out before has the old total.
+    const lockedAt = locks.find((l) => l.offeringId === d.r.offeringId)?.lockedAt;
+    if (d.computedAt >= d.r.decidedAt! && (file !== null || (lockedAt && d.computedAt >= lockedAt))) return [];
+    return { ...d, state: file !== null && file !== (total?.totalHundredths ?? -1) * 10 ? ("UNIVERSITY" as const) : ("RERUN" as const) };
+  });
+}
+
+/** One student's published results that do not carry an agreed correction yet, by session and course: their page says "under correction" of them, as after a revaluation. */
+export async function correctionsToCome(schoolId: string, studentMembershipId: string): Promise<{ sessionId: string; courseId: string }[]> {
+  const rows = await rowsOf(db, { schoolId, studentMembershipId, status: "AGREED" });
+  return (await dueOf(rows, await resultsOut(db, schoolId, rows))).filter((d) => d.state === "RERUN").map((d) => ({ sessionId: d.sessionId, courseId: d.r.offering.courseId }));
+}
+
 async function views(c: Caller, rows: Row[]): Promise<InternalCorrection[]> {
   if (!rows.length) return [];
   const headed = new Set((await hodDepartments(c)).map((d) => d.id));
   const out = await resultsOut(db, c.schoolId, rows);
   const accountNow = await accountsNow(db, [c.userId, ...rows.map((r) => r.askedByUserId)]);
-  const agreed = rows.filter((r) => r.status === "AGREED" && r.decidedAt);
-  const due = agreed.flatMap((r) => out.get(r.id)!.filter((x) => x.computedAt < r.decidedAt!).map((x) => ({ r, ...x })));
-  const [approvers, people, divisions, standing, locks, drafts] = await Promise.all([
+  const due = await dueOf(rows, out);
+  const [approvers, people, divisions, drafts] = await Promise.all([
     approversOf(db, c.schoolId, rows, out),
     db.user.findMany({ where: { id: { in: [...new Set(rows.flatMap((r) => [r.askedByUserId, r.decidedByUserId ?? ""]))] } }, select: { id: true, name: true, preferredName: true } }),
     db.division.findMany({ where: { schoolId: c.schoolId, id: { in: rows.map((r) => r.offering.divisionId).filter((x): x is string => Boolean(x)) } }, select: { id: true, class: { select: { name: true } } } }),
-    due.length ? db.examMark.findMany({ where: { sessionId: { in: due.map((d) => d.sessionId) }, studentMembershipId: { in: due.map((d) => d.r.studentMembershipId) } }, orderBy: { version: "asc" }, select: { sessionId: true, courseId: true, studentMembershipId: true, internalMilli: true } }) : [],
-    due.length ? db.internalLock.findMany({ where: { offeringId: { in: due.map((d) => d.r.offeringId) } }, select: { offeringId: true, totalsJson: true } }) : [],
     due.length ? db.resultRun.findMany({ where: { sessionId: { in: due.map((d) => d.sessionId) }, status: "DRAFT" }, select: { id: true, schoolId: true, sessionId: true, computedAt: true } }) : [],
   ]);
   // A draft that a later mark has overtaken cannot be published: the correction waits for another run, not for the principal.
   const overtaken = await draftsOvertaken(db, drafts);
   const nameBy = new Map(people.map((u) => [u.id, nameOf(u)]));
   const classBy = new Map(divisions.map((d) => [d.id, d.class.name]));
-  const given = new Map(standing.map((m) => [`${m.sessionId}|${sittingKey(m)}`, m.internalMilli]));
-  const totals = new Map(locks.map((l) => [l.offeringId, totalsOf(l)]));
-  /** A figure in the university's file that is not the class's total is the university's own, and a corrected run keeps it. */
-  const stateOf = (r: Row, sessionId: string): "RERUN" | "UNIVERSITY" => {
-    const file = given.get(`${sessionId}|${sittingKey({ studentMembershipId: r.studentMembershipId, courseId: r.offering.courseId })}`) ?? null;
-    const total = totals.get(r.offeringId)?.find((x) => x.studentMembershipId === r.studentMembershipId);
-    return file !== null && file !== (total?.totalHundredths ?? -1) * 10 ? "UNIVERSITY" : "RERUN";
-  };
   return rows
     .map((r): InternalCorrection => {
       const pending = r.status === "PENDING";
@@ -422,7 +478,7 @@ async function views(c: Caller, rows: Row[]): Promise<InternalCorrection[]> {
         decidedAt: r.decidedAt?.toISOString() ?? null,
         decidedByName: r.decidedByUserId ? (nameBy.get(r.decidedByUserId) ?? null) : null,
         decisionNote: r.decisionNote,
-        results: due.filter((d) => d.r.id === r.id).map((d) => ({ sessionId: d.sessionId, sessionName: d.sessionName, state: stateOf(r, d.sessionId), computed: drafts.some((x) => x.sessionId === d.sessionId && x.computedAt > r.decidedAt! && !overtaken.has(x.sessionId)) })),
+        results: due.filter((d) => d.r.id === r.id).map((d) => ({ sessionId: d.sessionId, sessionName: d.sessionName, state: d.state, computed: drafts.some((x) => x.sessionId === d.sessionId && x.computedAt > r.decidedAt! && !overtaken.has(x.sessionId)) })),
       };
     })
     .sort((a, b) => Number(b.status === "PENDING") - Number(a.status === "PENDING"));

@@ -4,6 +4,7 @@ import { db } from "./db";
 import { AccessError } from "./access-error";
 import { readJson } from "./json";
 import { collegesAmong } from "./school-record";
+import { zonesOf } from "./school-zone";
 import { assertGuardianAccess } from "./tenancy";
 import { studentsGuardianMaySee } from "./student-consent";
 import type { ActiveContext } from "./session";
@@ -78,6 +79,13 @@ async function subjectOf(ctx: ActiveContext, studentMembershipId: string): Promi
     return { userId: m.userId, name: m.user.preferredName ?? m.user.name, hereSchoolId: m.schoolId, onRollHere: true, clause: "SELF" };
   }
   throw new AccessError("access.wrongRoleForThisAction");
+}
+
+/** The clock each of these schools kept, by record: the day the pupil left is that school's own. Read beside the view, which the phone's door gives as it is. */
+export async function previousSchoolZones(ctx: ActiveContext, view: PreviousSchoolsView): Promise<Map<string, string>> {
+  const rows = await db.schoolRecord.findMany({ where: { id: { in: view.schools.map((s) => s.recordId) } }, select: { id: true, schoolId: true } });
+  const zones = await zonesOf(ctx.user.id, rows.map((r) => r.schoolId));
+  return new Map(rows.map((r) => [r.id, zones.get(r.schoolId) ?? "UTC"]));
 }
 
 /** The pupil's previous schools as this reader may see them (see the docblock). */

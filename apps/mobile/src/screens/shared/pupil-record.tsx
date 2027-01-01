@@ -8,10 +8,11 @@ import { Button, Card, Failed, Field, Row, SwitchRow, Text, useToast } from "@/c
 import { api } from "@/lib/api";
 import { cwsnLabel } from "@/lib/filing-codes";
 import { useLocale, useT } from "@/lib/i18n";
+import { useZone } from "@/lib/institution";
 import { unwrap } from "@/lib/query";
 import { useRole } from "@/lib/session";
 import { useTheme } from "@/lib/theme";
-import { Confirm, formatDateKey, Note, Pill } from "../family/shared";
+import { Confirm, formatDateKey, formatDayOf, Note, Pill } from "../family/shared";
 import { Chips, must, Refusal } from "../staff/shared";
 
 /**
@@ -660,6 +661,7 @@ export function RecordChangeCard({ change, recordKey, bare }: { change: RecordCh
   const qc = useQueryClient();
   const toast = useToast();
   const { locale } = useLocale();
+  const zone = useZone();
   const [refusal, setRefusal] = useState<string | null>(null);
   const [declining, setDeclining] = useState(false);
   const [why, setWhy] = useState("");
@@ -691,7 +693,7 @@ export function RecordChangeCard({ change, recordKey, bare }: { change: RecordCh
     <>
       {bare ? pill : null}
       <Text variant="sm" tone="muted">
-        {t(change.byPupil ? "recordChanges.askedByPupil" : "recordChanges.askedBy", { name: change.requestedByName, date: formatDateKey(change.createdAt.slice(0, 10), locale) })}
+        {t(change.byPupil ? "recordChanges.askedByPupil" : "recordChanges.askedBy", { name: change.requestedByName, date: formatDayOf(change.createdAt, locale, zone) })}
       </Text>
       {recordChangeLines(t, change).map((c) => (
         <Text key={c.field} variant="base" testID={`record-change-${c.field}`}>

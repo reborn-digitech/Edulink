@@ -7,9 +7,10 @@ import { Button, Card, Empty, Failed, Field, Loading, Row, Screen, Stat, Text } 
 import { api } from "@/lib/api";
 import { unwrap } from "@/lib/query";
 import { useLocale, useT } from "@/lib/i18n";
+import { useZone } from "@/lib/institution";
 import { useTheme } from "@/lib/theme";
 import { Chips, Notice } from "../staff/shared";
-import { formatDateKey, levelName, subjectName } from "../family/shared";
+import { formatDayOf, levelName, subjectName } from "../family/shared";
 
 /**
  * Practice insights, the web's /teacher/practice: where one class stands on
@@ -22,6 +23,7 @@ const LEVELS = [1, 2, 3, 4, 5, 6];
 export function TeacherPractice() {
   const t = useT();
   const { locale } = useLocale();
+  const zone = useZone();
   const th = useTheme();
   const router = useRouter();
   const qc = useQueryClient();
@@ -109,7 +111,7 @@ export function TeacherPractice() {
                 <View key={a.id} style={{ gap: th.space[1] }}>
                   <Row
                     title={a.topicName}
-                    caption={[t("practice.assignedTarget", { tier: a.targetTierName, level: a.targetLevel }), a.dueAt ? formatDateKey(a.dueAt.slice(0, 10), locale) : null, a.note].filter(Boolean).join(" · ")}
+                    caption={[t("practice.assignedTarget", { tier: a.targetTierName, level: a.targetLevel }), a.dueAt ? formatDayOf(a.dueAt, locale, zone) : null, a.note].filter(Boolean).join(" · ")}
                     right={
                       <Text variant="sm" bold tone={a.reached >= a.pupilCount && a.pupilCount > 0 ? "ok" : "fg"}>
                         {t("practice.reachedCount", { reached: a.reached, total: a.pupilCount })}

@@ -4,6 +4,7 @@ import { db } from "@/lib/db";
 import { Card, CardBody } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { formatDate } from "@/lib/dates";
+import { placeZone } from "@/lib/school-zone";
 import { getT } from "@/lib/i18n/server";
 
 /**
@@ -44,7 +45,7 @@ export async function ChildLeftPanel({ child }: { child: LeftChild }) {
         <div>
           {/* The page's one heading (QA-58): the panel stands in for the whole overview. */}
           <h1 className="text-lg font-bold text-fg">
-            {t("parent.childLeftTitle", { name: child.name, school: child.schoolName, date: formatDate(child.leftAt) })}
+            {t("parent.childLeftTitle", { name: child.name, school: child.schoolName, date: formatDate(child.leftAt, await placeZone(child.studentMembershipId)) })}
           </h1>
           <p className="mx-auto mt-1.5 max-w-md text-sm leading-relaxed text-fg-muted">{t("parent.childLeftBody", { name: child.name })}</p>
         </div>
@@ -71,7 +72,7 @@ export async function ChildLeftBanner({ child }: { child: LeftChild }) {
       className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-[var(--radius-md)] border border-warn/40 bg-warn-soft px-4 py-3 text-sm text-fg"
     >
       <GraduationCapIcon weight="fill" className="size-4 shrink-0 text-warn" aria-hidden="true" />
-      <span>{t("parent.childLeftBanner", { name: child.name, date: formatDate(child.leftAt) })}</span>
+      <span>{t("parent.childLeftBanner", { name: child.name, date: formatDate(child.leftAt, await placeZone(child.studentMembershipId)) })}</span>
       <Link href={`/record/${child.studentUserId}`} className="font-semibold text-accent-strong hover:underline">
         {t("parent.childLeftBannerLink")}
       </Link>

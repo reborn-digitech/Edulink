@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState, useTransition } from "react";
+import { useId, useRef, useState, useTransition } from "react";
 import type { SitePicture } from "@edulink/contracts";
 import { Button } from "@/components/ui/button";
 import { CheckboxField, SelectField, TextField } from "@/components/ui/field";
@@ -70,10 +70,7 @@ export function PicturePicker({ value, onChange, files, posts, onFileAdded, labe
       {open ? (
         <div id={`${id}-choices`} className="space-y-3">
           <div>
-            <label htmlFor={`${id}-upload`} className="block text-sm font-medium text-fg">
-              {t("siteEditor.pictureUpload")}
-            </label>
-            <input id={`${id}-upload`} type="file" accept="image/png,image/jpeg,image/webp" disabled={uploading} className="mt-1 block text-sm" onChange={(e) => upload(e.target.files?.[0])} />
+            <UploadButton label={t("siteEditor.pictureUpload")} accept="image/png,image/jpeg,image/webp" uploading={uploading} onFile={upload} />
             <p className="text-xs text-fg-muted">{t("siteEditor.pictureUploadHint")}</p>
           </div>
           {choices.length === 0 ? (
@@ -97,11 +94,42 @@ export function PicturePicker({ value, onChange, files, posts, onFileAdded, labe
   );
 }
 
+/** A file sent as soon as it is chosen: the kit's button in the page's language opens the hidden browser control. */
+function UploadButton({ label, accept, uploading, onFile }: { label: string; accept: string; uploading: boolean; onFile: (file: File | undefined) => void }) {
+  const t = useT();
+  const id = useId();
+  const input = useRef<HTMLInputElement>(null);
+  return (
+    <div className="space-y-1.5">
+      <label id={`${id}-label`} htmlFor={id} className="block text-sm font-medium text-fg">
+        {label}
+      </label>
+      <input
+        ref={input}
+        id={id}
+        type="file"
+        accept={accept}
+        disabled={uploading}
+        className="sr-only"
+        tabIndex={-1}
+        aria-hidden="true"
+        onChange={(e) => {
+          onFile(e.target.files?.[0]);
+          // Cleared, so that the same file chosen again after a refusal is sent again.
+          e.target.value = "";
+        }}
+      />
+      <Button type="button" id={`${id}-button`} aria-labelledby={`${id}-label ${id}-button`} size="sm" variant="secondary" loading={uploading} onClick={() => input.current?.click()}>
+        {t("field.chooseFile")}
+      </Button>
+    </div>
+  );
+}
+
 /** A PDF of the site: chosen from those uploaded, or uploaded here. */
 export function PdfPicker({ value, onChange, files, onFileAdded, label }: { value: string | null; onChange: (fileId: string | null) => void; files: EditorFile[]; onFileAdded: (f: EditorFile) => void; label: string }) {
   const t = useT();
   const { toast } = useToast();
-  const id = useId();
   const [uploading, startUpload] = useTransition();
   const pdfs = files.filter((f) => f.kind === "PDF");
   const upload = (file: File | undefined) => {
@@ -126,10 +154,7 @@ export function PdfPicker({ value, onChange, files, onFileAdded, label }: { valu
           </option>
         ))}
       </SelectField>
-      <label htmlFor={`${id}-upload`} className="block text-sm text-fg">
-        {t("siteEditor.pdfUpload")}
-      </label>
-      <input id={`${id}-upload`} type="file" accept="application/pdf" disabled={uploading} className="block text-sm" onChange={(e) => upload(e.target.files?.[0])} />
+      <UploadButton label={t("siteEditor.pdfUpload")} accept="application/pdf" uploading={uploading} onFile={upload} />
     </div>
   );
 }

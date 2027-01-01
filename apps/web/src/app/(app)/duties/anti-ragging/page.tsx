@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ShieldCheckIcon, UsersThreeIcon, WarningIcon } from "@phosphor-icons/react/ssr";
 import { Badge } from "@/components/ui/badge";
@@ -6,17 +7,21 @@ import { Card, CardBody, CardHeader, StatTile } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/states";
 import { PageHeader } from "@/components/ui/page-header";
 import { ModuleOff } from "@/components/module-off";
-import { TD, TH } from "@/components/module-flash";
-import { TableScroll } from "@/components/ui/table-scroll";
-import { requireRole } from "@/lib/tenancy";
+import { RoundForm, RoundTable } from "@/components/duties/rounds";
+import { Button } from "@/components/ui/button";
+import { requireUser } from "@/lib/tenancy";
 import { institutionKindOf, isModuleOn } from "@/lib/modules";
 import { isCollegeKind } from "@/lib/institution";
-import { antiRaggingRegister } from "@/lib/anti-ragging";
+import { antiRaggingRegister, onAntiRaggingCommittee } from "@/lib/anti-ragging";
+import { yearlyKinds } from "@/lib/cases/yearly";
 import { hasDuty } from "@/lib/duties";
 import { formatDateKey } from "@/lib/dates";
-import { momentFormatter } from "@/lib/school-zone";
+import { momentFormatter, schoolZone } from "@/lib/school-zone";
 import { getLocale, getT } from "@/lib/i18n/server";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
+import { antiRaggingRoundAction, removeAntiRaggingRoundAction } from "../actions";
+
+const BACK = "/duties/anti-ragging";
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getT())("duties.antiRagging.title") };
@@ -31,24 +36,50 @@ const STATUS_KEY: Record<string, TranslationKey> = {
 
 /**
  * THE ANTI-RAGGING REGISTER (5 Oct 2026), the duties framework's model page:
- * a FACULTY or HOD on the squad (the duty ANTI_RAGGING_SQUAD — the session's
- * gate already refuses the page to one without it), the office and the head.
- * The squad's hostel rounds, the complaints to the committee by state and due
+ * a FACULTY or HOD on the squad (the duty ANTI_RAGGING_SQUAD), the office, the
+ * head and whoever sits on the anti-ragging committee, whatever their role.
+ * The squad's rounds of every place, logged and corrected here, the complaints to the committee by state and due
  * day without their words, and the committee. lib/anti-ragging.ts reads it.
  */
-export default async function AntiRaggingPage() {
-  const ctx = await requireRole("FACULTY", "HOD", "ADMIN", "PRINCIPAL");
+export default async function AntiRaggingPage({ searchParams }: { searchParams: Promise<{ fix?: string }> }) {
+  const ctx = await requireUser();
   const t = await getT();
   const locale = await getLocale();
   if (!isCollegeKind(await institutionKindOf(ctx.schoolId))) notFound();
-  if ((ctx.role === "FACULTY" || ctx.role === "HOD") && !(await hasDuty(ctx, "ANTI_RAGGING_SQUAD"))) notFound();
+  const seat = await onAntiRaggingCommittee(ctx);
+  const office = ctx.role === "ADMIN" || ctx.role === "PRINCIPAL";
+  if (!office && !seat && !((ctx.role === "FACULTY" || ctx.role === "HOD") && (await hasDuty(ctx, "ANTI_RAGGING_SQUAD")))) notFound();
   if (!(await isModuleOn(ctx.schoolId, "IQAC"))) return <ModuleOff page module="IQAC" t={t} college />;
   const r = await antiRaggingRegister(ctx);
+  // The reports to the university are drawn up by whoever reads the year's figures of ragging (lib/cases/yearly.ts).
+  const reports = (await yearlyKinds(ctx))?.kinds.includes("RAGGING") ?? false;
   // As the warden's own page writes the same round.
   const when = await momentFormatter(ctx.schoolId);
+  const { fix } = await searchParams;
+  const was = fix ? r.rounds.find((x) => x.id === fix && x.version) : undefined;
   return (
     <div className="space-y-6">
-      <PageHeader title={t("duties.antiRagging.title")} description={t("duties.antiRagging.intro")} />
+      <PageHeader
+        title={t("duties.antiRagging.title")}
+        description={t("duties.antiRagging.intro")}
+        actions={
+          office || seat ? (
+            <div className="flex flex-wrap gap-2">
+              <Button asChild variant="secondary">
+                <Link href="/duties/anti-ragging/mentors">{t("duties.freshers.title")}</Link>
+              </Button>
+              <Button asChild variant="secondary">
+                <Link href="/duties/anti-ragging/surveys">{t("raggingSurvey.title")}</Link>
+              </Button>
+              {reports ? (
+                <Button asChild variant="secondary">
+                  <Link href="/cases/report/sent?kind=RAGGING_WEEKLY">{t("committeeReports.title")}</Link>
+                </Button>
+              ) : null}
+            </div>
+          ) : undefined
+        }
+      />
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <StatTile label={t("duties.antiRagging.statRounds")} value={r.summary.rounds30} />
         <StatTile label={t("duties.antiRagging.statFlagged")} value={r.summary.flagged30} tone={r.summary.flagged30 ? "warn" : "neutral"} />
@@ -59,39 +90,25 @@ export default async function AntiRaggingPage() {
       <Card>
         <CardHeader icon={<ShieldCheckIcon weight="duotone" className="size-5" />} title={t("duties.antiRagging.roundsTitle")} description={t("duties.antiRagging.roundsBody")} />
         <CardBody>
-          {!r.hostelOn ? (
-            <p className="text-sm text-fg-muted">{t("duties.antiRagging.noHostel")}</p>
-          ) : r.rounds.length === 0 ? (
+          {r.rounds.length === 0 ? (
             <EmptyState className="border-0 bg-transparent py-4" title={t("duties.antiRagging.roundsNone")} description={t("duties.antiRagging.roundsNoneBody")} />
           ) : (
             <>
-            {r.summary.rounds30 > r.rounds.length ? <p className="mb-3 text-sm text-fg-muted">{t("duties.antiRagging.roundsShown", { shown: r.rounds.length })}</p> : null}
-            <TableScroll>
-              <table className="w-full text-sm">
-                <thead>
-                  <tr>
-                    <th className={TH}>{t("duties.antiRagging.colWhen")}</th>
-                    <th className={TH}>{t("duties.antiRagging.colHostel")}</th>
-                    <th className={TH}>{t("duties.antiRagging.colMembers")}</th>
-                    <th className={TH}>{t("duties.antiRagging.colFound")}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {r.rounds.map((round) => (
-                    <tr key={round.id}>
-                      <td className={TD}>{when(round.at)}</td>
-                      <td className={TD}>{round.hostelName}</td>
-                      <td className={TD}>{round.members}</td>
-                      <td className={TD}>{round.flagged ? <Badge tone="warn">{t("duties.antiRagging.flagged")}</Badge> : t("duties.antiRagging.nothingFound")}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </TableScroll>
+              {(r.roundsTotal ?? 0) > r.rounds.length ? <p className="mb-3 text-sm text-fg-muted">{t("duties.antiRagging.roundsAll", { shown: r.rounds.length, total: r.roundsTotal ?? 0 })}</p> : null}
+              <RoundTable rounds={r.rounds} fix={r.log ? BACK : null} t={t} when={when} />
             </>
           )}
         </CardBody>
       </Card>
+
+      {r.log ? (
+        <Card>
+          <CardHeader title={t(was ? "duties.antiRagging.correctTitle" : "duties.antiRagging.logTitle")} description={t("duties.antiRagging.logBody")} />
+          <CardBody>
+            <RoundForm places={r.log} me={r.log.me} was={was} back={BACK} zone={await schoolZone(ctx.schoolId)} save={antiRaggingRoundAction} remove={removeAntiRaggingRoundAction} t={t} />
+          </CardBody>
+        </Card>
+      ) : null}
 
       <Card>
         <CardHeader icon={<WarningIcon weight="duotone" className="size-5" />} title={t("duties.antiRagging.complaintsTitle")} description={t("duties.antiRagging.complaintsBody")} />

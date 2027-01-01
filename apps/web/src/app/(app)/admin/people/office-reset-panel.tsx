@@ -16,10 +16,12 @@ import { useT } from "@/lib/i18n";
 export function OfficeResetPanel({
   membershipId,
   name,
+  zone,
   onClose,
 }: {
   membershipId: string;
   name: string;
+  zone: string;
   onClose: () => void;
 }) {
   const t = useT();
@@ -56,7 +58,7 @@ export function OfficeResetPanel({
           <dt className="text-fg-muted">{t("firstSignin.codeLabel")}</dt>
           <dd className="font-mono text-lg font-bold tracking-widest text-fg" data-testid="reset-code">{issued.code}</dd>
           <dd className="col-span-2 text-xs text-fg-muted">
-            {t("firstSignin.expires", { when: formatInZone(new Date(issued.expiresAt), Intl.DateTimeFormat().resolvedOptions().timeZone) })} · {t("firstSignin.shownOnce")}
+            {t("firstSignin.expires", { when: formatInZone(new Date(issued.expiresAt), zone) })} · {t("firstSignin.shownOnce")}
           </dd>
         </dl>
       )}
