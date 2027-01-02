@@ -74,6 +74,8 @@ const again = (a: Item, change: Record<string, unknown> = {}) => {
 const say = (change: Record<string, unknown>) => activitySaveSchema.parse({ kind: "EXTENSION", title: "ZZ Something", at: "2026-08-10", participants: 0, participantMembershipIds: [], theme: null, departmentId: null, fileId: null, ...change });
 const one = async (p: Person, title: string) => (await iqac.listActivities(as(p))).items.find((a) => a.title === title)!;
 const paper = (schoolId: string, kind: "AQAR" | "SSR" | "NBA_SAR", year: number, status: string, cycleId: string | null = null) => db.collegeFiling.create({ data: { schoolId, kind, year, status, cycleId, format: "MARKDOWN", body: "ZZ", hash: "zz" }, select: { id: true } }).then((r) => r.id);
+/** The hour a college's activities were written down: the database's own clock sets it, which the clock held still above does not move, and a report closes only what was written before it. */
+const writtenDown = (schoolId: string, iso: string) => db.activity.updateMany({ where: { schoolId }, data: { createdAt: new Date(iso) } });
 
 let school = "";
 let desk: Person;
@@ -546,6 +548,7 @@ it("a signed report lets go of its days once it is made again, and closes them a
   const s = await college("Signed");
   const cell = await person(s, "Signer", "IQAC");
   await iqac.addActivity(as(cell), say({ title: "ZZ Workshop of 4", at: "2025-08-10", participants: 40 }));
+  await writtenDown(s, "2026-06-20T06:00:00Z");
   const at = (iso: string) => ({ generatedAt: new Date(iso) });
   const old = await paper(s, "AQAR", 2025, "SIGNED_OFF");
   await db.collegeFiling.update({ where: { id: old }, data: { ...at("2027-01-02T06:00:00Z"), signedOffAt: new Date("2027-01-03T06:00:00Z") } });
@@ -578,6 +581,7 @@ describe("the last day of an agreement and the activities under it", () => {
     mou = (await db.researchItem.create({ data: { schoolId: s, kind: "MOU", title: "ZZ With a mill", year: 2023, createdAt: new Date("2024-01-10T06:00:00Z") }, select: { id: true } })).id;
     await iqac.addActivity(as(cell), say({ kind: "COLLABORATION", title: "ZZ Joint work", at: "2025-08-10", agreementId: mou }));
     await iqac.addActivity(as(cell), say({ kind: "COLLABORATION", title: "ZZ Later work", at: "2025-09-10", agreementId: mou }));
+    await writtenDown(s, "2026-06-20T06:00:00Z");
   });
 
   it("is not put before one of them, which is named; a year after them is refused too", async () => {
@@ -598,6 +602,7 @@ describe("the last day of an agreement and the activities under it", () => {
   it("one that ends after the years of the filed reports is still given its last day, or a later one, which changes nothing they hold", async () => {
     const id = (await db.researchItem.create({ data: { schoolId: s, kind: "MOU", title: "ZZ Runs on", year: 2025, createdAt: new Date("2026-07-01T06:00:00Z") }, select: { id: true } })).id;
     await iqac.addActivity(as(cell), say({ kind: "COLLABORATION", title: "ZZ Of its first year", at: "2025-12-10", agreementId: id }));
+    await writtenDown(s, "2026-07-02T06:00:00Z");
     const last = (endsOn: string | null, more: object = {}) => refused(iqac.updateResearchItem(as(cell), id, researchItemUpdateSchema.parse({ endsOn, ...more })));
     const before = await functional();
     // The report filed for 2025-26 (the case above) runs to 31 May 2026.
