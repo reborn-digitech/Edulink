@@ -161,6 +161,23 @@ export function parseEvent(data: unknown): RealtimeEvent | null {
 /** Where an ended session goes: the login page with its "expired" line, as the server sends a page that finds no session. */
 export const SESSION_ENDED_URL = "/login?expired=1";
 
+/** The live streams of this page: how each is closed, and opened again. */
+const streams = new Set<{ stop: () => void; resume: () => void }>();
+
+/**
+ * Closes the live streams this page holds, for the update notice's Refresh (components/app-runtime.tsx). Where a stream passes
+ * through the service worker (src/sw.ts, requestRules, says where it does not), the worker counts as at work for as long as
+ * it is open, and the browser does not replace a worker that is at work.
+ */
+export function closeStreams(): void {
+  for (const { stop } of streams) stop();
+}
+
+/** Opens them again where the page stays after all, and has it re-read what it missed meanwhile. */
+export function openStreams(): void {
+  for (const { resume } of streams) resume();
+}
+
 export type UseEventsOptions = {
   types: readonly RealtimeEvent["type"][];
   enabled?: boolean;
@@ -209,11 +226,11 @@ export function useEvents(onEvent: (event: RealtimeEvent) => void, options: UseE
     const stop = () => {
       close?.();
       close = null;
+      missed = true;
     };
     const onVisibility = () => {
       if (document.visibilityState === "hidden") {
         stop();
-        missed = true;
         return;
       }
       start();
@@ -225,7 +242,10 @@ export function useEvents(onEvent: (event: RealtimeEvent) => void, options: UseE
     if (document.visibilityState === "hidden") missed = true;
     else start();
     document.addEventListener("visibilitychange", onVisibility);
+    const stream = { stop, resume: onVisibility };
+    streams.add(stream);
     return () => {
+      streams.delete(stream);
       document.removeEventListener("visibilitychange", onVisibility);
       stop();
     };

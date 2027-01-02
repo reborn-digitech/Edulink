@@ -10,13 +10,15 @@
  *
  * WHAT RUNS HERE IS THE REAL COMPONENT inside the real ToastProvider (whose Undo and expiry are what TA-216 is about),
  * drawn by this app's react-dom in jsdom (tests/ta-web-shell-ui-dom.ts). The network is a stand-in fetch; the outbox
- * and the live stream are stood in for, because nothing here goes offline. No dictionary is loaded, so `t` answers
+ * and the live stream are stood in for, as jsdom has neither a store nor a stream. No dictionary is loaded, so `t` answers
  * with the key, which is what the buttons are found by.
  */
 import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { enqueue } from "@/lib/offline-queue";
+import { sendUnsent } from "@/lib/unsent";
 import { setUpDom, type Dom } from "./ta-web-shell-ui-dom";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -26,9 +28,11 @@ vi.mock("@/lib/offline-queue", () => ({
   countQueued: vi.fn(async () => 0),
   newClientId: () => `zz-cid-${++minted}`,
 }));
-vi.mock("@/lib/use-events", () => ({ useEvents: () => undefined }));
+/** What the register does on a live event. */
+let live: (event: object) => void = () => undefined;
+vi.mock("@/lib/use-events", () => ({ useEvents: (on: typeof live) => void (live = on) }));
 
-type Posted = { classId: string; dateKey: string; marks: { studentMembershipId: string; status: string; clientId: string }[] };
+type Posted = { classId: string; dateKey: string; marks: { studentMembershipId: string; status: string; clientId: string; markedAt: string }[] };
 
 let dom: Dom;
 let Register: (typeof import("@/app/(app)/teacher/attendance/register"))["Register"];
@@ -56,7 +60,8 @@ afterAll(() => {
 });
 
 beforeEach(async () => {
-  network.mockClear();
+  // Its calls, and any answer that a case left unasked.
+  network.mockReset();
   answers.length = 0;
   vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "Date"] });
   const { React } = dom;
@@ -67,6 +72,7 @@ beforeEach(async () => {
 
 afterEach(async () => {
   await dom.unmountAll();
+  vi.restoreAllMocks();
   vi.useRealTimers();
 });
 
@@ -74,6 +80,12 @@ const doc = () => dom.window.document;
 const button = (text: string) => [...doc().querySelectorAll("button")].find((b) => b.textContent?.includes(text)) ?? null;
 const row = (id: string) => doc().querySelector(`[data-testid="register-row"][data-membership-id="${id}"]`);
 const pass = (ms: number) => dom.act(async () => void (await vi.advanceTimersByTimeAsync(ms)));
+/** The next save's answer, given when the case says so. */
+const later = () => {
+  let give: (response: Response) => void = () => undefined;
+  network.mockImplementationOnce(() => new Promise((resolve) => (give = resolve)));
+  return (body: object, status: number) => dom.act(async () => give(new Response(JSON.stringify(body), { status })));
+};
 
 describe("TA-216: Mark all present waits for its Undo", () => {
   it("TA-216: Undo pressed 1.5 s after the press takes it back and nothing was ever posted", async () => {
@@ -122,6 +134,181 @@ describe("TA-216: Mark all present waits for its Undo", () => {
   });
 });
 
+describe("before the app itself loads the page again (src/lib/unsent.ts)", () => {
+  /** Undefined where the page holds nothing. */
+  const send = async () => {
+    const all: (boolean | undefined)[] = [];
+    await dom.act(async () => void all.push(await sendUnsent()));
+    return all[0];
+  };
+  const absent = () => dom.click(row("zz-a")!.querySelector('[data-testid="register-mark-ABSENT"]'));
+
+  it("a mark not yet saved and a class held behind its Undo go at once, together, and their answer is waited for: refused, they wait to be sent again", async () => {
+    expect(await send(), "nothing held").toBeUndefined();
+    expect(posts()).toHaveLength(0);
+    await absent();
+    await dom.click(button("teacher.markAllPresent"));
+    answers.push(new Response(JSON.stringify({ error: "Sign in again." }), { status: 401 }));
+    expect(await send(), "refused").toBe(false);
+    expect(button("teacher.retry"), "and that is said").not.toBeNull();
+    await pass(1_000);
+    expect(posts(), "not sent again by itself").toHaveLength(1);
+    expect(await send(), "sent again, and taken").toBe(true);
+    expect(posts()[1]!.marks.map((m) => [m.studentMembershipId, m.status])).toEqual([
+      ["zz-a", "ABSENT"],
+      ["zz-b", "PRESENT"],
+      ["zz-c", "PRESENT"],
+    ]);
+  });
+
+  it("a save already on its way, or its Retry, is waited for, and nothing is sent twice", async () => {
+    const heard = vi.fn();
+    const ask = async () => {
+      void sendUnsent()?.then(heard);
+      await pass(5_000);
+    };
+    const refuse = later();
+    await absent();
+    await pass(800);
+    await ask();
+    expect(heard, "answered before the save was").not.toHaveBeenCalled();
+    await refuse({ error: "Not allowed." }, 403);
+    expect(heard.mock.calls).toEqual([[false]]);
+    const take = later();
+    await dom.click(button("teacher.retry"));
+    await ask();
+    expect(heard, "answered before the Retry was").toHaveBeenCalledTimes(1);
+    await take({ applied: 1, rejected: [] }, 200);
+    expect(heard.mock.calls).toEqual([[false], [true]]);
+    expect(posts()).toHaveLength(2);
+  });
+
+  it.each([
+    ["passed over for a later one", { applied: 0, skipped: 1, rejected: [] }],
+    ["for a pupil no longer in the class", { applied: 0, rejected: ["zz-a"] }],
+  ])("a mark %s was not taken, and that is said, once", async (_, result) => {
+    await absent();
+    answers.push(new Response(JSON.stringify(result), { status: 200 }));
+    expect(await send()).toBe(false);
+    expect(doc().querySelector('[role="region"]')!.textContent!.match(/teacher\.someNotSaved/g)).toHaveLength(1);
+    expect(await send()).toBeUndefined();
+    expect(posts()).toHaveLength(1);
+  });
+
+  it("marks that the server refuses each time hold the page until the word of it is closed; the register's next mark takes them along all the same", async () => {
+    const refused = () => answers.push(new Response(JSON.stringify({ error: "That attendance data is not valid." }), { status: 422 }));
+    await absent();
+    for (let press = 0; press < 3; press++) {
+      refused();
+      expect(await send()).toBe(false);
+    }
+    await dom.click(doc().querySelector('[data-testid="toast"] [aria-label="ui.dismissNotification"]'));
+    expect(await send(), "given up").toBeUndefined();
+    await dom.click(row("zz-c")!.querySelector('[data-testid="register-mark-LATE"]'));
+    expect(await send()).toBe(true);
+    expect(posts()).toHaveLength(4);
+    expect(posts()[3]!.marks.map((m) => m.studentMembershipId).sort()).toEqual(["zz-a", "zz-c"]);
+  });
+
+  it("each save outlives the page (keepalive), as the marks made last are sent while it goes; not one of more than 64 KB, which a browser refuses so", async () => {
+    const leave = () => dom.act(() => void dom.window.dispatchEvent(new dom.window.Event("pagehide")));
+    await absent();
+    await pass(800);
+    await absent();
+    await leave();
+    expect(network.mock.calls.map(([, init]) => init?.keepalive)).toEqual([true, true]);
+
+    await dom.unmountAll();
+    const { createElement } = dom.React;
+    const all: [number, boolean | undefined][] = [];
+    // Three notes of so many letters, each of three bytes.
+    for (const letters of [7_000, 7_250]) {
+      const noted = ROSTER.map((pupil) => ({ ...pupil, note: "आ".repeat(letters) }));
+      await dom.mount(createElement(ToastProvider, null, createElement(Register, { classId: "zz-class", className: "ZZ 6A", dateKey: "2026-11-14", dateLabel: "14 Nov", initialRoster: noted })));
+      await dom.click(button("teacher.markAllPresent"));
+      await leave();
+      const { body, keepalive } = network.mock.calls.at(-1)![1]!;
+      all.push([Math.round(new Blob([body as string]).size / 1_000), keepalive]);
+      await dom.unmountAll();
+    }
+    expect(posts()).toHaveLength(4);
+    expect(all, "the size in thousands of bytes, and whether it is sent so").toEqual([
+      [63, true],
+      [66, false],
+    ]);
+  });
+
+  const offline = () => vi.spyOn(dom.window.navigator, "onLine", "get").mockReturnValue(false);
+  it.each<[string, () => unknown]>([
+    ["finds no network", () => network.mockRejectedValueOnce(new TypeError("Failed to fetch"))],
+    ["is made where the device says that it has none", offline],
+    ["the server fails on", () => answers.push(new Response("oops", { status: 503 }))],
+  ])("a mark that %s is kept by the outbox, which counts as taken; where the device cannot keep it either, that is said, and it waits to be sent again", async (_, fails) => {
+    vi.mocked(enqueue).mockClear();
+    fails();
+    await absent();
+    expect(await send()).toBe(true);
+    expect(enqueue).toHaveBeenCalledTimes(1);
+    expect(await send(), "held no more").toBeUndefined();
+
+    vi.mocked(enqueue).mockRejectedValueOnce(new Error("no room left on the device"));
+    fails();
+    await absent();
+    expect(await send()).toBe(false);
+    expect(button("teacher.retry")).not.toBeNull();
+    offline().mockRestore();
+    expect(doc().querySelector('[data-testid="register-sync"]')?.getAttribute("data-state")).toBe("error");
+    expect(await send(), "sent again, and taken").toBe(true);
+    expect(enqueue).toHaveBeenCalledTimes(2);
+    // As it was made, under a key of its own: with the first one's, a server that had stored it would answer that it passed it over.
+    const [again] = posts().at(-1)!.marks;
+    const [first] = (JSON.parse(vi.mocked(enqueue).mock.calls.at(-1)![0].body) as Posted).marks;
+    expect(again).toEqual({ ...first, clientId: expect.not.stringMatching(`^${first!.clientId}$`) });
+    expect([again!.studentMembershipId, again!.status]).toEqual(["zz-a", "ABSENT"]);
+  });
+
+  it("a class held behind its Undo goes though its register has been closed for another page of the app, where the toast still stands", async () => {
+    await dom.unmountAll();
+    const { createElement } = dom.React;
+    const { root } = await dom.mount(
+      createElement(ToastProvider, null, createElement(Register, { classId: "zz-class", className: "ZZ 6A", dateKey: "2026-11-14", dateLabel: "14 Nov", initialRoster: ROSTER })),
+    );
+    await dom.click(button("teacher.markAllPresent"));
+    await dom.act(() => root.render(createElement(ToastProvider, null)));
+    expect([row("zz-a"), button("ui.undo") !== null]).toEqual([null, true]);
+    const refusals = () => (doc().querySelector('[role="region"]')!.textContent!.match(/teacher\.didNotSave/g) ?? []).length;
+    for (const times of [1, 2]) {
+      answers.push(new Response(JSON.stringify({ error: "Sign in again." }), { status: 401 }));
+      expect(await send(), "refused").toBe(false);
+      expect([posts().length, refusals()]).toEqual([times, 1]);
+    }
+    expect(await send(), "sent again, and taken").toBe(true);
+    expect(posts().map((post) => post.marks.length)).toEqual([3, 3, 3]);
+    expect(refusals()).toBe(0);
+    await pass(20_000);
+    expect(await send()).toBeUndefined();
+    expect(posts()).toHaveLength(3);
+  });
+
+  it("marks refused after their register was closed are known for as long as the word of it stands: closed, nothing is held", async () => {
+    const { createElement } = dom.React;
+    await dom.unmountAll();
+    const { root } = await dom.mount(
+      createElement(ToastProvider, null, createElement(Register, { classId: "zz-class", className: "ZZ 6A", dateKey: "2026-11-14", dateLabel: "14 Nov", initialRoster: ROSTER })),
+    );
+    const refuse = later();
+    await absent();
+    await pass(800);
+    await dom.act(() => root.render(createElement(ToastProvider, null)));
+    await refuse({ error: "Not allowed." }, 403);
+    answers.push(new Response(JSON.stringify({ error: "Not allowed." }), { status: 403 }));
+    expect(await send(), "refused again").toBe(false);
+    await dom.click(doc().querySelector('[data-testid="toast"] [aria-label="ui.dismissNotification"]'));
+    expect(await send()).toBeUndefined();
+    expect(posts()).toHaveLength(2);
+  });
+});
+
 describe("TA-217: a refused save waits to be sent again", () => {
   it("TA-217: Retry after a 401 sends the refused marks", async () => {
     answers.push(new Response(JSON.stringify({ error: "Sign in again." }), { status: 401 }));
@@ -138,6 +325,8 @@ describe("TA-217: a refused save waits to be sent again", () => {
       ["zz-a", "PRESENT"],
       ["zz-b", "ABSENT"],
     ]);
+    const made = (post: Posted) => post.marks.map((m) => m.markedAt);
+    expect(made(sent[1]!), "with the time each was made, not that of its refusal").toEqual(made(sent[0]!));
   });
 
   it("TA-217: the next mark after a refusal carries the refused ones with it, so Saved is true when it says so", async () => {
@@ -150,6 +339,50 @@ describe("TA-217: a refused save waits to be sent again", () => {
     expect(sent).toHaveLength(2);
     expect(sent[1]!.marks.map((m) => m.studentMembershipId).sort()).toEqual(["zz-a", "zz-c"]);
     expect(doc().querySelector('[data-testid="register-sync"]')?.getAttribute("data-state")).toBe("saved");
+    expect(button("teacher.retry"), "the word of the refusal gone with it").toBeNull();
+  });
+
+  it("a mark sent again is still this tab's own: its live event has the register read nothing, where another's has it read", async () => {
+    answers.push(new Response(JSON.stringify({ error: "Sign in again." }), { status: 401 }));
+    await dom.click(row("zz-a")!.querySelector('[data-testid="register-mark-ABSENT"]'));
+    await pass(800);
+    await dom.click(button("teacher.retry"));
+    await pass(10);
+    const readsAfter = async (clientIds: string[]) => {
+      await dom.act(async () => live({ type: "attendance.updated", classId: "zz-class", dateKey: "2026-11-14", clientIds }));
+      return network.mock.calls.length - posts().length;
+    };
+    expect(await readsAfter(posts()[1]!.marks.map((m) => m.clientId))).toBe(0);
+    expect(await readsAfter(["zz-of-another-tab"])).toBe(1);
+  });
+
+  it.each([
+    ["still waits for its timer", 0],
+    ["is on its way", 800],
+  ])("a pupil marked again, whose first mark is refused after that, keeps the newer mark, which %s: the older never goes after it", async (_, ms) => {
+    const refuse = later();
+    for (const [status, wait] of [["ABSENT", 800], ["LATE", ms]] as const) {
+      await dom.click(row("zz-a")!.querySelector(`[data-testid="register-mark-${status}"]`));
+      await pass(wait);
+    }
+    await refuse({ error: "Not allowed." }, 403);
+    await dom.click(button("teacher.retry"));
+    await pass(800);
+    expect(posts().flatMap((post) => post.marks.map((m) => m.status))).toEqual(["ABSENT", "LATE"]);
+  });
+
+  it("two saves on their way and both refused: that is said once, and its Retry sends the marks of both", async () => {
+    const refuse = [later(), later()];
+    for (const id of ["zz-a", "zz-c"]) {
+      await dom.click(row(id)!.querySelector('[data-testid="register-mark-ABSENT"]'));
+      await pass(800);
+    }
+    for (const answer of refuse) await answer({ error: "Not allowed." }, 403);
+    expect(doc().querySelectorAll('[data-testid="toast"]')).toHaveLength(1);
+    await dom.click(button("teacher.retry"));
+    await pass(10);
+    expect(posts()[2]!.marks.map((m) => m.studentMembershipId).sort()).toEqual(["zz-a", "zz-c"]);
+    expect(doc().querySelectorAll('[data-testid="toast"]')).toHaveLength(0);
   });
 });
 

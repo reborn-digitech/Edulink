@@ -16,6 +16,7 @@ import { cn } from "@/lib/cn";
 import { ATTENDANCE_META, ATTENDANCE_STATUSES, type AttendanceStatus } from "@/lib/constants";
 import { enqueue, newClientId, countQueued } from "@/lib/offline-queue";
 import { useT } from "@/lib/i18n";
+import { addUnsent, untilAnswered } from "@/lib/unsent";
 import { useEvents } from "@/lib/use-events";
 import { LiveNotice } from "@/components/live-notice";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
@@ -80,7 +81,7 @@ export function Register({
   timezone?: string;
 }) {
   const t = useT();
-  const { toast } = useToast();
+  const { toast, dismiss } = useToast();
   const [roster, setRoster] = useState(initialRoster);
   const [query, setQuery] = useState("");
   const [state, setState] = useState<Pending>("idle");
@@ -120,6 +121,8 @@ export function Register({
   // The client ids of held marks that went out before their Undo was pressed (the page was hidden): too late to take back.
   const sentEarly = useRef(new Set<string>());
   const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // The toast that says that marks were not saved: one at a time, until they are sent again.
+  const unsaved = useRef<string | null>(null);
 
   /* ---- a colleague's marks, live ----
    *
@@ -132,6 +135,13 @@ export function Register({
    */
   const minted = useRef(new Set<string>());
   const unconfirmed = useRef(new Map<string, string>());
+  /** A new key for a pupil's mark: this tab's own, and not yet confirmed. */
+  const mint = useCallback((membershipId: string) => {
+    const clientId = newClientId();
+    minted.current.add(clientId);
+    unconfirmed.current.set(membershipId, clientId);
+    return clientId;
+  }, []);
   const refetching = useRef<{ again: boolean } | null>(null);
   const [colleagueAt, setColleagueAt] = useState<number | null>(null);
   // The roster as last rendered, for a refetch to merge against and compare with.
@@ -217,9 +227,11 @@ export function Register({
 
   /* ---- saving ------------------------------------------------------------ */
 
-  const flush = useCallback(async () => {
-    if (dirty.current.size === 0) return;
-
+  /**
+   * Sends the marks that wait. True once the server has them all, or the outbox keeps them; where any was not saved, that is
+   * said, and `again` is what Retry does.
+   */
+  const save = useCallback(async (again: () => Promise<boolean> | undefined): Promise<boolean> => {
     const batch = [...dirty.current.entries()];
     const marks = batch.map(([studentMembershipId, mark]) => ({
       studentMembershipId,
@@ -229,53 +241,67 @@ export function Register({
       markedAt: mark.markedAt,
     }));
     dirty.current.clear();
+    if (saveTimer.current) clearTimeout(saveTimer.current);
+    saveTimer.current = null;
+    const unsay = () => unsaved.current && dismiss(unsaved.current);
+    unsay();
 
     const body = JSON.stringify({ classId, dateKey, marks });
     setState("saving");
 
-    // Offline: straight to the outbox, no doomed fetch first.
-    if (!navigator.onLine) {
-      await enqueue({ url: "/api/attendance", method: "POST", body, tag: `attendance:${classId}` });
+    const notSaved = (why?: string): boolean => {
+      // Refused and not queued (TA-217), or not kept by the device either: the batch goes back to wait, so Retry, or the next
+      // mark's save, sends it again, and nothing says Saved while it was never stored. A pupil marked again since keeps the
+      // newer mark. Under a new key, as the server may have stored it and only its answer been lost.
+      for (const [membershipId, mark] of batch) {
+        if (dirty.current.has(membershipId) || unconfirmed.current.get(membershipId) !== mark.clientId) continue;
+        dirty.current.set(membershipId, { ...mark, clientId: mint(membershipId) });
+      }
+      setState("error");
+      unsay();
+      // Known for as long as the toast stands, which is longer than this page where another of the app's is opened.
+      const sent = addUnsent(again);
+      unsaved.current = toast({
+        tone: "danger",
+        duration: null,
+        title: t("teacher.didNotSave"),
+        description: why ?? t("teacher.checkConnection"),
+        action: { label: t("teacher.retry"), onClick: () => void again() },
+        onCommit: sent,
+      });
+      return false;
+    };
+    const keep = async (): Promise<boolean> => {
+      try {
+        await enqueue({ url: "/api/attendance", method: "POST", body, tag: `attendance:${classId}` });
+      } catch {
+        return notSaved();
+      }
       setQueued(await countQueued(`attendance:${classId}`));
       setState("queued");
-      return;
-    }
+      return true;
+    };
+
+    // Offline: straight to the outbox, no doomed fetch first.
+    if (!navigator.onLine) return keep();
 
     try {
       const response = await fetch("/api/attendance", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body,
+        // Finished by the browser where the page goes meanwhile: the last marks are sent as it does. A browser refuses to do
+        // so above 64 KB, some four hundred pupils marked at once.
+        keepalive: new Blob([body]).size <= 64_000,
       });
 
       if (!response.ok) {
         // 5xx and network-shaped failures are worth retrying, so they go to the
         // outbox. A 4xx is our bug or a stale session — surface it instead of
         // burying it in a retry loop the teacher never sees.
-        if (response.status >= 500) {
-          await enqueue({ url: "/api/attendance", method: "POST", body, tag: `attendance:${classId}` });
-          setQueued(await countQueued(`attendance:${classId}`));
-          setState("queued");
-          return;
-        }
+        if (response.status >= 500) return keep();
         const detail = await response.json().catch(() => ({}));
-        // Refused and not queued (TA-217): the batch goes back to wait, so Retry, or the next mark's save, sends it
-        // again, and nothing says Saved while it was never stored. A pupil marked again since keeps the newer mark.
-        for (const [membershipId, mark] of batch) {
-          if (!dirty.current.has(membershipId) && unconfirmed.current.get(membershipId) === mark.clientId) dirty.current.set(membershipId, mark);
-        }
-        setState("error");
-        toast({
-          tone: "danger",
-          duration: null,
-          title: t("teacher.didNotSave"),
-          description: detail.error ?? t("teacher.checkConnection"),
-          // Self-reference is safe: the retry can only be tapped long after
-          // `flush` finishes initialising.
-          // eslint-disable-next-line react-hooks/immutability
-          action: { label: t("teacher.retry"), onClick: () => void flush() },
-        });
-        return;
+        return notSaved(detail.error);
       }
 
       const result = (await response.json()) as { applied: number; skipped?: number; rejected: unknown[] };
@@ -296,12 +322,15 @@ export function Register({
       if ((result.skipped ?? 0) > 0) {
         toast({ tone: "warn", title: t("teacher.someNotSaved"), description: t("teacher.supersededMarks", { count: result.skipped ?? 0 }) });
       }
+      return result.rejected.length === 0 && !result.skipped;
     } catch {
-      await enqueue({ url: "/api/attendance", method: "POST", body, tag: `attendance:${classId}` });
-      setQueued(await countQueued(`attendance:${classId}`));
-      setState("queued");
+      return keep();
     }
-  }, [classId, dateKey, toast, t]);
+  }, [classId, dateKey, toast, dismiss, mint, t]);
+  /** Undefined where no mark waits. */
+  // Self-reference is safe: it is only run long after `flush` finishes initialising.
+  // eslint-disable-next-line react-hooks/immutability
+  const flush = useCallback((): Promise<boolean> | undefined => (dirty.current.size > 0 ? untilAnswered(save(flush)) : undefined), [save]);
 
   /** Debounced: tapping down a roster of 24 sends one request, not 24. */
   const scheduleSave = useCallback(() => {
@@ -324,7 +353,7 @@ export function Register({
         sentEarly.current.add(mark.clientId);
         moved++;
       }
-      if (moved > 0) void flush();
+      if (moved > 0) return flush();
     },
     [flush],
   );
@@ -332,12 +361,15 @@ export function Register({
   // A teacher closing the tab mid-register must not lose the last marks.
   useEffect(() => {
     const onHide = () => {
-      if (held.current.size > 0) commitHeld();
+      if (held.current.size > 0) void commitHeld();
       if (dirty.current.size > 0) void flush();
     };
     document.addEventListener("visibilitychange", onHide);
     window.addEventListener("pagehide", onHide);
+    // What was refused is held by the toast that says so, and given up once that is closed; here, what still waits for its timer.
+    const sent = addUnsent(() => commitHeld() ?? (saveTimer.current ? flush() : undefined));
     return () => {
+      sent();
       document.removeEventListener("visibilitychange", onHide);
       window.removeEventListener("pagehide", onHide);
       if (saveTimer.current) clearTimeout(saveTimer.current);
@@ -356,9 +388,7 @@ export function Register({
       ),
     );
 
-    const clientId = newClientId();
-    minted.current.add(clientId);
-    unconfirmed.current.set(membershipId, clientId);
+    const clientId = mint(membershipId);
     // A hand mark wins over a "Mark all present" still waiting for its Undo to pass.
     held.current.delete(membershipId);
     dirty.current.set(membershipId, {
@@ -383,20 +413,23 @@ export function Register({
       current.map((entry) => (entry.status ? entry : { ...entry, status: "PRESENT" as const })),
     );
     for (const entry of unmarked) {
-      const clientId = newClientId();
-      minted.current.add(clientId);
-      unconfirmed.current.set(entry.membershipId, clientId);
-      const mark: DirtyMark = { status: "PRESENT", note: entry.note, clientId, markedAt: stamp };
+      const mark: DirtyMark = { status: "PRESENT", note: entry.note, clientId: mint(entry.membershipId), markedAt: stamp };
       batch.set(entry.membershipId, mark);
       held.current.set(entry.membershipId, mark);
     }
 
+    // Known for as long as the toast stands, which is longer than this page where another of the app's is opened.
+    const sent = addUnsent(() => commitHeld(batch));
     toast({
       tone: "ok",
       title: t("teacher.markedPresent", { count: unmarked.length }),
       description: t("teacher.nowChange"),
-      onCommit: () => commitHeld(batch),
+      onCommit: () => {
+        sent();
+        void commitHeld(batch);
+      },
       onUndo: () => {
+        sent();
         // Only what is still held is taken back: a pupil marked by hand since keeps that mark, and marks the page
         // already sent (it was hidden meanwhile) are not shown as taken back when they were not.
         const undone = new Set<string>();

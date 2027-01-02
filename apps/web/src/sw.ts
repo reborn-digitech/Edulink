@@ -23,23 +23,39 @@ declare const self: ServiceWorkerGlobalScope;
  *   * navigations              — network-first, falling back to /offline
  *   * API reads                — never cached (network only); the page cache
  *                                and the outbox carry what offline needs
- *   * API writes               — never cached; they go through the outbox
+ *   * API writes               — never cached, and sent past this worker; the outbox owns their replay
  *   * images/fonts             — cache-first with expiry
  */
+
+/** The methods that write. A caching rule that names no method is kept for GET alone, so one for writes names each. */
+const WRITES = ["POST", "PUT", "PATCH", "DELETE"] as const;
 
 const serwist = new Serwist({
   precacheEntries: self.__SW_MANIFEST,
   skipWaiting: false, // a silent swap mid-register would lose in-flight state
   clientsClaim: true,
   navigationPreload: true,
+  /**
+   * Straight to the network, past this worker:
+   *   * API writes. One that a page sends as it goes (keepalive: an operator's change still held behind its toast's Undo,
+   *     src/app/root/subscriptions/pending-writes.ts, or a register's last marks) is dropped with the page when a worker hears
+   *     it and lets it pass, and nobody is told.
+   *   * The live stream (src/lib/use-events.ts), open for as long as its page is seen. A worker it passes through counts as
+   *     at work, and the browser puts no new version in its place for minutes.
+   */
+  requestRules: [
+    ...WRITES.map((requestMethod) => ({ condition: { urlPattern: { pathname: "/api/*" }, requestMethod }, source: "network" as const })),
+    { condition: { urlPattern: { pathname: "/api/v1/events" } }, source: "network" as const },
+  ],
   runtimeCaching: [
-    {
-      // Writes must never be served from cache, and must never be *retried*
-      // by the SW — the outbox owns replay so it can stay idempotent.
-      matcher: ({ request, url }) =>
-        url.pathname.startsWith("/api/") && request.method !== "GET",
+    // For a page those rules do not reach: any page in a browser that has none, and in every browser one that was open before
+    // this worker took over. There the worker itself sends on what a page sends as it goes. A write is never served from cache,
+    // and never *retried* by the SW — the outbox owns replay so it can stay idempotent.
+    ...WRITES.map((method) => ({
+      matcher: ({ request, url }: { request: Request; url: URL }) => request.keepalive && url.pathname.startsWith("/api/"),
+      method,
       handler: new NetworkOnly(),
-    },
+    })),
     {
       /**
        * Per-user authorised files are NEVER cached by the service worker.
@@ -242,6 +258,7 @@ self.addEventListener("notificationclick", (event) => {
 
 self.addEventListener("message", (event) => {
   const type = (event.data as { type?: string } | undefined)?.type;
+  // Refresh on the notice that a new version is ready (lib/sw-helpers.ts, takeNewVersion).
   if (type === "SKIP_WAITING") {
     void self.skipWaiting();
   }

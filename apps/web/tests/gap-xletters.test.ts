@@ -346,11 +346,11 @@ describe("LET-7: the page anyone opens", () => {
     expect(withdrawn).not.toContain("No paper attached");
   });
 
-  it("printed from the browser, it carries neither the bar that says Offline nor the one that offers a new version", () => {
-    const bars = readFileSync("src/components/app-runtime.tsx", "utf8").split('"fixed inset-x-0').slice(1);
-    expect(bars).toHaveLength(2);
-    // Up to the element's own words, so that each bar is looked at alone.
-    for (const bar of bars) expect(bar.split(/<svg|<span/)[0]).toContain("print:hidden");
+  it("printed from the browser, it carries neither the bar that says Offline nor a toast, such as the one that offers a new version", () => {
+    const boxes = ["src/components/app-runtime.tsx", "src/components/ui/toast.tsx"].flatMap((file) => readFileSync(file, "utf8").split("fixed inset-x-0").slice(1));
+    expect(boxes).toHaveLength(2);
+    // Up to the element's own words, so that each is looked at alone.
+    for (const box of boxes) expect(box.split(/<svg|<span/)[0]).toContain("print:hidden");
   });
 });
 

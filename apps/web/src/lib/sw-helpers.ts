@@ -1,7 +1,8 @@
 /**
  * The service worker's decisions, as plain functions (src/sw.ts imports them): the worker itself builds Serwist at
- * module scope and cannot be loaded by a suite, so what it decides lives here and tests/ta-web-shell-ui-offline.test.ts
- * runs it. Nothing here is "use client" or server-only; it runs in the worker and in the page alike.
+ * module scope, so that a suite can load it only whole (tests/service-worker.test.ts), and what it decides lives here,
+ * where tests/ta-web-shell-ui-offline.test.ts runs it. Nothing here is "use client" or server-only; it runs in the worker
+ * and in the page alike.
  */
 
 /** The pages of a case, which the worker keeps no copy of: without a network, and after somebody has left a committee, the device must show nothing of them. */
@@ -139,4 +140,38 @@ export function pickWindow<T extends WindowLike>(clients: readonly T[], path: st
  */
 export function openAppPath(path: string): void {
   window.location.assign(path);
+}
+
+/** Loads the page again; its own function for the same reason. */
+export function reloadApp(): void {
+  window.location.reload();
+}
+
+/** How long the update notice's Refresh waits for the new worker before it loads the page again all the same. */
+export const TAKEOVER_MS = 3_000;
+
+/**
+ * What the update notice's Refresh does (components/app-runtime.tsx). A new worker waits until no page of the app is open,
+ * and a page being loaded again counts as open, so a reload alone leaves the old worker in charge. So the waiting worker is
+ * told to take over (src/sw.ts, SKIP_WAITING), and the page is loaded again once it has. Where the old worker is still at
+ * work (a download, or another window's live stream where that passes through it) the browser lets it finish first, so the
+ * page is not held for it longer than TAKEOVER_MS. Other tabs stay as they are, with what is typed in them; one opened before
+ * that version came keeps its own notice, and there nothing waits any more: that page only needs loading again.
+ */
+export function takeNewVersion(
+  registration: { waiting: Pick<ServiceWorker, "postMessage"> | null },
+  container: Pick<ServiceWorkerContainer, "addEventListener">,
+  reload: () => void,
+): void {
+  const waiting = registration.waiting;
+  if (!waiting) return reload();
+  let reloaded = false;
+  const once = () => {
+    if (reloaded) return;
+    reloaded = true;
+    reload();
+  };
+  container.addEventListener("controllerchange", once);
+  setTimeout(once, TAKEOVER_MS);
+  waiting.postMessage({ type: "SKIP_WAITING" });
 }
